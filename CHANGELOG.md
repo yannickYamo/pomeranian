@@ -1,0 +1,99 @@
+# Changelog
+
+## 1.8.0
+
+- Who decides what: a label that reads wrong is fixed and listed as decided, easy to undo. What the product says (figures, status words, units, claims) is the owner's: moved or restyled freely, never removed or reworded without them.
+- A layout pass on an existing screen is its own size of run: the main width plus one check, before and after only where it changed, about ten pictures, one reviewer, about 15 minutes. A request that would cost far more gets its cost in one line and the smaller set first.
+- Slow screens are waited on once: start from answers already in hand, a fixture or a recording (`--har`).
+- The evidence is complete or says so: a picture caught mid-load, timed out or never taken is retaken, or listed as not verified.
+- The measuring script waits for the page to be ready (`--ready`, `--timeout`), waits out loading at every state and fails a state that never settles, saves a settled picture of every state (`--shots`), and on a redesign compares what each state says before and after (`--inventory`, `--compare`), without touching the page: a missing number or test hook fails, a changed unit or a missing label is flagged for a look.
+- A state that still shows a sure sign of loading after `--timeout` fails; a state meant to show loading is declared with `check(name, { loading: true })`.
+- Presses are counted across page loads.
+- The reviewer works from the settled pictures, logs friction, says what it did not cover, and answers a short checklist on screens of figures; on a layout pass it judges only what the pass touched.
+- Chart annotations carry their value at their mark; charts that share time share one x-axis.
+- The agent takes a `layout` effort, finds the skill wherever it is installed, and returns what it decided and what it could not verify.
+
+## 1.7.0
+
+- A time and token budget, as part of the product: read only the references the job needs, look at screenshots only where they decide something, measure everything once before the review and once after the fixes, one direction from the look skill.
+- The look skill always runs; it is never the step a budget saves.
+- One fresh reviewer gives the customer walk, the craft review and the ship verdict in one pass; a second look only checks a critical fix.
+- The agent takes an effort level: quick, standard (default) or thorough.
+
+## 1.6.3
+
+- Each fact once per screen, and only what the customer needs now: what they already know is a short reminder, and terms sit where they decide.
+
+## 1.6.2
+
+- The category's current conventions come first and the brand adds character on top; a consumer app pictures what is bought, never a text-only list.
+- The ship verdict checks one icon family, one corner-radius scale and type that looks current for the category.
+- The agent fixes the last review's blockers before it hands over, marked "fixed, not re-reviewed".
+
+## 1.6.1
+
+- Brand before screens: build in the design system given; with none, make a small identity first (name and wordmark, a type pair, a palette from the feeling, one signature element) and offer it as an open decision.
+- The ship verdict treats "could be mistaken for a template" as a blocker.
+- The agent never skips a step to save time: brand, the look skill, measuring, and a fresh reviewer's verdict.
+
+## 1.6.0
+
+- Trust moments: designed motion where work they cannot see is proven done, where something could be lost and is kept safe, on every press, and at the two or three moments they earned. Everything else stays still.
+- The customer card names the kind of customer (occasional consumer, group, operator under pressure, owner of money or property) and the feeling of the moment, which set what comes first, the colour, the face and the density.
+- The first figure answers the person holding it. Fewer choices, not less information: the facts that make the recommendation trustworthy stay beside it.
+- A real typeface always, served from the project.
+- The ship verdict also judges feel, against the best real product of its kind.
+- Runs as its own agent (`agents/pomeranian.md`): one line in, a verdict and the owner's open decisions out, never waiting on a person.
+
+## 1.5.0
+
+- The answer is on the first screen in the customer's units for every kind of page. A tool that needs input computes on typical assumptions and updates live as the customer refines them; steps come first only when a guess would mean nothing.
+- Designs for the customer the product is built for: the product decides everything it can, so the customer presses once, and progress is shown in their terms. Power users get the repeat in one press, shortcuts and readable density.
+- What each kind of page must have before any polish: pricing, landing, dashboard, checkout, settings, tools.
+- Legibility beats boldness: no text over text or busy pictures, the display face for the headline only, and overlap on a public page is fixed, not explained.
+- From a reference, the three things it makes easy for its customer are carried over before the look.
+- A ship verdict: a last fresh review answers "ship, or not yet" with at most three blockers, which are fixed before hand-over.
+- Fonts that cannot load are replaced on purpose, never by accident. Uses Better Design's design systems and review rules when its service is connected.
+
+## 1.4.0
+
+- Customer first. Every page starts from a customer card inferred from the request: who arrives, from where, the progress they want, the bad moment it must not repeat, what worries them and what habit holds them back.
+- Three measures set before building (task, workflow, trust), the first mile and the second visit, friction placed by consequence, and words that are true at that moment.
+- A customer-walk review: a fresh agent walks the product cold, from where the customer starts, and says where they hesitated, what they believed and whether they would come back.
+- The hand-over names the moment that shows a customer got value, the event to record, and a short test with three real customers.
+- Reads what an installed product-strategy skill already knows about the customer before inferring.
+- The measuring script counts one press per tap or key, so a label wrapped around an option counts once.
+
+## 1.3.0
+
+- The look goes to the best design skill installed (Impeccable, Taste and others), handed the product's facts and the chosen layout, so it styles the right page and does not interview. Pomeranian keeps what the page does and that it works, and measures the result. Each wins on its own side.
+- A table of which skill makes what beautiful, and what happens without it.
+- The baseline look is now the fallback for when no design skill is installed.
+
+## 1.2.0
+
+- Variants are shown on one address with a switch (original, A, B, C), so the owner flips between them on the real page.
+- Rules for heavy centrepieces (a 3D model, a scroll-scrubbed video, a frame sequence): a still first, loaded late, the still for reduced motion and no WebGL, scroll never taken over.
+- The craft review of a public page compares it with two or three real pages of the same kind at the level aimed for.
+
+## 1.1.1
+
+- The walk-through file is named `<screen>.walk.mjs`, so a project's test runner does not pick it up.
+- "What ships" covers a plain HTML page: the files as shipped, not only a production build.
+- A reviewer skill that is not installed never blocks: the lens's brief and the playwright tools do the same review.
+- Chart marks answer the keyboard as they answer the pointer.
+- A "done" state looks done, never like a disabled button.
+
+## 1.1.0
+
+- The first screen follows the user's job: see now, act, decide, analyse, work in, or choose to start. The answer the user came for comes first whenever the data allows.
+- Two or three page shapes are sketched before building, and the one with the fewest presses to the outcome is kept.
+- A baseline look for a project with no brand, built around one element drawn from the product's own domain. Starter tokens in light and dark.
+- A route with no installs and no network: plain HTML, CSS and JavaScript on the same tokens.
+- Other skills are optional. Nothing in the run waits on one, and this skill's rules win where they disagree.
+- Corrections are kept in the project's `DESIGN.md`, so the same one is never made twice.
+- The measuring script counts the presses and seconds to each state against a budget. It also measures dark mode, draws WebGL pages, says when states behind a button were not measured, and has `--help`.
+
+## 1.0.0
+
+- First release.

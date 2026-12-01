@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slow fixture</title>
+<style>
+  body { font: 16px/1.5 system-ui; margin: 24px; background: #fff; color: #111; max-width: 60ch; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #c4c4c4; }
+  td.figure { text-align: right; }
+  .note { display: block; }
+  .tile { display: flex; gap: 4px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .live { position: fixed; right: 8px; bottom: 8px; }
+</style>
+</head>
+<body>
+<!-- Answers after 1.5 s (or ?delay=<ms>), like a scenario that takes time. Finished, it
+     holds a meter (a progress bar with a value is not loading), and it reacts to any
+     change of an attribute by adding a banner, as some apps do: a measurement that
+     touches the page shows up as a layout shift.
+     ?after is the "redesign": one figure, one status word and one test hook are gone, a
+     label went to screen readers only; the rest only moved, a unit was restyled inline,
+     another unit moved into its own flex item, a chart label was merged with its time,
+     and the update time moved on a minute.
+     ?likely keeps a skeleton class on finished content; ?live adds a progress bar with
+     no value that never clears. -->
+<main id="app" aria-busy="true"><p>Updating…</p></main>
+<script>
+  const query = new URLSearchParams(location.search);
+  const after = query.has("after");
+  const rows = [
+    { id: "north", zone: "North", load: "4.2", status: "Busy" },
+    { id: "south", zone: "South", load: "2.9", status: "Normal" },
+  ];
+  const row = (r) => {
+    const keep = !after || r.id !== "south";
+    const load = keep ? (after ? `${r.load} <small>kg</small>` : `${r.load} kg`) : "";
+    return `<tr${keep ? ` data-testid="row-${r.id}"` : ""}><td>${r.zone}</td>` +
+      `<td class="figure">${load}</td><td>${keep ? r.status : ""}</td></tr>`;
+  };
+  const label = after ? `<span class="note">peak 18:29</span>` : `<span class="note">peak</span><span class="note">18:29</span>`;
+  const average = after ? `<div class="tile"><span>7.5</span><span>kg</span></div>` : `<p>7.5 kg</p>`;
+  setTimeout(() => {
+    const app = document.getElementById("app");
+    app.removeAttribute("aria-busy");
+    app.innerHTML = `<h1 id="ready">Overview</h1>` +
+      `<p>11,154 customers today</p>` +
+      `<p>Updated 2026-12-01 ${after ? "09:15" : "09:14"} UTC</p>` +
+      `<p${after ? ' class="sr"' : ""}>Verified</p>` +
+      average +
+      `<label for="use">Link in use</label> <progress id="use" value="62" max="100">62%</progress>` +
+      `<div role="progressbar" aria-label="Capacity" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">40%</div>` +
+      (query.has("likely") ? `<div class="card-skeleton">Ready</div>` : "") +
+      (query.has("live") ? `<div class="live" role="progressbar" aria-label="Live feed">Live</div>` : "") +
+      `<p>${label}</p>` +
+      `<table><thead><tr><th>Group</th><th>Load</th><th>Status</th></tr></thead>` +
+      `<tbody>${(after ? [...rows].reverse() : rows).map(row).join("")}</tbody></table>`;
+    new MutationObserver(() => {
+      if (document.getElementById("banner")) return;
+      const banner = document.createElement("p");
+      banner.id = "banner";
+      banner.style.height = "300px";
+      banner.textContent = "The page was changed by whoever measured it";
+      document.body.prepend(banner);
+    }).observe(app, { attributes: true, subtree: true });
+  }, Number(query.get("delay") || 1500));
+</script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+/* Pomeranian starter tokens.
+   Structure only. The colours and the typeface below are neutral placeholders:
+   replace them from the project's brand before anything is built on them.
+   Three layers: primitive (raw scale), semantic (what it is for), component (rare). */
+
+:root {
+  /* ---- primitive: space, 4 px base ---- */
+  --space-1: 0.25rem;  /*  4 */
+  --space-2: 0.5rem;   /*  8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-6: 1.5rem;   /* 24 */
+  --space-8: 2rem;     /* 32 */
+  --space-12: 3rem;    /* 48 */
+  --space-16: 4rem;    /* 64 */
+  --space-24: 6rem;    /* 96 */
+
+  /* ---- primitive: type. Few sizes; three in a section at most ---- */
+  --font-sans: system-ui, sans-serif;            /* placeholder: the brand's face */
+  --font-mono: ui-monospace, monospace;          /* data in a tool only; not on a public page */
+  --text-sm: 0.8125rem;   /* 13: labels, never under 12 */
+  --text-base: 1rem;      /* 16: body, and every input on a phone */
+  --text-lg: 1.25rem;     /* 20 */
+  --text-xl: 1.75rem;     /* 28 */
+  --text-2xl: 2.5rem;     /* 40 */
+  --leading-tight: 1.2;
+  --leading-body: 1.5;
+  --measure: 65ch;        /* reading prose: 45 to 75 characters */
+
+  /* ---- primitive: shape ---- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-full: 999px;
+  --line: 1px;
+  --target-min: 24px;     /* pointer */
+  --target-touch: 44px;   /* touch */
+
+  /* ---- primitive: motion (references/motion.md) ---- */
+  --dur-press: 160ms;     /* press feedback */
+  --dur-fast: 125ms;      /* tooltip, tone step */
+  --dur-base: 200ms;      /* menu, popover, select */
+  --dur-slow: 300ms;      /* dialog, sheet; the ceiling for product UI */
+  --dur-overlay: 400ms;   /* large sheet, toast: the stated exceptions */
+  --stagger: 40ms;        /* 30 to 80; vary the steps; whole group inside 300 ms */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);        /* arriving, leaving, press */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);    /* moving while on screen */
+  --press-scale: 0.97;
+  --enter-scale: 0.95;    /* never 0 */
+  --knob-stretch: 1.12;   /* a moving thumb at mid-travel */
+
+  /* ---- primitive: layers, by name ---- */
+  --z-base: 0;
+  --z-sticky: 10;
+  --z-dropdown: 20;
+  --z-overlay: 30;
+  --z-dialog: 40;
+  --z-toast: 50;
+
+  /* ---- semantic: colour slots (OKLCH). PLACEHOLDERS: set from the brand ---- */
+  --ground: oklch(0.99 0 0);
+  --surface: oklch(0.97 0 0);
+  --raised: oklch(1 0 0);
+  --line-color: oklch(0.88 0 0);     /* dividers only; an input's border needs 3:1: use --control-line */
+  --control-line: oklch(0.58 0 0);
+  --text: oklch(0.2 0 0);
+  --text-quiet: oklch(0.45 0 0);     /* still 4.5:1 on ground and on surface: test it */
+  --accent: oklch(0.45 0.15 255);    /* one accent: the next action */
+  --accent-text: oklch(0.99 0 0);
+  --danger: oklch(0.5 0.19 27);
+  --warning: oklch(0.5 0.11 75);
+  --success: oklch(0.5 0.13 150);
+  --focus: oklch(0.45 0.15 255);
+
+  /* ---- semantic: elevation. A shadow only on what floats ---- */
+  --shadow-float: 0 1px 2px oklch(0 0 0 / 0.08), 0 8px 24px oklch(0 0 0 / 0.12);
+}
+
+/* Dark, from the same inputs: its own tone steps, not an inversion. Used when the
+   brand has none and the user's system asks for it. Test contrast here too (--dark). */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: oklch(0.17 0.005 255);
+    --surface: oklch(0.21 0.005 255);
+    --raised: oklch(0.25 0.006 255);
+    --line-color: oklch(0.32 0.006 255);
+    --control-line: oklch(0.6 0.006 255);
+    --text: oklch(0.94 0 0);
+    --text-quiet: oklch(0.74 0.005 255);
+    --accent: oklch(0.72 0.13 255);
+    --accent-text: oklch(0.17 0.02 255);
+    --danger: oklch(0.72 0.16 27);
+    --warning: oklch(0.8 0.12 80);
+    --success: oklch(0.76 0.13 150);
+    --focus: oklch(0.72 0.13 255);
+    --shadow-float: 0 1px 2px oklch(0 0 0 / 0.4), 0 8px 24px oklch(0 0 0 / 0.5);
+  }
+}
+
+/* Press feedback on everything pressable. */
+:where(button, [role="button"], a.button) {
+  transition: transform var(--dur-press) var(--ease-out);
+}
+:where(button, [role="button"], a.button):active {
+  transform: scale(var(--press-scale));
+}
+
+/* Focus is always visible for the keyboard. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Hover only where a pointer hovers. Put hover rules inside this. */
+@media (hover: hover) and (pointer: fine) {
+  /* .thing:hover { ... } */
+}
+
+/* Entering: from near full size, never from nothing. */
+@keyframes dm-enter {
+  from { opacity: 0; transform: scale(var(--enter-scale)); }
+}
+@keyframes dm-rise {
+  from { opacity: 0; transform: translateY(8px); }
+}
+@keyframes dm-fade {
+  from { opacity: 0; }
+}
+
+/* Reduced motion: the safe default switches everything off. A project may let a
+   fade of 150 ms or under stay; it may never let anything move, loop or wait. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+  :root {
+    --press-scale: 1;
+    --enter-scale: 1;
+    --knob-stretch: 1;
+  }
+}

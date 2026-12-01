@@ -1,0 +1,23 @@
+{
+  "name": "pomeranian",
+  "version": "1.8.0",
+  "private": true,
+  "description": "The measuring script of the Pomeranian design skill.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "measure": "node scripts/measure.mjs",
+    "test": "bash scripts/selftest.sh",
+    "lint": "eslint scripts && prettier --check \"scripts/**/*.mjs\""
+  },
+  "dependencies": {
+    "playwright-core": "1.48.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.16.0",
+    "globals": "17.14.0",
+    "prettier": "3.10.1"
+  }
+}

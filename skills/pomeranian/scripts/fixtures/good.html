@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean fixture</title>
+<style>
+  :root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
+  body { font: 16px/1.5 system-ui; margin: 24px; background: #fff; color: #111; max-width: 60ch; }
+  button { font: inherit; min-height: 44px; padding: 0 20px; border-radius: 8px; border: 1px solid #c4c4c4; background: #fff; color: #111; transition: transform 160ms var(--ease-out); }
+  button:active { transform: scale(0.97); }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+  .primary { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+  @media (hover: hover) and (pointer: fine) { button:hover { border-color: #111; } }
+  input { font: inherit; min-height: 44px; padding: 0 12px; border: 1px solid #8a8a8a; border-radius: 8px; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+  /* Layered, not colliding: a pane that scrolls under a filled sticky bar. */
+  .pane { height: 150px; overflow-y: auto; border: 1px solid #c4c4c4; border-radius: 8px; margin-top: 16px; }
+  .pane > div { padding: 12px; }
+  .pane p { margin: 0 0 12px; }
+  .bar { position: sticky; bottom: 0; background: #fff; border-top: 1px solid #c4c4c4; padding: 8px 12px; }
+  .figure { font-size: 32px; line-height: 1; display: block; }
+  .note { display: block; line-height: 1.2; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+  .rise { animation: rise 240ms var(--ease-out) both; }
+  @media (prefers-reduced-motion: reduce) { .rise { animation: none; } button { transition: none; } }
+</style>
+</head>
+<body>
+<h1 class="rise">Clean on purpose</h1>
+<p>One primary action, readable text, and a <a href="#more">link inside the sentence</a>.</p>
+<label for="email">Email</label><br>
+<input id="email" type="email" autocomplete="email">
+<div class="row"><button class="primary" onclick="this.textContent='Saved'">Continue</button><button>Back</button></div>
+<p id="more">More detail lives here.</p>
+<p><span class="figure">21.6 %</span><span class="note">of this month's plan used</span></p>
+<div class="pane" tabindex="0" role="region" aria-label="Steps">
+  <div><p>First line of the pane.</p><p>Second line of the pane.</p><button>Change</button><p>Last line of the pane.</p><p>One more line so it scrolls.</p></div>
+  <div class="bar"><button>Next</button></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,183 @@
+#!/usr/bin/env bash
+# Proves the instrument: each broken fixture must trip its checks, the clean one none.
+set -u
+here="$(cd "$(dirname "$0")" && pwd)"
+port="$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1])')"
+python3 -m http.server "$port" --bind 127.0.0.1 --directory "$here/fixtures" >/dev/null 2>&1 &
+server=$!
+out="$(mktemp)"
+trap 'kill "$server" 2>/dev/null; rm -f "$out"' EXIT
+sleep 1
+kill -0 "$server" 2>/dev/null || { echo "selftest: the fixture server did not start"; exit 2; }
+base="http://127.0.0.1:$port"
+status=0
+measure() { node "$here/measure.mjs" "$@" >"$out" 2>&1; }
+expect() { grep -qF -- "$2" "$out" || { echo "MISSED on $1: $2"; status=1; }; }
+refuse() { if grep -qF -- "$2" "$out"; then echo "WRONGLY RAISED on $1: $2"; status=1; fi; }
+
+measure "$base/bad.html" --widths 1280 --max 12
+[ "$?" -eq 1 ] || { echo "bad.html did not exit 1"; status=1; }
+count=0
+for want in \
+  "page has no lang" "page has no title" "no viewport meta" "page scrolls sideways" \
+  "content above the top cannot be reached" "target under 24x24 px" "control has no accessible name" \
+  "two hit areas overlap" "text contrast under WCAG AA" "image has no alt attribute" \
+  "keyboard focus is not visible" "still moving under reduced motion" \
+  "more than one loud button" "transition on all properties" "transition longer than 500 ms" \
+  "ease-in on an interface transition" "animates from scale(0)" "enters or leaves through scale(0)" \
+  "no prefers-reduced-motion rule" "no :active style" "text under 12 px" "layout shift over 0.02" \
+  "text is cut off by its box" "text sits on other text" "WARN distinct type sizes on the page" "image without reserved size" \
+  "- .tiny" "- .cta (800 ms)" "- p.clip" "span.over \"Text laid over\" and span.under"; do
+  expect bad.html "$want"; count=$((count + 1))
+done
+
+measure "$base/bad.html" --widths 1280 --max 12 --scale 16,32
+expect "bad.html --scale" "type size off the project's scale"
+expect "bad.html --scale" "- 10px on small"
+refuse "bad.html --scale" "- 16px on"
+
+measure "$base/good.html" --widths abc
+[ "$?" -eq 2 ] || { echo "a width that is not a number was accepted"; status=1; }
+measure "$base/good.html" --step "$here/fixtures/steps.mjs"
+[ "$?" -eq 2 ] || { echo "an unknown flag was accepted"; status=1; }
+
+measure "$base/empty.html" --widths 1280
+expect empty.html "FAIL nothing rendered to measure"
+
+measure "$base/stepped.html" --widths 1280
+expect "stepped.html as loaded" "0 failing check(s), 0 warning(s)"
+measure "$base/stepped.html" --widths 1280 --steps "$here/fixtures/steps.mjs"
+expect "stepped.html --steps" "== 1280 px · result shown =="
+expect "stepped.html --steps" "p#result \"This result is too faint to read\" is"
+expect "stepped.html --steps" "1 failing check(s)"
+expect "stepped.html --steps" "INFO the walk to this state: 1 press,"
+measure "$base/stepped.html" --widths 1280
+expect "stepped.html unwalked" "Only the page as loaded was measured. 1 button(s)"
+measure "$base/stepped.html" --widths 1280 --steps "$here/fixtures/steps-budget.mjs"
+expect "stepped.html budget" "FAIL the walk to this state is over budget"
+measure "$base/stepped.html" --widths 1280 --dark
+expect "stepped.html --dark" "0 failing check(s)"
+measure "$base/label.html" --widths 1280 --steps "$here/fixtures/label.walk.mjs"
+expect "label.html" "INFO the walk to this state: 1 press,"
+# A slow page: waited out when it answers in time, failed when it never does, and never
+# passed half-loaded. A meter with a value is not loading.
+work="$(mktemp -d)"
+trap 'kill "$server" 2>/dev/null; rm -f "$out"; rm -rf "$work"' EXIT
+measure "$base/slow.html" --widths 1280
+expect "slow.html waited out" "0 failing check(s), 0 warning(s)"
+measure "$base/slow.html?delay=60000" --widths 1280 --timeout 2 --shots "$work/midload"
+expect "slow.html never answers" "FAIL still loading after"
+grep -q '"midLoad": true' "$work/midload/shots.json" || { echo "slow.html never answers: its picture was not marked mid-load"; status=1; }
+# A live indicator that never clears: failed once, then not waited on at every state.
+measure "$base/slow.html?live" --widths 1280 --ready "#ready" --timeout 2 --steps "$here/fixtures/twice.walk.mjs"
+[ "$(grep -c "^FAIL still loading after" "$out")" -eq 1 ] || { echo "slow.html?live: a sign that never clears was not failed exactly once"; status=1; }
+expect "slow.html?live" "WARN a loading sign that never cleared at an earlier state is still on screen"
+measure "$base/slow.html?likely" --widths 1280 --ready "#ready"
+expect "slow.html?likely" "WARN looks like loading by its class name"
+expect "slow.html?likely" "0 failing check(s)"
+measure "$base/slow.html" --widths 1280 --ready "#never" --timeout 2 --inventory "$work/unready.json"
+[ "$?" -eq 1 ] || { echo "slow.html: a page that was never ready did not exit 1"; status=1; }
+expect "slow.html --ready absent" "FAIL the page was not ready, so nothing at this width was measured"
+[ -e "$work/unready.json" ] && { echo "slow.html: an inventory was written from a page that was never ready"; status=1; }
+measure "$base/slow.html" --widths 1280,390 --ready "#ready" --shots "$work/shots" --inventory "$work/before.json"
+expect "slow.html --ready" "0 failing check(s), 0 warning(s)"
+refuse "slow.html --ready" "changed by whoever measured it"
+for shot in 1280-as-loaded.png 390-as-loaded.png shots.json; do
+  [ -s "$work/shots/$shot" ] || { echo "slow.html --shots: $shot was not written"; status=1; }
+done
+grep -q '"midLoad": true' "$work/shots/shots.json" && { echo "slow.html --shots: a picture was taken mid-load"; status=1; }
+node -e 'const f = require(process.argv[1]).widths["1280"]["as loaded"].figures; process.exit(f.includes("11,154") && !f.some((x) => x.startsWith("11,154 ")) ? 0 : 1)' "$work/before.json" ||
+  { echo "slow.html --inventory: the count 11,154 was not recorded alone (a word after a figure taken as its unit)"; status=1; }
+measure "$base/slow.html" --widths 1280 --ready "#ready" --steps "$here/fixtures/slow.walk.mjs"
+expect "slow.html declared loading" "INFO a loading state, as declared"
+expect "slow.html declared loading" "0 failing check(s)"
+measure "$base/slow.html" --widths 1280 --ready "#ready" --steps "$here/fixtures/twice.walk.mjs" --shots "$work/twice"
+for shot in 1280-answer-shown.png 1280-answer-shown-2.png; do
+  [ -s "$work/twice/$shot" ] || { echo "two states with one file name: $shot was not written"; status=1; }
+done
+# The same page again: nothing went missing. The "redesign": what went missing is named,
+# and what only moved, was restyled or merged into a longer label is not.
+measure "$base/slow.html" --widths 1280,390 --ready "#ready" --compare "$work/before.json"
+expect "slow.html --compare same" "INFO against the earlier inventory: nothing went missing"
+expect "slow.html --compare same" "0 failing check(s), 0 warning(s)"
+measure "$base/slow.html?after" --widths 1280,390 --ready "#ready" --compare "$work/before.json"
+expect "slow.html?after --compare" "FAIL figures missing since the earlier inventory"
+expect "slow.html?after --compare" "- 2.9 kg"
+expect "slow.html?after --compare" "FAIL test hooks missing since the earlier inventory"
+expect "slow.html?after --compare" "- row-south"
+expect "slow.html?after --compare" "WARN labels missing since the earlier inventory"
+expect "slow.html?after --compare" "- normal"
+expect "slow.html?after --compare" "WARN times or dates missing since the earlier inventory"
+refuse "slow.html?after --compare" "- busy"
+refuse "slow.html?after --compare" "- 4.2 kg"
+refuse "slow.html?after --compare" "- peak"
+expect "slow.html?after --compare" "- verified"
+expect "slow.html?after --compare" "WARN figures whose unit changed or moved to its own line"
+expect "slow.html?after --compare" "- 7.5 kg"
+awk '/^FAIL figures missing/{on=1; next} on && !/^ +- /{on=0} on' "$out" | grep -q "7.5" && { echo "slow.html?after: a unit moved to its own element was failed as a missing figure"; status=1; }
+awk '/^FAIL figures missing/{on=1; next} on && !/^ +- /{on=0} on' "$out" | grep -q "09:14" && { echo "slow.html?after: a ticking time was failed as a missing figure"; status=1; }
+# Recording what a state says must not change the page: the next state would show it.
+measure "$base/slow.html?after" --widths 1280 --ready "#ready" --steps "$here/fixtures/twice.walk.mjs" --inventory "$work/after.json"
+expect "slow.html?after --inventory" "0 failing check(s), 0 warning(s)"
+printf '{"widths":{}}' > "$work/empty.json"
+measure "$base/slow.html" --widths 1280 --ready "#ready" --compare "$work/empty.json"
+expect "slow.html --compare empty" "FAIL the earlier inventory is empty, so nothing was compared"
+measure "$base/slow.html" --widths 1280 --compare "$work/absent.json"
+[ "$?" -eq 2 ] || { echo "a missing --compare file was not an error"; status=1; }
+for bad in 0 99999 abc; do
+  measure "$base/good.html" --timeout "$bad"
+  [ "$?" -eq 2 ] || { echo "--timeout $bad was accepted"; status=1; }
+done
+mkdir "$work/locked" && chmod 555 "$work/locked"
+measure "$base/good.html" --widths 1280 --shots "$work/locked"
+[ "$?" -eq 2 ] || { echo "an unwritable --shots folder was not an error"; status=1; }
+expect "--shots unwritable" "cannot be written to"
+chmod 755 "$work/locked"
+echo "not a recording" > "$work/bad.har"
+measure "$base/good.html" --widths 1280 --har "$work/bad.har"
+[ "$?" -eq 2 ] || { echo "a --har file that is not a recording was not an error"; status=1; }
+expect "--har bad" "is not a HAR recording"
+
+# A slow page (--ready) still gets its reduced-motion check, once.
+measure "$base/bad.html" --widths 1280,390 --ready "body"
+expect "bad.html --ready" "still moving under reduced motion"
+
+# Presses are counted across two loads of the page.
+measure "$base/stepped.html" --widths 1280 --steps "$here/fixtures/reload.walk.mjs"
+expect "stepped.html across a reload" "FAIL the walk to this state is over budget"
+expect "stepped.html across a reload" "2 presses"
+
+# A recorded answer: without it the page never answers and the failed request says why;
+# with it the page is measured.
+measure "$base/har.html" --widths 1280 --ready "#ready" --timeout 3
+expect "har.html unrecorded" "FAIL the page was not ready"
+expect "har.html unrecorded" "scenario.json (404)"
+python3 - "$base" "$work/scenario.har" <<'PY'
+import json, sys
+body = json.dumps({"zone": "North", "load": "4.2 kg"})
+entry = {
+    "startedDateTime": "2026-01-01T00:00:00.000Z", "time": 0, "cache": {},
+    "timings": {"send": 0, "wait": 0, "receive": 0},
+    "request": {"method": "GET", "url": sys.argv[1] + "/scenario.json", "httpVersion": "HTTP/1.1",
+                "headers": [], "queryString": [], "cookies": [], "headersSize": -1, "bodySize": 0},
+    "response": {"status": 200, "statusText": "OK", "httpVersion": "HTTP/1.1", "cookies": [],
+                 "headers": [{"name": "Content-Type", "value": "application/json"}],
+                 "content": {"size": len(body), "mimeType": "application/json", "text": body},
+                 "redirectURL": "", "headersSize": -1, "bodySize": len(body)},
+}
+json.dump({"log": {"version": "1.2", "creator": {"name": "selftest", "version": "1"}, "entries": [entry]}}, open(sys.argv[2], "w"))
+PY
+measure "$base/har.html" --widths 1280 --ready "#ready" --timeout 5 --har "$work/scenario.har"
+expect "har.html --har" "0 failing check(s)"
+
+node "$here/measure.mjs" --help > "$out" 2>&1 || { echo "--help did not exit 0"; status=1; }
+expect "--help" "usage: node measure.mjs"
+
+if measure "$base/good.html" --press "button.primary" --scale 16,32; then
+  grep -q "^WARN" "$out" && { echo "good.html raised a warning:"; grep "^WARN" "$out"; status=1; }
+else
+  echo "good.html failed:"; grep "^FAIL" "$out"; status=1
+fi
+
+[ "$status" -eq 0 ] && echo "selftest: bad.html trips $count named lines, the scale, empty-page, stepped-state, walk-budget, dark, ready, loading, picture, inventory and recording checks fire, good.html raises nothing"
+exit "$status"

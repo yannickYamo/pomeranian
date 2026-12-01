@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { font: 16px system-ui; margin: 24px; background: #fff; color: #111; }
+  .wide { width: 1600px; height: 20px; background: #eee; }
+  .tiny { width: 16px; height: 16px; padding: 0; border: 0; background: #ddd; transition: all 200ms; }
+  .faint { color: #bbb; }
+  :root { --slow: 800ms; }
+  .cta { background: #e11d48; color: #fff; border: 0; padding: 12px 20px; transition: all var(--slow) ease-in; outline: none; }
+  .cta:hover { background: #be123c; }
+  .a { position: absolute; left: 40px; top: 300px; width: 120px; height: 40px; }
+  .b { position: absolute; left: 100px; top: 310px; width: 120px; height: 40px; }
+  @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .pop { animation: pop 300ms ease-out; }
+  .spin { width: 20px; height: 20px; background: #333; animation: spin 1s linear infinite; }
+  small { font-size: 10px; }
+  .lost { position: absolute; top: -80px; left: 0; }
+  .menu[data-state=closed] { transform: scale(0); }
+  .clip { width: 90px; overflow: hidden; white-space: nowrap; }
+  .over { position: absolute; left: 400px; top: 300px; }
+  .under { position: absolute; left: 430px; top: 306px; }
+  .sizes span { display: inline-block; }
+</style>
+</head>
+<body>
+<p class="lost">Nobody can scroll up to this line.</p>
+<div id="late"></div>
+<h1>Broken on purpose</h1>
+<div class="wide"></div>
+<button class="tiny"></button>
+<p class="faint">This grey text is too faint to read on white.</p>
+<button class="cta">Buy now</button> <button class="cta">Start free</button> <button class="cta pop">Book a call</button>
+<button class="a cta">Left</button><button class="b cta">Right</button>
+<img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+<div class="spin"></div>
+<small>Ten pixel legal text.</small>
+<input type="text" style="font-size:13px">
+<p class="clip">A long label that its box cuts off with no sign</p>
+<span class="over">Text laid over</span><span class="under">other text</span>
+<p class="sizes"><span style="font-size:14px">a</span> <span style="font-size:15px">b</span> <span style="font-size:17px">c</span> <span style="font-size:18px">d</span> <span style="font-size:19px">e</span> <span style="font-size:21px">f</span> <span style="font-size:22px">g</span></p>
+<script>setTimeout(() => { document.getElementById('late').style.height = '300px'; }, 300);</script>
+</body>
+</html>

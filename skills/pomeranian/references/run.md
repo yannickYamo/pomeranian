@@ -1,0 +1,181 @@
+# The run: who does what, in what order
+
+How an agent takes a front-end task from request to hand-over without a brainstorm and
+without marking its own work. Scale it to the task: the table at the end says how much
+of it a small change needs.
+
+## Stage 0. Intake (minutes, no questions that the files can answer)
+1. Read the project's `CLAUDE.md`, `DESIGN.md`, `PRODUCT.md`, and its tokens.
+2. Name the job and the surface (`defaults.md` section 2). That picks the first screen
+   and the rules.
+3. Write the brief from `assets/BRIEF.md`: user, job, outcome in one sentence, time
+   budget, what the page must not feel like, the assumptions; a line that does not
+   apply to this task is left out. Write it
+   to a file the reviewers can be given (the project's docs if it keeps such files,
+   otherwise a scratch file).
+4. Ask only what `defaults.md` section 1 lists, once, with a suggested answer each. Go
+   on with the suggestions if no answer comes.
+
+Leaves: a brief the builder and every reviewer will be given.
+
+## Stage 1. Shape, then look
+- **Shape**, for a new screen or page: two or three in a few lines each, written in the
+  brief. What leads the first screen, what follows, and the presses and seconds to the
+  outcome. For a booking calendar, say: the next free slot first; the day's timeline
+  first; the list of rooms first. Take the one that fits the job and reaches the outcome
+  fastest, with one line on why. Minutes, not a design round. The owner sees the shapes
+  only if they asked to explore.
+- **Look**, when it is not set: a reference (`from-a-reference.md`, which then replaces
+  the rest of this stage); otherwise the best design skill installed, handed the facts
+  and the shape (`toolbox.md`, "Who makes it beautiful"); with none, the baseline in
+  `defaults.md` section 7.
+- When the owner asked to explore, or gave only a feeling: several rough variants as
+  working pages, then perfect only the chosen one. With `impeccable live` installed, variants of one element are tried in the browser with
+  it. Whole-page variants are shown on one address with a switch
+  in the corner (original, A, B, C), so the owner flips between them on the real page
+  instead of comparing pictures; the URL keeps the choice (`?v=b`) so it can be sent.
+
+Leaves: the chosen shape and the tokens file. No component is built before both exist.
+
+## Stage 2. Build
+- In the order of `defaults.md` section 9: the whole journey plain first, then section
+  by section.
+- Load one specialist skill for the job in hand (`toolbox.md`). Components from the
+  library; states built with the component; motion last.
+- Real content from the first minute: real names, real lengths, the real figures. A
+  layout proven on placeholder text is not proven.
+
+## Stage 3. Measure (the builder, every round)
+The script in `verify.md` step 3, on what ships (the production build, or the files as shipped), at the widths in the brief, with a
+steps file that walks the journey so every state is measured, ending on the outcome with
+the brief's budget (`check("answer", { presses: 0 })` for a see-now job). Every FAIL is fixed. Every
+WARN is fixed or answered in a line, except text over text or cut-off text on a page
+customers see first: that is fixed. The script cannot see destinations, copy or taste:
+those are stage 4.
+
+The same run takes the pictures (`--shots`), each when its state has settled, so the
+builder and the reviewer judge what the customer would see and nobody loads a slow page
+twice for a screenshot. A redesign of an existing screen records what it says before the
+first change (`--inventory before.json`) and is compared after every round
+(`--compare before.json`), on the same data (a fixture, or a recorded answer with
+`--har`): a figure or a test hook that went missing is a failure. A missing label is
+checked: reworded on purpose is decided and listed; a status word or a unit dropped
+is put back, and proposed to the owner with a recommendation (SKILL.md, "Who decides
+what").
+
+**The evidence is complete or it says so.** Every state the brief lists has a settled
+picture and a measurement. A picture caught mid-load, a run that timed out, a state
+that was never reached: retake it once, after finding why (wait for the page to answer,
+not for longer). If it still fails, the hand-over lists it under "not verified". It is
+never counted as a pass, and never judged from a half-loaded picture.
+
+## Stage 4. Review by those who did not build it
+The builder never grades its own work. Start fresh reviewers, each given the address of
+the running build, the brief, the settled pictures from stage 3 (and the before
+pictures, for a redesign), and one lens from `assets/reviewer-briefs.md`; never the
+builder's opinion of what is good, and never a list of what to confirm. Where the
+pictures answer the question, the reviewer reads them instead of loading the page again.
+
+| Lens | Looks for | Skill it loads |
+|---|---|---|
+| Customer walk | From where the customer starts, cold: hesitation, what they believed, what they would do next, whether they come back | the customer card; `customer.md` |
+| Journeys | Dead buttons, wrong destinations, lost focus, back losing input, a count with no rows, one figure said two ways | the playwright tools; `browser-qa` if installed |
+| Craft and tells | Hierarchy, spacing, alignment, states, what reads as generated, from screenshots at both widths | the craft brief; `impeccable` critique if installed |
+| Hostile content | Long, short, missing, huge, non-Latin, zero, error | `break-ui` |
+| Motion (only if motion changed) | The rules of `motion.md`, at a fifth speed and interrupted | reads `review-animations` |
+| Against the reference (only if one was given) | Differences from the reference, and anything carried over that is the other company's | none |
+| Accessibility (public or regulated) | Keyboard alone, names, order, contrast in every state | `accessibility` or the chrome-devtools a11y skill if installed |
+
+A skill in the last column that is not installed is never a blocker: the lens's brief
+in `assets/reviewer-briefs.md`, with the playwright tools, does the same review.
+
+Each reviewer reports: confirmed twice, seen once, not covered. A model judging a
+screenshot favours a full first screen and a familiar layout, so taste is not ruled by
+a reviewer. The hand-over says so and leaves it to the owner, without waiting for them.
+
+When no reviewer can be started, the builder reviews its own screenshots at both widths
+with the craft brief, walks the journeys brief itself, and the hand-over says
+"self-reviewed". Weaker than a fresh eye, far better than none.
+
+## Stage 5. Fix
+- Reproduce the finding first.
+- State the rule it broke and fix that on every screen, never the one example.
+- A test that fails without the fix, where a test can see it. A warning in a test is a
+  failure.
+- Record the decision and its reason where the project keeps decisions.
+- Measure again. Review again only what changed.
+
+## Stage 5b. The ship verdict
+For a screen or a product, the ship verdict is given by the same fresh reviewer, in the
+same pass as the customer walk and craft (`assets/reviewer-briefs.md`). It comes with a
+friction log (each moment that needs a fix or blocks, one line each, and the nice
+touches in a sentence) and with what the reviewer did not cover. A reviewer's "ship" is a strong first opinion, not the
+owner's: the hand-over says what it rests on. Every critical
+and serious blocker is fixed. A second fresh look is started only for a critical fix,
+and checks only that. With no reviewer to start, the builder gives it from screenshots
+and says so. Hand over on "ship", or with the fixes marked "fixed, not re-reviewed".
+
+## Stage 6. Hand over
+To the owner, in plain words (SKILL.md, "Talking to the owner"): the page itself, what
+is better for their customers, the walk from a cold start to the outcome (how many
+presses, how many seconds), what was assumed, and the calls that are theirs (the
+judgment laws, the outcome's words, anything that would be a new feature), each with a
+recommendation, and the calls this skill made for them (labels it reworded, things it
+moved), each easy to undo. Anything not verified is said plainly, with why. Then what
+to watch after launch: the moment that shows a customer got
+value, the event to record, and a fifteen-minute test with three real customers
+(`customer.md` section 10). In a file in the project: what was verified and how (measured in a
+browser, covered by tests only, reviewed by whom), what was not, and the findings.
+
+## Stage 7. Learn
+- A correction is applied everywhere it holds on this project. It becomes a rule for
+  every project when the owner says so, or when the same mistake is seen a second time
+  (then propose the rule; nothing is written until the owner agrees).
+- Every correction the owner makes is written to the project's `DESIGN.md` under
+  "Corrections": one line, the date, the screen, what was wrong and what is right. It is
+  read at intake, so it is never made twice. `learn-taste`, if installed, does the same
+  across a session.
+- Anything the owner finds after the reviewer said "ship" is a miss by the reviewer.
+  Propose one yes-or-no line for it in the hand-over. Once the owner agrees, it goes in
+  the project's `DESIGN.md` under "Reviewer checks", which every reviewer is given, so
+  the next one looks for it. A line that has never caught anything in many runs is a
+  candidate to drop.
+- General rules go into this skill's reference files. Rules of one product go into that
+  project's `CLAUDE.md` or `DESIGN.md`. A rule that can be measured also goes into
+  `scripts/measure.mjs`, with a line in the fixtures that proves it fires.
+
+## How much of this a task needs
+
+| Task | Agent effort | Stages |
+|---|---|---|
+| A one-line fix (a colour, a label, a spacing) | `quick` | Fix, measure the page |
+| A prototype | `quick` | 0 to 3; the builder gives the verdict from its own pictures and says so |
+| One component or one state | `quick` | 0 in a sentence, 2, 3, and the hostile-content lens |
+| A layout pass on an existing screen (spacing, order, overlap; nothing new) | `layout` | 0 in a few lines with the inventory before the first change, 2, 3 at the product's main width (pictures) and the second width as loaded, compared with the inventory on the same data every round, one reviewer (craft and the ship verdict together) on the settled pictures, 5, 6. Aim: about 15 minutes |
+| A new screen or a redesign of one | `standard` | 0, 2, 3, one reviewer (customer walk, journeys, craft and the ship verdict in one pass), 5, 6 |
+| A new page, product or public site | `standard` | 0 to 3, one reviewer (customer walk, craft and the ship verdict in one pass), 5, a short second look only at critical fixes, 6 |
+| A release the owner names as one | `thorough` | All of it: every lens, and a second look at every fix |
+
+## The budget
+
+Time and tokens are part of the product. A new screen or app aims at about 20 minutes
+and about twice the tokens of a plain build.
+- **Read** this file's steps and only the references they name for this job; never all.
+- **Plan the pictures before taking any.** About ten in all, taken by the measuring run
+  (`--shots`) at the width the product is used at (phone first, for a product used on a
+  phone): each state the job needs, once; before and after pairs only for the states
+  that changed. The second width is measured as loaded, without a picture of every
+  state. The reviewer reads these pictures rather than taking its own. Look at them where
+  they decide something: the first build, and after the review's fixes; between them,
+  read the measuring script's text. A brief that asks for many more gets the cost in one
+  line and the smaller set; the rest is offered.
+- **Slow data is answered once.** When a scenario takes long to answer, never wait on it
+  for each picture. Start from scenarios that have already answered, a fixture, or a
+  recording of the answer replayed (`--har`; `verify.md` has the recipe), and say
+  which; scenarios already answered come first. Tell the script what "answered" looks like (`--ready`) instead of raising the
+  wait.
+- **Measure** one width while building; the full walk (the brief's widths, dark only
+  when the page ships a dark theme) before the review and after the fixes.
+- **The look skill** runs once, for one direction, and always: it is never the step
+  saved. Without it the page reads as generated.
+- **One reviewer**, as above. Say in the hand-over what was skipped and why.

@@ -1,0 +1,31 @@
+# Design brief: <project or screen>
+
+Filled in at intake, from the project's files first. Every line that was not given is
+marked "assumed"; a line that does not apply to this task is left out. The builder and every reviewer get this page.
+
+- **Surface:** <tool that answers a question | app worked in for hours | public page | first run | around a model | phone-first>
+- **Customer:** <who; what they already use>
+- **The moment:** <where they come from, device, time they have>
+- **Progress:** <what they want to do and feel after, in their words; the bad moment it must not repeat>
+- **Kind and feeling:** <occasional consumer | group | operator under pressure | owner of money or property>; <the feeling of the moment>
+- **Trust moments:** <proof, safety and peak moments, each one line>
+- **Worry and habit:** <what makes them hesitate; what they do today instead>
+- **Measures:** <task: presses and seconds | workflow: what they no longer do elsewhere | trust: when they rely, when they check>
+- **Job:** <see now | act | decide | analyse | work in | choose to start>: <what they came to do>
+- **Outcome:** <one sentence: what they leave with>
+- **Outcome words:** <the one vocabulary; the owner's ruling where the product gives a verdict>
+- **Budget:** <presses and seconds from a cold start to the outcome>
+- **Shape:** <the two or three sketched, the one taken and why>
+- **The one primary action:** <on the first screen>
+- **Must feel like:** <two or three words>
+- **Must not feel like:** <two or three words>
+- **Brand:** <DESIGN.md | none yet>
+- **Reference:** <link, image or named style, and its role: structure | look | one component; what must not be carried over>
+- **Stack and library:** <existing, or the default>
+- **Widths:** 1280 and 390, unless stated; for a product used only at a desk, its main width and one more
+- **Pictures:** <the states to capture, once each; before and after only where it changed; about ten>
+- **Ready when** (a slow page only): <what on screen says it has answered; the scenarios, fixture or recording started from>
+- **Kept as is** (a redesign only): <the inventory taken before the first change, and anything else the owner named>
+- **Assumed:** <each assumption, one line, with the press or file that would change it>
+- **Out of scope:** <what this pass will not touch; gaps found are reported, not built>
+- **For the owner:** <at most three questions, each with the suggested answer taken if none comes>
