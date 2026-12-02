@@ -58,6 +58,7 @@ Each pick is a `route` trace event and a Tools line entry, keyed by the part nam
 | **Signature effects** (`signature`, `3d`) | | | | | |
 | Paper Shaders | Grounds and pictures: dither, halftone, grain, mesh | A public page's ground; a dithered picture on a quiet screen | Behind work content | `npm i -E @paper-design/shaders-react@0.0.82`, any stack | A still for reduced motion |
 | `epic-design` | Scroll storytelling in 2.5D, no WebGL | A cinematic public page | A work screen | Skill | Scenes in the pack's order |
+| scroll-craft **(yes)** | A whole page where scroll is the timeline: video scrubbed, pinned acts, a layered hero, a page grammar checked against earlier builds | A public page whose brief is the scroll experience itself | A product screen; one scroll scene (GSAP); 2.5D effects in a normal page (`epic-design`) | Plugin (MIT), Chrome, ffmpeg; its image and video generation is a paid third-party service that receives your images, off unless the owner says yes | Real brand photos and footage, or that yes |
 | React Three Fiber with drei | Real 3D, compressed by glTF-Transform | A page built around one object | Decoration | npm, heavy | A model or a primitive |
 | blender-web-3d-skill **(yes)** | Headless Blender to GLB to Three.js | The object must be modelled | A primitive will do | Blender, third-party | The object |
 | **Imagery** (`imagery`, `demo`) | | | | | |

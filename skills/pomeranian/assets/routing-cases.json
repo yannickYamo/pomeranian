@@ -141,6 +141,15 @@
       },
       "not": ["GSAP", "Emil Kowalski's skills", "transitions-dev", "React Bits", "Impeccable"],
       "proposed": "written for the lean rule; awaiting the owner's label"
+    },
+    {
+      "id": "scroll-experience-page",
+      "context": "A launch page for a coffee brand; the owner wants scrolling to play the product film and each section to behave differently, using their own footage.",
+      "labels": {
+        "directions": "scroll-craft"
+      },
+      "needs_yes": ["scroll-craft"],
+      "proposed": "written for the lean rule; awaiting the owner's label"
     }
   ]
 }
