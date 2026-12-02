@@ -68,12 +68,15 @@ the part.
 | Part | First choice | Then | Last resort |
 |---|---|---|---|
 | Directions (the world made visible) | both, in parallel: Impeccable new-work (seven artefacts from the audience's world, a dealt direction and challengers) and Taste `draw.mjs` (`--sector` for a page, `--app --kind` for a screen) | one of them, when the other is missing | `art-direction.md` sections 3 and 4 |
+| A third direction: a finished design system as a starting point | better-design's catalogue (about a hundred systems as shadcn registries), the one nearest the pack's world, read through its `rules.md` and then pushed toward the world | | |
 | The chosen direction's system (type, palette, proportions, sections) | the tool whose direction won: Taste's direction sheet, or Impeccable's direction contract in its surface brief | `designlang` on a bar product, as raw proportions only | `art-direction.md` sections 5 to 7 |
 | A reference the owner gave | `from-a-reference.md` (designlang, captures) | | |
 | Components | the project's own; else shadcn (`npx shadcn@latest add`), restyled to the system | React Bits for one show-stopper piece | plain HTML in the system |
 | Signature motion | Emil Kowalski's skills (`animate`, `choreograph`, `gestures`), GSAP for timelines and scroll | Motion (`motion` package), anime.js | `motion.md` values by hand |
 | The signature effect: the one show-stopper (a dithered picture, a shader ground, a text effect, a cursor or scroll scene, a 3D object) | React Bits in a React project; in any other stack the same effect ported to plain code with GSAP, Motion's `animate`, anime.js or a small WebGL library (OGL, Paper Shaders) | `effects-and-trends.md` recipes | none: a page with no fitting effect ships without one |
 | Component motion | `transitions-dev`, then `transitions-polish` | `motion.md` section 2 | |
+| Micro-interactions with character (hold to confirm, number ticker, undo, status island, thinking indicator, tool approval, swipe deck, wheel picker and about ninety more) | better-design's motion registry in a React project; elsewhere the same behaviour in plain code, read from its source | Emil Kowalski's `animate` | `motion.md` |
+| Sound, where the delight plan calls for it | a better-design "sonic" system's sounds, or Web Audio tones made for the world | | none: silence is the default |
 | Drawn devices, illustration | the direction's own picture slots; `hairline` for line figures | Thiings and the asset sources in `toolbox.md` | `art-direction.md` section 8 |
 | Product demo, film | `stageshow` | Remotion | |
 | Polish | Impeccable polish, `make-interfaces-feel-better`, `emil-design-eng` | | `craft-and-delight.md` section 3 |

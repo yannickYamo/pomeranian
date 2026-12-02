@@ -37,6 +37,7 @@ polish skills fits: `ask-emil` routes among them.
 | anime.js | `npm i animejs` |
 | shadcn/ui | `npx shadcn@latest add <component>` |
 | React Bits | `npx shadcn@latest add` with the component's registry address from reactbits.dev |
+| better-design (design systems, micro-interactions, sound) | `npx shadcn@latest add https://better-design.com/registry/<system or motion>/<item>.json`; the sources and each system's `rules.md` are readable at github.com/marvkr/better-design. Its MCP needs an account: never without the owner |
 
 ## Brand before screens
 

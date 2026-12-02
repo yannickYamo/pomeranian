@@ -127,6 +127,22 @@ back." [Haney] These are checked in clusters, alongside `art-direction.md` secti
 - In a demo or film: tiny corner labels, fake timecodes.
 - An animation repeated down a page until it means nothing.
 
+Counted, not judged (after better-design's design-system rules, MIT):
+- **The first view carries at most about 60 words in 25 separate fragments**, one headline
+  of about six words, and at most one supporting line of about fifteen words per section.
+  Over that, delete copy; never shrink the type or move the words into a tooltip.
+- **The competitor test.** Put a competitor's name in the headline. If it still reads
+  true, it says nothing; the fix is the positioning, not the wording.
+- **Labels in sentence case** at the system's label size, never tiny spaced capitals; no
+  small label sitting directly above a heading.
+- **One fact leads.** Never join two facts with a middot as equals; the one a person acts
+  on leads, the rest recede by size or colour.
+- **A nested corner's radius is the outer radius minus the gap**, never the next token.
+- **A selected state is a fill, a weight or a colour**, never a bar down the left edge.
+- **The first view has one main task and at most one summary**; on a consumer or public
+  surface, more than three major regions or five visible actions is simplified. The
+  main figure is at least 1.5 times the body text.
+
 Banning one tell is not enough: the model "switches to the next usual look". Judge the
 cluster, and replace what is taken away with the world's own idea, not with the next
 default.
