@@ -31,7 +31,7 @@ means every blocking check passes. They come from the counted failure modes in `
 | ID | Passes when | Lens | Blocks |
 |---|---|---|---|
 | J-1 | The answer and the world's device carrying it are on the first screen at every width, and the world holds through the lower half | art | yes |
-| J-2 | Every state the pack lists is reached by the steps and is right; no press leaves focus on `<body>`, a stale panel or a dead control | walk | yes |
+| J-2 | Every state the pack lists is reached by the steps and is right; no press leaves focus on `<body>`, a stale panel or a dead control; on a sample build, no link leaves for an invented address (mail, phone, another site): it ends in the page, saying it is a sample | walk | yes |
 | J-3 | Every figure recomputes from its inputs and is said one way, and each state's words are true (a missed deadline says missed) | walk | yes |
 | J-4 | Every amount field passes the input-fuzz fragment and every name field the worst-case fragment; dates and addresses are walked by hand with a wrong, a pasted and an empty entry | walk | yes |
 | J-5 | Every verb of the request is delivered, or was an open decision before the build | walk | yes |

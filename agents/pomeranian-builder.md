@@ -38,8 +38,9 @@ The skill is in your agent's skills folder (for example `~/.claude/skills/pomera
    imports the standing fragments (`scripts/fragments/input-fuzz.mjs`,
    `scripts/fragments/worst-case.mjs`) and only grows: a fix round adds assertions,
    never drops or loosens one.
-5. **Signature:** the delight plan's moving moments with the motion skills, then the
-   one signature effect if it passes the five questions of `effects-and-trends.md`
+5. **Signature, never none:** the delight plan's moving moments with the motion skills,
+   then the one signature effect the router picked, at the register's volume, shaped by
+   the five questions of `effects-and-trends.md`
    (React Bits in React; elsewhere the same effect in plain code with GSAP, Motion,
    anime.js or a small WebGL library), with a still for reduced motion and slow phones.
 6. **Polish:** Impeccable polish or `make-interfaces-feel-better`, then the "before it

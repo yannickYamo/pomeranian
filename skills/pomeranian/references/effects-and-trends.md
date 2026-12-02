@@ -1,9 +1,9 @@
 # Effects and trends: what the words mean
 
 Written in late 2026; trends date quickly. Use this to recognise an effect when the owner or a reference names
-it. The definitions are standard. Whether one belongs on a page is not decided by a
-table: it is decided by the five questions at the end, for this subject, and by the
-owner where it matters. For the name of a motion effect, use `animation-vocabulary`.
+it. The definitions are standard. Every build ships one signature at its register's volume (`conductor.md` section 2);
+which effect it is, is decided by the five questions at the end, for this subject, and
+by the owner where it matters. For the name of a motion effect, use `animation-vocabulary`.
 
 ## Texture and surface
 
@@ -89,5 +89,6 @@ Where the person is the product, the page may be an experience. The bar is in
 1. Does the subject call for it? A dithered photograph on a bakery's page does not.
 2. Is it the page's one signature move, or the fourth?
 3. Does it survive a phone, reduced motion and a slow processor?
-4. Would the page be clearer without it? Then it goes.
+4. Would the page be clearer without it? Then it is the wrong effect: take the next
+   one that carries the world, at a lower volume, never none.
 5. Was it your first idea? Name your first three, discard them, and look at the fourth.
