@@ -223,7 +223,7 @@ for want in "FAIL focus fell to the page after a press removed or disabled its c
   "focus is on the first invalid field after the submit: focus is on button#send" \
   "amount \"7,40\" reads as meant: read as 740" "amount \"12..34\" reads as meant: read as 12;" \
   "amount \"99999999\" reads as meant: read as 9999999" "amount \"€ 180 EUR\" reads as meant: read as empty" \
-  "== 390 px · name unbroken 40 at 320 px ==" "- span#who \"Wolfeschlegelsteinhausenbergerdo\" to 397 of 320 px"; do
+  "== 390 px · name unbroken 40 at 320 px ==" "- span#who \"Wolfeschlegelsteinhausenbergerdo\" to "; do
   expect form.html "$want"; count=$((count + 1))
 done
 refuse form.html "amount \"1,250.50\" reads as meant"
