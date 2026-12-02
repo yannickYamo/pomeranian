@@ -1,11 +1,12 @@
-# Toolbox: the instruments, and how to get them
+# Toolbox: the tools that make the art, and how to get them
 
-Pomeranian owns the look (`art-direction.md`). The skills, libraries and sources below
-are its instruments: it decides what the product should look and feel like, then picks
-the instrument that does that part best. None is required: without one, the recipes in
-`art-direction.md` and the defaults carry the work. Load one specialist skill for the
-job in hand, not several at once. Not sure which of the motion and polish skills fits:
-`ask-emil` routes among them.
+The skills, libraries and sources below make the look. Each is better at its part than
+any rule in this skill. Pomeranian gives them the context they lack, chooses among what
+they make and judges the result (`conductor.md`, which also says which tool owns which
+part). Use them whenever they are installed or can be fetched; the recipes in
+`art-direction.md` are only for a part none of them can do. Each agent loads the one
+specialist skill for its job, not several at once. Not sure which of the motion and
+polish skills fits: `ask-emil` routes among them.
 
 ## Getting an instrument that is missing
 
@@ -19,10 +20,10 @@ job in hand, not several at once. Not sure which of the motion and polish skills
   the owner.
 - **Never without the owner:** a hook, an MCP server connection, a paid account, a
   login, or a third-party installer that changes the agent's settings.
-- **No network:** use what is installed, then the recipes and the baseline, and say so
+- **No network:** use the tools already installed, then the recipes and the baseline, and say so
   in the hand-over.
 
-| Instrument | Where it comes from |
+| Tool | Where it comes from |
 |---|---|
 | Impeccable | github.com/pbakaus/impeccable |
 | Taste (`design-taste-frontend`) | github.com/Leonxlnx/taste-skill |
@@ -39,10 +40,10 @@ job in hand, not several at once. Not sure which of the motion and polish skills
 
 ## Brand before screens
 
-With no design system given, the chosen direction (`art-direction.md` section 3)
+With no design system given, the chosen direction (`conductor.md` section 4)
 becomes a small identity before any screen:
 - a name and a wordmark, drawn, not typed in the system font;
-- the recipe's type pair, served from the project;
+- the direction's type pair, served from the project;
 - the palette of the world, with one colour that is this product's own;
 - the world's device, used where the answer and the trust moments are.
 
@@ -56,13 +57,15 @@ Write it in the project's `DESIGN.md` (from then on it is the brand, and every l
 screen follows it) and offer it as an open decision: "built on this identity; swap in
 yours". The test: could this be mistaken for a template? If yes, it is not done.
 
-## Instruments for the look
+## The tools for the look
 
-Pomeranian sets the direction; the instrument carries out a part of it.
+Pomeranian gives the context and chooses the direction among what the tools deal; the
+tool makes the part. `conductor.md` section 2 has the order of choice for each part.
 
-| The part | Instrument | Without it |
+| The part | Tool | Without it |
 |---|---|---|
-| Carrying out the chosen direction on a public page: section blueprints, its inspector, its look-and-fix loop | `design-taste-frontend` page run, handed the world, the recipe and the brief; it never re-deals the direction | `art-direction.md` sections 4 to 8 |
+| Directions: the world made visible | `impeccable` new-work's world step (seven artefacts from the audience's world, a dealt direction, challengers); `design-taste-frontend` draw, briefed with the world sentence | `art-direction.md` sections 3 and 4 |
+| Carrying out the chosen direction on a public page: section blueprints, its inspector, its look-and-fix loop | `design-taste-frontend` page run, given the context pack and the chosen direction | `art-direction.md` sections 4 to 8 |
 | Carrying out an app screen's composition | Taste's app-screen run, or `impeccable` for product UI | `art-direction.md` sections 7 to 7c |
 | Making an existing product more beautiful without changing who it is | `impeccable`: `typeset`, `layout`, `colorize`, `bolder` or `quieter`, then `polish` | `art-direction.md` sections 5 to 7 |
 | Trying versions of one element in the browser | `impeccable live` | Variants on one address with a switch (`run.md` stage 1) |
@@ -74,9 +77,10 @@ Pomeranian sets the direction; the instrument carries out a part of it.
 | A chart | `dataviz` | `outcome-first-rules.md` section 7 |
 
 How to hand it a part:
-- **Give it the direction, not a blank.** The world sentence, the recipe, the type pair,
-  the palette and the shape. It carries them out; it does not pick another direction.
-  For Impeccable, write `PRODUCT.md` from the brief first if the project has none.
+- **Give it the context, in its own format** (`conductor.md` section 3). For directions:
+  the world sentence, the job, the register and the category's own look to avoid, and
+  let it deal. For carrying out a chosen direction: that direction's sheet; it does not
+  pick another. For Impeccable, write `PRODUCT.md` from the context pack first.
 - **Give it the shape.** What leads the first screen and what follows. It styles that
   page; it does not reorder it, drop a state or soften a figure.
 - **One round of its own checks, then ours.** Run its inspector or detector once and fix
@@ -89,8 +93,9 @@ How to hand it a part:
 - **Legibility beats boldness.** No text over text or over a busy picture, a display face
   only for display, and the page type's essentials (`defaults.md` section 2) where the
   customer expects them. A bold page that is harder to read or to act on is sent back.
-- **When it cannot run** (no network, its launcher is refused), carry out the direction
-  from `art-direction.md` and say so in the hand-over.
+- **When it cannot run** (no network, its launcher is refused), the next tool in the
+  `conductor.md` table does the part; with none, carry it out from `art-direction.md`
+  and say so in the hand-over.
 
 ## Inspiration and raw material
 

@@ -1,10 +1,12 @@
-# Art direction: the look is this skill's
+# Art direction: what to ask of the look, and how to judge it
 
-A product people love looks like it belongs to its customers and to nothing else. This
-file is how Pomeranian gets there: one idea that makes a world, three directions before
-committing, recipes that are already art-directed, type, colour, composition, images,
-motion and sound for that world, and a loop that keeps refining until the result could
-not be mistaken for a template.
+A product people love looks like it belongs to its customers and to nothing else. The
+design tools make that look (`conductor.md`). This file is what Pomeranian asks of their
+work and how it judges it. It covers the bar, the world sentence the tools are briefed
+with, what a direction must contain, type, colour, composition, images and motion for
+that world, and a loop that refines until the result could not be mistaken for a template.
+Its recipes (section 4) are the fallback for a part no tool can make, and a vocabulary
+for judging what the tools return.
 
 The customer and the job (`customer.md`, `defaults.md` section 2) decide what the screen
 does. This file decides how it looks and feels. Neither gives way to the other: the
@@ -62,8 +64,10 @@ decision, already built.
 
 ## 3. Three directions, then one
 
-The first idea is the category default. So before building, deal three directions from
-**three different recipes** in section 4, each written in a short paragraph:
+The first idea is the category default. So before building, get two or three directions
+from different tools (`conductor.md` section 4: Impeccable's world step, Taste's draw, a
+reference). Only when no tool can run, deal them from **three different recipes** in
+section 4. Each direction, whichever made it, must say:
 
 - the world sentence and the device;
 - the type pair, with sizes for the hero figure and the text;
@@ -75,15 +79,16 @@ The first idea is the category default. So before building, deal three direction
 
 Hold each against the customer card and the register (a tool is quieter than a landing
 page). Keep the one that is most this product's own **and** keeps the answer first. Write
-why in the brief, and list the other two in the hand-over as alternatives the owner can
-pick. When the owner asked to explore, build the hero of all three as working pages on
+why in the brief, and list the others in the hand-over as alternatives the owner can
+pick. When the owner asked to explore, build the hero of each as a working page on
 one address with a switch (`run.md` stage 1).
 
 This takes minutes. It is never the step a budget saves.
 
-## 4. Recipes
+## 4. Recipes (the fallback)
 
-Each recipe is already art-directed. Take one as the start of a direction, then make it
+Used only for a part no tool can make, and as words for judging a tool's direction
+("this is precision dark: the category's own look"). Each recipe is already art-directed. Take one as the start of a direction, then make it
 this product's own: the world replaces the examples, and the palette comes from the
 product's feeling. The faces and colours named are examples, not the answer: used as
 written every time, they become the next template. Each direction swaps at least the
@@ -253,6 +258,7 @@ it with the Web Audio API or use licensed files.
 | Stock photos and blob illustrations | The world drawn, the subject photographed, or the product shown |
 | The same screen in a different colour | A different recipe, or a different device |
 | Motion everywhere, or none | The signatures with character, components plain, nothing else (`motion.md` section 1) |
+| Bold everywhere, many type sizes, letter-spaced capitals, pills, side-striped cards | Pull back: regular weight, three sizes a view, plain labels (`craft-and-delight.md` section 4) |
 
 `web-pages.md` section 7 has the longer list. `scripts/measure.mjs` catches the measurable tells: a typeface named but never served, a
 public page set in a system face (`--page`), the violet gradient, controls in too many
@@ -260,17 +266,20 @@ hues. The rest is the look loop.
 
 ## 11. The look loop
 
-After the build passes the measuring script:
+Run by a judge who did not build it (`conductor.md` section 5), after the build passes
+the measuring script:
 1. **Render** at the sizes it is used at: a phone (390 × 844), a desktop (1440 × 900),
    and for an app the width people work at (1280). The pictures come from `--shots`.
 2. **Put it beside the bar:** the best product in its category, captured the same way
    (`designlang` for a website's tokens, a screenshot for its composition, store listing
    pictures for a phone app).
 3. **Ask five questions:** could this be another product with the logo covered? Is the
-   world in the first screen? Is the answer the hero (the figure on a see or analyse
-   screen, the work on a work-in screen)? Would the drawing pass as a designer's? What
-   would the best designer in this category change first?
-4. **Refine** the answers, then look again. At most two rounds; a third means the
-   direction was wrong, so take the next of the three.
+   world in the first screen, at the volume the register allows? Is the answer the hero
+   (the figure on a see or analyse screen, the work on a work-in screen)? Would the
+   drawing pass as a designer's? What would the best designer in this category change
+   first? Then score it out of ten against the bar.
+4. **Refine** through the tool that made the part (Impeccable polish, a Taste redraw of
+   one slot, the motion skill), then look again. Under 8, another round. At most two
+   rounds; a third means the direction was wrong, so take the next one.
 
 The reviewer's verdict (`run.md` stage 5b) treats "could be a template" as a blocker.

@@ -1,8 +1,8 @@
 # Pomeranian
 
-Pomeranian is an art director and product designer for your coding agent. It gives every product a world of its own: a savings app becomes a jar filling up, a running app a track, a developer tool a wall of tiles and a terminal line. It explores three directions before committing, then builds apps, websites and dashboards, for phone and desktop, that look designed rather than templated.
+Pomeranian is an art director and product designer for your coding agent, with the best design tools as its studio. Taste, Impeccable, Emil Kowalski's motion skills, GSAP, shadcn and the rest each make one part of the art better than anything else. What none of them knows is your product: who the customer is, what they came to do, what the first screen must answer, which feature goes where. Pomeranian works that out, briefs each tool with it, runs them as a fleet of agents, and judges what comes back against the best products in your category.
 
-Under the art sits the UX good product teams practise: the answer the customer came for is on the first screen, the choices are few, and every state is designed. It checks the result in a real browser, has someone who didn't build it decide whether it ships, and hands you the finished front end.
+The result is apps, websites and dashboards, for phone and desktop, that look like your product and nothing else, and work like the products people love: the answer on the first screen, few choices, every state designed, delight where the customer earned it. It checks everything in a real browser, has judges who didn't build it decide whether it ships, and hands you the finished front end.
 
 Use it on its own, or plug it into a software factory as the agent that owns the front end: one line in, a ship verdict out.
 
@@ -20,7 +20,7 @@ cd pomeranian/skills/pomeranian && npm install
 
 Then put `skills/pomeranian` where your coding agent looks for skills, for example `~/.claude/skills/` for Claude Code or `~/.codex/skills/` for Codex. An agent that doesn't read `SKILL.md` skills can be told to read `skills/pomeranian/SKILL.md` before any front-end work.
 
-To run it as its own agent, use `agents/pomeranian.md`: copy it to `~/.claude/agents/` in Claude Code, or give its text to your orchestrator as the front-end agent's instructions.
+To run it as its own agent, use `agents/pomeranian.md`: copy it to `~/.claude/agents/` in Claude Code, or give its text to your orchestrator as the front-end agent's instructions. For the fleet, copy the other three agents too (`pomeranian-direction`, `pomeranian-builder`, `pomeranian-judge`); the session running the skill starts them.
 
 Needs Node 20 or later and Chrome. No account. It fetches a library or a skill only when a build needs it, and never connects a service, adds a hook or uses a paid account without you.
 
@@ -54,9 +54,11 @@ The calling agent decides whether to ask its human. Ask for `quick` on a prototy
 
 These are the ideas Pomeranian builds on. Each one comes from a team whose product people love, and each one is judged or measured on every app it builds.
 
-- **A world, not a theme.** One idea per product, found in the customer's life: the object in their hands, the place, the craft of their field. The idea carries the answer: the jar's level is the money left until Sunday.
-- **Three directions, then one.** The first idea is everyone's idea. It deals three directions from different recipes (precision dark, geometric bold, editorial, object as figure, illustrated world and more), each with its type, palette, hero and motion, and keeps the one most your product's own.
-- **Craft you can see.** A typeface chosen for the product and served with it, display type set tight, the key figure designed with its unit, one ground, one ink, one accent, and four signature motions: the entrance, the value arriving, the moment it's done, the press.
+- **The best tool for every part, briefed with the context it lacks.** A tool told "make it beautiful" falls back on its defaults. Told who the customer is, what the screen must answer, what leads and what follows, and the one sentence of the product's world, it makes something only your product could have.
+- **A world, not a theme.** One idea per product, found in the customer's life: the object in their hands, the place, the craft of their field. The idea carries the answer: the jar's level is the money left until Sunday. On a screen people work in all day, the world stays quiet: the type, the key figure, one mark.
+- **Directions from different hands, then one.** The first idea is everyone's idea, and the category's own look is ruled out before anything is drawn. Two or three tools deal a direction each, and Pomeranian keeps the one that carries the world and the answer.
+- **Delight planned, not sprinkled.** From what the customer needs done and how they want to feel: mostly friction removed and needs anticipated, a few moments that do both, and a celebration only for something earned. Each is checked for being welcome in every situation, including a bad day.
+- **Craft in the small things.** Menus that forgive a pointer moving diagonally, inputs that accept "next fri", edits that save themselves, a key for every frequent action, the whole journey walked with real data before it ships.
 
 - **Start from the customer, not the screen.** Who arrives, from where, wanting what, and what could stop them. An occasional customer wants one press and reassurance. Someone working under pressure wants the next task and the facts behind it. Someone managing money wants totals that add up. The answer sets what comes first, how dense the screen is, and how it feels.
 - **The answer first, in their words.** The first screen shows what they came for: "You owe €78", "Your order arrives 9:46", "£2,775 still to come in". When it needs their input, it starts from a sensible guess and updates as they change it. Nobody fills in a form to earn an answer.
@@ -64,7 +66,7 @@ These are the ideas Pomeranian builds on. Each one comes from a team whose produ
 - **Fewer choices, not less information.** One recommended action, with the facts that make it trustworthy beside it. At most three options in view. Each fact once per screen. Everything else is one press away.
 - **Detail that earns trust.** Motion where it proves something happened (the money arriving), keeps their work safe (a draft kept, an undo), answers a press at once, or marks a moment they earned. Everything else stays still.
 - **Brand before screens.** It builds in your design system and still gives the product a world inside it. With none, the chosen direction becomes a small identity first: a name and mark, the type pair, the world's palette, and the device only your product has.
-- **Only ship what you'd ship.** Nothing broken, the answer on the first screen, one clear action, nothing that looks generated. If it could be mistaken for a template, it isn't done.
+- **Only ship what you'd ship.** Nothing broken, the answer on the first screen, one clear action, nothing that looks generated. A judge who didn't build it scores it against the best in its category; under 8 out of 10, it goes back.
 
 ## What your customers get
 
@@ -79,14 +81,18 @@ These are the ideas Pomeranian builds on. Each one comes from a team whose produ
 You see the finished front end. Behind it, on every build:
 
 1. **The customer card.** It infers who the customer is, their moment, the progress they want, what worries them, and the habit to beat. It writes the card down and never asks you for it.
-2. **The world and three directions.** One sentence for the world, three directions from different recipes, one kept and the other two offered to you. Then two or three layouts, keeping the one with the fewest presses to the outcome.
-3. **Built with the best instruments.** It sets the direction and builds it, reaching for the best tool for each part, and fetching it if it's missing: [Impeccable](https://github.com/pbakaus/impeccable) and [Taste](https://github.com/Leonxlnx/taste-skill) for composition and critique, [Emil Kowalski's skills](https://github.com/emilkowalski/skills), [Motion](https://motion.dev) and [GSAP](https://github.com/greensock/gsap-skills) for motion, shadcn/ui and React Bits for components, hairline for line drawings, Thiings for 3D objects (check its licence), stageshow to show the product.
-4. **Measured in a browser.** It walks the whole journey at desktop and phone width, checks every state once it has settled, and counts the presses and seconds to the outcome. On a redesign, it checks that no figure or test hook was lost, and flags any missing label for a look.
-5. **The look loop.** The pictures go beside the best product in your category. Could it be another product with the logo covered? Then it isn't done: it refines, at most twice, or takes the next direction.
-6. **One fresh reviewer.** A reviewer that didn't build it walks it as the customer, logs every moment of friction, and says ship, or not yet with at most three blockers. Its blockers are fixed before hand-over, and any fix not re-reviewed is marked. The verdict says what it did not cover. Anything you catch that the reviewer missed becomes a check the next reviewer makes.
+2. **The context pack.** The customer's motivators, the job, what each screen must answer, the order of features, every state, where AI helps, how loud the world may be, the world in one sentence, the bar, and the delight plan. Two or three layouts are sketched, and the one with the fewest presses to the outcome is kept.
+3. **Directions from the best tools.** Agents in parallel brief [Impeccable](https://github.com/pbakaus/impeccable) and [Taste](https://github.com/Leonxlnx/taste-skill) from the pack, each in its own format. Each deals a direction. Pomeranian keeps one and offers you the others.
+4. **Built by the tool that does each part best.** A builder agent builds the chosen direction, keeping the pack's feature order. Components come from shadcn/ui and React Bits, restyled. Motion comes from [Emil Kowalski's skills](https://github.com/emilkowalski/skills), [Motion](https://motion.dev) and [GSAP](https://github.com/greensock/gsap-skills). Polish comes from Impeccable. Line drawings come from hairline, 3D objects from Thiings (check its licence), and product demos from stageshow. Any tool that's missing is fetched.
+5. **Measured in a browser.** It walks the whole journey at desktop and phone width, checks every state once it has settled, and counts the presses and seconds to the outcome. On a redesign, it checks that no figure or test hook was lost, and flags any missing label for a look.
+6. **Fresh judges.** Two judges who didn't build it work in parallel.
+   - One walks it as the customer, logs every moment of friction, and says ship, or not yet with at most three blockers.
+   - One runs the tools' own critics, puts the pictures beside the best products in your category, and scores it out of ten.
+
+   Under 8, or with a blocker, it goes back through the tool that made the part. After two rounds, the next direction is tried. Anything you catch that the judges missed becomes a check the next judge makes.
 7. **Handed over with what to watch.** You get the moment that shows a customer got value, the event to record, and a 15-minute test with three real customers.
 
-Time and tokens are part of the product. It reads only what the job needs, looks at screenshots where they decide something, waits on a slow screen once rather than for every picture, and runs one review pass. Ask for more pictures than the job needs and it tells you the cost and does the smaller set first.
+Time and tokens are part of the product. The fleet works in parallel where it can. Each agent reads only what its job needs. It looks at screenshots where they decide something and waits on a slow screen once rather than for every picture. Ask for more pictures than the job needs and it tells you the cost and does the smaller set first.
 
 <details>
 <summary>Under the hood</summary>
@@ -95,17 +101,19 @@ Time and tokens are part of the product. It reads only what the job needs, looks
 
 | Part | What it holds |
 |------|---------------|
-| [Art direction](skills/pomeranian/references/art-direction.md) | The bar, the world, three directions, nine recipes, type, colour, composition, images, signature motion and sound, template tells, the look loop |
+| [The conductor](skills/pomeranian/references/conductor.md) | The context pack, which tool makes which part, how each tool is briefed, the fleet, judging |
+| [Craft and delight](skills/pomeranian/references/craft-and-delight.md) | Motivators, the delight plan, micro-interactions, what reads as AI-made |
+| [Art direction](skills/pomeranian/references/art-direction.md) | The bar, the world, what a direction must hold, type, colour, composition, images, template tells, the look loop |
 | [Customer first](skills/pomeranian/references/customer.md) | Who it's for, the one press, trust moments, friction placed by consequence, words true at that moment |
 | [Product UI](skills/pomeranian/references/outcome-first-rules.md) and [public pages](skills/pomeranian/references/web-pages.md) | Answer first, figures, charts, menus, opinion, delight; landing, pricing, sign-up, first run |
 | [Defaults](skills/pomeranian/references/defaults.md) | What each kind of page must have, tokens, scales, the states every component ships with |
 | [Laws](skills/pomeranian/references/laws.md) | Doherty, Fitts, Hick, Von Restorff, Gestalt, Tesler and Peak-End as thresholds a browser can check |
 | [Motion](skills/pomeranian/references/motion.md) | Where it must move, values, curves, reduced motion |
-| [Toolbox](skills/pomeranian/references/toolbox.md) | The instruments and how to fetch them, inspiration and raw material, brand before screens |
+| [Toolbox](skills/pomeranian/references/toolbox.md) | The tools that make the art and how to fetch them, inspiration and raw material, brand before screens |
 | [From a reference](skills/pomeranian/references/from-a-reference.md) | What the reference makes easy, captured and built in your brand |
 | [Reviewer briefs](skills/pomeranian/assets/reviewer-briefs.md) | The customer walk, the ship verdict, journeys, craft, hostile content |
 | [Measuring script](skills/pomeranian/references/verify.md) | Contrast, targets, overlap, cut-off text, type off your scale, layout shift, focus, template tells (an unserved typeface, a system face on a public page, the violet gradient, too many accent hues), at every state of a journey; settled screenshots; what a redesign lost |
-| [The agent](agents/pomeranian.md) | One line in, a verdict and the owner's open decisions out |
+| [The agents](agents/) | The conductor, plus the direction, builder and judge agents of the fleet |
 
 The script on a page that is fine until you press its button:
 
@@ -122,11 +130,11 @@ FAIL text contrast under WCAG AA (1)
 
 ## Why not just ask the agent
 
-Ask for "clean, modern and delightful" and you get the average of every app the model has seen: the same rounded cards, the same soft gradient, a form where the answer should be, ten options where one would do, motion everywhere or nowhere, a look nobody chose. Put ten of them side by side and they are one product. What makes a product good is a set of decisions nobody writes down. What comes first for this customer. What the product decides for them. Which moments need proof that something happened. When to stop adding. Nor does anyone write down what makes a product look like itself: its world, the device that carries its answer, its type and its motion. Pomeranian makes those decisions, writes them down, and checks them in a browser instead of trusting the code.
+Ask for "clean, modern and delightful" and you get the average of every app the model has seen: the same rounded cards, the same soft gradient, a form where the answer should be, ten options where one would do, motion everywhere or nowhere, a look nobody chose. Put ten of them side by side and they are one product. What makes a product good is a set of decisions nobody writes down. What comes first for this customer. What the product decides for them. Which moments need proof that something happened. When to stop adding. The best design tools fix the look, but only for the context they are given. Pomeranian makes those decisions, gives them to the tools that make the art, and checks the result in a browser instead of trusting the code.
 
 ## What's shown so far
 
-- **Judged blind against the same agent without it.** Working apps were built from one-line requests: a job board, a support inbox, a monthly money view, booking, ordering, shared expenses. Pomeranian was picked most often where people work in the product. With brand before screens, it won both consumer apps in the last round (one judge, before the 1.9 art direction).
+- **Judged blind against the same agent without it.** Working apps were built from one-line requests: a job board, a support inbox, a monthly money view, booking, ordering, shared expenses. Pomeranian was picked most often where people work in the product. Against the strongest design skill working alone, it won both consumer phone apps on simplicity and identity, and lost a landing page and a work-in dashboard on the art. That is why the art now comes from the tools.
 - **The answer comes first.** Asked for a page where an operator can see and book the next free slot, it opened on the answer: what, where, in how long, with one button to book it.
 - **Correct without being asked.** Its reviewer finds the bugs a customer would hit before you see the app: a job sent twice, a total that left out the tip, an address dropped at checkout.
 - **The checker is proven.** It catches all 30 defects planted in its test page and stays quiet on a clean one.

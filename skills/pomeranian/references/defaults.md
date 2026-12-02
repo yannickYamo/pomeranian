@@ -149,8 +149,9 @@ not finished.
 2. A reference the owner names (a link, a mockup, a named style): `from-a-reference.md`.
    One finished reference is followed more faithfully than a pile of inspirations. The
    brand file in 1 still wins on colour, typeface and voice.
-3. No brand and no reference: this skill's own art direction (`art-direction.md`): the
-   world, three directions from the recipes, one kept. It is written into `DESIGN.md`,
+3. No brand and no reference: directions dealt by the design tools from the context
+   pack (`conductor.md`), one kept by this skill; the recipes in `art-direction.md`
+   only when no tool can run. It is written into `DESIGN.md`,
    which is the brand from then on. The owner rules when there.
 
 The register still holds: a tool keeps its world quiet (a chosen face set for density,

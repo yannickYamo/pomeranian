@@ -7,6 +7,7 @@ marked "assumed"; a line that does not apply to this task is left out. The build
 - **Customer:** <who; what they already use>
 - **The moment:** <where they come from, device, time they have>
 - **Progress:** <what they want to do and feel after, in their words; the bad moment it must not repeat>
+- **Motivators:** <functional | how they want to feel | how they want others to see them; or what frustrates them today>
 - **Kind and feeling:** <occasional consumer | group | operator under pressure | owner of money or property>; <the feeling of the moment>
 - **Trust moments:** <proof, safety and peak moments, each one line>
 - **Worry and habit:** <what makes them hesitate; what they do today instead>
@@ -15,9 +16,14 @@ marked "assumed"; a line that does not apply to this task is left out. The build
 - **Outcome:** <one sentence: what they leave with>
 - **Outcome words:** <the one vocabulary; the owner's ruling where the product gives a verdict>
 - **Budget:** <presses and seconds from a cold start to the outcome>
+- **Feature order:** <per screen: what leads, what follows, what is folded away>
+- **Register:** <worked in all day (quiet) | visited (the world may own the screen) | public page (the world is the argument)>
 - **World:** <This product is [a world], and its answer is drawn as [the device]>
-- **Direction:** <the recipe and the one taken, with type pair, palette, hero and motion signature; the two not taken, one line each>
-- **The bar:** <the best product in this category, to put the pictures beside>
+- **Category's own look:** <the look every product here already has, kept out of the directions>
+- **Direction:** <the tool that dealt it and the one taken, with type pair, palette, hero and motion signature; the others not taken, one line each>
+- **The bar:** <two or three products in this category, to put the pictures beside>
+- **Delight plan:** <the low, deep and surface moments, one line each; which move>
+- **Tools:** <which tool made which part (directions, system, components, motion, polish, critique)>
 - **Shape:** <the two or three sketched, the one taken and why>
 - **The one primary action:** <on the first screen>
 - **Must feel like:** <two or three words>

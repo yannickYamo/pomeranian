@@ -225,6 +225,8 @@ A tool used every day carries a point of view, and the interface is where it is 
   a need anticipated, an expectation exceeded. Most of it is functional; decoration is
   the smallest share. A surprise carries something familiar inside it, and works for
   everyone it reaches. [Nesrine Changuel]
+- The full method (motivators, the delight plan and its shares, the checks before a
+  surprise ships) is `craft-and-delight.md`.
 
 ## 15. What the rules cannot carry
 - The picture has to be the domain's own drawing.

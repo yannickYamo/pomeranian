@@ -8,15 +8,16 @@ of it a small change needs.
 1. Read the project's `CLAUDE.md`, `DESIGN.md`, `PRODUCT.md`, and its tokens.
 2. Name the job and the surface (`defaults.md` section 2). That picks the first screen
    and the rules.
-3. Write the brief from `assets/BRIEF.md`: user, job, outcome in one sentence, time
-   budget, what the page must not feel like, the assumptions; a line that does not
-   apply to this task is left out. Write it
+3. Write the brief from `assets/BRIEF.md` and the context pack (`conductor.md`
+   section 1): user, motivators, job, outcome in one sentence, feature order, states,
+   register, world, the category's own look, the bar, the delight plan, the
+   assumptions; a line that does not apply to this task is left out. Write it
    to a file the reviewers can be given (the project's docs if it keeps such files,
    otherwise a scratch file).
 4. Ask only what `defaults.md` section 1 lists, once, with a suggested answer each. Go
    on with the suggestions if no answer comes.
 
-Leaves: a brief the builder and every reviewer will be given.
+Leaves: a brief and a context pack every agent and tool brief is cut from.
 
 ## Stage 1. World, directions, shape
 - **Shape**, for a new screen or page: two or three in a few lines each, written in the
@@ -26,9 +27,11 @@ Leaves: a brief the builder and every reviewer will be given.
   fastest, with one line on why. Minutes, not a design round. The owner sees the shapes
   only if they asked to explore.
 - **Look**, when it is not set: a reference (`from-a-reference.md`, which then replaces
-  the rest of this stage); otherwise the world and three directions
-  (`art-direction.md` sections 2 to 4), one kept with a line on why, the other two kept
-  for the hand-over. Inside a brand, the world still comes from section 2.
+  the rest of this stage); otherwise direction agents in parallel, one per tool
+  (`conductor.md` section 4: Impeccable's world step, Taste's draw), each fed from the
+  pack. The conductor keeps one with a line on why and keeps the others for the
+  hand-over. Inside a brand, the tools work within it and the world still comes from
+  the pack.
 - When the owner asked to explore, or gave only a feeling: several rough variants as
   working pages, then perfect only the chosen one. With `impeccable live` installed, variants of one element are tried in the browser with
   it. Whole-page variants are shown on one address with a switch
@@ -39,10 +42,12 @@ Leaves: the world sentence, the chosen direction, the chosen shape and the token
 No component is built before they exist.
 
 ## Stage 2. Build
-- In the order of `defaults.md` section 9: the whole journey plain first, then section
-  by section.
-- Load one specialist skill for the job in hand (`toolbox.md`). Components from the
-  library; states built with the component; motion last.
+- A builder agent, given the pack and the chosen direction's sheet (`conductor.md`
+  section 4). In the order of `defaults.md` section 9: the whole journey plain first,
+  then section by section, in the direction's system.
+- The tools from the `conductor.md` table for each part: components from the project or
+  shadcn restyled to the system; states built with the component; motion last, from the
+  delight plan, with the motion tools.
 - Real content from the first minute: real names, real lengths, the real figures. A
   layout proven on placeholder text is not proven.
 
@@ -71,10 +76,13 @@ not for longer). If it still fails, the hand-over lists it under "not verified".
 never counted as a pass, and never judged from a half-loaded picture.
 
 ## Stage 3b. The look loop
-On a new screen, page or product, once the measuring run passes: the pictures from
-`--shots` beside the bar named in the brief, the five questions of
-`art-direction.md` section 11, refined at most twice. A third round means the direction
-was wrong: take the next of the three. Skipped only for a one-line fix and a layout pass.
+On a new screen, page or product, once the measuring run passes: a judge who did not
+build it runs the tools' critics (Impeccable critique and detect, Taste's inspector),
+puts the pictures from `--shots` beside the bar, asks the five questions of
+`art-direction.md` section 11 and the craft checks of `craft-and-delight.md` section 3,
+and scores it out of ten. Under 8, refined through the tool that made the part, at most
+twice. A third round means the direction was wrong: take the next one. Skipped only for
+a one-line fix and a layout pass.
 
 ## Stage 4. Review by those who did not build it
 The builder never grades its own work. Start fresh reviewers, each given the address of
@@ -97,12 +105,16 @@ A skill in the last column that is not installed is never a blocker: the lens's 
 in `assets/reviewer-briefs.md`, with the playwright tools, does the same review.
 
 Each reviewer reports: confirmed twice, seen once, not covered. A model judging a
-screenshot favours a full first screen and a familiar layout, so taste is not ruled by
-a reviewer. The hand-over says so and leaves it to the owner, without waiting for them.
+screenshot favours a full first screen and a familiar layout, so the art judge scores
+against the named bar products, never against what is familiar. Its score sends work
+back; the owner still has the last word on taste, and the hand-over offers the
+directions not taken.
 
-When no reviewer can be started, the builder reviews its own screenshots at both widths
-with the craft brief, walks the journeys brief itself, and the hand-over says
-"self-reviewed". Weaker than a fresh eye, far better than none.
+In most harnesses only the session running this skill can start agents; an agent it
+started cannot start its own. So the conductor starts the reviewers, never the builder. When no reviewer can
+be started at all, the builder reviews its own screenshots at both widths with the craft
+brief, runs every installed tool critic mechanically, walks the journeys brief itself,
+and the hand-over says "self-reviewed". Weaker than a fresh eye, far better than none.
 
 ## Stage 5. Fix
 - Reproduce the finding first.
@@ -113,8 +125,8 @@ with the craft brief, walks the journeys brief itself, and the hand-over says
 - Measure again. Review again only what changed.
 
 ## Stage 5b. The ship verdict
-For a screen or a product, the ship verdict is given by the same fresh reviewer, in the
-same pass as the customer walk and craft (`assets/reviewer-briefs.md`). It comes with a
+For a screen or a product, the ship verdict is given by the judge on the customer walk,
+in the same pass, with the art judge's findings beside it (`assets/reviewer-briefs.md`). It comes with a
 friction log (each moment that needs a fix or blocks, one line each, and the nice
 touches in a sentence) and with what the reviewer did not cover. A reviewer's "ship" is a strong first opinion, not the
 owner's: the hand-over says what it rests on. Every critical
@@ -158,17 +170,18 @@ browser, covered by tests only, reviewed by whom), what was not, and the finding
 | A one-line fix (a colour, a label, a spacing) | `quick` | Fix, measure the page |
 | A prototype | `quick` | 0 to 3; the builder gives the verdict from its own pictures and says so |
 | One component or one state | `quick` | 0 in a sentence, 2, 3, and the hostile-content lens |
-| A layout pass on an existing screen (spacing, order, overlap; nothing new) | `layout` | 0 in a few lines with the inventory before the first change, 2, 3 at the product's main width (pictures) and the second width as loaded, compared with the inventory on the same data every round, one reviewer (craft and the ship verdict together) on the settled pictures, 5, 6. Aim: about 15 minutes |
-| A new screen or a redesign of one | `standard` | 0, 1, 2, 3, 3b, one reviewer (customer walk, journeys, craft and the ship verdict in one pass), 5, 6 |
-| A new page, product or public site | `standard` | 0 to 3b, one reviewer (customer walk, craft and the ship verdict in one pass), 5, a short second look only at critical fixes, 6 |
+| A layout pass on an existing screen (spacing, order, overlap; nothing new) | `layout` | 0 in a few lines with the inventory before the first change, 2, 3 at the product's main width (pictures) and the second width as loaded, compared with the inventory on the same data every round, one reviewer (craft and the ship verdict together) on the settled pictures, 5, 6; no fleet. Aim: about 15 minutes |
+| A new screen or a redesign of one | `standard` | 0 to 3b with the fleet, two judges (the customer walk with the ship verdict; the art against the bar), 5, 6 |
+| A new page, product or public site | `standard` | 0 to 3b with the fleet, two judges as above, 5, a short second look only at critical fixes, 6 |
 | A release the owner names as one | `thorough` | All of it: every lens, and a second look at every fix |
 
 ## The budget
 
-Time and tokens are part of the product. Before 1.9, a new screen or app took about 20
-minutes and about twice the tokens of a plain build; the look steps add to that, each
-boxed:
-- **The world and three directions:** about 5 minutes, written, not built.
+Time and tokens are part of the product. The fleet runs in parallel where it can, so it
+costs more tokens than one agent; its time has not been measured yet. Each step is boxed:
+- **The context pack:** about 5 minutes.
+- **Directions:** two or three agents in parallel, about 5 to 10 minutes, written and
+  dealt, not built.
 - **The identity** (with no brand): about 5 minutes.
 - **The look loop:** at most two rounds of about 5 minutes.
 - **Read** this file's steps and only the references they name for this job; never all.
@@ -187,7 +200,8 @@ boxed:
   wait.
 - **Measure** one width while building; the full walk (the brief's widths, dark only
   when the page ships a dark theme) before the review and after the fixes.
-- **The look is never the step saved.** The world, three directions and the look loop
-  run on every new screen or page. Three directions are three paragraphs, not three
-  builds; the loop is at most two rounds.
-- **One reviewer**, as above. Say in the hand-over what was skipped and why.
+- **The look is never the step saved.** The context pack, the directions and the look
+  loop run on every new screen or page. Directions are dealt and written, not built;
+  the loop is at most two rounds.
+- **Two judges** on a standard run, one on a quick or layout pass. The fleet's bounds are
+  in `conductor.md` section 4. Say in the hand-over what was skipped and why.

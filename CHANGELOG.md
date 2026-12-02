@@ -1,12 +1,24 @@
 # Changelog
 
-## 1.9.0
+## 2.0.0
 
-- Pomeranian owns the look. It is an art director as well as a product designer: the world, the direction, type, colour, composition, images and motion are its decisions, on top of the UX floor that stays as it was.
-- A new reference, `art-direction.md`: the bar, the world in one sentence, three directions before one, nine recipes (precision dark, geometric bold, editorial, object as figure, illustrated world, cultural artefact, instrument, ledger, soft tactile), type, colour, composition for phone and desktop, images, four signature motions and optional sound, the template tells with their fixes, and the look loop beside the best product in the category.
-- The other design skills and libraries are its instruments: it picks the one that does a part best and fetches it when it is missing. Hooks, service connections and paid accounts still need the owner.
-- The brief carries the world, the direction and the bar; the reviewers judge the art direction first; the hand-over offers the two directions not taken.
-- The measuring script catches template tells: a typeface named but not served, a public page set in a system face, the violet gradient, controls in more than two accent hues. `--page` marks a public page, where a display type scale and a slow entrance are a choice.
+- **Pomeranian conducts; the best tools make the art.** It owns the result, the look included, by giving the design tools the context only it has, never by competing with them. Taste, Impeccable, Emil Kowalski's skills, GSAP, Motion, shadcn, React Bits and the rest are used whenever installed, and fetched when missing. Its own recipes are kept as the fallback for a part no tool can make.
+- **New: `conductor.md`.**
+  - The context pack: customer, motivators, job, the first screen's answer, feature order, states, AI in the product, register, the world in one sentence, the category's own look to avoid, the bar, the delight plan.
+  - Which tool owns which part.
+  - How each tool is briefed in its own format: Impeccable's `PRODUCT.md`; Taste's `--brief`, `--sector` and `--kind`; a moment list for the motion skills.
+  - The fleet of agents, and judging.
+- **New agents** `pomeranian-direction`, `pomeranian-builder` and `pomeranian-judge`. Two or three directions are dealt in parallel by different tools. The builder keeps the pack's placement. Two fresh judges score against the bar, and anything under 8 out of 10 goes back.
+- **New: `craft-and-delight.md`.**
+  - Motivators and a delight plan in three kinds (low, deep, surface), with their shares.
+  - Checks that a delight is welcome in every situation.
+  - Micro-interactions: forgiving pointers and inputs, saving without asking, keys, speed as a feeling.
+  - Type tested on the real screens.
+  - The whole journey walked before shipping.
+  - What reads as AI-made.
+- **`art-direction.md`** says what a direction must hold and how to judge one: the bar, the world, type, colour, composition, images, signature motion, template tells, the look loop. The register sets how loud the world is: quiet on a screen people work in all day.
+- **The brief** carries the motivators, the feature order, the register, the category's own look, the delight plan and which tool made which part.
+- **The measuring script** catches template tells: a typeface named but not served, a public page set in a system face, the violet gradient, controls in more than two accent hues. `--page` marks a public page.
 
 ## 1.8.0
 

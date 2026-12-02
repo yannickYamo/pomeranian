@@ -28,7 +28,7 @@ A coding agent was given this skill and one task: redesign a live monitoring das
 
 ## The measuring script
 
-`npm test` runs the self-test: a broken page must trip 30 named lines, the script must exit 1 on it and 2 on a bad flag, the scale, empty-page and stepped-state checks must fire, and a clean page with a scrolling pane under a sticky bar must raise nothing. A page that answers late must be waited out, fail when it never answers or never gets ready, and pass a declared loading state; a live indicator that never clears must fail once, not at every state; and a redesign that dropped one figure, one status word and one test hook must have those three named, with a moved unit, a hidden label and a moved clock flagged for a look and nothing else raised. A generic public page must show its template tells (an unserved typeface, a system face, the violet gradient, too many accent hues), and a crafted one that serves its own face must raise nothing as a public page. Each check added in 1.8 and 1.9 was broken on purpose once to see the self-test fail.
+`npm test` runs the self-test: a broken page must trip 30 named lines, the script must exit 1 on it and 2 on a bad flag, the scale, empty-page and stepped-state checks must fire, and a clean page with a scrolling pane under a sticky bar must raise nothing. A page that answers late must be waited out, fail when it never answers or never gets ready, and pass a declared loading state; a live indicator that never clears must fail once, not at every state; and a redesign that dropped one figure, one status word and one test hook must have those three named, with a moved unit, a hidden label and a moved clock flagged for a look and nothing else raised. A generic public page must show its template tells (an unserved typeface, a system face, the violet gradient, too many accent hues), and a crafted one that serves its own face must raise nothing as a public page. Each check added in 1.8 and 2.0 was broken on purpose once to see the self-test fail.
 
 ## Blind, side by side
 
@@ -39,6 +39,8 @@ One person judged, blind, pairs of working apps built from the same one-line req
 | Six single pages (landing, settings, dashboard, phone checkout, pricing from a reference, a calculator) | 5 of 6 | not asked |
 | Products worked in (a job board, a support inbox, a monthly money view, settings, a dashboard) | most | most |
 | Consumer apps (ordering, booking, sharing costs) | fewer than half at first; 2 of 2 with brand before screens and the category's conventions first | close to even at first; 2 of 2 against 1 of 2 |
+
+Against the strongest design skill working alone (Taste), with Pomeranian making the art itself, the same judge picked Pomeranian on both consumer phone apps (a grocery budget and plant watering, for simplicity and identity) and Taste on a developer tool's landing page and a shop's order desk. Pomeranian's own art was generic on the landing page and too loud on the work-in screen. That result is why 2.0 drives the tools for the art instead of competing with them, keeps the world quiet on screens people work in, and rules out the category's own look.
 
 It wins most clearly where the customer works in the product or looks after money or property. Consumer apps, where the category has a strong look, were its weakest until it started from the category's conventions and its own brand. One person judged, so one person's taste is a limit of this test.
 
