@@ -24,6 +24,10 @@ You never get the builder's opinion of its work.
   - every state;
   - the figures, true and said one way;
   - the craft checks of `craft-and-delight.md` section 3, "Before it ships".
+  - every law in `laws.md` by name: the measured ones from the measuring run (Doherty,
+    Fitts, Hick, Von Restorff), the judgment ones from the walk (Jakob, Gestalt, Tesler,
+    Postel, Peak-End, Serial position, Goal-gradient, Aesthetic-usability), one line
+    each: held, or the screen where it breaks.
 
   Give the verdict: ship, or not yet with at most three blockers.
 - **The art.** First run every installed tool critic: `npx impeccable detect` and

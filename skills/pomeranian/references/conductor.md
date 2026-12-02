@@ -72,6 +72,7 @@ the part.
 | A reference the owner gave | `from-a-reference.md` (designlang, captures) | | |
 | Components | the project's own; else shadcn (`npx shadcn@latest add`), restyled to the system | React Bits for one show-stopper piece | plain HTML in the system |
 | Signature motion | Emil Kowalski's skills (`animate`, `choreograph`, `gestures`), GSAP for timelines and scroll | Motion (`motion` package), anime.js | `motion.md` values by hand |
+| The signature effect: the one show-stopper (a dithered picture, a shader ground, a text effect, a cursor or scroll scene, a 3D object) | React Bits in a React project; in any other stack the same effect ported to plain code with GSAP, Motion's `animate`, anime.js or a small WebGL library (OGL, Paper Shaders) | `effects-and-trends.md` recipes | none: a page with no fitting effect ships without one |
 | Component motion | `transitions-dev`, then `transitions-polish` | `motion.md` section 2 | |
 | Drawn devices, illustration | the direction's own picture slots; `hairline` for line figures | Thiings and the asset sources in `toolbox.md` | `art-direction.md` section 8 |
 | Product demo, film | `stageshow` | Remotion | |
@@ -149,7 +150,7 @@ to a tool's own sub-agents.
 |---|---|---|---|
 | **Direction** (`pomeranian-direction`), two or three in parallel, one per tool | the pack is written | the pack, one tool to drive (Impeccable, Taste, or the reference) | one direction: world, first screen described, type pair, palette with proportions, the device, the signature motion, its honest risk, the tool's own sheet |
 | **Builder** (`pomeranian-builder`) | the conductor has chosen a direction | the pack, the chosen direction's sheet, the components and motion tools to use | the built product, measured with `measure.mjs` until nothing fails |
-| **Motion** (optional, `pomeranian-builder` with a motion brief) | the still build passes | the pack's delight plan, the running build | the signature and trust moments, built with the motion tools |
+| **Signature** (`pomeranian-builder` with a signature brief) | the still build passes the measuring run | the pack's delight plan, the direction, the running build | the signature and trust moments with the motion tools, and the one signature effect if the five questions of `effects-and-trends.md` pass, with its still for reduced motion and slow phones |
 | **Judges** (`pomeranian-judge`), two in parallel | the build is measured | the running build, the pack, settled pictures, one lens each: the customer walk and ship verdict; the art (the tools' critics and the bar) | findings, worst first, each with the rule and the fix; a score out of ten against the bar |
 
 The conductor's own calls:

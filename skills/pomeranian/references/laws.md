@@ -82,6 +82,9 @@ rows, marked stale, until the new ones land.
 - **Goal-gradient.** Effort rises as the goal nears. Show how close the user is.
 - **Progressive disclosure.** The face shows the answer; the reason is one press away;
   the derivation is one more.
+- **Aesthetic-usability effect.** People judge a beautiful product as easier to use and
+  trust it more, and forgive it small faults. Beauty is part of the function, never
+  paint over a broken flow: it buys patience, not a pass.
 
 ## Process laws (they cost the most to learn)
 

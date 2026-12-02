@@ -34,7 +34,11 @@ The skill is in your agent's skills folder (for example `~/.claude/skills/pomera
 4. **Run the direction tool's own checks once** (Taste's inspector and lint, or
    `impeccable detect`). Then measure with `scripts/measure.mjs` at the widths in the pack,
    with a steps file through every state and `--shots`, until no check fails.
-5. **Polish:** Impeccable polish or `make-interfaces-feel-better`, then the "before it
+5. **Signature:** the delight plan's moving moments with the motion skills, then the
+   one signature effect if it passes the five questions of `effects-and-trends.md`
+   (React Bits in React; elsewhere the same effect in plain code with GSAP, Motion,
+   anime.js or a small WebGL library), with a still for reduced motion and slow phones.
+6. **Polish:** Impeccable polish or `make-interfaces-feel-better`, then the "before it
    ships" checks in `craft-and-delight.md` section 3.
 
 You never judge your own work as finished; the conductor's judges do.
