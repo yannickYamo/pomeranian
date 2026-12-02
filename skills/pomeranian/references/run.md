@@ -18,7 +18,7 @@ of it a small change needs.
 
 Leaves: a brief the builder and every reviewer will be given.
 
-## Stage 1. Shape, then look
+## Stage 1. World, directions, shape
 - **Shape**, for a new screen or page: two or three in a few lines each, written in the
   brief. What leads the first screen, what follows, and the presses and seconds to the
   outcome. For a booking calendar, say: the next free slot first; the day's timeline
@@ -26,16 +26,17 @@ Leaves: a brief the builder and every reviewer will be given.
   fastest, with one line on why. Minutes, not a design round. The owner sees the shapes
   only if they asked to explore.
 - **Look**, when it is not set: a reference (`from-a-reference.md`, which then replaces
-  the rest of this stage); otherwise the best design skill installed, handed the facts
-  and the shape (`toolbox.md`, "Who makes it beautiful"); with none, the baseline in
-  `defaults.md` section 7.
+  the rest of this stage); otherwise the world and three directions
+  (`art-direction.md` sections 2 to 4), one kept with a line on why, the other two kept
+  for the hand-over. Inside a brand, the world still comes from section 2.
 - When the owner asked to explore, or gave only a feeling: several rough variants as
   working pages, then perfect only the chosen one. With `impeccable live` installed, variants of one element are tried in the browser with
   it. Whole-page variants are shown on one address with a switch
   in the corner (original, A, B, C), so the owner flips between them on the real page
   instead of comparing pictures; the URL keeps the choice (`?v=b`) so it can be sent.
 
-Leaves: the chosen shape and the tokens file. No component is built before both exist.
+Leaves: the world sentence, the chosen direction, the chosen shape and the tokens file.
+No component is built before they exist.
 
 ## Stage 2. Build
 - In the order of `defaults.md` section 9: the whole journey plain first, then section
@@ -68,6 +69,12 @@ picture and a measurement. A picture caught mid-load, a run that timed out, a st
 that was never reached: retake it once, after finding why (wait for the page to answer,
 not for longer). If it still fails, the hand-over lists it under "not verified". It is
 never counted as a pass, and never judged from a half-loaded picture.
+
+## Stage 3b. The look loop
+On a new screen, page or product, once the measuring run passes: the pictures from
+`--shots` beside the bar named in the brief, the five questions of
+`art-direction.md` section 11, refined at most twice. A third round means the direction
+was wrong: take the next of the three. Skipped only for a one-line fix and a layout pass.
 
 ## Stage 4. Review by those who did not build it
 The builder never grades its own work. Start fresh reviewers, each given the address of
@@ -120,8 +127,8 @@ To the owner, in plain words (SKILL.md, "Talking to the owner"): the page itself
 is better for their customers, the walk from a cold start to the outcome (how many
 presses, how many seconds), what was assumed, and the calls that are theirs (the
 judgment laws, the outcome's words, anything that would be a new feature), each with a
-recommendation, and the calls this skill made for them (labels it reworded, things it
-moved), each easy to undo. Anything not verified is said plainly, with why. Then what
+recommendation, and the calls this skill made for them (the world and direction, with
+the two not taken; labels it reworded, things it moved), each easy to undo. Anything not verified is said plainly, with why. Then what
 to watch after launch: the moment that shows a customer got
 value, the event to record, and a fifteen-minute test with three real customers
 (`customer.md` section 10). In a file in the project: what was verified and how (measured in a
@@ -152,14 +159,18 @@ browser, covered by tests only, reviewed by whom), what was not, and the finding
 | A prototype | `quick` | 0 to 3; the builder gives the verdict from its own pictures and says so |
 | One component or one state | `quick` | 0 in a sentence, 2, 3, and the hostile-content lens |
 | A layout pass on an existing screen (spacing, order, overlap; nothing new) | `layout` | 0 in a few lines with the inventory before the first change, 2, 3 at the product's main width (pictures) and the second width as loaded, compared with the inventory on the same data every round, one reviewer (craft and the ship verdict together) on the settled pictures, 5, 6. Aim: about 15 minutes |
-| A new screen or a redesign of one | `standard` | 0, 2, 3, one reviewer (customer walk, journeys, craft and the ship verdict in one pass), 5, 6 |
-| A new page, product or public site | `standard` | 0 to 3, one reviewer (customer walk, craft and the ship verdict in one pass), 5, a short second look only at critical fixes, 6 |
+| A new screen or a redesign of one | `standard` | 0, 1, 2, 3, 3b, one reviewer (customer walk, journeys, craft and the ship verdict in one pass), 5, 6 |
+| A new page, product or public site | `standard` | 0 to 3b, one reviewer (customer walk, craft and the ship verdict in one pass), 5, a short second look only at critical fixes, 6 |
 | A release the owner names as one | `thorough` | All of it: every lens, and a second look at every fix |
 
 ## The budget
 
-Time and tokens are part of the product. A new screen or app aims at about 20 minutes
-and about twice the tokens of a plain build.
+Time and tokens are part of the product. Before 1.9, a new screen or app took about 20
+minutes and about twice the tokens of a plain build; the look steps add to that, each
+boxed:
+- **The world and three directions:** about 5 minutes, written, not built.
+- **The identity** (with no brand): about 5 minutes.
+- **The look loop:** at most two rounds of about 5 minutes.
 - **Read** this file's steps and only the references they name for this job; never all.
 - **Plan the pictures before taking any.** About ten in all, taken by the measuring run
   (`--shots`) at the width the product is used at (phone first, for a product used on a
@@ -176,6 +187,7 @@ and about twice the tokens of a plain build.
   wait.
 - **Measure** one width while building; the full walk (the brief's widths, dark only
   when the page ships a dark theme) before the review and after the fixes.
-- **The look skill** runs once, for one direction, and always: it is never the step
-  saved. Without it the page reads as generated.
+- **The look is never the step saved.** The world, three directions and the look loop
+  run on every new screen or page. Three directions are three paragraphs, not three
+  builds; the loop is at most two rounds.
 - **One reviewer**, as above. Say in the hand-over what was skipped and why.

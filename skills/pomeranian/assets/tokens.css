@@ -23,6 +23,7 @@
   --text-lg: 1.25rem;     /* 20 */
   --text-xl: 1.75rem;     /* 28 */
   --text-2xl: 2.5rem;     /* 40 */
+  --text-figure: 4rem;    /* 64: the designed figure; its cents or unit at 60%. Add both to --scale when measuring */
   --leading-tight: 1.2;
   --leading-body: 1.5;
   --measure: 65ch;        /* reading prose: 45 to 75 characters */

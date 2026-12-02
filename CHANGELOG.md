@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.9.0
+
+- Pomeranian owns the look. It is an art director as well as a product designer: the world, the direction, type, colour, composition, images and motion are its decisions, on top of the UX floor that stays as it was.
+- A new reference, `art-direction.md`: the bar, the world in one sentence, three directions before one, nine recipes (precision dark, geometric bold, editorial, object as figure, illustrated world, cultural artefact, instrument, ledger, soft tactile), type, colour, composition for phone and desktop, images, four signature motions and optional sound, the template tells with their fixes, and the look loop beside the best product in the category.
+- The other design skills and libraries are its instruments: it picks the one that does a part best and fetches it when it is missing. Hooks, service connections and paid accounts still need the owner.
+- The brief carries the world, the direction and the bar; the reviewers judge the art direction first; the hand-over offers the two directions not taken.
+- The measuring script catches template tells: a typeface named but not served, a public page set in a system face, the violet gradient, controls in more than two accent hues. `--page` marks a public page, where a display type scale and a slow entrance are a choice.
+
 ## 1.8.0
 
 - Who decides what: a label that reads wrong is fixed and listed as decided, easy to undo. What the product says (figures, status words, units, claims) is the owner's: moved or restyled freely, never removed or reworded without them.

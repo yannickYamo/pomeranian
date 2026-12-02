@@ -38,8 +38,8 @@ screen is. The answer the user came for is on the first screen whenever the data
 |---|---|---|
 | See now | Status, monitoring, "is it running", the next delivery | The answer itself, how fresh it is, and the one action it calls for. History and detail below it or one press away |
 | Act | Book, buy, send, sign up, file | The action, filled with the likeliest choice, ready to confirm. The confirmation is the outcome |
-| Decide | Compare plans, pick a part, configure | The options side by side, one recommended and why, the difference that matters drawn |
-| Analyse | Check a design, a calculator, a verdict with findings | The answer on typical assumptions, in the customer's units, with the inputs beside it changing it live. Steps first only when a guess would mean nothing (`outcome-first-rules.md` section 1) |
+| Decide | Compare plans, pick a size or a model, configure an order | The options side by side, one recommended and why, the difference that matters drawn |
+| Analyse | A calculator, a budget check, a report with findings | The answer on typical assumptions, in the customer's units, with the inputs beside it changing it live. Steps first only when a guess would mean nothing (`outcome-first-rules.md` section 1) |
 | Work in | Editor, inbox, board, admin | The work itself, where the user left it. No landing, no tour |
 | Choose to start | Landing, pricing, sign-up | What it is, for whom, to what end, with the product in view (`web-pages.md`) |
 
@@ -70,8 +70,10 @@ The surface then picks the rules:
 | A surface around a model (chat, agent, generate) | Is waiting on a machine | `ai-ux.md` on top of one of the above | `impeccable` |
 | A phone-first web app | One thumb | the above, then `mobile-native` | `mobile-native` |
 
-A register is not a preference: a rule right for a landing page (a display face, a
-signature move) is wrong for a tool (system-like type, no drama), and the reverse.
+A register is not a preference: a tool's register is quiet (a chosen face set for
+density, one designed figure, motion only on the signatures and at tool durations); a
+landing page's is loud (a display face, a signature move). A rule right for one is wrong
+for the other.
 
 ## 3. Stack, when the project has none
 - The project's existing stack always wins. Never migrate a stack as part of a design
@@ -109,8 +111,8 @@ signature move) is wrong for a tool (system-like type, no drama), and the revers
 - A theme is derived, not listed: a few inputs (ground, accent, contrast) in a
   perceptual space, and every other colour computed from them. The contrast input then
   gives a high-contrast theme for nothing.
-- Light or dark: build the one the brand, the existing product or the design skill's
-  world is. With none of those, follow the user's system setting: `assets/tokens.css` carries both from the same
+- Light or dark: build the one the brand, the existing product or the world chosen
+  in the brief is. With none of those, follow the user's system setting: `assets/tokens.css` carries both from the same
   inputs, and the dark one has its own tone steps, not an inversion. Measure both
   (`verify.md`, `--dark`).
 
@@ -142,26 +144,18 @@ short and the missing content (`break-ui`). A design that has only its happy sta
 not finished.
 
 ## 7. Where the look comes from, in order
-1. The project's `DESIGN.md` or brand file.
+1. The project's `DESIGN.md` or brand file. Inside its rules, the product still gets a
+   world (`art-direction.md` section 2).
 2. A reference the owner names (a link, a mockup, a named style): `from-a-reference.md`.
    One finished reference is followed more faithfully than a pile of inspirations. The
    brand file in 1 still wins on colour, typeface and voice.
-3. No brand and no reference: the best design skill installed (`toolbox.md`, "Who makes
-   it beautiful"), given the facts and the shape. It writes the look into `DESIGN.md`,
+3. No brand and no reference: this skill's own art direction (`art-direction.md`): the
+   world, three directions from the recipes, one kept. It is written into `DESIGN.md`,
    which is the brand from then on. The owner rules when there.
-4. No design skill installed: the baseline below.
 
-The baseline, when no design skill is installed:
-- **A tool or an app.** One sans with tabular figures for words and numbers; a mono only
-  for values read as data (times, IDs, coordinates). Dense rows on hairlines, not a card
-  around everything. One accent hue, kept for the next action and for what is live.
-  Status by word and shape as well as colour. A system face is right here.
-- **A public page.** A display face with character for headings and a quiet face for
-  text; generous space; one signature move, and only one.
-- **Every surface: one signature element drawn from the domain's own picture.** The
-  timeline for a schedule, the map or track for places, the trace or gauge for a
-  machine, the document for writing. It carries the answer on itself (the ten, rule 7).
-  This is what keeps a page with no brand from looking like every other page.
+The register still holds: a tool keeps its world quiet (a chosen face set for density,
+the world in type, figure and one drawn element), a public page carries it loudly, a consumer app
+puts it on every screen. Status is shown by word and shape as well as colour.
 
 A part the project, or another of the owner's, already built and proved is copied and
 adapted before a new one is written.

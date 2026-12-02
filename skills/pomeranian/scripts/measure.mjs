@@ -22,6 +22,8 @@
 // --inventory / --compare  the figures, short labels, test hooks and control names of
 //          every state, written to a file; compared with an earlier file, it reports what
 //          went missing, so a redesign proves it lost nothing. Compare on the same data.
+// --page   the page is a public page (landing, marketing, pricing, portfolio): a display
+//          type scale and a slow entrance are its choice, a system face is not.
 // --har    replay a recorded answer (Playwright's routeFromHAR) so a slow scenario is
 //          waited on once, when it was recorded, not on every run.
 //
@@ -53,7 +55,7 @@ const VALUE_FLAGS = new Set([
   "compare",
   "har",
 ]);
-const SWITCHES = new Set(["decision", "json", "dark", "help"]);
+const SWITCHES = new Set(["decision", "json", "dark", "help", "page"]);
 const DOHERTY_MS = 400;
 const DEFAULT_TIMEOUT_S = 30;
 const MAX_TIMEOUT_S = 3600;
@@ -92,6 +94,7 @@ function parseArgs(argv) {
     press: flags.press ?? null,
     decision: Boolean(flags.decision),
     dark: Boolean(flags.dark),
+    page: Boolean(flags.page),
     help: Boolean(flags.help),
     json: Boolean(flags.json),
     maxShown: Number(flags.max ?? 6),
@@ -135,7 +138,7 @@ async function launch(chromium) {
 }
 
 // ---- runs inside the page: must not refer to anything outside itself -----------------------
-function pageProbe({ decision, phone, scale }) {
+function pageProbe({ decision, phone, scale, publicPage }) {
   const out = { fail: {}, warn: {}, info: {} };
   const add = (level, key, item) => {
     (out[level][key] ||= []).push(item);
@@ -492,7 +495,8 @@ function pageProbe({ decision, phone, scale }) {
     for (const size of off) add("warn", "type size off the project's scale", `${size}px on ${sizes.get(size)}`);
   }
   const sizeLine = `${used.length}: ${used.join(", ")} px`;
-  add(!scale && used.length > 8 ? "warn" : "info", "distinct type sizes on the page (a scale has few)", sizeLine);
+  // A public page carries a display scale on purpose, so only a tool or an app is warned.
+  add(!scale && !publicPage && used.length > 8 ? "warn" : "info", "distinct type sizes on the page (a scale has few)", sizeLine);
 
   const h1 = document.querySelector("h1");
   if (h1 && visible(h1)) {
@@ -604,8 +608,9 @@ function pageProbe({ decision, phone, scale }) {
           sheets.hasMotion = true;
           const where = selector.slice(0, 70);
           if (transition.property === "all" && !context.reduced) add("warn", "transition on all properties: name them", where);
+          // A public page may take its time on an entrance; a tool answers inside 500 ms.
           if (transition.ms > 500 && !context.reduced)
-            add("warn", "transition longer than 500 ms", `${selector.slice(0, 60)} (${transition.ms} ms)`);
+            add(publicPage ? "info" : "warn", "transition longer than 500 ms", `${selector.slice(0, 60)} (${transition.ms} ms)`);
           if (/(^|,\s*)ease-in(\s*,|$)/.test(transition.easing)) add("warn", "ease-in on an interface transition: use ease-out", where);
         }
         const hiddenState = /:not\(|\[data-(starting|state|closed)|\.(enter|exit|closed|hidden)/.test(selector);
@@ -631,6 +636,75 @@ function pageProbe({ decision, phone, scale }) {
     add("warn", "no :active style anywhere: buttons give no press feedback", "stylesheets");
   }
   if (sheets.hoverUngated) add("info", ":hover rules not inside @media (hover: hover)", String(sheets.hoverUngated));
+
+  // --- the look: a chosen typeface, the generated gradient, how many accent hues
+  const unquote = (name) => name.trim().replace(/^["']|["']$/g, "");
+  const SYSTEM_FACE =
+    /^(system-ui|-apple-system|blinkmacsystemfont|segoe ui|roboto|helvetica( neue)?|arial|sans-serif|serif|monospace|ui-sans-serif|ui-serif|ui-monospace|times( new roman)?|courier( new)?)$/i;
+  const served = new Set([...document.fonts].filter((face) => face.status === "loaded").map((face) => unquote(face.family).toLowerCase()));
+  const faces = new Map();
+  for (const el of document.querySelectorAll("h1,h2,h3,h4,p,li,td,th,button,a,label,span,div,code,small,strong,em")) {
+    const own = [...el.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
+    if (!own || !visible(el) || srOnly(el)) continue;
+    const first = unquote(getComputedStyle(el).fontFamily.split(",")[0]);
+    if (!faces.has(first)) faces.set(first, label(el));
+  }
+  for (const [face, where] of faces) {
+    if (!SYSTEM_FACE.test(face) && !served.has(face.toLowerCase()))
+      add("warn", "typeface named but not served by the page (customers see a fallback)", `${face} on ${where}`);
+  }
+  // A mono for data (times, codes, tags) is a choice; a system face for the words is not.
+  const system = [...faces].filter(([face]) => SYSTEM_FACE.test(face) && !/mono|courier/i.test(face));
+  if (publicPage && system.length)
+    add(
+      "warn",
+      "public page set in a system face, not a chosen typeface",
+      system.map(([face, where]) => `${face} on ${where}`).join(" | "),
+    );
+  add("info", "typefaces in use", [...faces.keys()].join(", ") || "none");
+
+  const hsl = ([r, g, b]) => {
+    const [R, G, B] = [r / 255, g / 255, b / 255];
+    const max = Math.max(R, G, B);
+    const min = Math.min(R, G, B);
+    const l = (max + min) / 2;
+    const d = max - min;
+    if (!d) return [0, 0, l];
+    const h = max === R ? ((G - B) / d) % 6 : max === G ? (B - R) / d + 2 : (R - G) / d + 4;
+    return [(h * 60 + 360) % 360, d / (1 - Math.abs(2 * l - 1)), l];
+  };
+  const vivid = (colour) => {
+    const value = rgba(colour);
+    const [h, s, l] = hsl(value);
+    return value[3] >= 0.6 && s >= 0.45 && l >= 0.2 && l <= 0.85 ? h : null;
+  };
+  // The tell is the default violet wash on a button, a headline or a large ground; a small
+  // drawn shape in those colours is art, and is left to the eye.
+  const screenArea = innerWidth * innerHeight;
+  for (const el of document.querySelectorAll("body *")) {
+    const cs = getComputedStyle(el);
+    const image = cs.backgroundImage;
+    if (!image.includes("gradient(") || !visible(el)) continue;
+    const r = el.getBoundingClientRect();
+    const textFill = (cs.backgroundClip || cs.webkitBackgroundClip) === "text";
+    if (!textFill && !el.matches("button,a,[role=button]") && r.width * r.height < screenArea * 0.25) continue;
+    const hues = (image.match(/(?:rgba?|hsla?|oklch|oklab|lch|lab|color)\([^()]*\)/g) || []).map(vivid).filter((h) => h !== null);
+    const violet = hues.some((h) => h >= 250 && h <= 300);
+    const blueOrPink = hues.some((h) => (h >= 190 && h < 250) || h > 300 || h < 15);
+    if (violet && blueOrPink) add("warn", "the generated gradient: violet into blue or pink", label(el));
+  }
+  const accents = new Map();
+  for (const el of targets) {
+    const cs = getComputedStyle(el);
+    for (const colour of [cs.backgroundColor, el.matches("a") ? cs.color : null]) {
+      const h = colour ? vivid(colour) : null;
+      if (h === null) continue;
+      const bucket = Math.round(h / 30) % 12;
+      if (!accents.has(bucket)) accents.set(bucket, label(el));
+    }
+  }
+  if (accents.size > 2)
+    add("warn", "controls in more than two accent hues (one accent, plus danger)", [...accents.values()].slice(0, 4).join(" | "));
 
   return out;
 }
@@ -867,7 +941,7 @@ const push = (bucket, key, item) => {
 };
 
 async function measureState(page, options, phone) {
-  const result = await page.evaluate(pageProbe, { decision: options.decision, phone, scale: options.scale });
+  const result = await page.evaluate(pageProbe, { decision: options.decision, phone, scale: options.scale, publicPage: options.page });
   const shift = await page.evaluate(() => {
     const total = window.__dmShift || 0;
     window.__dmShift = 0;
@@ -1226,7 +1300,7 @@ async function main() {
   const options = parseArgs(process.argv.slice(2));
   if (options.help || !options.url) {
     (options.help ? console.log : console.error)(
-      'usage: node measure.mjs <url> [--widths 1280,390] [--steps <file.mjs>] [--scale 13,15,20] [--decision] [--press "<selector>"] [--dark] [--wait <ms>] [--max <n>] [--json]\n' +
+      'usage: node measure.mjs <url> [--widths 1280,390] [--steps <file.mjs>] [--scale 13,15,20] [--decision] [--press "<selector>"] [--dark] [--page] [--wait <ms>] [--max <n>] [--json]\n' +
         '                        [--ready "<selector>"] [--timeout <s>] [--shots <dir>] [--inventory <file.json>] [--compare <before.json>] [--har <file.har>]\n' +
         "See references/verify.md for what it checks and how to write a steps file.",
     );

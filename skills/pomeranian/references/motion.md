@@ -22,6 +22,15 @@ collapses, a fold that opens) may turn to show its new state.
 Where it must move: the four trust moments (`customer.md` section 4), proof, safety,
 answer and peak. Build those first; most screens need nothing else.
 
+**What moves, defined once for every file of this skill:**
+- **With character:** the four signatures of the product's world (the entrance, the
+  value moment where its device reaches the value, the trust moment, the touch;
+  `art-direction.md` section 9) and the trust moments above. These are what people
+  remember; an optional sound goes with the value and trust moments only.
+- **Plainly, at the table's values:** the standard component transitions (a dialog, a
+  sheet, a menu, a toast, a tab indicator).
+- **Nothing else.**
+
 Skills: `animate` and `choreograph` to build the trust moments, `find-animation-opportunities` to place motion, `remove-animations` when there is
 too much.
 

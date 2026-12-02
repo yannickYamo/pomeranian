@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generic fixture</title>
+<style>
+  /* The template look, on purpose: a named face the page never serves, the words in a
+     system face, a violet wash on the hero and its headline, and controls in three hues.
+     A 900 ms entrance is a public page's choice and is not warned with --page. */
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 0; background: #fff; color: #111; }
+  h1 { font-family: "Display Nowhere", system-ui; font-size: 56px; margin: 0;
+       background: linear-gradient(90deg, #7c3aed, #2563eb); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero { min-height: 70vh; padding: 48px 24px; background: linear-gradient(135deg, #8b5cf6, #ec4899); color: #fff; }
+  .hero p { color: #fff; max-width: 40ch; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; padding: 24px; }
+  button { font: inherit; min-height: 44px; padding: 0 20px; border-radius: 8px; border: 0; color: #fff; transition: opacity 900ms ease-out; }
+  button:active { opacity: 0.8; }
+  button:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+  .blue { background: #1d4ed8; } .green { background: #15803d; } .orange { background: #c2410c; }
+  @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+<div class="hero"><h1>Build faster</h1><p>Everything your team needs, in one place.</p></div>
+<div class="actions"><button class="blue">Start</button><button class="green">Book a demo</button><button class="orange">Contact</button></div>
+</main>
+</body>
+</html>

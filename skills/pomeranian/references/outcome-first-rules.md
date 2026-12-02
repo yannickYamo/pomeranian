@@ -18,7 +18,7 @@ sets its own. Palette and typeface are not here: they are the project's.
   "on an assumed X" in the headline and list what was assumed in one row with one press
   to set it. Opening a step is not consent. A result on nothing of the user's own is
   labelled an example.
-- Budget the time to the first real answer (for example 90 s from a file, 3 min typed).
+- Budget the time to the first real answer (for example 30 s from an import, 2 min typed).
 - The answer is one headline, said once: icon + word + count of things to act on, then
   what it rests on in smaller type so the line stays one row.
 - One vocabulary for the outcome, defined in one module and used by the headline, the
@@ -91,13 +91,13 @@ sets its own. Palette and typeface are not here: they are the project's.
 - Figures are larger than headings. Nothing decorative is larger than a figure.
 
 ## 6. The picture
-- One drawing of the system stays on screen through every step and carries the result
-  on itself: what flows, what is stressed, what is ruled out. The drawing is the result
-  before any table is.
-- Use the domain's own drawing, the one its people already read. A generic diagram does
-  not earn the same trust.
-- Standard domain symbols, drawn plainly. A texture (hatching) means one thing ("cannot
-  be reached") and nothing else. A glow means one physical thing and nothing else.
+- One picture of the thing stays on screen through every step and carries the result on
+  itself (the jar's level, the route's progress, the board's columns). The picture is
+  the result before any table is.
+- Use the picture the product's people already read (a calendar, a map, a receipt, a
+  board). A generic diagram does not earn the same trust.
+- Standard symbols, drawn plainly. A texture (hatching) means one thing ("not
+  available") and nothing else. A glow means one thing and nothing else.
 - One accent with two meanings at most: the next action, and the quantity that costs.
   Never for selection, the current place, a rank or a recommendation.
 - Hairlines and one tone step for structure; a shadow only on what floats.
@@ -168,12 +168,12 @@ sets its own. Palette and typeface are not here: they are the project's.
 The full rules, the values and the choice of library are in `motion.md`. For a tool:
 - A handful of durations (`assets/tokens.css`) and two curves (ease-out to arrive and leave, ease-in-out to move on
   screen); the longest sequence ends inside 450 ms.
-- Motion answers the user or shows a physical thing: a step sliding, a number counting
-  to its new value in place, the drawing tracing itself in once per visit.
+- Motion answers the user or shows the thing changing: a step sliding, a number counting
+  to its new value in place, the picture drawing itself in once per visit.
 - Peak-end: the result opens on the headline, then the key figures rise in, staggered,
   once. Never again on a redraw.
 - Press feedback on every button (scale 0.97). Hover lifts only for fine pointers.
-- Continuous motion only for the physical thing on the drawing and the waiting ring.
+- Continuous motion only for something live in the picture and the waiting ring.
 - Reduced motion: `motion.md` section 5.
 
 ## 11. Menus, tooltips, focus

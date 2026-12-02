@@ -1,20 +1,50 @@
-# Toolbox: which skill for which job, and where assets come from
+# Toolbox: the instruments, and how to get them
 
-Every skill named here is a separate, optional skill by its own author. Use it if it is
-installed; this skill's rules stand without it. Read anything new before installing it,
-and never run a third-party installer or hook silently. Load one specialist skill for
-the job in hand, not several at once. Not sure which of the motion and polish skills
-fits: `ask-emil` routes among them.
+Pomeranian owns the look (`art-direction.md`). The skills, libraries and sources below
+are its instruments: it decides what the product should look and feel like, then picks
+the instrument that does that part best. None is required: without one, the recipes in
+`art-direction.md` and the defaults carry the work. Load one specialist skill for the
+job in hand, not several at once. Not sure which of the motion and polish skills fits:
+`ask-emil` routes among them.
+
+## Getting an instrument that is missing
+
+- **A library the build needs** (Motion, GSAP, anime.js, hairline, a shadcn or React
+  Bits component, a font package): install it into the project as part of the build,
+  like any dependency. Read a copied-in component's source before it goes in.
+- **A skill** (Impeccable, Taste, Emil Kowalski's skills, the GSAP skills,
+  transitions.dev, stageshow, hairline): clone its repository into a scratch folder,
+  read its `SKILL.md`, and follow it from there for this job. Offer to install it for
+  good in the hand-over; never install it into the agent's own skills folder without
+  the owner.
+- **Never without the owner:** a hook, an MCP server connection, a paid account, a
+  login, or a third-party installer that changes the agent's settings.
+- **No network:** use what is installed, then the recipes and the baseline, and say so
+  in the hand-over.
+
+| Instrument | Where it comes from |
+|---|---|
+| Impeccable | github.com/pbakaus/impeccable |
+| Taste (`design-taste-frontend`) | github.com/Leonxlnx/taste-skill |
+| Emil Kowalski's skills (animate, choreograph, gestures, polish and the rest) | github.com/emilkowalski/skills |
+| GSAP skills | github.com/greensock/gsap-skills |
+| transitions.dev recipes | `npx transitions-dev add <name>` (free ones need no account) |
+| stageshow | github.com/benjitaylor/skills |
+| hairline | github.com/lucasmarkes/hairline; runtime `npm i @lucasmarkes/hairline` |
+| designlang | `npx designlang <url> -o <dir>` |
+| Motion | `npm i motion`; docs at motion.dev/llms.txt |
+| anime.js | `npm i animejs` |
+| shadcn/ui | `npx shadcn@latest add <component>` |
+| React Bits | `npx shadcn@latest add` with the component's registry address from reactbits.dev |
 
 ## Brand before screens
 
-With no design system given, make a small identity before any screen, from the customer's
-kind and feeling (`customer.md` sections 1 and 2):
+With no design system given, the chosen direction (`art-direction.md` section 3)
+becomes a small identity before any screen:
 - a name and a wordmark, drawn, not typed in the system font;
-- a pair of typefaces with character, served from the project;
-- a palette drawn from the feeling, with one colour that is this product's own;
-- one signature element only this product has (a shape, a mark, a way its numbers or
-  maps are drawn), used where the trust moments happen.
+- the recipe's type pair, served from the project;
+- the palette of the world, with one colour that is this product's own;
+- the world's device, used where the answer and the trust moments are.
 
 The identity adds character on top of what the best current apps of that category do
 (how they show the subject, their cards, icons and type); it never takes away what
@@ -22,54 +52,61 @@ people expect there. A consumer app pictures what is bought (the food, the place
 person): the product's own images, or drawings when there are none, never a text-only
 list.
 
-Write it in the project's `DESIGN.md`, hand it to the look skill as the brand, and offer
-it as an open decision: "built on this identity; swap in yours". When the look skill
-offers only dashboard styles and the product is for consumers, the identity leads.
-The test: could this be mistaken for a template? If yes, it is not done.
+Write it in the project's `DESIGN.md` (from then on it is the brand, and every later
+screen follows it) and offer it as an open decision: "built on this identity; swap in
+yours". The test: could this be mistaken for a template? If yes, it is not done.
 
-## Who makes it beautiful
+## Instruments for the look
 
-The look goes to the best skill installed for the job. This skill keeps what the page
-does and that it works (SKILL.md, "Order of authority").
+Pomeranian sets the direction; the instrument carries out a part of it.
 
-| The job | Best skill | Without it |
+| The part | Instrument | Without it |
 |---|---|---|
-| The look of a public page: landing, product site, portfolio, hero | `design-taste-frontend`, its page run: the subject's inventory, the argument, three dealt directions, the sheet, build, its inspector, look and fix | Baseline (`defaults.md` section 7) |
-| The look of a new app screen or tool | `design-taste-frontend` app run (`draw.mjs --app`: works offline), or `impeccable` new work in its Operate mode | Baseline |
-| Making an existing product more beautiful without changing who it is | `impeccable`: `typeset`, `layout`, `colorize`, `bolder` or `quieter`, then `polish` | The craft brief, then the detail skills below |
-| Trying versions of one element with the owner, in the browser | `impeccable live` (needs a dev server or a static file open) | Variants on one address with a switch (`run.md` stage 1) |
-| The critique | `impeccable critique`; the juror rubric of `design-taste-frontend` for a public page | The craft brief in `assets/reviewer-briefs.md` |
-| The last 10%: spacing, type, borders, shadows, hit areas | `make-interfaces-feel-better`, then `emil-design-eng` for interaction feel | `defaults.md` sections 5 and 6 |
-| Pictures of the subject's world | `design-taste-frontend` `assets.mjs` (open archives, credited; needs the network); the product's own interface with `stageshow` | Draw it, or show the real interface; never a stock stand-in |
-| A design system for a new product, or review rules to check against | The Better Design MCP when it is connected (`find-design-system`, `get-review-rules`); it is a hosted service, so send it no private code | Baseline and the craft brief |
-| One component that should feel special | React Bits or the better-design registry (below), tuned to the tokens | Build it from `motion.md` |
+| Carrying out the chosen direction on a public page: section blueprints, its inspector, its look-and-fix loop | `design-taste-frontend` page run, handed the world, the recipe and the brief; it never re-deals the direction | `art-direction.md` sections 4 to 8 |
+| Carrying out an app screen's composition | Taste's app-screen run, or `impeccable` for product UI | `art-direction.md` sections 7 to 7c |
+| Making an existing product more beautiful without changing who it is | `impeccable`: `typeset`, `layout`, `colorize`, `bolder` or `quieter`, then `polish` | `art-direction.md` sections 5 to 7 |
+| Trying versions of one element in the browser | `impeccable live` | Variants on one address with a switch (`run.md` stage 1) |
+| A second critique of the look | `impeccable critique`; the juror rubric of `design-taste-frontend` for a public page | The craft brief in `assets/reviewer-briefs.md` |
+| The last 10%: spacing, type, borders, shadows, hit areas | `make-interfaces-feel-better`, then `emil-design-eng` | `defaults.md` sections 5 and 6 |
+| The signature motion | `choreograph` for the entrance, `animate` for the value moment, `transitions-dev` recipes, GSAP for timelines and scroll | `motion.md` |
+| Drawing the world | Hand-authored SVG; `hairline-create` for line isometric; Thiings objects | Flat SVG shapes in the palette |
+| The product shown as the hero | `stageshow` | A real screenshot of the built screen |
 | A chart | `dataviz` | `outcome-first-rules.md` section 7 |
 
-How to hand it the work:
-- **Give it the facts, so it does not interview.** Taste takes them as its `--brief`
-  line. For Impeccable, if the project has no `PRODUCT.md`, write one from the brief first: who the user is, the job, the
-  outcome and its words, what must be true, and what is assumed (marked as an open
-  decision). Never a visual choice there; that is the skill's. Both skills read it.
-- **Give it the shape.** Say what leads the first screen and what follows. It styles
-  that page; it does not reorder it, drop a state or soften a figure.
-- **Let it record its world.** The skill writes the look into `DESIGN.md` and the
-  tokens; from then on that file is the brand, and every later screen follows it.
+How to hand it a part:
+- **Give it the direction, not a blank.** The world sentence, the recipe, the type pair,
+  the palette and the shape. It carries them out; it does not pick another direction.
+  For Impeccable, write `PRODUCT.md` from the brief first if the project has none.
+- **Give it the shape.** What leads the first screen and what follows. It styles that
+  page; it does not reorder it, drop a state or soften a figure.
 - **One round of its own checks, then ours.** Run its inspector or detector once and fix
-  what it finds, then measure with `scripts/measure.mjs`. A finding on the look is its
-  call; a finding on function, access or speed is ours. Labels on a drawing (a plot, a
-  timeline, a map) that cross its lines are a miss, not a style: move the label.
-- **It is handed the customer's kind and feeling** with the brief; they choose the
-  colour, the face and the density.
+  what it finds, then measure with `scripts/measure.mjs`, then the look loop
+  (`art-direction.md` section 11). Labels on a drawing (a plot, a timeline, a map) that
+  cross its lines are a miss, not a style: move the label.
 - **A real typeface, always**: put the font files in the project and serve them from
   there (download them, or take them from an installed package); when the page must be
-  one file, embed the font. Name the face in the hand-over. Never the system fallback
-  by accident.
-- **Legibility beats boldness.** Its look never puts text over text or over a busy
-  picture, keeps a display face to the headline, and leaves the page type's essentials
-  (`defaults.md` section 2) where the customer expects them. A bold page that is harder
-  to read or to act on is sent back.
-- **When it cannot run** (its launcher is refused, no network, no Node 22), follow its
-  own fallback if it has one, else take the baseline, and say which in the hand-over.
+  one file, embed the font. Name the face in the hand-over.
+- **Legibility beats boldness.** No text over text or over a busy picture, a display face
+  only for display, and the page type's essentials (`defaults.md` section 2) where the
+  customer expects them. A bold page that is harder to read or to act on is sent back.
+- **When it cannot run** (no network, its launcher is refused), carry out the direction
+  from `art-direction.md` and say so in the hand-over.
+
+## Inspiration and raw material
+
+Look before drawing, then make it this product's own. Never copy a page or a brand.
+
+| What | Where |
+|---|---|
+| Websites at their best | httpster.net, maxibestof.one, Awwwards sites of the day, One Page Love |
+| Experiments with interaction and motion | dqnamo.com/kitchen (study only: no install route) |
+| Type | Atom Type Lab (atomtypelab.com) for exploring faces and effects; Google Fonts specimens |
+| Colour | Khroma (khroma.co) to explore a palette, then fix it as OKLCH tokens |
+| 3D objects | Thiings (thiings.co); check the licence, free for personal use with credit |
+| Device and pitch mockups | Akoya Mockups (akoyamockups.com) for presenting the result |
+| Blocks to study | shadcndesign.com |
+| Design generation | Limora (limora.ai): paid, only when the owner asks |
+| A site's design system | `designlang <url> -o <dir>` (the flow is `from-a-reference.md`) |
 
 ## Who knows the customer
 When a product-strategy skill or service is installed (discovery, positioning, a landing
@@ -79,6 +116,9 @@ copy and onboarding plan for the words and the first mile. Without one, infer an
 it assumed (`customer.md`).
 
 ## Other skills by job
+
+Skills named here without an address are optional: use one when it is installed, and
+otherwise the reference of this skill that covers the job.
 
 | Job | Skill |
 |---|---|
@@ -116,7 +156,7 @@ The rules and the choice of library are in `motion.md`.
 | Cinematic scroll and parallax sites | `epic-design` |
 | Motion (motion.dev) | No skill installed. `npm i motion`, import from `motion/react`; read `motion.dev/llms.txt` or add `.md` to a docs address |
 | anime.js | No skill exists. `npm i animejs` (v4, named imports); read `animejs.com/documentation` |
-| Named text animations with exact specs | `animate-text` (in the better-design repository) |
+| Named text animations with exact specs | `animate-text` (github.com/pixel-point/animate-text) |
 
 ## Illustration, demo, video
 
@@ -146,18 +186,14 @@ film with Remotion; every motion value in it follows `motion.md`, at film pace.
 | Motion-ready controls (switch, segmented control, slider, hold to confirm, number ticker, command palette, 86 in all) | better-design registry: `npx shadcn@latest add https://better-design.com/registry/motion/<name>.json` | MIT; read the component's source first. Depends on `motion` |
 | Interaction patterns and blocks for model interfaces (streaming text, thinking states, tool approval, agent steps, charts, data grid, gantt, filter builder) | better-design registry, same command with `/registry/<system>/<component>.json` | Read the component's source before adding it |
 | Whole design systems as shadcn themes (99) | better-design registry: `/registry/<system>/all.json` | A starting point for a product with no brand. The ones named after companies are for study: never ship a look that imitates another company's brand |
-| Blocks and templates | shadcndesign.com | A website, no skill: use on request |
-| Animated React components | React Bits (reactbits.dev) | Copy-in per project through the shadcn registry. Decide each with the five questions in `effects-and-trends.md` |
-| Experiments to study | dqnamo.com/kitchen | Now a lab of experiments with no install route: inspiration only |
-| Design generation | Limora (limora.ai) | Paid, credit-based: only when the owner asks |
-| Website templates as rebuild prompts | uberdesigner.ai | Paid library; its prompts are licensed per account and are never copied into a repo or a skill. Only when the owner asks |
-| A site's design system, or one component of it | `designlang <url> -o <dir>` | Tokens, component pictures, states and real motion timings; the flow is `from-a-reference.md` |
+| Animated React components | React Bits (reactbits.dev) | Copy-in per project through the shadcn registry, when it serves the direction. Decide each with the five questions in `effects-and-trends.md` |
+| Paid template and prompt libraries | uberdesigner.ai and the like | Only when the owner asks; their content is never copied into a repo or a skill |
 | A Figma file | the Figma MCP and its skills | Design to code, code to design, Code Connect |
 | Reference reading on X, Reddit, YouTube and the like | `agent-reach read <url>` | Read-only; never log in for the user |
 
 Rules for any asset: check its licence before it goes in a repo; nothing that imitates
-another company's brand; a copy-in library is installed per project, when asked; read a
-component's source before adding it.
+another company's brand; a library is installed into the project when the direction
+needs it; read a component's source before adding it.
 
 ## Testing the result
 
@@ -167,4 +203,5 @@ component's source before adding it.
 | Drive the built page, journeys, screenshots | the playwright MCP; patterns in `e2e-testing` |
 | A ship or do-not-ship pass after deploy | `browser-qa` |
 | Performance, Lighthouse, accessibility tree | the chrome-devtools MCP |
-| What reads as generated | the inspector in `design-taste-frontend` and the detector in `impeccable`, if installed |
+| What reads as generated | `scripts/measure.mjs --page` for the measurable tells, the look loop in `art-direction.md` section 11, and the inspector in `design-taste-frontend` or the detector in `impeccable` |
+| How real people might react, before a launch | MiroFish (github.com/666ghj/MiroFish), a simulation app that needs Docker and model keys: only when the owner asks |

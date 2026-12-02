@@ -173,11 +173,29 @@ expect "har.html --har" "0 failing check(s)"
 node "$here/measure.mjs" --help > "$out" 2>&1 || { echo "--help did not exit 0"; status=1; }
 expect "--help" "usage: node measure.mjs"
 
+# The look: the template tells fire on a generic public page; a page that chose its face,
+# its scale and its one accent raises nothing with --page, and only its scale and its slow
+# entrance without it.
+measure "$base/generic.html" --widths 1280 --page
+expect "generic.html --page" "typeface named but not served by the page"
+expect "generic.html --page" "- Display Nowhere on h1"
+expect "generic.html --page" "public page set in a system face"
+expect "generic.html --page" "the generated gradient: violet into blue or pink (2)"
+expect "generic.html --page" "controls in more than two accent hues"
+refuse "generic.html --page" "WARN transition longer than 500 ms"
+measure "$base/crafted.html" --widths 1280,390 --page
+expect "crafted.html --page" "0 failing check(s), 0 warning(s)"
+expect "crafted.html --page" "typefaces in use: Fixture Face, ui-monospace"
+measure "$base/crafted.html" --widths 1280
+expect "crafted.html" "WARN distinct type sizes on the page"
+expect "crafted.html" "WARN transition longer than 500 ms"
+refuse "crafted.html" "system face"
+
 if measure "$base/good.html" --press "button.primary" --scale 16,32; then
   grep -q "^WARN" "$out" && { echo "good.html raised a warning:"; grep "^WARN" "$out"; status=1; }
 else
   echo "good.html failed:"; grep "^FAIL" "$out"; status=1
 fi
 
-[ "$status" -eq 0 ] && echo "selftest: bad.html trips $count named lines, the scale, empty-page, stepped-state, walk-budget, dark, ready, loading, picture, inventory and recording checks fire, good.html raises nothing"
+[ "$status" -eq 0 ] && echo "selftest: bad.html trips $count named lines, the scale, empty-page, stepped-state, walk-budget, dark, look, ready, loading, picture, inventory and recording checks fire, good.html raises nothing"
 exit "$status"

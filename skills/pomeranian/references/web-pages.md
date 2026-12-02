@@ -1,9 +1,9 @@
 # Public pages: landing, marketing, pricing, first run
 
 For a page whose reader has not chosen the product yet, and for the first minutes after
-they have. `outcome-first-rules.md` is for the tool itself. The look (palette, type,
-composition) comes from the project's brand and from `design-taste-frontend`; this file
-is what the page must say and do, whatever it looks like.
+they have. `outcome-first-rules.md` is for the tool itself. The look comes from the
+project's brand, else from `art-direction.md`; this file is what the page must say and
+do, whatever it looks like.
 
 A name in brackets is who said it, in a public talk, post or interview; the figures are theirs, from their product, and are a reason to
 try the rule, never a promise of the same lift.
@@ -24,8 +24,8 @@ try the rule, never a promise of the same lift.
   is true and can be shown. Never an invented figure, customer or review.
 
 ## 2. Order of the page
-The order is the order of the argument for this product, and where `design-taste-frontend`
-has dealt a blueprint, that blueprint is the order. The list below is what a page must
+The order is the order of the argument for this product, set in the brief's shape. An
+instrument's blueprint is raw material, never the order. The list below is what a page must
 have answered by its end, in the sequence that most often works. Used unchanged on
 every page it becomes a tell itself, so drop what this product has nothing true to say
 about:
@@ -145,8 +145,8 @@ purpose, never by accident:
   animations that were not smooth]
 
 ## 7. What reads as generated
-Read the dated registries before designing a public page, and check the result against
-them: `design-taste-frontend/references/tells.md` and `impeccable/reference/craft-floor.md`.
+The tells and their fixes are in `art-direction.md` section 10. Read the dated
+registries too when they are installed, and check the result against them: `design-taste-frontend/references/tells.md` and `impeccable/reference/craft-floor.md`.
 The short list, agreed by every source behind this skill:
 
 - Violet or indigo gradients, glows, gradient text, glass cards.

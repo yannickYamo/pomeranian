@@ -15,6 +15,9 @@ marked "assumed"; a line that does not apply to this task is left out. The build
 - **Outcome:** <one sentence: what they leave with>
 - **Outcome words:** <the one vocabulary; the owner's ruling where the product gives a verdict>
 - **Budget:** <presses and seconds from a cold start to the outcome>
+- **World:** <This product is [a world], and its answer is drawn as [the device]>
+- **Direction:** <the recipe and the one taken, with type pair, palette, hero and motion signature; the two not taken, one line each>
+- **The bar:** <the best product in this category, to put the pictures beside>
 - **Shape:** <the two or three sketched, the one taken and why>
 - **The one primary action:** <on the first screen>
 - **Must feel like:** <two or three words>

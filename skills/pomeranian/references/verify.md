@@ -70,7 +70,9 @@ task is too small for a reviewer.
 
    Keep it in the project beside its tests, named `<screen>.walk.mjs`: a name with
    `.test.` or `.spec.` in it is picked up by the project's test runner and fails
-   there. Other flags: `--dark` (the dark theme), `--decision` (a tighter word
+   there. Other flags: `--page` (a public page: landing, marketing, pricing,
+   portfolio; a display type scale and a slow entrance are its choice and are not
+   warned, a system face for its words is), `--dark` (the dark theme), `--decision` (a tighter word
    budget), `--press "<selector>"` (time to first change; it runs before the steps),
    `--wait <ms>` (settle time before measuring, 800 by default: raise it for a page
    that inserts a banner late), `--widths`, `--max`, `--json`, and `--ready`,
@@ -106,9 +108,12 @@ task is too small for a reviewer.
    that never cleared, at the states after the one it failed; an element whose class says skeleton,
    spinner or loader (often left on finished content, so check the picture); text cut
    off by its box, text on other text, a type size off the
-   project's scale (or more than eight sizes when no scale is given), more than one loud
-   button on the first screen, the word budget, `transition: all`, a transition over
-   500 ms, ease-in, an entrance from `scale(0)`, no `:active` style, no reduced-motion
+   project's scale (or more than eight sizes when no scale is given, except with
+   `--page`; the designed figure's sizes belong in `--scale`), more than one loud button on the first screen, a typeface named but not
+   served by the page (customers see a fallback), with `--page` the words set in a
+   system face, a violet gradient into blue or pink on a button, a headline or a large
+   ground, controls in more than two accent hues, the word budget, `transition: all`, a transition over
+   500 ms (not with `--page`), ease-in, an entrance from `scale(0)`, no `:active` style, no reduced-motion
    rule, text under 12 px, an input under 16 px on a phone, an image with no reserved
    size. It prints what it measured, the choices on the first screen and the rows the
    main heading takes.
@@ -135,8 +140,9 @@ task is too small for a reviewer.
    block, merged a label and moved a clock on (the three named, the hidden label and the
    moved unit warned, the clock warned apart, the rest left alone); a page that answers
    only from a recording, with and without it; presses counted across a reload; bad
-   `--timeout`, `--shots` and `--har` values refused; and a clean fixture that must
-   raise nothing. Run it after changing the script. It
+   `--timeout`, `--shots` and `--har` values refused; a generic public page that must
+   show its template tells and a crafted one, with a face it serves itself, that must
+   raise nothing with `--page`; and a clean fixture that must raise nothing. Run it after changing the script. It
    does not prove console errors, failed requests, a shift over 0.1, a slow press, the
    word budget, the phone-only checks, or most of the exemptions above; those were checked
    against a separate set of pages when they were written.

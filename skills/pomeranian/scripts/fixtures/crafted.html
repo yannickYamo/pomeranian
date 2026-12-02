@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crafted fixture</title>
+<style>
+  /* A public page that chose its look: a face it serves itself (face.woff, drawn for this
+     test), a mono for data, a display scale of nine sizes, one accent, a small drawn orb in
+     violet and pink, and a slow entrance.
+     With --page none of that is warned; without it, the scale and the entrance are. */
+  @font-face { font-family: "Fixture Face"; src: url(face.woff) format("woff"); font-display: block; }
+  :root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --accent: #1f5e3b; }
+  body { font: 16px/1.5 "Fixture Face", sans-serif; margin: 24px; background: #f6f7f4; color: #1a1714; max-width: 70ch; }
+  h1 { font-size: 72px; line-height: 1; margin: 0 0 16px; }
+  h2 { font-size: 40px; margin: 32px 0 8px; } h3 { font-size: 28px; margin: 24px 0 8px; }
+  .lede { font-size: 22px; } .small { font-size: 14px; } .tiny { font-size: 13px; } .kicker { font-size: 18px; }
+  .figure { font-size: 96px; line-height: 1; display: block; }
+  code { font: 15px/1.4 ui-monospace, monospace; }
+  button { font: inherit; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid #1a1714; background: #f6f7f4; color: #1a1714; transition: transform 160ms var(--ease-out); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button:active { transform: scale(0.97); }
+  button:focus-visible, a:focus-visible { outline: 2px solid #1a1714; outline-offset: 2px; }
+  a { color: var(--accent); }
+  /* A small drawn shape in violet and pink is art, not the generated wash. */
+  .orb { display: block; width: 80px; height: 80px; border-radius: 50%; background: radial-gradient(circle, #a855f7, #ec4899); }
+  .enter { transition: opacity 700ms var(--ease-out); }
+  @media (prefers-reduced-motion: reduce) { .enter, button { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">Spring list</p>
+<h1 class="enter">Seeds that grow</h1>
+<p class="lede">Twelve kinds, chosen for small gardens.</p>
+<span class="figure">12</span>
+<span class="orb" aria-hidden="true"></span>
+<h2>How it works</h2>
+<h3>Pick, sow, wait</h3>
+<p>Order by <code>09:30</code> and it ships <a href="#today">today</a>.</p>
+<p class="small" id="today">Ships from the shop.</p>
+<p class="tiny">Prices include tax.</p>
+<button class="primary">Order the box</button>
+<button>See the list</button>
+</main>
+</body>
+</html>
