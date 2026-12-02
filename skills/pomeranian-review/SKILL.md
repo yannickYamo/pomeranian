@@ -76,7 +76,9 @@ the change does not need.
 8. **verdict.** Someone who did not polish it: Impeccable's `impeccable-finish-reviewer`
    agent with the direction contract when Impeccable gave the direction; otherwise
    Impeccable `critique`, its closing question answered from the brief. Beside it, one
-   walk of the top job as the customer. Fix the top three findings, look once more, stop.
+   walk of the top job as the customer. A reviewer without a browser gets the pictures
+   handed to it: one raw frame per screen at each width, at exactly the viewport size and
+   device pixel ratio 1, never a scaled side-by-side. Fix the top three findings, look once more, stop.
    Record the verdict step with what it found and what was fixed.
 
 Measure after each step, not each edit (a full run with steps can take minutes); a polish
