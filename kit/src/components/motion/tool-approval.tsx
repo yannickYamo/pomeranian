@@ -63,12 +63,23 @@ export function ToolApproval({
   // Focus moves only after a choice made here, never when the card first appears.
   const focusNext = useRef<"allow" | "undo" | "summary" | null>(null);
   const onAllowRef = useRef(onAllow);
+  // An Allow still inside its undo window; it is carried out even if the card leaves first.
+  const allowPending = useRef(false);
+  // Set once per choice, so a screen reader hears each decision once.
+  const [announcement, setAnnouncement] = useState("");
   const titleId = useId();
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     onAllowRef.current = onAllow;
   }, [onAllow]);
+
+  useEffect(
+    () => () => {
+      if (allowPending.current) onAllowRef.current?.();
+    },
+    [],
+  );
 
   useEffect(() => {
     const node = inner.current;
@@ -84,6 +95,7 @@ export function ToolApproval({
       // Undo is about to leave the page; a keyboard user on it would lose their place.
       if (document.activeElement === undoButton.current) focusNext.current = "summary";
       setUndoable(false);
+      allowPending.current = false;
       onAllowRef.current?.();
     }, undoSeconds * 1000);
     return () => window.clearTimeout(timer);
@@ -99,6 +111,9 @@ export function ToolApproval({
   const decide = (next: ToolDecision) => {
     focusNext.current = next === "pending" ? "allow" : next === "allowed" && undoSeconds > 0 ? "undo" : "summary";
     setUndoable(next === "allowed" && undoSeconds > 0);
+    allowPending.current = next === "allowed" && undoSeconds > 0;
+    const undoNote = next === "allowed" && undoSeconds > 0 ? ` Undo is available for ${undoSeconds} seconds.` : "";
+    setAnnouncement(next === "pending" ? "" : `${next === "allowed" ? "Allowed" : "Denied"}: ${action}.${undoNote}`);
     if (decision === undefined) setOwnDecision(next);
     onDecisionChange?.(next);
     if (next === "denied") onDeny?.();
@@ -184,7 +199,7 @@ export function ToolApproval({
         </div>
       </motion.div>
       <span role="status" className="sr-only">
-        {pending ? "" : `${current === "allowed" ? "Allowed" : "Denied"}: ${action}.${showUndo ? ` Undo is available for ${undoSeconds} seconds.` : ""}`}
+        {announcement}
       </span>
     </div>
   );

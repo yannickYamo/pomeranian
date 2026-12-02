@@ -15,8 +15,20 @@ kill -0 "$server" 2>/dev/null || { echo "selftest: the fixture server did not st
 base="http://127.0.0.1:$port"
 status=0
 measure() { node "$here/measure.mjs" "$@" >"$out" 2>&1; }
-expect() { grep -qF -- "$2" "$out" || { echo "MISSED on $1: $2"; status=1; }; }
-refuse() { if grep -qF -- "$2" "$out"; then echo "WRONGLY RAISED on $1: $2"; status=1; fi; }
+# A line expected to start with a count is matched from its first digit, so
+# "0 failing" is never found inside "10 failing".
+has() {
+  case "$1" in
+    [0-9]*) grep -qE -- "(^|[^0-9])$(printf '%s' "$1" | sed 's/[][\.*^$(){}?+|/]/\\&/g')" "$out" ;;
+    *) grep -qF -- "$1" "$out" ;;
+  esac
+}
+expect() { has "$2" || { echo "MISSED on $1: $2"; status=1; }; }
+refuse() { if has "$2"; then echo "WRONGLY RAISED on $1: $2"; status=1; fi; }
+
+# The matcher itself: a count of 10 must not pass for 0.
+echo "10 failing check(s), 0 warning(s)" >"$out"
+if has "0 failing check(s), 0 warning(s)"; then echo "selftest: 0 failing matched inside 10 failing"; status=1; fi
 
 measure "$base/bad.html" --widths 1280 --max 12
 [ "$?" -eq 1 ] || { echo "bad.html did not exit 1"; status=1; }

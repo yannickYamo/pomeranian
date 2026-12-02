@@ -159,6 +159,7 @@ export function SettingsPage({ initial = SAVED, failNextSave = false, className 
   const update = (patch: Partial<SettingsForm>) => {
     setForm((current) => ({ ...current, ...patch }));
     setJustSaved(false);
+    setFailed(false);
     setAnnounce("");
     const cleared = Object.keys(patch).filter((key) => key in errors);
     if (cleared.length) setErrors((current) => Object.fromEntries(Object.entries(current).filter(([key]) => !cleared.includes(key))));
@@ -351,8 +352,9 @@ export function SettingsPage({ initial = SAVED, failNextSave = false, className 
             ) : null}
           </div>
 
-          {/* The bar's room is held, so nothing below it moves when it rises. */}
-          <div className="min-h-16 px-4 pb-3">
+          {/* The bar's room is held at its tallest (touch targets; stacked on a phone), so nothing
+              moves when it rises, leaves or changes its message. */}
+          <div className="min-h-[4.5rem] px-4 pb-3 pointer-coarse:min-h-[4.75rem] max-sm:min-h-[6.75rem]">
             <AnimatePresence initial={false}>
               {showBar ? (
                 <motion.div
@@ -364,7 +366,7 @@ export function SettingsPage({ initial = SAVED, failNextSave = false, className 
                   exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: "0.75rem", scale: ENTER_SCALE }}
                   transition={reduceMotion ? FADE : SPRING_DEFAULT}
                   className={cn(
-                    "sticky bottom-3 z-10 mx-auto flex w-full max-w-lg flex-wrap items-center justify-between gap-3 rounded-lg border bg-popover px-4 py-2 text-popover-foreground shadow-(--shadow-float)",
+                    "sticky bottom-3 z-10 mx-auto flex w-full max-w-lg items-center justify-between gap-3 rounded-lg max-sm:flex-col max-sm:items-stretch border bg-popover px-4 py-2 text-popover-foreground shadow-(--shadow-float)",
                     failed ? "border-destructive/50" : "border-border",
                   )}
                 >
@@ -372,7 +374,7 @@ export function SettingsPage({ initial = SAVED, failNextSave = false, className 
                     {saving ? (
                       "Saving your changes"
                     ) : failed ? (
-                      "Your changes could not be saved. They are kept here."
+                      "Not saved. Your changes are kept here."
                     ) : changes > 0 ? (
                       <>
                         <NumberTicker value={changes} format={ROLL_WHOLE} className="font-medium" /> unsaved {changes === 1 ? "change" : "changes"}

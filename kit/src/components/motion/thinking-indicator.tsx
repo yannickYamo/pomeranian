@@ -39,7 +39,7 @@ export function ThinkingIndicator({ label = "Thinking", delay = 300, className, 
 
   return (
     // The status region exists from the start, so the label is announced when it appears.
-    <div {...divProps} role="status" aria-busy="true" className={cn("inline-flex min-h-6 items-center gap-2 text-sm", className)}>
+    <div {...divProps} role="status" className={cn("inline-flex min-h-6 items-center gap-2 text-sm", className)}>
       {shown && (
         <>
           <motion.span aria-hidden="true" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={FADE} className="flex items-center gap-1.5">

@@ -226,6 +226,11 @@ export function HoldToConfirmButton({
         if (!event.defaultPrevented) handlePointerEnd(event);
       }}
       onPointerDown={handlePointerDown}
+      // A long press on a phone would open the system menu and end the hold early.
+      onContextMenu={(event) => {
+        event.preventDefault();
+        buttonProps.onContextMenu?.(event);
+      }}
       onPointerUp={(event) => {
         buttonProps.onPointerUp?.(event);
         if (!event.defaultPrevented) handlePointerEnd(event);

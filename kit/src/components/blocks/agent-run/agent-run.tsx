@@ -149,7 +149,7 @@ export function AgentRun({ initialPhase = "working", task = TASK, failTests = in
   const failedId = phase === "failed" ? STEPS[TEST_STEP]?.id : undefined;
 
   return (
-    <BlockFrame aria-labelledby={titleId} aria-busy={active || undefined} className={className}>
+    <BlockFrame aria-labelledby={titleId} className={className}>
       <header className="flex items-start justify-between gap-3 border-b border-border px-4 py-3">
         <div className="flex min-w-0 flex-col gap-1">
           <h3 id={titleId} className="text-base font-medium text-balance [overflow-wrap:anywhere]">
