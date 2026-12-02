@@ -1,0 +1,253 @@
+// From better-design (MIT), adapted for the Pomeranian kit: the hold is 1200 ms instead of
+// 1600, the drain uses --spring-default, the kit's radius and 44 px on touch, and under
+// reduced motion the fill shows progress by opacity instead of growing across.
+// Use it only for what cannot be undone; anything reversible takes UndoButton instead.
+import {
+  type ComponentPropsWithoutRef,
+  type KeyboardEvent,
+  type PointerEvent,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import { animate, useReducedMotion, type AnimationPlaybackControls } from "motion/react";
+import { CheckIcon } from "lucide-react";
+
+import { cn } from "@/lib/utils";
+import { SPRING_DEFAULT } from "@/lib/motion";
+
+/** Whether the person confirmed by pointer or by keyboard, so the caller can answer in kind. */
+export type ConfirmationInput = "keyboard" | "pointer";
+
+/** Where the button is in its hold cycle. */
+export type HoldStatus = "idle" | "holding" | "confirmed";
+
+export type HoldToConfirmButtonProps = Omit<ComponentPropsWithoutRef<"button">, "children" | "onClick"> & {
+  children?: ReactNode;
+  confirmedContent?: ReactNode;
+  /** How long the press must be held, in milliseconds. */
+  duration?: number;
+  onConfirm: (input: ConfirmationInput) => void;
+  /** How long the confirmed face stays before the button resets. Zero keeps it. */
+  resetAfter?: number;
+};
+
+/**
+ * A sustained press before an action that cannot be undone, so a stray click cannot set it
+ * off. Space or Enter held does the same from the keyboard. Releasing early drains the fill.
+ */
+export function HoldToConfirmButton({
+  children = "Hold to confirm",
+  className,
+  confirmedContent,
+  disabled,
+  duration = 1200,
+  onConfirm,
+  resetAfter = 1800,
+  ...buttonProps
+}: HoldToConfirmButtonProps) {
+  const [status, setStatus] = useState<HoldStatus>("idle");
+  // The fill is painted straight onto its element each frame; a state update per frame would re-render sixty times a second.
+  const fillRef = useRef<HTMLSpanElement>(null);
+  const drainRef = useRef<AnimationPlaybackControls | null>(null);
+  const activePointerRef = useRef<number | null>(null);
+  const activeInputRef = useRef<ConfirmationInput | null>(null);
+  const activeKeyRef = useRef<string | null>(null);
+  const animationFrameRef = useRef<number | null>(null);
+  const resetTimerRef = useRef<number | null>(null);
+  const onConfirmRef = useRef(onConfirm);
+  const startedAtRef = useRef(0);
+  const confirmedRef = useRef(false);
+  const reduceMotion = useReducedMotion() ?? false;
+
+  const paint = useCallback(
+    (progress: number, drain = false) => {
+      const fill = fillRef.current;
+      if (!fill) return;
+      drainRef.current?.stop();
+      drainRef.current = null;
+      if (reduceMotion) {
+        // Progress by strength of colour: nothing grows or moves.
+        fill.style.transform = "scaleX(1)";
+        fill.style.opacity = String(progress);
+        return;
+      }
+      fill.style.opacity = "1";
+      if (drain) {
+        drainRef.current = animate(fill, { scaleX: progress }, SPRING_DEFAULT);
+        return;
+      }
+      fill.style.transform = `scaleX(${progress})`;
+    },
+    [reduceMotion],
+  );
+
+  useEffect(() => {
+    onConfirmRef.current = onConfirm;
+  }, [onConfirm]);
+
+  const clearAnimationFrame = useCallback(() => {
+    if (animationFrameRef.current === null) return;
+    window.cancelAnimationFrame(animationFrameRef.current);
+    animationFrameRef.current = null;
+  }, []);
+
+  const reset = useCallback(() => {
+    clearAnimationFrame();
+    confirmedRef.current = false;
+    activePointerRef.current = null;
+    activeInputRef.current = null;
+    activeKeyRef.current = null;
+    paint(0, true);
+    setStatus("idle");
+  }, [clearAnimationFrame, paint]);
+
+  const complete = useCallback(() => {
+    if (confirmedRef.current) return;
+    confirmedRef.current = true;
+    const input = activeInputRef.current ?? "pointer";
+    activeInputRef.current = null;
+    clearAnimationFrame();
+    paint(1);
+    setStatus("confirmed");
+    onConfirmRef.current(input);
+    if (resetAfter > 0) resetTimerRef.current = window.setTimeout(reset, resetAfter);
+  }, [clearAnimationFrame, paint, reset, resetAfter]);
+
+  const updateProgress = useCallback(() => {
+    const progress = Math.min(1, (performance.now() - startedAtRef.current) / Math.max(1, duration));
+    paint(progress);
+    if (progress >= 1) {
+      complete();
+      return;
+    }
+    animationFrameRef.current = window.requestAnimationFrame(updateProgress);
+  }, [complete, duration, paint]);
+
+  const begin = useCallback(
+    (input: ConfirmationInput) => {
+      if (disabled || status !== "idle" || activeInputRef.current !== null) return false;
+      activeInputRef.current = input;
+      confirmedRef.current = false;
+      startedAtRef.current = performance.now();
+      paint(0);
+      setStatus("holding");
+      animationFrameRef.current = window.requestAnimationFrame(updateProgress);
+      return true;
+    },
+    [disabled, paint, status, updateProgress],
+  );
+
+  const cancel = useCallback(() => {
+    if (confirmedRef.current) return;
+    reset();
+  }, [reset]);
+
+  // Disabling the button mid-hold cancels the hold.
+  const [wasDisabled, setWasDisabled] = useState(disabled);
+  if (disabled !== wasDisabled) {
+    setWasDisabled(disabled);
+    if (disabled && status === "holding") setStatus("idle");
+  }
+
+  useEffect(() => {
+    if (status === "idle" && activeInputRef.current !== null) cancel();
+  }, [cancel, status]);
+
+  useEffect(
+    () => () => {
+      clearAnimationFrame();
+      drainRef.current?.stop();
+      if (resetTimerRef.current !== null) window.clearTimeout(resetTimerRef.current);
+    },
+    [clearAnimationFrame],
+  );
+
+  function handlePointerDown(event: PointerEvent<HTMLButtonElement>) {
+    buttonProps.onPointerDown?.(event);
+    if (event.defaultPrevented) return;
+    if (event.button !== 0 || activePointerRef.current !== null) return;
+    if (!begin("pointer")) return;
+    activePointerRef.current = event.pointerId;
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+
+  // Only the pointer that opened the hold can end it.
+  function handlePointerEnd(event: PointerEvent<HTMLButtonElement>) {
+    if (activePointerRef.current !== event.pointerId) return;
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+    activePointerRef.current = null;
+    cancel();
+  }
+
+  function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
+    buttonProps.onKeyDown?.(event);
+    if (event.defaultPrevented) return;
+    if (event.repeat || (event.key !== " " && event.key !== "Enter")) return;
+    event.preventDefault();
+    // Remember which key opened the hold: releasing the other key must not cancel it.
+    if (begin("keyboard")) activeKeyRef.current = event.key;
+  }
+
+  function handleKeyUp(event: KeyboardEvent<HTMLButtonElement>) {
+    buttonProps.onKeyUp?.(event);
+    if (event.defaultPrevented) return;
+    if (activeInputRef.current !== "keyboard" || event.key !== activeKeyRef.current) return;
+    event.preventDefault();
+    activeKeyRef.current = null;
+    cancel();
+  }
+
+  return (
+    <button
+      {...buttonProps}
+      type={buttonProps.type ?? "button"}
+      className={cn(
+        "relative isolate h-9 min-w-44 cursor-pointer touch-manipulation overflow-hidden rounded-lg border border-destructive/45 bg-destructive/10 px-4 text-sm font-medium text-destructive outline-none select-none pointer-coarse:h-11",
+        "focus-visible:ring-3 focus-visible:ring-destructive/30 disabled:cursor-not-allowed disabled:opacity-50",
+        className,
+      )}
+      data-status={status}
+      disabled={disabled}
+      onBlur={(event) => {
+        buttonProps.onBlur?.(event);
+        if (!event.defaultPrevented) cancel();
+      }}
+      onKeyDown={handleKeyDown}
+      onKeyUp={handleKeyUp}
+      onLostPointerCapture={(event) => {
+        buttonProps.onLostPointerCapture?.(event);
+        if (!event.defaultPrevented) handlePointerEnd(event);
+      }}
+      onPointerCancel={(event) => {
+        buttonProps.onPointerCancel?.(event);
+        if (!event.defaultPrevented) handlePointerEnd(event);
+      }}
+      onPointerDown={handlePointerDown}
+      onPointerUp={(event) => {
+        buttonProps.onPointerUp?.(event);
+        if (!event.defaultPrevented) handlePointerEnd(event);
+      }}
+    >
+      <span
+        ref={fillRef}
+        aria-hidden="true"
+        // Never a Tailwind scale class here: it sets the CSS `scale` property, which multiplies the painted transform.
+        style={{ transform: "scaleX(0)" }}
+        className="absolute inset-0 -z-10 origin-left bg-destructive/20"
+      />
+      <span className="flex items-center justify-center gap-2">
+        {status === "confirmed"
+          ? (confirmedContent ?? (
+              <>
+                <CheckIcon aria-hidden="true" className="size-4" />
+                Confirmed
+              </>
+            ))
+          : children}
+      </span>
+    </button>
+  );
+}

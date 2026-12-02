@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { LinkIcon, Loader2Icon, MoreHorizontalIcon } from "lucide-react";
 
@@ -43,16 +43,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Toaster } from "@/components/ui/sonner";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
-function Part({ id, title, children }: { id: string; title: string; children: ReactNode }) {
-  return (
-    <section aria-labelledby={`${id}-title`} className="flex flex-col gap-4 rounded-xl border bg-card p-4 text-card-foreground">
-      <h2 id={`${id}-title`} className="text-base font-medium">
-        {title}
-      </h2>
-      {children}
-    </section>
-  );
-}
+import { AgentRunPart, MetricsPart, SettingsPart } from "./demos/blocks";
+import { AssistantPart, ToolApprovalPart } from "./demos/ai";
+import { HoldPart, NumberTickerPart, SegmentedPart, StatusBadgePart, SubmitPart, UndoPart } from "./demos/micro";
+import { Part } from "./part";
+
 
 function Buttons() {
   const [pending, setPending] = useState(false);
@@ -444,6 +439,20 @@ export default function App() {
         <TooltipAndToast />
         <AccordionPart />
         <ListPart />
+        <h2 className="pt-4 text-lg font-medium">Micro-interactions</h2>
+        <NumberTickerPart />
+        <SubmitPart />
+        <UndoPart />
+        <HoldPart />
+        <StatusBadgePart />
+        <SegmentedPart />
+        <h2 className="pt-4 text-lg font-medium">Assistant and agent</h2>
+        <AssistantPart />
+        <ToolApprovalPart />
+        <h2 className="pt-4 text-lg font-medium">Blocks</h2>
+        <AgentRunPart />
+        <MetricsPart />
+        <SettingsPart />
       </main>
       <Toaster />
     </TooltipProvider>

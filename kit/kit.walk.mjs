@@ -146,4 +146,279 @@ export default async function steps(api) {
   await check("list: loaded after retry");
   await page.click("#list-long");
   await check("list: long content");
+
+  await microInteractions(api);
+  await assistant(api);
+  await blocks(api);
+}
+
+// A face swap or a roll takes up to 400 ms; a state is measured once it has landed.
+const landed = (page) => page.waitForTimeout(450);
+
+// ---- Micro-interactions ----
+async function microInteractions(api) {
+  const { page, check, assert } = api;
+  const attr = (selector, name) => page.locator(selector).getAttribute(name);
+  const focusedText = () => page.evaluate(() => document.activeElement?.textContent ?? "");
+
+  // Number ticker: a change, a very large count, none.
+  await page.click("#ticker-add");
+  await landed(page);
+  await check("number ticker: changed");
+  assert("number ticker: reads the new figure", (await page.locator("#ticker-value .sr-only").textContent()) === "170");
+  await page.click("#ticker-large");
+  await landed(page);
+  await check("number ticker: long content");
+  await page.click("#ticker-zero");
+  await landed(page);
+  await check("number ticker: none");
+
+  // Submit button: pending keeps focus and its width, then success; a failure names the retry.
+  const width = (await page.locator("#submit-ok").boundingBox()).width;
+  await page.click("#submit-ok");
+  assert("submit: pending keeps focus", (await focusedId(page)) === "submit-ok");
+  assert("submit: pending keeps the width", Math.abs((await page.locator("#submit-ok").boundingBox()).width - width) < 1);
+  await check("submit: pending", { loading: true });
+  await page.locator('#submit-ok[data-status="success"]').waitFor();
+  await landed(page);
+  await check("submit: success");
+  await page.locator('#submit-ok[data-status="idle"]').waitFor();
+  await page.click("#submit-fail");
+  await page.locator('#submit-fail[data-status="failure"]').waitFor();
+  await landed(page);
+  await check("submit: failure");
+  assert("submit: a failure names the retry", (await page.locator("#submit-fail").innerText()).includes("Try again"));
+
+  // Undo button: the action runs at once and offers Undo; Undo reverses it; left alone, it commits.
+  await page.click("#undo-archive");
+  assert("undo: the action ran at once", (await attr("#undo-archive", "data-pending")) === "true");
+  await landed(page);
+  await check("undo: open");
+  await page.click("#undo-archive");
+  assert("undo: Undo reverses it", (await attr("#undo-archive", "data-pending")) === "false");
+  await landed(page);
+  await check("undo: undone");
+  await page.click("#undo-archive");
+  await page.mouse.move(0, 0);
+  await page.focus("#ticker-add");
+  await page.locator('#undo-archive[data-pending="false"]').waitFor({ timeout: 10000 });
+  await landed(page);
+  await check("undo: committed");
+
+  // Hold to confirm: a short press does nothing; a full hold confirms; the keyboard holds too.
+  const hold = page.locator("#hold-delete");
+  await hold.hover();
+  await page.mouse.down();
+  await page.waitForTimeout(250);
+  assert("hold: the press is answered at once", (await hold.getAttribute("data-status")) === "holding");
+  await page.mouse.up();
+  assert("hold: an early release does nothing", (await hold.getAttribute("data-status")) === "idle");
+  await page.mouse.down();
+  await page.waitForTimeout(1400);
+  await page.mouse.up();
+  assert("hold: a full hold confirms", (await hold.getAttribute("data-status")) === "confirmed");
+  await check("hold: confirmed");
+  await page.locator('#hold-delete[data-status="idle"]').waitFor({ timeout: 5000 });
+  await page.focus("#hold-delete");
+  await page.keyboard.down("Space");
+  await page.waitForTimeout(1400);
+  await page.keyboard.up("Space");
+  assert("hold: the keyboard can hold", (await hold.getAttribute("data-status")) === "confirmed");
+  await page.locator('#hold-delete[data-status="idle"]').waitFor({ timeout: 5000 });
+
+  // Status badge: syncing, synced, failed.
+  await page.click("#badge-run");
+  await landed(page);
+  await check("status badge: pending", { loading: true });
+  await page.locator('#badge-live[data-status="success"]').waitFor();
+  await landed(page);
+  await check("status badge: success");
+  await page.click("#badge-fail");
+  await page.locator('#badge-live[data-status="failure"]').waitFor();
+  await landed(page);
+  await check("status badge: failure");
+
+  // Segmented control: chosen by pointer, then by arrows, which skip the unavailable option.
+  await page.getByRole("radio", { name: "List", exact: true }).click();
+  await landed(page);
+  await check("segmented: chosen");
+  await page.getByRole("radio", { name: "List", exact: true }).focus();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("ArrowRight");
+  assert(
+    "segmented: arrows skip the unavailable option",
+    (await page.getByRole("radio", { name: "Board", exact: true }).getAttribute("aria-checked")) === "true",
+  );
+  assert("segmented: focus follows the choice", (await focusedText()) === "Board");
+  await landed(page);
+  await check("segmented: chosen by keyboard");
+}
+
+// ---- Assistant and agent ----
+async function assistant(api) {
+  const { page, check, assert } = api;
+  const focusedText = () => page.evaluate(() => document.activeElement?.textContent ?? "");
+  const log = page.getByRole("log", { name: "Conversation" });
+
+  // Empty, a draft, sent: thinking, then streaming; a follow-up typed mid-answer; stopped.
+  await check("assistant: empty");
+  await page.fill("#ai-field", "What is due this week?");
+  await check("assistant: a draft");
+  await page.focus("#ai-field");
+  await page.keyboard.press("Enter");
+  await log.getByText("Reading 4 projects").waitFor();
+  await check("assistant: thinking", { loading: true });
+  await page.locator("[data-streaming]").waitFor();
+  await check("assistant: streaming", { loading: true });
+  await page.fill("#ai-field", "Only the overdue ones");
+  await page.getByRole("button", { name: "Stop the answer" }).waitFor();
+  await check("assistant: a follow-up while it answers", { loading: true });
+  await page.getByRole("button", { name: "Stop the answer" }).click();
+  await page.getByText("Stopped. What arrived is kept.").waitFor();
+  assert("assistant: Stop puts focus in the field", (await focusedId(page)) === "ai-field");
+  assert("assistant: the draft survives a stop", (await page.inputValue("#ai-field")) === "Only the overdue ones");
+  await check("assistant: stopped");
+
+  for (const [id, name] of [
+    ["answered", "answered"],
+    ["error", "error"],
+    ["disabled", "disabled"],
+    ["long", "long content"],
+  ]) {
+    await page.click(`#ai-${id}`);
+    if (id === "error") assert("assistant: the error keeps the message", (await page.inputValue("#ai-field")).length > 0);
+    await check(`assistant: ${name}`);
+  }
+
+  // Tool approval: allow with undo, undo, allow again and let it run, then deny.
+  const card = () => page.locator("#approval-card [role=group]").first();
+  await check("approval: asking");
+  await card().getByRole("button", { name: "Allow" }).click();
+  assert("approval: focus lands on Undo", (await focusedText()) === "Undo");
+  await landed(page);
+  await check("approval: allowed, undo open");
+  await card().getByRole("button", { name: "Undo" }).click();
+  assert("approval: Undo asks again, focus on Allow", (await focusedText()) === "Allow");
+  await landed(page);
+  await check("approval: asking again");
+  await card().getByRole("button", { name: "Allow" }).click();
+  await card().getByRole("button", { name: "Undo" }).waitFor({ state: "detached", timeout: 8000 });
+  await landed(page);
+  await check("approval: allowed");
+  await page.click("#approval-reset");
+  await card().getByRole("button", { name: "Deny" }).click();
+  await landed(page);
+  await check("approval: denied");
+}
+
+// ---- Blocks ----
+async function blocks(api) {
+  const { page, check, assert } = api;
+  const within = (id) => page.evaluate((id) => Boolean(document.getElementById(id)?.contains(document.activeElement)), id);
+
+  // Agent run: review, approve, writing, done, the pull request, the steps opened.
+  const run = page.locator("#agent-block");
+  await check("agent run: waiting for review");
+  await run.getByRole("button", { name: "Approve and write" }).click();
+  assert("agent run: focus stays in the run after approval", await within("agent-block"));
+  await check("agent run: writing", { loading: true });
+  await run.getByRole("button", { name: "Open pull request" }).waitFor();
+  await check("agent run: done");
+  await run.getByRole("button", { name: "Open pull request" }).click();
+  assert("agent run: focus stays in the run after opening", await within("agent-block"));
+  await check("agent run: pull request opened");
+  await run.getByRole("button", { name: /^Ran 8 steps/ }).click();
+  await run.getByRole("button", { name: /^Planned/ }).click();
+  await landed(page);
+  await check("agent run: a step opened");
+
+  // Empty, then started; failed, then retried; rejected; long content.
+  await page.click("#agent-empty");
+  await check("agent run: empty");
+  await run.getByRole("button", { name: "Start the run" }).click();
+  await check("agent run: running", { loading: true });
+  await run.getByRole("button", { name: "Approve and write" }).waitFor();
+  await page.click("#agent-failed");
+  await check("agent run: failed");
+  await run.getByRole("button", { name: /^Ran 7 steps/ }).click();
+  await run.getByRole("button", { name: /^Ran the task tests/ }).click();
+  await landed(page);
+  await check("agent run: the failed step opened");
+  await run.getByRole("button", { name: "Run the tests again" }).click();
+  assert("agent run: focus stays in the run after a retry", await within("agent-block"));
+  await run.getByRole("button", { name: "Open pull request" }).waitFor();
+  await check("agent run: done after a retry");
+  await page.click("#agent-rejected");
+  await check("agent run: rejected");
+  await page.click("#agent-long");
+  await check("agent run: long content");
+
+  // Metrics: a range, another figure, no comparison, a point inspected; then every state.
+  const metrics = page.locator("#metrics-block");
+  await metrics.getByRole("radio", { name: "7 days" }).click();
+  await landed(page);
+  await check("metrics: 7 days");
+  await metrics.locator("label", { hasText: "Overdue tasks" }).click();
+  assert("metrics: the figure reads as chosen", await metrics.getByRole("radio", { name: /Overdue tasks/ }).isChecked());
+  await check("metrics: another figure");
+  await metrics.getByRole("switch").click();
+  await check("metrics: no comparison");
+  await metrics.getByRole("application").focus();
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("ArrowLeft");
+  await landed(page);
+  await check("metrics: a point inspected");
+  await page.click("#metrics-loading");
+  await check("metrics: loading", { loading: true });
+  await page.click("#metrics-empty");
+  await check("metrics: empty");
+  await metrics.getByRole("button", { name: "Show the last 90 days" }).click();
+  await metrics.locator("fieldset").waitFor();
+  await page.click("#metrics-error");
+  await check("metrics: error");
+  await metrics.getByRole("button", { name: "Try again" }).click();
+  assert("metrics: focus stays in the block after a retry", await within("metrics-block"));
+  await check("metrics: retrying", { loading: true });
+  await metrics.locator("fieldset").waitFor();
+  await check("metrics: loaded after retry");
+  await page.click("#metrics-long");
+  await check("metrics: long content");
+
+  // Settings: edited, saving, saved; another section; discarded; a bad address refused at its field.
+  const settings = page.locator("section[aria-labelledby=settings-title]");
+  const inSettings = () => settings.evaluate((el) => el.contains(document.activeElement));
+  const save = () => settings.getByRole("button", { name: /^(Save|Try again)$/ });
+  await settings.getByLabel("Full name").fill("Workspace Lead");
+  await check("settings: edited");
+  await save().click();
+  await check("settings: saving", { loading: true });
+  await settings.getByText("Changes saved", { exact: true }).waitFor();
+  assert("settings: focus stays in the block after saving", await inSettings());
+  await check("settings: saved");
+  await settings.getByRole("tab", { name: "Notifications" }).click();
+  await settings.getByRole("switch", { name: "Daily summary" }).click();
+  await check("settings: another section, edited");
+  await settings.getByRole("button", { name: "Discard" }).click();
+  assert("settings: focus stays in the block after discarding", await inSettings());
+  await check("settings: discarded");
+  await settings.getByRole("tab", { name: "Billing" }).click();
+  await settings.getByLabel("Send invoices to").fill("billing");
+  await save().click();
+  const field = settings.getByLabel("Send invoices to");
+  assert("settings: the error moves focus to the field", await field.evaluate((el) => el === document.activeElement));
+  assert("settings: the field reads as invalid", (await field.getAttribute("aria-invalid")) === "true");
+  await check("settings: a bad address");
+
+  // A save that fails keeps every change and offers a retry, which saves.
+  await page.click("#settings-fails");
+  await settings.getByLabel("Full name").fill("Workspace Lead");
+  await save().click();
+  await settings.getByRole("alert").waitFor();
+  assert("settings: a failed save keeps the change", (await settings.getByLabel("Full name").inputValue()) === "Workspace Lead");
+  await check("settings: save failed");
+  await save().click();
+  await settings.getByText("Changes saved", { exact: true }).waitFor();
+  await check("settings: saved after a retry");
+  await page.click("#settings-long");
+  await check("settings: long content");
 }
