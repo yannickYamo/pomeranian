@@ -3,9 +3,11 @@
 ## The selection rule
 
 1. Start from the job and the surface (the brief's Job, Screens, Register).
-2. The floor is the project's own components; else the kit: shadcn on Base UI plus proven
-   blocks and micro-interactions (listed in `kit/README.md`). For an app screen, start from a
-   proven block whose job matches before composing from controls.
+2. The floor is the project's own components; else the kit: shadcn on Base UI
+   (`npx shadcn@latest init`) plus the proven blocks and micro-interactions listed in
+   `kit/README.md` when it is present, all themed through `assets/tokens.css`. For an app
+   screen, start from a proven block whose job matches before composing from controls.
+   Plain HTML takes native elements on the same tokens.
 3. Add a tool only for a job the floor and the model alone don't do well, and write the
    reason in the brief's Tools line ("figures: NumberFlow, the total changes in place").
 4. One tool per job, never two.
