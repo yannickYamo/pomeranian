@@ -111,6 +111,31 @@
   }
 }
 
+/* ---- bridge: shadcn/ui's theme slots read Pomeranian's, so its components take the
+   project's world without restyling. Pointers only, so one block serves light and dark:
+   the slots it points at change with the scheme. shadcn's --accent is already ours by
+   name: a highlighted item takes the one accent, with --accent-text on it ---- */
+:root {
+  --background: var(--ground);
+  --foreground: var(--text);
+  --card: var(--raised);
+  --card-foreground: var(--text);
+  --popover: var(--raised);
+  --popover-foreground: var(--text);
+  --primary: var(--accent);
+  --primary-foreground: var(--accent-text);
+  --secondary: var(--surface);
+  --secondary-foreground: var(--text);
+  --muted: var(--surface);
+  --muted-foreground: var(--text-quiet);
+  --accent-foreground: var(--accent-text);
+  --destructive: var(--danger);
+  --border: var(--line-color);         /* dividers */
+  --input: var(--control-line);        /* a field's edge: 3:1 */
+  --ring: var(--focus);
+  --radius: var(--radius-md);
+}
+
 /* Press feedback on everything pressable. */
 :where(button, [role="button"], a.button) {
   transition: transform var(--dur-press) var(--ease-out);
