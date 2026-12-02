@@ -46,7 +46,7 @@ It wins most clearly where the customer works in the product or looks after mone
 
 ## Failure modes
 
-Counted from the round 8 judge reports (four briefs, the walk and the art at each judging, 20 reports): the three worst findings of each, 60 in all, each sorted into one mode, plus the owner's reasons from the round 7 blind vote. The judges' checks (`optional/reviewer-briefs.md`) come from this table.
+Counted from the judge reports of one blind round (four briefs, the walk and the art at each judging, 20 reports): the three worst findings of each, 60 in all, each sorted into one mode, plus the owner's reasons from an earlier blind vote. The judges' checks (`optional/reviewer-briefs.md`) come from this table.
 
 | Mode | Count | Example | Check |
 |---|---|---|---|
@@ -78,7 +78,7 @@ The labels are the owner's blind votes: for each pair, the side picked, whether 
 | 8 | plant watering, phone | Pomeranian (both would ship) | good | not yet: J-5, J-6, J-7 (stricter than the owner) |
 | 9 | developer tool, landing page, three builds | none would ship; leaned Pomeranian | bugs and unfinished controls: J-2 fail; the dither's rendering defects | art ship; walk not yet: J-2, J-3 |
 
-From round 10 each blind round asks two questions, in this order: which serves you better (what is shown, what is hidden, how fast the job is done), then which looks better. The checks of the first (J-1 to J-7) are calibrated on the first answer, J-8 and J-9 on the second; the first ranks first.
+Each blind round asks two questions, in this order: which serves you better (what is shown, what is hidden, how fast the job is done), then which looks better. The checks of the first (J-1 to J-7) are calibrated on the first answer, J-8 and J-9 on the second; the first ranks first.
 
 - **Split** the labels 10–20% train (examples in a check's critique), 40–45% dev (tuning) and 40–45% test (read once per change) once there are about 20 labelled pairs; until then no rate is claimed.
 - **Report** TPR (the owner failed it and the judge failed it) and TNR (the owner passed it and the judge passed it) per check, never raw agreement. The target is about 90% each.

@@ -8,8 +8,8 @@ description: The end-of-build review of a front end. The best design tools' crit
 A build that passes its measurements can still look unfinished. Its lines miss their
 edge, body text sits at two sizes, a title starts 32 px left of the content under it. The
 detectors do not catch this; the critics do. This review runs the critics of the two
-design tools on the built screens, applies their polish, and keeps a card of what ran.
-**It is not done until the card says so.**
+design tools on the built screens and applies their polish.
+**It is not done until every step the change needs has run.**
 
 ## Before anything
 
@@ -26,7 +26,7 @@ design tools on the built screens, applies their polish, and keeps a card of wha
   rules that a chosen direction may use on purpose); the chosen world wins. Run each tool
   from the folder that holds its own context files (Impeccable's `.impeccable/`), or point
   it there.
-- **A run id** for the card. Every step below ends with one line:
+- **To keep a record,** log each step with one line, and print the card (below):
   ```
   node <pomeranian>/scripts/trace.mjs add <project> <run> review_step '{"step":"layout","tool":"impeccable layout","findings":5,"fixed":5}'
   ```
@@ -49,7 +49,10 @@ the change does not need.
      shows nothing there;
    - Taste `scripts/lint.mjs` and `scripts/inspect.mjs <url>` (`--app` for a screen
      people work in);
-   - with a steps file, `measure.mjs <url> --steps <file>` from the pomeranian skill.
+   - with a steps file, `measure.mjs <url> --steps <file>` from the pomeranian skill;
+   - for a redesign, `measure.mjs --inventory before.json` before the first change and
+     `--compare before.json` after, so no figure, word or test hook is lost (flags in the
+     pomeranian skill's `optional/verify.md`).
 
    A clean scan is a floor, not a finish.
 2. **layout.** Impeccable `layout`, its assessment run apart from the scan's findings
@@ -70,7 +73,7 @@ the change does not need.
    it does not redesign.
 6. **finish.** `make-interfaces-feel-better` through its checklist: optical alignment,
    concentric radii, text wrapping (`text-wrap: balance` on headings, `pretty` on body),
-   tabular numbers, hit areas at least 40 px on touch, shadows and borders consistent.
+   tabular numbers, hit areas 44 px on touch (24 px with a pointer), shadows and borders consistent.
 7. **motion** (only when the build added or changed motion, or this review did): `review-animations`,
    then `transitions-polish` to the project's timing tokens.
 8. **verdict.** Someone who did not polish it: Impeccable's `impeccable-finish-reviewer`
@@ -85,7 +88,7 @@ Measure after each step, not each edit (a full run with steps can take minutes);
 that breaks a state is undone. When the owner's word reverses an assertion in the steps
 file, change that assertion and say so in the report; never delete one to make a run pass.
 
-## The card
+## The card (optional)
 
 ```
 node <pomeranian>/scripts/trace.mjs card <project> <run> [screen|component]
@@ -99,8 +102,8 @@ It prints one mark per step and exits 1 until every step required for that scope
 - ? it was skipped, with why: the owner's to judge;
 - ✗ it never ran.
 
-Report the card as it printed, then the before and after pictures of the screens that
-changed, side by side. A review with a ✗ is not reported as done.
+Report the card as it printed, if kept, then the before and after pictures of the screens
+that changed, side by side. A review with a step not run is not reported as done.
 
 The laws of verifying (a check that cannot fail checks nothing; a picture caught mid-load
 is not evidence; a redesign loses no figure) are in the pomeranian skill's

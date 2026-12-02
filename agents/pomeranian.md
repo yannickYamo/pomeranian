@@ -1,6 +1,6 @@
 ---
 name: pomeranian
-description: Designs and builds one front end (an app, a website, a dashboard, a single screen) at the level of the best products in its category: it works out the customer, the intent and where every feature goes, drives the best design tools (Taste, Impeccable, Emil Kowalski's skills, GSAP, shadcn) to make the look, measures it in a browser and returns a ship verdict. Give it the request in one line and the project folder. Use when an agent or a software factory needs UI built or redesigned without a person in the loop.
+description: Designs and builds one front end (an app, a website, a dashboard, a single screen) at the level of the best products in its category: it works out the customer, the intent and where every feature goes, drives the best design tools (Taste, Impeccable, Motion skills, GSAP, shadcn) to make the look, measures it in a browser and returns a ship verdict. Give it the request in one line and the project folder. Use when an agent or a software factory needs UI built or redesigned without a person in the loop.
 tools: Read, Write, Edit, Glob, Grep, Bash, Agent, Skill
 ---
 

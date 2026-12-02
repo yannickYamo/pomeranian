@@ -1,7 +1,7 @@
 # The look: a world and a signature for each product
 
 A product people love looks like it belongs to its customers and to nothing else. The
-design tools make the look (`tools.md`, `conductor.md`); this file is what Pomeranian
+design tools make the look (`tools.md`); this file is what Pomeranian
 asks of their work and how it judges it. Who the product is for is in `customer.md`;
 what each screen must answer is in `screens.md`. The look never moves the answer: it
 stays first and readable, and the screen around it is art.
@@ -60,7 +60,7 @@ product's own interface (`stageshow`). Never stock people, blobs or emoji as ico
 ## 3. Three directions, then one
 
 The first idea is the category default. Get two or three directions from different
-tools (`conductor.md` section 4); only when no tool can run, from three different recipes
+tools, each given the same brief; only when no tool can run, from three different recipes
 (section 11). Each direction states
 the world sentence and device; the type pair with hero and text sizes; ground, ink,
 accent and one supporting colour in OKLCH; the hero on a phone and a desktop; the image
@@ -68,13 +68,13 @@ mode; the signature motion; and the one risk to readability or speed, with how i
 
 Keep the one that is most this product's own **and** keeps the answer first. Write why in
 the brief; list the others in the hand-over. When the owner asked to explore, build the
-hero of each on one address with a switch (`run.md` stage 1). This takes minutes and is
+hero of each on one address with a switch, the URL keeping the choice. This takes minutes and is
 never the step a budget saves.
 
 ## 4. Brand before screens
 
 With no design system given, the chosen direction becomes a small identity before any
-screen: a name and a wordmark, drawn, not typed in the system face; the type pair, served
+screen: a wordmark of the owner's product name, drawn, not typed in the system face; the type pair, served
 from the project; the palette, with one colour that is this product's own; the device,
 where the answer and the trust moments are. It adds character on top of what the best
 apps of the category do and takes nothing people expect there away; a consumer app
@@ -85,7 +85,7 @@ pictures what is bought. Write it in `DESIGN.md` and offer it as an open decisio
 
 Every category has a look its products share: dark ground, monospace and one acid accent
 for developer tools; white cards and pastel tiles for personal finance. Name it in the
-context pack before any direction is dealt, and reject a direction that lands on it.
+brief before any direction is dealt, and reject a direction that lands on it.
 Keeping what people expect (where the total sits, how a cart works) is right; taking the
 category's face, palette and hero is the template.
 
@@ -94,14 +94,14 @@ category's face, palette and hero is the template.
 In order: the project's `DESIGN.md` or brand file, inside which the product still gets a
 world; a reference the owner names (`from-a-reference.md`), followed faithfully, with the
 brand file still winning on colour, face and voice; else directions dealt by the tools
-from the context pack, one kept and written into `DESIGN.md`, the brand from then on.
+from the brief, one kept and written into `DESIGN.md`, the brand from then on.
 Never the first palette, face or layout that comes to mind.
 
 The register sets the world's volume:
 
 | Register | The world shows in | Motion |
 |---|---|---|
-| **Worked in all day** (editor, inbox, dashboard) | A face set for density, one designed figure, the colour of state, one drawn element | The signatures only, at tool durations |
+| **Worked in all day** (editor, inbox, dashboard) | A face set for density, one designed figure, the colour of state, one drawn element | The touch, and a signature only where it speeds the work |
 | **Visited** (order, track, book) | Every screen: the ground, the device, the figure | The value and trust moments with character |
 | **Public page** (landing, pricing, portfolio) | The whole first screen: the world is the argument | One signature move, an entrance with room |
 
@@ -119,7 +119,8 @@ Two surfaces use one recipe at two volumes and one tokens file.
   accent-text, danger, warning, success, focus. Status is never colour alone.
 - **Derived from a few inputs** (ground, accent, contrast), so dark and high contrast come
   for nothing. Dark has its own tone steps, never an inversion. Build the one the brand or
-  world is; with neither, follow the system setting and measure both (`verify.md`).
+  world is; with neither, follow the system setting and check contrast in both (optionally with
+  `scripts/measure.mjs`, `optional/verify.md`).
 - **On a coloured ground,** text and borders take its hue or white at reduced opacity,
   never grey. [Refactoring UI, Vercel]
 - **Glass** only on controls and navigation, never on content; over bright media, a 35%
@@ -132,19 +133,14 @@ Two surfaces use one recipe at two volumes and one tokens file.
 
 ## 8. The signature
 
-Every world gets four signature motions, values and tools in `delight.md`:
-1. **Entrance**, choreographed once: the hero, then the figure, then the action.
-2. **The value moment:** the device reaches the value (the jar fills, the number rolls).
-3. **The trust moment:** done is shown (a check, a stamp, the money arriving).
-4. **The touch:** press feedback and a hover that answers at once.
-
-One, at the register's volume, is the product's signature (`tools.md`, "Signature";
+The moments that may move are one list, in `delight.md` section 4. One, at the
+register's volume, is the product's signature (`tools.md`, "Signature";
 `effects-and-trends.md` picks the effect). Sound is optional: one short, quiet family for
 the value and trust moments only, following mute and reduced motion, off in one place.
 
 ## 9. Tells: what reads as a template
 
-Pomeranian's own list covers data and figures. For every other tell (copy, gradients,
+Pomeranian's own list covers data, figures and a few counted tells. For every other tell (copy, gradients,
 cards, labels, icons, the cream-and-terracotta look), read the dated registries, Taste's
 `references/tells.md` and Impeccable's `reference/craft-floor.md`, rather than trusting a
 summary.
@@ -158,17 +154,20 @@ summary.
 | A device showing a typical value | The drawing computed from the figure |
 | A chart read through a legend, no value under the pointer | Labels on the lines, the value under the pointer (`screens.md`) |
 | One headline word in its own colour | One ink, unless that word is the world's device |
+| A headline still true with a competitor's name in it | Fix the positioning, not the wording |
+| Labels in tiny spaced capitals | Sentence case at the system's label size |
+| A selected state shown by a bar down the left edge | A fill, a weight or a colour |
+| A consumer or public first view with over three major regions or five visible actions | One main task; simplify the rest away |
 
 A ban moves the model to the next usual look: judge tells in clusters and replace what
-is taken away with the world's own idea. [Haney, Bakaus] `scripts/measure.mjs` catches
+is taken away with the world's own idea. `scripts/measure.mjs` catches
 the measurable ones; the rest is the loop.
 
 ## 10. The look loop
 
-Run by a judge who did not build it (`conductor.md` section 5), after the measuring
-script passes:
-1. **Render** at a phone (390 × 844), a desktop (1440 × 900) and, for an app, 1280 wide
-   (`--shots`).
+Run by someone who did not build it, after the build's checks pass:
+1. **Render** at the widths in `screens.md` section 15 (optionally `scripts/measure.mjs
+   --shots`, `optional/verify.md`).
 2. **Put it beside the bar**, captured the same way (`designlang` tokens, a screenshot,
    store pictures).
 3. **Ask five questions:** could this be another product with the logo covered? Is the
@@ -179,7 +178,7 @@ script passes:
    one slot, the motion skill), then look again. At most two rounds; a third means the
    direction was wrong, so take the next.
 
-The reviewer (`run.md` stage 5b) treats "could be a template" as a blocker.
+Every reviewer treats "could be a template" as a blocker.
 
 ## 11. Recipes (the fallback)
 

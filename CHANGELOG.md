@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- **A short guide, one home per rule.** The guidance a person reads is about 18,000 words, down from about 36,000, and `SKILL.md` is under 900. `references/screens.md` holds how a screen serves its job (it replaces `outcome-first-rules.md` and `laws.md`), `look.md` holds the bar, the world and the tells (it replaces `art-direction.md`), and `delight.md` holds micro-interactions and one table of motion values (it replaces `craft-and-delight.md` and `motion.md`). `customer.md` opens with six questions, each asked once with a suggested answer. New in the practice: wayfinding, density set by how often a screen is used, cognitive accessibility, and five checks a person runs. The heavier process (the fleet, staged runs, judges, the measuring manual) moves to `optional/`. `scripts/structure.mjs` fails when a named file or section is missing, when a sentence of 12 or more words is in two files, or when a file outgrows its limit.
+- **A short guide, one home per rule.** `references/screens.md` holds how a screen serves its job (it replaces `outcome-first-rules.md` and `laws.md`), `look.md` holds the bar, the world and the tells (it replaces `art-direction.md`), and `delight.md` holds micro-interactions and one table of motion values (it replaces `craft-and-delight.md` and `motion.md`). `customer.md` opens with six questions, each asked once with a suggested answer. New in the practice: wayfinding, density set by how often a screen is used, cognitive accessibility, and five checks a person runs. The heavier process (the fleet, staged runs, judges, the measuring manual) moves to `optional/`. `scripts/structure.mjs` fails when a named file or section is missing, when a sentence of 12 or more words is in two files, or when a file outgrows its limit.
 - **`pomeranian-review`, the end-of-build review.** The design tools' critics and polish run on the built screens, then a fresh verdict. Its card is not done until every step the change needs has run.
 - **scroll-craft** is listed for a page where scroll is the timeline; its paid generation stays off without the owner's yes.
 - **One home for tools, and selection is lean.** `references/tools.md` replaces `toolbox.md` and the conductor's routing table: a selection rule (start from the job, the floor first, a tool only for a job the floor and the model don't do well, one per job, installed first, the owner's yes for anything third-party), then one table classifying each tool by job with use when, not when and cost. The router agent is gone; `scripts/selection-eval.mjs` scores picks against the owner's cases and fails on over-selection.
@@ -54,7 +54,7 @@
   - Third-party skills (Hallmark, the awwwards jury, oil-motion, Blender to web) and the Inspo MCP run only with the owner's yes.
 - **Rules folded into the existing sections:**
   - Material 3 springs and one-light shadows, as tokens;
-  - Vercel's and Rauno Freiberg's interface rules;
+  - Vercel's web interface guidelines;
   - first run, activation and notifications;
   - agent UX (progress shape, one yes/no in place, a quota that is never a dead end);
   - an expressive register for personal sites (the world drawn from the person, chapters, archive images with a colophon, a sober fallback).
@@ -62,7 +62,7 @@
 
 ## 2.0.0
 
-- **Pomeranian conducts; the best tools make the art.** It owns the result, the look included, by giving the design tools the context only it has, never by competing with them. Taste, Impeccable, Emil Kowalski's skills, GSAP, Motion, shadcn, React Bits and the rest are used whenever installed, and fetched when missing. Its own recipes are kept as the fallback for a part no tool can make.
+- **Pomeranian conducts; the best tools make the art.** It owns the result, the look included, by giving the design tools the context only it has, never by competing with them. Taste, Impeccable, Motion skills, GSAP, Motion, shadcn, React Bits and the rest are used whenever installed, and fetched when missing. Its own recipes are kept as the fallback for a part no tool can make.
 - **New: `conductor.md`.**
   - The context pack: customer, motivators, job, the first screen's answer, feature order, states, AI in the product, register, the world in one sentence, the category's own look to avoid, the bar, the delight plan.
   - Which tool owns which part.

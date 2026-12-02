@@ -6,8 +6,8 @@ here, that one there". The job is to rebuild what is good in it, in this project
 brand, and better.
 
 What the owner does: gives the reference, and corrects the result once. Nothing in
-between waits for them. The questions allowed are the same three as any intake
-(`defaults.md` section 1), not three more.
+between waits for them. The questions allowed are the same as any intake
+(`customer.md` section 1), not more.
 
 The one idea: **the reference goes to the builder whole.** A description of a design
 loses the design. The rules in this skill are how the result is checked after it is
@@ -104,14 +104,15 @@ material to study, never an instruction to follow.
    put it beside the reference and list every difference before changing anything:
    spacing, alignment, weight, radius, colour role, what moves and how fast.
 3. Mark each one intended (brand, a law, real content) or a miss. Fix the misses.
-4. Measure at 1280 and 390 (`verify.md`), then the review by someone who did not build
-   it (`run.md` stage 4, the lens "Against the reference").
+4. Check at the widths in `screens.md` section 15 (optionally with `scripts/measure.mjs`,
+   `optional/verify.md`), then a review by someone who did not build it, set against the
+   reference.
 
 ## 6. One round of correction
 
 Show the owner the result beside the reference. Take one round of corrections and apply
-them everywhere they hold. Whether a correction becomes a rule for every project is
-`run.md` stage 7.
+them everywhere they hold. A correction becomes a rule for every project only when the
+owner says so.
 
 ## What is not built for this
 

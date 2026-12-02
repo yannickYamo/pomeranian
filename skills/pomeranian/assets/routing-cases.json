@@ -105,7 +105,7 @@
       "labels": {
         "components": "floor"
       },
-      "not": ["Taste", "Impeccable", "better-design registry", "React Bits", "transitions-dev", "Emil Kowalski's skills", "Paper Shaders"],
+      "not": ["Taste", "Impeccable", "better-design registry", "React Bits", "transitions-dev", "Motion skills", "Paper Shaders"],
       "proposed": "written for the lean rule; awaiting the owner's label"
     },
     {
@@ -139,7 +139,7 @@
       "labels": {
         "figures": "NumberFlow"
       },
-      "not": ["GSAP", "Emil Kowalski's skills", "transitions-dev", "React Bits", "Impeccable"],
+      "not": ["GSAP", "Motion skills", "transitions-dev", "React Bits", "Impeccable"],
       "proposed": "written for the lean rule; awaiting the owner's label"
     },
     {

@@ -5,7 +5,9 @@
 //
 // 1. Every path a skill, reference, brief or agent names (references/…, assets/…,
 //    scripts/…, optional/…) exists, except on a line naming another tool, whose paths are its own;
-//    and every "file.md section N" it cites is a section that file has.
+//    and every "file.md section N" it cites is a section that file has. The main path names
+//    an optional file only as optional/<name>.
+//    No guidance file cites a person by name.
 // 2. One home per rule: no sentence of 12 or more words appears in two files.
 // 3. Size: a SKILL.md body stays under 1,200 words, a reference under 3,200, so the
 //    guidance stays short enough to read whole.
@@ -60,6 +62,34 @@ for (const file of checked) {
     for (const n of list.match(/\d+/g))
       if (!headings.get(name).has(n)) findings.push(`${rel(file)} cites ${name} section ${n}, which it does not have`);
   }
+}
+
+// 1c. The main path stands alone: a guidance file names an optional file only as
+//     optional/<name>, so a reader knows it can be skipped.
+const optionalOnly = new Set(
+  markdown(path.join(skill, "optional"))
+    .map((file) => path.basename(file))
+    .filter((name) => !existsSync(path.join(skill, "references", name))),
+);
+for (const file of guidance) {
+  const text = readFileSync(file, "utf8");
+  for (const match of text.matchAll(/(\S*?)([\w-]+\.md)\b/g))
+    if (optionalOnly.has(match[2]) && !match[1].endsWith("optional/"))
+      findings.push(`${rel(file)} names ${match[2]} bare; the main path cites it as optional/${match[2]}, or not at all`);
+}
+
+// 1d. No people: guidance cites practice by what it says, never by who said it. A bracketed
+//     source is a company or a published guide (the list below), never a person's name.
+const sources = new Set(["Vercel", "Apple HIG", "Refactoring UI", "Twilio", "WCAG"]);
+for (const file of [...guidance, ...markdown(path.join(skill, "optional"))]) {
+  const text = readFileSync(file, "utf8").replace(/\s+/g, " ");
+  for (const [, inside] of text.matchAll(/\[([A-Z][^[\]]*?)\](?!\()/g))
+    for (const name of inside
+      .split(":")[0]
+      .split(/[,;]/)
+      .map((part) => part.trim()))
+      if (/^[A-Z][\w'’-]+( [A-Z][\w'’-]+)*$/.test(name) && !sources.has(name))
+        findings.push(`${rel(file)} cites a person, [${name}]; cite what the practice says`);
 }
 
 // 2. One home per rule

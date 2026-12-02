@@ -5,7 +5,7 @@
 1. Start from the job and the surface (the brief's Job, Screens, Register).
 2. The floor is the project's own components; else the kit: shadcn on Base UI
    (`npx shadcn@latest init`), themed through `assets/tokens.css`, only parts proven in
-   `kit/`. Plain HTML takes native elements on the same tokens.
+   the repository's `kit/`, when it is present. Plain HTML takes native elements on the same tokens.
 3. Add a tool only for a job the floor and the model alone don't do well, and write the
    reason in the brief's Tools line ("figures: NumberFlow, the total changes in place").
 4. One tool per job, never two.
@@ -15,26 +15,28 @@
 
 **Conflict.** One world owns the screen: the tool whose direction won writes the system,
 and others give parts, never a second look; a clashing part is redone in the world. The
-winning tool's critic binds; the other's advises. The pack's placement beats any tool's
+winning tool's critic binds; the other's advises. The brief's placement beats any tool's
 layout.
 
 **Signature.** Every new or redesigned surface ships one at the register's volume, and it
 is a pick of its own (the `signature` part), never left out; a change inside an existing
 product ships none. `effects-and-trends.md`'s five questions choose the effect, and the
-effect names the tool. Quiet: a figure that rolls (NumberFlow), a view transition
-(transitions-dev), a dithered picture (Paper Shaders). Public page: a shader ground (Paper
+effect names the tool. On a quiet register the signature may be static (the designed
+figure, a dithered picture by Paper Shaders) or one moment that speeds the work (a figure
+that rolls in place by NumberFlow, a view transition by transitions-dev); it never loops,
+and it never moves on a screen used all day unless it speeds the work. Public page: a shader ground (Paper
 Shaders), 3D (React Three Fiber) or a scroll scene (GSAP, or `epic-design` with no WebGL).
 
-Each pick is a `route` trace event and a Tools line entry, keyed by the part names in
+Each pick is a Tools line entry, keyed by the part names in
 `code` below (the keys of `assets/routing-cases.json`).
 
 ## The table
 
 | Tool | The job only it does | Use when | Not when | Cost | Needs from us |
 |---|---|---|---|---|---|
-| **Direction** (`directions`: the pick leads, the fleet may add one challenger; `system` is the winner's, except from a reference site, where designlang's extraction is the `system` pick) | | | | | |
+| **Direction** (`directions`: one pick, a second direction is the user's call; `system` is the winner's, except from a reference site, where designlang's extraction is the `system` pick) | | | | | |
 | Impeccable | Directions from the audience's world; live variants in place | An existing product or site; a screen people work in; a personal site (experience mode) | A change inside an existing look | Skill, a fetched binary, model calls | `PRODUCT.md`, surface brief |
-| Taste (`design-taste-frontend`) | Researched directions with section blueprints | A new public page, art- or image-led; a new app screen (`--app`) | Editing an existing site; internal tools | Skill; node | World sentence, job, the pack's order |
+| Taste (`design-taste-frontend`) | Researched directions with section blueprints | A new public page, art- or image-led; a new app screen (`--app`) | Editing an existing site; internal tools | Skill; node | World sentence, job, the brief's order |
 | designlang | A site's tokens and `DESIGN.md`, extracted | The owner gave a reference site (`from-a-reference.md`) | No reference | npx, network, browser | The address |
 | better-design systems | About a hundred finished systems as shadcn themes | A third direction, no brand | A brand exists; a company's look | npx, network | The world to push toward |
 | Hallmark **(yes)** | Templates to pick from; `sloplint --before/--kept` | The person wants to pick a template | Otherwise | Third-party skill | |
@@ -42,7 +44,7 @@ Each pick is a `route` trace event and a Tools line entry, keyed by the part nam
 | Google Fonts, Fontshare, Velvetyne | Real faces, self-hosted | A new direction | The brand fixes the face | Download | Each face's licence read |
 | Utopia | One fluid `clamp()` scale | A public page | A work screen | None | Two widths |
 | **Layout** (`layout`) | | | | | |
-| Impeccable `layout`, `typeset` | Regroups an existing screen's order, rhythm and type | An existing screen's composition or type is off | A new build (the direction owns it) | As Impeccable | The pack's placement |
+| Impeccable `layout`, `typeset` | Regroups an existing screen's order, rhythm and type | An existing screen's composition or type is off | A new build (the direction owns it) | As Impeccable | The brief's placement |
 | **Components** (`components`, `drawer`, `chart`) | | | | | |
 | The floor | Accessible controls on the system | Always first | | Installed, or `npx shadcn` | Component, states, tokens |
 | Base UI | Swipe drawer, combobox, one-time code | A drawer or sheet in React | Plain HTML: native `<dialog>` | npm | Tokens |
@@ -51,13 +53,13 @@ Each pick is a `route` trace event and a Tools line entry, keyed by the part nam
 | `dataviz` with Recharts | A chart that reads right | Any chart | One figure | With shadcn | Units, `screens.md` §12 |
 | **Motion** (`motion`, `figures`, `frame animation`; values and library in `delight.md`) | | | | | |
 | transitions-dev, then transitions-polish | Ready CSS transitions for components and thinking states | Component motion; a quiet screen's view transition | Motion the plan doesn't name | `npx transitions-dev add`, free ones need no account | Timing tokens |
-| Emil Kowalski's skills (`animate`, `choreograph`, `gestures`) | One animation decided in order; several together; drag and sheets | A delight moment no recipe covers | A standard transition | Skill | The moment |
+| Motion skills (`animate`, `choreograph`, `gestures`) | One animation decided in order; several together; drag and sheets | A delight moment no recipe covers | A standard transition | Skill | The moment |
 | GSAP (`gsap-*` skills) | Timelines and scroll scrubbing | A sequence or scroll scene | One enter or hover | npm | The moment |
 | NumberFlow | A figure that rolls to its new value | A figure changes in place | Static figures | `@number-flow/react` or `number-flow` | The format |
 | oil-motion **(yes)** | Frames from a video driven by scroll, pointer or drag | Footage to scrub | No footage; else GSAP on a `<canvas>` | Python, ffmpeg | The footage |
 | **Signature effects** (`signature`, `3d`) | | | | | |
-| Paper Shaders | Grounds and pictures: dither, halftone, grain, mesh | A public page's ground; a dithered picture on a quiet screen | Behind work content | `npm i -E @paper-design/shaders-react@0.0.82`, any stack | A still for reduced motion |
-| `epic-design` | Scroll storytelling in 2.5D, no WebGL | A cinematic public page | A work screen | Skill | Scenes in the pack's order |
+| Paper Shaders | Grounds and pictures: dither, halftone, grain, mesh | A public page's ground; a dithered picture on a quiet screen | Behind work content | `npm i -E @paper-design/shaders-react`, the latest release, any stack | A still for reduced motion |
+| `epic-design` | Scroll storytelling in 2.5D, no WebGL | A cinematic public page | A work screen | Skill | Scenes in the brief's order |
 | scroll-craft **(yes)** | A whole page where scroll is the timeline: video scrubbed, pinned acts, a layered hero, a page grammar checked against earlier builds | A public page whose brief is the scroll experience itself | A product screen; one scroll scene (GSAP); 2.5D effects in a normal page (`epic-design`) | Plugin (MIT), Chrome, ffmpeg; its image and video generation is a paid third-party service that receives your images, off unless the owner says yes | Real brand photos and footage, or that yes |
 | React Three Fiber with drei | Real 3D, compressed by glTF-Transform | A page built around one object | Decoration | npm, heavy | A model or a primitive |
 | blender-web-3d-skill **(yes)** | Headless Blender to GLB to Three.js | The object must be modelled | A primitive will do | Blender, third-party | The object |
@@ -71,38 +73,27 @@ Each pick is a `route` trace event and a Tools line entry, keyed by the part nam
 | Taste (`inspect.mjs`, `lint.mjs`) | Inspector and critic | Its direction won (binds), else advises | | node | Running page, register |
 | `make-interfaces-feel-better`, then `emil-design-eng` | The last 10%: alignment, radii, wrapping, hit areas | Every finish | | Skill | Built screens |
 | **Accessibility** (`accessibility`) | | | | | |
-| `accessibility`, `frontend-a11y`, chrome-devtools a11y tree | Reading order, announcements, focus flow | `thorough` effort; a complex widget | `measure.mjs` covers it | Skill, browser | The states |
+| `accessibility`, `frontend-a11y`, chrome-devtools a11y tree | Reading order, announcements, focus flow | A complex widget | `measure.mjs` covers it | Skill, browser | The states |
 | **Hostile content** (`hostile content`) | | | | | |
-| `break-ui` | Worst-case data with a fix per break | `thorough`; user-entered content | The standing fragments suffice | Skill | The component |
+| `break-ui` | Worst-case data with a fix per break | User-entered content | The standing fragments suffice | Skill | The component |
 | **Measurement** (`measurement`; `measure.mjs --steps` always runs, the floor, not a pick) | | | | | |
 | chrome-devtools MCP | Traces, Lighthouse | A page is slow | Speed is fine | Browser | Address |
 | playwright MCP, `e2e-testing` | Journeys across pages and logins | A steps file cannot walk it | It can | Browser | The journey |
 | `browser-qa` | Ship or not, after deploy | A deployed build | Local only | Browser | Address |
 
 Also **(yes)**: Inspo MCP, the Figma MCP, the awwwards `/jury` (observations as receipts,
-score ignored), Limora, paid template libraries, MiroFish. An MCP loads only for its job.
+score ignored), Limora, paid template libraries. An MCP loads only for its job.
 
 ## Briefing each tool
 
-Translate the pack into each tool's format; never paste it whole. The world sentence and
-the bar travel with every brief. Answer its questions from the pack, or take its path for
+Translate the brief into each tool's format; never paste it whole. The world sentence and
+the bar travel with every tool's brief. Answer its questions from the brief, or take its path for
 no one answering.
 
-- **Impeccable.** Run `scripts/impeccable context` once. Write `PRODUCT.md` at the root in
-  its schema (`<!-- impeccable:product-schema 1 -->`, then Platform, Stack, Users, Product
-  Purpose, Positioning, Operating Context, Capabilities and Constraints, Brand
-  Commitments, Evidence on Hand, Product Principles, Accessibility & Inclusion): product
-  truth only, inferred lines marked. `impeccable surface-brief write <target> <file>`:
-  the job, the screens with their jobs, what leads, the states, the register, the
-  category's look as the rut. `.impeccable/config.local.json`: `"buildPath": "code"`.
-  Directions: `concept-seed --scope direction --mode <Operate|Persuade|Read|Experience>`;
-  take the assigned direction or a challenger marked "wins", never re-roll on taste.
-- **Taste.** `draw.mjs --options 3` deals three and writes nothing; then the chosen one in
-  full (`--direction <id>`, or `--style <id>` for an app). `--brief` the world sentence
-  and the job; `--sector`, or `--app --kind`; `--sections` or `--screens` in the pack's
-  order; `--keep palette,type` when the brand fixes them; a slot that fights the job is
-  redrawn (`--redraw hero|type|palette|photos|scenes|section:<role>`, or
-  `style|shell|screen:<name>`).
+- **Impeccable.** Its `PRODUCT.md`, surface brief and direction modes, filled from the
+  brief as its own docs say: product truth only, inferred lines marked.
+- **Taste.** Its draw, keep and redraw options, filled from the brief as its own docs say:
+  three dealt, one taken, the brand's palette and type kept when it fixes them.
 - **Motion tools.** One line per delight-plan moment: what happens, why it moves, how long
   the user waits, the register. A signature moment may take its own curve; the rest move
   at `delight.md` section 5.
@@ -114,7 +105,7 @@ no one answering.
 A library goes into the project like any dependency, its source read first. A missing
 skill is cloned to a scratch folder and followed; installing it is offered in the hand-over. No network: the installed tools, then
 `look.md`'s recipes, said in the hand-over. Sources on GitHub: Impeccable
-`pbakaus/impeccable`, Taste `Leonxlnx/taste-skill`, Emil Kowalski `emilkowalski/skills`,
+`pbakaus/impeccable`, Taste `Leonxlnx/taste-skill`, the motion skills `emilkowalski/skills`,
 GSAP `greensock/gsap-skills`, stageshow `benjitaylor/skills`, hairline
 `lucasmarkes/hairline`, Hallmark `nutlope/hallmark`, awwwards `juliobsz/skills`,
 oil-motion `oil-oil/oil-motion`, `czlonkowski/blender-web-3d-skill`.

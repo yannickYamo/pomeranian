@@ -19,9 +19,9 @@ the final say. Pomeranian brings the questions, suggested answers and the practi
 - **The owner decides** what the product says: figures, status words, units, claims, the
   brand, and anything in `PRODUCT.md`, `DESIGN.md` or the brief. These may be moved or
   restyled; removing one is proposed, never done alone.
-- **You decide, and say so:** layout, order, spacing, and the wording and placement of
-  labels, as long as each still says the same thing. List each such call with how to
-  undo it.
+- **You decide, and say so:** layout, order, spacing, the judgment laws (serial position,
+  order, defaults), and the wording and placement of labels, as long as each still says
+  the same thing. List each such call with how to undo it.
 - The project's own `CLAUDE.md`, `DESIGN.md` and `PRODUCT.md` come first. Where two rules
   here conflict, the more specific one wins.
 
@@ -29,7 +29,7 @@ the final say. Pomeranian brings the questions, suggested answers and the practi
 
 1. **Read first:** the project's files, tokens and `.pomeranian/rulings.md` if present.
 2. **The customer.** `references/customer.md`: six questions, each with your suggested
-   answer, asked once. Enter keeps a suggestion.
+   answer, asked once; no answer keeps the suggestion.
 3. **The screens.** `references/screens.md`: the job decides the first screen; per
    screen, jobs ranked, what leads, what is folded and what is cut.
 4. **The look.** `references/look.md`: the bar, the world in one sentence, the register.
@@ -42,8 +42,8 @@ the final say. Pomeranian brings the questions, suggested answers and the practi
 7. **The surface's own rules:** a public page `references/web-pages.md`; anything around a
    model `references/ai-ux.md`; stack, tokens and build order `references/defaults.md`.
 8. **Fill the brief** (`assets/BRIEF.md`) and build.
-9. **Review:** the `pomeranian-review` skill, sized to the change. Not done until its card
-   says so.
+9. **Review:** the `pomeranian-review` skill, sized to the change. Not done until every step
+   the change needs has run.
 
 A one-line fix is fixed and reviewed; it is not put through the whole path.
 
@@ -67,7 +67,8 @@ A one-line fix is fixed and reviewed; it is not put through the whole path.
 
 Work like a designer showing work, not a process being run. Never name these files or
 steps unless asked.
-- At most three questions, each with the answer you will take. Then build.
+- The six-line card and at most three owner calls, each with the answer you will take
+  (`references/customer.md` section 1). Then build.
 - At the end: the page at the widths it is used at, what is better for their customers,
   what you assumed and decided (each easy to undo), anything not verified, and only the
   calls that are theirs, each with a recommendation.

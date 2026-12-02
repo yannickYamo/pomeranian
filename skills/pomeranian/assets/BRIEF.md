@@ -3,7 +3,7 @@
 Filled in at intake, from the project's files first. Every line that was not given is
 marked "assumed"; a line that does not apply to this task is left out. The builder and every reviewer get this page.
 The first six lines are the customer card (`references/customer.md`), each suggested
-from the project's evidence; Enter keeps a suggestion.
+from the project's evidence; no answer keeps the suggestion.
 
 - **Who and the moment before:** <the customer it is built for; where they come from, device, time they have; what they already use>
 - **What hurts:** <the last time it happened, in a customer's words>
@@ -18,6 +18,6 @@ from the project's evidence; Enter keeps a suggestion.
 - **Direction:** <the one taken, with type pair, palette, hero and motion signature; the others not taken, one line each>
 - **The bar:** <two or three products in this category, to put the pictures beside>
 - **Tools:** <per part, the floor or one tool, each with its reason (`references/tools.md`)>
-- **Widths:** 1280, 390 and 320, unless stated; for a product used only at a desk, its main width and one more
+- **Widths:** <the defaults in `references/screens.md` section 15, unless stated>
 - **Assumed:** <each assumption, one line, with the press or file that would change it>
 - **Out of scope:** <what this pass will not touch; gaps found are reported, not built>

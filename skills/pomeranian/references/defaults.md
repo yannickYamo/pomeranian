@@ -10,22 +10,11 @@ Never asked, because it is decided below or can be read from the project: the st
 the component library, the scales, the motion values, the page order, the states to
 build, how it is verified.
 
-Asked once as six questions, each with a suggested answer: the customer card
-(`customer.md`). Inferred and stated, then built on: the job, the time budget and the kind
-of surface. Write them in the brief (`assets/BRIEF.md`), marking what was assumed.
-
-Asked, once, in one message, each with a suggested answer, and only if the project does
-not say:
-1. The brand: a reference site or file, or "none yet" (then the look comes from
-   `look.md` section 6 and is shown for a ruling).
-2. The word for the outcome, where the product gives a verdict (the vocabulary is the
-   owner's).
-3. Anything that would be a new capability.
-4. Removing or rewording anything the product says (a figure, a status word, a unit,
-   a claim): proposed, never done alone. Until the owner rules, it stays.
-
-If the owner is not there to answer, take the suggested answer, mark it as assumed, and
-go on. For 4, the suggested answer is always to keep it.
+Asked: the six-line customer card and at most three owner calls, each answer suggested
+and asked once (`customer.md` section 1). With no brand, the look comes from `look.md`
+section 6 and is shown for a ruling. Inferred and stated, then built on: the job, the time
+budget and the kind of surface. Write them in the brief (`assets/BRIEF.md`), marking what
+was assumed.
 
 Never asked, because it is this skill's call: the wording and place of a label that only
 makes a figure clearer ("peak" alone at the edge of a chart becomes "peak
@@ -75,11 +64,9 @@ makes a figure clearer ("peak" alone at the edge of a chart becomes "peak
   its structure from its art direction). A shadow only on what floats
   (menu, dialog, toast), and one shadow recipe for each level, all lit from one source:
   vertical offset twice the horizontal, two layers at least, tinted with the ground's
-  hue, never black (`--shadow-float`). [Josh Comeau] A border over a varied ground is
+  hue, never black (`--shadow-float`). A border over a varied ground is
   semi-transparent.
-- Targets: 24 px at the least for a pointer, 44 px on a touch screen, the hit area
-  larger than the mark if the mark is small. A list of pressable rows has no dead gaps
-  between them; a decorative glow takes `pointer-events: none`. [Rauno Freiberg]
+- Targets: `screens.md` section 15. A decorative glow takes `pointer-events: none`.
 - Layers: a named order (base, sticky, dropdown, overlay, dialog, toast), never a
   number typed where it is used.
 - Restack by the width of the container, not the window.
@@ -110,4 +97,5 @@ inventing them. So:
 4. One section or screen at a time. One change per round of review.
 5. States and hostile content.
 6. Motion, last, and little (`delight.md`).
-7. Measure, review, fix the rule (`run.md`, `verify.md`).
+7. Review with the `pomeranian-review` skill; optionally measure with `scripts/measure.mjs`
+   (`optional/verify.md`).

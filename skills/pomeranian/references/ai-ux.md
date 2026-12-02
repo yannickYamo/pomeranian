@@ -8,35 +8,35 @@ and its laws; they do not replace them. A name in brackets is who said it.
 - Language and controls both. Anything can be changed by saying it (an automation is
   changed by talking to it, not only in a trigger builder), and language is the
   shortcut; a specific task still gets real controls drawn in the conversation
-  (presses, a form, a picker), and the controls stay. [Wen; Ugarte, Liu]
+  (presses, a form, a picker), and the controls stay.
 - The empty prompt is never alone: an enhance-prompt press, visual starters, packs that
   build a real thing in one press, and a screenshot, file or pasted spec accepted as the
-  first input. [Rauch, Sarantakos]
+  first input.
 - An agent's first task reads what the user connected and offers a few things it can
-  take off their plate. [Ugarte]
-- Select a part and prompt about it, or edit it directly; code last. [Rauch, Osika]
+  take off their plate.
+- Select a part and prompt about it, or edit it directly; code last.
 - The agent builds from the product's own visible parts, so a person can take over in
-  the normal interface; one press runs it across every row. [Liu]
+  the normal interface; one press runs it across every row.
 - On the task done a hundred times a day, the model is invisible (a prefill, a small
-  transform), not a chatbot. [Claire Vo]
-- An open request is followed by a few presses for the likely next steps. [Silber]
-- Generated writing lands in a block that can be edited and copied in place. [Silber]
+  transform), not a chatbot.
+- An open request is followed by a few presses for the likely next steps.
+- Generated writing lands in a block that can be edited and copied in place.
 - The ordinary user never chooses a model, a mode or a switch, and the model decides
-  when to think. Those exist for the expert, out of the way. [Silber, Turley] (Tesler:
+  when to think. Those exist for the expert, out of the way. (Tesler:
   the product absorbs it.)
-- Enter makes a new line on a phone and sends on a desktop. [Rauch]
+- Enter makes a new line on a phone and sends on a desktop.
 
 ## While it works
 - An agent shows its plan or to-do list, an active mark and short progress notes; the
   raw steps (tool calls, files read, thinking) are one press away in their own pane,
-  never the default view. [Wen; Ugarte, Turley]
+  never the default view.
 - The plan shows as it forms, so the user can correct the course before the work is
-  done. [Rauch]
+  done.
 - Every check-in it asks for is a cost: an agent that needs babysitting has failed. It
-  fixes its own errors before showing them. [Sarantakos, Rauch]
+  fixes its own errors before showing them.
 - When the product cannot do something, it asks one yes or no in place ("Add the
-  calendar connector?") and carries on. [Ambrosino]
-- A run-out quota is never a dead end: the way to get more sits right there. [Lee]
+  calendar connector?") and carries on.
+- A run-out quota is never a dead end: the way to get more sits right there.
 - Something answers in the time `screens.md` section 10 sets (the request is acknowledged, the
   first words arrive, a step is named), even when the full answer takes a minute.
 - A stream never moves what the user is reading: the text grows downward, the page
@@ -46,7 +46,7 @@ and its laws; they do not replace them. A name in brackets is who said it.
   while it works is queued, not lost.
 - Several agents at once: each is listed with its state in words (working, waiting for
   you, done), so the one that needs the user is found without opening the others.
-- Work the user is known to want is done before they arrive. [Vohra]
+- Work the user is known to want is done before they arrive.
 
 ## Trust
 - A generated figure is labelled as generated until it is checked, in the same way a
@@ -56,18 +56,18 @@ and its laws; they do not replace them. A name in brackets is who said it.
   good state.
 - An agent confirms only irreversible steps (sending, paying, deleting, anything
   outside the product), with what it will touch; friction by consequence is in
-  `customer.md` section 6 and undo in `screens.md` section 7. [Bier]
+  `customer.md` section 6 and undo in `screens.md` section 7.
 - What the agent understands of the user's goals sits on a tab they can see and edit;
-  personal context is shared only when they say so. [Sarantakos]
+  personal context is shared only when they say so.
 - What an agent changed is shown as a change: a short summary first, the detail one
   press away, kept or undone as `screens.md` section 7 sets.
 - A large output is grouped by what it is for, not by file or by order of creation, and
   its size counts only what a person needs to read (generated and test files apart).
-- Feedback is asked for in place, in one press. [Rauch]
+- Feedback is asked for in place, in one press.
 
 ## Building it
 - The states that matter cannot be drawn in a mock: design on the real model with real
-  data. [Wen] Prototype the error, the success, and the slow stream. [Rauch]
+  data. Prototype the error, the success, and the slow stream.
 - Test with real lengths: one word, a page, a table, code, a refusal. A layout that
   holds only for the demo answer is not finished (`break-ui`).
 - Ready-made motion for these states is in `transitions-dev` (thinking states, streaming

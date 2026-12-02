@@ -90,5 +90,6 @@ Where the person is the product, the page may be an experience. The bar is in
 2. Is it the page's one signature move, or the fourth?
 3. Does it survive a phone, reduced motion and a slow processor?
 4. Would the page be clearer without it? Then it is the wrong effect: take the next
-   one that carries the world, at a lower volume, never none.
+   one that carries the world, at a lower volume, never none. On a quiet register it may
+   be static or one moment that speeds the work, never a loop (`tools.md`, "Signature").
 5. Was it your first idea? Name your first three, discard them, and look at the fourth.

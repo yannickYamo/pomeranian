@@ -266,12 +266,16 @@ mkdir -p "$copy/skills/pomeranian"; (cd "$here/.." && cp -r SKILL.md references 
 r="$copy/skills/pomeranian/references"
 echo "See \`references/gone.md\` and \`screens.md\` section 40." >> "$r/web-pages.md"
 echo "This sentence is planted twice so the one home per rule check has something to find here." | tee -a "$r/look.md" >> "$r/delight.md"
+echo "Ship the smallest step first. [Jane Doe]" >> "$r/screens.md"
+echo "See \`run.md\` for the stages." >> "$r/customer.md"
 yes "word" | head -1300 | tr '\n' ' ' >> "$copy/skills/pomeranian-review/SKILL.md"
 if node "$here/structure.mjs" "$copy" >"$out" 2>&1; then echo "structure: planted faults passed"; status=1; fi
 expect structure "names references/gone.md, which does not exist"
 expect structure "cites screens.md section 40, which it does not have"
 expect structure "this sentence is planted twice"
 expect structure "skills/pomeranian-review/SKILL.md body is"
+expect structure "cites a person, [Jane Doe]"
+expect structure "names run.md bare"
 
 # The trace: names checked, lines appended, the summary counted.
 trace() { node "$here/trace.mjs" "$@" >"$out" 2>&1; }

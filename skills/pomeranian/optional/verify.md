@@ -107,7 +107,7 @@ task is too small for a reviewer.
      time for its focus guards, then focus put back;
    - with `--sample <hosts|none>` (a sample or demo build), a link to any host not named
      there: an invented address sends the person nowhere, so it answers in the page;
-   - the cheap mechanical checks from Vercel's and Rauno Freiberg's guidelines that the
+   - the cheap mechanical checks from Vercel's web interface guidelines that the
      script names in its output;
    - a control under 24x24 px, two controls competing for one press, a control with no
      name, an image with no alt, a `--press` selector that is not there;

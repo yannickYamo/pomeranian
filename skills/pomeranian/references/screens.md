@@ -69,6 +69,9 @@ How often a screen is opened sets how much it holds and how it speaks.
   sentence.
 - A screen used both ways serves the shared job, then adds speed for the frequent user.
 - Nothing the product can work out is asked twice.
+- One owner for each thing; a shared thing still names who answers for it.
+- The size of an input sets the length written in it: a small box for a short update, a
+  page for an essay.
 
 ## 5. Wayfinding
 On a screen reached by a deep link, a newcomer can say within seconds:
@@ -97,7 +100,8 @@ deep. Past about 50 items, search leads and browsing follows.
 - End on what to do next outside the product, in order, each step with its end figure.
 
 ## 7. Flow, errors and recovery
-- **Prevent first:** pickers, constraints, formats accepted loosely.
+- **Prevent first:** pickers, constraints, formats accepted loosely. A picker is never a
+  plain A to Z list: the likeliest first.
 - **Forgive input:** a messy paste, odd casing, a unit after the number, a partial
   value. Show back strictly.
 - Bad input leaves the last good value in use, and the message says which value is.
@@ -154,7 +158,9 @@ They agree: 100 ms is felt on the person's device; 200 ms is the ceiling on a th
 phone; 400 ms is for the full answer, with a final-size skeleton or an optimistic
 update as the acknowledgement meanwhile. Never optimistic for money, sending or
 deleting. A slow table is profiled first; past a few hundred rows it is windowed. A
-filter past 400 ms keeps the old rows, marked stale. Motion durations: `delight.md`.
+filter past 400 ms keeps the old rows, marked stale. Fonts are self-hosted and sized so
+the swap does not move the text; images are sized in the markup, in a modern format, lazy
+below the fold. Motion durations: `delight.md`.
 
 ## 11. Figures
 - **The designed figure.** The number the screen exists for is its largest element, in
@@ -198,7 +204,11 @@ filter past 400 ms keeps the old rows, marked stale. Motion durations: `delight.
 - Labels name what the press does now (`customer.md` section 7). A menu item that opens
   another step ends in "…". Everything works by keyboard alone.
 
-## 15. Phone and narrow widths
+## 15. Widths and targets
+- **Widths** checked: 1280, 390 and 320 by default; a product used only at a desk, its
+  main width and one more.
+- **Targets:** 44 px on touch, 24 px at the least with a pointer; the hit area is larger
+  than a small mark, and pressable rows have no dead gaps between them.
 - The answer leads, with the picture on the same screen. No sideways page scroll; a
   drawing that cannot shrink scrolls in its own frame. Restack by container width.
 
@@ -210,10 +220,10 @@ filter past 400 ms keeps the old rows, marked stale. Motion durations: `delight.
 
 ## 17. The laws
 Measurable laws are asserted by a test or by `scripts/measure.mjs`. Judgment laws are
-product decisions: bring a measurement and a recommendation to the owner, unless the
-project makes the calls yours.
+the skill's call: decide them and list each in the hand-over as a call that can be
+undone.
 
-**The script fails on:** Fitts (24x24 px hit areas, WCAG 2.5.8); contrast (4.5:1 on
+**The script fails on:** Fitts (pointer targets under 24 px, WCAG 2.5.8); contrast (4.5:1 on
 every ground the text sits on, 3:1 for large text); one press, one target; sideways
 scroll; unreachable content; keyboard reach, visible focus and spoken names; movement
 under reduced motion; layout shift over 0.1; with `--press`, over 400 ms to the first
@@ -221,13 +231,13 @@ change (Doherty).
 
 **It warns or counts, and a person judges:** Von Restorff (one loud action), Hick
 (choices at each decision), the word budget (150 words of prose above the fold on a
-decision screen, 250 elsewhere, figures not counted), 44 px touch targets, layout shift
+decision screen, 250 elsewhere, figures not counted), touch targets under 44 px, layout shift
 over 0.02, transitions over 500 ms.
 
 **It does not catch:** Miller's chunking past about nine; a shift within half a second
 of a press; anything below the fold the steps never reach; the inside of a web
 component or frame; whether the answer leads, a figure wraps or the words are true.
-Check these by hand or with a project test. The full list is in `verify.md`.
+Check these by hand or with a project test. The full list is in `optional/verify.md`.
 
 **Judgment laws:**
 - **Jakob:** use the patterns people know from other products.
