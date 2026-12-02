@@ -3,9 +3,9 @@
 ## The selection rule
 
 1. Start from the job and the surface (the brief's Job, Screens, Register).
-2. The floor is the project's own components; else the kit: shadcn on Base UI
-   (`npx shadcn@latest init`), themed through `assets/tokens.css`, only parts proven in
-   the repository's `kit/`, when it is present. Plain HTML takes native elements on the same tokens.
+2. The floor is the project's own components; else the kit: shadcn on Base UI plus proven
+   blocks and micro-interactions (listed in `kit/README.md`). For an app screen, start from a
+   proven block whose job matches before composing from controls.
 3. Add a tool only for a job the floor and the model alone don't do well, and write the
    reason in the brief's Tools line ("figures: NumberFlow, the total changes in place").
 4. One tool per job, never two.
@@ -48,7 +48,7 @@ Each pick is a Tools line entry, keyed by the part names in
 | **Components** (`components`, `drawer`, `chart`) | | | | | |
 | The floor | Accessible controls on the system | Always first | | Installed, or `npx shadcn` | Component, states, tokens |
 | Base UI | Swipe drawer, combobox, one-time code | A drawer or sheet in React | Plain HTML: native `<dialog>` | npm | Tokens |
-| better-design registry | Micro-interactions with character; model-interface blocks | The delight plan names one; a model interface | The floor has it | npx shadcn add; needs `motion` | Its source read |
+| better-design registry | Micro-interactions with character; model-interface blocks | A new piece joins only through the kit's gate (`kit/README.md`) | The floor has it | npx shadcn add; needs `motion` | Its source read |
 | React Bits | One show-stopper piece | React, the direction needs one | A second piece; not React | npx shadcn add; Commons Clause | Its source read |
 | `dataviz` with Recharts | A chart that reads right | Any chart | One figure | With shadcn | Units, `screens.md` §12 |
 | **Motion** (`motion`, `figures`, `frame animation`; values and library in `delight.md`) | | | | | |

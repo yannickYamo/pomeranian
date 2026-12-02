@@ -15,3 +15,37 @@ Run it as CI does, from the repo root:
 Adding a part: `npx shadcn@4.23.0 add <part>` in `kit/`, show it in `src/App.tsx` in each of its
 states, open and close it in `kit.walk.mjs` with a `check()` per state. It enters the floor only
 when both runs exit 0; a shadcn default that fails is fixed in `src/components/ui/`, not in measure.
+
+## Proven blocks and micro-interactions
+
+Thirteen pieces adapted from better-design (MIT, credited in `THIRD_PARTY.md`). For an app
+screen, start from the block whose job matches before composing from controls. Their only new
+dependency is `motion` at exactly 12.43.0; every colour, radius, shadow and font comes from the
+theme, and every duration and spring from `src/lib/motion.ts`.
+
+The gate a new piece passes to join: its source read (no network, telemetry, external URLs or
+eval; dependencies only `motion` and what the kit has); our tokens only, no catalogue look;
+every state shown on the page (default, loading, empty, error, long content, disabled); durations
+inside `delight.md` (press 100–160 ms, a sequence ends by 450 ms, nothing over 500 ms), still
+under reduced motion, a press acknowledged at once, undo over a confirm, 44 px targets on touch,
+visible focus; neutral sample content; and both measure runs exit 0.
+
+Changed in all of them: backdrop blur and catalogue shadows removed (`--shadow-float` where
+something floats); radii to `rounded-lg`/`rounded-xl`; icon packs and injected SVG replaced by
+lucide; springs and durations from `src/lib/motion.ts`; touch heights `pointer-coarse:h-11`.
+
+| Piece | Job | States on the page | Changed to pass |
+|---|---|---|---|
+| `motion/number-ticker` | A figure that rolls to its new value | value, growing, large, zero | roll 600 → 400 ms; instant under reduced motion; resting digits hidden, not only clipped |
+| `motion/submit-button` | A press that shows working, done or failed in place | default, pending, success, error, disabled with reason | swap 160 ms, fade 150 ms; `aria-busy`; press scale from the token rule |
+| `motion/undo-button` | Act now, undo for a few seconds, instead of a confirm | default, undo window, done, disabled with reason | the draining ring holds still under reduced motion |
+| `motion/hold-to-confirm` | Only for what cannot be undone | default, holding, confirmed, disabled with reason | hold 1600 → 1200 ms; drain on the default spring; progress by opacity under reduced motion |
+| `motion/status-badge` | A live state word that swaps in place | live, running, failed, static set, long label | success on `--success`; long labels truncate with a title |
+| `motion/segmented-control` | Pick one view of the same content | each option, disabled option with reason | thumb ring instead of shadow; label press scale removed; `aria-describedby` |
+| `motion/prompt-box` | Ask the assistant; stop a reply | empty, thinking, streaming, error (draft kept), disabled with reason, long | glyphs enter from 0.95 (was 0.6); `error` and `disabledReason` added; stop returns focus to the field |
+| `motion/streaming-reply` | An answer arriving word by word | streaming, answered, stopped, long | per-word fade removed (words caught mid-fade failed contrast); caret still under reduced motion; finished answer announced once |
+| `motion/thinking-indicator` | The assistant is working, and on what | thinking with changing labels | label swaps by fade only, 160 ms; still under reduced motion; `aria-busy` |
+| `motion/tool-approval` | Approve or decline an action the agent proposes, with undo | asking, approved (undo window), declined, long action | resize on the default spring; long actions wrap; undo hit area no longer clipped |
+| `blocks/agent-run` | Watch an agent work, review its change, see the result | empty, working, waiting for review, writing, failed with retry, rejected, done, long | fixed-height log pane so the page never moves; steps fold when the agent stops, instantly unless pressed; failure shown with retry from the failed step; focus kept in the run |
+| `blocks/metrics-dashboard` | Read a workspace's figures and their trend | loaded, loading (skeleton at final size), empty, error with retry, long labels | chart on `primary` (no `--chart-*`); bars by `scaleX`, not width; native radios for the figure picker; download removed |
+| `blocks/settings-page` | Edit profile, notifications, security, billing; save or discard | default, unsaved changes, invalid email, save failed with retry, saved, long values | built on the kit's Field, Input, Select, Switch; tab content without animation; invalid field focused in its section; Ctrl/Cmd+S saves |
