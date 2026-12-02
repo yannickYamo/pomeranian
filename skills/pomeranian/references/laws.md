@@ -59,7 +59,8 @@ rows, marked stale, until the new ones land.
 - **Jakob's law.** Users spend most of their time in other products. Use the patterns
   they already know (menus that open from the trigger, Escape closes, tabs behave as
   tabs) instead of inventing new ones.
-- **Gestalt grouping** (proximity, similarity, common region, uniform connectedness).
+- **Gestalt grouping** (proximity, similarity, common region, uniform connectedness,
+  common fate: things that move together are read as one group, so motion groups too).
   People read what is near, alike or enclosed as related. Let spacing and consistent
   styling carry the structure, not extra borders and boxes. Groups get more air than
   their insides. Things that look the same must behave the same.
@@ -82,6 +83,31 @@ rows, marked stale, until the new ones land.
 - **Goal-gradient.** Effort rises as the goal nears. Show how close the user is.
 - **Progressive disclosure.** The face shows the answer; the reason is one press away;
   the derivation is one more.
+- **Recognition over recall.** Show what was chosen, typed or seen before (recent shops,
+  the last value, the previous step's answer) rather than asking the user to remember it.
+- **Pareto and frequency.** A few actions carry most of the use: place by how often and
+  how much it matters, so the frequent action is nearest and the rare one is one press
+  away. Placement is decided from the customer card, never from the order features were
+  built.
+- **Default effect.** Most people keep the default, so the default is a decision: the
+  outcome most customers want, safe if left alone, and said.
+- **Error prevention, then recovery.** Make the wrong input impossible where it can be
+  (constraints, pickers, formats accepted loosely); where it cannot, the message says
+  what happened, why, and the one press that fixes it, next to the field, keeping what
+  was typed.
+- **Signifiers and mapping** (Norman). A control looks like what it does and sits where
+  its effect is: a slider for a range, a toggle beside the thing it switches, a press
+  that changes something on screen shows the change where the eye is.
+- **Steering law.** Moving along a narrow path (a submenu, a hover menu, a thin slider)
+  is slow and error-prone: widen the path, add a safe zone, or open on press.
+- **Just-noticeable difference.** A difference meant to be seen must be clearly seen: type
+  steps of at least about 1.2 times, the primary figure at least 1.5 times the body, a
+  state change in more than a shade of one colour. A difference not meant to carry
+  meaning is removed, not made subtle.
+- **Selective attention.** People skip what looks like an ad, a banner or decoration. An
+  answer or an alert never takes that shape.
+- **Labour illusion.** People value a result more when they see the work behind it. When
+  a model or a job takes time, show the real steps it is taking; never fake progress.
 - **Aesthetic-usability effect.** People judge a beautiful product as easier to use and
   trust it more, and forgive it small faults. Beauty is part of the function, never
   paint over a broken flow: it buys patience, not a pass.
