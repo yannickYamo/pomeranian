@@ -33,6 +33,8 @@
 //          went missing, so a redesign proves it lost nothing. Compare on the same data.
 // --page   the page is a public page (landing, marketing, pricing, portfolio): a display
 //          type scale and a slow entrance are its choice, a system face is not.
+// --sample <hosts|none>  a sample or demo build: a link to any other host fails unless named
+//          here (a licence, the docs), since an invented address sends the person nowhere.
 // --har    replay a recorded answer (Playwright's routeFromHAR) so a slow scenario is
 //          waited on once, when it was recorded, not on every run.
 //
@@ -63,6 +65,7 @@ const VALUE_FLAGS = new Set([
   "inventory",
   "compare",
   "har",
+  "sample",
 ]);
 const SWITCHES = new Set(["decision", "json", "dark", "help", "page"]);
 const DOHERTY_MS = 400;
@@ -114,6 +117,12 @@ function parseArgs(argv) {
     inventory: flags.inventory ?? null,
     compare: flags.compare ?? null,
     har: flags.har ?? null,
+    sample: flags.sample
+      ? flags.sample
+          .split(",")
+          .map((h) => h.trim().toLowerCase())
+          .filter(Boolean)
+      : null,
   };
 }
 
@@ -1088,6 +1097,41 @@ async function measureState(page, options, phone) {
     window.__dmShift = 0;
     return total;
   });
+  const { trapped, outbound } = await page.evaluate(() => {
+    const seen = (el) => {
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== "hidden";
+    };
+    // An open modal owns the keyboard: focus left behind it types into what the person cannot see.
+    const modals = [
+      ...document.querySelectorAll('[role="dialog"][aria-modal="true"], [role="alertdialog"][aria-modal="true"], dialog'),
+    ].filter((d) => (d.tagName !== "DIALOG" || d.matches(":modal")) && seen(d));
+    const active = document.activeElement;
+    const describe = (el) =>
+      el
+        ? `${el.tagName.toLowerCase()}${el.id ? `#${el.id}` : ""} "${(el.getAttribute("aria-label") || el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 30)}"`
+        : "nothing";
+    const trapped =
+      modals.length && !modals.some((d) => d.contains(active)) ? [`focus is on ${describe(active)}, outside ${describe(modals[0])}`] : [];
+    const outbound = [...document.querySelectorAll("a[href]")].flatMap((a) => {
+      const href = a.getAttribute("href");
+      if (/^(mailto|tel):/i.test(href)) return [href.split("?")[0]];
+      try {
+        const u = new URL(href, location.href);
+        return /^https?:$/.test(u.protocol) && u.host !== location.host ? [u.host] : [];
+      } catch {
+        return [];
+      }
+    });
+    return { trapped, outbound: [...new Set(outbound)] };
+  });
+  if (trapped.length) result.fail["focus is outside the open modal"] = trapped;
+  if (options.sample) {
+    const allowed = options.sample.filter((h) => h !== "none");
+    const invented = outbound.filter((h) => !allowed.some((a) => h === a || h.endsWith(`.${a}`)));
+    if (invented.length)
+      result.fail["a sample build links to an address outside the page: answer in the page, or name the host in --sample"] = invented;
+  }
   if (shift > 0.1) push(result.fail, "layout shift over 0.1 reaching this state", shift.toFixed(3));
   else if (shift > 0.02) push(result.warn, "layout shift over 0.02 reaching this state", shift.toFixed(3));
   else push(result.info, "layout shift reaching this state", shift.toFixed(3));
@@ -1574,7 +1618,7 @@ async function main() {
   const options = parseArgs(process.argv.slice(2));
   if (options.help || !options.url) {
     (options.help ? console.log : console.error)(
-      'usage: node measure.mjs <url> [--widths 1280,390] [--steps <file.mjs>] [--scale 13,15,20] [--decision] [--press "<selector>"] [--dark] [--page] [--wait <ms>] [--max <n>] [--json]\n' +
+      'usage: node measure.mjs <url> [--widths 1280,390] [--steps <file.mjs>] [--scale 13,15,20] [--decision] [--press "<selector>"] [--dark] [--page] [--sample <hosts|none>] [--wait <ms>] [--max <n>] [--json]\n' +
         '                        [--ready "<selector>"] [--timeout <s>] [--shots <dir>] [--inventory <file.json>] [--compare <before.json>] [--har <file.har>]\n' +
         "See references/verify.md for what it checks and how to write a steps file.",
     );

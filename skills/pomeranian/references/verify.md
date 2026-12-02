@@ -83,7 +83,7 @@ task is too small for a reviewer.
    there. Other flags: `--page` (a public page: landing, marketing, pricing,
    portfolio; a display type scale and a slow entrance are its choice and are not
    warned, a system face for its words is), `--dark` (the dark theme), `--decision` (a tighter word
-   budget), `--press "<selector>"` (time to first change; it runs before the steps),
+   budget), `--sample` (above), `--press "<selector>"` (time to first change; it runs before the steps),
    `--wait <ms>` (settle time before measuring, 800 by default: raise it for a page
    that inserts a banner late), `--widths`, `--max`, `--json`, and `--ready`,
    `--timeout`, `--shots`, `--inventory`, `--compare` as above. A flag it does not know
@@ -101,7 +101,10 @@ task is too small for a reviewer.
    - console errors and failed requests;
    - sideways scroll, visible text whose right edge passes the window even where the
      page clips overflow, and content that cannot be reached;
-   - focus left on `<body>` after a press removes or disables its control;
+   - focus left on `<body>` after a press removes or disables its control, and focus
+     left outside an open modal;
+   - with `--sample <hosts|none>` (a sample or demo build), a link to any host not named
+     there: an invented address sends the person nowhere, so it answers in the page;
    - the cheap mechanical checks from Vercel's and Rauno Freiberg's guidelines that the
      script names in its output;
    - a control under 24x24 px, two controls competing for one press, a control with no

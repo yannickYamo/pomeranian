@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<title>Modal fixture</title>
+<!-- A modal open with focus left behind it, and a sample's links to invented addresses.
+     ?good moves focus into the modal and answers the links in the page. -->
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 0; padding: 24px; color: #111; background: #fff; }
+  button, a { display: inline-block; min-height: 44px; min-width: 44px; padding: 10px 14px; color: #111; }
+  :focus-visible { outline: 2px solid #1a4fd6; outline-offset: 2px; }
+  [role="dialog"] { position: fixed; inset: 20% 10% auto; background: #fff; border: 1px solid #555; padding: 24px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Machines</h1>
+  <button id="opener" type="button">Open details</button>
+  <p><a id="port" href="https://web-feat-checkout.invented-preview.dev">Preview</a>
+     <a id="mail" href="mailto:team@invented-preview.dev">Write to us</a>
+     <a href="https://github.com/">Source</a></p>
+  <div role="dialog" aria-modal="true" aria-labelledby="dt" id="dlg">
+    <h2 id="dt">Details</h2>
+    <button id="close" type="button">Close</button>
+  </div>
+</main>
+<script>
+  const good = location.search.includes("good");
+  document.getElementById("opener").focus();
+  if (good) {
+    document.getElementById("close").focus();
+    for (const id of ["port", "mail"]) {
+      const a = document.getElementById(id);
+      a.setAttribute("href", "#sample");
+    }
+  }
+</script>
+</body>
+</html>

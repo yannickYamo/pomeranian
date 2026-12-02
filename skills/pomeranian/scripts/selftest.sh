@@ -227,6 +227,16 @@ for want in "FAIL focus fell to the page after a press removed or disabled its c
   expect form.html "$want"; count=$((count + 1))
 done
 refuse form.html "amount \"1,250.50\" reads as meant"
+# A modal left with focus behind it, and a sample's links to invented addresses; ?good fixes both.
+measure "$base/modal.html" --widths 390 --sample github.com
+expect modal.html "focus is outside the open modal"
+expect modal.html "web-feat-checkout.invented-preview.dev"
+expect modal.html "mailto:team@invented-preview.dev"
+refuse modal.html "github.com\""
+measure "$base/modal.html?good" --widths 390 --sample github.com
+expect "modal.html?good" "0 failing check(s)"
+refuse "modal.html?good" "outside the open modal"
+count=$((count + 4))
 measure "$base/form.html?good" --widths 390 --steps "$here/fixtures/form.walk.mjs"
 expect "form.html?good" "0 failing check(s), 0 warning(s)"
 

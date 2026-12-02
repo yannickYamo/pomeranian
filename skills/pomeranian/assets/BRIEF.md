@@ -32,7 +32,7 @@ marked "assumed"; a line that does not apply to this task is left out. The build
 - **Brand:** <DESIGN.md | none yet>
 - **Reference:** <link, image or named style, and its role: structure | look | one component; what must not be carried over>
 - **Stack and library:** <existing, or the default>
-- **Widths:** 1280 and 390, unless stated; for a product used only at a desk, its main width and one more
+- **Widths:** 1280, 390 and 320, unless stated; for a product used only at a desk, its main width and one more
 - **Pictures:** <the states to capture, once each; before and after only where it changed; about ten>
 - **Ready when** (a slow page only): <what on screen says it has answered; the scenarios, fixture or recording started from>
 - **Kept as is** (a redesign only): <the inventory taken before the first change, and anything else the owner named>
