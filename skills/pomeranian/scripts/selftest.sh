@@ -309,11 +309,27 @@ trace card "$work" rv || { echo "trace card: a finished review did not exit 0"; 
 expect "trace card" "review done"
 refuse "trace card" "motion"
 
+# Tool selection: the owner's cases score the good picks clean; planted over-selection fails.
+select_eval() { node "$here/selection-eval.mjs" "$here/../assets/routing-cases.json" "$@" >"$out" 2>&1; }
+select_eval "$here/fixtures/picks-good.json" || { echo "selection-eval: the good picks did not exit 0"; status=1; }
+expect "selection good" "over-selection 0"
+refuse "selection good" "  miss "
+select_eval "$here/fixtures/picks-over.json"
+[ "$?" -eq 1 ] || { echo "selection-eval: planted over-selection did not exit 1"; status=1; }
+expect "selection over" "over-selection 4"
+expect "selection over" "over  motion: transitions-dev is in the case's not list"
+expect "selection over" "over  system: Taste, a part this case does not need"
+select_eval "$here/fixtures/picks-good.json" --min 1.5
+[ "$?" -eq 2 ] || { echo "selection-eval: a --min above 1 was not refused"; status=1; }
+echo '{"no-such-case": {}}' >"$work/picks-unknown.json"
+select_eval "$work/picks-unknown.json"
+[ "$?" -eq 2 ] || { echo "selection-eval: an unknown case was not refused"; status=1; }
+
 if measure "$base/good.html" --press "button.primary" --scale 16,32; then
   grep -q "^WARN" "$out" && { echo "good.html raised a warning:"; grep "^WARN" "$out"; status=1; }
 else
   echo "good.html failed:"; grep "^FAIL" "$out"; status=1
 fi
 
-[ "$status" -eq 0 ] && echo "selftest: bad.html, rules.html and form.html trip $count named lines, the scale, empty-page, stepped-state, walk-budget, dark, look, edge, ready, loading, picture, inventory, recording, steps-history and trace checks fire, good.html raises nothing"
+[ "$status" -eq 0 ] && echo "selftest: bad.html, rules.html and form.html trip $count named lines, the scale, empty-page, stepped-state, walk-budget, dark, look, edge, ready, loading, picture, inventory, recording, steps-history, trace and selection checks fire, good.html raises nothing"
 exit "$status"

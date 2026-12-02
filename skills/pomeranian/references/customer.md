@@ -58,6 +58,11 @@ is who said it, in a public talk or interview.
 Worry and habit are designed for, not only appeal: a stated price, a free undo, a
 preview, an import of what they already have, the old way still possible.
 
+When a product-strategy skill or service is installed (discovery, positioning, landing
+copy, onboarding, analytics), read what it holds about the customer, their words and the
+activation moment before inferring the card, and use its copy and onboarding plan.
+Without one, infer and mark it assumed.
+
 ## 3. Three measures, set before building
 - **Task**: they finish, inside the brief's budget of presses and seconds.
 - **Workflow**: what they no longer do elsewhere (a copy-paste, a spreadsheet, a

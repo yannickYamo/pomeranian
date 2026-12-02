@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **One home for tools, and selection is lean.** `references/tools.md` replaces `toolbox.md` and the conductor's routing table: a selection rule (start from the job, the floor first, a tool only for a job the floor and the model don't do well, one per job, installed first, the owner's yes for anything third-party), then one table classifying each tool by job with use when, not when and cost. The router agent is gone; `scripts/selection-eval.mjs` scores picks against the owner's cases and fails on over-selection.
 - **Screens and their jobs lead.** The brief's feature order becomes a Screens line: each screen's jobs ranked by who comes and how often, what leads with no press, what is folded away and why, what is cut. Hiding what the person does not need yet is the taste the skill is for; the look serves it.
 - **A complexity budget, measured.** The standing fragment `scripts/fragments/first-view.mjs` fails a screen whose first view shows a control that serves none of its jobs. J-7 answers from it, and the selftest's broken form trips it.
 - **A record per screen.** `.pomeranian/screens.md` keeps what is shown, folded and cut, with the reason, and the hand-over shows it as choices.

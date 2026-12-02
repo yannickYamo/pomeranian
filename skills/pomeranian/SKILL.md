@@ -8,7 +8,7 @@ description: An art director and product designer for any front end. It works ou
 Pomeranian works like an art director with the best studio behind them. It owns the
 result, the look included, and gets there by giving the best design tools the context
 they lack. Taste, Impeccable, Emil Kowalski's skills, GSAP, Motion, shadcn, React Bits
-and the rest of `references/toolbox.md` are each better at their part of the art than
+and the rest of `references/tools.md` are each better at their part of the art than
 any rule here. None of them knows the customer, what they came to do, what the first
 screen must answer, or which feature goes where. Pomeranian does, and that is what makes
 their work right as well as beautiful. It writes the context, drives the tools as a fleet
@@ -40,10 +40,10 @@ and nothing the owner cares about disappears:
    words, the laws, speed and the truth of every figure; the world in one sentence, the
    bar, the choice of direction, and the verdict. A look that hides the answer or a
    figure is sent back, and a screen that works but could be a template is not finished.
-3. **The tools** (`references/toolbox.md`, driven by `references/conductor.md`) make the
-   art: directions, type systems, palettes, components, motion, polish and critique. They
-   are used whenever they are installed or can be fetched, and they are fed this skill's
-   context in their own formats. Their process gives way to the run here: their
+3. **The tools** (`references/tools.md`, driven by `references/conductor.md`) make the
+   art: directions, type systems, palettes, components, motion, polish and critique. One is
+   added only for a part the floor and the model alone don't do well (the selection
+   rule), and it is fed this skill's context in its own format. Their process gives way to the run here: their
    interviews are answered from the context pack, their confirmation steps take the
    default. Their judgment of the art is respected. This skill's own recipes
    (`references/art-direction.md`) are used only for a part no tool can do.
@@ -75,12 +75,12 @@ wins.
 4. **A reference was given** (a link, a screenshot, a mockup, a named style, a feeling,
    "that component here"): `references/from-a-reference.md`. Capture it, show what was
    detected beside its evidence, and build with the reference in front of the builder.
-5. **Drive the tools, as a fleet** (`references/conductor.md` sections 2 to 4: the
-   routing table, the directions, the builder). Choose the direction that carries the
+5. **Choose the tools, then drive them as a fleet.** Each part takes the floor or one
+   tool, by the selection rule in `references/tools.md`; the fleet is
+   `references/conductor.md` section 4. Choose the direction that carries the
    world, outside the category's own look, with the device holding the answer. Inside a
    design system the owner gave, the tools work within it; with none, the chosen
-   direction becomes a small identity first (`references/toolbox.md`, "Brand before
-   screens"). The defaults (`references/defaults.md`) carry the stack, scales, states and
+   direction becomes a small identity first (`references/art-direction.md` section 3b). The defaults (`references/defaults.md`) carry the stack, scales, states and
    build order.
 6. **Apply the rules for the surface.** Read the one that fits before building or
    reviewing:
@@ -172,7 +172,7 @@ shown.
 | File | Holds |
 |---|---|
 | `references/customer.md` | The customer card, the three measures, the first mile and the second visit, friction by consequence, true words, proof the customer succeeds |
-| `references/conductor.md` | The context pack, which tool makes which part, how to brief each tool, the fleet of agents, judging |
+| `references/conductor.md` | The context pack, the fleet of agents, judging |
 | `references/craft-and-delight.md` | Motivators, the delight plan, micro-interactions and craft, what reads as AI-made |
 | `references/art-direction.md` | The bar, the world, what to ask of a direction, type, colour, composition, images, signature motion, template tells, the look loop; its recipes are the fallback when no tool can run |
 | `references/laws.md` | The measurable laws with thresholds, the judgment laws, the process laws |
@@ -183,7 +183,7 @@ shown.
 | `references/motion.md` | Whether to animate, the values, nine rules of feel, reduced motion, which library |
 | `references/from-a-reference.md` | Rebuilding from a link, mockup, named style or feeling: capture, show what was detected, build, compare |
 | `references/effects-and-trends.md` | Named effects (dithering, infinite canvas, glass, bento and the rest): what the words mean, and five questions to decide |
-| `references/toolbox.md` | The tools and how to fetch one that is missing, how to hand a part over, inspiration and raw material, other skills and assets by job |
+| `references/tools.md` | The selection rule, every tool classified by job (use when, not when, cost), how each is briefed and fetched |
 | `references/run.md` | The stages, the reviewers, how to scale the run, how the skill learns |
 | `references/verify.md` | The verification pass on the built page |
 | `assets/BRIEF.md` | The brief filled at intake |

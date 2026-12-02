@@ -48,8 +48,8 @@ No component is built before they exist.
 - A builder agent, given the pack and the chosen direction's sheet (`conductor.md`
   section 4). In the order of `defaults.md` section 9: the whole journey plain first,
   then section by section, in the direction's system.
-- The tools from the `conductor.md` table for each part: components from the project or
-  shadcn restyled to the system; states built with the component; motion last, from the
+- The tools the brief's Tools line names (`tools.md`, the selection rule): components
+  from the floor, restyled to the system; states built with the component; motion last, from the
   delight plan, with the motion tools.
 - Real content from the first minute: real names, real lengths, the real figures. A
   layout proven on placeholder text is not proven.

@@ -92,6 +92,18 @@ one address with a switch (`run.md` stage 1).
 
 This takes minutes. It is never the step a budget saves.
 
+### 3b. Brand before screens
+
+With no design system given, the chosen direction becomes a small identity before any
+screen: a name and a wordmark, drawn, not typed in the system font; the direction's type
+pair, served from the project; the world's palette, with one colour that is this
+product's own; the world's device, where the answer and the trust moments are. It adds
+character on top of what the best apps of the category do, never taking away what people
+expect there; a consumer app pictures what is bought (the product's own images, or
+drawings), never a text-only list. Write it in the project's `DESIGN.md` and offer it as
+an open decision: "built on this identity; swap in yours". Could it be mistaken for a
+template? Then it is not done.
+
 ## 4. Recipes (the fallback)
 
 Used only for a part no tool can make, and as words for judging a tool's direction
@@ -120,7 +132,7 @@ and an app) uses one recipe at two volumes: louder on the page, quieter in the a
 ## 5. Type
 
 - Two families at most, plus a mono only for data. Served from the project, never the
-  system fallback by accident (`toolbox.md`).
+  system fallback by accident (`tools.md`).
 - Display: tracking between -2% and -4%, line height 0.95 to 1.05, weight chosen for the
   recipe. Text: 16 px on a public page and in a consumer app, 13 to 15 px in a dense app
   people work in, never under 12; line height 1.4 to 1.6; 45 to 75 characters a line for
@@ -153,7 +165,7 @@ and an app) uses one recipe at two volumes: louder on the page, quieter in the a
   contrast come from the same palette. Dark is its own palette with tone steps, not an
   inversion.
 - Explore with a palette tool (Khroma, or the photograph's own colours), then fix the
-  values as tokens (Harmonizer, Leonardo or Radix Colors; `toolbox.md`). Every text slot
+  values as tokens (Harmonizer, Leonardo or Radix Colors). Every text slot
   is contrast-tested on every ground.
 - Levels are steps of perceptual lightness: five levels apart is safe for small text,
   four for icons and large text. [Stripe]

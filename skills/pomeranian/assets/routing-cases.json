@@ -1,58 +1,146 @@
 {
-  "about": "Contexts with the right instrument per part, labelled by the owner. The router is scored on these; a part not listed is not scored. Add a case whenever the owner corrects a route.",
+  "about": "Contexts with the right tool per part, labelled by the owner, for scoring tool selection (references/tools.md) with scripts/selection-eval.mjs. `labels` are the parts the case needs, each one tool name or a list of names for the same pick; a part left unpicked counts as the floor. `open` lists parts the case may also take, unscored. `not` lists tools that would be over-selection; so does any other part picked with a tool. Add a case whenever the owner corrects a pick.",
   "cases": [
     {
       "id": "existing-site-polish",
       "context": "An existing marketing site the person wants improved; they like to see options on the real page.",
-      "labels": { "directions": "Impeccable", "polish": "Impeccable" }
+      "labels": {
+        "directions": "Impeccable",
+        "polish": "Impeccable"
+      },
+      "open": ["signature"],
+      "not": ["Taste", "Hallmark"]
     },
     {
       "id": "new-site-art-led",
       "context": "A new landing page for a small studio; the person wants something off the beaten path with big images.",
-      "labels": { "directions": "Taste" }
+      "labels": {
+        "directions": "Taste"
+      },
+      "open": ["signature", "imagery"],
+      "not": ["Hallmark", "better-design systems"]
     },
     {
       "id": "new-site-templates",
       "context": "A new site; the person says: show me a few templates and I will pick one.",
-      "labels": { "directions": "Hallmark" },
-      "needs_yes": ["Hallmark"]
+      "labels": {
+        "directions": "Hallmark"
+      },
+      "needs_yes": ["Hallmark"],
+      "open": ["signature"],
+      "not": ["better-design systems"]
     },
     {
       "id": "portfolio-expressive",
       "context": "A personal portfolio for a researcher who loves an old science-fiction film; they want it to feel like nothing else.",
-      "labels": { "directions": "Expressive register", "signature": "Paper Shaders" }
+      "labels": {
+        "directions": "Expressive register",
+        "signature": "Paper Shaders"
+      },
+      "open": ["motion", "3d", "imagery"],
+      "not": ["Hallmark"]
     },
     {
       "id": "like-this-site",
       "context": "A new product page; the person gives a well-known payments site and says make it feel like that, but ours.",
-      "labels": { "system": "from-a-reference.md" }
+      "labels": {
+        "system": ["from-a-reference.md", "designlang"]
+      },
+      "open": ["signature", "directions"],
+      "not": ["Taste", "Hallmark"]
     },
     {
       "id": "scroll-frames-from-video",
       "context": "A product launch page; the person has a turntable video of the object and wants it to rotate as you scroll.",
-      "labels": { "frame animation": "oil-motion" },
-      "needs_yes": ["oil-motion"]
+      "labels": {
+        "frame animation": "oil-motion"
+      },
+      "needs_yes": ["oil-motion"],
+      "open": ["directions", "signature"],
+      "not": ["React Three Fiber with drei"]
     },
     {
       "id": "page-built-around-3d",
       "context": "A landing page built around one mechanical object the visitor can turn and pull apart.",
-      "labels": { "3d": "headless Blender to GLB to Three.js" },
-      "needs_yes": ["blender-web-3d-skill"]
+      "labels": {
+        "3d": ["headless Blender to GLB to Three.js", "blender-web-3d-skill"]
+      },
+      "needs_yes": ["blender-web-3d-skill"],
+      "open": ["directions", "signature"],
+      "not": ["oil-motion"]
     },
     {
       "id": "work-screen-dashboard",
       "context": "A desktop dashboard for a small shop to handle today's orders, worked in all day, React.",
-      "labels": { "directions": "Impeccable", "figures": "NumberFlow", "signature": "transitions-dev" }
+      "labels": {
+        "directions": "Impeccable",
+        "figures": "NumberFlow",
+        "signature": "transitions-dev"
+      },
+      "not": ["Paper Shaders", "Taste", "GSAP", "React Bits"]
     },
     {
       "id": "phone-app-money",
       "context": "A phone app for a weekly grocery budget, plain HTML, quiet register.",
-      "labels": { "figures": "NumberFlow", "drawer": "Base UI" }
+      "labels": {
+        "figures": "NumberFlow",
+        "drawer": "Base UI"
+      },
+      "open": ["directions", "signature"],
+      "not": ["React Bits", "GSAP"]
     },
     {
       "id": "public-page-dev-tool",
       "context": "A landing page for a developer tool, public, new, no design system given.",
-      "labels": { "directions": "Taste", "signature": "Paper Shaders" }
+      "labels": {
+        "directions": "Taste",
+        "signature": "Paper Shaders"
+      },
+      "open": ["imagery"],
+      "not": ["Hallmark", "React Three Fiber with drei"]
+    },
+    {
+      "id": "settings-form",
+      "context": "An existing React app built on shadcn: add a notification settings form with four toggles and a save button.",
+      "labels": {
+        "components": "floor"
+      },
+      "not": ["Taste", "Impeccable", "better-design registry", "React Bits", "transitions-dev", "Emil Kowalski's skills", "Paper Shaders"],
+      "proposed": "written for the lean rule; awaiting the owner's label"
+    },
+    {
+      "id": "button-fix",
+      "context": "On an existing site, the primary button's focus ring is clipped and its label wraps on phones; fix it.",
+      "labels": {
+        "components": "floor"
+      },
+      "not": ["Impeccable", "Taste", "make-interfaces-feel-better", "transitions-dev"],
+      "proposed": "written for the lean rule; awaiting the owner's label"
+    },
+    {
+      "id": "admin-table",
+      "context": "In an existing internal admin app (React, shadcn), a table of user accounts with sort, filter and paging, used by three staff.",
+      "labels": {
+        "components": "floor"
+      },
+      "not": ["Taste", "Impeccable", "NumberFlow", "Paper Shaders", "transitions-dev", "React Bits", "better-design registry"],
+      "proposed": "written for the lean rule; awaiting the owner's label"
+    },
+    {
+      "id": "copy-change",
+      "context": "Rewrite the hero headline and the button label on an existing landing page; nothing else changes.",
+      "labels": {},
+      "not": ["Taste", "Impeccable", "Paper Shaders", "Utopia"],
+      "proposed": "written for the lean rule; awaiting the owner's label"
+    },
+    {
+      "id": "rolling-figure",
+      "context": "An existing React dashboard: the revenue figure should roll to its new value when it updates.",
+      "labels": {
+        "figures": "NumberFlow"
+      },
+      "not": ["GSAP", "Emil Kowalski's skills", "transitions-dev", "React Bits", "Impeccable"],
+      "proposed": "written for the lean rule; awaiting the owner's label"
     }
   ]
 }

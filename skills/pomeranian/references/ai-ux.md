@@ -73,4 +73,4 @@ rules; they do not replace them. A name in brackets is who said it.
   holds only for the demo answer is not finished (`break-ui`).
 - Ready-made motion for these states is in `transitions-dev` (thinking states, streaming
   text, reasoning stream) and `transitions-ui-generation`; components in the better-design
-  registry (`toolbox.md`).
+  registry (`tools.md`).

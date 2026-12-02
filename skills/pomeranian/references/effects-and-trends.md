@@ -1,7 +1,7 @@
 # Effects and trends: what the words mean
 
 Written in late 2026; trends date quickly. Use this to recognise an effect when the owner or a reference names
-it. The definitions are standard. Every build ships one signature at its register's volume (`conductor.md` section 2);
+it. The definitions are standard. Every new or redesigned surface ships one signature at its register's volume (`tools.md`, "Signature");
 which effect it is, is decided by the five questions at the end, for this subject, and
 by the owner where it matters. For the name of a motion effect, use `animation-vocabulary`.
 
@@ -16,7 +16,7 @@ by the owner where it matters. For the name of a motion effect, use `animation-v
 | Mesh or aurora gradient | Soft blended blobs of colour |
 | Glass | A translucent blurred panel; only on controls and navigation (`art-direction.md` section 6) |
 | Liquid glass | Apple's 2025 refracting material; in a native Apple app it is the system component (`liquid-glass-design`) |
-| Shader ground | A WebGL field behind the page (Paper Shaders, OGL: `toolbox.md`) |
+| Shader ground | A WebGL field behind the page (Paper Shaders in `tools.md`, or OGL) |
 | Skeuomorphic, metal, bevel | Surfaces drawn as physical materials |
 | Brutalism | Raw type, hard borders, no softening |
 | Squircle | A corner with continuous curvature |

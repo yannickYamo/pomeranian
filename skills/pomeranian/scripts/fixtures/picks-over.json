@@ -1,0 +1,55 @@
+{
+  "existing-site-polish": {
+    "directions": "Impeccable",
+    "polish": "Impeccable"
+  },
+  "new-site-art-led": {
+    "directions": "Taste",
+    "signature": "Paper Shaders"
+  },
+  "new-site-templates": {
+    "directions": "Hallmark",
+    "system": "Taste"
+  },
+  "portfolio-expressive": {
+    "directions": "Expressive register",
+    "signature": "Paper Shaders"
+  },
+  "like-this-site": {
+    "system": "designlang"
+  },
+  "scroll-frames-from-video": {
+    "frame animation": "oil-motion"
+  },
+  "page-built-around-3d": {
+    "3d": "blender-web-3d-skill"
+  },
+  "work-screen-dashboard": {
+    "directions": "Impeccable",
+    "figures": "NumberFlow",
+    "signature": "transitions-dev"
+  },
+  "phone-app-money": {
+    "figures": "NumberFlow",
+    "drawer": "Base UI"
+  },
+  "public-page-dev-tool": {
+    "directions": "Taste",
+    "signature": "Paper Shaders"
+  },
+  "settings-form": {
+    "components": "floor",
+    "motion": "transitions-dev"
+  },
+  "button-fix": {},
+  "admin-table": {
+    "components": "floor",
+    "figures": "NumberFlow"
+  },
+  "copy-change": {
+    "type": "Utopia"
+  },
+  "rolling-figure": {
+    "figures": "NumberFlow"
+  }
+}

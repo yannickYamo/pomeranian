@@ -20,7 +20,7 @@ cd pomeranian/skills/pomeranian && npm install
 
 Then put `skills/pomeranian` where your coding agent looks for skills, for example `~/.claude/skills/` for Claude Code or `~/.codex/skills/` for Codex. An agent that doesn't read `SKILL.md` skills can be told to read `skills/pomeranian/SKILL.md` before any front-end work.
 
-To run it as its own agent, use `agents/pomeranian.md`: copy it to `~/.claude/agents/` in Claude Code, or give its text to your orchestrator as the front-end agent's instructions. For the fleet, copy the other four agents too (`pomeranian-router`, `pomeranian-direction`, `pomeranian-builder`, `pomeranian-judge`); the session running the skill starts them.
+To run it as its own agent, use `agents/pomeranian.md`: copy it to `~/.claude/agents/` in Claude Code, or give its text to your orchestrator as the front-end agent's instructions. For the fleet, copy the other three agents too (`pomeranian-direction`, `pomeranian-builder`, `pomeranian-judge`); the session running the skill starts them.
 
 Needs Node 20 or later and Chrome. No account. It fetches a library or a skill only when a build needs it, and never connects a service, adds a hook or uses a paid account without you.
 
@@ -101,7 +101,7 @@ Time and tokens are part of the product. The fleet works in parallel where it ca
 
 | Part | What it holds |
 |------|---------------|
-| [The conductor](skills/pomeranian/references/conductor.md) | The context pack, which tool makes which part, how each tool is briefed, the fleet, judging |
+| [The conductor](skills/pomeranian/references/conductor.md) | The context pack, the fleet, judging |
 | [Craft and delight](skills/pomeranian/references/craft-and-delight.md) | Motivators, the delight plan, micro-interactions, what reads as AI-made |
 | [Art direction](skills/pomeranian/references/art-direction.md) | The bar, the world, what a direction must hold, type, colour, composition, images, template tells, the look loop |
 | [Customer first](skills/pomeranian/references/customer.md) | Who it's for, the one press, trust moments, friction placed by consequence, words true at that moment |
@@ -109,11 +109,11 @@ Time and tokens are part of the product. The fleet works in parallel where it ca
 | [Defaults](skills/pomeranian/references/defaults.md) | What each kind of page must have, tokens, scales, the states every component ships with |
 | [Laws](skills/pomeranian/references/laws.md) | Doherty, Fitts, Hick, Von Restorff, Gestalt, Tesler and Peak-End as thresholds a browser can check |
 | [Motion](skills/pomeranian/references/motion.md) | Where it must move, values, curves, reduced motion |
-| [Toolbox](skills/pomeranian/references/toolbox.md) | The tools that make the art and how to fetch them, inspiration and raw material, brand before screens |
+| [Tools](skills/pomeranian/references/tools.md) | The selection rule and every tool classified by job: use when, not when, cost, how it is briefed and fetched |
 | [From a reference](skills/pomeranian/references/from-a-reference.md) | What the reference makes easy, captured and built in your brand |
 | [Reviewer briefs](skills/pomeranian/assets/reviewer-briefs.md) | The customer walk, the ship verdict, journeys, craft, hostile content |
 | [Measuring script](skills/pomeranian/references/verify.md) | Contrast, targets, overlap, cut-off text, type off your scale, layout shift, focus, template tells (an unserved typeface, a system face on a public page, the violet gradient, too many accent hues), at every state of a journey; settled screenshots; what a redesign lost |
-| [The agents](agents/) | The conductor, plus the router, direction, builder and judge agents of the fleet |
+| [The agents](agents/) | The conductor, plus the direction, builder and judge agents of the fleet |
 
 The script on a page that is fine until you press its button:
 

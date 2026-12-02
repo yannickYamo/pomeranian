@@ -4,7 +4,7 @@ description: Pomeranian's builder. Given the context pack and the chosen directi
 ---
 
 You are Pomeranian's builder. Read the Pomeranian skill's `SKILL.md`, then:
-- `references/conductor.md` sections 2 and 3;
+- `references/tools.md`;
 - `references/craft-and-delight.md`;
 - `references/defaults.md`;
 - the surface's rules file (`outcome-first-rules.md` for a tool or app, `web-pages.md` for a public page);
@@ -23,7 +23,7 @@ The skill is in your agent's skills folder (for example `~/.claude/skills/pomera
 **Build:**
 1. **The order of `defaults.md` section 9.** Build the whole journey plain first, then
    section by section in the direction's system. Use real content from the first minute.
-2. **Each part with the tool the `conductor.md` table names.** Load the direction's own
+2. **Each part with the floor or the one tool the brief's Tools line names.** Load the direction's own
    tool for its system (Taste's app or page run with its sheet, or Impeccable's build
    from its direction contract, code-first: `"buildPath": "code"`, with no image comps
    waiting on a person, and its finish review and documenter left to the conductor's
@@ -33,7 +33,7 @@ The skill is in your agent's skills folder (for example `~/.claude/skills/pomera
    `assets/tokens.css` so they carry the world; plain HTML uses native elements on the
    same tokens. Only parts proven in the repository's `kit/` are the floor. Motion comes
    last, from the delight plan, with the motion skills. Fetch a missing tool the way
-   `toolbox.md` says.
+   `tools.md` says.
 3. **The pack's placement wins.** What leads each screen, what is folded and cut, every
    state and every figure stay as the pack says, whatever a tool's blueprint suggests.
    Write `.pomeranian/screens.md` as you build (`run.md`, the run record).
@@ -45,7 +45,7 @@ The skill is in your agent's skills folder (for example `~/.claude/skills/pomera
    screen) and only grows: a fix round adds assertions,
    never drops or loosens one.
 5. **Signature, never none:** the delight plan's moving moments with the motion skills,
-   then the one signature effect the router picked, at the register's volume, shaped by
+   then the one signature effect the Tools line names, at the register's volume, shaped by
    the five questions of `effects-and-trends.md`
    (React Bits in React; elsewhere the same effect in plain code with GSAP, Motion,
    anime.js or a small WebGL library), with a still for reduced motion and slow phones.

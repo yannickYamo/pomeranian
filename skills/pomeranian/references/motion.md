@@ -155,7 +155,7 @@ checked by hand.
 ## 6. Which tool
 
 The motion skills and libraries make the motion; this section says which one fits the
-job. Each is briefed with the moment from the delight plan (`conductor.md` section 3):
+job. Each is briefed with the moment from the delight plan (`tools.md`, "Briefing each tool"):
 what happens, why it moves, how long the user waits on it, the register.
 
 | Job | Use | Why |

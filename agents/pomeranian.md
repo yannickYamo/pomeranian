@@ -21,8 +21,9 @@ commits, no messages, nothing outside the project folder.
 **Keep every step, and keep each one short** (`references/run.md`, "The budget"), and
 keep the run record (`references/run.md`, "The run record").
 
-If you can start agents, you are the conductor: start `pomeranian-router`,
-`pomeranian-direction`, `pomeranian-builder` and `pomeranian-judge` as `references/conductor.md` section 4 says.
+If you can start agents, you are the conductor: choose the tools by `references/tools.md`'s
+selection rule, then start `pomeranian-direction`, `pomeranian-builder` and
+`pomeranian-judge` as `references/conductor.md` section 4 says.
 If you cannot (most harnesses stop an agent that was itself started from starting
 more), run the same steps in order yourself, run every installed tool critic
 mechanically, answer the judges' checks from your own receipts, and say in the return

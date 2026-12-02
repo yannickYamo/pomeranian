@@ -24,7 +24,7 @@ marked "assumed"; a line that does not apply to this task is left out. The build
 - **Direction:** <the tool that dealt it and the one taken, with type pair, palette, hero and motion signature; the others not taken, one line each>
 - **The bar:** <two or three products in this category, to put the pictures beside>
 - **Delight plan:** <the low, deep and surface moments, one line each; which move>
-- **Tools:** <which tool made which part (directions, system, components, motion, polish, critique)>
+- **Tools:** <per part, the floor or one tool, with the reason the floor and the model alone would not do it (`references/tools.md`)>
 - **Shape:** <the two or three sketched, the one taken and why>
 - **The one primary action:** <on the first screen>
 - **Must feel like:** <two or three words>
