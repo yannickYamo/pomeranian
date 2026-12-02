@@ -34,7 +34,7 @@ jobs:
       - name: Serve the build
         working-directory: kit
         run: |
-          nohup npx vite preview --port 4173 --strictPort > preview.log 2>&1 &
+          nohup npx vite preview --host 127.0.0.1 --port 4173 --strictPort > preview.log 2>&1 &
           for i in $(seq 1 30); do curl -sf http://127.0.0.1:4173/ >/dev/null && exit 0; sleep 1; done
           echo "the preview server did not start"; exit 1
       - run: npm install

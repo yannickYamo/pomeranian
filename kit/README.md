@@ -8,7 +8,7 @@ every overlay, focus on the field after an error, reduced motion. CI runs it as 
 
 Run it as CI does, from the repo root:
 
-    cd kit && npm ci && npm run build && (npx vite preview --port 4173 --strictPort &) && cd ..
+    cd kit && npm ci && npm run build && (npx vite preview --host 127.0.0.1 --port 4173 --strictPort &) && cd ..
     cd skills/pomeranian && npm install
     node scripts/measure.mjs http://127.0.0.1:4173/ --steps ../../kit/kit.walk.mjs --widths 1280,390 [--dark]
 
