@@ -1097,7 +1097,7 @@ async function measureState(page, options, phone) {
     window.__dmShift = 0;
     return total;
   });
-  const { trapped, outbound } = await page.evaluate(() => {
+  const { trapped, walk, outbound } = await page.evaluate(() => {
     const seen = (el) => {
       const r = el.getBoundingClientRect();
       return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== "hidden";
@@ -1113,6 +1113,24 @@ async function measureState(page, options, phone) {
         : "nothing";
     const trapped =
       modals.length && !modals.some((d) => d.contains(active)) ? [`focus is on ${describe(active)}, outside ${describe(modals[0])}`] : [];
+    // A dialog drawn over a scrim (a fixed layer over most of the window that dims or blurs it)
+    // is modal to the eye, whatever its attributes: it is walked with Tab below.
+    const scrims = [...document.querySelectorAll("body *")].filter((el) => {
+      const st = getComputedStyle(el);
+      if (st.position !== "fixed" || !seen(el)) return false;
+      const r = el.getBoundingClientRect();
+      if (r.width * r.height < 0.9 * innerWidth * innerHeight) return false;
+      const tint = st.backgroundColor.match(/[\d.]+/g);
+      const alpha = tint ? (tint.length > 3 ? Number(tint[3]) : 1) : 0;
+      return (alpha > 0.05 && alpha < 1) || (st.backdropFilter && st.backdropFilter !== "none");
+    });
+    const overScrim = scrims.length
+      ? [...document.querySelectorAll('[role="dialog"], [role="alertdialog"]')].filter(
+          (d) => seen(d) && !scrims.some((sc) => sc.contains(d)),
+        )
+      : [];
+    const walkable = [...new Set([...modals, ...overScrim])];
+    walkable.forEach((d, i) => d.setAttribute("data-pomeranian-modal", String(i)));
     const outbound = [...document.querySelectorAll("a[href]")].flatMap((a) => {
       const href = a.getAttribute("href");
       if (/^(mailto|tel):/i.test(href)) return [href.split("?")[0]];
@@ -1123,8 +1141,42 @@ async function measureState(page, options, phone) {
         return [];
       }
     });
-    return { trapped, outbound: [...new Set(outbound)] };
+    return { trapped, walk: walkable.length, outbound: [...new Set(outbound)] };
   });
+  // Tab and Shift+Tab through an open modal, with a pause for focus guards, then put focus
+  // back where it was. Tab is not a press, so the walk's budget is untouched.
+  if (walk && !trapped.length) {
+    await page.evaluate(() => (window.__pomeranianTabFrom = document.activeElement));
+    const inside = () =>
+      page.evaluate(() => [...document.querySelectorAll("[data-pomeranian-modal]")].some((d) => d.contains(document.activeElement)));
+    for (let i = 0; i < 24 && !trapped.length; i++) {
+      await page.keyboard.press(i < 12 ? "Tab" : "Shift+Tab");
+      await page.waitForTimeout(60);
+      // A focus guard (a hidden, zero-size sentinel a modal puts on each side) hands focus
+      // back on its own: wait while focus sits on one, up to 300 ms.
+      for (let t = 0; t < 6; t++) {
+        const onGuard = await page.evaluate(() => {
+          const a = document.activeElement;
+          if (!a || a === document.body) return false;
+          const r = a.getBoundingClientRect();
+          return a.getAttribute("aria-hidden") === "true" || (r.width <= 1 && r.height <= 1);
+        });
+        if (!onGuard) break;
+        await page.waitForTimeout(50);
+      }
+      if (!(await inside()))
+        trapped.push(
+          await page.evaluate((n) => {
+            const a = document.activeElement;
+            return `after ${n} ${n === 1 ? "press" : "presses"} of Tab focus reached ${a ? a.tagName.toLowerCase() : "nothing"} "${(a?.textContent || "").trim().replace(/\s+/g, " ").slice(0, 30)}" behind the open dialog`;
+          }, i + 1),
+        );
+    }
+    await page.evaluate(() => {
+      document.querySelectorAll("[data-pomeranian-modal]").forEach((d) => d.removeAttribute("data-pomeranian-modal"));
+      window.__pomeranianTabFrom?.focus?.({ preventScroll: true });
+    });
+  }
   if (trapped.length) result.fail["focus is outside the open modal"] = trapped;
   if (options.sample) {
     const allowed = options.sample.filter((h) => h !== "none");

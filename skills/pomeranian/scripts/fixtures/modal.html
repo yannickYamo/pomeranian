@@ -30,8 +30,22 @@
 <script>
   const good = location.search.includes("good");
   document.getElementById("opener").focus();
+  // ?sheet: a sheet over a scrim, focus inside it, but not modal: Tab can walk out behind it.
+  if (location.search.includes("sheet")) {
+    const scrim = document.createElement("div");
+    scrim.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.4)";
+    document.body.insertBefore(scrim, document.querySelector("main"));
+    const d = document.getElementById("dlg");
+    d.removeAttribute("aria-modal");
+    d.style.zIndex = "2";
+    document.getElementById("close").focus();
+  }
   if (good) {
     document.getElementById("close").focus();
+    // a trap, as a modal keeps: Tab and Shift+Tab stay on its one control
+    document.getElementById("dlg").addEventListener("keydown", (e) => {
+      if (e.key === "Tab") { e.preventDefault(); document.getElementById("close").focus(); }
+    });
     for (const id of ["port", "mail"]) {
       const a = document.getElementById(id);
       a.setAttribute("href", "#sample");

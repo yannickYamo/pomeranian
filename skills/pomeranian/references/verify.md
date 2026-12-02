@@ -101,8 +101,10 @@ task is too small for a reviewer.
    - console errors and failed requests;
    - sideways scroll, visible text whose right edge passes the window even where the
      page clips overflow, and content that cannot be reached;
-   - focus left on `<body>` after a press removes or disables its control, and focus
-     left outside an open modal;
+   - focus left on `<body>` after a press removes or disables its control; focus left
+     outside an open modal; and an open modal (marked modal, or any dialog over a scrim
+     that dims or blurs the page) that Tab or Shift+Tab walks out of, tried 24 times with
+     time for its focus guards, then focus put back;
    - with `--sample <hosts|none>` (a sample or demo build), a link to any host not named
      there: an invented address sends the person nowhere, so it answers in the page;
    - the cheap mechanical checks from Vercel's and Rauno Freiberg's guidelines that the

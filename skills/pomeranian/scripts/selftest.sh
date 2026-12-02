@@ -236,7 +236,9 @@ refuse modal.html "github.com\""
 measure "$base/modal.html?good" --widths 390 --sample github.com
 expect "modal.html?good" "0 failing check(s)"
 refuse "modal.html?good" "outside the open modal"
-count=$((count + 4))
+measure "$base/modal.html?sheet" --widths 390
+expect "modal.html?sheet" "behind the open dialog"
+count=$((count + 5))
 measure "$base/form.html?good" --widths 390 --steps "$here/fixtures/form.walk.mjs"
 expect "form.html?good" "0 failing check(s), 0 warning(s)"
 
