@@ -36,7 +36,7 @@ means every blocking check passes. They come from the counted failure modes in `
 | J-4 | Every amount field passes the input-fuzz fragment and every name field the worst-case fragment; dates and addresses are walked by hand with a wrong, a pasted and an empty entry | walk | yes |
 | J-5 | Every verb of the request is delivered, or was an open decision before the build | walk | yes |
 | J-6 | No text touches a line, a mark or a neighbour; nothing passes the right edge; worst-case names at 320 never cut what the customer reads | both | yes |
-| J-7 | The pack's feature order holds, and at the main width the job gets most of the screen (no empty half, no phone column) | both | yes |
+| J-7 | The brief's Screens line holds: the top job leads with no press, every control in the first view serves a listed job (`first-view.mjs`), the rest is folded with its reason; at the main width the job gets most of the screen (no empty half, no phone column) | both | yes |
 | J-8 | No cluster of tells (three of one family), nothing in the category's own look, and the world's volume fits the register | art | yes |
 | J-9 | One signature, built with a named tool (Paper Shaders dither, grain or mesh; glass on controls; a transitions.dev or Motion transition; a 3D or scroll scene), noticed in a 3 s clip set beside the bar's captures; only the delight plan's moments move, each once | art | yes |
 

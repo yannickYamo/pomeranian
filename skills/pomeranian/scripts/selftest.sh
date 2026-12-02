@@ -221,7 +221,7 @@ done
 measure "$base/form.html" --widths 390 --steps "$here/fixtures/form.walk.mjs"
 for want in "FAIL focus fell to the page after a press removed or disabled its control" "- button#dismiss \"Dismiss tip\"" \
   "focus is on the first invalid field after the submit: focus is on button#send" \
-  "amount \"7,40\" reads as meant: read as 740" "amount \"12..34\" reads as meant: read as 12;" \
+  "form: every control in the first view serves a job: serves none: \"Dismiss tip\"" "amount \"7,40\" reads as meant: read as 740" "amount \"12..34\" reads as meant: read as 12;" \
   "amount \"99999999\" reads as meant: read as 9999999" "amount \"€ 180 EUR\" reads as meant: read as empty" \
   "== 390 px · name unbroken 40 at 320 px ==" "- span#who \"Wolfeschlegelsteinhausenbergerdo\" to "; do
   expect form.html "$want"; count=$((count + 1))

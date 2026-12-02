@@ -11,7 +11,8 @@ of it a small change needs.
    and the rules.
 3. Write the brief from `assets/BRIEF.md` and the context pack (`conductor.md`
    section 1): user, motivators, job, outcome in one sentence, the request's verbs and
-   how the stack delivers each, feature order, states,
+   how the stack delivers each, the screens with their jobs (what leads, what is folded,
+   what is cut), states,
    register, world, the category's own look, the bar, the delight plan, the
    assumptions; a line that does not apply to this task is left out. Write it
    to a file the reviewers can be given (the project's docs if it keeps such files,
@@ -65,7 +66,9 @@ are stage 4.
 **Steps files only grow.** A fix round may add assertions, never drop or loosen one, so
 a regression fails at once. Every amount field runs the standing fragment
 `scripts/fragments/input-fuzz.mjs`, every name field `scripts/fragments/worst-case.mjs`;
-dates and addresses get a wrong, a pasted and an empty entry by hand.
+dates and addresses get a wrong, a pasted and an empty entry by hand. Every screen's first
+view runs `scripts/fragments/first-view.mjs` with the brief's jobs for that screen: a
+control that serves none is folded or cut, never left.
 
 The same run takes the pictures (`--shots`), each when its state has settled, so the
 builder and the reviewer judge what the customer would see and nobody loads a slow page
@@ -184,6 +187,9 @@ Kept in the project's `.pomeranian/`, read at intake and by every judge.
   run ID, and the source (owner or conductor). An owner's ruling outranks the
   conductor's; a judge may flag one, never reverse it.
 - **Decisions**: each routing pick, direction and fix with its reason, as trace events.
+- **Per screen** (`.pomeranian/screens.md`): what is shown, what is folded and what is
+  cut, each with its reason in the person's terms. The hand-over shows it as choices
+  beside what they came from, never as mechanics.
 
 Later, the same core (the pack, `measure.mjs`, the checks, the run record) gets thin
 entry points beside the skill: a headless command line and an event endpoint that

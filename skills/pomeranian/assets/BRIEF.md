@@ -17,7 +17,7 @@ marked "assumed"; a line that does not apply to this task is left out. The build
 - **Verbs:** <each verb of the request ("reminds", "logs") and how the stack delivers it; a gap is an open decision before the build>
 - **Outcome words:** <the one vocabulary; the owner's ruling where the product gives a verdict>
 - **Budget:** <presses and seconds from a cold start to the outcome>
-- **Feature order:** <per screen: what leads, what follows, what is folded away>
+- **Screens:** <per screen: its jobs ranked by who and how often; what leads (the top job, no press); what is folded away and why; what is cut and why>
 - **Register:** <worked in all day (quiet) | visited (the world may own the screen) | public page (the world is the argument)>
 - **World:** <This product is [a world], and its answer is drawn as [the device]>
 - **Category's own look:** <the look every product here already has, kept out of the directions>

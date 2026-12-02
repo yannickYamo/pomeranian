@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **Screens and their jobs lead.** The brief's feature order becomes a Screens line: each screen's jobs ranked by who comes and how often, what leads with no press, what is folded away and why, what is cut. Hiding what the person does not need yet is the taste the skill is for; the look serves it.
+- **A complexity budget, measured.** The standing fragment `scripts/fragments/first-view.mjs` fails a screen whose first view shows a control that serves none of its jobs. J-7 answers from it, and the selftest's broken form trips it.
+- **A record per screen.** `.pomeranian/screens.md` keeps what is shown, folded and cut, with the reason, and the hand-over shows it as choices.
+- **Controls come from a floor, never hand-made.** The builder takes the project's components, else shadcn on Base UI themed through the tokens, and only parts proven in the repository's `kit/`.
+- **Blind rounds ask two questions:** which serves you better, then which looks better. The first ranks first, and the checks are calibrated on each.
+
 ## 2.1.0
 
 - **A small model routes.** The new `pomeranian-router` agent (a fast, small model) reads the context pack and picks one instrument per part from a closed list, with a confidence and a reason. Under 0.6, the top two run as challengers. Who decides:

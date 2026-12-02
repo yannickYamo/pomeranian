@@ -76,6 +76,9 @@ The labels are the owner's blind votes: for each pair, the side picked, whether 
 | 8 | developer tool, landing page | Taste (Pomeranian had the more distinct look) | animation and graphics below the bar: J-9 fail | not yet: J-1, J-7 |
 | 8 | shop order desk | not voted | | ship |
 | 8 | plant watering, phone | Pomeranian (both would ship) | good | not yet: J-5, J-6, J-7 (stricter than the owner) |
+| 9 | developer tool, landing page, three builds | none would ship; leaned Pomeranian | bugs and unfinished controls: J-2 fail; the dither's rendering defects | art ship; walk not yet: J-2, J-3 |
+
+From round 10 each blind round asks two questions, in this order: which serves you better (what is shown, what is hidden, how fast the job is done), then which looks better. The checks of the first (J-1 to J-7) are calibrated on the first answer, J-8 and J-9 on the second; the first ranks first.
 
 - **Split** the labels 10–20% train (examples in a check's critique), 40–45% dev (tuning) and 40–45% test (read once per change) once there are about 20 labelled pairs; until then no rate is claimed.
 - **Report** TPR (the owner failed it and the judge failed it) and TNR (the owner passed it and the judge passed it) per check, never raw agreement. The target is about 90% each.

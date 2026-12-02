@@ -29,8 +29,9 @@ task is too small for a reviewer.
    the start of the steps to that state, and it fails the state when either is over the
    budget. End the file on the outcome with the brief's budget; for a see-now job that
    is `check("answer", { presses: 0 })` before any press. Steps files are cumulative
-   (`run.md` stage 3) and import the standing fragments `scripts/fragments/input-fuzz.mjs`
-   and `scripts/fragments/worst-case.mjs`. Without a steps file the script
+   (`run.md` stage 3) and import the standing fragments `scripts/fragments/input-fuzz.mjs`,
+   `scripts/fragments/worst-case.mjs` and `scripts/fragments/first-view.mjs` (every control
+   in a screen's first view serves one of its jobs). Without a steps file the script
    says how many buttons open states it did not measure. A state meant to show loading
    (connecting, updating) is declared, `check("connecting", { loading: true })`, and is
    then measured as the loading state it is. The steps also get `assert(name, ok, detail)`

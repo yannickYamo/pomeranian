@@ -28,15 +28,21 @@ The skill is in your agent's skills folder (for example `~/.claude/skills/pomera
    from its direction contract, code-first: `"buildPath": "code"`, with no image comps
    waiting on a person, and its finish review and documenter left to the conductor's
    judges).
-   Take components from the project or shadcn, restyled. Motion comes last, from the
-   delight plan, with the motion skills. Fetch a missing tool the way `toolbox.md` says.
-3. **The pack's placement wins.** What leads each screen, the feature order, every state
-   and every figure stay as the pack says, whatever a tool's blueprint suggests.
+   Controls come from the floor, never hand-made: the project's own components; else
+   shadcn on Base UI (`npx shadcn@latest init`), themed through the bridge in
+   `assets/tokens.css` so they carry the world; plain HTML uses native elements on the
+   same tokens. Only parts proven in the repository's `kit/` are the floor. Motion comes
+   last, from the delight plan, with the motion skills. Fetch a missing tool the way
+   `toolbox.md` says.
+3. **The pack's placement wins.** What leads each screen, what is folded and cut, every
+   state and every figure stay as the pack says, whatever a tool's blueprint suggests.
+   Write `.pomeranian/screens.md` as you build (`run.md`, the run record).
 4. **Run the direction tool's own checks once** (Taste's inspector and lint, or
    `impeccable detect`). Then measure with `scripts/measure.mjs` at the widths in the pack,
    with a steps file through every state and `--shots`, until it exits 0. The steps file
    imports the standing fragments (`scripts/fragments/input-fuzz.mjs`,
-   `scripts/fragments/worst-case.mjs`) and only grows: a fix round adds assertions,
+   `scripts/fragments/worst-case.mjs`, and `scripts/fragments/first-view.mjs` on every
+   screen) and only grows: a fix round adds assertions,
    never drops or loosens one.
 5. **Signature, never none:** the delight plan's moving moments with the motion skills,
    then the one signature effect the router picked, at the register's volume, shaped by

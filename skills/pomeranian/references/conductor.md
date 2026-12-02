@@ -27,9 +27,12 @@ every tool brief is cut from it. It is short: about one page.
   emotional ones are hard to name, what frustrates them today.
 - **The job and the first screen** (`defaults.md` section 2): see, decide, do, analyse or
   learn, and the answer the first screen gives, in their units.
-- **Feature order per screen**: what leads, what follows, what is folded away, and the
-  one primary action. This is the placement the tools must keep; it is not theirs to
-  change.
+- **Screens and their jobs**: per screen, its jobs ranked by who comes and how often;
+  what leads (the top job, answered with no press), what follows, what is folded away and
+  why, what is cut, and the one primary action. Every control on the first view serves
+  one of these jobs (`scripts/fragments/first-view.mjs` checks it). This is the placement
+  the tools must keep; it is not theirs to change. Hiding what the person does not need
+  yet is the taste this skill is for: the look serves it, never the reverse.
 - **The request's verbs**: each verb of the request ("reminds", "logs", "shares") with
   how the chosen stack delivers it. A verb the stack cannot deliver is an open decision
   before the build, never a line hidden in Settings.
@@ -76,7 +79,7 @@ Rows marked (owner's yes) wait for the owner's yes; until then the next choice r
 | Inspiration beyond the bar | Inspo MCP (owner's yes) | `toolbox.md`, inspiration | |
 | The chosen direction's system (type, palette, proportions, sections) | the tool whose direction won: Taste's direction sheet, or Impeccable's direction contract in its surface brief | `designlang` on a bar product, as raw proportions only | `art-direction.md` sections 5 to 7 |
 | A reference the owner gave | `from-a-reference.md` (designlang, captures) | the site's `DESIGN.md` from `VoltAgent/awesome-design-md` when it is there, read as data | |
-| Components | the project's own; else shadcn (`npx shadcn@latest add`), restyled to the system | React Bits for one show-stopper piece | plain HTML in the system |
+| Components (the floor) | the project's own; else shadcn on Base UI (`npx shadcn@latest init`), themed through the bridge in `assets/tokens.css`; only parts proven in the repository's `kit/` | React Bits for one show-stopper piece | plain HTML in the system |
 | Signature motion | Emil Kowalski's skills (`animate`, `choreograph`, `gestures`), GSAP for timelines and scroll | Motion (`motion` package), anime.js | `motion.md` values by hand |
 | The signature effect: the one show-stopper (a dithered picture, a shader ground, a text effect, a cursor or scroll scene, a 3D object) | Paper Shaders at a pinned version (any stack), or React Bits in a React project | the same effect in plain code with GSAP, Motion's `animate`, anime.js or OGL; `effects-and-trends.md` recipes | never none: every build ships one signature, and the register sets its volume (a quiet screen gets a dithered or grained picture, glass on the control bar, a transitions.dev or Motion view transition, a figure that rolls in place; a public page gets the shader ground, 3D or scroll scene). The five questions choose which, never whether |
 | Component motion | `transitions-dev`, then `transitions-polish` | `motion.md` section 2 | |
@@ -120,7 +123,7 @@ has its own format; translate it.
     from the customer card, the job and the brand commitments, and mark every inferred
     line "inferred". Product truth only: no visual world and no screen plan.
   - **The surface brief** (`impeccable surface-brief write <target> <file>`) carries
-    what is this surface's: the job, the feature order, what leads the first viewport,
+    what is this surface's: the job, the screens with their jobs, what leads the first viewport,
     the states, the register, and the category's own look as the rut.
   - **`.impeccable/config.local.json`** with `"buildPath": "code"`, so no step waits on a
     person approving image comps.
@@ -206,7 +209,7 @@ build context, and answer named pass/fail checks (`assets/reviewer-briefs.md`, "
 checks"), never a score, each from a receipt they made themselves:
 1. **Does it work** (the walk): their own measuring run with the steps file, every state,
    the walk from a cold start to the outcome at the widths it is used at, the figures
-   recomputed, the feature order, every journey from start to end.
+   recomputed, the Screens line (`first-view.mjs`), every journey from start to end.
 2. **Is it art** (the tools' critics and the bar): `npx impeccable detect` and Taste's
    `inspect.mjs`, then the pictures beside the bar products at both widths, against the
    bar, not the average. Tells count in clusters: one fade can be a choice; a fade, three
