@@ -80,7 +80,7 @@ These are the ideas Pomeranian builds on. Each one comes from a team whose produ
 
 You see the finished front end. Behind it, on every build:
 
-1. **The customer card.** It infers who the customer is, their moment, the progress they want, what worries them, and the habit to beat. It writes the card down and never asks you for it.
+1. **The customer card.** It infers who the customer is, their moment, the progress they want, what worries them, and the habit to beat. It asks you six questions once, each with a suggested answer you can keep with Enter, and writes the card down.
 2. **The context pack.** The customer's motivators, the job, what each screen must answer, the order of features, every state, where AI helps, how loud the world may be, the world in one sentence, the bar, and the delight plan. Two or three layouts are sketched, and the one with the fewest presses to the outcome is kept.
 3. **Directions from the best tools.** Agents in parallel brief [Impeccable](https://github.com/pbakaus/impeccable) and [Taste](https://github.com/Leonxlnx/taste-skill) from the pack, each in its own format. Each deals a direction. Pomeranian keeps one and offers you the others.
 4. **Built by the tool that does each part best.** A builder agent builds the chosen direction, keeping the pack's screens and their jobs. Controls come from a proven floor (shadcn on Base UI, themed by the world's tokens), never hand-made; React Bits for one show-stopper piece. Motion comes from [Emil Kowalski's skills](https://github.com/emilkowalski/skills), [Motion](https://motion.dev) and [GSAP](https://github.com/greensock/gsap-skills). Polish comes from Impeccable. Line drawings come from hairline, 3D objects from 3dicons (CC0), and product demos from stageshow. Any tool that's missing is fetched.
@@ -101,18 +101,17 @@ Time and tokens are part of the product. The fleet works in parallel where it ca
 
 | Part | What it holds |
 |------|---------------|
-| [The conductor](skills/pomeranian/references/conductor.md) | The context pack, the fleet, judging |
-| [Craft and delight](skills/pomeranian/references/craft-and-delight.md) | Motivators, the delight plan, micro-interactions, what reads as AI-made |
-| [Art direction](skills/pomeranian/references/art-direction.md) | The bar, the world, what a direction must hold, type, colour, composition, images, template tells, the look loop |
+| [The conductor](skills/pomeranian/optional/conductor.md) | The context pack, the fleet, judging |
+| [Delight](skills/pomeranian/references/delight.md) | Motivators, the delight plan, micro-interactions where earned, motion values, reduced motion |
+| [Look](skills/pomeranian/references/look.md) | The bar, the world, what a direction must hold, the register, the signature, data and figure tells, the look loop, fallback recipes |
 | [Customer first](skills/pomeranian/references/customer.md) | Who it's for, the one press, trust moments, friction placed by consequence, words true at that moment |
-| [Product UI](skills/pomeranian/references/outcome-first-rules.md) and [public pages](skills/pomeranian/references/web-pages.md) | Answer first, figures, charts, menus, opinion, delight; landing, pricing, sign-up, first run |
-| [Defaults](skills/pomeranian/references/defaults.md) | What each kind of page must have, tokens, scales, the states every component ships with |
-| [Laws](skills/pomeranian/references/laws.md) | Doherty, Fitts, Hick, Von Restorff, Gestalt, Tesler and Peak-End as thresholds a browser can check |
-| [Motion](skills/pomeranian/references/motion.md) | Where it must move, values, curves, reduced motion |
+| [Screens](skills/pomeranian/references/screens.md) and [public pages](skills/pomeranian/references/web-pages.md) | The first screen by job, density by frequency, wayfinding, states, errors, figures, charts; landing, pricing, sign-up, first run |
+| [Defaults](skills/pomeranian/references/defaults.md) | What is decided: stack, tokens, scales, build order |
+| [Laws](skills/pomeranian/references/screens.md#17-the-laws) | Doherty, Fitts, Hick, Von Restorff, Gestalt, Tesler and Peak-End as thresholds a browser can check |
 | [Tools](skills/pomeranian/references/tools.md) | The selection rule and every tool classified by job: use when, not when, cost, how it is briefed and fetched |
 | [From a reference](skills/pomeranian/references/from-a-reference.md) | What the reference makes easy, captured and built in your brand |
-| [Reviewer briefs](skills/pomeranian/assets/reviewer-briefs.md) | The customer walk, the ship verdict, journeys, craft, hostile content |
-| [Measuring script](skills/pomeranian/references/verify.md) | Contrast, targets, overlap, cut-off text, type off your scale, layout shift, focus, template tells (an unserved typeface, a system face on a public page, the violet gradient, too many accent hues), at every state of a journey; settled screenshots; what a redesign lost |
+| [Reviewer briefs](skills/pomeranian/optional/reviewer-briefs.md) | The customer walk, the ship verdict, journeys, craft, hostile content |
+| [Measuring script](skills/pomeranian/optional/verify.md) | Contrast, targets, overlap, cut-off text, type off your scale, layout shift, focus, template tells (an unserved typeface, a system face on a public page, the violet gradient, too many accent hues), at every state of a journey; settled screenshots; what a redesign lost |
 | [The agents](agents/) | The conductor, plus the direction, builder and judge agents of the fleet |
 
 The script on a page that is fine until you press its button:

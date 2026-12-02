@@ -48,8 +48,8 @@ Each pick is a `route` trace event and a Tools line entry, keyed by the part nam
 | Base UI | Swipe drawer, combobox, one-time code | A drawer or sheet in React | Plain HTML: native `<dialog>` | npm | Tokens |
 | better-design registry | Micro-interactions with character; model-interface blocks | The delight plan names one; a model interface | The floor has it | npx shadcn add; needs `motion` | Its source read |
 | React Bits | One show-stopper piece | React, the direction needs one | A second piece; not React | npx shadcn add; Commons Clause | Its source read |
-| `dataviz` with Recharts | A chart that reads right | Any chart | One figure | With shadcn | Units, `outcome-first-rules.md` §7 |
-| **Motion** (`motion`, `figures`, `frame animation`; values and library in `motion.md`) | | | | | |
+| `dataviz` with Recharts | A chart that reads right | Any chart | One figure | With shadcn | Units, `screens.md` §12 |
+| **Motion** (`motion`, `figures`, `frame animation`; values and library in `delight.md`) | | | | | |
 | transitions-dev, then transitions-polish | Ready CSS transitions for components and thinking states | Component motion; a quiet screen's view transition | Motion the plan doesn't name | `npx transitions-dev add`, free ones need no account | Timing tokens |
 | Emil Kowalski's skills (`animate`, `choreograph`, `gestures`) | One animation decided in order; several together; drag and sheets | A delight moment no recipe covers | A standard transition | Skill | The moment |
 | GSAP (`gsap-*` skills) | Timelines and scroll scrubbing | A sequence or scroll scene | One enter or hover | npm | The moment |
@@ -105,7 +105,7 @@ no one answering.
   `style|shell|screen:<name>`).
 - **Motion tools.** One line per delight-plan moment: what happens, why it moves, how long
   the user waits, the register. A signature moment may take its own curve; the rest move
-  at `motion.md` section 1.
+  at `delight.md` section 5.
 - **Component libraries.** The component, its states, the tokens; never its default look.
 - **Critics.** The running page, the bar, the register; never the builder's opinion.
 
@@ -113,7 +113,7 @@ no one answering.
 
 A library goes into the project like any dependency, its source read first. A missing
 skill is cloned to a scratch folder and followed; installing it is offered in the hand-over. No network: the installed tools, then
-`art-direction.md`'s recipes, said in the hand-over. Sources on GitHub: Impeccable
+`look.md`'s recipes, said in the hand-over. Sources on GitHub: Impeccable
 `pbakaus/impeccable`, Taste `Leonxlnx/taste-skill`, Emil Kowalski `emilkowalski/skills`,
 GSAP `greensock/gsap-skills`, stageshow `benjitaylor/skills`, hairline
 `lucasmarkes/hairline`, Hallmark `nutlope/hallmark`, awwwards `juliobsz/skills`,

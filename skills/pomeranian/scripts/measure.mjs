@@ -1648,7 +1648,7 @@ function print(report, maxShown) {
   }
   const unseen = report.stepped ? "wrong destinations, copy" : "states behind a press, wrong destinations, copy";
   console.log(
-    `\n${report.fail} failing check(s), ${report.warn} warning(s). Not measured here: ${unseen}, the outcome vocabulary, taste. See references/verify.md.`,
+    `\n${report.fail} failing check(s), ${report.warn} warning(s). Not measured here: ${unseen}, the outcome vocabulary, taste. See optional/verify.md.`,
   );
 }
 
@@ -1672,7 +1672,7 @@ async function main() {
     (options.help ? console.log : console.error)(
       'usage: node measure.mjs <url> [--widths 1280,390] [--steps <file.mjs>] [--scale 13,15,20] [--decision] [--press "<selector>"] [--dark] [--page] [--sample <hosts|none>] [--wait <ms>] [--max <n>] [--json]\n' +
         '                        [--ready "<selector>"] [--timeout <s>] [--shots <dir>] [--inventory <file.json>] [--compare <before.json>] [--har <file.har>]\n' +
-        "See references/verify.md for what it checks and how to write a steps file.",
+        "See optional/verify.md for what it checks and how to write a steps file.",
     );
     return options.help ? 0 : 2;
   }

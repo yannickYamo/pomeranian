@@ -22,10 +22,10 @@ every tool brief is cut from it. It is short: about one page.
 
 - **Customer card** (`customer.md`): who, from where, wanting what progress, what stops
   them, their power user. Their words for the outcome.
-- **Motivators** (`craft-and-delight.md` section 1): what they need done (functional),
+- **Motivators** (`delight.md` section 1): what they need done (functional),
   how they want to feel and how they want others to see them (emotional). Where the
   emotional ones are hard to name, what frustrates them today.
-- **The job and the first screen** (`defaults.md` section 2): see, decide, do, analyse or
+- **The job and the first screen** (`screens.md` section 1): see, decide, do, analyse or
   learn, and the answer the first screen gives, in their units.
 - **Screens and their jobs**: per screen, its jobs ranked by who comes and how often;
   what leads (the top job, answered with no press), what follows, what is folded away and
@@ -44,16 +44,16 @@ every tool brief is cut from it. It is short: about one page.
   the figure and one mark; precise alignment carries the rest), a product people visit
   (the world may own the screen), or a public page (the world is the argument). Density
   follows: dense for power tools, sparse for consumer tools.
-- **The world in one sentence** (`art-direction.md` section 2) and the device that
+- **The world in one sentence** (`look.md` section 2) and the device that
   carries the answer. It is the brief for the art, not the art itself.
 - **The category's own look**, named so no direction lands on it: for example "dark
   ground, monospace, one acid accent" for developer tools, "white cards, blue primary,
   pastel tiles" for personal finance.
-- **The bar**: two or three named products this should sit beside (`art-direction.md`
+- **The bar**: two or three named products this should sit beside (`look.md`
   section 1), at least one of them art-level for the register (Linear or Attio for a work
   screen; tastelabs.com, attio.com or arthurenard.me for a public page).
 - **Delight plan**: the moments sorted low, deep and surface
-  (`craft-and-delight.md` section 2), and the signature and trust moments that will move.
+  (`delight.md` section 2), and the signature and trust moments that will move.
 - **Brand commitments**: anything the owner fixed (name, colours, type, voice). Empty
   means the look is open.
 - **Assumptions**: each inferred line, marked.
@@ -77,7 +77,7 @@ to a tool's own sub-agents.
 | **Direction** (`pomeranian-direction`), two or three in parallel, one per tool | the pack is written | the pack, one tool to drive (Impeccable, Taste, or the reference) | one direction: world, first screen described, type pair, palette with proportions, the device, the signature motion, its honest risk, the tool's own sheet |
 | **Builder** (`pomeranian-builder`) | the conductor has chosen a direction | the pack, the chosen direction's sheet, the brief's Tools line | the built product, measured with `measure.mjs` until nothing fails |
 | **Signature** (`pomeranian-builder` with a signature brief) | the still build passes the measuring run | the pack's delight plan, the direction, the running build | the signature and trust moments with the motion tools, and the one signature effect the five questions of `effects-and-trends.md` choose, with its still for reduced motion and slow phones |
-| **Judges** (`pomeranian-judge`), two in parallel | the build is measured | the running build, the pack, settled pictures, the steps file, `.pomeranian/rulings.md`, one lens each: the customer walk and ship verdict; the art (the tools' critics and the bar) | the named checks of `assets/reviewer-briefs.md`, each pass or fail with its receipt and fix; ship or not yet |
+| **Judges** (`pomeranian-judge`), two in parallel | the build is measured | the running build, the pack, settled pictures, the steps file, `.pomeranian/rulings.md`, one lens each: the customer walk and ship verdict; the art (the tools' critics and the bar) | the named checks of `optional/reviewer-briefs.md`, each pass or fail with its receipt and fix; ship or not yet |
 
 The conductor's own calls:
 1. **Choose the direction.** Each direction agent returns the same fields whatever its
@@ -111,7 +111,7 @@ Builder and judge are never the same agent when a second one can be started.
 ## 5. Judging
 
 The agent that built a design is the worst judge of it. The judges are fresh, with no
-build context, and answer named pass/fail checks (`assets/reviewer-briefs.md`, "The
+build context, and answer named pass/fail checks (`optional/reviewer-briefs.md`, "The
 checks"), never a score, each from a receipt they made themselves:
 1. **Does it work** (the walk): their own measuring run with the steps file, every state,
    the walk from a cold start to the outcome at the widths it is used at, the figures

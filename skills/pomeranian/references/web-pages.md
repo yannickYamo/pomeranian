@@ -1,8 +1,8 @@
 # Public pages: landing, marketing, pricing, first run
 
 For a page whose reader has not chosen the product yet, and for the first minutes after
-they have. `outcome-first-rules.md` is for the tool itself. The look comes from the
-project's brand, else from `art-direction.md`; this file is what the page must say and
+they have. `screens.md` is for the tool itself. The look comes from the
+project's brand, else from `look.md`; this file is what the page must say and
 do, whatever it looks like.
 
 A name in brackets is who said it, in a public talk, post or interview; the figures are theirs, from their product, and are a reason to
@@ -69,26 +69,23 @@ about:
   popular" tag on the middle plan by reflex is a tell.
 
 ## 5. First run and empty states
-- Never a blank slate. The first screen after sign-up holds a ready example, a template
-  or the user's own imported thing. [Field, Poyar]
-- An empty state explains the feature in a line, says what the user gets, and offers one
-  action. [Rudin]
-- Value before registration where the product allows it; registration last; single
-  sign-on offered.
+The first mile (no blank start, no tour) is in `customer.md` section 5, value before
+sign-up in section 6; empty states and wayfinding are in `screens.md`
+sections 8 and 5. On top of those:
+- A ready example, a template or the user's own imported thing fills the first screen
+  after sign-up. [Field, Poyar]
+- Registration last; single sign-on offered.
 - Tap, not type. Edit a filled example, not a blank form. [Rudin]
 - The unfamiliar step is never step one: put it inside a task the user already knows.
   [Schaffer]
-- No intro carousel, no tour, no pulsing hotspots, no "What's new" modal. Teach in
-  place, with the product's own content, when the feature is reached. [Grace, Rudin]
-- In the first thirty seconds the user reads nothing. Every screen answers: how did I
-  get here, what do I do now, what comes next. [Belsky]
+- No intro carousel, no pulsing hotspots, no "What's new" modal. Teach in place, with
+  the product's own content, when the feature is reached. [Grace, Rudin]
+- In the first thirty seconds the user reads nothing. [Belsky]
 - Replace a step with a default the product presumes, and let the user change it. A few
   confused users are a fair price for the rest arriving sooner. [Belsky] This is "assume
-  and say so" from the outcome-first rules.
+  and say so" from `screens.md` section 1.
 - A checklist of three or four real steps, with competing actions removed until the
   user has reached the first real result.
-- A complex product: questions answered by large presses on one side, the user's own
-  workspace building live on the other. [Isford, Airtable]
 - A tooltip states the outcome, not the feature's name. No upsell during onboarding.
 
 ### Friction that earns its place
@@ -106,7 +103,7 @@ purpose, never by accident:
   the rest to function with feeling, a tenth at most to surface delight. [Changuel]
 - Celebration (confetti, a flourish) is for real effort by the user, once.
 - Points, badges and streaks only when the user wants a habit and the score is earned
-  only by the core use; never bolted on (`craft-and-delight.md` section 2). [Vohra;
+  only by the core use; never bolted on (`delight.md` section 2). [Vohra;
   Duolingo] Real progress toward the user's own goal is shown (goal-gradient); invented
   progress is not.
 
@@ -116,8 +113,7 @@ purpose, never by accident:
   `inputmode`, so the browser and the phone keyboard do the work; spellcheck is off for
   emails, codes and usernames, and a one-time code can be pasted whole.
 - Check a box when the user leaves it, never while they type; once it has shown an
-  error, re-check as they correct it. The message sits at the box, says what is wrong
-  and what is accepted, and stays until fixed.
+  error, re-check as they correct it. The message itself follows `screens.md` section 7.
 - Accept what people type (spaces in a card number, a pasted code, any case in an
   email) and tidy it for them.
 - A password: show and hide, the rules stated before the first mistake, paste allowed.
@@ -152,24 +148,4 @@ purpose, never by accident:
   animations that were not smooth]
 
 ## 7. What reads as generated
-The tells and their fixes are in `art-direction.md` section 10. Read the dated
-registries too when they are installed, and check the result against them: `design-taste-frontend/references/tells.md` and `impeccable/reference/craft-floor.md`.
-The short list, agreed by every source behind this skill:
-
-- Violet or indigo gradients, glows, gradient text, glass cards.
-- A tiny tracked uppercase label over every heading; a pill above the headline; one
-  word of the headline in its own colour (unless it is the world's device).
-- Three identical cards, each an icon in a rounded square; a bento by reflex; a card
-  inside a card; a coloured stripe down the side of a card.
-- Emoji or stock icons as feature icons. Decorative 01 / 02 / 03.
-- A fake dashboard with red, amber and green tiles. A wall of big invented numbers.
-- Cream ground with a terracotta accent and an italic serif headline: the "fix" for the
-  first wave, now the most recognisable generated look.
-- Copy: "seamless", "effortless", "unlock", "elevate", "powerful"; "X. Y." fragment
-  headings; "not X but Y"; em dashes everywhere; an arrow after every link; invented
-  people and companies (Acme, a default cast of names).
-
-Two cautions from the people who maintain those lists. A ban moves the model to the next
-cliché: name your first three choices, discard them, and take the fourth, or draw from a
-curated set. [Bakaus] And the list is dated: it moves, so re-read the registries; do not
-trust this summary a year from now.
+The tells and their fixes are in `look.md` section 9.

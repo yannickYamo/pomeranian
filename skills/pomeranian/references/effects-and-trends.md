@@ -14,7 +14,7 @@ by the owner where it matters. For the name of a motion effect, use `animation-v
 | Halftone | Tone drawn with dots of varying size, from print |
 | Grain, noise | A fine random texture over flat colour; it also stops banding in a large gradient |
 | Mesh or aurora gradient | Soft blended blobs of colour |
-| Glass | A translucent blurred panel; only on controls and navigation (`art-direction.md` section 6) |
+| Glass | A translucent blurred panel; only on controls and navigation (`look.md` section 7) |
 | Liquid glass | Apple's 2025 refracting material; in a native Apple app it is the system component (`liquid-glass-design`) |
 | Shader ground | A WebGL field behind the page (Paper Shaders in `tools.md`, or OGL) |
 | Skeuomorphic, metal, bevel | Surfaces drawn as physical materials |
@@ -69,7 +69,7 @@ A centrepiece that is heavy must not cost the page its first second.
 
 ## The expressive register: a personal or portfolio site
 Where the person is the product, the page may be an experience. The bar is in
-`art-direction.md` section 1; reach it from this person's world, never by copying it.
+`look.md` section 1; reach it from this person's world, never by copying it.
 - **The world comes from the person.** Ask one or two questions, never a form: a book, a
   film, an era or an obsession they love. The tools cannot invent this; brief them with it.
 - **The world runs as chapters.** Section names, the images and the rhythm (dark ink and

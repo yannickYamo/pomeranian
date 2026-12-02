@@ -46,7 +46,7 @@ It wins most clearly where the customer works in the product or looks after mone
 
 ## Failure modes
 
-Counted from the round 8 judge reports (four briefs, the walk and the art at each judging, 20 reports): the three worst findings of each, 60 in all, each sorted into one mode, plus the owner's reasons from the round 7 blind vote. The judges' checks (`assets/reviewer-briefs.md`) come from this table.
+Counted from the round 8 judge reports (four briefs, the walk and the art at each judging, 20 reports): the three worst findings of each, 60 in all, each sorted into one mode, plus the owner's reasons from the round 7 blind vote. The judges' checks (`optional/reviewer-briefs.md`) come from this table.
 
 | Mode | Count | Example | Check |
 |---|---|---|---|
@@ -90,7 +90,7 @@ From round 10 each blind round asks two questions, in this order: which serves y
 ## Changing the skill
 
 - **Golden set.** Every significant bug becomes a regression fixture in the self-test or a steps assertion. A change to a rule, a check, a judge or a model is promoted only if it beats the current one on the fixed brief set (the self-test plus the four briefs above); a small gain is rerun before it is believed.
-- **Rule addresses.** A prose rule is addressed by its file and the first words of its line (`laws.md: Hick`), so rules carry no inline tags to maintain; the ablation run lists each rule it removed by that address. The judges' checks keep their IDs, `J-1` to `J-9`.
+- **Rule addresses.** A prose rule is addressed by its file and the first words of its line (`screens.md: Hick`), so rules carry no inline tags to maintain; the ablation run lists each rule it removed by that address. The judges' checks keep their IDs, `J-1` to `J-9`.
 - **Ablation, on each model release,** by a model that did not write the rules: a novelty scan first flags what the new model already does unprompted; then each flagged rule is removed and the fixed brief set rerun with the checks. A rule whose removal moves no check rate and no owner pick is cut. Exact values (thresholds, tokens) stay unless a run shows them unused. A "never" that can be measured becomes a check in the script instead. Cuts go through a reviewed pull request; the tag before it is the rollback.
 
 ## Time and tokens
@@ -103,4 +103,4 @@ On the same consumer apps, the budgeted method took about 20 minutes and about 1
 - **The script is a floor, not a judge.** In the rebuild it raised no failure on a first build that was missing a whole column and had not loaded its typeface. A person or a reviewer caught those. It does not see whether the main content gets room, whether a figure wraps, or anything about meaning.
 - **Few runs.** One rebuild and one request with a baseline, each run once. The public-page path, the reference path and the correction round have not been run on a real project. A set of requests across surfaces, each built with and without the skill and judged blind by a person, would make "better" a number.
 - **Not every exemption is in the self-test.** The skips for sticky bars, nested controls, wrapped links, drawings and screen-reader text were checked on a separate set of pages, not by `npm test`.
-- **Limits stated in [verify.md](skills/pomeranian/references/verify.md):** content below the fold that the steps do not scroll to, a layout shift within half a second of a press, the inside of web components and frames.
+- **Limits stated in [verify.md](skills/pomeranian/optional/verify.md):** content below the fold that the steps do not scroll to, a layout shift within half a second of a press, the inside of web components and frames.

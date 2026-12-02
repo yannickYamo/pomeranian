@@ -102,6 +102,10 @@ It prints one mark per step and exits 1 until every step required for that scope
 Report the card as it printed, then the before and after pictures of the screens that
 changed, side by side. A review with a ✗ is not reported as done.
 
+The laws of verifying (a check that cannot fail checks nothing; a picture caught mid-load
+is not evidence; a redesign loses no figure) are in the pomeranian skill's
+`optional/verify.md`.
+
 ## What this review does not decide
 
 The customer, the job, what each screen leads with and what is cut belong to the brief

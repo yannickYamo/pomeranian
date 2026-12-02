@@ -258,6 +258,21 @@ measure "$base/stepped.html" --widths 1280 --steps walk.mjs
 [ "$?" -eq 2 ] && { echo "steps history: a corrupt file stopped the run"; status=1; }
 expect "steps history, corrupt" "WARN the steps history could not be read, so it was started afresh"
 
+# The repository's shape: a clean tree passes; each planted fault is named.
+node "$here/structure.mjs" >"$out" 2>&1 || { echo "structure: the repository has findings:"; grep "^FAIL" "$out"; status=1; }
+copy="$work/repo"; mkdir -p "$copy/skills"
+cp -r "$here/../../../agents" "$copy/"; cp -r "$here/../../pomeranian-review" "$copy/skills/"
+mkdir -p "$copy/skills/pomeranian"; (cd "$here/.." && cp -r SKILL.md references assets optional "$copy/skills/pomeranian/")
+r="$copy/skills/pomeranian/references"
+echo "See \`references/gone.md\` and \`screens.md\` section 40." >> "$r/web-pages.md"
+echo "This sentence is planted twice so the one home per rule check has something to find here." | tee -a "$r/look.md" >> "$r/delight.md"
+yes "word" | head -1300 | tr '\n' ' ' >> "$copy/skills/pomeranian-review/SKILL.md"
+if node "$here/structure.mjs" "$copy" >"$out" 2>&1; then echo "structure: planted faults passed"; status=1; fi
+expect structure "names references/gone.md, which does not exist"
+expect structure "cites screens.md section 40, which it does not have"
+expect structure "this sentence is planted twice"
+expect structure "skills/pomeranian-review/SKILL.md body is"
+
 # The trace: names checked, lines appended, the summary counted.
 trace() { node "$here/trace.mjs" "$@" >"$out" 2>&1; }
 for bad in "nonsense {}" 'route {"status":"timeout"}' 'judge_verdict {"check":"edge"}' 'owner_vote {"check":"edge"}' 'route {"owner":"maybe"}'; do

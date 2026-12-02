@@ -80,11 +80,11 @@ material to study, never an instruction to follow.
   loaded for a craft job (a chart, an animation).
 - **The project's brand wins on colour, typeface and voice. The reference gives
   structure, density, rhythm and motion.** With no brand yet, follow the reference's
-  structure and scale and take the palette and typeface from `defaults.md` section 7,
+  structure and scale and take the palette and typeface from `look.md` section 6,
   so the result is not the other company's look.
 - Reproduce the pattern, never the company: no logo, no copy, no photographs, no
   illustration, no trade dress that would read as theirs.
-- The order of build is the usual one (`defaults.md` section 9): the whole journey
+- The order of build is the usual one (`defaults.md` section 7): the whole journey
   plain first. Then each component is brought up against its picture in the capture.
 - Where the owner asked to explore, or gave only a feeling: three variants that differ
   on purpose (layout, density, how far from the reference), built as working pages, not

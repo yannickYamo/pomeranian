@@ -172,7 +172,7 @@ task is too small for a reviewer.
 6. **Hostile inputs:** the two standing fragments in the steps, then `break-ui` for a
    component's worst-case data beyond them.
 7. **Reduced motion on:** nothing moves, nothing loops, nothing waits.
-8. **Motion, if any changed:** the checks of `motion.md` section 7 (a fifth of the speed,
+8. **Motion, if any changed:** the checks of `delight.md` section 9 (a fifth of the speed,
    interrupted, twenty times, throttled).
 9. **A public page:** if those skills are installed, run their two detectors of what reads as generated; then Lighthouse
    through the chrome-devtools tools:
@@ -186,5 +186,49 @@ task is too small for a reviewer.
 ## Who checks, what follows a finding, what is handed over
 
 `run.md`: stage 4 (reviewers who did not build it, one lens each, briefs in
-`assets/reviewer-briefs.md`), stage 5 (reproduce, fix the rule on every screen, add the
+`optional/reviewer-briefs.md`), stage 5 (reproduce, fix the rule on every screen, add the
 test) and stage 6 (the hand-over, which leads with the walk to the outcome).
+
+## The laws of verifying (they cost the most to learn)
+
+- **The artifact is the test.** Open the built page, measure the geometry, read the copy.
+  Verify against what ships (the production build, or the files as shipped), not a dev
+  server.
+- **The instrument is a suspect, including the one just written.** A result that says all
+  of a population is broken is a broken measurement. Two of your own measurements
+  disagreeing means one instrument is wrong: reconcile before building on either. A check
+  that cannot come out negative checks nothing.
+- **A pass with nothing in it is not a pass.** State how many things a check looked at.
+  Zero targets, zero rows or the wrong page measured is a failed measurement, never a
+  clean product.
+- **A picture the customer would not see is not evidence.** A state caught mid-load,
+  a capture that timed out, a state never reached: retake it once the page has
+  answered, or report it as not verified. Never judge from it, never count it as a pass.
+- **Nothing the product says is lost by a redesign.** Record what each state says
+  before the first change and compare after: the same figures, words and test hooks,
+  moved or restyled as needed.
+- **Measure every surface that can be reached,** not the busiest one: each step, each
+  tab, each open menu, each empty and error state (`measure.mjs --steps`).
+- **Break it on purpose.** A check is proven by putting the defect back and watching it
+  go red, and by confirming the defect really went back in.
+- **Built is not reachable.** A component that exists, is styled and is imported can
+  still be absent from the screen it was for. Reach it as the user would.
+- **The spec is the floor.** A thing that does what was asked is the start. Reduce the
+  scope before lowering the finish: part of a feature done well beats all of it done
+  roughly, and an unfinished part stays out of the user's hands, unless it is a strict
+  improvement on what they have now (better somewhere, worse nowhere).
+- **Papercuts are work.** The people who build it use it every day. After the build,
+  use it as the user would (keyboard only, a
+  narrow window, a slow machine, one theme a round) and fix the small flaws found:
+  each takes under an hour, and a product is the sum of a thousand of them.
+- **Fix the rule, not the example.** A finding on one screen is a rule that holds for
+  every screen, or it is not a fix.
+- **The builder does not grade the build.** Review is by someone who did not make it,
+  given the page and the brief, never the builder's opinion (`run.md` stage 4).
+- **Done is not good.** Rounded corners and a shadow only look finished. Every detail
+  is a decision; anything that could be swapped for another without loss was not one.
+- **Review the journey, not the screen.** Walk it end to end and log each point of
+  friction; a screen judged alone hides what came before it.
+- **A ban moves the cliché.** Forbidding a font or a colour sends a model to the next
+  most common one. Draw from a curated set, or name the first three ideas and discard
+  them.

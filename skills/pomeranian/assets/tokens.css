@@ -36,7 +36,7 @@
   --target-min: 24px;     /* pointer */
   --target-touch: 44px;   /* touch */
 
-  /* ---- primitive: motion (references/motion.md) ---- */
+  /* ---- primitive: motion (references/delight.md) ---- */
   --dur-press: 160ms;     /* press feedback */
   --dur-fast: 125ms;      /* tooltip, tone step */
   --dur-base: 200ms;      /* menu, popover, select */
@@ -84,7 +84,7 @@
 
   /* ---- semantic: elevation. A shadow only on what floats. One light for all: y offset
      twice x, two layers or more, more blur and less opacity as it rises, tinted with
-     the ground's hue (never black). Never animate it (references/motion.md) ---- */
+     the ground's hue (never black). Never animate it (references/delight.md) ---- */
   --shadow-color: 0.35 0.03 255;     /* L C H of the ground's hue, darker and greyer */
   --shadow-float: 0.5px 1px 2px oklch(var(--shadow-color) / 0.14), 4px 8px 24px oklch(var(--shadow-color) / 0.1);
 }

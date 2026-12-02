@@ -1,8 +1,8 @@
 # Interfaces around a model
 
 For any product where a model answers, generates or acts: chat, an agent, a generate
-button, an assistant inside a tool. These sit on top of the laws and the outcome-first
-rules; they do not replace them. A name in brackets is who said it.
+button, an assistant inside a tool. These sit on top of `screens.md`
+and its laws; they do not replace them. A name in brackets is who said it.
 
 ## Shape
 - Language and controls both. Anything can be changed by saying it (an automation is
@@ -37,7 +37,7 @@ rules; they do not replace them. A name in brackets is who said it.
 - When the product cannot do something, it asks one yes or no in place ("Add the
   calendar connector?") and carries on. [Ambrosino]
 - A run-out quota is never a dead end: the way to get more sits right there. [Lee]
-- Doherty holds: something answers within 400 ms (the request is acknowledged, the
+- Something answers in the time `screens.md` section 10 sets (the request is acknowledged, the
   first words arrive, a step is named), even when the full answer takes a minute.
 - A stream never moves what the user is reading: the text grows downward, the page
   follows only if the user was already at the bottom, and it stops following the moment
@@ -50,18 +50,17 @@ rules; they do not replace them. A name in brackets is who said it.
 
 ## Trust
 - A generated figure is labelled as generated until it is checked, in the same way a
-  typed figure is labelled typed (outcome-first rules, section 3).
+  typed figure is labelled typed (`screens.md` section 11).
 - Every claim that rests on a source carries the source, one press away.
 - "The model did not answer" is not "the answer is no". Say which, and keep the last
   good state.
 - An agent confirms only irreversible steps (sending, paying, deleting, anything
-  outside the product): shown before it is taken, in the user's words, with what it
-  will touch. It never sends for the user unseen. Reversible steps run and are listed
-  with an undo. [Bier]
+  outside the product), with what it will touch; friction by consequence is in
+  `customer.md` section 6 and undo in `screens.md` section 7. [Bier]
 - What the agent understands of the user's goals sits on a tab they can see and edit;
   personal context is shared only when they say so. [Sarantakos]
 - What an agent changed is shown as a change: a short summary first, the detail one
-  press away, and a way to keep or undo it.
+  press away, kept or undone as `screens.md` section 7 sets.
 - A large output is grouped by what it is for, not by file or by order of creation, and
   its size counts only what a person needs to read (generated and test files apart).
 - Feedback is asked for in place, in one press. [Rauch]

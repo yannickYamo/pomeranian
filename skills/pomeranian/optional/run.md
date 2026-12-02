@@ -7,7 +7,7 @@ of it a small change needs.
 ## Stage 0. Intake (minutes, no questions that the files can answer)
 1. Read the project's `CLAUDE.md`, `DESIGN.md`, `PRODUCT.md`, its tokens and
    `.pomeranian/rulings.md`.
-2. Name the job and the surface (`defaults.md` section 2). That picks the first screen
+2. Name the job and the surface (`screens.md` section 1). That picks the first screen
    and the rules.
 3. Write the brief from `assets/BRIEF.md` and the context pack (`conductor.md`
    section 1): user, motivators, job, outcome in one sentence, the request's verbs and
@@ -46,7 +46,7 @@ No component is built before they exist.
 
 ## Stage 2. Build
 - A builder agent, given the pack and the chosen direction's sheet (`conductor.md`
-  section 4). In the order of `defaults.md` section 9: the whole journey plain first,
+  section 4). In the order of `defaults.md` section 7: the whole journey plain first,
   then section by section, in the direction's system.
 - The tools the brief's Tools line names (`tools.md`, the selection rule): components
   from the floor, restyled to the system; states built with the component; motion last, from the
@@ -95,7 +95,7 @@ was wrong: take the next one. Skipped only for a one-line fix and a layout pass.
 ## Stage 4. Review by those who did not build it
 The builder never grades its own work. Start fresh reviewers, each given the address of
 the running build, the brief, the settled pictures from stage 3 (and the before
-pictures, for a redesign), and one lens from `assets/reviewer-briefs.md`; never the
+pictures, for a redesign), and one lens from `optional/reviewer-briefs.md`; never the
 builder's opinion of what is good, and never a list of what to confirm. Where the
 pictures answer the question, the reviewer reads them instead of loading the page again.
 
@@ -105,12 +105,12 @@ pictures answer the question, the reviewer reads them instead of loading the pag
 | Journeys | Dead buttons, wrong destinations, lost focus, back losing input, a count with no rows, one figure said two ways | the playwright tools; `browser-qa` if installed |
 | Craft and tells | Hierarchy, spacing, alignment, states, what reads as generated, from screenshots at both widths | the craft brief; `impeccable` critique if installed |
 | Hostile content | Long, short, missing, huge, non-Latin, zero, error | `break-ui` |
-| Motion (only if motion changed) | The rules of `motion.md`, at a fifth speed and interrupted | reads `review-animations` |
+| Motion (only if motion changed) | The rules of `delight.md`, at a fifth speed and interrupted | reads `review-animations` |
 | Against the reference (only if one was given) | Differences from the reference, and anything carried over that is the other company's | none |
 | Accessibility (public or regulated) | Keyboard alone, names, order, contrast in every state | `accessibility` or the chrome-devtools a11y skill if installed |
 
 A skill in the last column that is not installed is never a blocker: the lens's brief
-in `assets/reviewer-briefs.md`, with the playwright tools, does the same review.
+in `optional/reviewer-briefs.md`, with the playwright tools, does the same review.
 
 Each reviewer reports: confirmed twice, seen once, not covered. A model judging a
 screenshot favours a full first screen and a familiar layout, so the art judge holds
@@ -129,7 +129,7 @@ with none to start, the hand-over says "self-reviewed" (`conductor.md` section 4
 
 ## Stage 5b. The ship verdict
 For a screen or a product, the ship verdict is given by the judge on the customer walk,
-in the same pass, with the art judge's findings beside it (`assets/reviewer-briefs.md`). It comes with a
+in the same pass, with the art judge's findings beside it (`optional/reviewer-briefs.md`). It comes with a
 friction log (each moment that needs a fix or blocks, one line each, and the nice
 touches in a sentence) and with what the reviewer did not cover. A reviewer's "ship" is a strong first opinion, not the
 owner's: the hand-over says what it rests on. Every critical

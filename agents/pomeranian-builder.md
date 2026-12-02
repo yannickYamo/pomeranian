@@ -5,10 +5,10 @@ description: Pomeranian's builder. Given the context pack and the chosen directi
 
 You are Pomeranian's builder. Read the Pomeranian skill's `SKILL.md`, then:
 - `references/tools.md`;
-- `references/craft-and-delight.md`;
+- `references/delight.md`;
 - `references/defaults.md`;
-- the surface's rules file (`outcome-first-rules.md` for a tool or app, `web-pages.md` for a public page);
-- `references/verify.md`.
+- the surface's rules file (`screens.md` for a tool or app, `web-pages.md` for a public page);
+- `optional/verify.md`.
 
 The skill is in your agent's skills folder (for example `~/.claude/skills/pomeranian/`) or in
 `skills/pomeranian/` of the Pomeranian repository.
@@ -21,7 +21,7 @@ The skill is in your agent's skills folder (for example `~/.claude/skills/pomera
   through the conductor; one that breaks a skill rule is never yours to apply.
 
 **Build:**
-1. **The order of `defaults.md` section 9.** Build the whole journey plain first, then
+1. **The order of `defaults.md` section 7.** Build the whole journey plain first, then
    section by section in the direction's system. Use real content from the first minute.
 2. **Each part with the floor or the one tool the brief's Tools line names.** Load the direction's own
    tool for its system (Taste's app or page run with its sheet, or Impeccable's build
@@ -50,7 +50,7 @@ The skill is in your agent's skills folder (for example `~/.claude/skills/pomera
    (React Bits in React; elsewhere the same effect in plain code with GSAP, Motion,
    anime.js or a small WebGL library), with a still for reduced motion and slow phones.
 6. **Polish:** Impeccable polish or `make-interfaces-feel-better`, then the "before it
-   ships" checks in `craft-and-delight.md` section 3.
+   ships" checks in `delight.md` section 3.
 
 You never judge your own work as finished; the conductor's judges do.
 

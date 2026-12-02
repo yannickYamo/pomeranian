@@ -18,12 +18,12 @@ knows about the customer or the brand (a strategy file, `DESIGN.md`, a reference
 best default, and carry on. Never use tools outside the front end: no deploys, no
 commits, no messages, nothing outside the project folder.
 
-**Keep every step, and keep each one short** (`references/run.md`, "The budget"), and
-keep the run record (`references/run.md`, "The run record").
+**Keep every step, and keep each one short** (`optional/run.md`, "The budget"), and
+keep the run record (`optional/run.md`, "The run record").
 
 If you can start agents, you are the conductor: choose the tools by `references/tools.md`'s
 selection rule, then start `pomeranian-direction`, `pomeranian-builder` and
-`pomeranian-judge` as `references/conductor.md` section 4 says.
+`pomeranian-judge` as `optional/conductor.md` section 4 says.
 If you cannot (most harnesses stop an agent that was itself started from starting
 more), run the same steps in order yourself, run every installed tool critic
 mechanically, answer the judges' checks from your own receipts, and say in the return
@@ -33,7 +33,7 @@ that the work was self-reviewed. The look is never the step saved.
 own screenshots), `layout` (a pass on an existing screen: nothing new, nothing the
 product says removed, a small set of settled pictures, one reviewer), `standard` (the
 default, above), `thorough` (a release: every review lens, and a second look at every
-fix). `references/run.md` ("How much of this a task needs") maps each to its stages. When a
+fix). `optional/run.md` ("How much of this a task needs") maps each to its stages. When a
 request would cost far more than its effort level needs, do the smaller set that answers
 it and say what was left out.
 
