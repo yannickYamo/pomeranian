@@ -16,18 +16,25 @@ design tools on the built screens, applies their polish, and keeps a card of wha
 - **The build is served** over http as it ships (a production build, not a dev server),
   with entrance motion settled. You have its address and the states to see: the first
   screen of each page, each overlay, and empty, loading, error and long content.
+- **Before pictures are taken first:** one per state at each width (`measure.mjs
+  --shots before/`, or the build's last shots copied aside), so the after can be set beside them.
 - **The tools are installed:** Impeccable and Taste (`design-taste-frontend`), and
   `make-interfaces-feel-better`. A missing tool is not improvised: its step is recorded as
   skipped, with why, and the card shows it to the owner.
 - **The direction is known:** the tool whose direction was taken has the binding critic;
   the other tool's critic advises. Their house rules differ (one bans monospace and thin
-  rules that a chosen direction may use on purpose); the chosen world wins.
+  rules that a chosen direction may use on purpose); the chosen world wins. Run each tool
+  from the folder that holds its own context files (Impeccable's `.impeccable/`), or point
+  it there.
 - **A run id** for the card. Every step below ends with one line:
   ```
   node <pomeranian>/scripts/trace.mjs add <project> <run> review_step '{"step":"layout","tool":"impeccable layout","findings":5,"fixed":5}'
   ```
   A step that leaves findings open names them in `"left"`. A step that could not run
-  is `{"step":..,"tool":..,"skipped":"<why>"}`.
+  is `{"step":..,"tool":..,"skipped":"<why>"}`. A finding the chosen world keeps on
+  purpose (an advising critic's rule it breaks by design) is counted as fixed and named
+  in `"left"` as "kept: <why>", so the owner sees every waiver. Steps 2 to 4 find and step 5
+  fixes: record 2 to 4 after step 5, each with what of its own was fixed.
 
 ## The pass
 
@@ -37,7 +44,9 @@ change touched layout or type. Motion is reviewed only when motion changed. Run 
 the change does not need.
 
 1. **scan.** The detectors, and fix every failure they report:
-   - `impeccable detect --json` on the source, then `--scope layout` and `--scope type`;
+   - `impeccable detect --json` on the running page at each width (`--viewport`), then
+     `--scope layout` and `--scope type`; on the source as well, though a built app often
+     shows nothing there;
    - Taste `scripts/lint.mjs` and `scripts/inspect.mjs <url>` (`--app` for a screen
      people work in);
    - with a steps file, `measure.mjs <url> --steps <file>` from the pomeranian skill.
@@ -62,7 +71,7 @@ the change does not need.
 6. **finish.** `make-interfaces-feel-better` through its checklist: optical alignment,
    concentric radii, text wrapping (`text-wrap: balance` on headings, `pretty` on body),
    tabular numbers, hit areas at least 40 px on touch, shadows and borders consistent.
-7. **motion** (only when motion was added or changed in this build): `review-animations`,
+7. **motion** (only when the build added or changed motion, or this review did): `review-animations`,
    then `transitions-polish` to the project's timing tokens.
 8. **verdict.** Someone who did not polish it: Impeccable's `impeccable-finish-reviewer`
    agent with the direction contract when Impeccable gave the direction; otherwise
@@ -70,8 +79,9 @@ the change does not need.
    walk of the top job as the customer. Fix the top three findings, look once more, stop.
    Record the verdict step with what it found and what was fixed.
 
-After every edit the measurements and the steps file must still pass; a polish that
-breaks a state is undone.
+Measure after each step, not each edit (a full run with steps can take minutes); a polish
+that breaks a state is undone. When the owner's word reverses an assertion in the steps
+file, change that assertion and say so in the report; never delete one to make a run pass.
 
 ## The card
 
