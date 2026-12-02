@@ -36,7 +36,7 @@ polish skills fits: `ask-emil` routes among them.
 | Motion | `npm i motion`; docs at motion.dev/llms.txt |
 | anime.js | `npm i animejs` |
 | shadcn/ui | `npx shadcn@latest add <component>` |
-| React Bits | `npx shadcn@latest add` with the component's registry address from reactbits.dev |
+| React Bits | `npx shadcn@latest add` with the component's registry address from reactbits.dev. MIT plus the Commons Clause: use the components, never resell or redistribute them |
 | better-design (design systems, micro-interactions, sound) | `npx shadcn@latest add https://better-design.com/registry/<system or motion>/<item>.json`; the sources and each system's `rules.md` are readable at github.com/marvkr/better-design. Its MCP needs an account: never without the owner |
 
 ## Brand before screens
@@ -73,7 +73,7 @@ tool makes the part. `conductor.md` section 2 has the order of choice for each p
 | A second critique of the look | `impeccable critique`; the juror rubric of `design-taste-frontend` for a public page | The craft brief in `assets/reviewer-briefs.md` |
 | The last 10%: spacing, type, borders, shadows, hit areas | `make-interfaces-feel-better`, then `emil-design-eng` | `defaults.md` sections 5 and 6 |
 | The signature motion | `choreograph` for the entrance, `animate` for the value moment, `transitions-dev` recipes, GSAP for timelines and scroll | `motion.md` |
-| Drawing the world | Hand-authored SVG; `hairline-create` for line isometric; Thiings objects | Flat SVG shapes in the palette |
+| Drawing the world | Hand-authored SVG; `hairline-create` for line isometric; 3dicons objects | Flat SVG shapes in the palette |
 | The product shown as the hero | `stageshow` | A real screenshot of the built screen |
 | A chart | `dataviz` | `outcome-first-rules.md` section 7 |
 
@@ -108,11 +108,17 @@ Look before drawing, then make it this product's own. Never copy a page or a bra
 | Experiments with interaction and motion | dqnamo.com/kitchen (study only: no install route) |
 | Type | Atom Type Lab (atomtypelab.com) for exploring faces and effects; Google Fonts specimens |
 | Colour | Khroma (khroma.co) to explore a palette, then fix it as OKLCH tokens |
-| 3D objects | Thiings (thiings.co); check the licence, free for personal use with credit |
+| 3D objects | 3dicons (3dicons.co, CC0) |
+| Real sites with their palettes, type ramps and `DESIGN.md` | Inspo MCP: only with the owner's yes (it is an MCP connection) |
+| A third source of directions, and `sloplint --before/--kept` to fail a redesign that lost links, fields or headings | Hallmark skill (github.com/nutlope/hallmark): only with the owner's yes, after reading its source |
+| Award-level builds and a jury audit | awwwards skills (github.com/juliobsz/skills): only with the owner's yes, after reading its source |
+| Scroll, pointer or drag animation from a video or frames | oil-motion (github.com/oil-oil/oil-motion, MIT; Python, ffmpeg): only with the owner's yes, after reading its source |
+| 3D from Blender to the web | blender-web-3d-skill (github.com/czlonkowski/blender-web-3d-skill) or blender-to-web (github.com/cth9191/blender-to-web, written for Codex): only with the owner's yes |
+| Real sites as `DESIGN.md` files | VoltAgent/awesome-design-md, read as data, never copied as a look |
 | Device and pitch mockups | Akoya Mockups (akoyamockups.com) for presenting the result |
 | Blocks to study | shadcndesign.com |
 | Design generation | Limora (limora.ai): paid, only when the owner asks |
-| A site's design system | `designlang <url> -o <dir>` (the flow is `from-a-reference.md`) |
+| A site's design system | `designlang <url> -o <dir>` (the flow is `from-a-reference.md`); alternatives: `dembrandt` (MIT; `--design-md`, `--wcag`, `--compare` for drift), and Google Stitch's `DESIGN.md` format (`npx @google/design.md spec` prints it; alpha) |
 
 ## Who knows the customer
 When a product-strategy skill or service is installed (discovery, positioning, a landing
@@ -186,9 +192,22 @@ film with Remotion; every motion value in it follows `motion.md`, at film pace.
 
 | Asset | Source | Notes |
 |---|---|---|
-| Icons | Iconify, browsable at icones.js.org | Pick one set for a project and keep to it. Icons take the current text colour |
-| Typefaces | Google Fonts | One family for prose; a mono for data only if the project allows it. Self-host or load with a display swap |
+| Icons | Lucide (ISC), Phosphor (MIT, six weights with duotone), Hugeicons free (MIT), Iconoir or Tabler (MIT); any set through Iconify (icones.js.org) | Pick one set for a project and keep to it. Icons take the current text colour |
+| Typefaces | Google Fonts; Fontshare (ITF Free Font License: read it for each face); Velvetyne (mostly OFL: check each) | One family for prose; a mono for data only if the project allows it. Self-host or load with a display swap |
+| Fluid type and space | Utopia (utopia.fyi; `utopia-core`, ISC) | One `clamp()` scale between two widths, written as tokens |
+| A palette fixed as tokens | Harmonizer (OKLCH with even chroma, checked by APCA or WCAG; built on `apcach`); Leonardo (`@adobe/leonardo-contrast-colors`, Apache-2.0) for colours from a target contrast; Radix Colors (12 steps a hue, with roles) | The levels rule is `art-direction.md` section 6 |
+| Charts | Recharts 3 (under shadcn charts), visx (React building blocks), Observable Plot (plain JS) | The rules are `outcome-first-rules.md` section 7 and `dataviz` |
 | Components | shadcn/ui through the shadcn MCP and `ui-styling` | The default for React projects, on whichever primitives the project's setup uses |
+| Drawer with swipe, toast, combobox, one-time-code field | Base UI: `npm i @base-ui/react` | MIT. Its Drawer replaces Vaul, which is unmaintained |
+| Animated Radix, Base UI and React Aria primitives | Animate UI: `npx @animate-ui/cli@latest` | Built on Motion. MIT plus the Commons Clause: use, never resell or redistribute |
+| Animated marketing pieces | Magic UI: `npx shadcn@latest add @magicui/<name>` | MIT. Its MCP is a connection: never without the owner |
+| A figure that changes in place | NumberFlow: `@number-flow/react`, or `number-flow` without React | Counts to the new value; `motion.md` section 4 |
+| A shader ground: dithering, halftone, grain, mesh gradient, paper | Paper Shaders: `npm i -E @paper-design/shaders-react@0.0.82` (or `@paper-design/shaders` without React) | Apache-2.0, no dependencies. Still 0.0.x with breaking changes: always an exact version, read the changelog before moving it |
+| A hand-written shader canvas | OGL: `npm i ogl` | Unlicense, about 29 kB |
+| Real 3D | React Three Fiber with drei | Its heavy-piece rules are in `effects-and-trends.md` |
+| A 3D scene made visually | Spline (has an MCP, 20 calls a day free) | Free exports carry its logo; removing it is a paid plan, the owner's call |
+| Blender exports for the web | glTF-Transform (MIT) | Compress before it ships |
+| Haptics and sound | `web-haptics` (MIT; its iOS behaviour is unverified); zzfx, snd-lib or use-sound | Only on the value and trust moments (`art-direction.md` section 9) |
 | Motion-ready controls (switch, segmented control, slider, hold to confirm, number ticker, command palette, 86 in all) | better-design registry: `npx shadcn@latest add https://better-design.com/registry/motion/<name>.json` | MIT; read the component's source first. Depends on `motion` |
 | Interaction patterns and blocks for model interfaces (streaming text, thinking states, tool approval, agent steps, charts, data grid, gantt, filter builder) | better-design registry, same command with `/registry/<system>/<component>.json` | Read the component's source before adding it |
 | Whole design systems as shadcn themes (99) | better-design registry: `/registry/<system>/all.json` | A starting point for a product with no brand. The ones named after companies are for study: never ship a look that imitates another company's brand |
@@ -199,7 +218,8 @@ film with Remotion; every motion value in it follows `motion.md`, at film pace.
 
 Rules for any asset: check its licence before it goes in a repo; nothing that imitates
 another company's brand; a library is installed into the project when the direction
-needs it; read a component's source before adding it.
+needs it; read a component's source before adding it. Stale, so never chosen: Vaul,
+Typetura (now a studio), Huetone, Theatre.js, `@tremor/react`, gltfjsx.
 
 ## Testing the result
 

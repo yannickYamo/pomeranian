@@ -18,7 +18,12 @@ Hold every screen against the best work in its category, not against the average
 Public examples of the bar, by surface: a product people work in, linear.app; a
 developer tool's page, tesser.sh; a business product's page, getswan.com; a phone app,
 the top apps of its category in the App Store or Play Store (their listing pictures are
-the capture route, since a capture tool reads websites only). What
+the capture route, since a capture tool reads websites only); an expressive personal
+site, arthurenard.me: one world from the person carried as chapters through every
+section, archive images each captioned with its source and credited in a colophon, one
+hand-written shader canvas with grain, and a sober version offered openly. Study those
+qualities; never copy its world, images or shaders (the register is
+`effects-and-trends.md`, the expressive register). What
 the best products share, whatever their style:
 
 - **One idea that makes a world.** A savings app is a jar filling up. A running app is a
@@ -60,7 +65,9 @@ type, one signature figure, the colour of state and one drawn element. A tool's 
 never sits on top of the data.
 
 The world is the owner's to change and never theirs to supply. Offer it as an open
-decision, already built.
+decision, already built. The exception is a personal or portfolio site: there the world
+is drawn out of the person with one or two questions (`effects-and-trends.md`, the
+expressive register).
 
 ## 3. Three directions, then one
 
@@ -105,7 +112,7 @@ typefaces named are free (Google Fonts or open source); a brand's own face alway
 | **Cultural artefact** | Learning, food, travel, anything with a strong local tradition | The tradition's own letterforms (a Didone like Bodoni Moda for Italian print, a slab for a market sign) with a plain sans for instructions | The artefact's inks: card red, mustard, cream | A card, a ticket, a menu or a stamp that carries the lesson or the order | Cards deal and flip; stamps press |
 | **Instrument** | Dashboards, monitoring, analytics | A tabular sans for figures, large (Inter Tight, IBM Plex Sans), a mono for units and times | A matte panel ground, one live colour, state colours with shape and word | The key figure huge, with a crisp trace or gauge that carries it (`outcome-first-rules.md` rule 7) | Values tick to their new number; nothing loops |
 | **Ledger** | Money, admin, records | A serif or tabular sans for figures (Source Serif 4, IBM Plex Serif), a mono for codes | White paper, ruled hairlines, ink blue; stamp red only for what is overdue | The running total at the top of a ruled page | A check stamps; totals roll |
-| **Soft tactile** | Social and playful consumer products | A round, warm sans (Gabarito, Bricolage Grotesque) | A pastel ground with one saturated accent | A 3D object or character that reacts (Thiings objects, or drawn) | Springy, interruptible; a press squashes |
+| **Soft tactile** | Social and playful consumer products | A round, warm sans (Gabarito, Bricolage Grotesque) | A pastel ground with one saturated accent | A 3D object or character that reacts (3dicons objects, or drawn) | Springy, interruptible; a press squashes |
 
 Never combine two recipes in one product. A product with two surfaces (a landing page
 and an app) uses one recipe at two volumes: louder on the page, quieter in the app.
@@ -123,9 +130,11 @@ and an app) uses one recipe at two volumes: louder on the page, quieter in the a
 - **The figure is designed.** Tabular digits. Cents, decimals and units set smaller and
   on the baseline beside it ("€137.60" with ".60" at 60%; "6.8 KM"). Never a figure in
   the body size inside a card.
-- One accent colour may mark a single word in a headline. The italic serif word over a
-  cream ground with a terracotta accent is the most recognisable generated look of
-  all: use an italic only in the editorial recipe, over a real photograph.
+- Never one word of a headline in its own colour, unless that word is the world's
+  device itself; otherwise it reads as generated (section 10). The
+  italic serif word over a cream ground with a terracotta accent is the most
+  recognisable generated look of all: use an italic only in the editorial recipe, over
+  a real photograph.
 - Faces nobody chose (Inter or Roboto at default tracking for everything, Poppins,
   Montserrat, Space Grotesk and Playfair Display as defaults) read as generated. Pick a
   face for the recipe; when one of these is right, set it with intent.
@@ -144,7 +153,15 @@ and an app) uses one recipe at two volumes: louder on the page, quieter in the a
   contrast come from the same palette. Dark is its own palette with tone steps, not an
   inversion.
 - Explore with a palette tool (Khroma, or the photograph's own colours), then fix the
-  values as tokens. Every text slot is contrast-tested on every ground.
+  values as tokens (Harmonizer, Leonardo or Radix Colors; `toolbox.md`). Every text slot
+  is contrast-tested on every ground.
+- Levels are steps of perceptual lightness: five levels apart is safe for small text,
+  four for icons and large text. [Stripe]
+- On a coloured ground, text, borders and shadows take that ground's hue: never grey
+  text on colour, use the hue or white at reduced opacity. To lighten a colour, turn
+  its hue toward yellow, cyan or magenta by 20 to 30° at most. [Refactoring UI, Vercel]
+- Glass (a translucent blurred panel) only on controls and navigation, never on the
+  content; clear glass over bright media gets a 35% dark dim beneath it. [Apple HIG]
 
 ## 7. Composition
 
@@ -219,8 +236,11 @@ Draw the world; never borrow a generic one.
 Sources:
 - **Drawn:** SVG authored for this product, built as above (flat shapes, paper cut layers, line
   isometric with hairline), in the palette, with one consistent stroke and corner.
-- **Objects:** a 3D object set (such as Thiings) for playful products, one style only;
-  check its licence for commercial use.
+- **Objects:** a 3D object set (such as 3dicons, CC0) for playful products, one style
+  only; check its licence for commercial use.
+- **Archive:** public-domain or CC images from Wikimedia Commons, the Library of
+  Congress, the Rijksmuseum, NASA or the Biodiversity Heritage Library, for an
+  expressive site (`effects-and-trends.md`); the source and licence recorded for each.
 - **Photographs:** the real subject, credited, art-directed by crop and colour; never
   people at laptops or shaking hands.
 - **The product itself:** its own interface, staged with stageshow, as the hero of a
@@ -259,6 +279,8 @@ it with the Web Audio API or use licensed files.
 | The same screen in a different colour | A different recipe, or a different device |
 | Motion everywhere, or none | The signatures with character, components plain, nothing else (`motion.md` section 1) |
 | Bold everywhere, many type sizes, letter-spaced capitals, pills, side-striped cards | Pull back: regular weight, three sizes a view, plain labels (`craft-and-delight.md` section 4) |
+| One word of the headline in its own colour | The headline in one ink; the exception is a word that is the world's device |
+| An email sign-up ending every page; a form that thanks without sending | An action only where the page has one; a form that really sends, or none |
 
 `web-pages.md` section 7 has the longer list. `scripts/measure.mjs` catches the measurable tells: a typeface named but never served, a
 public page set in a system face (`--page`), the violet gradient, controls in too many
@@ -277,9 +299,9 @@ the measuring script:
    world in the first screen, at the volume the register allows? Is the answer the hero
    (the figure on a see or analyse screen, the work on a work-in screen)? Would the
    drawing pass as a designer's? What would the best designer in this category change
-   first? Then score it out of ten against the bar.
+   first? Answer each as pass or fail against the bar, with the picture that proves it.
 4. **Refine** through the tool that made the part (Impeccable polish, a Taste redraw of
-   one slot, the motion skill), then look again. Under 8, another round. At most two
+   one slot, the motion skill), then look again. Any fail, another round. At most two
    rounds; a third means the direction was wrong, so take the next one.
 
 The reviewer's verdict (`run.md` stage 5b) treats "could be a template" as a blocker.

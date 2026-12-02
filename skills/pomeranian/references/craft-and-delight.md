@@ -39,8 +39,13 @@ Rules for the plan:
   but you will know." [Nan Yu]
 - **Celebrate only what was earned.** Confetti for a status reached, a goal met, a first
   success; never for a routine save. "If it doesn't bring any value, then don't do it."
-  [Changuel] No points, badges or trophies bolted on: delight comes from a good tool, not
-  a reward [Rahul Vohra].
+  [Changuel] Points, badges and streaks only when the user wants a habit and the score
+  is earned only by the core use (a lesson done, not a visit); never bolted on: delight
+  comes from a good tool, not a reward [Rahul Vohra; Duolingo].
+- **Copy the proven version of a known mechanic first,** then make it this product's
+  own. [Colombo]
+- **Make the moments worth sharing easy to screenshot:** the result whole on one phone
+  screen, the product recognisable in it. [Josh Miller]
 - **Check it is welcome in every situation.** A cheerful moment that lands on someone
   grieving, failing or in a serious meeting is a harm. Test each surface delight against
   the worst situation the customer could be in. [Changuel]
@@ -57,6 +62,10 @@ Rules for the plan:
 
 Ask these of every interactive part, and check them in the judging pass.
 
+- **Name the feeling of each moment** ("light and airy") before designing it. [Miller]
+- **Nail the quality the category cannot do without** (for a browser, speed) before any
+  polish. [Miller]
+
 **Input and control**
 - **Forgive near-misses.** A pointer moving diagonally towards a submenu keeps it open.
   A tap just outside a small target still lands. A typo in a search still finds the
@@ -71,6 +80,8 @@ Ask these of every interactive part, and check them in the judging pass.
 - **No required field that helps reporting but slows the person doing the work.** Carry
   it from context instead. [Nan Yu]
 - **The control's shape says its action** (a push door has no pull handle). [Nan Yu]
+- **A peek over the page beats a new page or tab.** [Miller]
+- **Never a plain A to Z picker:** rank by likely relevance, the likeliest first. [Bier]
 - **Keyboard for the power user.** Every frequent action in a work-in tool has a key, and
   the key is shown where the action is. [Vohra]
 
@@ -98,6 +109,7 @@ Ask these of every interactive part, and check them in the judging pass.
 - **Build from the product's general blocks, not a special case** that will not combine
   with the rest. [Ivan Zhao]
 - **One voice** in the app, its emails and its page. [Brian Chesky]
+- **Never a tab per form factor** (phone, desktop, web): one view that adapts. [Ugarte]
 - **Words in the customer's own language.** [Nan Yu]
 
 **Before it ships**

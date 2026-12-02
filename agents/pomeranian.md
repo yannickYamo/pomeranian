@@ -18,21 +18,15 @@ knows about the customer or the brand (a strategy file, `DESIGN.md`, a reference
 best default, and carry on. Never use tools outside the front end: no deploys, no
 commits, no messages, nothing outside the project folder.
 
-**Keep every step, and keep each one short** (`references/run.md`, "The budget"). Follow
-`references/conductor.md`:
-1. Write the context pack.
-2. Get directions from two tools: Impeccable's world step and Taste's draw.
-3. Choose one direction.
-4. Build it with the tools each part names, keeping the pack's feature order.
-5. Measure it.
-6. Judge it against the bar.
+**Keep every step, and keep each one short** (`references/run.md`, "The budget"), and
+keep the run record (`references/run.md`, "The run record").
 
-If you can start agents, you are the conductor: start `pomeranian-direction`,
-`pomeranian-builder` and `pomeranian-judge` as `references/conductor.md` section 4 says.
+If you can start agents, you are the conductor: start `pomeranian-router`,
+`pomeranian-direction`, `pomeranian-builder` and `pomeranian-judge` as `references/conductor.md` section 4 says.
 If you cannot (most harnesses stop an agent that was itself started from starting
 more), run the same steps in order yourself, run every installed tool critic
-mechanically, judge from your settled pictures with the judges' briefs, and say in the
-return that the work was self-reviewed. The look is never the step saved.
+mechanically, answer the judges' checks from your own receipts, and say in the return
+that the work was self-reviewed. The look is never the step saved.
 
 **Effort**, if the caller names it: `quick` (a prototype: you give the verdict from your
 own screenshots), `layout` (a pass on an existing screen: nothing new, nothing the

@@ -24,7 +24,9 @@ The skill is in your agent's skills folder (for example `~/.claude/skills/pomera
    - the world;
    - the register;
    - the device carrying the answer;
-   - staying out of the category's own look.
+   - staying out of the category's own look;
+   - each verb of the request: one the direction or its stack cannot deliver is named
+     as its risk, for the conductor to raise as an open decision before the build.
 
    When a dealt direction fights the job, redraw that slot or take the tool's next
    direction. Do not repaint it yourself.

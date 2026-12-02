@@ -10,10 +10,19 @@
 // WARN  a craft rule looks broken; a person or a reviewer decides.
 // INFO  a count worth reading.
 //
-// --steps  a module whose default export is `async ({ page, check, width, phone }) => {}`.
-//          Drive the page with Playwright and call `await check("name")` at each state to
-//          measure it there. Without it only the page as loaded is measured. A state that
-//          is meant to show loading is declared: `check("connecting", { loading: true })`.
+// --steps  a module whose default export is `async ({ page, check, assert, firstErrorFocused,
+//          width, phone }) => {}`. Drive the page with Playwright and call
+//          `await check("name")` at each state to measure it there. Without it only the page
+//          as loaded is measured. A state that is meant to show loading is declared:
+//          `check("connecting", { loading: true })`. `assert(name, ok, detail)` fails the
+//          state measured last when `ok` is false; `await firstErrorFocused(scope?)` asserts,
+//          after a submit with an error, that focus is on the first invalid field of the
+//          form (`scope` is a selector; by default the form holding the focused or last
+//          pressed element). Shared walks live in scripts/fragments/. Steps are cumulative:
+//          the names of the checks and assertions each width walked are kept, per steps
+//          file, in .pomeranian/steps-history.json under the folder measure.mjs is run
+//          from, and one walked before and missing now is warned. To retire one on purpose,
+//          delete its name from that file.
 // --scale  the project's type sizes in px; any other size in use is reported.
 // --ready  nothing is measured until this element is visible; a page that never gets
 //          there fails instead of being measured half-loaded. --timeout is in seconds.
@@ -212,11 +221,12 @@ function pageProbe({ decision, phone, scale, publicPage }) {
     return over(acc, [255, 255, 255, 1]);
   };
 
-  // The part of a box that its scrolling or clipping ancestors let through.
-  const clipped = (el, rect) => {
+  // The part of a box that its scrolling or clipping ancestors let through. A run of text
+  // is also cut by its own element (`self`), which a control's box is not.
+  const clipped = (el, rect, self = false) => {
     const box = { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom };
-    let escaped = getComputedStyle(el).position === "fixed";
-    for (let node = el.parentElement; node && node !== document.body && !escaped; node = node.parentElement) {
+    let escaped = !self && getComputedStyle(el).position === "fixed";
+    for (let node = self ? el : el.parentElement; node && node !== document.body && !escaped; node = node.parentElement) {
       const cs = getComputedStyle(node);
       escaped = cs.position === "fixed"; // a fixed box is not clipped by what is above it
       if (cs.overflowX === "visible" && cs.overflowY === "visible") continue;
@@ -281,10 +291,24 @@ function pageProbe({ decision, phone, scale, publicPage }) {
   if (!document.documentElement.lang) add("fail", "page has no lang", "html");
   if (!document.title.trim()) add("fail", "page has no title", "head");
   if (!document.querySelector("meta[name=viewport]")) add("fail", "no viewport meta", "head");
+  // A missing theme-color only leaves the browser's bar in its own colour: a warning. A dark
+  // page that never says so gets light form controls, scrollbars and autofill: a failure.
+  if (!document.querySelector("meta[name=theme-color]")) add("warn", "no theme-color meta", "head");
+  const root = document.documentElement;
+  const scheme = `${getComputedStyle(root).colorScheme} ${document.querySelector("meta[name=color-scheme]")?.content ?? ""}`;
+  const pageGround = ground(document.body);
+  if (pageGround && luminance(pageGround) < 0.1 && !/\bdark\b/.test(scheme)) {
+    add("fail", "dark page without color-scheme: dark (form controls and scrollbars draw light)", "html");
+  } else if (!/\b(light|dark)\b/.test(scheme)) add("warn", "color-scheme not set", "html");
+
+  // A pointer target is a control or carries a control's role. A bare tabindex makes a
+  // thing focusable (a scrolling pane, a term with a tip), which is not a press target.
+  const control =
+    "a[href],button,input,select,textarea,summary,[role=button],[role=link],[role=tab],[role=menuitem],[role=switch],[role=checkbox],[role=radio]";
 
   // --- geometry
-  const root = document.documentElement;
-  if (root.scrollWidth > innerWidth + 1) {
+  const sideways = root.scrollWidth > innerWidth + 1;
+  if (sideways) {
     const widest = [...document.querySelectorAll("body *")]
       .filter((el) => visible(el) && el.getBoundingClientRect().right > innerWidth + 1)
       .sort((a, b) => b.getBoundingClientRect().right - a.getBoundingClientRect().right)
@@ -292,6 +316,48 @@ function pageProbe({ decision, phone, scale, publicPage }) {
       .map(label);
     add("fail", "page scrolls sideways", `scrollWidth ${root.scrollWidth} > ${innerWidth}; widest: ${widest.join(" | ")}`);
   }
+  // Past the edge. A page that clips its overflow (overflow-x: hidden or clip on html or
+  // body) does not scroll sideways, but what runs past either edge (the left one on a
+  // right-to-left page) is still cut. So is text in a box that scrolls without showing it:
+  // no scrollbar, no role, no name.
+  const scrollsOnPurpose = (node, cs) =>
+    cs.scrollbarWidth !== "none" || node.hasAttribute("role") || node.hasAttribute("aria-label") || node.hasAttribute("aria-labelledby");
+  const pastEdge = (el, rect, self) => {
+    const shown = clipped(el, rect, self);
+    // Wholly off screen is parked (a drawer, a slide), not cut.
+    if (!sideways && shown.width > 0 && shown.left < innerWidth - 1 && shown.right > innerWidth + 1) return "right";
+    if (!sideways && shown.width > 0 && shown.right > 1 && shown.left < -1) return "left";
+    if (rect.right <= shown.right + 1) return null;
+    for (let node = self ? el : el.parentElement; node && node !== document.body; node = node.parentElement) {
+      const cs = getComputedStyle(node);
+      if (cs.overflowX === "visible" || rect.right <= node.getBoundingClientRect().right + 1) continue;
+      // A box that hides its overflow is the cut-off check's; one that scrolls is judged here.
+      return (cs.overflowX === "auto" || cs.overflowX === "scroll") && !scrollsOnPurpose(node, cs) ? "box" : null;
+    }
+    return null;
+  };
+  const edge = { right: new Map(), left: new Map(), box: new Map() };
+  const edgeWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const edgeRange = document.createRange();
+  for (let node = edgeWalker.nextNode(); node; node = edgeWalker.nextNode()) {
+    const el = node.parentElement;
+    if (!node.textContent.trim() || !el || el.closest("script,style,noscript,template") || !visible(el) || srOnly(el)) continue;
+    edgeRange.selectNodeContents(node);
+    for (const line of edgeRange.getClientRects()) {
+      const where = line.width > 1 && pastEdge(el, line, true);
+      if (where && !edge[where].has(el)) edge[where].set(el, line);
+    }
+  }
+  for (const el of document.querySelectorAll(control)) {
+    if (!visible(el) || srOnly(el)) continue;
+    const box = el.getBoundingClientRect();
+    const where = pastEdge(el, box, false);
+    if (where && !edge[where].has(el)) edge[where].set(el, box);
+  }
+  const pastScreen = "text or a control runs past the edge of the screen";
+  for (const [el, r] of edge.right) add("fail", pastScreen, `${label(el)} to ${Math.round(r.right)} of ${innerWidth} px`);
+  for (const [el, r] of edge.left) add("fail", pastScreen, `${label(el)} from ${Math.round(r.left)} px, left of the screen`);
+  for (const [el] of edge.box) add("fail", "text wider than a box that scrolls without showing it (no scrollbar, role or name)", label(el));
   if (scrollY === 0) {
     for (const el of document.querySelectorAll("body *")) {
       if (el.children.length || !el.textContent.trim() || !visible(el) || srOnly(el)) continue;
@@ -340,10 +406,6 @@ function pageProbe({ decision, phone, scale, publicPage }) {
     el.labels?.length ||
     (el.matches("input[type=submit],input[type=button]") && el.value);
 
-  // A pointer target is a control or carries a control's role. A bare tabindex makes a
-  // thing focusable (a scrolling pane, a term with a tip), which is not a press target.
-  const control =
-    "a[href],button,input,select,textarea,summary,[role=button],[role=link],[role=tab],[role=menuitem],[role=switch],[role=checkbox],[role=radio]";
   const areas = [];
   let between24and44 = 0;
   for (const el of targets) {
@@ -537,6 +599,63 @@ function pageProbe({ decision, phone, scale, publicPage }) {
     if (!reserved) add("warn", "image without reserved size (layout shift)", label(img));
   }
 
+  // --- jumps, loops and taps
+  // A link to a part of the page lands that part under a sticky header unless the target
+  // keeps a margin. Which bar is the header is a reading of its geometry, so a warning.
+  const header = [...document.querySelectorAll("body *")].find((el) => {
+    const cs = getComputedStyle(el);
+    if (cs.position !== "sticky" && cs.position !== "fixed") return false;
+    const r = el.getBoundingClientRect();
+    return parseFloat(cs.top) <= 1 && r.top <= 1 && r.width >= innerWidth / 2 && r.height < innerHeight * 0.4 && visible(el);
+  });
+  if (header) {
+    const covered = header.getBoundingClientRect().bottom;
+    const padding = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+    const short = new Set();
+    for (const link of document.querySelectorAll("a[href^='#']")) {
+      let target = null;
+      try {
+        target = document.getElementById(decodeURIComponent(link.getAttribute("href").slice(1)));
+      } catch {
+        // an id that is not valid percent-encoding cannot be a target
+      }
+      if (!target || header.contains(target)) continue;
+      const margin = padding + (parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
+      if (margin < covered - 1) short.add(`#${target.id}: ${Math.round(margin)} of ${Math.round(covered)} px`);
+    }
+    for (const item of short) add("warn", "a link target lands under the sticky header (scroll-margin-top)", item);
+  }
+  // Loops off screen spend the battery on nothing; motion that plays on its own for longer
+  // than 5 s needs a way to pause it (WCAG 2.2.2). A small loop (a spinner) or one in a
+  // busy region is a loading sign, not autoplay. Whether a loop pauses when scrolled out
+  // of view cannot be read from one state, so both are warnings.
+  const seenOnScreen = (r) => r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+  const pauseControl = targets.some((el) => /\b(pause|stop|play)\b/i.test(`${el.getAttribute("aria-label") || ""} ${el.textContent}`));
+  const offLoops = new Set();
+  const autoplay = new Set();
+  const looping = (el, long) => {
+    const r = el.getBoundingClientRect();
+    if (!seenOnScreen(r)) offLoops.add(label(el));
+    else if (long && !pauseControl && r.width > 48 && r.height > 48 && !el.closest("[aria-busy=true],[role=progressbar],progress"))
+      autoplay.add(label(el));
+  };
+  for (const animation of document.getAnimations()) {
+    const el = animation.effect?.target;
+    if (animation.playState !== "running" || animation.effect?.getComputedTiming?.().iterations !== Infinity) continue;
+    if (el?.nodeType === 1 && visible(el)) looping(el, true);
+  }
+  for (const video of document.querySelectorAll("video")) {
+    if (!video.paused && !video.ended && visible(video)) looping(video, !video.controls && (video.loop || !(video.duration <= 5)));
+  }
+  for (const item of offLoops) add("warn", "a loop plays off screen (pause it when out of view)", item);
+  for (const item of autoplay) add("warn", "motion plays on its own with no pause control", item);
+  // Every browser drops the tap delay once the viewport meta is set, which is failed above
+  // when missing, so touch-action only stops a quick second tap from zooming: a count.
+  if (phone) {
+    const zoomable = targets.filter((el) => el.matches(control) && getComputedStyle(el).touchAction === "auto").length;
+    if (zoomable) add("info", "controls without touch-action: manipulation (a quick second tap may zoom)", String(zoomable));
+  }
+
   // --- stylesheets: motion craft
   const rootStyle = getComputedStyle(root);
   const resolve = (text, depth = 0) =>
@@ -578,7 +697,7 @@ function pageProbe({ decision, phone, scale, publicPage }) {
     };
   };
 
-  const sheets = { unreadable: 0, hoverUngated: 0, hasActive: false, hasReduced: false, hasMotion: false };
+  const sheets = { unreadable: 0, hoverUngated: 0, hoverWeights: [], hasActive: false, hasReduced: false, hasMotion: false };
   const walk = (rules, context) => {
     for (const rule of rules) {
       if (rule instanceof CSSMediaRule) {
@@ -603,6 +722,7 @@ function pageProbe({ decision, phone, scale, publicPage }) {
         const selector = rule.selectorText || "";
         if (/:active/.test(selector)) sheets.hasActive = true;
         if (/:hover/.test(selector) && !context.hover) sheets.hoverUngated++;
+        if (/:hover/.test(selector) && rule.style.fontWeight) sheets.hoverWeights.push([selector, rule.style.fontWeight]);
         const transition = transitionOf(rule.style);
         if (transition.ms > 0) {
           sheets.hasMotion = true;
@@ -636,6 +756,27 @@ function pageProbe({ decision, phone, scale, publicPage }) {
     add("warn", "no :active style anywhere: buttons give no press feedback", "stylesheets");
   }
   if (sheets.hoverUngated) add("info", ":hover rules not inside @media (hover: hover)", String(sheets.hoverUngated));
+  // A weight that changes on hover widens the words and moves what is next to them: a
+  // jump under the pointer, so it fails. Compared with the weight the control has at rest.
+  const weight = (value) => ({ normal: 400, bold: 700 })[value] ?? (Number(value) || value);
+  for (const [selector, written] of sheets.hoverWeights) {
+    const hovered = resolve(written).trim();
+    if (!hovered) continue; // a token this page never defines
+    const rest = selector
+      .split(/,(?![^(]*\))/)
+      .filter((part) => part.includes(":hover"))
+      .map((part) => part.replace(/:hover/g, "").trim())
+      .filter((part) => part && !/[>+~]$/.test(part));
+    let shifts = false;
+    try {
+      shifts = [...document.querySelectorAll(rest.join(","))].some(
+        (el) => el.closest(control) && visible(el) && weight(getComputedStyle(el).fontWeight) !== weight(hovered),
+      );
+    } catch {
+      // a selector this browser cannot read without its :hover is left alone
+    }
+    if (shifts) add("fail", "font weight changes on hover (the words jump)", `${selector.slice(0, 70)} → ${hovered}`);
+  }
 
   // --- the look: a chosen typeface, the generated gradient, how many accent hues
   const unquote = (name) => name.trim().replace(/^["']|["']$/g, "");
@@ -1076,6 +1217,93 @@ function compareInventories(report, before, after) {
   if (widthsGone.length) first.warn["widths in the earlier inventory that were not measured now"] = widthsGone;
 }
 
+// Fields that refuse a paste: a paste is cancelled and nothing was put in instead (a code
+// field that spreads a pasted code over its boxes cancels the paste and fills them). The
+// paste mixes letters and digits, so a field that keeps only one kind still shows a
+// change, and it is read again a moment later for a field that fills itself afterwards.
+// It types into the page, so it runs only on a page about to be closed. Runs inside the page.
+async function pasteBlocked() {
+  const fields = document.querySelectorAll(
+    "input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]),textarea,[contenteditable=''],[contenteditable=true]",
+  );
+  const content = (el) => el.value ?? el.textContent;
+  const cancelled = [];
+  for (const el of fields) {
+    if (el.disabled || el.readOnly || !el.getClientRects().length) continue;
+    const data = new DataTransfer();
+    data.setData("text/plain", "a1b2");
+    const before = content(el);
+    const paste = new ClipboardEvent("paste", { bubbles: true, cancelable: true, clipboardData: data });
+    el.dispatchEvent(paste);
+    if (paste.defaultPrevented) cancelled.push([el, before]);
+  }
+  await new Promise((resolve) => setTimeout(resolve, 100));
+  return cancelled
+    .filter(([el, before]) => content(el) === before)
+    .map(([el]) => `${el.tagName.toLowerCase()}${el.id ? `#${el.id}` : el.name ? `[name=${el.name}]` : ""}`);
+}
+
+// After a submit with an error: the first field marked invalid in the form that was sent,
+// and where focus is. The form is the one `scope` names, else the one holding the focused
+// or the last pressed element, else the page. Read from aria-invalid and :invalid, without
+// firing the invalid event. Runs inside the page.
+function firstErrorFocus(scope) {
+  const name = (el) => (el ? `${el.tagName.toLowerCase()}${el.id ? `#${el.id}` : ""}` : "nothing");
+  const active = document.activeElement;
+  const within = scope
+    ? document.querySelector(scope)
+    : active?.closest("form") || window.__pomeranianLastPressed?.()?.closest?.("form") || document;
+  if (!within) return { ok: false, detail: `${scope} is not on the page` };
+  const invalid = [...within.querySelectorAll("input,select,textarea,[aria-invalid=true]")].filter(
+    (el) => (el.getAttribute("aria-invalid") === "true" || el.matches(":invalid")) && el.getClientRects().length,
+  );
+  if (!invalid.length) return { ok: false, detail: "no field is marked invalid (aria-invalid or :invalid)" };
+  const ok = active === invalid[0] || invalid[0].contains(active);
+  return { ok, detail: ok ? "" : `focus is on ${name(active)}, the first invalid field is ${name(invalid[0])}` };
+}
+
+// A build's steps only grow: a fix round may add checks and assertions, never drop them, or
+// the regression they caught comes back unseen. The names each width walked are kept in
+// .pomeranian/steps-history.json in the folder measure.mjs is run from (the project),
+// under the steps file's path; a name walked before and missing now is warned. To retire
+// a step on purpose, delete its name from that file. A file that cannot be read is
+// warned and started afresh.
+function keepStepsCumulative(report, file, walked) {
+  const historyFile = path.join(process.cwd(), ".pomeranian", "steps-history.json");
+  const first = report.widths[0].states["as loaded"];
+  let history = {};
+  if (existsSync(historyFile)) {
+    try {
+      history = JSON.parse(readFileSync(historyFile, "utf8"));
+      if (!history || typeof history !== "object" || Array.isArray(history)) throw new Error("not an object");
+    } catch (error) {
+      history = {};
+      push(
+        first.warn,
+        "the steps history could not be read, so it was started afresh",
+        `${historyFile}: ${String(error.message).split("\n")[0]}`,
+      );
+    }
+  }
+  const inside = path.relative(process.cwd(), file);
+  const key = (inside.startsWith("..") ? file : inside).split(path.sep).join("/");
+  const kept = (history[key] ||= {});
+  for (const { width, states } of report.widths) {
+    const now = walked[width];
+    if (!now) continue;
+    const before = (kept[width] ||= { checks: [], assertions: [] });
+    const gone = [
+      ...before.checks.filter((name) => !now.checks.has(name)).map((name) => `check "${name}"`),
+      ...before.assertions.filter((name) => !now.assertions.has(name)).map((name) => `assert "${name}"`),
+    ];
+    if (gone.length) states["as loaded"].warn["steps an earlier run had are gone (steps files are cumulative)"] = gone;
+    before.checks = [...new Set([...before.checks, ...now.checks])];
+    before.assertions = [...new Set([...before.assertions, ...now.assertions])];
+  }
+  mkdirSync(path.dirname(historyFile), { recursive: true });
+  writeFileSync(historyFile, JSON.stringify(history, null, 2));
+}
+
 // Buttons that change the page in place: without steps, what they open is never measured.
 function untriedControls() {
   const shown = (el) => el.getClientRects().length && getComputedStyle(el).visibility !== "hidden";
@@ -1129,12 +1357,39 @@ async function measureWidth(browser, width, options, steps, run) {
   await context.exposeBinding("__pomeranianPress", () => {
     pressed.count++;
   });
+  // The control each press landed on is kept until the next press or check: if the press
+  // removed, hid or disabled it and focus fell to the page, a keyboard user starts over.
   await context.addInitScript(() => {
-    const press = () => window.__pomeranianPress?.();
-    addEventListener("pointerdown", (event) => event.isTrusted && event.isPrimary && press(), true);
+    let last = null;
+    let lastPressed = null;
+    const lost = [];
+    const gone = (el) => !el.isConnected || el.disabled || el.getAttribute("aria-disabled") === "true" || !el.getClientRects().length;
+    const settleFocus = () => {
+      const active = document.activeElement;
+      if (last && gone(last) && (!active || active === document.body)) {
+        const text = (last.getAttribute("aria-label") || last.textContent || "").replace(/\s+/g, " ").trim().slice(0, 32);
+        lost.push(`${last.tagName.toLowerCase()}${last.id ? `#${last.id}` : ""}${text ? ` "${text}"` : ""}`);
+      }
+      last = null;
+    };
+    window.__pomeranianLastPressed = () => lastPressed;
+    window.__pomeranianFocusLost = () => {
+      settleFocus();
+      return lost.splice(0);
+    };
+    const press = (event) => {
+      settleFocus();
+      last =
+        event.target?.closest?.(
+          "a[href],button,input,select,textarea,summary,[role=button],[role=link],[role=tab],[role=menuitem],[role=switch],[role=checkbox],[role=radio],[role=option]",
+        ) ?? null;
+      lastPressed = last ?? lastPressed;
+      window.__pomeranianPress?.();
+    };
+    addEventListener("pointerdown", (event) => event.isTrusted && event.isPrimary && press(event), true);
     addEventListener(
       "keydown",
-      (event) => event.isTrusted && !event.repeat && (event.key === "Enter" || event.key === " ") && press(),
+      (event) => event.isTrusted && !event.repeat && (event.key === "Enter" || event.key === " ") && press(event),
       true,
     );
   });
@@ -1183,15 +1438,20 @@ async function measureWidth(browser, width, options, steps, run) {
         else push(loaded.info, key, `${Math.round(ms)} ms`);
       }
       loaded.untried = await page.evaluate(untriedControls);
+      let latest = "as loaded";
       if (steps) {
+        const walked = (run.walked[width] = { checks: new Set(), assertions: new Set() });
         // The walk: presses and seconds from the start of the steps to each state, not
         // counting the time spent measuring. A budget fails the state when it is over.
         const started = Date.now();
         let measuring = 0;
         const before = pressed.count;
+        await page.evaluate(() => window.__pomeranianFocusLost?.());
         const check = async (name, { presses: pressBudget, seconds: secondsBudget, loading = false } = {}) => {
+          walked.checks.add(String(name));
           // The customer waits for loading too, so the wait counts in the walk's seconds.
           const settled = loading ? null : await settle(page, options, (run.lingering[width] ||= new Set()));
+          const lost = (await page.evaluate(() => window.__pomeranianFocusLost?.())) ?? [];
           const presses = pressed.count - before;
           const seconds = (Date.now() - started - measuring) / 1000;
           const from = Date.now();
@@ -1205,16 +1465,30 @@ async function measureWidth(browser, width, options, steps, run) {
           else if (secondsBudget !== undefined && seconds > secondsBudget)
             push(result.fail, "the walk to this state is over budget", `${walk}; budget ${secondsBudget} s`);
           else push(result.info, "the walk to this state", walk);
+          if (lost.length) result.fail["focus fell to the page after a press removed or disabled its control"] = lost;
           states[key] = result;
+          latest = key;
           measuring += Date.now() - from;
         };
+        // An assertion fails the state measured last, so a steps file checks, then asserts.
+        const assert = (name, ok, detail = "") => {
+          walked.assertions.add(String(name));
+          if (!ok) push(states[latest].fail, "an assertion in the steps failed", detail ? `${name}: ${detail}` : String(name));
+        };
+        const firstErrorFocused = async (scope = null) => {
+          const { ok, detail } = await page.evaluate(firstErrorFocus, scope);
+          assert("focus is on the first invalid field after the submit", ok, detail);
+        };
         try {
-          await steps({ page, check, width, phone });
+          await steps({ page, check, assert, firstErrorFocused, width, phone });
           if (Object.keys(states).length === 1) push(loaded.fail, "the steps file measured no state", "it never called check()");
         } catch (error) {
           push(loaded.fail, "the steps file stopped", String(error.message).split("\n")[0]);
         }
       }
+      // Run last, on the state the walk ended in, and reported there.
+      const blocked = await page.evaluate(pasteBlocked);
+      if (blocked.length) states[latest].fail["a field refuses paste (a password manager or a pasted code cannot fill it)"] = blocked;
     } catch (error) {
       push(loaded.fail, "the measurement stopped", String(error.message).split("\n")[0]);
     }
@@ -1329,6 +1603,7 @@ async function main() {
     lingering: {},
     unready: false,
     reducedDone: false,
+    walked: {},
   };
   const { chromium } = loadPlaywright();
   const browser = await launch(chromium);
@@ -1342,6 +1617,7 @@ async function main() {
     await browser.close();
   }
   if (before) compareInventories(report, before, run.inventory);
+  if (steps && !run.unready) keepStepsCumulative(report, path.resolve(options.steps), run.walked);
   for (const { states } of report.widths) {
     for (const result of Object.values(states)) {
       report.fail += Object.keys(result.fail).length;

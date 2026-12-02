@@ -5,11 +5,13 @@ without marking its own work. Scale it to the task: the table at the end says ho
 of it a small change needs.
 
 ## Stage 0. Intake (minutes, no questions that the files can answer)
-1. Read the project's `CLAUDE.md`, `DESIGN.md`, `PRODUCT.md`, and its tokens.
+1. Read the project's `CLAUDE.md`, `DESIGN.md`, `PRODUCT.md`, its tokens and
+   `.pomeranian/rulings.md`.
 2. Name the job and the surface (`defaults.md` section 2). That picks the first screen
    and the rules.
 3. Write the brief from `assets/BRIEF.md` and the context pack (`conductor.md`
-   section 1): user, motivators, job, outcome in one sentence, feature order, states,
+   section 1): user, motivators, job, outcome in one sentence, the request's verbs and
+   how the stack delivers each, feature order, states,
    register, world, the category's own look, the bar, the delight plan, the
    assumptions; a line that does not apply to this task is left out. Write it
    to a file the reviewers can be given (the project's docs if it keeps such files,
@@ -56,8 +58,14 @@ The script in `verify.md` step 3, on what ships (the production build, or the fi
 steps file that walks the journey so every state is measured, ending on the outcome with
 the brief's budget (`check("answer", { presses: 0 })` for a see-now job). Every FAIL is fixed. Every
 WARN is fixed or answered in a line, except text over text or cut-off text on a page
-customers see first: that is fixed. The script cannot see destinations, copy or taste:
-those are stage 4.
+customers see first: that is fixed. "Done" is the script's exit status 0 on the steps
+file, never a report of it. The script cannot see destinations, copy or taste: those
+are stage 4.
+
+**Steps files only grow.** A fix round may add assertions, never drop or loosen one, so
+a regression fails at once. Every amount field runs the standing fragment
+`scripts/fragments/input-fuzz.mjs`, every name field `scripts/fragments/worst-case.mjs`;
+dates and addresses get a wrong, a pasted and an empty entry by hand.
 
 The same run takes the pictures (`--shots`), each when its state has settled, so the
 builder and the reviewer judge what the customer would see and nobody loads a slow page
@@ -76,13 +84,10 @@ not for longer). If it still fails, the hand-over lists it under "not verified".
 never counted as a pass, and never judged from a half-loaded picture.
 
 ## Stage 3b. The look loop
-On a new screen, page or product, once the measuring run passes: a judge who did not
-build it runs the tools' critics (Impeccable critique and detect, Taste's inspector),
-puts the pictures from `--shots` beside the bar, asks the five questions of
-`art-direction.md` section 11 and the craft checks of `craft-and-delight.md` section 3,
-and scores it out of ten. Under 8, refined through the tool that made the part, at most
-twice. A third round means the direction was wrong: take the next one. Skipped only for
-a one-line fix and a layout pass.
+On a new screen, page or product, once the measuring run passes: the art judge
+(`conductor.md` section 5) answers its checks. A failed blocking check is refined
+through the tool that made the part, at most twice; a third round means the direction
+was wrong: take the next one. Skipped only for a one-line fix and a layout pass.
 
 ## Stage 4. Review by those who did not build it
 The builder never grades its own work. Start fresh reviewers, each given the address of
@@ -105,23 +110,18 @@ A skill in the last column that is not installed is never a blocker: the lens's 
 in `assets/reviewer-briefs.md`, with the playwright tools, does the same review.
 
 Each reviewer reports: confirmed twice, seen once, not covered. A model judging a
-screenshot favours a full first screen and a familiar layout, so the art judge scores
-against the named bar products, never against what is familiar. Its score sends work
-back; the owner still has the last word on taste, and the hand-over offers the
-directions not taken.
-
-In most harnesses only the session running this skill can start agents; an agent it
-started cannot start its own. So the conductor starts the reviewers, never the builder. When no reviewer can
-be started at all, the builder reviews its own screenshots at both widths with the craft
-brief, runs every installed tool critic mechanically, walks the journeys brief itself,
-and the hand-over says "self-reviewed". Weaker than a fresh eye, far better than none.
+screenshot favours a full first screen and a familiar layout, so the art judge holds
+the checks against the named bar products, never against what is familiar. Its failed
+checks send work back; the owner still has the last word on taste, and the hand-over
+offers the directions not taken. The conductor starts the reviewers, never the builder;
+with none to start, the hand-over says "self-reviewed" (`conductor.md` section 4).
 
 ## Stage 5. Fix
 - Reproduce the finding first.
 - State the rule it broke and fix that on every screen, never the one example.
 - A test that fails without the fix, where a test can see it. A warning in a test is a
   failure.
-- Record the decision and its reason where the project keeps decisions.
+- Record the decision and its reason in the run record (below).
 - Measure again. Review again only what changed.
 
 ## Stage 5b. The ship verdict
@@ -150,10 +150,10 @@ browser, covered by tests only, reviewed by whom), what was not, and the finding
 - A correction is applied everywhere it holds on this project. It becomes a rule for
   every project when the owner says so, or when the same mistake is seen a second time
   (then propose the rule; nothing is written until the owner agrees).
-- Every correction the owner makes is written to the project's `DESIGN.md` under
-  "Corrections": one line, the date, the screen, what was wrong and what is right. It is
-  read at intake, so it is never made twice. `learn-taste`, if installed, does the same
-  across a session.
+- Every correction the owner makes is an `owner_correction` trace event, a ruling, and
+  a line in the project's `DESIGN.md` under "Corrections": the date, the screen, what
+  was wrong and what is right. It is read at intake, so it is never made twice.
+  `learn-taste`, if installed, does the same across a session.
 - Anything the owner finds after the reviewer said "ship" is a miss by the reviewer.
   Propose one yes-or-no line for it in the hand-over. Once the owner agrees, it goes in
   the project's `DESIGN.md` under "Reviewer checks", which every reviewer is given, so
@@ -162,6 +162,32 @@ browser, covered by tests only, reviewed by whom), what was not, and the finding
 - General rules go into this skill's reference files. Rules of one product go into that
   project's `CLAUDE.md` or `DESIGN.md`. A rule that can be measured also goes into
   `scripts/measure.mjs`, with a line in the fixtures that proves it fires.
+
+## The run record
+
+Kept in the project's `.pomeranian/`, read at intake and by every judge.
+- **Trace.** The conductor appends one event per step:
+  `node <this skill>/scripts/trace.mjs add <projectDir> <runId> <event> '<json>'` writes
+  `{ts, run, stage, agent, event, status, data}` to `.pomeranian/runs/<runId>.jsonl`,
+  with `tokens` and `ms` in `data` when known.
+  Events: `pack_ready`, `route` (part, tool, confidence, reason, runner-up; `owner`
+  right or wrong when the owner marks it), `direction_proposed`, `direction_chosen`,
+  `build_measured` (the measuring JSON's path), `judge_verdict` (check, pass or fail,
+  receipt), `owner_vote` (the owner's verdict on a check, or a pick),
+  `owner_correction`, `ruling`, `open_decision`, `round_started`, `done`,
+  `error`. Status: `completed`, `failed`, `partial`, `stale` or `unknown`. `done` carries
+  the decided calls with how to undo each, the open decisions with the default taken,
+  and what is unverified. `trace.mjs summary` prints the event counts, judge fails per
+  check, the transition failure matrix, TPR and TNR per check against the owner's
+  votes, and routing judged by the owner.
+- **Rulings** (`.pomeranian/rulings.md`), one line each: the date, the ruling, why, the
+  run ID, and the source (owner or conductor). An owner's ruling outranks the
+  conductor's; a judge may flag one, never reverse it.
+- **Decisions**: each routing pick, direction and fix with its reason, as trace events.
+
+Later, the same core (the pack, `measure.mjs`, the checks, the run record) gets thin
+entry points beside the skill: a headless command line and an event endpoint that
+streams these events. Nothing of that is built until the checks are calibrated.
 
 ## How much of this a task needs
 

@@ -14,6 +14,7 @@ marked "assumed"; a line that does not apply to this task is left out. The build
 - **Measures:** <task: presses and seconds | workflow: what they no longer do elsewhere | trust: when they rely, when they check>
 - **Job:** <see now | act | decide | analyse | work in | choose to start>: <what they came to do>
 - **Outcome:** <one sentence: what they leave with>
+- **Verbs:** <each verb of the request ("reminds", "logs") and how the stack delivers it; a gap is an open decision before the build>
 - **Outcome words:** <the one vocabulary; the owner's ruling where the product gives a verdict>
 - **Budget:** <presses and seconds from a cold start to the outcome>
 - **Feature order:** <per screen: what leads, what follows, what is folded away>

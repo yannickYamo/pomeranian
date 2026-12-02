@@ -48,6 +48,8 @@ sets its own. Palette and typeface are not here: they are the project's.
 - Every button leads to the exact box that fixes the thing it names, with the keyboard
   in it and its fold open. A button that goes to the wrong place, or nowhere, is a bug.
 - The way forward never waits on a second press. Back never loses what was entered.
+- State lives in the URL (filters, tabs, the page, an open panel), so a link reopens it
+  and Back and Forward restore it with the scroll. [Vercel]
 - Changing an input far upstream updates everything downstream; if the tool moved
   other inputs to follow, it says which, and one press puts all of them back.
 - Refuse impossible combinations in words: a bold short reason, then the change that
@@ -76,6 +78,7 @@ sets its own. Palette and typeface are not here: they are the project's.
 - Three layers per figure: value and unit; one short line; the why in a tooltip.
 - No internal names, codes or variable names in any sentence the user reads.
 - Sentence case. No added capitals. Status is never colour alone: icon and word.
+- Curly quotes and the "…" character; a progress word ends in it ("Saving…"). [Vercel]
 - Say each thing once per screen. A fold's face never repeats as its first body line.
   Repetition is cut by moving or merging, never by dropping a word that carries
   meaning: a status word, a unit, the label that says which value a figure is. Where
@@ -84,7 +87,7 @@ sets its own. Palette and typeface are not here: they are the project's.
 
 ## 5. Numbers
 - Three significant figures, tabular figures, right-aligned in columns, a real unit
-  after a space, an en dash for no value.
+  after a non-breaking space, an en dash for no value.
 - Quantities take the prefix they are spoken with (3.73 MJ, not 3.73e+06 J).
 - One axis writes all ticks with the same number of decimals.
 - Thousands grouped one way everywhere; a count is a whole number.
@@ -184,11 +187,13 @@ The full rules, the values and the choice of library are in `motion.md`. For a t
   it (a safe triangle from the pointer to the submenu).
 - Tooltips warm up: the first waits 600 ms, a neighbour's shows at once, unanimated. A
   tooltip that only names an icon may come sooner than one that explains. Every
-  icon-only button has a tooltip and a name; shortcuts are shown as key caps.
+  icon-only button has a tooltip and a name; shortcuts are shown as key caps. A
+  disabled button has no tooltip: why it is disabled is said beside it. [Freiberg]
 - Escape closes the innermost thing first. Closing anything returns the keyboard to
   the control that opened it.
 - A label on a control names what the press will do now, including the state it will
-  open on.
+  open on, and never a commitment it does not make (`customer.md` section 7). A menu
+  item that opens another step ends in "…" ("Rename…"). [Antin, Vercel]
 - Folds keep their open state through a redraw. Everything works by keyboard alone.
 
 ## 12. Phone and narrow widths

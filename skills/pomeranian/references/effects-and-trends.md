@@ -14,9 +14,9 @@ owner where it matters. For the name of a motion effect, use `animation-vocabula
 | Halftone | Tone drawn with dots of varying size, from print |
 | Grain, noise | A fine random texture over flat colour; it also stops banding in a large gradient |
 | Mesh or aurora gradient | Soft blended blobs of colour |
-| Glass | A translucent blurred panel |
+| Glass | A translucent blurred panel; only on controls and navigation (`art-direction.md` section 6) |
 | Liquid glass | Apple's 2025 refracting material; in a native Apple app it is the system component (`liquid-glass-design`) |
-| Shader ground | A WebGL field behind the page |
+| Shader ground | A WebGL field behind the page (Paper Shaders, OGL: `toolbox.md`) |
 | Skeuomorphic, metal, bevel | Surfaces drawn as physical materials |
 | Brutalism | Raw type, hard borders, no softening |
 | Squircle | A corner with continuous curvature |
@@ -66,6 +66,24 @@ A centrepiece that is heavy must not cost the page its first second.
 - Scroll stays the user's: the piece follows the scroll, it never takes it over or
   pins the page for more than one screen.
 - A 3D object that can be turned answers the keyboard and has a reset.
+
+## The expressive register: a personal or portfolio site
+Where the person is the product, the page may be an experience. The bar is in
+`art-direction.md` section 1; reach it from this person's world, never by copying it.
+- **The world comes from the person.** Ask one or two questions, never a form: a book, a
+  film, an era or an obsession they love. The tools cannot invent this; brief them with it.
+- **The world runs as chapters.** Section names, the images and the rhythm (dark ink and
+  paper alternating, like turning pages) all come from it, not only the hero.
+- **The tools:** Impeccable's experience mode for the direction; `epic-design` and
+  `gsap-scrolltrigger` for the scroll scenes; one shader canvas behind the page (Paper
+  Shaders at an exact version, or OGL) with a scene per chapter and a grain overlay.
+- **A still, sober version** of the same page, linked openly; reduced motion, no WebGL
+  and a slow phone get it, with every word and action. The heavy-piece rules above hold.
+- **Archive images, not generated ones:** Wikimedia Commons, Library of Congress,
+  Rijksmuseum, NASA, Biodiversity Heritage Library. Public domain or CC only, the source
+  recorded for each, a mono caption with the source under each, and a colophon listing
+  the faces and the image licences.
+- Each move still passes the five questions below.
 
 ## How to decide, in one pass
 1. Does the subject call for it? A dithered photograph on a bakery's page does not.

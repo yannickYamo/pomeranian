@@ -54,7 +54,7 @@ wins.
 ## How to work
 
 1. **Read first.** The project's CLAUDE.md, DESIGN.md (with any corrections it records),
-   PRODUCT.md and tokens if they exist.
+   PRODUCT.md, tokens and `.pomeranian/rulings.md` if they exist.
 2. **Start from the customer, then name the job.** `references/customer.md`: who it is
    for and what their power user wants, what the product decides for them so they press
    once, who arrives from where wanting what progress, and what could stop them,
@@ -67,22 +67,21 @@ wins.
 3. **Write the context pack** (`references/conductor.md` section 1): the customer card
    and their motivators, the job and the first screen's answer, the order of features on
    each screen, the states, AI in the product, the register, the world in one sentence,
-   the category's own look to stay out of, the bar, and the delight plan
-   (`references/craft-and-delight.md`). Sketch two or three shapes (what leads, what
-   follows, presses and seconds to the outcome) and keep the fastest. This is this
-   skill's own work and the part no tool does.
+   the category's own look to stay out of, the bar, the delight plan
+   (`references/craft-and-delight.md`), and each verb of the request with how the stack
+   delivers it (a verb it cannot is an open decision before the build). Sketch two or
+   three shapes (what leads, what follows, presses and seconds to the outcome) and keep
+   the fastest. This is this skill's own work and the part no tool does.
 4. **A reference was given** (a link, a screenshot, a mockup, a named style, a feeling,
    "that component here"): `references/from-a-reference.md`. Capture it, show what was
    detected beside its evidence, and build with the reference in front of the builder.
-5. **Drive the tools, as a fleet.** (`references/conductor.md` sections 2 to 4.) Direction
-   agents drive Impeccable and Taste from the pack, in parallel; choose the direction
-   that carries the world, outside the category's own look, with the device holding the
-   answer. Inside a design system the owner gave, the tools work within it. With none,
-   the chosen direction becomes a small identity first (`references/toolbox.md`, "Brand
-   before screens"). A builder agent builds it with the components and motion tools the
-   table names, keeping the pack's feature order. Fetch a missing tool; with no network,
-   use what is installed and say so. The defaults (`references/defaults.md`) carry the
-   stack, scales, states and build order.
+5. **Drive the tools, as a fleet** (`references/conductor.md` sections 2 to 4: the
+   routing table, the directions, the builder). Choose the direction that carries the
+   world, outside the category's own look, with the device holding the answer. Inside a
+   design system the owner gave, the tools work within it; with none, the chosen
+   direction becomes a small identity first (`references/toolbox.md`, "Brand before
+   screens"). The defaults (`references/defaults.md`) carry the stack, scales, states and
+   build order.
 6. **Apply the rules for the surface.** Read the one that fits before building or
    reviewing:
    - a tool or an app: `references/outcome-first-rules.md`;
@@ -96,16 +95,13 @@ wins.
    measured in a browser; the judgment ones are raised with the owner with a measurement
    and a recommendation, unless the project says to decide them yourself.
 8. **Measure, then be reviewed.** `references/verify.md`: the script walks the journey
-   to the outcome, measures every state on the way and counts the presses and seconds
-   against the brief's budget, until nothing fails. Every state is judged as the
-   customer would see it, settled: a picture taken mid-load or never taken is retaken,
-   or reported as not verified. A redesign proves it lost nothing: the same figures,
-   words and test hooks before and after. Then fresh judges who did not build it
-   (`references/conductor.md` section 5): one walks the customer's journey and gives the
-   ship verdict, one judges the art with the tools' own critics and scores it against the
-   bar. Under 8 out of 10, or with a blocker, it goes back to the builder; after two
-   rounds, take the next direction. When no judge can be started, review your own
-   screenshots with the same briefs and say it was a self-review.
+   to the outcome, measures every state and counts the presses and seconds against the
+   brief's budget; done is its exit status 0. A picture taken mid-load or never taken is
+   retaken, or reported as not verified. A redesign proves it lost nothing: the same
+   figures, words and test hooks before and after. Then fresh judges who did not build
+   it (`references/conductor.md` section 5), one on the customer walk and one on the art,
+   answer the named checks from receipts. Any failed blocking check goes back to the
+   builder; after two rounds, take the next direction.
 9. **Ship only what you would ship.** A last fresh look answers "ship, or not yet" with
    at most three blockers; fix them, then hand over and learn (`run.md` stages 5b to 7).
 
@@ -164,7 +160,7 @@ And for the look, on every surface:
 6. Delight is planned from the customer's motivators, mostly removing friction; celebrate
    only what was earned (`craft-and-delight.md`).
 7. Not done while it could be mistaken for a template, on a phone or a desktop, or while
-   a fresh judge scores it under 8 against the bar.
+   a fresh judge fails a blocking check against the bar.
 
 And for a public page, the three that matter most: the first screen says what it is,
 who it is for and to what end, with the product itself in view; nothing is there by

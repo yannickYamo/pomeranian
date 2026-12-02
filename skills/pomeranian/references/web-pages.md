@@ -50,6 +50,8 @@ about:
 - One visual language from top to bottom. A section that looks made separately breaks
   trust. [Schaad]
 - Offer the page to machines as well: a plain markdown version an agent can read.
+- The language comes from the browser's `Accept-Language`, never the IP; brand and
+  product names carry `translate="no"`. [Vercel]
 
 ## 3. Pages for one offer (ads, sign-up, a newsletter)
 - No navigation, no footer links, no social buttons: one way forward.
@@ -103,21 +105,26 @@ purpose, never by accident:
 - Most delight is the function done well. Half of the effort goes to function, most of
   the rest to function with feeling, a tenth at most to surface delight. [Changuel]
 - Celebration (confetti, a flourish) is for real effort by the user, once.
-- No points, badges or levels added to a product that is not a game. [Vohra] Real
-  progress toward the user's own goal is shown (goal-gradient); invented progress is not.
+- Points, badges and streaks only when the user wants a habit and the score is earned
+  only by the core use; never bolted on (`craft-and-delight.md` section 2). [Vohra;
+  Duolingo] Real progress toward the user's own goal is shown (goal-gradient); invented
+  progress is not.
 
 ## 6. Forms and sign-up
 - One column. A label above each box, always visible; a placeholder is never the label.
 - Ask only for what the next step needs. Every box has its `autocomplete`, `type` and
-  `inputmode`, so the browser and the phone keyboard do the work.
+  `inputmode`, so the browser and the phone keyboard do the work; spellcheck is off for
+  emails, codes and usernames, and a one-time code can be pasted whole.
 - Check a box when the user leaves it, never while they type; once it has shown an
   error, re-check as they correct it. The message sits at the box, says what is wrong
   and what is accepted, and stays until fixed.
 - Accept what people type (spaces in a card number, a pasted code, any case in an
   email) and tidy it for them.
 - A password: show and hide, the rules stated before the first mistake, paste allowed.
-- The button says what happens ("Create account"). On submit it shows progress, keeps
-  everything entered if the server refuses, and puts focus on the first problem.
+- The button says what happens ("Create account"). It stays enabled until the submit
+  starts, and the request carries an idempotency key so a double press sends once. On
+  submit it shows progress, keeps everything entered if the server refuses, and puts
+  focus on the first problem. [Vercel]
 - Text in a box is 16 px or larger on a phone.
 
 ## 6b. Craft that readers notice on public pages
@@ -150,7 +157,8 @@ registries too when they are installed, and check the result against them: `desi
 The short list, agreed by every source behind this skill:
 
 - Violet or indigo gradients, glows, gradient text, glass cards.
-- A tiny tracked uppercase label over every heading; a pill above the headline.
+- A tiny tracked uppercase label over every heading; a pill above the headline; one
+  word of the headline in its own colour (unless it is the world's device).
 - Three identical cards, each an icon in a rounded square; a bento by reflex; a card
   inside a card; a coloured stripe down the side of a card.
 - Emoji or stock icons as feature icons. Decorative 01 / 02 / 03.

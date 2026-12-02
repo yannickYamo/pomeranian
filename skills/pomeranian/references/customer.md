@@ -50,7 +50,8 @@ is who said it, in a public talk or interview.
 - **The bad moment**: the specific time it went wrong before, and build so it cannot
   recur. [Nan Yu]
 - **Worry**: what makes them hesitate (cost, losing work, lock-in, looking foolish).
-- **Habit**: what they do today instead, which this has to beat.
+- **Habit**: what they do today instead, which this has to beat. What many of them
+  already do by hand is the next feature, built in. [Ugarte, Ambrosino]
 - **Kind and feeling**: the kind above, and the feeling of the moment in a few words
   ("relief among friends", "calm control under pressure").
 
@@ -86,6 +87,16 @@ Name these moments in the brief; they are built and checked like any other state
 - **The first mile forms the belief.** The empty state, the first result and the first
   error set what they think the product can do, and that belief stays. List every step
   between arrival and the first real value; cut or defer each one. [Merci Grace]
+- **Design toward the activation milestone**, the action after which people stay (they
+  retain about twice as well). Until they reach it, new users get their own home
+  screen, with the controls they cannot use yet out of sight.
+- **The first run is a chain of 30-second steps,** each earning the next, each showing
+  one capability, not four. [Grant Lee]
+- **On a phone every tap is scarce.** Value shows within 3 s; the brief sets a tap
+  budget; a system ability (contacts, a photo pick, the share sheet) replaces typing.
+  [Nikita Bier]
+- **Onboarding is tiered** by experience and by where they came from, and reshaped when
+  the people arriving change. [Belsky, Sarantakos]
 - **Never a blank start.** Their own data, a ready example to change, or a few
   one-press questions that build their thing live beside them; never a tour of tooltips.
   [Guillermo Rauch, Lauryn Isford]
@@ -96,15 +107,25 @@ Name these moments in the brief; they are built and checked like any other state
   [Merci Grace]
 - **The second visit.** They return to where they left, see what changed since, and
   have a reason to come back tied to the smallest meaningful unit of use (one lesson,
-  one pass booked), not to a score. [Jackson Shuttleworth]
+  one pass booked), not to a score. Back after 30 days or more, a short re-onboarding
+  shows what changed. [Jackson Shuttleworth; Duolingo]
+- **Notifications:** each type ships with its own off switch; one cap across all types;
+  the switch-off rate is a launch gate; after a set silence reminders stop until the
+  person returns; a moment in the app on their own arrival beats a push; a streak
+  reminder fires only when an earned streak is about to break. [Duolingo]
 
 ## 6. Friction placed by consequence
 - Reversible: no confirmation; undo.
 - Irreversible, costly, or sent to other people: show what will happen, in their words,
   then confirm.
-- Identity, payment and setup come after they have seen value. The one step that makes
-  the product real (their data connected) is the exception: it is never skippable,
-  because a skipped one is never done later.
+- Value first: identity, payment and setup come after they have seen it. The exception
+  is a connection the value itself needs (their data, their account): it comes first
+  and is never skippable, because a skipped one is never done later.
+- A connection step branches for each common failure (wrong password, no permission,
+  nothing found), each with its own fix in place, never one generic error.
+- The delete-account step answers the fear driving them to leave (their data, a cost,
+  a pause instead) before it deletes. [Bier]
+- Nothing is sent to other people in their name without them seeing it happen. [Bier]
 - A confirmation on a routine action goes: it trains the click that defeats the one
   that matters.
 - A required field that serves someone else's report, at the cost of the person doing
@@ -116,8 +137,10 @@ Name these moments in the brief; they are built and checked like any other state
   still uploading."
 - Their words, not the product's: labels and headlines name what they get, in the
   language customers use, without the trade's jargon. [Krithika Shankarraman]
-- An action button says the commitment ("Book this table", "Start my plan"), never
-  "Continue" or "Submit". [Jackson Shuttleworth]
+- An action button names what the press does now ("Book this table", "See my plan"),
+  never "Continue" or "Submit", and never a commitment the press does not make: a
+  button that reads like a purchase scares people off a free step. [Jackson
+  Shuttleworth; Judd Antin] (`outcome-first-rules.md` section 11 is the same rule.)
 - A capability they would not guess gets a visible way in, not only a hidden one.
   [Jenny Wen]
 - An error says what happened, what was kept, and the next step, at the place.
@@ -152,3 +175,6 @@ jars beside its neighbour fails. [Katie Dill, Bob Baxley]
 - **After launch** (in the hand-over): the one moment that shows a customer got value,
   the event to record to see it, and a fifteen-minute test with three real customers:
   the task to give them, and the result that would change the design.
+- **A dashboard of how it is doing:** real examples beside each metric; satisfaction on
+  five labelled points, all visible on a phone, never NPS; task success per category of
+  real tasks, week over week. [Sarantakos, Antin, Ugarte]

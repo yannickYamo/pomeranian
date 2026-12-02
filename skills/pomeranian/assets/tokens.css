@@ -48,6 +48,16 @@
   --press-scale: 0.97;
   --enter-scale: 0.95;    /* never 0 */
   --knob-stretch: 1.12;   /* a moving thumb at mid-travel */
+  /* Springs (Material 3): "damping-ratio stiffness", read by a JS spring (Motion's
+     bounce is about 1 minus the ratio). Effects (opacity, colour) never bounce.
+     A tool uses the standard three; expressive is for play and public pages. */
+  --spring-effects: 1 1600;
+  --spring-fast: 0.9 1400;      /* small things */
+  --spring-default: 0.9 700;
+  --spring-slow: 0.9 300;       /* large things */
+  --spring-expressive-fast: 0.6 800;
+  --spring-expressive-default: 0.8 380;
+  --spring-expressive-slow: 0.8 200;
 
   /* ---- primitive: layers, by name ---- */
   --z-base: 0;
@@ -72,8 +82,11 @@
   --success: oklch(0.5 0.13 150);
   --focus: oklch(0.45 0.15 255);
 
-  /* ---- semantic: elevation. A shadow only on what floats ---- */
-  --shadow-float: 0 1px 2px oklch(0 0 0 / 0.08), 0 8px 24px oklch(0 0 0 / 0.12);
+  /* ---- semantic: elevation. A shadow only on what floats. One light for all: y offset
+     twice x, two layers or more, more blur and less opacity as it rises, tinted with
+     the ground's hue (never black). Never animate it (references/motion.md) ---- */
+  --shadow-color: 0.35 0.03 255;     /* L C H of the ground's hue, darker and greyer */
+  --shadow-float: 0.5px 1px 2px oklch(var(--shadow-color) / 0.14), 4px 8px 24px oklch(var(--shadow-color) / 0.1);
 }
 
 /* Dark, from the same inputs: its own tone steps, not an inversion. Used when the
@@ -93,7 +106,8 @@
     --warning: oklch(0.8 0.12 80);
     --success: oklch(0.76 0.13 150);
     --focus: oklch(0.72 0.13 255);
-    --shadow-float: 0 1px 2px oklch(0 0 0 / 0.4), 0 8px 24px oklch(0 0 0 / 0.5);
+    --shadow-color: 0.08 0.01 255;
+    --shadow-float: 0.5px 1px 2px oklch(var(--shadow-color) / 0.5), 4px 8px 24px oklch(var(--shadow-color) / 0.4);
   }
 }
 

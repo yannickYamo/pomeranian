@@ -44,12 +44,59 @@ Against the strongest design skill working alone (Taste), with Pomeranian making
 
 It wins most clearly where the customer works in the product or looks after money or property. Consumer apps, where the category has a strong look, were its weakest until it started from the category's conventions and its own brand. One person judged, so one person's taste is a limit of this test.
 
+## Failure modes
+
+Counted from the round 8 judge reports (four briefs, the walk and the art at each judging, 20 reports): the three worst findings of each, 60 in all, each sorted into one mode, plus the owner's reasons from the round 7 blind vote. The judges' checks (`assets/reviewer-briefs.md`) come from this table.
+
+| Mode | Count | Example | Check |
+|---|---|---|---|
+| Layout collision or overflow: text on a line, a mark or a neighbour; content past the edge | 16 | code cut off at 390 behind a body that clipped overflow; a ring drawn through the figure | J-6 |
+| A state broken or unreached, or focus lost | 11 | one watering made the item vanish on phones; focus dropped to `<body>` | J-2 |
+| The world or the answer dropped: below the fold, out of the lower half, or a device that no longer carries it | 8 | the proof below the fold at 1440; the lower half turned to plain cards | J-1 |
+| Clustered tells, or the wrong volume for the register | 7, and 2 owner reasons | a boxed tag on every row; owner: generic on a landing page, too loud on a screen worked in | J-8 |
+| Desktop composition: an empty half, or a phone column | 6 | 1280 as a phone column on a coloured field | J-7 |
+| A figure wrong, missing or said two ways | 5 | a missed deadline shown as a calm normal state | J-3 |
+| Input misread | 3 | a second keypad dot turned 12.34 into 1,234 | J-4 |
+| A verb of the request not delivered | 2 | "reminds", with no reminder | J-5 |
+| Motion not earned: a planned moment missing, or waiting for a press | 2 | the signature resting on its weakest frame until pressed | J-9 |
+
+Beyond the modes: two of the 60 were regressions made by a fix round (so steps files only grow); three findings were reversed by a later fresh judge, and one rule got three answers from three judges (so rulings are logged and read first); three were missed by the measuring script (text past the edge under clipped overflow, a shift at the press, focus lost to `<body>`).
+
+## Calibration
+
+The labels are the owner's blind votes: for each pair, the side picked, whether each would ship, and the reason, mapped to a check. That gives each check a pass or fail label per side.
+
+| Round | Brief | Owner picked | Owner's reason, as a check | Judges on the Pomeranian side |
+|---|---|---|---|---|
+| 7 | grocery budget, phone | Pomeranian | simpler, its own identity | not judged by checks |
+| 7 | plant watering, phone | Pomeranian | simpler, its own identity | not judged by checks |
+| 7 | developer tool, landing page | Taste | generic art: J-8 fail | not judged by checks |
+| 7 | shop order desk | Taste | too loud for a screen worked in: J-8 fail | not judged by checks |
+| 8 | grocery budget, phone | Taste | missing features and broken behaviour: J-2 fail | not yet: J-4, J-2 |
+| 8 | developer tool, landing page | Taste (Pomeranian had the more distinct look) | animation and graphics below the bar: J-9 fail | not yet: J-1, J-7 |
+| 8 | shop order desk | not voted | | ship |
+| 8 | plant watering, phone | Pomeranian (both would ship) | good | not yet: J-5, J-6, J-7 (stricter than the owner) |
+
+- **Split** the labels 10–20% train (examples in a check's critique), 40–45% dev (tuning) and 40–45% test (read once per change) once there are about 20 labelled pairs; until then no rate is claimed.
+- **Report** TPR (the owner failed it and the judge failed it) and TNR (the owner passed it and the judge passed it) per check, never raw agreement. The target is about 90% each.
+- **Shadow first:** a new or changed check or judge runs beside the current one, its verdict traced but not acted on, until its test rates are reported.
+- **Routing accuracy:** the router's picks on `skills/pomeranian/assets/routing-cases.json` (contexts the owner labelled, each with the right tool per part) and each live `route` event the owner marks right or wrong. A new router model or prompt runs on the cases in shadow first, and is promoted only when its accuracy matches or beats the current one; picks under 0.6 confidence count as a miss when the label is not among the two.
+- **Per stage:** `trace.mjs summary` gives the transition failure matrix (the last stage that succeeded against the stage that failed).
+- **Review:** about 100 traces first, random then targeted, the owner writing the most upstream error of each; then 30 minutes a week. A trace is JSONL, so it reads as a spreadsheet.
+
+## Changing the skill
+
+- **Golden set.** Every significant bug becomes a regression fixture in the self-test or a steps assertion. A change to a rule, a check, a judge or a model is promoted only if it beats the current one on the fixed brief set (the self-test plus the four briefs above); a small gain is rerun before it is believed.
+- **Rule addresses.** A prose rule is addressed by its file and the first words of its line (`laws.md: Hick`), so rules carry no inline tags to maintain; the ablation run lists each rule it removed by that address. The judges' checks keep their IDs, `J-1` to `J-9`.
+- **Ablation, on each model release,** by a model that did not write the rules: a novelty scan first flags what the new model already does unprompted; then each flagged rule is removed and the fixed brief set rerun with the checks. A rule whose removal moves no check rate and no owner pick is cut. Exact values (thresholds, tokens) stay unless a run shows them unused. A "never" that can be measured becomes a check in the script instead. Cuts go through a reviewed pull request; the tag before it is the rollback.
+
 ## Time and tokens
 
 On the same consumer apps, the budgeted method took about 20 minutes and about 185k tokens for the builder, against 30 to 50 minutes and 200 to 250k without it. A plain build took 5 to 10 minutes and about 110k. Judged blind against the unbudgeted builds, the budgeted ones held up when every step ran.
 
 ## What is not established
 
+- **The checks are not yet calibrated.** Until test TPR and TNR exist, a judge's "ship" is a first opinion.
 - **The script is a floor, not a judge.** In the rebuild it raised no failure on a first build that was missing a whole column and had not loaded its typeface. A person or a reviewer caught those. It does not see whether the main content gets room, whether a figure wraps, or anything about meaning.
 - **Few runs.** One rebuild and one request with a baseline, each run once. The public-page path, the reference path and the correction round have not been run on a real project. A set of requests across surfaces, each built with and without the skill and judged blind by a person, would make "better" a number.
 - **Not every exemption is in the self-test.** The skips for sticky bars, nested controls, wrapped links, drawings and screen-reader text were checked on a separate set of pages, not by `npm test`.

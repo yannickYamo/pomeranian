@@ -48,10 +48,11 @@ build, on a throttled phone profile:
 | Cumulative layout shift | 0.1 or under on load; 0.02 when an answer lands |
 | Fonts | Two families at most, self-hosted or swapped, sized so the swap does not move the text |
 | Images | Sized in the markup, in a modern format, lazy below the fold |
+| A write (save, send, delete) | 500 ms or under to the server's answer |
 
 A table or list that is slow is profiled before it is touched: find whether the time is
-in the data, the render or the paint. More than a few hundred rows are windowed or
-paged; a filter answers within 400 ms or shows that it is working and keeps the old
+in the data, the render or the paint. More than a few hundred rows are windowed, paged
+or set to `content-visibility: auto`; a filter answers within 400 ms or shows that it is working and keeps the old
 rows, marked stale, until the new ones land.
 
 ## Judgment: measure, recommend, let the owner rule
@@ -90,7 +91,12 @@ rows, marked stale, until the new ones land.
   away. Placement is decided from the customer card, never from the order features were
   built.
 - **Default effect.** Most people keep the default, so the default is a decision: the
-  outcome most customers want, safe if left alone, and said.
+  outcome most customers want, safe if left alone, said, and changed in one press,
+  never behind added friction.
+- **Choice overload.** Past a few options, give a comparison aid (one table, one
+  recommended), not a longer list.
+- **Paradox of the active user.** People start using and never read the manual: help
+  sits at the point of use, in the product's own content.
 - **Error prevention, then recovery.** Make the wrong input impossible where it can be
   (constraints, pickers, formats accepted loosely); where it cannot, the message says
   what happened, why, and the one press that fixes it, next to the field, keeping what
@@ -138,7 +144,8 @@ rows, marked stale, until the new ones land.
   still be absent from the screen it was for. Reach it as the user would.
 - **The spec is the floor.** A thing that does what was asked is the start. Reduce the
   scope before lowering the finish: part of a feature done well beats all of it done
-  roughly, and an unfinished part stays out of the user's hands.
+  roughly, and an unfinished part stays out of the user's hands, unless it is a strict
+  improvement on what they have now (better somewhere, worse nowhere).
 - **Papercuts are work.** The people who build it use it every day. After the build,
   use it as the user would (keyboard only, a
   narrow window, a slow machine, one theme a round) and fix the small flaws found:

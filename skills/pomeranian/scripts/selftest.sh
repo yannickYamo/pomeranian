@@ -6,7 +6,10 @@ port="$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); p
 python3 -m http.server "$port" --bind 127.0.0.1 --directory "$here/fixtures" >/dev/null 2>&1 &
 server=$!
 out="$(mktemp)"
-trap 'kill "$server" 2>/dev/null; rm -f "$out"' EXIT
+# Run from a scratch folder: a walk keeps its history in .pomeranian/ under the folder it runs from.
+work="$(mktemp -d)"
+trap 'kill "$server" 2>/dev/null; rm -f "$out"; rm -rf "$work"' EXIT
+cd "$work" || exit 2
 sleep 1
 kill -0 "$server" 2>/dev/null || { echo "selftest: the fixture server did not start"; exit 2; }
 base="http://127.0.0.1:$port"
@@ -61,8 +64,6 @@ measure "$base/label.html" --widths 1280 --steps "$here/fixtures/label.walk.mjs"
 expect "label.html" "INFO the walk to this state: 1 press,"
 # A slow page: waited out when it answers in time, failed when it never does, and never
 # passed half-loaded. A meter with a value is not loading.
-work="$(mktemp -d)"
-trap 'kill "$server" 2>/dev/null; rm -f "$out"; rm -rf "$work"' EXIT
 measure "$base/slow.html" --widths 1280
 expect "slow.html waited out" "0 failing check(s), 0 warning(s)"
 measure "$base/slow.html?delay=60000" --widths 1280 --timeout 2 --shots "$work/midload"
@@ -182,6 +183,7 @@ expect "generic.html --page" "- Display Nowhere on h1"
 expect "generic.html --page" "public page set in a system face"
 expect "generic.html --page" "the generated gradient: violet into blue or pink (2)"
 expect "generic.html --page" "controls in more than two accent hues"
+expect "generic.html --page" "WARN color-scheme not set"
 refuse "generic.html --page" "WARN transition longer than 500 ms"
 measure "$base/crafted.html" --widths 1280,390 --page
 expect "crafted.html --page" "0 failing check(s), 0 warning(s)"
@@ -191,11 +193,90 @@ expect "crafted.html" "WARN distinct type sizes on the page"
 expect "crafted.html" "WARN transition longer than 500 ms"
 refuse "crafted.html" "system face"
 
+# Past the edge on a page that clips its overflow, and inside a strip that scrolls without
+# showing it, and past the left edge from a right-to-left block; a strip with a name
+# scrolls on purpose.
+measure "$base/edge.html" --widths 390
+expect edge.html "FAIL text or a control runs past the edge of the screen"
+expect edge.html "- pre.rtl \"npm install the-package --save-e\" from -73 px, left of the screen"
+expect edge.html "- pre \"npm install"
+expect edge.html "FAIL text wider than a box that scrolls without showing it"
+expect edge.html "- span.hid"
+refuse edge.html "span.kept"
+refuse edge.html "page scrolls sideways"
+
+# The interface rules: each line of rules.html breaks one.
+measure "$base/rules.html" --widths 390
+for want in "FAIL dark page without color-scheme: dark" "WARN no theme-color meta" "FAIL font weight changes on hover" \
+  "- a:hover → 700" "WARN a link target lands under the sticky header" "- #part: 0 of 64 px" \
+  "WARN a loop plays off screen" "- div.far" "WARN motion plays on its own with no pause control" "- div.marquee" \
+  "FAIL a field refuses paste" "- input#code"; do
+  expect rules.html "$want"; count=$((count + 1))
+done
+
+# A walk with the shared fragments: focus lost on a press, focus left off the first error,
+# amounts misread or cut, a long name past the edge at 390 and at 320. Fixed, none of it,
+# and none of what only looks like it: a required search box outside the form, fields that
+# take a paste their own way, a save that ignores an empty amount.
+measure "$base/form.html" --widths 390 --steps "$here/fixtures/form.walk.mjs"
+for want in "FAIL focus fell to the page after a press removed or disabled its control" "- button#dismiss \"Dismiss tip\"" \
+  "focus is on the first invalid field after the submit: focus is on button#send" \
+  "amount \"7,40\" reads as meant: read as 740" "amount \"12..34\" reads as meant: read as 12;" \
+  "amount \"99999999\" reads as meant: read as 9999999" "amount \"€ 180 EUR\" reads as meant: read as empty" \
+  "== 390 px · name unbroken 40 at 320 px ==" "- span#who \"Wolfeschlegelsteinhausenbergerdo\" to 397 of 320 px"; do
+  expect form.html "$want"; count=$((count + 1))
+done
+refuse form.html "amount \"1,250.50\" reads as meant"
+measure "$base/form.html?good" --widths 390 --steps "$here/fixtures/form.walk.mjs"
+expect "form.html?good" "0 failing check(s), 0 warning(s)"
+
+# Cumulative steps, kept per width: a step that runs only on a wide screen is not missed on
+# a narrow one; an assertion dropped is warned; a history that cannot be read starts afresh.
+printf 'export default async ({ check, assert, width }) => {\n  await check("start");\n  if (width > 320) await check("wide only");\n  assert("title shown", true);\n};\n' > walk.mjs
+measure "$base/stepped.html" --widths 1280 --steps walk.mjs
+measure "$base/stepped.html" --widths 320 --steps walk.mjs
+refuse "steps history, narrow after wide" "steps an earlier run had are gone"
+[ -s .pomeranian/steps-history.json ] || { echo "steps history: not written under the folder measure ran from"; status=1; }
+printf 'export default async ({ check }) => {\n  await check("start");\n  await check("wide only");\n};\n' > walk.mjs
+measure "$base/stepped.html" --widths 1280 --steps walk.mjs
+expect "steps history, assertion dropped" "WARN steps an earlier run had are gone (steps files are cumulative)"
+expect "steps history, assertion dropped" "- assert \"title shown\""
+echo "{ not json" > .pomeranian/steps-history.json
+measure "$base/stepped.html" --widths 1280 --steps walk.mjs
+[ "$?" -eq 2 ] && { echo "steps history: a corrupt file stopped the run"; status=1; }
+expect "steps history, corrupt" "WARN the steps history could not be read, so it was started afresh"
+
+# The trace: names checked, lines appended, the summary counted.
+trace() { node "$here/trace.mjs" "$@" >"$out" 2>&1; }
+for bad in "nonsense {}" 'route {"status":"timeout"}' 'judge_verdict {"check":"edge"}' 'owner_vote {"check":"edge"}' 'route {"owner":"maybe"}'; do
+  trace add "$work" r1 ${bad%% *} "${bad#* }"
+  [ "$?" -eq 2 ] || { echo "trace: \"$bad\" was not refused with exit 2"; status=1; }
+done
+trace add "$work" ../r1 route '{}'
+[ "$?" -eq 2 ] || { echo "trace: a run id with a path was not refused"; status=1; }
+trace add "$work" r1 pack_ready '{"stage":"pack"}'
+trace add "$work" r1 build_measured '{"stage":"build","status":"failed","path":"measure.json"}'
+trace add "$work" r1 route '{"stage":"route","part":"hero","tool":"shader","owner":"wrong"}'
+trace add "$work" r1 judge_verdict '{"stage":"judge","check":"edge","verdict":"fail"}'
+trace add "$work" r1 judge_verdict '{"stage":"judge","check":"focus","verdict":"fail"}'
+trace add "$work" r1 owner_vote '{"check":"edge","verdict":"pass"}'
+trace add "$work" r1 owner_vote '{"check":"focus","verdict":"fail"}'
+trace add "$work" r1 owner_vote '{"pick":"direction-b"}'
+[ "$(wc -l < "$work/.pomeranian/runs/r1.jsonl")" -eq 8 ] || { echo "trace: not one line per event"; status=1; }
+trace summary "$work"
+expect "trace summary" "judge_verdict   2"
+expect "trace summary" "owner_vote      3"
+expect "trace summary" "pack  1"
+expect "trace summary" "r1   edge   fail   pass   differs"
+expect "trace summary" "edge   -           0% (0/1)"
+expect "trace summary" "focus  100% (1/1)  -"
+expect "trace summary" "Routing, judged by the owner: 0 of 1 right"
+
 if measure "$base/good.html" --press "button.primary" --scale 16,32; then
   grep -q "^WARN" "$out" && { echo "good.html raised a warning:"; grep "^WARN" "$out"; status=1; }
 else
   echo "good.html failed:"; grep "^FAIL" "$out"; status=1
 fi
 
-[ "$status" -eq 0 ] && echo "selftest: bad.html trips $count named lines, the scale, empty-page, stepped-state, walk-budget, dark, look, ready, loading, picture, inventory and recording checks fire, good.html raises nothing"
+[ "$status" -eq 0 ] && echo "selftest: bad.html, rules.html and form.html trip $count named lines, the scale, empty-page, stepped-state, walk-budget, dark, look, edge, ready, loading, picture, inventory, recording, steps-history and trace checks fire, good.html raises nothing"
 exit "$status"

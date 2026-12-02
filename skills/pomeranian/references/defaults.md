@@ -50,7 +50,7 @@ distinctive one must not lose them):
 |---|---|
 | Pricing | The price large on each plan, one plan recommended, a button on every plan, the yearly saving, a comparison, the questions people ask |
 | Landing | The promise readable in five seconds, the product shown working, one action, proof that is true |
-| Dashboard | This period's figures with their change, what needs action now, where each figure comes from |
+| Dashboard | This period's figures with their change, what needs action now, where each figure comes from, and real examples behind each figure one press away |
 | Checkout or booking | The usual choice in one press, the total always visible, a pay or book button that says the amount or what happens |
 | Consumer app (order, book, buy) | What is bought pictured, the usual in one press, the total and the time before paying, the category's current conventions |
 | Settings | Every change visibly saved or visibly not, the risky action apart and reversible where it can be |
@@ -93,7 +93,8 @@ for the other.
   quiet, and both use the same colour, type family, radius and components.
 - Components come from a library before they are hand-built: a dialog, a menu, a
   combobox, a drawer, a toast carry focus and keyboard behaviour that takes weeks to get
-  right (`pick-ui-library`). Toasts: Sonner. Drawers and sheets: Base UI Drawer or Vaul.
+  right (`pick-ui-library`). Toasts: Sonner. Drawers and sheets: Base UI Drawer
+  (`@base-ui/react`); Vaul is unmaintained.
 - One icon set per project, at one stroke and one size, taking the text colour.
 - One motion library per project, and only once CSS is not enough (`motion.md` section 6).
 
@@ -128,20 +129,26 @@ for the other.
   minus the gap.
 - Elevation: in a tool, hairlines and one tone step for structure (a public page takes
   its structure from its art direction). A shadow only on what floats
-  (menu, dialog, toast), and one shadow recipe for each level.
+  (menu, dialog, toast), and one shadow recipe for each level, all lit from one source:
+  vertical offset twice the horizontal, two layers at least, tinted with the ground's
+  hue, never black (`--shadow-float`). [Josh Comeau] A border over a varied ground is
+  semi-transparent.
 - Targets: 24 px at the least for a pointer, 44 px on a touch screen, the hit area
-  larger than the mark if the mark is small.
+  larger than the mark if the mark is small. A list of pressable rows has no dead gaps
+  between them; a decorative glow takes `pointer-events: none`. [Rauno Freiberg]
 - Layers: a named order (base, sticky, dropdown, overlay, dialog, toast), never a
   number typed where it is used.
 - Restack by the width of the container, not the window.
 
 ## 6. States every component is built with
 Not after: with. Default, hover (a pointer that hovers only), focus visible, pressed
-(0.97), disabled, loading (at the final size), done (a check and a word in full ink,
+(0.97), disabled, loading (at the final size; a button keeps its label and adds the
+indicator), done (a check and a word in full ink,
 never the greyed look of disabled: done is an achievement, disabled is a refusal), empty (says what belongs here and offers
 one action), error (what happened, what to do, at the place), success, and the long, the
 short and the missing content (`break-ui`). A design that has only its happy state is
-not finished.
+not finished. Hover, focus and pressed have more contrast than rest, and never change
+the font weight. [Vercel, Freiberg]
 
 ## 7. Where the look comes from, in order
 1. The project's `DESIGN.md` or brand file. Inside its rules, the product still gets a

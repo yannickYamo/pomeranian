@@ -20,7 +20,7 @@ cd pomeranian/skills/pomeranian && npm install
 
 Then put `skills/pomeranian` where your coding agent looks for skills, for example `~/.claude/skills/` for Claude Code or `~/.codex/skills/` for Codex. An agent that doesn't read `SKILL.md` skills can be told to read `skills/pomeranian/SKILL.md` before any front-end work.
 
-To run it as its own agent, use `agents/pomeranian.md`: copy it to `~/.claude/agents/` in Claude Code, or give its text to your orchestrator as the front-end agent's instructions. For the fleet, copy the other three agents too (`pomeranian-direction`, `pomeranian-builder`, `pomeranian-judge`); the session running the skill starts them.
+To run it as its own agent, use `agents/pomeranian.md`: copy it to `~/.claude/agents/` in Claude Code, or give its text to your orchestrator as the front-end agent's instructions. For the fleet, copy the other four agents too (`pomeranian-router`, `pomeranian-direction`, `pomeranian-builder`, `pomeranian-judge`); the session running the skill starts them.
 
 Needs Node 20 or later and Chrome. No account. It fetches a library or a skill only when a build needs it, and never connects a service, adds a hook or uses a paid account without you.
 
@@ -66,7 +66,7 @@ These are the ideas Pomeranian builds on. Each one comes from a team whose produ
 - **Fewer choices, not less information.** One recommended action, with the facts that make it trustworthy beside it. At most three options in view. Each fact once per screen. Everything else is one press away.
 - **Detail that earns trust.** Motion where it proves something happened (the money arriving), keeps their work safe (a draft kept, an undo), answers a press at once, or marks a moment they earned. Everything else stays still.
 - **Brand before screens.** It builds in your design system and still gives the product a world inside it. With none, the chosen direction becomes a small identity first: a name and mark, the type pair, the world's palette, and the device only your product has.
-- **Only ship what you'd ship.** Nothing broken, the answer on the first screen, one clear action, nothing that looks generated. A judge who didn't build it scores it against the best in its category; under 8 out of 10, it goes back.
+- **Only ship what you'd ship.** Nothing broken, the answer on the first screen, one clear action, nothing that looks generated. A judge who didn't build it checks it against the best in its category, one named pass/fail check at a time, each answered from evidence; any blocking fail and it goes back.
 
 ## What your customers get
 
@@ -83,13 +83,13 @@ You see the finished front end. Behind it, on every build:
 1. **The customer card.** It infers who the customer is, their moment, the progress they want, what worries them, and the habit to beat. It writes the card down and never asks you for it.
 2. **The context pack.** The customer's motivators, the job, what each screen must answer, the order of features, every state, where AI helps, how loud the world may be, the world in one sentence, the bar, and the delight plan. Two or three layouts are sketched, and the one with the fewest presses to the outcome is kept.
 3. **Directions from the best tools.** Agents in parallel brief [Impeccable](https://github.com/pbakaus/impeccable) and [Taste](https://github.com/Leonxlnx/taste-skill) from the pack, each in its own format. Each deals a direction. Pomeranian keeps one and offers you the others.
-4. **Built by the tool that does each part best.** A builder agent builds the chosen direction, keeping the pack's feature order. Components come from shadcn/ui and React Bits, restyled. Motion comes from [Emil Kowalski's skills](https://github.com/emilkowalski/skills), [Motion](https://motion.dev) and [GSAP](https://github.com/greensock/gsap-skills). Polish comes from Impeccable. Line drawings come from hairline, 3D objects from Thiings (check its licence), and product demos from stageshow. Any tool that's missing is fetched.
+4. **Built by the tool that does each part best.** A builder agent builds the chosen direction, keeping the pack's feature order. Components come from shadcn/ui and React Bits, restyled. Motion comes from [Emil Kowalski's skills](https://github.com/emilkowalski/skills), [Motion](https://motion.dev) and [GSAP](https://github.com/greensock/gsap-skills). Polish comes from Impeccable. Line drawings come from hairline, 3D objects from 3dicons (CC0), and product demos from stageshow. Any tool that's missing is fetched.
 5. **Measured in a browser.** It walks the whole journey at desktop and phone width, checks every state once it has settled, and counts the presses and seconds to the outcome. On a redesign, it checks that no figure or test hook was lost, and flags any missing label for a look.
 6. **Fresh judges.** Two judges who didn't build it work in parallel.
    - One walks it as the customer, logs every moment of friction, and says ship, or not yet with at most three blockers.
-   - One runs the tools' own critics, puts the pictures beside the best products in your category, and scores it out of ten.
+   - One runs the tools' own critics, puts the pictures beside the best products in your category, and answers the art checks pass or fail.
 
-   Under 8, or with a blocker, it goes back through the tool that made the part. After two rounds, the next direction is tried. Anything you catch that the judges missed becomes a check the next judge makes.
+   Any blocking fail sends it back through the tool that made the part. After two rounds, the next direction is tried. Anything you catch that the judges missed becomes a check the next judge makes.
 7. **Handed over with what to watch.** You get the moment that shows a customer got value, the event to record, and a 15-minute test with three real customers.
 
 Time and tokens are part of the product. The fleet works in parallel where it can. Each agent reads only what its job needs. It looks at screenshots where they decide something and waits on a slow screen once rather than for every picture. Ask for more pictures than the job needs and it tells you the cost and does the smaller set first.
@@ -113,7 +113,7 @@ Time and tokens are part of the product. The fleet works in parallel where it ca
 | [From a reference](skills/pomeranian/references/from-a-reference.md) | What the reference makes easy, captured and built in your brand |
 | [Reviewer briefs](skills/pomeranian/assets/reviewer-briefs.md) | The customer walk, the ship verdict, journeys, craft, hostile content |
 | [Measuring script](skills/pomeranian/references/verify.md) | Contrast, targets, overlap, cut-off text, type off your scale, layout shift, focus, template tells (an unserved typeface, a system face on a public page, the violet gradient, too many accent hues), at every state of a journey; settled screenshots; what a redesign lost |
-| [The agents](agents/) | The conductor, plus the direction, builder and judge agents of the fleet |
+| [The agents](agents/) | The conductor, plus the router, direction, builder and judge agents of the fleet |
 
 The script on a page that is fine until you press its button:
 

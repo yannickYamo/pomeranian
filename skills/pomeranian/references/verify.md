@@ -1,6 +1,7 @@
 # Verifying a front end
 
-Done means measured on the built page, not "the code looks right".
+Done means measured on the built page, not "the code looks right": `measure.mjs` exits
+0 on the steps file. Any agent's claim that it passes is re-run, never believed.
 
 ## The pass
 The builder does steps 1, 3 and 7 to 10. Steps 2 and 4 to 6 are the journeys and
@@ -27,10 +28,18 @@ task is too small for a reviewer.
    `check(name, { presses, seconds })` also counts the walk: the presses and seconds from
    the start of the steps to that state, and it fails the state when either is over the
    budget. End the file on the outcome with the brief's budget; for a see-now job that
-   is `check("answer", { presses: 0 })` before any press. Without a steps file the script
+   is `check("answer", { presses: 0 })` before any press. Steps files are cumulative
+   (`run.md` stage 3) and import the standing fragments `scripts/fragments/input-fuzz.mjs`
+   and `scripts/fragments/worst-case.mjs`. Without a steps file the script
    says how many buttons open states it did not measure. A state meant to show loading
    (connecting, updating) is declared, `check("connecting", { loading: true })`, and is
-   then measured as the loading state it is.
+   then measured as the loading state it is. The steps also get `assert(name, ok, detail)`
+   for a fact the journey must hold (a count, a saved value) and `firstErrorFocused()`
+   after a failed submit; each fragment is one call, `await amountFuzz(api, { field, read })`
+   or `await worstCase(api, { field, read })`, with its options in the file's header. Check
+   and assertion names are kept per width in `.pomeranian/steps-history.json` under the
+   folder the script runs from; a name that goes missing in a later round is warned, and
+   a step removed on purpose is retired by deleting its name from that file.
 
    **Slow pages.** Each state is measured once it stops showing a sure sign of loading
    (a busy region, a progress bar with no value, a short "Loading…" line), waited for up
@@ -89,7 +98,11 @@ task is too small for a reviewer.
      stops the run before it starts);
    - a page that rendered nothing, or has no `lang`, no title or no viewport meta;
    - console errors and failed requests;
-   - sideways scroll, and content that cannot be reached;
+   - sideways scroll, visible text whose right edge passes the window even where the
+     page clips overflow, and content that cannot be reached;
+   - focus left on `<body>` after a press removes or disables its control;
+   - the cheap mechanical checks from Vercel's and Rauno Freiberg's guidelines that the
+     script names in its output;
    - a control under 24x24 px, two controls competing for one press, a control with no
      name, an image with no alt, a `--press` selector that is not there;
    - a steps file that stops or never calls `check`;
@@ -102,7 +115,7 @@ task is too small for a reviewer.
    - layout shift over 0.1 on the way to a state (it warns over 0.02);
    - with `--press`, more than 400 ms from the press to the first change.
 
-   It warns on: with `--compare`, a short label or a control name that is gone (reworded
+   It warns on: a steps file with fewer assertions than the last round's; with `--compare`, a short label or a control name that is gone (reworded
    on purpose is yours to list as decided; a status word or a unit dropped is the
    owner's), a figure whose unit changed, a time or date that changed; a loading sign
    that never cleared, at the states after the one it failed; an element whose class says skeleton,
@@ -150,8 +163,8 @@ task is too small for a reviewer.
    every count have its rows? Does the same quantity read the same everywhere?
 5. **Press every button** that claims to lead somewhere: it lands on the exact box, with
    focus in it. Close every overlay: focus returns to what opened it.
-6. **Hostile inputs:** letters in a number box, zero, a negative, a huge value, an empty
-   required box, a paste with units. Then `break-ui` for a component's worst-case data.
+6. **Hostile inputs:** the two standing fragments in the steps, then `break-ui` for a
+   component's worst-case data beyond them.
 7. **Reduced motion on:** nothing moves, nothing loops, nothing waits.
 8. **Motion, if any changed:** the checks of `motion.md` section 7 (a fifth of the speed,
    interrupted, twenty times, throttled).

@@ -59,6 +59,11 @@ too much.
 - For movement the built-in CSS curves are too weak; use the tokens.
 - A spring for anything the finger holds or that can be interrupted mid-way: little or
   no bounce in a tool (0 to 0.2).
+- Springs by what they move, as damping ratio / stiffness (Material 3; tokens
+  `--spring-*`). Effects (opacity, colour): damping 1.0, never a bounce; a curve is as
+  good. Spatial, fast for small things and slow for large ones: standard fast 0.9/1400,
+  default 0.9/700, slow 0.9/300; expressive (play, a public page) fast 0.6/800, default
+  0.8/380, slow 0.8/200. A tool uses standard.
 
 ## 3. Nine rules of feel
 1. **Press.** Every pressable thing scales to 0.97 while pressed (0.95 to 0.98),
@@ -97,7 +102,8 @@ too much.
 - Blur, masks and animated shadows are effects, not movement. `impeccable` reaches for
   them on a public page that wants to be extraordinary; that is allowed there, as the
   page's one signature move, if the frames hold on a throttled processor. In a tool
-  they are not used.
+  they are not used. A layered shadow is never animated: fade a pseudo-element that
+  carries the second shadow.
 - A crossfade that still looks wrong after tuning: add a 2 px blur for its duration.
 - Anything the user can interrupt uses a transition or a spring, which can turn round
   from where it is. Keyframes are for what plays through.
@@ -112,8 +118,19 @@ too much.
 - Predetermined motion of `transform` and `opacity` in CSS, which keeps running on the
   compositor while the page is busy. Dynamic or interruptible motion in JavaScript.
 - `will-change` only on the thing that jitters, and removed after.
-- A number changing counts to its new value in place; it does not flash.
+- A number changing counts to its new value in place; it does not flash (NumberFlow).
 - Motion happens once. A redraw does not replay an entrance.
+- A view leaves the way it came in: slid down from the top, it slides back up, never
+  sideways. [Apple HIG]
+- A spinner or skeleton waits 150 to 300 ms before it shows, then stays at least 300 to
+  500 ms, so a fast answer never flashes one. [Vercel]
+- A theme switch runs no transitions. A loop or video pauses off-screen, and anything
+  that plays by itself for more than 5 s has pause, stop or hide. [Rauno Freiberg, Vercel]
+- A gesture answers the instant the finger moves, and animates only past its threshold.
+  A light action may fire during a swipe; a destructive one only on release. [Freiberg]
+- A thrown thing keeps its momentum and angle, and bounces by its weight. [Freiberg]
+- While dragging, text selection is off and the rest is inert; every gesture has a press
+  or keyboard way to do the same. [Vercel]
 
 Skills: `animate` (one animation, decided in order), `choreograph` (several things at
 once), `gestures` (drag, swipe, sheets), `emil-design-eng` (the details),
@@ -147,7 +164,10 @@ what happens, why it moves, how long the user waits on it, the register.
 | Enter and leave | CSS: `@starting-style` to enter, `transition-behavior: allow-discrete` to leave, or the data attributes the component library sets; Motion when React has to keep a leaving node alive | The library already handles presence |
 | Ready-made product transitions (menu, dialog, toast, tabs, accordion, number, shimmer, thinking states) | `transitions-dev`, then `transitions-polish` | Tuned CSS, on tokens |
 | Layout change, shared element | Motion `layout` and `layoutId` in React or Vue; GSAP Flip elsewhere | A layout animation is hard to hand-roll |
-| Drag, swipe, sheet, reorder | A component that exists first (Base UI Drawer, Vaul); else Motion drag; `gestures` | Momentum, snap and focus are weeks of edge cases |
+| Drag, swipe, sheet, reorder | A component that exists first (Base UI Drawer, `@base-ui/react`); else Motion drag; `gestures` | Momentum, snap and focus are weeks of edge cases |
+| A list that adds, removes or reorders | auto-animate (`npm i @formkit/auto-animate`), one line | Layout motion without a library choice |
+| Page or view change | The View Transitions API (same-page everywhere, Firefox from 144; page to page only in Chrome and Safari 18.2+) | Native; nothing breaks where it is missing |
+| An animation made in After Effects or Figma | dotLottie (`@lottiefiles/dotlottie-web`); Rive (`@rive-app/canvas`) for state machines | Plays the designer's file as made; Rive's editor is proprietary |
 | Scroll-linked | CSS scroll timelines or Motion `scroll()`; GSAP ScrollTrigger to pin or scrub | Pinning and scrub are GSAP's strength |
 | A long timeline with labels | GSAP timeline; anime.js `createTimeline` on a page with no framework | Sequencing control |
 | SVG draw, morph, motion path | GSAP (its plugins are free), or anime.js `svg` | Purpose-built |

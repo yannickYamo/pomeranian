@@ -1,5 +1,53 @@
 # Changelog
 
+## 2.1.0
+
+- **A small model routes.** The new `pomeranian-router` agent (a fast, small model) reads the context pack and picks one instrument per part from a closed list, with a confidence and a reason. Under 0.6, the top two run as challengers. Who decides:
+  - **where the person is:** on an existing site Impeccable edits in place; on a new one Taste originates, or Hallmark when the person wants to pick a template;
+  - **the register:** a personal site gets the expressive register;
+  - **the stack, what is installed, and the owner's yeses.**
+
+  It is scored on `assets/routing-cases.json`, and a new router runs in shadow before it replaces the old one.
+- **Every build ships a signature.** Quiet screens get a dithered or grained picture, glass on the controls, a view transition or a figure that rolls in place. Public pages get a shader ground, 3D or a scroll scene. The register sets the volume, never whether there is one.
+- **Judges answer named pass/fail checks instead of a score.** There are nine checks (`J-1` to `J-9`), counted from real failures. Each answer cites a receipt: the measuring JSON, a steps assertion, a critic's output or a named picture.
+  - Ship means every blocking check passes.
+  - Judges capture the bar products themselves and set the build beside them. At least one bar product is art-level.
+  - Judges read the project's rulings first and may flag them, never reverse them. A fix that would break a skill rule is flagged, never applied.
+- **Calibration and evals** (`EVALS.md`):
+  - failure modes with counts;
+  - the owner's blind votes as labels;
+  - TPR and TNR per check, never raw agreement;
+  - shadow runs for new judges;
+  - a golden set;
+  - rule addresses and ablation on each model release, by a model that did not write the rules.
+- **The run record** (`scripts/trace.mjs`): one JSONL event per step. Its summary prints the transition failure matrix, TPR/TNR against the owner's votes, and routing accuracy. Rulings and owner corrections are kept in `.pomeranian/rulings.md`.
+- **The measuring script** now catches:
+  - text or a control past either edge of the screen, even when the page clips overflow;
+  - focus left on `<body>` after a press;
+  - blocked paste, and focus not on the first error (`firstErrorFocused`);
+  - font weight that changes on hover;
+  - a missing theme-color or color-scheme;
+  - anchors hidden under a sticky header;
+  - loops that play off-screen, and long autoplay with no pause.
+
+  Steps files only grow: names are kept per width in `.pomeranian/steps-history.json`. Two standing fragments, `input-fuzz` (amounts) and `worst-case` (names), and `assert()` come with it.
+- **The request's verbs are checked against the stack before the build.** A verb the stack cannot deliver becomes an open decision.
+- **Better-design** is a third source of directions, with micro-interactions, sound and counted copy rules. Ten more laws were added, among them recognition over recall, default effect, error prevention and signifiers.
+- **Tools.**
+  - Base UI's drawer replaces the unmaintained Vaul.
+  - React Bits and Animate UI carry the Commons Clause note.
+  - Paper Shaders is pinned.
+  - NumberFlow, auto-animate, View Transitions, OGL, Utopia, Harmonizer, Leonardo and icon and chart picks were added.
+  - Stale tools are named so they are never chosen.
+  - Third-party skills (Hallmark, the awwwards jury, oil-motion, Blender to web) and the Inspo MCP run only with the owner's yes.
+- **Rules folded into the existing sections:**
+  - Material 3 springs and one-light shadows, as tokens;
+  - Vercel's and Rauno Freiberg's interface rules;
+  - first run, activation and notifications;
+  - agent UX (progress shape, one yes/no in place, a quota that is never a dead end);
+  - an expressive register for personal sites (the world drawn from the person, chapters, archive images with a colophon, a sober fallback).
+- Run-order scaffolding that a strong model does not need was removed.
+
 ## 2.0.0
 
 - **Pomeranian conducts; the best tools make the art.** It owns the result, the look included, by giving the design tools the context only it has, never by competing with them. Taste, Impeccable, Emil Kowalski's skills, GSAP, Motion, shadcn, React Bits and the rest are used whenever installed, and fetched when missing. Its own recipes are kept as the fallback for a part no tool can make.

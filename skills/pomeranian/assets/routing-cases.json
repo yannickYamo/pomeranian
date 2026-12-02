@@ -1,0 +1,58 @@
+{
+  "about": "Contexts with the right instrument per part, labelled by the owner. The router is scored on these; a part not listed is not scored. Add a case whenever the owner corrects a route.",
+  "cases": [
+    {
+      "id": "existing-site-polish",
+      "context": "An existing marketing site the person wants improved; they like to see options on the real page.",
+      "labels": { "directions": "Impeccable", "polish": "Impeccable" }
+    },
+    {
+      "id": "new-site-art-led",
+      "context": "A new landing page for a small studio; the person wants something off the beaten path with big images.",
+      "labels": { "directions": "Taste" }
+    },
+    {
+      "id": "new-site-templates",
+      "context": "A new site; the person says: show me a few templates and I will pick one.",
+      "labels": { "directions": "Hallmark" },
+      "needs_yes": ["Hallmark"]
+    },
+    {
+      "id": "portfolio-expressive",
+      "context": "A personal portfolio for a researcher who loves an old science-fiction film; they want it to feel like nothing else.",
+      "labels": { "directions": "Expressive register", "signature": "Paper Shaders" }
+    },
+    {
+      "id": "like-this-site",
+      "context": "A new product page; the person gives a well-known payments site and says make it feel like that, but ours.",
+      "labels": { "system": "from-a-reference.md" }
+    },
+    {
+      "id": "scroll-frames-from-video",
+      "context": "A product launch page; the person has a turntable video of the object and wants it to rotate as you scroll.",
+      "labels": { "frame animation": "oil-motion" },
+      "needs_yes": ["oil-motion"]
+    },
+    {
+      "id": "page-built-around-3d",
+      "context": "A landing page built around one mechanical object the visitor can turn and pull apart.",
+      "labels": { "3d": "headless Blender to GLB to Three.js" },
+      "needs_yes": ["blender-web-3d-skill"]
+    },
+    {
+      "id": "work-screen-dashboard",
+      "context": "A desktop dashboard for a small shop to handle today's orders, worked in all day, React.",
+      "labels": { "directions": "Impeccable", "figures": "NumberFlow", "signature": "transitions-dev" }
+    },
+    {
+      "id": "phone-app-money",
+      "context": "A phone app for a weekly grocery budget, plain HTML, quiet register.",
+      "labels": { "figures": "NumberFlow", "drawer": "Base UI" }
+    },
+    {
+      "id": "public-page-dev-tool",
+      "context": "A landing page for a developer tool, public, new, no design system given.",
+      "labels": { "directions": "Taste", "signature": "Paper Shaders" }
+    }
+  ]
+}

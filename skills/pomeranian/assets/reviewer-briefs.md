@@ -5,8 +5,12 @@ design brief, and the settled pictures from the builder's measuring run (with th
 pictures, for a redesign). Do not add what you think is good, what you changed, or what you expect
 them to find. Fill the angle brackets only.
 
-Every reviewer is told the same four things:
-- You did not build this and you are not here to approve it.
+Every reviewer is told the same five things:
+- You did not build this and you are not here to approve it. You get no build context:
+  never the builder's notes, its `measure.txt` or its account of what it did.
+- Read `.pomeranian/rulings.md` first. You may flag a ruling, never reverse it. A fix you
+  would ask for that breaks this skill's rules or a ruling goes to the conductor marked
+  "breaks <rule>", never to the builder as a fix.
 - Look at the running page in a real browser, at the widths in the brief (1280 and 390
   unless it says otherwise). Where the pictures you were given answer the question,
   read them instead of loading a slow page again. Do not read the source to decide what
@@ -16,6 +20,27 @@ Every reviewer is told the same four things:
 - Report in three lists: confirmed twice (with the steps), seen once, not covered. For
   each finding: where, what you did, what happened, what should have happened, and the
   general rule it breaks. No praise, no summary of the page.
+
+## The checks
+Judges answer these, not a score. Each is pass or fail with one line of critique,
+answered from a receipt: the measuring JSON, a steps assertion, a critic's output
+(`impeccable detect`, Taste's `inspect.mjs`) or a named picture at a named width. Every
+fail cites its receipt. A check no receipt answers is "not covered", never a pass. Ship
+means every blocking check passes. They come from the counted failure modes in `EVALS.md`.
+
+| ID | Passes when | Lens | Blocks |
+|---|---|---|---|
+| J-1 | The answer and the world's device carrying it are on the first screen at every width, and the world holds through the lower half | art | yes |
+| J-2 | Every state the pack lists is reached by the steps and is right; no press leaves focus on `<body>`, a stale panel or a dead control | walk | yes |
+| J-3 | Every figure recomputes from its inputs and is said one way, and each state's words are true (a missed deadline says missed) | walk | yes |
+| J-4 | Every amount field passes the input-fuzz fragment and every name field the worst-case fragment; dates and addresses are walked by hand with a wrong, a pasted and an empty entry | walk | yes |
+| J-5 | Every verb of the request is delivered, or was an open decision before the build | walk | yes |
+| J-6 | No text touches a line, a mark or a neighbour; nothing passes the right edge; worst-case names at 320 never cut what the customer reads | both | yes |
+| J-7 | The pack's feature order holds, and at the main width the job gets most of the screen (no empty half, no phone column) | both | yes |
+| J-8 | No cluster of tells (three of one family), nothing in the category's own look, and the world's volume fits the register | art | yes |
+| J-9 | One signature, built with a named tool (Paper Shaders dither, grain or mesh; glass on controls; a transitions.dev or Motion transition; a 3D or scroll scene), noticed in a 3 s clip set beside the bar's captures; only the delight plan's moments move, each once | art | yes |
+
+Then minor findings, listed only.
 
 ## Customer walk
 You are <the customer, from the card in the brief>, arriving at <product> from <where
@@ -32,26 +57,17 @@ You are the person who decides whether <product> at <url> goes to customers toda
 brief and the customer card are below. Walk it once as that customer, at both widths,
 from the pictures you were given, taking a new one only for a state you cannot trust
 from them. Keep a friction log as you go: each moment that needs a fix or blocks, one
-line each; the nice touches in a sentence. Then answer
-in one line: ship, or not yet. Then list what blocks it, at most three, each marked
-critical (wrong, broken, misleading, or the customer cannot reach the outcome) or serious
-(the outcome is hidden, an essential of this kind of page is missing, text is hard to
-read, it looks generated). On a layout pass, judge only what the pass touched: a missing
-capability or an essential the screen never had is listed as a gap, never a blocker. Shippable means: nothing broken; the answer on the first
-screen in the customer's units; one clear action; the page's essentials present
-(`references/defaults.md` section 2); nothing that reads as generated; the last details
-finished. It also must feel right for this customer: a real typeface; colour that
-carries the feeling in the brief; the signature and trust moments move with character, components move plainly, and
-nothing else moves (`references/motion.md` section 1); at most
-three choices competing on a screen; one icon family, one corner-radius scale, and type
-that looks current for the category; it could not be mistaken for a template (if it
-could, that is a serious blocker); the world in the brief is visible in the first screen
-and its device carries the answer. Put the pictures beside the bar named in the brief
-and name the gap. Then minor findings, listed only. End with what you did not cover (a
-state you could not reach, a picture you could not trust): your "ship" rests only on
-what you saw.
+line each; the nice touches in a sentence. Answer the walk checks (J-2 to J-7) and
+every law in `references/laws.md` by name, one line each. Then in one line: ship (every
+blocking check passes, the art judge's included), or not yet with at most three
+blockers, each a failed check marked critical (wrong, broken, misleading, or the
+outcome cannot be reached) or serious (hidden, missing, hard to read, generated). On a
+layout pass, judge only what the pass touched: a capability the screen never had is a
+gap, never a blocker. Put the pictures beside the bar and name the gap. End with what
+you did not cover: your "ship" rests only on what you saw.
 
-On a screen of figures (a dashboard, a table, a chart), answer each yes or no:
+On a screen of figures (a dashboard, a table, a chart), answer each yes or no; they
+feed J-3 and J-6:
 - Does every chart annotation carry its value and sit at the mark it names, so none
   reads as an axis title?
 - Do the figures sit in the same order as the columns or the legend they repeat?
@@ -72,8 +88,8 @@ somewhere. Look for: a button that does nothing or lands in the wrong place; foc
 is lost when something opens or closes; input lost on going back; a number that is said
 two ways in two places; a count with no matching rows; a figure left standing after its
 input changed; a wait longer than 400 ms with no sign of progress; anything that moves
-under the pointer when an answer lands; console errors. Try bad input in every box:
-letters, zero, a negative, a huge value, empty, a value pasted with its unit.
+under the pointer when an answer lands; console errors. Bad input in every box: the
+input-fuzz fragment's set, then letters and a value pasted with its unit.
 
 ## Craft and tells
 You are judging how <product> at <url> looks and reads, from the pictures you were
@@ -90,10 +106,10 @@ insides; do things that look alike behave alike; are hover, focus, pressed, disa
 loading, empty and error states all there; does any text overflow, wrap badly or crowd
 a neighbour. Run every tool critic installed (`impeccable detect` and critique,
 `design-taste-frontend/scripts/inspect.mjs`) and read what they found against the
-pictures. Put the pictures beside the bar products the brief names, at both widths, and
-score it out of ten against them, not against the average, with one line on what would
-make it a ten. Say whether the world's volume fits the register: quiet on a screen
-people work in all day.
+pictures. Capture the bar products the brief names yourself (`measure.mjs <bar url> --shots`),
+never from memory, put the build's pictures beside them at both widths, and
+answer J-1 and J-6 to J-9 against them, not against the average. The world's volume
+fits the register when it is quiet on a screen people work in all day.
 Then name everything that reads as generated by default rather than chosen
 for this product, judged in clusters (`references/art-direction.md` section 10 and
 `references/craft-and-delight.md` section 4 of this skill, `references/web-pages.md` section 7; also `design-taste-frontend/references/tells.md`
@@ -111,7 +127,8 @@ picture, a look that would be read as theirs.
 
 ## Hostile content
 You are trying to break <component or screen> at <url> with content, not with code.
-Load the `break-ui` skill and follow it. Feed it: a very long name with no spaces, a
+Load the `break-ui` skill and follow it. The worst-case fragment already runs in the
+steps; go past it. Feed it: a very long name with no spaces, a
 one-letter name, a missing field, zero items, one item, thousands, a huge number, a
 negative, text in a script that runs right to left, an emoji, an error from the server,
 a slow answer. Report every place the layout breaks, text is cut without a way to read

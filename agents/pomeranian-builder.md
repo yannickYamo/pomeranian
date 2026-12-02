@@ -17,7 +17,8 @@ The skill is in your agent's skills folder (for example `~/.claude/skills/pomera
 - the context pack;
 - the chosen direction and its tool's sheet;
 - the project folder;
-- for a fix round, a list of findings.
+- for a fix round, the conductor's ruled fixes. A judge's request reaches you only
+  through the conductor; one that breaks a skill rule is never yours to apply.
 
 **Build:**
 1. **The order of `defaults.md` section 9.** Build the whole journey plain first, then
@@ -33,7 +34,10 @@ The skill is in your agent's skills folder (for example `~/.claude/skills/pomera
    and every figure stay as the pack says, whatever a tool's blueprint suggests.
 4. **Run the direction tool's own checks once** (Taste's inspector and lint, or
    `impeccable detect`). Then measure with `scripts/measure.mjs` at the widths in the pack,
-   with a steps file through every state and `--shots`, until no check fails.
+   with a steps file through every state and `--shots`, until it exits 0. The steps file
+   imports the standing fragments (`scripts/fragments/input-fuzz.mjs`,
+   `scripts/fragments/worst-case.mjs`) and only grows: a fix round adds assertions,
+   never drops or loosens one.
 5. **Signature:** the delight plan's moving moments with the motion skills, then the
    one signature effect if it passes the five questions of `effects-and-trends.md`
    (React Bits in React; elsewhere the same effect in plain code with GSAP, Motion,
@@ -47,7 +51,7 @@ You never judge your own work as finished; the conductor's judges do.
 - the address to run it;
 - the steps file;
 - the settled pictures;
-- the measuring result;
+- the measuring JSON and its exit status;
 - which tool made which part;
 - what you assumed;
 - what you could not verify.
