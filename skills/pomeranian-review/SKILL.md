@@ -31,6 +31,11 @@ design tools on the built screens, applies their polish, and keeps a card of wha
 
 ## The pass
 
+**Its size follows the change.** A new or redesigned screen gets every step. A change to
+one component gets **scan**, **finish** and **verdict**, and the others only where the
+change touched layout or type. Motion is reviewed only when motion changed. Run no step
+the change does not need.
+
 1. **scan.** The detectors, and fix every failure they report:
    - `impeccable detect --json` on the source, then `--scope layout` and `--scope type`;
    - Taste `scripts/lint.mjs` and `scripts/inspect.mjs <url>` (`--app` for a screen
@@ -71,10 +76,11 @@ breaks a state is undone.
 ## The card
 
 ```
-node <pomeranian>/scripts/trace.mjs card <project> <run>
+node <pomeranian>/scripts/trace.mjs card <project> <run> [screen|component]
 ```
 
-It prints one mark per step and exits 1 until every required step has run:
+It prints one mark per step and exits 1 until every step required for that scope has run
+(`screen` by default):
 
 - ✓ it ran and everything it found was fixed;
 - ~ it ran and some findings are left to the owner, named;

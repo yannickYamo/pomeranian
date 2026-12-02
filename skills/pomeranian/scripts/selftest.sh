@@ -296,6 +296,15 @@ expect "trace card" "~ layout (layout): 3 found, 2 fixed; left to the owner: tit
 expect "trace card" "? type (typeset): skipped, not installed"
 expect "trace card" "review not done: 4 required step(s) never ran"
 for step in critique polish finish verdict; do trace add "$work" rv review_step "{\"step\":\"$step\",\"tool\":\"t\",\"findings\":0,\"fixed\":0}"; done
+trace add "$work" rc review_step '{"step":"scan","tool":"detect","findings":0,"fixed":0}'
+trace add "$work" rc review_step '{"step":"finish","tool":"checklist","findings":1,"fixed":1}'
+if trace card "$work" rc component; then echo "trace card: a component review without its verdict exited 0"; status=1; fi
+expect "trace card" "review not done: 1 required step(s) never ran"
+refuse "trace card" "layout"
+trace add "$work" rc review_step '{"step":"verdict","tool":"reviewer","findings":0,"fixed":0}'
+trace card "$work" rc component || { echo "trace card: a finished component review did not exit 0"; status=1; }
+trace card "$work" rc page
+[ "$?" -eq 2 ] || { echo "trace card: an unknown scope was not refused"; status=1; }
 trace card "$work" rv || { echo "trace card: a finished review did not exit 0"; status=1; }
 expect "trace card" "review done"
 refuse "trace card" "motion"

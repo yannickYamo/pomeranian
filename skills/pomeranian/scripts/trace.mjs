@@ -3,7 +3,7 @@
 //
 //   node trace.mjs add <projectDir> <runId> <event> '<json>'
 //   node trace.mjs summary <projectDir> [runId]
-//   node trace.mjs card <projectDir> <runId>
+//   node trace.mjs card <projectDir> <runId> [screen|component]
 //
 // `add` appends {ts, run, stage, agent, event, status, data} to
 // <projectDir>/.pomeranian/runs/<runId>.jsonl. The JSON may name `stage`, `agent` and
@@ -18,7 +18,8 @@
 //                  review, or {step, tool, skipped: "<why>"} when it could not run
 //
 // `card` prints the end-of-build review, one mark per step, and exits 1 until every
-// required step has run: ✓ ran, everything found fixed; ~ ran, some left to the owner
+// required step has run (a new or redesigned screen needs them all, the default; a change
+// to one component needs scan, finish and verdict, the rest showing only if they ran): ✓ ran, everything found fixed; ~ ran, some left to the owner
 // (named); ? skipped, with why, the owner's to judge; ✗ never ran.
 //
 // `summary` prints the counts per event, the judge's fails per check, the transition
@@ -60,7 +61,7 @@ const REVIEW_STEPS = new Set([...REVIEW, ...REVIEW_OPTIONAL].map(([id]) => id));
 const STATUSES = new Set(["completed", "failed", "partial", "stale", "unknown"]);
 const VERDICTS = new Set(["pass", "fail"]);
 const USAGE =
-  "usage: node trace.mjs add <projectDir> <runId> <event> '<json>'\n       node trace.mjs summary <projectDir> [runId]\n       node trace.mjs card <projectDir> <runId>";
+  "usage: node trace.mjs add <projectDir> <runId> <event> '<json>'\n       node trace.mjs summary <projectDir> [runId]\n       node trace.mjs card <projectDir> <runId> [screen|component]";
 
 class Refused extends Error {}
 
@@ -219,7 +220,10 @@ function summary(projectDir, runId) {
   }
 }
 
-function card(projectDir, runId) {
+const COMPONENT = new Set(["scan", "finish", "verdict"]);
+
+function card(projectDir, runId, scope = "screen") {
+  if (scope !== "screen" && scope !== "component") throw new Refused(`a review's scope is screen or component, not "${scope}"`);
   if (!projectDir || !runId) throw new Refused(USAGE);
   const { runs } = readRuns(projectDir, runId);
   const last = new Map();
@@ -236,8 +240,11 @@ function card(projectDir, runId) {
     const head = `${id} (${step.tool}): ${step.findings} found, ${step.fixed} fixed`;
     return step.fixed < step.findings ? `~ ${head}; left to the owner: ${step.left.join("; ")}` : `\u2713 ${head}`;
   };
-  const lines = [...REVIEW.map((s) => line(s, true)), ...REVIEW_OPTIONAL.map((s) => line(s, false))].filter(Boolean);
-  console.log(`pomeranian review, run ${runId}`);
+  const lines = [
+    ...REVIEW.map((s) => line(s, scope === "screen" || COMPONENT.has(s[0]))),
+    ...REVIEW_OPTIONAL.map((s) => line(s, false)),
+  ].filter(Boolean);
+  console.log(`pomeranian review, run ${runId} (${scope})`);
   for (const text of lines) console.log(`  ${text}`);
   console.log(open ? `review not done: ${open} required step(s) never ran` : "review done");
   if (open) process.exitCode = 1;
