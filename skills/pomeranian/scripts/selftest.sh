@@ -283,6 +283,22 @@ expect "trace summary" "r1   edge   fail   pass   differs"
 expect "trace summary" "edge   -           0% (0/1)"
 expect "trace summary" "focus  100% (1/1)  -"
 expect "trace summary" "Routing, judged by the owner: 0 of 1 right"
+# The review card: refused shapes, then a card that is not done until every step ran.
+for bad in 'review_step {"step":"shine","tool":"x","findings":0,"fixed":0}' 'review_step {"step":"scan","findings":0,"fixed":0}' 'review_step {"step":"scan","tool":"x","findings":1,"fixed":2}' 'review_step {"step":"scan","tool":"x","findings":2,"fixed":1}' 'review_step {"step":"scan","tool":"x","skipped":" "}'; do
+  trace add "$work" rv ${bad%% *} "${bad#* }"
+  [ "$?" -eq 2 ] || { echo "trace: \"$bad\" was not refused with exit 2"; status=1; }
+done
+trace add "$work" rv review_step '{"step":"scan","tool":"detect","findings":2,"fixed":2}'
+trace add "$work" rv review_step '{"step":"layout","tool":"layout","findings":3,"fixed":2,"left":["title edge"]}'
+trace add "$work" rv review_step '{"step":"type","tool":"typeset","skipped":"not installed"}'
+if trace card "$work" rv; then echo "trace card: an unfinished review exited 0"; status=1; fi
+expect "trace card" "~ layout (layout): 3 found, 2 fixed; left to the owner: title edge"
+expect "trace card" "? type (typeset): skipped, not installed"
+expect "trace card" "review not done: 4 required step(s) never ran"
+for step in critique polish finish verdict; do trace add "$work" rv review_step "{\"step\":\"$step\",\"tool\":\"t\",\"findings\":0,\"fixed\":0}"; done
+trace card "$work" rv || { echo "trace card: a finished review did not exit 0"; status=1; }
+expect "trace card" "review done"
+refuse "trace card" "motion"
 
 if measure "$base/good.html" --press "button.primary" --scale 16,32; then
   grep -q "^WARN" "$out" && { echo "good.html raised a warning:"; grep "^WARN" "$out"; status=1; }

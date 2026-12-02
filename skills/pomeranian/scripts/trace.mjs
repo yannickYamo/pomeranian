@@ -3,6 +3,7 @@
 //
 //   node trace.mjs add <projectDir> <runId> <event> '<json>'
 //   node trace.mjs summary <projectDir> [runId]
+//   node trace.mjs card <projectDir> <runId>
 //
 // `add` appends {ts, run, stage, agent, event, status, data} to
 // <projectDir>/.pomeranian/runs/<runId>.jsonl. The JSON may name `stage`, `agent` and
@@ -13,6 +14,12 @@
 //   owner_vote     {check, verdict: pass|fail} on a check the judge gave in this run, or
 //                  {pick} for a choice between directions
 //   route          {part, tool, reason}, and {owner: right|wrong} once the owner has judged it
+//   review_step    {step, tool, findings, fixed, left: [..]} for one step of the end-of-build
+//                  review, or {step, tool, skipped: "<why>"} when it could not run
+//
+// `card` prints the end-of-build review, one mark per step, and exits 1 until every
+// required step has run: ✓ ran, everything found fixed; ~ ran, some left to the owner
+// (named); ? skipped, with why, the owner's to judge; ✗ never ran.
 //
 // `summary` prints the counts per event, the judge's fails per check, the transition
 // failure matrix (the last stage that completed against the stage that failed), each
@@ -36,10 +43,24 @@ const EVENTS = new Set([
   "round_started",
   "done",
   "error",
+  "review_step",
 ]);
+// The end-of-build review (skills/pomeranian-review): required steps in order, then optional.
+const REVIEW = [
+  ["scan", "the tools' detectors and measure"],
+  ["layout", "structure critique: reading order, grouping, rhythm, edges"],
+  ["type", "type critique: sizes, hierarchy, families, figures"],
+  ["critique", "the second tool's critique, on the pictures"],
+  ["polish", "polish applied"],
+  ["finish", "finishing details: alignment, radii, wrapping, numerals, hit areas"],
+  ["verdict", "a fresh verdict from someone who did not polish it"],
+];
+const REVIEW_OPTIONAL = [["motion", "motion review, when motion changed"]];
+const REVIEW_STEPS = new Set([...REVIEW, ...REVIEW_OPTIONAL].map(([id]) => id));
 const STATUSES = new Set(["completed", "failed", "partial", "stale", "unknown"]);
 const VERDICTS = new Set(["pass", "fail"]);
-const USAGE = "usage: node trace.mjs add <projectDir> <runId> <event> '<json>'\n       node trace.mjs summary <projectDir> [runId]";
+const USAGE =
+  "usage: node trace.mjs add <projectDir> <runId> <event> '<json>'\n       node trace.mjs summary <projectDir> [runId]\n       node trace.mjs card <projectDir> <runId>";
 
 class Refused extends Error {}
 
@@ -66,6 +87,17 @@ function add(projectDir, runId, event, json = "{}") {
     throw new Refused("a judge_verdict needs a check and a verdict of pass or fail");
   if (event === "owner_vote" && !data.pick && (!data.check || !VERDICTS.has(data.verdict)))
     throw new Refused("an owner_vote needs a check and a verdict of pass or fail, or a pick");
+  if (event === "review_step") {
+    if (!REVIEW_STEPS.has(data.step)) throw new Refused(`a review_step names one of: ${[...REVIEW_STEPS].join(", ")}`);
+    if (!data.tool) throw new Refused("a review_step names the tool that ran it");
+    const count = (n) => Number.isInteger(n) && n >= 0;
+    if (typeof data.skipped === "string") {
+      if (!data.skipped.trim()) throw new Refused("a skipped review_step says why");
+    } else if (!count(data.findings) || !count(data.fixed) || data.fixed > data.findings)
+      throw new Refused("a review_step carries findings and fixed (whole numbers, fixed no more than found), or skipped with why");
+    else if (data.fixed < data.findings && !(Array.isArray(data.left) && data.left.length))
+      throw new Refused("a review_step that leaves findings open names them in left");
+  }
   if (event === "route" && "owner" in data && data.owner !== "right" && data.owner !== "wrong")
     throw new Refused("the owner's reading of a route is right or wrong");
   mkdirSync(runsDir(projectDir), { recursive: true });
@@ -187,10 +219,35 @@ function summary(projectDir, runId) {
   }
 }
 
+function card(projectDir, runId) {
+  if (!projectDir || !runId) throw new Refused(USAGE);
+  const { runs } = readRuns(projectDir, runId);
+  const last = new Map();
+  for (const { event, data } of runs.flat()) if (event === "review_step") last.set(data.step, data);
+  let open = 0;
+  const line = ([id, what], required) => {
+    const step = last.get(id);
+    if (!step) {
+      if (!required) return null;
+      open++;
+      return `\u2717 ${id}: never ran (${what})`;
+    }
+    if (step.skipped) return `? ${id} (${step.tool}): skipped, ${step.skipped}; the owner's to judge`;
+    const head = `${id} (${step.tool}): ${step.findings} found, ${step.fixed} fixed`;
+    return step.fixed < step.findings ? `~ ${head}; left to the owner: ${step.left.join("; ")}` : `\u2713 ${head}`;
+  };
+  const lines = [...REVIEW.map((s) => line(s, true)), ...REVIEW_OPTIONAL.map((s) => line(s, false))].filter(Boolean);
+  console.log(`pomeranian review, run ${runId}`);
+  for (const text of lines) console.log(`  ${text}`);
+  console.log(open ? `review not done: ${open} required step(s) never ran` : "review done");
+  if (open) process.exitCode = 1;
+}
+
 try {
   const [command, ...args] = process.argv.slice(2);
   if (command === "add") add(...args);
   else if (command === "summary") summary(...args);
+  else if (command === "card") card(...args);
   else throw new Refused(USAGE);
 } catch (error) {
   console.error(error.message);
