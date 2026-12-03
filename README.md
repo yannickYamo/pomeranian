@@ -46,15 +46,18 @@ Another system can drive it: an orchestrator, a software factory, a coding agent
 - `PRODUCT.md`: who the product is for, what they come to do, the words they use.
 - `DESIGN.md`: the design system or brand, if there is one.
 - The brief's fields (`skills/pomeranian/assets/BRIEF.md`), as many as the caller knows. What is missing is inferred and listed as assumed.
-- Copy and voice from the project's writing tool, if it has one. Pomeranian places the words; it does not replace that tool.
+- Copy and voice from the project's writing tool, if it has one, named on the brief's Copy line. Supplied words are final: Pomeranian places them and never rewrites them; a length that does not fit comes back as an open decision.
 
 **Outputs**
 - The built screens, with pictures at the widths they are used at.
 - The review result: each step run, what it fixed and what it left, then ship or not yet.
 - Open decisions, each with the default it took.
 - What it decided, what it assumed, and what it could not verify.
+- The same, machine-readable: the last block of the reply is JSON (`verdict`, `blockers`, `open_decisions` with `question`, `default` and `undo`, `assumed`, `not_verified`, `shots`, `measure_exit`).
 
-**Called by an agent, it never waits on a person.** It builds on the defaults and returns the decisions; the caller chooses whether to ask its human. Ask for `quick` on a prototype, `layout` for a tidier pass on an existing screen, or `thorough` before a release.
+An answered decision goes into `.pomeranian/rulings.md` in the project, and every later run honours it.
+
+**Called by an agent, it never waits on a person.** It builds on the defaults and returns the decisions; the caller chooses whether to ask its human. Ask for `quick` on a prototype, `layout` for a tidier pass on an existing screen, `standard` (the default) for a new screen, or `thorough` before a release.
 
 ## What good looks like
 
@@ -62,7 +65,7 @@ These are the ideas Pomeranian builds on. Each one comes from a team whose produ
 
 - **The best tool for every part, briefed with the context it lacks.** A tool told "make it beautiful" falls back on its defaults. Told who the customer is, what the screen must answer, what leads and what follows, and the one sentence of the product's world, it makes something only your product could have.
 - **A world, not a theme.** One idea per product, found in the customer's life: the object in their hands, the place, the craft of their field. The idea carries the answer: the jar's level is the money left until Sunday. On a screen people work in all day, the world stays quiet: the type, the key figure, one mark.
-- **Directions from different hands, then one.** The first idea is everyone's idea, and the category's own look is ruled out before anything is drawn. Two or three tools deal a direction each, and Pomeranian keeps the one that carries the world and the answer.
+- **Never the first idea.** The first idea is everyone's idea, and the category's own look is ruled out before anything is drawn. The direction kept is the one that carries the world and the answer.
 - **Delight planned, not sprinkled.** From what the customer needs done and how they want to feel: mostly friction removed and needs anticipated, a few moments that do both, and a celebration only for something earned. Each is checked for being welcome in every situation, including a bad day.
 - **Craft in the small things.** Menus that forgive a pointer moving diagonally, inputs that accept "next fri", edits that save themselves, a key for every frequent action, the whole journey walked with real data before it ships.
 
@@ -84,54 +87,17 @@ These are the ideas Pomeranian builds on. Each one comes from a team whose produ
 
 ## How it works
 
-You see the finished front end. Behind it, on every build:
+You see the finished front end. Behind it, by default:
 
-1. **The customer card.** It infers who the customer is, their moment, the progress they want, what worries them, and the habit to beat. It asks you six questions once, each with a suggested answer you can keep with Enter, and writes the card down.
-2. **The context pack.** The customer's motivators, the job, what each screen must answer, the order of features, every state, where AI helps, how loud the world may be, the world in one sentence, the bar, and the delight plan. Two or three layouts are sketched, and the one with the fewest presses to the outcome is kept.
-3. **Directions from the best tools.** Agents in parallel brief [Impeccable](https://github.com/pbakaus/impeccable) and [Taste](https://github.com/Leonxlnx/taste-skill) from the pack, each in its own format. Each deals a direction. Pomeranian keeps one and offers you the others.
-4. **Built by the tool that does each part best.** A builder agent builds the chosen direction, keeping the pack's screens and their jobs. Controls come from a proven floor (shadcn on Base UI, themed by the world's tokens), never hand-made; React Bits for one show-stopper piece. Motion comes from [Motion skills](https://github.com/emilkowalski/skills), [Motion](https://motion.dev) and [GSAP](https://github.com/greensock/gsap-skills). Polish comes from Impeccable. Line drawings come from hairline, 3D objects from 3dicons (CC0), and product demos from stageshow. Any tool that's missing is fetched.
-5. **Measured in a browser.** It walks the whole journey at desktop and phone width, checks every state once it has settled, and counts the presses and seconds to the outcome. On a redesign, it checks that no figure or test hook was lost, and flags any missing label for a look.
-6. **Fresh judges.** Two judges who didn't build it work in parallel.
-   - One walks it as the customer, logs every moment of friction, and says ship, or not yet with at most three blockers.
-   - One runs the tools' own critics, puts the pictures beside the best products in your category, and answers the art checks pass or fail.
+1. **The customer.** Six questions, asked once, each with a suggested answer; no answer keeps the suggestion. Who it is for, what hurts, what they came to do, how value is measured.
+2. **The screens.** Each screen's jobs ranked by who comes and how often: what leads with no press, what is folded away, what is cut.
+3. **The look.** The product's world in one sentence, and a direction from the tool that fits the surface ([Impeccable](https://github.com/pbakaus/impeccable) for a product screen, [Taste](https://github.com/Leonxlnx/taste-skill) for a public page). A second direction is yours to ask for.
+4. **Built from proven parts.** Blocks and controls from the kit, measured in every state and themed by the product's tokens; motion from [Motion skills](https://github.com/emilkowalski/skills), [Motion](https://motion.dev) or [GSAP](https://github.com/greensock/gsap-skills) only where it earns its place. One tool per job, each with its reason.
+5. **Measured in a browser.** The whole journey at desktop and phone width, every state once it has settled, the presses and seconds to the outcome. On a redesign, no figure, word or test hook may be lost.
+6. **Reviewed.** The design tools' own critics read the built screens, their polish is applied, and someone who did not build it gives the verdict: ship, or not yet with at most three blockers.
+7. **Handed over.** What it decided and how to undo it, what it assumed, what it could not verify, and the calls that are yours.
 
-   Any blocking fail sends it back through the tool that made the part. Anything you catch that the judges missed becomes a check the next judge makes.
-7. **Handed over with what to watch.** You get the moment that shows a customer got value, the event to record, and a 15-minute test with three real customers.
-
-Time and tokens are part of the product. With the optional fleet, agents work in parallel. Each agent reads only what its job needs. It looks at screenshots where they decide something and waits on a slow screen once rather than for every picture. Ask for more pictures than the job needs and it tells you the cost and does the smaller set first.
-
-<details>
-<summary>Under the hood</summary>
-
-<br>
-
-| Part | What it holds |
-|------|---------------|
-| [The run](skills/pomeranian/optional/run.md) | Optional: the context pack, the stages, the budget, the fleet |
-| [Delight](skills/pomeranian/references/delight.md) | Motivators, the delight plan, micro-interactions where earned, motion values, reduced motion |
-| [Look](skills/pomeranian/references/look.md) | The bar, the world, what a direction must hold, the register, the signature, data and figure tells, the look loop, fallback recipes |
-| [Customer first](skills/pomeranian/references/customer.md) | Who it's for, the one press, trust moments, friction placed by consequence, words true at that moment |
-| [Screens](skills/pomeranian/references/screens.md) and [public pages](skills/pomeranian/references/web-pages.md) | The first screen by job, density by frequency, wayfinding, states, errors, figures, charts; landing, pricing, sign-up, first run |
-| [Defaults](skills/pomeranian/references/defaults.md) | What is decided: stack, tokens, scales, build order |
-| [Laws](skills/pomeranian/references/screens.md#17-the-laws) | Doherty, Fitts, Hick, Von Restorff, Gestalt, Tesler and Peak-End as thresholds a browser can check |
-| [Tools](skills/pomeranian/references/tools.md) | The selection rule and every tool classified by job: use when, not when, cost, how it is briefed and fetched |
-| [From a reference](skills/pomeranian/references/from-a-reference.md) | What the reference makes easy, captured and built in your brand |
-| [Reviewer briefs](skills/pomeranian/optional/reviewer-briefs.md) | The customer walk, the ship verdict, journeys, craft, hostile content |
-| [Measuring script](skills/pomeranian/optional/verify.md) | Contrast, targets, overlap, cut-off text, type off your scale, layout shift, focus, template tells (an unserved typeface, a system face on a public page, the violet gradient, too many accent hues), at every state of a journey; settled screenshots; what a redesign lost |
-| [The agents](agents/) | The conductor, plus the direction, builder and judge agents of the fleet |
-
-The script on a page that is fine until you press its button:
-
-```text
-== 1280 px ==
-PASS no measurable law broken here
-
-== 1280 px · result shown ==
-FAIL text contrast under WCAG AA (1)
-       - p#result "This result is too faint to read" is 1.67:1, needs 4.5:1
-```
-
-</details>
+Teams that want more can add the optional run (`skills/pomeranian/optional/run.md`): directions from several tools in parallel, a builder fleet and two judges.
 
 ## Why not just ask the agent
 

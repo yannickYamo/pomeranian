@@ -4,7 +4,7 @@
 
 1. Start from the job and the surface (the brief's Job, Screens, Register).
 2. The floor is the project's own components; else the kit: shadcn on Base UI
-   (`npx shadcn@latest init`) plus the proven blocks and micro-interactions listed in
+   (`npx shadcn@4.23.0 init`) plus the proven blocks and micro-interactions listed in
    `kit/README.md` when it is present, all themed through `assets/tokens.css`. For an app
    screen, start from a proven block whose job matches before composing from controls.
    Plain HTML takes native elements on the same tokens.

@@ -57,17 +57,18 @@ one or two questions (`effects-and-trends.md`, the expressive register).
 Other images: the real subject, credited; archive images with their licence; the
 product's own interface (`stageshow`). Never stock people, blobs or emoji as icons.
 
-## 3. Three directions, then one
+## 3. One direction, never the first idea
 
-The first idea is the category default. Get two or three directions from different
-tools, each given the same brief; only when no tool can run, from three different recipes
-(section 11). Each direction states
+The first idea is the category default. By default take one direction from the tool that
+fits the surface (`tools.md`), given the full brief; a second, from another tool given the
+same brief, only when the owner asks or the effort is `thorough`. When no tool can run,
+draw from the recipes (section 11). Each direction states
 the world sentence and device; the type pair with hero and text sizes; ground, ink,
 accent and one supporting colour in OKLCH; the hero on a phone and a desktop; the image
 mode; the signature motion; and the one risk to readability or speed, with how it is held.
 
-Keep the one that is most this product's own **and** keeps the answer first. Write why in
-the brief; list the others in the hand-over. When the owner asked to explore, build the
+With two, keep the one that is most this product's own **and** keeps the answer first;
+write why in the brief and list the other in the hand-over. When the owner asked to explore, build the
 hero of each on one address with a switch, the URL keeping the choice. This takes minutes and is
 never the step a budget saves.
 

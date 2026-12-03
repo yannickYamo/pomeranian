@@ -1,8 +1,7 @@
 # Customer first
 
 A page is for a person in a moment. Before shape or look, know who arrives, from where,
-wanting what, and what could stop them. A name in brackets is who said it, in a public
-talk or interview.
+wanting what, and what could stop them.
 
 ## 1. Six questions, asked once
 

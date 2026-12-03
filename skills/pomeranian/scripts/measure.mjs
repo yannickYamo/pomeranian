@@ -3,7 +3,8 @@
 //
 //   node measure.mjs <url> [--widths 1280,390] [--steps <file.mjs>] [--scale 13,15,20,28]
 //                          [--decision] [--press "<css selector>"] [--json] [--max 6] [--wait 800]
-//                          [--ready "<css selector>"] [--timeout 30] [--shots <dir>]
+//                          [--ready "<css selector>"] [--timeout 30] [--shots <dir>] [--dark] [--page]
+//                          [--sample <hosts|none>]
 //                          [--inventory <file.json>] [--compare <before.json>] [--har <file.har>]
 //
 // FAIL  a measurable law is broken (exit code 1).
@@ -83,6 +84,14 @@ const USAGE =
   "See optional/verify.md for what it checks and how to write a steps file.";
 
 // The flags as written: `--name value`, `--name=value` or a switch; the first bare word is the url.
+/** A whole number flag, or its default; anything else stops the run with the flag named. */
+function count(value, fallback, name) {
+  if (value === undefined) return fallback;
+  const n = Number(value);
+  if (!Number.isInteger(n) || n < 0) throw new Error(`${name} takes a whole number, not "${value}"`);
+  return n;
+}
+
 function readFlags(argv) {
   const flags = {};
   let url;
@@ -130,8 +139,8 @@ function parseArgs(argv) {
     page: Boolean(flags.page),
     help: Boolean(flags.help),
     json: Boolean(flags.json),
-    maxShown: Number(flags.max ?? 6),
-    settle: Number(flags.wait ?? 800),
+    maxShown: count(flags.max, 6, "--max"),
+    settle: count(flags.wait, 800, "--wait"),
     ready: flags.ready ?? null,
     timeoutMs: timeout * 1000,
     shots: flags.shots ?? null,

@@ -5,15 +5,15 @@ they have. `screens.md` is for the tool itself. The look comes from the
 project's brand, else from `look.md`; this file is what the page must say and
 do, whatever it looks like.
 
-A name in brackets is who said it, in a public talk, post or interview; the figures are theirs, from their product, and are a reason to
-try the rule, never a promise of the same lift.
+A company in brackets is where a figure comes from; it is a reason to try the rule,
+never a promise of the same lift.
 
 ## 1. The first screen
 - The headline answers three things: what it is, who it is for, to what end. Those and
   one call to action sit above the fold.
 - The clearest clue to what the product is sits above the fold too: the product itself,
   a real screenshot, a short demo. Never a stock photo, never an invented dashboard.
- 
+
 - No label, pill or kicker above the headline. Say it in the sentence or delete it.
 - The hero is not exactly one viewport tall, and never says "scroll down". Let a strip
   of the next section show at the bottom of the first screen.
@@ -77,7 +77,7 @@ sections 8 and 5. On top of those:
 - Registration last; single sign-on offered.
 - Tap, not type. Edit a filled example, not a blank form.
 - The unfamiliar step is never step one: put it inside a task the user already knows.
- 
+
 - No intro carousel, no pulsing hotspots, no "What's new" modal. Teach in place, with
   the product's own content, when the feature is reached.
 - In the first thirty seconds the user reads nothing.
@@ -141,7 +141,7 @@ purpose, never by accident:
 - Line length: 45 to 75 characters for reading prose. Dense product text read in
   scanning, such as mail, can run wider (Superhuman fixes its own measure). Set it on
   purpose.
-- Smoothness is a reason to hold a launch. (Stripe held its site for four animations that were not smooth)
+- Smoothness is a reason to hold a launch. (Stripe held its site for four animations that were not smooth.)
 
 ## 7. What reads as generated
 The tells and their fixes are in `look.md` section 9.
