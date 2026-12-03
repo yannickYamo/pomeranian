@@ -51,8 +51,9 @@ one or two questions (`effects-and-trends.md`, the expressive register).
    sign it? If not, take shapes away.
 3. The value moves it: the fill's height, the arc's length, the lights that are on,
    computed from the figure, never a picture of a typical value.
-4. When a drawing will not get there: a vector tool, then a licensed object set, then the
-   figure itself set huge in the world's face. Never a weak drawing.
+4. When a drawing will not get there: a proven scene or tool from `visuals.md`, then a
+   licensed object set, then the figure itself set huge in the world's face. Never a weak
+   drawing.
 
 Other images: the real subject, credited; archive images with their licence; the
 product's own interface (`stageshow`). Never stock people, blobs or emoji as icons.

@@ -34,7 +34,8 @@ the final say. Pomeranian brings the questions, suggested answers and the practi
    screen, jobs ranked, what leads, what is folded and what is cut.
 4. **The look.** `references/look.md`: the bar, the world in one sentence, the register.
    From a link, screenshot or named style: `references/from-a-reference.md`. A named
-   effect or trend: `references/effects-and-trends.md`.
+   effect or trend: `references/effects-and-trends.md`. An illustration, scene or picture:
+   `references/visuals.md`.
 5. **The tools.** `references/tools.md`: the floor first, then one tool per job only where
    the floor falls short, each with its reason in the brief.
 6. **Delight.** `references/delight.md`: micro-interactions only where they are earned,

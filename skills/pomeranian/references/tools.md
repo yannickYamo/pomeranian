@@ -67,7 +67,10 @@ Each pick is a Tools line entry, keyed by the part names in
 | scroll-craft **(yes)** | A whole page where scroll is the timeline: video scrubbed, pinned acts, a layered hero, a page grammar checked against earlier builds | A public page whose brief is the scroll experience itself | A product screen; one scroll scene (GSAP); 2.5D effects in a normal page (`epic-design`) | Plugin (MIT), Chrome, ffmpeg; its image and video generation is a paid third-party service that receives your images, off unless the owner says yes | Real brand photos and footage, or that yes |
 | React Three Fiber with drei | Real 3D, compressed by glTF-Transform | A page built around one object | Decoration | npm, heavy | A model or a primitive |
 | blender-web-3d-skill **(yes)** | Headless Blender to GLB to Three.js | The object must be modelled | A primitive will do | Blender, third-party | The object |
-| **Imagery** (`imagery`, `demo`) | | | | | |
+| **Imagery** (`imagery`, `demo`; `visuals.md` picks the family first) | | | | | |
+| The kit's scenes | Isometric line scene, exploded layer stack, soft 3D diorama | A process, a product among its tools, a warm consumer story | One figure answers the job | In `kit/`; the diorama adds three.js | Tokens, still frame |
+| 3dicons | CC0 rendered 3D objects | One object, no time to model | A scene with its own light | Download, CC0 | Credit optional |
+| `dimensional-drawing` | Anatomy or spec sheet of a component | How a component is built | Marketing hero | Skill | The component |
 | One icon set (Lucide, Phosphor, Tabler) | Icons in the text colour | One set per project | The project has one | npm | |
 | hairline | Interactive isometric line figures | A drawn device in line | Photographs fit better | `npm i -E @lucasmarkes/hairline@0.5.1` | The figure |
 | `stageshow` | The product's own UI as the hero; cursor demos | The product is the picture | A screenshot is enough | Skill | The built screens |
