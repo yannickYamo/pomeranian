@@ -21,7 +21,8 @@ export function useTravel(scope: RefObject<HTMLElement | null>, enabled: boolean
       const gap = Number(dot.dataset.travelDot); // the connector's height, written on the dot
       const trip = animate(
         dot,
-        { y: [0, gap * 0.12, gap * 0.88, gap], opacity: [0, 1, 1, 0] },
+        // The whole transform, not `y`: Motion hands it to the compositor, so the loop costs the page nothing.
+        { transform: [0, 0.12, 0.88, 1].map((at) => `translateY(${at * gap}px)`), opacity: [0, 1, 1, 0] },
         { duration: TRIP, ease: "linear", times: [0, 0.12, 0.88, 1], repeat: Infinity },
       );
       // Spread the phases with an irregular step, so the points never march in rows.

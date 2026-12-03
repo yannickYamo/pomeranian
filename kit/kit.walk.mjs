@@ -517,7 +517,7 @@ async function scenes(api) {
 
 // The positions of the travelling points, to tell whether they move.
 const dotPlaces = (page) =>
-  page.evaluate(() => [...document.querySelectorAll("#layer-stack-block [data-travel-dot]")].map((dot) => dot.style.transform).join("|"));
+  page.evaluate(() => [...document.querySelectorAll("#layer-stack-block [data-travel-dot]")].map((dot) => getComputedStyle(dot).transform).join("|"));
 
 async function layerStack(api) {
   const { page, check, assert } = api;
