@@ -18,15 +18,16 @@
 //   reset    async (page) => {}, run before each entry; by default the field is cleared
 //   error    what a refusal message is; by default [role=alert]
 //   expect   readings by entry, replacing a default below or adding an entry:
-//            { "12.345": [12345], "0,5": [0.5] }; EMPTY means nothing saved
-//   keypad   (key) => the selector of that key, for an on-screen keypad: "12..34" is
-//            pressed on it too
+//            { "12.345": [12345], "0,5": [0.5] }; "empty" means nothing saved
 
-export const REFUSED = "refused";
-export const EMPTY = "empty";
+import { inPage } from "../measure/probes/helpers.mjs";
+import { clearField, submitField } from "./field.mjs";
+
+const REFUSED = "refused";
+const EMPTY = "empty";
 
 // Every reading a person could have meant. A refusal is always allowed besides.
-export const AMOUNTS = [
+const AMOUNTS = [
   ["1,250.50", [1250.5]],
   ["1.250,50", [1250.5]],
   ["7,40", [7.4]],
@@ -40,10 +41,19 @@ export const AMOUNTS = [
   ["   ", [EMPTY]],
 ];
 
-export default async function amountFuzz(
-  { page, check, assert },
-  { field, read, submit, reset, error = "[role=alert]", expect = {}, keypad },
-) {
+const same = (a, b) => a === b || (typeof a === "number" && typeof b === "number" && Math.abs(a - b) < 1e-9);
+
+// Whether the page refused the entry, and with which messages. Runs inside the page with
+// the shared helper set `h`.
+function refusal(h, { field, error }) {
+  const el = document.querySelector(field);
+  const shown = (node) => node.getClientRects().length && h.shown(node);
+  const messages = [...new Set([...document.querySelectorAll(error)].filter(shown).map((node) => node.textContent.trim()))].filter(Boolean);
+  const native = Boolean(el?.validity && !el.validity.valid);
+  return { refused: el?.getAttribute("aria-invalid") === "true" || native || messages.length > 0, native, messages };
+}
+
+export default async function amountFuzz({ page, check, assert }, { field, read, submit, reset, error = "[role=alert]", expect = {} }) {
   const input = page.locator(field).first();
   const readValue =
     read ??
@@ -52,32 +62,14 @@ export default async function amountFuzz(
       const value = (await input.inputValue()).trim();
       return value === "" ? null : Number(value);
     });
-  const send = async () => {
-    if (typeof submit === "function") await submit(page);
-    else if (submit) await page.click(submit);
-    else await input.press("Tab");
-  };
   const reading = async () => {
     const value = await readValue(page);
     return value === null || value === "" ? EMPTY : Number(value);
   };
-  const same = (a, b) => a === b || (typeof a === "number" && typeof b === "number" && Math.abs(a - b) < 1e-9);
   // One assertion name per entry, whatever the outcome, so the steps history stays stable.
   const judge = async (allowed, name, before) => {
     await check(name);
-    const state = await page.evaluate(
-      ({ field, error }) => {
-        const el = document.querySelector(field);
-        const shown = (node) =>
-          node.getClientRects().length && node.checkVisibility?.({ checkOpacity: true, checkVisibilityCSS: true }) !== false;
-        const messages = [...new Set([...document.querySelectorAll(error)].filter(shown).map((node) => node.textContent.trim()))].filter(
-          Boolean,
-        );
-        const native = Boolean(el?.validity && !el.validity.valid);
-        return { refused: el?.getAttribute("aria-invalid") === "true" || native || messages.length > 0, native, messages };
-      },
-      { field, error },
-    );
+    const state = await inPage(page, refusal, { field, error });
     if (state.refused) {
       // The browser's own message counts as the one message of a field it found invalid.
       const count = state.messages.length || (state.native ? 1 : 0);
@@ -88,26 +80,17 @@ export default async function amountFuzz(
     // Unchanged from before the entry, the page saved nothing, or saved the same number again.
     const kept = after !== EMPTY && same(after, before);
     const ok = [REFUSED, ...allowed].some((want) => same(want, after) || (kept && want === EMPTY));
-    const read = kept ? `kept ${after} from before the entry` : `read as ${after}`;
-    assert(`${name} reads as meant`, ok, `${read}; expected ${[REFUSED, ...allowed].join(" or ")}`);
-  };
-  const enter = async (name, allowed, type) => {
-    if (reset) await reset(page);
-    else await input.fill("");
-    const before = await reading();
-    await type();
-    await send();
-    await judge(allowed, name, before);
+    const said = kept ? `kept ${after} from before the entry` : `read as ${after}`;
+    assert(`${name} reads as meant`, ok, `${said}; expected ${[REFUSED, ...allowed].join(" or ")}`);
   };
 
   const defaults = new Map(AMOUNTS);
   const entries = [...AMOUNTS.map(([entry]) => entry), ...Object.keys(expect).filter((entry) => !defaults.has(entry))];
   for (const entry of entries) {
-    await enter(`amount "${entry}"`, expect[entry] ?? defaults.get(entry), () => entry && input.pressSequentially(entry));
-  }
-  if (keypad) {
-    await enter('keypad "12..34"', expect["12..34"] ?? defaults.get("12..34"), async () => {
-      for (const key of "12..34") await page.click(keypad(key));
-    });
+    await clearField(page, input, reset);
+    const before = await reading();
+    if (entry) await input.pressSequentially(entry);
+    await submitField(page, input, submit);
+    await judge(expect[entry] ?? defaults.get(entry), `amount "${entry}"`, before);
   }
 }

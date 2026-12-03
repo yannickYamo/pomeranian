@@ -13,7 +13,9 @@
 //   reset    async (page) => {}, run before each name; by default the field is cleared
 //   read     async (page) => the text where the name is shown; it must hold the name whole
 
-export const NAMES = {
+import { clearField, submitField } from "./field.mjs";
+
+const NAMES = {
   "unbroken 40": "Wolfeschlegelsteinhausenbergerdorffvoral",
   emoji: "Zoë 👩🏽‍🚀✨",
   "right to left": "مريم الحسيني",
@@ -23,12 +25,9 @@ export const NAMES = {
 export default async function worstCase({ page, check, assert, width }, { field, submit, reset, read }) {
   const input = page.locator(field).first();
   for (const [kind, value] of Object.entries(NAMES)) {
-    if (reset) await reset(page);
-    else await input.fill("");
+    await clearField(page, input, reset);
     await input.fill(value);
-    if (typeof submit === "function") await submit(page);
-    else if (submit) await page.click(submit);
-    else await input.press("Tab");
+    await submitField(page, input, submit);
     await check(`name ${kind}`);
     if (read) {
       const shown = String((await read(page)) ?? "");
