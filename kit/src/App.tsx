@@ -46,6 +46,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import { AgentRunPart, MetricsPart, SettingsPart } from "./demos/blocks";
 import { AssistantPart, ToolApprovalPart } from "./demos/ai";
 import { HoldPart, NumberTickerPart, SegmentedPart, StatusBadgePart, SubmitPart, UndoPart } from "./demos/micro";
+import { IsoLinePart } from "./demos/scenes";
 import { Part } from "./part";
 
 
@@ -468,6 +469,8 @@ export default function App() {
         <AgentRunPart />
         <MetricsPart />
         <SettingsPart />
+        <h2 className="pt-4 text-lg font-medium">Scenes</h2>
+        <IsoLinePart />
       </main>
       <Toaster />
     </TooltipProvider>

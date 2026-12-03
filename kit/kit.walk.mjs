@@ -15,6 +15,7 @@ export default async function steps(api) {
   await microInteractions(api);
   await assistant(api);
   await blocks(api);
+  await scenes(api);
 }
 
 // ---- Floor parts ----
@@ -466,4 +467,49 @@ async function settingsBlock(api) {
   await check("settings: saved after a retry");
   await page.click("#settings-long");
   await check("settings: long content");
+}
+
+// ---- Scenes ----
+async function scenes(api) {
+  const { page, check, assert } = api;
+  const scene = page.locator("#iso-scene");
+  const current = () => scene.locator("li[aria-current=step]").innerText();
+  const flowing = async () => (await scene.getAttribute("data-flowing")) === "true";
+
+  // Default: named for what it shows, the first stage active, its route flowing.
+  await scene.scrollIntoViewIfNeeded();
+  await landed(page);
+  await check("iso scene: default");
+  const named = (await scene.locator("svg[role=img]").getAttribute("aria-label")) ?? "";
+  assert("iso scene: the drawing says what the process shows", named.includes("Draft, then Check, then Ship"), named);
+
+  // Each stage made active by the segmented control: the highlight and the flow follow it.
+  for (const name of ["Check", "Ship", "Draft"]) {
+    await page.locator("#scene-step").getByRole("radio", { name, exact: true }).click();
+    await landed(page);
+    await check(`iso scene: ${name} active`);
+    assert(`iso scene: ${name} reads as the current step`, (await current()).includes(name));
+  }
+
+  // The loop has a pause; paused, nothing flows.
+  await scene.getByRole("button", { name: "Pause the flow" }).click();
+  assert("iso scene: pause stops the flow", !(await flowing()));
+  await check("iso scene: paused");
+  await scene.getByRole("button", { name: "Play the flow" }).click();
+  assert("iso scene: play starts it again", await flowing());
+
+  // Reduced motion: still, final state, no loop and so no pause control.
+  await page.click("#scene-still");
+  await landed(page);
+  assert("iso scene: still under reduced motion", !(await flowing()) && (await scene.getByRole("button").count()) === 0);
+  await check("iso scene: reduced motion");
+
+  // A long label, then two and five stages.
+  for (const [id, count] of [["long", 3], ["two", 2], ["five", 5]]) {
+    await page.click(`#scene-${id}`);
+    await landed(page);
+    assert(`iso scene: ${id} shows ${count} stage names`, (await scene.locator("li").count()) === count);
+    await check(`iso scene: ${id}`);
+  }
+  await page.click("#scene-default");
 }
