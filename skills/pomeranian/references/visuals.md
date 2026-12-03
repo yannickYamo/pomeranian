@@ -22,7 +22,8 @@ screenshot or a figure, not an illustration.
 | One object that answers the pointer | Interactive line figure | hairline (`hairline-create`) | Quiet or loud |
 | The product itself is the picture | The product's own UI as the hero, cursor demos | `stageshow` | Either |
 | A ground or a picture with texture | Dither, halftone, grain, mesh | Paper Shaders | Loud; static when quiet |
-| One real 3D object | A model in the page | React Three Fiber; 3dicons (CC0); `blender-web-3d-skill` **(yes)** | Loud |
+| One real 3D object | A model in the page | React Three Fiber; 3dicons (CC0); from a photo, Stable Fast 3D **(yes)**; `blender-web-3d-skill` **(yes)** | Loud |
+| A real place or product, captured | A gaussian splat in the page | Spark, with a poster still | Loud |
 | A story told by scrolling | Pinned scenes, scrubbed video | GSAP; `epic-design`; scroll-craft **(yes)** | Loud |
 | How a component is built | Anatomy or spec sheet | `dimensional-drawing` | Either |
 | A figure is the answer | The chart or the number itself, set large | `dataviz`, NumberFlow | Either |
@@ -49,7 +50,26 @@ screen used all day, a visual appears only when the brief asks for one.
 - **Phone first:** at 390 px it re-lays out, by stacking, zooming or cutting objects, and
   never scrolls sideways.
 
-## 4. From a reference
+## 4. Detail comes from the product, not from decoration
+
+A scene block is the structure; the detail that makes it this product's is fed in, never
+invented. Before calling it done, fill each layer from the brief, `PRODUCT.md` and the
+copy file:
+- **Names and figures:** each step, layer or station carries the product's real word and
+  one real figure ("3 drafts", "12 checks passed"), not "Step 1".
+- **Real interface inside:** a plane or screen shows the product's own screen, built from
+  the kit, with its real rows and labels, never grey bars.
+- **Secondary objects:** two or three small things from the customer's world (a document,
+  a tag, a cursor, a receipt) at the scale of the main objects, in the same system.
+- **Surface:** one texture the world calls for (grid, grain, tiles, dither), quiet.
+- **State:** the accent sits on what is happening now, and moves when it changes.
+- **Small type:** a few true micro-labels (a count, a time, a status) that a customer would
+  read, never lorem or filler.
+
+When the brief has none of these, ask the caller for the product's steps, names and one
+screen, or list the gap as an open decision; a scene built on placeholders is not done.
+
+## 5. From a reference
 
 Take the technique, never the subject, characters or brand (`from-a-reference.md`).
 Name the technique in words before building: "isometric slabs, dark faces, light edges,
@@ -57,7 +77,7 @@ one lit block, dashed connectors". Then pick its family in section 2. A referenc
 modelled characters or hand-made scenes needs a modelled asset or a designer: say so as an
 open decision, build the nearest family, and never ship a weak imitation.
 
-## 5. Check before it ships
+## 6. Check before it ships
 
 1. Screenshot it alone at 1280 and 390, light and dark, and set it beside the reference or
    the bar's products.

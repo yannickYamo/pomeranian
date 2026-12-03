@@ -41,9 +41,24 @@ export async function settle(page, options, lingering) {
   for (;;) {
     const busy = await inPage(page, busyProbe);
     const fresh = busy.sure.filter((sign) => !lingering.has(sign));
-    if (!fresh.length || Date.now() - started >= options.timeoutMs) return { busy, fresh, waited: Date.now() - started };
+    if (!fresh.length || Date.now() - started >= options.timeoutMs) {
+      await finiteAnimationsDone(page);
+      return { busy, fresh, waited: Date.now() - started };
+    }
     await page.waitForTimeout(250);
   }
+}
+
+/** Waits, up to 1.5 s, for entrances and exits to end, so a fade is never judged half-way.
+ * Animations that loop forever are a scene's signature and are not waited on. */
+async function finiteAnimationsDone(page, capMs = 1500) {
+  const running = () =>
+    document.getAnimations().filter((a) => {
+      const end = a.effect?.getComputedTiming().endTime;
+      return a.playState === "running" && Number.isFinite(end);
+    }).length;
+  const until = Date.now() + capMs;
+  while (Date.now() < until && (await page.evaluate(running).catch(() => 0))) await page.waitForTimeout(100);
 }
 
 // What the loading signs say about a state: declared loading, still loading after the

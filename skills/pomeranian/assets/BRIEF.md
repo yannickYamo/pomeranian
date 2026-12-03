@@ -17,6 +17,7 @@ from the project's evidence; no answer keeps the suggestion.
 - **World:** <This product is [a world], and its answer is drawn as [the device] (`references/look.md`)>
 - **Direction:** <the one taken, with type pair, palette, hero and motion signature; the others not taken, one line each>
 - **The bar:** <two or three products in this category, to put the pictures beside>
+- **Visuals:** <per visual: its one sentence, the family (`references/visuals.md`), and the real steps, names, figures and screen it carries; else "none">
 - **Copy:** <the file of words from the project's writing tool, if any: final wording, placed and never rewritten; a length that does not fit is an open decision. Else "written here, in the customer's words">
 - **Tools:** <per part, the floor or one tool, each with its reason (`references/tools.md`)>
 - **Widths:** <the defaults in `references/screens.md` section 15, unless stated>

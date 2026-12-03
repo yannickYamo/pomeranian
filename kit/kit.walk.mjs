@@ -520,6 +520,17 @@ async function scenes(api) {
 const dotPlaces = (page) =>
   page.evaluate(() => [...document.querySelectorAll("#layer-stack-block [data-travel-dot]")].map((dot) => getComputedStyle(dot).transform).join("|"));
 
+// Off screen the points pause once the observer has said so: up to 2 s on a slow machine,
+// then they must hold for 300 ms.
+async function heldStill(page) {
+  for (const until = Date.now() + 2000; Date.now() < until; ) {
+    const at = await dotPlaces(page);
+    await page.waitForTimeout(300);
+    if (at === (await dotPlaces(page))) return true;
+  }
+  return false;
+}
+
 async function layerStack(api) {
   const { page, check, assert } = api;
   const block = page.locator("#layer-stack-block");
@@ -539,10 +550,7 @@ async function layerStack(api) {
 
   // Off screen, the points stop; paused, they stop where they are.
   await page.evaluate(() => window.scrollTo(0, 0));
-  await page.waitForTimeout(200);
-  const away = await dotPlaces(page);
-  await page.waitForTimeout(300);
-  assert("layer stack: off screen, the points are paused", away === (await dotPlaces(page)));
+  assert("layer stack: off screen, the points are paused", await heldStill(page));
   await block.scrollIntoViewIfNeeded();
   await page.waitForTimeout(200);
   await pause.click();

@@ -92,9 +92,10 @@ export function useSettingsForm({ initial, failNextSave, fieldId, bar, barMessag
         setFailed(true);
         return;
       }
+      // Focus moves before Save and Discard leave, so it never rests on the page between.
+      if (focusInBar()) barMessage.current?.focus();
       setSaved(next);
       setJustSaved(true);
-      if (focusInBar()) requestAnimationFrame(() => barMessage.current?.focus());
       setAnnounce(`${countChanges(next, saved)} changes saved.`);
     }, 900);
   };
