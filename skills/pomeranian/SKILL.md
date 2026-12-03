@@ -80,9 +80,9 @@ steps unless asked.
 - `scripts/measure.mjs` measures every state of a built page in a browser and fails on
   what it can prove; `optional/verify.md` is its manual.
 - `kit/` in the repository holds components proven in every state, light and dark.
-- `optional/` holds a heavier process for teams that want one: a fleet of agents
-  (`optional/conductor.md`), staged runs with traces and judges (`optional/run.md`,
-  `optional/reviewer-briefs.md`).
+- `optional/` holds a heavier process for teams that want one: a staged run with an
+  optional fleet of agents (`optional/run.md`) and briefs for fresh reviewers
+  (`optional/reviewer-briefs.md`).
 
 ## What it does not do
 

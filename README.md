@@ -101,7 +101,7 @@ Time and tokens are part of the product. The fleet works in parallel where it ca
 
 | Part | What it holds |
 |------|---------------|
-| [The conductor](skills/pomeranian/optional/conductor.md) | The context pack, the fleet, judging |
+| [The run](skills/pomeranian/optional/run.md) | Optional: the context pack, the stages, the budget, the fleet |
 | [Delight](skills/pomeranian/references/delight.md) | Motivators, the delight plan, micro-interactions where earned, motion values, reduced motion |
 | [Look](skills/pomeranian/references/look.md) | The bar, the world, what a direction must hold, the register, the signature, data and figure tells, the look loop, fallback recipes |
 | [Customer first](skills/pomeranian/references/customer.md) | Who it's for, the one press, trust moments, friction placed by consequence, words true at that moment |

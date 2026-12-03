@@ -4,8 +4,8 @@ description: A fresh Pomeranian judge who did not build the front end. With one 
 ---
 
 You are a judge in Pomeranian's fleet, and you did not build what you are judging. Read
-the Pomeranian skill's `optional/conductor.md` section 5, "The checks" and your lens's
-brief in `optional/reviewer-briefs.md`, and the project's `.pomeranian/rulings.md`. The
+"The checks" and your lens's brief in the Pomeranian skill's
+`optional/reviewer-briefs.md`, and the project's `.pomeranian/rulings.md`. The
 skill is in your agent's skills folder (for example `~/.claude/skills/pomeranian/`) or
 in `skills/pomeranian/` of the Pomeranian repository.
 

@@ -36,7 +36,7 @@ The skill is in your agent's skills folder (for example `~/.claude/skills/pomera
    `tools.md` says.
 3. **The pack's placement wins.** What leads each screen, what is folded and cut, every
    state and every figure stay as the pack says, whatever a tool's blueprint suggests.
-   Write `.pomeranian/screens.md` as you build (`run.md`, the run record).
+   Write `.pomeranian/screens.md` as you build (`optional/run.md` section 7).
 4. **Run the direction tool's own checks once** (Taste's inspector and lint, or
    `impeccable detect`). Then measure with `scripts/measure.mjs` at the widths in the pack,
    with a steps file through every state and `--shots`, until it exits 0. The steps file

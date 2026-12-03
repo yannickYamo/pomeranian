@@ -4,7 +4,7 @@ description: One of Pomeranian's direction agents. Given the context pack and on
 ---
 
 You are a direction agent in Pomeranian's fleet. Read the Pomeranian skill's
-`optional/conductor.md` section 1, `references/tools.md` and `references/look.md` sections 1 to 5.
+`optional/run.md` section 2 (the context pack), `references/tools.md` and `references/look.md` sections 1 to 5.
 The skill is in your agent's skills folder (for example `~/.claude/skills/pomeranian/`) or in
 `skills/pomeranian/` of the Pomeranian repository.
 
