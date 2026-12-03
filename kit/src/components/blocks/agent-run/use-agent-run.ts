@@ -47,12 +47,19 @@ export function useAgentRun(initialPhase: RunPhase, failTests: boolean) {
   // Whenever the agent stops working, its steps fold into one line, so what it stopped for
   // (the change to approve, the failure, the result) leads. They are one press away.
   const [lastPhase, setLastPhase] = useState(phase);
+  // A fold the person did not press for leaves in the same frame as what replaces it: the steps'
+  // region is drawn afresh, with no exit to wait on, or the result would appear below the steps
+  // for a frame and then jump up (a layout shift).
+  const [foldKey, setFoldKey] = useState(0);
   if (phase !== lastPhase) {
     setLastPhase(phase);
     // An exiting region keeps the props of its last render, so the press is forgotten on every
     // phase change, before any fold the person did not ask for.
     setPressedFold(false);
-    if (!active) setFolded(true);
+    if (!active) {
+      setFolded(true);
+      setFoldKey((key) => key + 1);
+    }
   }
 
   useEffect(() => {
@@ -102,6 +109,7 @@ export function useAgentRun(initialPhase: RunPhase, failTests: boolean) {
     openId,
     toggleStep: (id: string) => setOpenId(openId === id ? null : id),
     folded,
+    foldKey,
     pressedFold,
     toggleFold: () => {
       setPressedFold(true);

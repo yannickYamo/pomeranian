@@ -59,7 +59,7 @@ export function AgentRun({ initialPhase = "working", task = TASK, failTests = in
         {phase === "empty" ? <EmptyRun onStart={run.start} /> : null}
         {!active && phase !== "empty" ? <FoldToggle failed={phase === "failed"} folded={run.folded} stepsId={stepsId} label={ran} onToggle={run.toggleFold} /> : null}
         {phase !== "empty" ? (
-          <Reveal open={showSteps} id={stepsId} animate={run.pressedFold}>
+          <Reveal key={run.foldKey} open={showSteps} id={stepsId} animate={run.pressedFold}>
             <StepList steps={visible} runKey={run.runKey} liveIndex={active ? done : null} failedId={failedId} openId={run.openId} onToggle={run.toggleStep} />
           </Reveal>
         ) : null}
