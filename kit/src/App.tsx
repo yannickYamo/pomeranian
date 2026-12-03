@@ -373,52 +373,60 @@ function ListPart() {
         ))}
       </div>
       <div ref={results} tabIndex={-1} aria-live="polite" aria-busy={state === "loading"} className="outline-none">
-        {state === "loading" && (
-          <div className="flex flex-col gap-3" aria-label="Loading items">
-            {[0, 1, 2].map((n) => (
-              <div key={n} className="flex items-center justify-between gap-4">
-                <Skeleton className="h-4 w-2/5" />
-                <Skeleton className="h-4 w-20" />
-              </div>
-            ))}
-          </div>
-        )}
-        {state === "empty" && (
-          <div className="flex flex-col items-start gap-2 py-4">
-            <p className="text-sm font-medium">Nothing here yet</p>
-            <p className="text-sm text-muted-foreground">Items you create show up in this list.</p>
-          </div>
-        )}
-        {state === "error" && (
-          <div role="alert" className="flex flex-col items-start gap-3 py-4">
-            <p className="text-sm">The list could not be loaded. Check the connection and try again.</p>
-            <Button id="list-retry" variant="outline" onClick={reload}>
-              Try again
-            </Button>
-          </div>
-        )}
-        {(state === "loaded" || state === "long") && (
-          <Table className="table-fixed">
-            <TableHeader>
-              <TableRow>
-                <TableHead>Name</TableHead>
-                <TableHead className="w-2/5">Updated</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {(state === "long" ? longRows : rows).map((row) => (
-                <TableRow key={row.name}>
-                  <TableCell className="whitespace-normal [overflow-wrap:anywhere]">{row.name}</TableCell>
-                  <TableCell className="whitespace-normal [overflow-wrap:anywhere] text-muted-foreground">
-                    {row.updated}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        )}
+        <ListResults state={state} onRetry={reload} />
       </div>
     </Part>
+  );
+}
+
+function ListResults({ state, onRetry }: { state: ListState; onRetry: () => void }) {
+  return (
+    <>
+      {state === "loading" && (
+        <div className="flex flex-col gap-3" aria-label="Loading items">
+          {[0, 1, 2].map((n) => (
+            <div key={n} className="flex items-center justify-between gap-4">
+              <Skeleton className="h-4 w-2/5" />
+              <Skeleton className="h-4 w-20" />
+            </div>
+          ))}
+        </div>
+      )}
+      {state === "empty" && (
+        <div className="flex flex-col items-start gap-2 py-4">
+          <p className="text-sm font-medium">Nothing here yet</p>
+          <p className="text-sm text-muted-foreground">Items you create show up in this list.</p>
+        </div>
+      )}
+      {state === "error" && (
+        <div role="alert" className="flex flex-col items-start gap-3 py-4">
+          <p className="text-sm">The list could not be loaded. Check the connection and try again.</p>
+          <Button id="list-retry" variant="outline" onClick={onRetry}>
+            Try again
+          </Button>
+        </div>
+      )}
+      {(state === "loaded" || state === "long") && (
+        <Table className="table-fixed">
+          <TableHeader>
+            <TableRow>
+              <TableHead>Name</TableHead>
+              <TableHead className="w-2/5">Updated</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {(state === "long" ? longRows : rows).map((row) => (
+              <TableRow key={row.name}>
+                <TableCell className="whitespace-normal [overflow-wrap:anywhere]">{row.name}</TableCell>
+                <TableCell className="whitespace-normal [overflow-wrap:anywhere] text-muted-foreground">
+                  {row.updated}
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      )}
+    </>
   );
 }
 

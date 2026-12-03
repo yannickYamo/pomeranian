@@ -33,29 +33,12 @@ export type SubmitButtonProps = Omit<ComponentPropsWithoutRef<"button">, "childr
   resetAfter?: number;
 };
 
-/**
- * A button for an action that takes time. The spinner, the check and the retry label all
- * appear inside it, and it keeps the width of its longest state, so nothing beside it moves.
- */
-export function SubmitButton({
-  children,
-  onSubmit,
-  status,
-  defaultStatus = "idle",
-  onStatusChange,
-  pendingLabel,
-  successLabel = "Saved",
-  failureLabel = "Try again",
-  failureMessage = "That did not work. Try again.",
-  resetAfter = 2000,
-  className,
-  type = "button",
-  onClick,
-  ...buttonProps
-}: SubmitButtonProps) {
+type StatusOptions = Pick<SubmitButtonProps, "onSubmit" | "status" | "defaultStatus" | "onStatusChange" | "resetAfter">;
+
+/** The cycle: pending while the promise runs, then success (back to idle after `resetAfter`) or failure. */
+function useSubmitStatus({ onSubmit, status, defaultStatus = "idle", onStatusChange, resetAfter = 2000 }: StatusOptions) {
   const [ownStatus, setOwnStatus] = useState<SubmitStatus>(defaultStatus);
   const current = status ?? ownStatus;
-  const reduceMotion = useReducedMotion();
   const running = useRef(false);
   const mounted = useRef(true);
   const timer = useRef<number | null>(null);
@@ -90,6 +73,53 @@ export function SubmitButton({
     }
   };
 
+  return { current, submit };
+}
+
+/** Every state sits in one grid cell, so the cell is as wide as the widest and the button never resizes. */
+function SubmitFaces({ current, faces }: { current: SubmitStatus; faces: Record<SubmitStatus, ReactNode> }) {
+  const reduceMotion = useReducedMotion();
+  const hidden = reduceMotion ? { opacity: 0 } : { opacity: 0, y: 4 };
+  return (
+    <span className="grid">
+      {STATUSES.map((key) => (
+        <motion.span
+          key={key}
+          aria-hidden={key !== current}
+          initial={false}
+          animate={key === current ? { opacity: 1, y: 0 } : hidden}
+          transition={reduceMotion ? FADE : SWAP}
+          className="col-start-1 row-start-1 flex items-center justify-center gap-2 whitespace-nowrap"
+        >
+          {faces[key]}
+        </motion.span>
+      ))}
+    </span>
+  );
+}
+
+/**
+ * A button for an action that takes time. The spinner, the check and the retry label all
+ * appear inside it, and it keeps the width of its longest state, so nothing beside it moves.
+ */
+export function SubmitButton({
+  children,
+  onSubmit,
+  status,
+  defaultStatus = "idle",
+  onStatusChange,
+  pendingLabel,
+  successLabel = "Saved",
+  failureLabel = "Try again",
+  failureMessage = "That did not work. Try again.",
+  resetAfter = 2000,
+  className,
+  type = "button",
+  onClick,
+  ...buttonProps
+}: SubmitButtonProps) {
+  const { current, submit } = useSubmitStatus({ onSubmit, status, defaultStatus, onStatusChange, resetAfter });
+
   const faces = {
     idle: children,
     pending: (
@@ -111,7 +141,6 @@ export function SubmitButton({
       </>
     ),
   } satisfies Record<SubmitStatus, ReactNode>;
-  const hidden = reduceMotion ? { opacity: 0 } : { opacity: 0, y: 4 };
   const announcement = { idle: "", pending: "", success: successLabel, failure: failureMessage }[current];
 
   return (
@@ -135,21 +164,7 @@ export function SubmitButton({
           className,
         )}
       >
-        {/* Every state sits in one grid cell, so the cell is as wide as the widest and the button never resizes. */}
-        <span className="grid">
-          {STATUSES.map((key) => (
-            <motion.span
-              key={key}
-              aria-hidden={key !== current}
-              initial={false}
-              animate={key === current ? { opacity: 1, y: 0 } : hidden}
-              transition={reduceMotion ? FADE : SWAP}
-              className="col-start-1 row-start-1 flex items-center justify-center gap-2 whitespace-nowrap"
-            >
-              {faces[key]}
-            </motion.span>
-          ))}
-        </span>
+        <SubmitFaces current={current} faces={faces} />
       </button>
       {/* Outside the button, so the result is not also read as part of its name. */}
       <span className="sr-only" role="status">

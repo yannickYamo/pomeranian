@@ -1,7 +1,7 @@
 // From better-design (MIT), adapted for the Pomeranian kit: no blur, the swap on
 // --dur-press, the kit's radius and 44 px on touch, and under reduced motion the ring
 // stays full instead of draining (nothing moves by itself), with the time said in words.
-import { animate, motion, useMotionValue, useReducedMotion } from "motion/react";
+import { animate, motion, type MotionValue, useMotionValue, useReducedMotion } from "motion/react";
 import { type ComponentPropsWithoutRef, type ReactNode, useEffect, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils";
@@ -27,6 +27,100 @@ export type UndoButtonProps = Omit<ComponentPropsWithoutRef<"button">, "children
   doneMessage?: string;
   undoneMessage?: string;
 };
+
+/**
+ * The undo window: while `open` and not `paused`, the time left runs down and the ring
+ * drains with it; a pause keeps the time left. When it runs out, `onExpire` runs.
+ */
+function useUndoWindow(open: boolean, paused: boolean, duration: number, onExpire: () => void) {
+  const ring = useMotionValue(1);
+  const remaining = useRef(duration);
+  const reduceMotion = useReducedMotion();
+  const expire = useRef(onExpire);
+  useEffect(() => {
+    expire.current = onExpire;
+  });
+
+  useEffect(() => {
+    if (!open) {
+      remaining.current = duration;
+      ring.set(1);
+      return;
+    }
+    if (paused) return;
+    const startedAt = Date.now();
+    ring.set(remaining.current / Math.max(1, duration));
+    // Linear, because the ring stands for time. Under reduced motion it stays full.
+    const drain = reduceMotion ? null : animate(ring, 0, { duration: remaining.current / 1000, ease: "linear" });
+    const timer = window.setTimeout(() => expire.current(), remaining.current);
+    return () => {
+      window.clearTimeout(timer);
+      drain?.stop();
+      remaining.current = Math.max(0, remaining.current - (Date.now() - startedAt));
+    };
+  }, [duration, open, paused, ring, reduceMotion]);
+
+  return ring;
+}
+
+type ReturnHandlers = Pick<ComponentPropsWithoutRef<"button">, "onPointerEnter" | "onPointerLeave" | "onFocus" | "onBlur">;
+
+/**
+ * Whether the person is back on the button, by mouse or by keyboard. The hover and the focus
+ * that pressed the action do not count: `forget` clears them on each press.
+ */
+function useComingBack({ onPointerEnter, onPointerLeave, onFocus, onBlur }: ReturnHandlers) {
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const handlers: ReturnHandlers = {
+    onPointerEnter: (event) => {
+      onPointerEnter?.(event);
+      if (event.pointerType === "mouse") setHovered(true);
+    },
+    onPointerLeave: (event) => {
+      onPointerLeave?.(event);
+      setHovered(false);
+    },
+    onFocus: (event) => {
+      onFocus?.(event);
+      setFocused(true);
+    },
+    onBlur: (event) => {
+      onBlur?.(event);
+      setFocused(false);
+    },
+  };
+  const forget = () => {
+    setHovered(false);
+    setFocused(false);
+  };
+  return { here: hovered || focused, handlers, forget };
+}
+
+const FACE ="col-start-1 row-start-1 flex items-center justify-center gap-2 whitespace-nowrap";
+
+/** Both labels sit in one grid cell, so the button keeps the width of the wider one. */
+function UndoFaces({ open, ring, undoLabel, children }: { open: boolean; ring: MotionValue<number>; undoLabel: string; children: ReactNode }) {
+  const reduceMotion = useReducedMotion();
+  const hidden = { opacity: 0 };
+  const shown = { opacity: 1 };
+  const swap = reduceMotion ? FADE : SWAP;
+  return (
+    <span className="grid">
+      <motion.span aria-hidden={open} initial={false} animate={open ? hidden : shown} transition={swap} className={FACE}>
+        {children}
+      </motion.span>
+      <motion.span aria-hidden={!open} initial={false} animate={open ? shown : hidden} transition={swap} className={FACE}>
+        {/* Turned a quarter back, so the ring drains from the top. */}
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true" className="size-4 shrink-0 -rotate-90">
+          <circle cx="8" cy="8" r="6" className="opacity-25" />
+          <motion.circle cx="8" cy="8" r="6" strokeLinecap="round" style={{ pathLength: ring }} />
+        </svg>
+        {undoLabel}
+      </motion.span>
+    </span>
+  );
+}
 
 /**
  * Runs an action at once, then turns into Undo while a ring drains. When the ring is empty
@@ -55,54 +149,23 @@ export function UndoButton({
 }: UndoButtonProps) {
   const [ownPending, setOwnPending] = useState(defaultPending);
   const open = pending ?? ownPending;
-  // The hover and the focus that pressed the action do not count: only coming back pauses.
-  const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
+  const back = useComingBack({ onPointerEnter, onPointerLeave, onFocus, onBlur });
   const [message, setMessage] = useState("");
-  const paused = open && (hovered || focused);
-  const ring = useMotionValue(1);
-  const remaining = useRef(duration);
-  const reduceMotion = useReducedMotion();
-  const handlers = useRef({ onCommit, onPendingChange });
-  useEffect(() => {
-    handlers.current = { onCommit, onPendingChange };
-  }, [onCommit, onPendingChange]);
+  const paused = open && back.here;
 
   const setOpen = (next: boolean) => {
     if (pending === undefined) setOwnPending(next);
-    handlers.current.onPendingChange?.(next);
+    onPendingChange?.(next);
   };
-  const setOpenRef = useRef(setOpen);
-  useEffect(() => {
-    setOpenRef.current = setOpen;
+
+  const ring = useUndoWindow(open, paused, duration, () => {
+    setMessage("");
+    onCommit?.();
+    setOpen(false);
   });
 
-  useEffect(() => {
-    if (!open) {
-      remaining.current = duration;
-      ring.set(1);
-      return;
-    }
-    if (paused) return;
-    const startedAt = Date.now();
-    ring.set(remaining.current / Math.max(1, duration));
-    // Linear, because the ring stands for time. Under reduced motion it stays full.
-    const drain = reduceMotion ? null : animate(ring, 0, { duration: remaining.current / 1000, ease: "linear" });
-    const timer = window.setTimeout(() => {
-      setMessage("");
-      handlers.current.onCommit?.();
-      setOpenRef.current(false);
-    }, remaining.current);
-    return () => {
-      window.clearTimeout(timer);
-      drain?.stop();
-      remaining.current = Math.max(0, remaining.current - (Date.now() - startedAt));
-    };
-  }, [duration, open, paused, ring, reduceMotion]);
-
   const press = () => {
-    setHovered(false);
-    setFocused(false);
+    back.forget();
     if (open) {
       onUndo();
       setMessage(undoneMessage);
@@ -113,10 +176,6 @@ export function UndoButton({
       setOpen(true);
     }
   };
-
-  const hidden = { opacity: 0 };
-  const shown = { opacity: 1 };
-  const swap = reduceMotion ? FADE : SWAP;
 
   return (
     <>
@@ -129,22 +188,7 @@ export function UndoButton({
           onClick?.(event);
           if (!event.defaultPrevented) press();
         }}
-        onPointerEnter={(event) => {
-          onPointerEnter?.(event);
-          if (event.pointerType === "mouse") setHovered(true);
-        }}
-        onPointerLeave={(event) => {
-          onPointerLeave?.(event);
-          setHovered(false);
-        }}
-        onFocus={(event) => {
-          onFocus?.(event);
-          setFocused(true);
-        }}
-        onBlur={(event) => {
-          onBlur?.(event);
-          setFocused(false);
-        }}
+        {...back.handlers}
         className={cn(
           "inline-flex h-9 cursor-pointer touch-manipulation items-center justify-center rounded-lg border border-border bg-background px-4 text-sm font-medium text-foreground outline-none pointer-coarse:h-11",
           "motion-safe:transition-colors hover:bg-muted",
@@ -153,32 +197,9 @@ export function UndoButton({
           className,
         )}
       >
-        {/* Both labels sit in one grid cell, so the button keeps the width of the wider one. */}
-        <span className="grid">
-          <motion.span
-            aria-hidden={open}
-            initial={false}
-            animate={open ? hidden : shown}
-            transition={swap}
-            className="col-start-1 row-start-1 flex items-center justify-center gap-2 whitespace-nowrap"
-          >
-            {children}
-          </motion.span>
-          <motion.span
-            aria-hidden={!open}
-            initial={false}
-            animate={open ? shown : hidden}
-            transition={swap}
-            className="col-start-1 row-start-1 flex items-center justify-center gap-2 whitespace-nowrap"
-          >
-            {/* Turned a quarter back, so the ring drains from the top. */}
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true" className="size-4 shrink-0 -rotate-90">
-              <circle cx="8" cy="8" r="6" className="opacity-25" />
-              <motion.circle cx="8" cy="8" r="6" strokeLinecap="round" style={{ pathLength: ring }} />
-            </svg>
-            {undoLabel}
-          </motion.span>
-        </span>
+        <UndoFaces open={open} ring={ring} undoLabel={undoLabel}>
+          {children}
+        </UndoFaces>
       </button>
       {/* Outside the button, so the result is not also read as part of its name. */}
       <span className="sr-only" role="status">

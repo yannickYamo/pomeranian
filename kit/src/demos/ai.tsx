@@ -30,6 +30,43 @@ const SAMPLES: { value: Phase; label: string }[] = [
   { value: "long", label: "Long content" },
 ];
 
+/** What a sample state starts from: the question asked, the words of the answer shown, the draft. */
+function sampleFor(next: Phase, answerWords: number): { question: string; shown: number; draft: string } {
+  if (next === "empty" || next === "disabled") return { question: "", shown: 0, draft: "" };
+  if (next === "thinking" || next === "streaming") return { question: QUESTION, shown: next === "streaming" ? 9 : 0, draft: "" };
+  if (next === "stopped") return { question: QUESTION, shown: 18, draft: "" };
+  if (next === "error") return { question: "", shown: 0, draft: QUESTION };
+  if (next === "long") return { question: LONG_QUESTION, shown: LONG_ANSWER.split(" ").length, draft: LONG_QUESTION };
+  return { question: QUESTION, shown: answerWords, draft: "" };
+}
+
+interface ConversationProps {
+  phase: Phase;
+  question: string;
+  shown: number;
+  text: string;
+  answerKey: number;
+  streaming: boolean;
+}
+
+function Conversation({ phase, question, shown, text, answerKey, streaming }: ConversationProps) {
+  return (
+    <div aria-busy={streaming || undefined} aria-label="Conversation" role="log" className="flex min-h-40 flex-col gap-4 rounded-lg border border-border p-4">
+      {question ? (
+        <p className="max-w-[85%] self-end rounded-lg bg-muted px-3 py-2 text-sm [overflow-wrap:anywhere]">{question}</p>
+      ) : phase === "empty" ? (
+        <div className="flex flex-col gap-1">
+          <p className="text-sm font-medium">Ask about this workspace</p>
+          <p className="text-sm text-muted-foreground">What is due, who is on what, what changed since yesterday.</p>
+        </div>
+      ) : null}
+      {phase === "thinking" ? <ThinkingIndicator label="Reading 4 projects" delay={150} /> : null}
+      {shown > 0 && phase !== "error" ? <StreamingReply key={answerKey} text={text} streaming={phase === "streaming"} className="[overflow-wrap:anywhere]" /> : null}
+      {phase === "stopped" ? <p className="text-sm text-muted-foreground">Stopped. What arrived is kept.</p> : null}
+    </div>
+  );
+}
+
 export function AssistantPart() {
   const [phase, setPhase] = useState<Phase>("empty");
   const [question, setQuestion] = useState("");
@@ -64,29 +101,11 @@ export function AssistantPart() {
   };
 
   const show = (next: Phase) => {
+    const sample = sampleFor(next, words.length);
     setAnswerKey((key) => key + 1);
-    setDraft("");
-    if (next === "empty" || next === "disabled") {
-      setQuestion("");
-      setShown(0);
-    } else if (next === "thinking" || next === "streaming") {
-      setQuestion(QUESTION);
-      setShown(next === "streaming" ? 9 : 0);
-    } else if (next === "stopped") {
-      setQuestion(QUESTION);
-      setShown(18);
-    } else if (next === "error") {
-      setQuestion("");
-      setShown(0);
-      setDraft(QUESTION);
-    } else if (next === "long") {
-      setQuestion(LONG_QUESTION);
-      setShown(LONG_ANSWER.split(" ").length);
-      setDraft(LONG_QUESTION);
-    } else {
-      setQuestion(QUESTION);
-      setShown(words.length);
-    }
+    setDraft(sample.draft);
+    setQuestion(sample.question);
+    setShown(sample.shown);
     setPhase(next);
   };
 
@@ -96,19 +115,7 @@ export function AssistantPart() {
   return (
     <Part id="assistant" title="Prompt box, thinking indicator and streaming reply">
       <SampleStates id="ai" states={SAMPLES} value={phase} onChange={show} />
-      <div aria-busy={streaming || undefined} aria-label="Conversation" role="log" className="flex min-h-40 flex-col gap-4 rounded-lg border border-border p-4">
-        {question ? (
-          <p className="max-w-[85%] self-end rounded-lg bg-muted px-3 py-2 text-sm [overflow-wrap:anywhere]">{question}</p>
-        ) : phase === "empty" ? (
-          <div className="flex flex-col gap-1">
-            <p className="text-sm font-medium">Ask about this workspace</p>
-            <p className="text-sm text-muted-foreground">What is due, who is on what, what changed since yesterday.</p>
-          </div>
-        ) : null}
-        {phase === "thinking" ? <ThinkingIndicator label="Reading 4 projects" delay={150} /> : null}
-        {shown > 0 && phase !== "error" ? <StreamingReply key={answerKey} text={text} streaming={phase === "streaming"} className="[overflow-wrap:anywhere]" /> : null}
-        {phase === "stopped" ? <p className="text-sm text-muted-foreground">Stopped. What arrived is kept.</p> : null}
-      </div>
+      <Conversation phase={phase} question={question} shown={shown} text={text} answerKey={answerKey} streaming={streaming} />
       <PromptBox
         fieldId="ai-field"
         value={draft}

@@ -7,6 +7,7 @@ import {
   type KeyboardEvent,
   type PointerEvent,
   type ReactNode,
+  type RefObject,
   useCallback,
   useEffect,
   useRef,
@@ -34,20 +35,34 @@ export type HoldToConfirmButtonProps = Omit<ComponentPropsWithoutRef<"button">, 
   resetAfter?: number;
 };
 
-/**
- * A sustained press before an action that cannot be undone, so a stray click cannot set it
- * off. Space or Enter held does the same from the keyboard. Releasing early drains the fill.
- */
-export function HoldToConfirmButton({
-  children = "Hold to confirm",
-  className,
-  confirmedContent,
-  disabled,
-  duration = 1200,
-  onConfirm,
-  resetAfter = 1800,
-  ...buttonProps
-}: HoldToConfirmButtonProps) {
+/** Paints the fill straight onto its element; `drain` springs it back instead of setting it. */
+function paintFill(fill: HTMLSpanElement | null, drainRef: RefObject<AnimationPlaybackControls | null>, progress: number, reduceMotion: boolean, drain = false) {
+  if (!fill) return;
+  drainRef.current?.stop();
+  drainRef.current = null;
+  if (reduceMotion) {
+    // Progress by strength of colour: nothing grows or moves.
+    fill.style.transform = "scaleX(1)";
+    fill.style.opacity = String(progress);
+    return;
+  }
+  fill.style.opacity = "1";
+  if (drain) {
+    drainRef.current = animate(fill, { scaleX: progress }, SPRING_DEFAULT);
+    return;
+  }
+  fill.style.transform = `scaleX(${progress})`;
+}
+
+interface HoldOptions {
+  disabled?: boolean;
+  duration: number;
+  onConfirm: (input: ConfirmationInput) => void;
+  resetAfter: number;
+}
+
+/** The hold cycle: the fill grows over `duration`, confirms when full, and drains when let go early. */
+function useHoldProgress({ disabled, duration, onConfirm, resetAfter }: HoldOptions) {
   const [status, setStatus] = useState<HoldStatus>("idle");
   // The fill is painted straight onto its element each frame; a state update per frame would re-render sixty times a second.
   const fillRef = useRef<HTMLSpanElement>(null);
@@ -62,27 +77,7 @@ export function HoldToConfirmButton({
   const confirmedRef = useRef(false);
   const reduceMotion = useReducedMotion() ?? false;
 
-  const paint = useCallback(
-    (progress: number, drain = false) => {
-      const fill = fillRef.current;
-      if (!fill) return;
-      drainRef.current?.stop();
-      drainRef.current = null;
-      if (reduceMotion) {
-        // Progress by strength of colour: nothing grows or moves.
-        fill.style.transform = "scaleX(1)";
-        fill.style.opacity = String(progress);
-        return;
-      }
-      fill.style.opacity = "1";
-      if (drain) {
-        drainRef.current = animate(fill, { scaleX: progress }, SPRING_DEFAULT);
-        return;
-      }
-      fill.style.transform = `scaleX(${progress})`;
-    },
-    [reduceMotion],
-  );
+  const paint = useCallback((progress: number, drain = false) => paintFill(fillRef.current, drainRef, progress, reduceMotion, drain), [reduceMotion]);
 
   useEffect(() => {
     onConfirmRef.current = onConfirm;
@@ -165,40 +160,68 @@ export function HoldToConfirmButton({
     [clearAnimationFrame],
   );
 
-  function handlePointerDown(event: PointerEvent<HTMLButtonElement>) {
-    buttonProps.onPointerDown?.(event);
-    if (event.defaultPrevented) return;
+  return { status, fillRef, activePointerRef, activeInputRef, activeKeyRef, begin, cancel };
+}
+
+/** The pointer and the keys that open and end a hold. */
+function useHoldInput({ activePointerRef, activeInputRef, activeKeyRef, begin, cancel }: ReturnType<typeof useHoldProgress>) {
+  const pointerDown = (event: PointerEvent<HTMLButtonElement>) => {
     if (event.button !== 0 || activePointerRef.current !== null) return;
     if (!begin("pointer")) return;
     activePointerRef.current = event.pointerId;
     event.currentTarget.setPointerCapture(event.pointerId);
-  }
+  };
 
   // Only the pointer that opened the hold can end it.
-  function handlePointerEnd(event: PointerEvent<HTMLButtonElement>) {
+  const pointerEnd = (event: PointerEvent<HTMLButtonElement>) => {
     if (activePointerRef.current !== event.pointerId) return;
     if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
     activePointerRef.current = null;
     cancel();
-  }
+  };
 
-  function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
-    buttonProps.onKeyDown?.(event);
-    if (event.defaultPrevented) return;
+  const keyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
     if (event.repeat || (event.key !== " " && event.key !== "Enter")) return;
     event.preventDefault();
     // Remember which key opened the hold: releasing the other key must not cancel it.
     if (begin("keyboard")) activeKeyRef.current = event.key;
-  }
+  };
 
-  function handleKeyUp(event: KeyboardEvent<HTMLButtonElement>) {
-    buttonProps.onKeyUp?.(event);
-    if (event.defaultPrevented) return;
+  const keyUp = (event: KeyboardEvent<HTMLButtonElement>) => {
     if (activeInputRef.current !== "keyboard" || event.key !== activeKeyRef.current) return;
     event.preventDefault();
     activeKeyRef.current = null;
     cancel();
-  }
+  };
+
+  return { pointerDown, pointerEnd, keyDown, keyUp };
+}
+
+/** Runs the caller's handler first; ours runs only if it did not prevent the default. */
+function after<E extends { defaultPrevented: boolean }>(theirs: ((event: E) => void) | undefined, ours: (event: E) => void) {
+  return (event: E) => {
+    theirs?.(event);
+    if (!event.defaultPrevented) ours(event);
+  };
+}
+
+/**
+ * A sustained press before an action that cannot be undone, so a stray click cannot set it
+ * off. Space or Enter held does the same from the keyboard. Releasing early drains the fill.
+ */
+export function HoldToConfirmButton({
+  children = "Hold to confirm",
+  className,
+  confirmedContent,
+  disabled,
+  duration = 1200,
+  onConfirm,
+  resetAfter = 1800,
+  ...buttonProps
+}: HoldToConfirmButtonProps) {
+  const hold = useHoldProgress({ disabled, duration, onConfirm, resetAfter });
+  const input = useHoldInput(hold);
+  const { status, cancel } = hold;
 
   return (
     <button
@@ -211,33 +234,21 @@ export function HoldToConfirmButton({
       )}
       data-status={status}
       disabled={disabled}
-      onBlur={(event) => {
-        buttonProps.onBlur?.(event);
-        if (!event.defaultPrevented) cancel();
-      }}
-      onKeyDown={handleKeyDown}
-      onKeyUp={handleKeyUp}
-      onLostPointerCapture={(event) => {
-        buttonProps.onLostPointerCapture?.(event);
-        if (!event.defaultPrevented) handlePointerEnd(event);
-      }}
-      onPointerCancel={(event) => {
-        buttonProps.onPointerCancel?.(event);
-        if (!event.defaultPrevented) handlePointerEnd(event);
-      }}
-      onPointerDown={handlePointerDown}
+      onBlur={after(buttonProps.onBlur, () => cancel())}
+      onKeyDown={after(buttonProps.onKeyDown, input.keyDown)}
+      onKeyUp={after(buttonProps.onKeyUp, input.keyUp)}
+      onLostPointerCapture={after(buttonProps.onLostPointerCapture, input.pointerEnd)}
+      onPointerCancel={after(buttonProps.onPointerCancel, input.pointerEnd)}
+      onPointerDown={after(buttonProps.onPointerDown, input.pointerDown)}
       // A long press on a phone would open the system menu and end the hold early.
       onContextMenu={(event) => {
         event.preventDefault();
         buttonProps.onContextMenu?.(event);
       }}
-      onPointerUp={(event) => {
-        buttonProps.onPointerUp?.(event);
-        if (!event.defaultPrevented) handlePointerEnd(event);
-      }}
+      onPointerUp={after(buttonProps.onPointerUp, input.pointerEnd)}
     >
       <span
-        ref={fillRef}
+        ref={hold.fillRef}
         aria-hidden="true"
         // Never a Tailwind scale class here: it sets the CSS `scale` property, which multiplies the painted transform.
         style={{ transform: "scaleX(0)" }}
