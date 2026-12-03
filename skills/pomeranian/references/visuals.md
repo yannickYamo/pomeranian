@@ -16,8 +16,8 @@ screenshot or a figure, not an illustration.
 
 | What it must show | Family | Start from | Register |
 |---|---|---|---|
-| A process or pipeline, step by step | Isometric line scene: objects on a grid, connectors, the active step lit | `kit/src/components/scenes/iso-line` | Quiet or loud |
-| Where the product sits among other tools, or what sits under a feature | Exploded layer stack: real interface on tilted planes, labels on leader lines | `kit/src/components/scenes/layer-stack` | Quiet or loud |
+| A process or pipeline, step by step | Isometric line scene: objects on a grid, connectors, the active step lit | `kit/src/components/scenes/iso-line` | Loud; quiet: `still` only |
+| Where the product sits among other tools, or what sits under a feature | Exploded layer stack: real interface on tilted planes, labels on leader lines | `kit/src/components/scenes/layer-stack` | Loud; quiet: `still` only |
 | A warm story for a consumer product | Soft 3D diorama: rounded objects on a board, soft light, floating labels | `kit/src/components/scenes/diorama` | Loud |
 | One object that answers the pointer | Interactive line figure | hairline (`hairline-create`) | Quiet or loud |
 | The product itself is the picture | The product's own UI as the hero, cursor demos | `stageshow` | Either |
@@ -44,7 +44,8 @@ screen used all day, a visual appears only when the brief asks for one.
   and never the only carrier of meaning inside a tilted plane.
 - **Finished when still:** the first frame and the reduced-motion frame are the finished
   picture. Motion tells one story (the step advances, the item moves on), pauses off
-  screen, and anything that loops has a pause control.
+  screen, and anything that loops has a pause control. A loop is for a public page only;
+  on a quiet screen the scene runs `still`.
 - **Light and dark drawn apart:** ink on paper in light, lit objects in a dim room in dark;
   never an inverted copy.
 - **Phone first:** at 390 px it re-lays out, by stacking, zooming or cutting objects, and

@@ -28,21 +28,23 @@ To use a block or micro-interaction in another app, bring:
 - the `cn` helper: `src/lib/utils.ts`, which re-exports the `cn` package at 0.5.2;
 - the tokens: `src/index.css` imports `skills/pomeranian/assets/tokens.css` by relative path, so copy `tokens.css` into your app and import it from your own stylesheet;
 - `motion` at exactly 12.43.0;
-- for `scenes/diorama` only: `three` 0.187.0, `@react-three/fiber` 9.8.2 and `@react-three/drei` 10.7.9, exactly. Its two still images live in its folder; re-shoot them if you change the default scene.
+- for `scenes/diorama` only: `three` 0.187.0, `@react-three/fiber` 9.8.2 and `@react-three/drei` 10.7.9, exactly. Its two still images live in its folder; re-shoot them when you change the default scene or the tokens.
 
 ## Proven blocks and micro-interactions
 
-Thirteen pieces adapted from better-design (MIT, credited in `THIRD_PARTY.md`). For an app
-screen, start from the block whose job matches before composing from controls. Their only new
-dependency is `motion` at exactly 12.43.0; every colour, radius, shadow and font comes from the
-theme, and every duration and spring from `src/lib/motion.ts`.
+Sixteen pieces: thirteen adapted from better-design (MIT, credited in `THIRD_PARTY.md`) and
+three original scenes (`visuals.md` picks among them). For an app screen, start from the block
+whose job matches before composing from controls. The only new dependency is `motion` at
+exactly 12.43.0, plus three.js for the diorama alone; every colour, radius, shadow and font
+comes from the theme, and every duration and spring from `src/lib/motion.ts`.
 
 The gate a new piece passes to join: its source read (no network, telemetry, external URLs or
 eval; dependencies only `motion` and what the kit has, except that one block, `scenes/diorama`,
 may use `three` 0.187.0, `@react-three/fiber` 9.8.2 and `@react-three/drei` 10.7.9 at exactly those
 versions, loaded lazily so no other page carries them); our tokens only, no catalogue look;
 every state shown on the page (default, loading, empty, error, long content, disabled); durations
-inside `delight.md` (press 100–160 ms, a sequence ends by 450 ms, nothing over 500 ms), still
+inside `delight.md` (press 100–160 ms, a sequence ends by 450 ms, nothing over 500 ms; a scene's ambient loop
+is the one exception: one story, a pause control, stopped off screen, for public pages), still
 under reduced motion, a press acknowledged at once, undo over a confirm, 44 px targets on touch,
 visible focus; neutral sample content; and both measure runs exit 0.
 

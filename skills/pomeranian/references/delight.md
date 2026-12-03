@@ -89,7 +89,12 @@ What moves, for every file of this skill, is this one list. **With character:**
    customer's proof and peak moments are (`customer.md` section 4).
 4. **The touch:** press feedback and a hover that answers at once.
 
-**Plainly:** the standard component transitions. **Nothing else.** On a screen used all
+**Plainly:** the standard component transitions.
+
+5. **A scene's ambient loop**, on a public page only (`visuals.md`): one story, a pause
+   control, stopped off screen, still under reduced motion.
+
+**Nothing else.** On a screen used all
 day, only the touch and a moment that speeds the work move; the signature is the designed
 figure, with no added effect unless the brief asks (`tools.md`, "Signature").
 
