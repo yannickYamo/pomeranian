@@ -2,11 +2,11 @@
 import { useState } from "react";
 
 import { Diorama, type DioramaProps } from "@/components/scenes/diorama/diorama";
-import { DEFAULT_STATIONS, type Station } from "@/components/scenes/diorama/data";
+import { DEFAULT_STATIONS, type DecorPiece, type Station } from "@/components/scenes/diorama/data";
 
 import { Part, SampleStates } from "../part";
 
-type DioramaSample = "default" | "loading" | "nowebgl" | "reduced" | "three" | "five" | "long";
+type DioramaSample = "default" | "loading" | "nowebgl" | "reduced" | "three" | "five" | "long" | "detail";
 
 const DIORAMA_SAMPLES: { value: DioramaSample; label: string }[] = [
   { value: "default", label: "Default" },
@@ -16,6 +16,7 @@ const DIORAMA_SAMPLES: { value: DioramaSample; label: string }[] = [
   { value: "three", label: "Three stations" },
   { value: "five", label: "Five stations" },
   { value: "long", label: "Long label" },
+  { value: "detail", label: "Product detail" },
 ];
 
 const THREE: Station[] = [
@@ -36,6 +37,28 @@ const LONG: Station[] = DEFAULT_STATIONS.map((station) =>
   station.label === "Check" ? { ...station, label: "Check every seam twice before it ships" } : station,
 );
 
+/** A caller's own detail: stations named and counted in the product's words, its own caption and objects. */
+const DETAIL_STATIONS: Station[] = [
+  { label: "Received", kind: "gate", spoken: "where new orders arrive", figure: "240 today" },
+  { label: "Sorted", kind: "bowl", spoken: "where orders are grouped by size", figure: "3 sizes" },
+  { label: "Checked", kind: "ring", spoken: "where each order is checked", figure: "12 checked" },
+  { label: "Shipped", kind: "gate", spoken: "where packed orders leave", figure: "228 sent" },
+];
+
+const DETAIL_DECOR: DecorPiece[] = [
+  { shape: "parcel", at: [4.65, 2.3], tone: 2 },
+  { shape: "block", at: [-4.9, 2.3], tone: 1 },
+  { shape: "block", at: [-4.05, 2.55], tone: 3 },
+  { shape: "stack", at: [1.5, -2.4] },
+  { shape: "plant", at: [5.05, -2.35] },
+];
+
+const DETAIL: DioramaProps = {
+  stations: DETAIL_STATIONS,
+  description: "How an order moves through the shop today: received, sorted by size, checked, and shipped.",
+  decor: DETAIL_DECOR,
+};
+
 const PROPS: Record<DioramaSample, DioramaProps> = {
   default: {},
   loading: { loading: true },
@@ -44,6 +67,7 @@ const PROPS: Record<DioramaSample, DioramaProps> = {
   three: { stations: THREE },
   five: { stations: FIVE },
   long: { stations: LONG },
+  detail: DETAIL,
 };
 
 export function DioramaPart() {

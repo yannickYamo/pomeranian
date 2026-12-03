@@ -28,7 +28,7 @@ export function StillFrame({ stations, palette, size }: StillProps) {
             const at = project(labelAnchor(i, stations.length, station.kind, size.width), size.width, size.height);
             return (
               <span key={i} className="absolute" style={{ left: at.x, top: at.y }}>
-                <StationPill label={station.label} tone={tone(i)} />
+                <StationPill label={station.label} figure={station.figure} tone={tone(i)} />
               </span>
             );
           })
@@ -36,7 +36,7 @@ export function StillFrame({ stations, palette, size }: StillProps) {
       {!placed && (
         <div className="absolute inset-x-3 top-3 flex flex-wrap gap-2">
           {stations.map((station, i) => (
-            <StationPill key={i} label={station.label} tone={tone(i)} anchored={false} />
+            <StationPill key={i} label={station.label} figure={station.figure} tone={tone(i)} anchored={false} />
           ))}
         </div>
       )}

@@ -10,7 +10,7 @@ import { useTime } from "./clock";
 import type { Item, ItemShape } from "./data";
 import { BELT, easeInOut, phaseAt, stationX } from "./layout";
 import type { Palette } from "./palette";
-import { Clay } from "./pieces";
+import { Clay, useDisposed } from "./pieces";
 
 const SPACING = 0.62;
 const RUN = BELT.to - BELT.from + 1.2;
@@ -20,6 +20,7 @@ const CHEVRONS = Math.ceil(RUN / SPACING);
 export function Chevrons({ palette, stations }: { palette: Palette; stations: number }) {
   const mesh = useRef<InstancedMesh>(null);
   const geometry = useMemo(() => new RoundedBoxGeometry(0.34, 0.035, 0.085, 1, 0.017), []);
+  useDisposed(geometry);
   const dummy = useMemo(() => new Object3D(), []);
   const time = useTime();
   const step = (BELT.to - BELT.from) / Math.max(1, stations - 1);

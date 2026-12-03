@@ -8,7 +8,7 @@ import { useTime } from "./clock";
 import type { Station } from "./data";
 import { BELT, REST, bob, phaseAt, stationX } from "./layout";
 import type { Palette } from "./palette";
-import { Clay } from "./pieces";
+import { Clay, useDisposed } from "./pieces";
 import { archGeometry } from "./shapes";
 
 type KindProps = { tone: string; palette: Palette; glow: RefObject<MeshPhysicalMaterial | null> };
@@ -18,6 +18,7 @@ const ARCH = { half: 0.92, height: 2.15, depth: 1.15, openHalf: 0.5, openHeight:
 /** An arch the belt runs through, dark inside; an item resting in it is out of sight. */
 function Gate({ tone, palette }: KindProps) {
   const geometry = useMemo(() => archGeometry(ARCH), []);
+  useDisposed(geometry);
   const top = BELT.top - 0.06;
   const inner = ARCH.openHalf - 0.01;
   const shoulder = ARCH.openHeight - ARCH.openHalf;

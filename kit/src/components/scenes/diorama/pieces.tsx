@@ -1,12 +1,17 @@
 // The still parts of the workshop: the tiled board, the belt's frame and the small props
 // that make it a place. Soft clay, rounded edges, nothing sharp.
-import { useLayoutEffect, useMemo, useRef } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { CanvasTexture, Color, ExtrudeGeometry, Matrix4, Shape, type InstancedMesh } from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { RoundedBox } from "@react-three/drei";
 
 import { BELT, BOARD } from "./layout";
 import type { Palette } from "./palette";
+
+/** Frees a geometry or texture made in a `useMemo` once it is replaced or the piece unmounts. */
+export function useDisposed(resource: { dispose: () => void }) {
+  useEffect(() => () => resource.dispose(), [resource]);
+}
 
 /** Clay: rough, with a soft sheen at the edges where light grazes it. */
 export function Clay({ color, glow }: { color: string; glow?: string }) {
@@ -59,6 +64,8 @@ export function Board({ palette }: { palette: Palette }) {
   const tiles = useRef<InstancedMesh>(null);
   const geometry = useMemo(() => new RoundedBoxGeometry(TILE, 0.12, TILE, 2, 0.06), []);
   const body = useMemo(() => slab(BOARD.width, BOARD.depth, BOARD.thickness, BOARD.radius, 0.16), []);
+  useDisposed(geometry);
+  useDisposed(body);
   const cols = Math.floor((BOARD.width - 0.5) / PITCH);
   const rows = Math.floor((BOARD.depth - 0.5) / PITCH);
 
@@ -94,7 +101,7 @@ export function Board({ palette }: { palette: Palette }) {
   );
 }
 
-/** The belt's body, rails and legs. The chevrons that move live in `belt.tsx`. */
+/** The belt's body, rails and legs. The chevrons that move live in `stream.tsx`. */
 export function BeltFrame({ palette, chutes }: { palette: Palette; chutes: [boolean, boolean] }) {
   const length = BELT.to - BELT.from + 1.4;
   const legs = [];
@@ -147,6 +154,8 @@ export function FloorShadow({ palette }: { palette: Palette }) {
     }
     return new CanvasTexture(canvas);
   }, [palette.shadow]);
+  // A theme switch draws a new texture; the old one is freed here.
+  useDisposed(texture);
   return (
     <mesh position={[0.7, -BOARD.thickness - 0.02, 0.9]} rotation={[-Math.PI / 2, 0, 0]}>
       <planeGeometry args={[BOARD.width * 1.38, BOARD.depth * 1.6]} />

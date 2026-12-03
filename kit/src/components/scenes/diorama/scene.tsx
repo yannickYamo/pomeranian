@@ -7,7 +7,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { ContactShadows, Html } from "@react-three/drei";
 
 import { Clock } from "./clock";
-import type { Item, Station } from "./data";
+import type { DecorPiece, Item, Station } from "./data";
 import { Decor } from "./decor";
 import { StationPill } from "./label";
 import { BOARD, SPAN, TARGET, VIEW_DIRECTION, labelAnchor } from "./layout";
@@ -19,6 +19,8 @@ import { Chevrons, ItemSlot } from "./stream";
 export type SceneProps = {
   stations: Station[];
   items: Item[];
+  /** The secondary objects on the board; the default set when left out. */
+  decor?: DecorPiece[];
   palette: Palette;
   playing: boolean;
   onReady: () => void;
@@ -78,12 +80,12 @@ function Labels({ stations, palette }: { stations: Station[]; palette: Palette }
   const width = useThree((state) => state.size.width);
   return stations.map((station, i) => (
     <Html key={i} position={labelAnchor(i, stations.length, station.kind, width)} zIndexRange={[10, 0]} pointerEvents="none">
-      <StationPill label={station.label} tone={palette.tones[i % palette.tones.length]} />
+      <StationPill label={station.label} figure={station.figure} tone={palette.tones[i % palette.tones.length]} />
     </Html>
   ));
 }
 
-function Workshop({ stations, items, palette }: Omit<SceneProps, "playing" | "onReady">) {
+function Workshop({ stations, items, decor, palette }: Omit<SceneProps, "playing" | "onReady">) {
   const n = stations.length;
   return (
     <group>
@@ -96,12 +98,12 @@ function Workshop({ stations, items, palette }: Omit<SceneProps, "playing" | "on
       {stations.map((_, i) => (
         <ItemSlot key={i} slot={i} count={n} items={items} palette={palette} appears={stations[0]?.kind !== "gate"} />
       ))}
-      <Decor palette={palette} />
+      <Decor palette={palette} pieces={decor} />
     </group>
   );
 }
 
-export default function Scene({ stations, items, palette, playing, onReady }: SceneProps) {
+export default function Scene({ stations, items, decor, palette, playing, onReady }: SceneProps) {
   // The labels join once the first frame is drawn: drei's Html can miss its first render
   // when it mounts in the same commit as the canvas, and the still's labels cover until then.
   const [drawn, setDrawn] = useState(false);
@@ -126,7 +128,7 @@ export default function Scene({ stations, items, palette, playing, onReady }: Sc
       />
       <Lights palette={palette} />
       <Clock playing={playing}>
-        <Workshop stations={stations} items={items} palette={palette} />
+        <Workshop stations={stations} items={items} decor={decor} palette={palette} />
       </Clock>
       <ContactShadows position={[0, 0.065, 0]} scale={[BOARD.width - 0.4, BOARD.depth - 0.4]} resolution={512} blur={1.4} far={2.2} opacity={palette.dark ? 0.7 : 0.55} color={palette.shadow} />
       <FloorShadow palette={palette} />

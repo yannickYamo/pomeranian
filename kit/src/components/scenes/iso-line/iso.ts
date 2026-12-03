@@ -110,22 +110,41 @@ export function quarterCylinder(cx: number, cy: number, z: number, r: number, h:
   return solid(faces, [[cx, cy, z], ...arc(a0, a1, z), ...top], cx + cy + Math.cos(mid) * r * 0.6 + Math.sin(mid) * r * 0.6);
 }
 
-/** A laptop, or a monitor on a foot: a lid standing at the back edge, with a small drawing on its glass. */
-export function screen(x: number, y: number, w: number, d: number, kind: "laptop" | "monitor"): Solid[] {
+export type ScreenKind = "laptop" | "monitor";
+
+/** The lid of a screen: where it stands, and a point on its face (u across, v up, dy off the face). */
+function lidOf(x: number, y: number, w: number, d: number, kind: ScreenKind) {
   const laptop = kind === "laptop";
   const zb = laptop ? 0.3 : 1.4;
   const [hgt, tilt, t] = [d * 0.85, laptop ? 0.45 : 0.15, 0.18];
   const back = laptop ? y : y + d / 2;
-  // A point on the lid's face: u across, v up.
   const lid = (u: number, v: number, dy = t): V3 => [x + u * w, back + dy - v * tilt, zb + v * hgt];
+  return { laptop, zb, back, lid };
+}
+
+/** The glass's inner area, in u and v from 0 to 1 across the lid's face. */
+const GLASS = { u0: 0.05, v0: 0.08, u1: 0.95, v1: 0.93 };
+
+/** Where the glass lands in the drawing: its top-left, top-right and bottom-left corners. */
+export function glassCorners(x: number, y: number, w: number, d: number, kind: ScreenKind): [Pt, Pt, Pt] {
+  const { lid } = lidOf(x, y, w, d, kind);
+  return [project(lid(GLASS.u0, GLASS.v1)), project(lid(GLASS.u1, GLASS.v1)), project(lid(GLASS.u0, GLASS.v0))];
+}
+
+/**
+ * A laptop, or a monitor on a foot: a lid standing at the back edge. Its glass carries a
+ * small drawing of steps, or nothing when `blank` (the caller draws its own screen there).
+ */
+export function screen(x: number, y: number, w: number, d: number, kind: ScreenKind, blank = false): Solid[] {
+  const { laptop, zb, back, lid } = lidOf(x, y, w, d, kind);
   const glass = (u0: number, v0: number, u1: number, v1: number): V3[] => [lid(u0, v0), lid(u1, v0), lid(u1, v1), lid(u0, v1)];
-  const steps = [0, 1, 2].map((i) => line(glass(0.2 + i * 0.22, 0.62 - i * 0.16, 0.32 + i * 0.22, 0.72 - i * 0.16), true));
+  const steps = blank ? [] : [0, 1, 2].map((i) => line(glass(0.2 + i * 0.22, 0.62 - i * 0.16, 0.32 + i * 0.22, 0.72 - i * 0.16), true));
   const panel = solid(
     [
       face("right", [lid(1, 0, 0), lid(1, 0), lid(1, 1), lid(1, 1, 0)]),
       face("top", [lid(0, 1, 0), lid(1, 1, 0), lid(1, 1), lid(0, 1)]),
       face("left", glass(0, 0, 1, 1)),
-      face("glass", glass(0.05, 0.08, 0.95, 0.93)),
+      face("glass", glass(GLASS.u0, GLASS.v0, GLASS.u1, GLASS.v1)),
     ],
     [lid(0, 0, 0), lid(1, 0, 0), lid(1, 1, 0), lid(0, 1, 0), lid(0, 0), lid(1, 0), lid(1, 1), lid(0, 1)],
     x + back,

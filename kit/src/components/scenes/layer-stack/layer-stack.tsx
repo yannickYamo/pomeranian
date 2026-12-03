@@ -65,7 +65,9 @@ export function LayerStack({ layers, connectors = [], title, lifted = null, stil
   const open = reduced || seen;
   const loops = !reduced && connectors.length > 0;
   const layout = stackLayout(layers.length);
-  useTravel(world, loops, open && visible && !paused, `${layers.length}:${connectors.length}`);
+  // Keyed on every point, not only the count: a connector moved restarts the loop on its new dot.
+  const travelKey = `${layers.length}:${JSON.stringify(connectors.map(({ from, x, y }) => [from, x, y]))}`;
+  useTravel(world, loops, open && visible && !paused, travelKey);
 
   const transitionOf = (index: number): Transition =>
     reduced ? INSTANT : { ...SPRING_DEFAULT, delay: settled ? 0 : index * STAGGER };
@@ -102,6 +104,7 @@ export function LayerStack({ layers, connectors = [], title, lifted = null, stil
               size="icon"
               className="absolute right-0 bottom-0 size-11"
               aria-label={paused ? "Play the moving points" : "Pause the moving points"}
+              aria-pressed={paused}
               onClick={() => setPaused((now) => !now)}
             >
               {paused ? <PlayIcon aria-hidden="true" /> : <PauseIcon aria-hidden="true" />}

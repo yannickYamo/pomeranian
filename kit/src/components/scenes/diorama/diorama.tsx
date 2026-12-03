@@ -6,7 +6,7 @@
 import { Component, Suspense, lazy, useEffect, useRef, useState, type ReactNode } from "react";
 import { PauseIcon, PlayIcon } from "lucide-react";
 
-import { DEFAULT_ITEMS, DEFAULT_STATIONS, KIND_WORDS, type Item, type Station } from "./data";
+import { DEFAULT_ITEMS, DEFAULT_STATIONS, KIND_WORDS, type DecorPiece, type Item, type Station } from "./data";
 import { hasWebGL, useInView, usePalette, usePrefersReducedMotion, useSize } from "./hooks";
 import { StillFrame } from "./still";
 import "./diorama.css";
@@ -14,8 +14,19 @@ import "./diorama.css";
 const Scene = lazy(() => import("./scene"));
 
 export type DioramaProps = {
+  /** The product's steps, in order: each one's name, kind, spoken words and figure. */
   stations?: Station[];
   items?: Item[];
+  /**
+   * The sentence a screen reader hears before the list of stations: what the product does,
+   * in its own words. By default a plain account of the workshop, from the first station to the last.
+   */
+  description?: string;
+  /**
+   * The secondary objects on the board, to show what the product handles (parcels for a
+   * shop, blocks for a warehouse). The live scene draws them; the still image keeps the default set.
+   */
+  decor?: DecorPiece[];
   /** false draws the still image as if this browser had no WebGL. */
   webgl?: boolean;
   /** Overrides the reader's setting: true holds a still frame. */
@@ -46,6 +57,7 @@ function PauseButton({ paused, onToggle }: { paused: boolean; onToggle: () => vo
       type="button"
       data-diorama-pause=""
       aria-label={paused ? "Play the workshop" : "Pause the workshop"}
+      aria-pressed={paused}
       onClick={onToggle}
       className="absolute right-3 bottom-3 inline-flex size-11 items-center justify-center rounded-full border border-border bg-card text-card-foreground shadow-[var(--shadow-float)] transition-colors hover:bg-muted"
     >
@@ -54,16 +66,18 @@ function PauseButton({ paused, onToggle }: { paused: boolean; onToggle: () => vo
   );
 }
 
-function Described({ stations }: { stations: Station[] }) {
+function Described({ stations, description }: { stations: Station[]; description?: string }) {
   const first = stations[0]?.label ?? "the start";
   const last = stations[stations.length - 1]?.label ?? "the end";
   return (
     <figcaption className="sr-only">
-      A small workshop drawn in clay: items enter at {first}, ride a belt past each station, and leave finished at {last}.
+      {description ??
+        `A small workshop drawn in clay: items enter at ${first}, ride a belt past each station, and leave finished at ${last}.`}
       <ol>
         {stations.map((station, i) => (
           <li key={i}>
-            {station.label}: {KIND_WORDS[station.kind]}
+            {station.label}: {station.spoken ?? KIND_WORDS[station.kind]}
+            {station.figure ? `, ${station.figure}` : ""}
           </li>
         ))}
       </ol>
@@ -71,7 +85,8 @@ function Described({ stations }: { stations: Station[] }) {
   );
 }
 
-export function Diorama({ stations = DEFAULT_STATIONS, items = DEFAULT_ITEMS, webgl, reducedMotion, loading, className }: DioramaProps) {
+export function Diorama(props: DioramaProps) {
+  const { stations = DEFAULT_STATIONS, items = DEFAULT_ITEMS, description, decor, webgl, reducedMotion, loading, className } = props;
   const stage = useRef<HTMLDivElement>(null);
   const size = useSize(stage);
   const inView = useInView(stage);
@@ -104,7 +119,7 @@ export function Diorama({ stations = DEFAULT_STATIONS, items = DEFAULT_ITEMS, we
           {live && wanted && (
             <Fallback onFail={() => setFailed(true)}>
               <Suspense fallback={null}>
-                <Scene stations={stations} items={items} palette={palette} playing={playing} onReady={() => setReady(true)} />
+                <Scene stations={stations} items={items} decor={decor} palette={palette} playing={playing} onReady={() => setReady(true)} />
               </Suspense>
             </Fallback>
           )}
@@ -112,7 +127,7 @@ export function Diorama({ stations = DEFAULT_STATIONS, items = DEFAULT_ITEMS, we
         </div>
         {live && ready && !still && <PauseButton paused={paused} onToggle={() => setPaused((value) => !value)} />}
       </div>
-      <Described stations={stations} />
+      <Described stations={stations} description={description} />
     </figure>
   );
 }

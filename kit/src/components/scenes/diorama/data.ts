@@ -8,6 +8,10 @@ export type Station = {
   /** The words on its floating label, and in the list read aloud. */
   label: string;
   kind: StationKind;
+  /** What the station is read aloud as, in the product's words (say "the fraud check"); by default its kind's words. */
+  spoken?: string;
+  /** A figure from the product (say "12 checked"), on a second line of its label and read after it. */
+  figure?: string;
 };
 
 /** The raw form of an item; every item leaves wrapped with a band, whatever it came in as. */
@@ -31,3 +35,21 @@ export const KIND_WORDS: Record<StationKind, string> = {
   ring: "a checking ring",
   stack: "a stacking post",
 };
+
+/** The shapes a secondary object can take: two spools stacked, one spool, a tray of parcels, a potted plant, a block. */
+export type DecorShape = "stack" | "parcel" | "plant" | "block" | "disc";
+
+/**
+ * A secondary object on the board, there to show what the product handles. `at` is its
+ * place on the board in world units: x from -6 (left) to 6, z from -3.3 (back) to 3.3; the
+ * belt runs along z = 0. `tone` is a station tone's index, or a colour (hex or rgb).
+ */
+export type DecorPiece = { shape: DecorShape; at: [x: number, z: number]; tone?: number | string };
+
+/** The board's own objects: a potted shrub at the back, spools by the entrance, finished parcels by the exit. */
+export const DEFAULT_DECOR: DecorPiece[] = [
+  { shape: "plant", at: [5.05, -2.35] },
+  { shape: "stack", at: [-5.0, 2.25] },
+  { shape: "disc", at: [-4.3, 2.45] },
+  { shape: "parcel", at: [4.65, 2.3] },
+];

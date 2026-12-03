@@ -3,27 +3,39 @@
 // accent and lifts, and dashes flow along the route into it. Every colour is a theme token.
 import { animate, motion, useReducedMotion } from "motion/react";
 import { PauseIcon, PlayIcon } from "lucide-react";
-import { type RefObject, useEffect, useId, useMemo, useRef, useState } from "react";
+import { type ReactNode, type RefObject, useEffect, useId, useMemo, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { EASE_OUT, INSTANT, SPRING_DEFAULT } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
-import type { Solid, Tone } from "./iso";
+import type { Pt, ScreenKind, Solid, Tone } from "./iso";
 import { chain, DEFAULT_STAGES, highlightOf, layout, type Layout, type SceneConnector, type SceneStage } from "./scene";
 
+/** The screen that feeds the first stage, and what the product shows on it. */
+export interface SceneSource {
+  kind: ScreenKind;
+  /**
+   * The product's own screen, drawn on the glass: a tiny list, a chart, a form. It is laid
+   * out at 180 px wide (height to the glass's shape, about 110 px) and mapped onto the tilted
+   * glass, so keep it to a few large shapes and short words. It is decoration: hidden from
+   * screen readers and never focusable. Left out, the glass shows a small drawing of steps.
+   */
+  screen?: ReactNode;
+}
+
 export interface IsoLineSceneProps {
-  /** The steps, in order. Defaults to a neutral three-step process: Draft, Check, Ship. */
+  /** The steps, in order, each with its name and an optional figure. Defaults to a neutral three-step process: Draft, Check, Ship. */
   stages?: SceneStage[];
   /** Index of the active stage: its object lights up and the route into it flows. */
   active?: number;
   /** Routes between stages, -1 being the source; by default a chain from the source through every stage. */
   connectors?: SceneConnector[];
-  /** What feeds the first stage, or null for none. */
-  source?: "laptop" | "monitor" | null;
+  /** What feeds the first stage: a laptop or a monitor, optionally with the product's screen on it; null for none. */
+  source?: SceneSource | ScreenKind | null;
   /** Holds the final state with nothing moving, as reduced motion does. */
   still?: boolean;
-  /** Says what the process shows; written from the stages when left out. */
+  /** One line on what the process is; the steps themselves are read from the list of names. Written from the stages when left out. */
   "aria-label"?: string;
   id?: string;
   className?: string;
@@ -77,11 +89,31 @@ function SolidShape({ solid, lit = false }: { solid: Solid; lit?: boolean }) {
   );
 }
 
-/** The default sentence for the drawing: the steps in order, and which one is active. */
-export function describe(stages: SceneStage[], active: number) {
-  const names = stages.map((stage) => stage.label).join(", then ");
-  const now = stages[active] ? ` Step ${active + 1} of ${stages.length}, ${stages[active].label}, is active.` : "";
-  return `A process in ${stages.length} steps: ${names}.${now}`;
+/**
+ * The default name for the figure: one line, without the steps. The list of stage names
+ * under the drawing reads the steps in order and marks the active one, so they are heard once.
+ */
+export function describe(stages: SceneStage[], source: ScreenKind | null = null) {
+  const from = source ? `, fed from a ${source}` : "";
+  return `A process in ${stages.length} ${stages.length === 1 ? "step" : "steps"}${from}, drawn as objects on a table.`;
+}
+
+/** The screen's layout size in CSS px; the drawing maps it onto the glass. */
+const SCREEN_WIDTH = 180;
+
+/** The caller's screen, laid out flat and mapped onto the tilted glass by one affine transform. */
+function ScreenContent({ glass, children }: { glass: [Pt, Pt, Pt]; children: ReactNode }) {
+  const [[ox, oy], [rx, ry], [bx, by]] = glass;
+  const [ux, uy, vx, vy] = [rx - ox, ry - oy, bx - ox, by - oy];
+  const height = Math.round((SCREEN_WIDTH * Math.hypot(vx, vy)) / Math.hypot(ux, uy));
+  const matrix = [ux / SCREEN_WIDTH, uy / SCREEN_WIDTH, vx / height, vy / height, ox, oy].map((n) => n.toFixed(4)).join(" ");
+  return (
+    <foreignObject data-iso-screen="" x={0} y={0} width={SCREEN_WIDTH} height={height} transform={`matrix(${matrix})`}>
+      <div inert className="size-full overflow-hidden bg-card text-card-foreground">
+        {children}
+      </div>
+    </foreignObject>
+  );
 }
 
 /** The scene: the drawing, the stage names under its route, and a pause control while dashes flow. */
@@ -100,13 +132,16 @@ export function IsoLineScene({
   const { visible, seen } = useOnScreen(box);
   const [paused, setPaused] = useState(false);
   const routes = useMemo(() => connectors ?? chain(stages.length), [connectors, stages.length]);
-  const scene = useMemo(() => layout(stages, routes, source), [stages, routes, source]);
+  const kind = typeof source === "string" ? source : (source?.kind ?? null);
+  const screen = typeof source === "object" ? source?.screen : undefined;
+  const filled = screen != null;
+  const scene = useMemo(() => layout(stages, routes, kind, filled), [stages, routes, kind, filled]);
   const flowing = !reduce && visible && !paused;
 
   return (
-    <figure id={id} className={cn("relative m-0 pb-10", className)} data-active={active} data-flowing={flowing}>
+    <figure id={id} aria-label={label ?? describe(stages, kind)} className={cn("relative m-0 pb-10", className)} data-active={active} data-flowing={flowing}>
       <div ref={box} className="relative">
-        <Drawing scene={scene} stages={stages} routes={routes} active={active} entered={seen || reduce} reduce={reduce} flowing={flowing} label={label ?? describe(stages, active)} />
+        <Drawing scene={scene} stages={stages} routes={routes} active={active} entered={seen || reduce} reduce={reduce} flowing={flowing} screen={screen} />
         <StageNames scene={scene} stages={stages} active={active} />
       </div>
       {!reduce && (
@@ -134,10 +169,10 @@ interface DrawingProps {
   entered: boolean;
   reduce: boolean;
   flowing: boolean;
-  label: string;
+  screen?: ReactNode;
 }
 
-function Drawing({ scene, stages, routes, active, entered, reduce, flowing, label }: DrawingProps) {
+function Drawing({ scene, stages, routes, active, entered, reduce, flowing, screen }: DrawingProps) {
   const fade = `iso-fade-${useId().replace(/[^\w-]/g, "")}`;
   const flow = useRef<SVGPathElement>(null);
   const into = routes.findIndex(([, to]) => to === active);
@@ -156,7 +191,7 @@ function Drawing({ scene, stages, routes, active, entered, reduce, flowing, labe
   });
 
   return (
-    <svg viewBox={scene.viewBox.join(" ")} role="img" aria-label={label} className="block h-auto w-full [&_path]:[vector-effect:non-scaling-stroke]" strokeWidth={1} strokeLinejoin="round" strokeLinecap="round">
+    <svg viewBox={scene.viewBox.join(" ")} aria-hidden="true" className="block h-auto w-full [&_path]:[vector-effect:non-scaling-stroke]" strokeWidth={1} strokeLinejoin="round" strokeLinecap="round">
       <defs>
         <radialGradient id={`${fade}-g`} cx="50%" cy="50%" r="60%">
           <stop offset="0.35" stopColor="white" />
@@ -174,6 +209,7 @@ function Drawing({ scene, stages, routes, active, entered, reduce, flowing, labe
         {scene.source.map((solid, i) => (
           <SolidShape key={i} solid={solid} />
         ))}
+        {scene.glass && screen != null && <ScreenContent glass={scene.glass}>{screen}</ScreenContent>}
       </motion.g>
       {scene.stages.map((stage, i) => (
         <motion.g key={i} {...rise(i + 1)}>
@@ -219,6 +255,7 @@ function StageNames({ scene, stages, active }: { scene: Layout; stages: SceneSta
           <span title={stages[i].label} className="line-clamp-3 max-w-full [overflow-wrap:anywhere]">
             {stages[i].label}
           </span>
+          {stages[i].figure && <span className="text-xs font-normal text-muted-foreground tabular-nums">{stages[i].figure}</span>}
         </li>
       ))}
     </ol>

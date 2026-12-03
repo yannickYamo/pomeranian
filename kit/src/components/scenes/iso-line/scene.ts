@@ -1,5 +1,5 @@
 // The scene as data, and its layout: where each stage stands, what it holds, where the routes run.
-import { block, dashedPath, plane, project, quarterCylinder, screen, slab, UNIT, type Pt, type Solid } from "./iso";
+import { block, dashedPath, glassCorners, plane, project, quarterCylinder, screen, slab, UNIT, type Pt, type ScreenKind, type Solid } from "./iso";
 
 /** One object on a stage's slab, in the slab's own units (the slab is 6 by 6). */
 export type ScenePart =
@@ -10,6 +10,8 @@ export type ScenePart =
 /** One step of the process: its name, the objects on its slab, and which of them lights up when it is active. */
 export interface SceneStage {
   label: string;
+  /** A figure from the product for this step (say "312 today"), shown under its name and read with it. */
+  figure?: string;
   parts: ScenePart[];
   /** Index into `parts` of the object that takes the accent; the first block when left out. */
   highlight?: number;
@@ -70,6 +72,8 @@ export interface LaidStage {
 export interface Layout {
   viewBox: [number, number, number, number];
   source: Solid[];
+  /** Where the source's glass lands (top-left, top-right, bottom-left corners), when a caller's screen fills it. */
+  glass: [Pt, Pt, Pt] | null;
   stages: LaidStage[];
   routes: string[];
   grid: string;
@@ -81,8 +85,8 @@ const stageX = (i: number) => i * PITCH;
 const entry = (i: number, out: boolean): Pt =>
   i < 0 ? [SOURCE.x + SOURCE.w / 2, SOURCE.y + SOURCE.d] : [stageX(i) + SLAB / 2 + (out ? 0.8 : -0.8), SLAB];
 
-/** Every solid, route and label place for a scene; the viewBox fits them with a margin. */
-export function layout(stages: SceneStage[], connectors: SceneConnector[], source: "laptop" | "monitor" | null): Layout {
+/** Every solid, route and label place for a scene; the viewBox fits them with a margin. `filled`: a caller's screen covers the glass. */
+export function layout(stages: SceneStage[], connectors: SceneConnector[], source: ScreenKind | null, filled = false): Layout {
   const laid = stages.map((stage, i) => {
     const parts = stage.parts
       .map((part, index) => ({ index, solid: partSolid(part, stageX(i)) }))
@@ -111,7 +115,8 @@ export function layout(stages: SceneStage[], connectors: SceneConnector[], sourc
   box[3] = Math.max(...ys) + pad - box[1];
   return {
     viewBox: box,
-    source: source ? screen(SOURCE.x, SOURCE.y, SOURCE.w, SOURCE.d, source) : [],
+    source: source ? screen(SOURCE.x, SOURCE.y, SOURCE.w, SOURCE.d, source, filled) : [],
+    glass: source && filled ? glassCorners(SOURCE.x, SOURCE.y, SOURCE.w, SOURCE.d, source) : null,
     stages: laid,
     routes,
     grid: gridPath(left - 24, last + 12, -16, LANE + 28),

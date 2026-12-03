@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { useId, type CSSProperties } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -40,6 +40,8 @@ export function Labels({
   events: LabelEvents;
 }) {
   const order = layers.map((layer, index) => ({ layer, index })).reverse();
+  // Two stacks on one page may share layer ids; the prefix keeps each label's id unique.
+  const prefix = useId().replace(/[^\w-]/g, "");
   return (
     <div
       role="group"
@@ -64,7 +66,8 @@ export function Labels({
           >
             <button
               type="button"
-              id={`layer-label-${layer.id}`}
+              id={`${prefix}-layer-label-${layer.id}`}
+              data-layer-label={layer.id}
               aria-pressed={pinned === index}
               onMouseEnter={() => events.onHover(index)}
               onMouseLeave={() => events.onHover(null)}
@@ -78,7 +81,10 @@ export function Labels({
               )}
             >
               <span aria-hidden="true" className={cn("size-3 shrink-0 rotate-45 rounded-[2px] @min-[42rem]:hidden", SWATCH[layer.tone ?? "solid"])} />
-              <span className="[overflow-wrap:anywhere]">{layer.label}</span>
+              <span className="flex min-w-0 flex-col [overflow-wrap:anywhere] @min-[42rem]:items-end">
+                <span>{layer.label}</span>
+                {layer.figure && <span className="text-xs text-muted-foreground tabular-nums">{layer.figure}</span>}
+              </span>
             </button>
             <Leader on={on} />
           </div>

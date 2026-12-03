@@ -14,6 +14,8 @@ export interface StackLayer {
   label: string;
   /** Read by screen readers after the label, in the list of layers. */
   description?: string;
+  /** A figure from the product for this layer (say "6 apps"), shown under its label and read with it. */
+  figure?: string;
   /** Anything: a kit component, a small screen. It is decoration (aria-hidden), so the label carries the meaning. */
   content?: ReactNode;
   tone?: LayerTone;

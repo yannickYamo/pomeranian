@@ -481,8 +481,11 @@ async function scenes(api) {
   await scene.scrollIntoViewIfNeeded();
   await landed(page);
   await check("iso scene: default");
-  const named = (await scene.locator("svg[role=img]").getAttribute("aria-label")) ?? "";
-  assert("iso scene: the drawing says what the process shows", named.includes("Draft, then Check, then Ship"), named);
+  // The steps are read once, from the list of names; the figure's name is one line without them.
+  const named = (await scene.getAttribute("aria-label")) ?? "";
+  assert("iso scene: the figure says what the process is", named.startsWith("A process in 3 steps") && !named.includes("Check"), named);
+  assert("iso scene: the drawing is hidden from screen readers", (await scene.locator(":scope > div > svg").getAttribute("aria-hidden")) === "true");
+  assert("iso scene: the list reads the steps in order", (await scene.locator("li").allInnerTexts()).join(" ").replace(/\s+/g, " ") === "Draft Check Ship");
 
   // Each stage made active by the segmented control: the highlight and the flow follow it.
   for (const name of ["Check", "Ship", "Draft"]) {
@@ -512,8 +515,24 @@ async function scenes(api) {
     assert(`iso scene: ${id} shows ${count} stage names`, (await scene.locator("li").count()) === count);
     await check(`iso scene: ${id}`);
   }
+  await isoDetail(api);
   await page.click("#scene-default");
   await layerStack(api);
+}
+
+// Product detail: the caller's screen on the laptop's glass, a figure under each step, its own name.
+async function isoDetail(api) {
+  const { page, check, assert } = api;
+  const scene = page.locator("#iso-scene");
+  await page.click("#scene-detail");
+  await landed(page);
+  const glass = scene.locator("foreignObject[data-iso-screen]");
+  assert("iso scene detail: the product's screen is on the glass", (await glass.count()) === 1 && ((await glass.textContent()) ?? "").includes("Order 1042"));
+  const box = await glass.boundingBox();
+  assert("iso scene detail: the screen sits inside the drawing", Boolean(box) && box.width > 20 && box.height > 10, JSON.stringify(box));
+  assert("iso scene detail: each step shows its figure", (await scene.locator("li").allInnerTexts()).join(" ").includes("240 today"));
+  assert("iso scene detail: the caller's name", ((await scene.getAttribute("aria-label")) ?? "").startsWith("How an order moves"));
+  await check("iso scene: product detail");
 }
 
 // The positions of the travelling points, to tell whether they move.
@@ -562,7 +581,7 @@ async function layerStack(api) {
   await check("layer stack: paused");
 
   // A label focused lifts its layer.
-  await page.focus("#layer-label-assistant");
+  await page.focus('[data-layer-label="assistant"]');
   await landed(page);
   assert("layer stack: focus lifts the layer", (await block.locator('[data-layer="assistant"]').getAttribute("data-active")) === "true");
   await check("layer stack: a layer focused");
@@ -574,7 +593,7 @@ async function layerStackSamples(api, planes) {
   const block = page.locator("#layer-stack-block");
   await page.click("#stack-focused");
   await landed(page);
-  assert("layer stack: the lifted label reads as pressed", (await page.getAttribute("#layer-label-assistant", "aria-pressed")) === "true");
+  assert("layer stack: the lifted label reads as pressed", (await page.getAttribute('#layer-stack-block [data-layer-label="assistant"]', "aria-pressed")) === "true");
   await check("layer stack: a layer lifted");
   await page.click("#stack-still");
   await landed(page);
@@ -590,6 +609,15 @@ async function layerStackSamples(api, planes) {
     assert(`layer stack: ${id} draws ${count} planes`, (await planes()) === count);
     await check(`layer stack: ${id === "long" ? "long label" : `${id} layers`}`);
   }
+
+  // Product detail: each label carries the product's figure under it, in the label's own name.
+  await page.click("#stack-detail");
+  await landed(page);
+  const label = block.locator('[data-layer-label="data"]');
+  assert("layer stack detail: the figure sits under its label", (await label.innerText()).includes("48,210 records"));
+  const pressed = await block.getByRole("button", { name: /Play|Pause/ }).getAttribute("aria-pressed");
+  assert("layer stack detail: the pause control states whether it is pressed", pressed === "false", String(pressed));
+  await check("layer stack: product detail");
 }
 
 // The diorama is measured as this browser draws it: live where it has WebGL, the still
@@ -649,4 +677,21 @@ async function diorama(api) {
   await dioramaState(api, "long", 4);
   assert("diorama long label: shown whole", (await figure.innerText()).includes("Check every seam twice before it ships"));
   await check("diorama: long label");
+  await dioramaDetail(api);
+}
+
+// Product detail: figures on the labels, the caller's caption and spoken words, its own objects.
+async function dioramaDetail(api) {
+  const { page, check, assert } = api;
+  const figure = page.locator("[data-diorama]");
+  const mode = await dioramaState(api, "detail", 4);
+  assert("diorama detail: a label shows its figure", (await figure.locator(".diorama-label").nth(2).innerText()).includes("12 checked"));
+  const caption = await figure.locator("figcaption").textContent();
+  assert("diorama detail: the caller's caption is read", caption.startsWith("How an order moves through the shop today"), caption);
+  assert("diorama detail: each station is read in the product's words", caption.includes("Checked: where each order is checked, 12 checked"), caption);
+  if (mode === "live") {
+    const pause = figure.locator("[data-diorama-pause]");
+    assert("diorama detail: the pause button states whether it is pressed", (await pause.getAttribute("aria-pressed")) === "false");
+  }
+  await check("diorama: product detail");
 }
