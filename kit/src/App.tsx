@@ -47,6 +47,7 @@ import { AgentRunPart, MetricsPart, SettingsPart } from "./demos/blocks";
 import { AssistantPart, ToolApprovalPart } from "./demos/ai";
 import { HoldPart, NumberTickerPart, SegmentedPart, StatusBadgePart, SubmitPart, UndoPart } from "./demos/micro";
 import { IsoLinePart } from "./demos/scenes";
+import { LayerStackPart } from "./demos/scenes-stack";
 import { Part } from "./part";
 
 
@@ -471,6 +472,7 @@ export default function App() {
         <SettingsPart />
         <h2 className="pt-4 text-lg font-medium">Scenes</h2>
         <IsoLinePart />
+        <LayerStackPart />
       </main>
       <Toaster />
     </TooltipProvider>

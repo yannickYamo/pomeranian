@@ -512,4 +512,73 @@ async function scenes(api) {
     await check(`iso scene: ${id}`);
   }
   await page.click("#scene-default");
+  await layerStack(api);
+}
+
+// The positions of the travelling points, to tell whether they move.
+const dotPlaces = (page) =>
+  page.evaluate(() => [...document.querySelectorAll("#layer-stack-block [data-travel-dot]")].map((dot) => dot.style.transform).join("|"));
+
+async function layerStack(api) {
+  const { page, check, assert } = api;
+  const block = page.locator("#layer-stack-block");
+  const planes = () => block.locator("[data-layer]").count();
+  const pause = block.getByRole("button", { name: /^(Pause|Play) the moving points$/ });
+
+  // Default: opened on arrival, points travelling, a pause control of 44 px, a list for screen readers.
+  await block.scrollIntoViewIfNeeded();
+  await landed(page);
+  await check("layer stack: default");
+  const box = await pause.boundingBox();
+  assert("layer stack: the pause control is 44 px", box && box.width >= 44 && box.height >= 44, JSON.stringify(box));
+  assert("layer stack: a hidden list names the layers in order", (await block.locator("ol.sr-only li").allTextContents()).join(" ").startsWith("Your tools"));
+  const before = await dotPlaces(page);
+  await page.waitForTimeout(300);
+  assert("layer stack: the points travel", before !== (await dotPlaces(page)));
+
+  // Off screen, the points stop; paused, they stop where they are.
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(200);
+  const away = await dotPlaces(page);
+  await page.waitForTimeout(300);
+  assert("layer stack: off screen, the points are paused", away === (await dotPlaces(page)));
+  await block.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(200);
+  await pause.click();
+  assert("layer stack: the control now offers Play", (await pause.getAttribute("aria-label")) === "Play the moving points");
+  await page.waitForTimeout(100); // the pause lands on the next frame
+  const held = await dotPlaces(page);
+  await page.waitForTimeout(300);
+  assert("layer stack: paused, the points hold still", held === (await dotPlaces(page)));
+  await check("layer stack: paused");
+
+  // A label focused lifts its layer.
+  await page.focus("#layer-label-assistant");
+  await landed(page);
+  assert("layer stack: focus lifts the layer", (await block.locator('[data-layer="assistant"]').getAttribute("data-active")) === "true");
+  await check("layer stack: a layer focused");
+  await layerStackSamples(api, planes);
+}
+
+async function layerStackSamples(api, planes) {
+  const { page, check, assert } = api;
+  const block = page.locator("#layer-stack-block");
+  await page.click("#stack-focused");
+  await landed(page);
+  assert("layer stack: the lifted label reads as pressed", (await page.getAttribute("#layer-label-assistant", "aria-pressed")) === "true");
+  await check("layer stack: a layer lifted");
+  await page.click("#stack-still");
+  await landed(page);
+  assert("layer stack: still has no pause control and no moving points", (await block.getByRole("button", { name: /moving points/ }).count()) === 0);
+  await check("layer stack: reduced motion");
+  for (const [id, count] of [
+    ["two", 2],
+    ["five", 5],
+    ["long", 3],
+  ]) {
+    await page.click(`#stack-${id}`);
+    await landed(page);
+    assert(`layer stack: ${id} draws ${count} planes`, (await planes()) === count);
+    await check(`layer stack: ${id === "long" ? "long label" : `${id} layers`}`);
+  }
 }
