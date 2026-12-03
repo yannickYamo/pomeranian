@@ -1,6 +1,6 @@
 # Pomeranian
 
-Pomeranian is an art director and product designer for your coding agent, with the best design tools as its studio. Taste, Impeccable, the `animate`, `choreograph` and `gestures` skills, GSAP, shadcn and the rest each make one part of the art better than anything else. What none of them knows is your product: who the customer is, what they came to do, what the first screen must answer, which feature goes where. Pomeranian works that out, briefs each tool with it, runs them as a fleet of agents, and judges what comes back against the best products in your category.
+Pomeranian is an art director and product designer for your coding agent, with the best design tools as its studio. Taste, Impeccable, the `animate`, `choreograph` and `gestures` skills, GSAP, shadcn and the rest each make one part of the art better than anything else. What none of them knows is your product: who the customer is, what they came to do, what the first screen must answer, which feature goes where. Pomeranian works that out, briefs each tool with it, and judges what comes back against the best products in your category.
 
 The result is apps, websites and dashboards, for phone and desktop, that look like your product and nothing else, and work like the products people love: the answer on the first screen, few choices, every state designed, delight where the customer earned it. It checks everything in a real browser, has judges who didn't build it decide whether it ships, and hands you the finished front end.
 
@@ -20,7 +20,7 @@ cd pomeranian/skills/pomeranian && npm install
 
 Then put `skills/pomeranian` where your coding agent looks for skills, for example `~/.claude/skills/` for Claude Code or `~/.codex/skills/` for Codex. An agent that doesn't read `SKILL.md` skills can be told to read `skills/pomeranian/SKILL.md` before any front-end work.
 
-To run it as its own agent, use `agents/pomeranian.md`: copy it to `~/.claude/agents/` in Claude Code, or give its text to your orchestrator as the front-end agent's instructions. For the fleet, copy the other three agents too (`pomeranian-direction`, `pomeranian-builder`, `pomeranian-judge`); the session running the skill starts them.
+To run it as its own agent, use `agents/pomeranian.md`: copy it to `~/.claude/agents/` in Claude Code, or give its text to your orchestrator as the front-end agent's instructions. For the optional fleet, copy the other three agents too (`pomeranian-direction`, `pomeranian-builder`, `pomeranian-judge`); the session running the skill starts them.
 
 Needs Node 20 or later and Chrome. No account. It fetches a library or a skill only when a build needs it, and never connects a service, adds a hook or uses a paid account without you.
 
@@ -38,17 +38,23 @@ Talk to your agent the way you would talk to a designer:
 
 That's all. It decides the rest and tells you what it assumed. Layout and the wording of a confusing label are its calls, so it fixes them instead of asking. What your product says (a figure, a status, a claim) is yours: it never removes or rewords one without you.
 
-**From another agent.** Give it the request and the project folder. It never stops to ask a person. It returns, in this order:
+## Plugging Pomeranian in
 
-- a ship verdict, from a reviewer that didn't build the app;
-- desktop and phone screenshots;
-- what the customer now gets;
-- the few decisions only an owner can make (your brand, your product's real name, the words you use with customers), each already built on a sensible default;
-- what it decided for you, each easy to undo;
-- anything it could not verify, and why;
-- what it assumed.
+Another system can drive it: an orchestrator, a software factory, a coding agent.
 
-The calling agent decides whether to ask its human. Ask for `quick` on a prototype, `layout` for a calmer, tidier pass on a screen you already have, or `thorough` before a release.
+**Inputs**
+- `PRODUCT.md`: who the product is for, what they come to do, the words they use.
+- `DESIGN.md`: the design system or brand, if there is one.
+- The brief's fields (`skills/pomeranian/assets/BRIEF.md`), as many as the caller knows. What is missing is inferred and listed as assumed.
+- Copy and voice from the project's writing tool, if it has one. Pomeranian places the words; it does not replace that tool.
+
+**Outputs**
+- The built screens, with pictures at the widths they are used at.
+- The review result: each step run, what it fixed and what it left, then ship or not yet.
+- Open decisions, each with the default it took.
+- What it decided, what it assumed, and what it could not verify.
+
+**Called by an agent, it never waits on a person.** It builds on the defaults and returns the decisions; the caller chooses whether to ask its human. Ask for `quick` on a prototype, `layout` for a tidier pass on an existing screen, or `thorough` before a release.
 
 ## What good looks like
 
@@ -89,10 +95,10 @@ You see the finished front end. Behind it, on every build:
    - One walks it as the customer, logs every moment of friction, and says ship, or not yet with at most three blockers.
    - One runs the tools' own critics, puts the pictures beside the best products in your category, and answers the art checks pass or fail.
 
-   Any blocking fail sends it back through the tool that made the part. After two rounds, the next direction is tried. Anything you catch that the judges missed becomes a check the next judge makes.
+   Any blocking fail sends it back through the tool that made the part. Anything you catch that the judges missed becomes a check the next judge makes.
 7. **Handed over with what to watch.** You get the moment that shows a customer got value, the event to record, and a 15-minute test with three real customers.
 
-Time and tokens are part of the product. The fleet works in parallel where it can. Each agent reads only what its job needs. It looks at screenshots where they decide something and waits on a slow screen once rather than for every picture. Ask for more pictures than the job needs and it tells you the cost and does the smaller set first.
+Time and tokens are part of the product. With the optional fleet, agents work in parallel. Each agent reads only what its job needs. It looks at screenshots where they decide something and waits on a slow screen once rather than for every picture. Ask for more pictures than the job needs and it tells you the cost and does the smaller set first.
 
 <details>
 <summary>Under the hood</summary>
