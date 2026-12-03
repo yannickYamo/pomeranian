@@ -269,7 +269,14 @@ function TooltipAndToast() {
           onClick={() =>
             toast("Changes saved", {
               description: "You can undo this for a short while.",
-              action: { label: "Undo", onClick: () => toast("Change undone") },
+              action: {
+                label: "Undo",
+                onClick: () => {
+                  // The toast leaves with its button; focus goes back to where the person was.
+                  document.getElementById("show-toast")?.focus();
+                  toast("Change undone");
+                },
+              },
             })
           }
         >

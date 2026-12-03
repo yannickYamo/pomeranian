@@ -443,6 +443,8 @@ async function settingsBlock(api) {
   await check("settings: another section, edited");
   await settings.getByRole("button", { name: "Discard" }).click();
   assert("settings: focus stays in the block after discarding", await inSettings());
+  // The state is the bar gone, not the bar fading: wait for it to leave on a slow machine.
+  await settings.getByRole("button", { name: "Discard" }).waitFor({ state: "detached" });
   await check("settings: discarded");
   await settings.getByRole("tab", { name: "Billing" }).click();
   await settings.getByLabel("Send invoices to").fill("billing");
