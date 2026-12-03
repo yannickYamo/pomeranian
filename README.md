@@ -109,13 +109,14 @@ Pomeranian is one small agent with one job, so a writing tool or a software fact
 **Out:** the built screens, the verdict, and the open decisions, each with the default it took. The last block of the reply is the same, for machines:
 
 ```json
-{"verdict": "ship | not yet", "address": "", "blockers": [],
+{"verdict": "ship", "address": "", "blockers": [],
  "open_decisions": [{"question": "", "default": "", "undo": ""}],
  "decided": [{"what": "", "undo": ""}], "assumed": [], "not_verified": [],
- "shots": [], "measure_exit": 0}
+ "shots": [], "measure_exit": 0, "self_reviewed": false, "files_written": [],
+ "rounds": 1, "stopped_by": "ship"}
 ```
 
-Answered decisions go into `.pomeranian/rulings.md`, and every later run honors them. Ask for `quick` on a prototype, `layout` for a tidier pass, `standard` for a new screen (the default) or `thorough` before a release.
+It follows `skills/pomeranian/assets/result.schema.json`; `scripts/result-check.mjs` checks one. Answered decisions go into `.pomeranian/rulings.md`, and every later run honors them. It stops after two build and review rounds (three at `thorough`) or its time box, and says why. It fetches nothing from the network without your yes, and each helper agent gets only the tools its job needs. Ask for `quick` on a prototype, `layout` for a tidier pass, `standard` for a new screen (the default) or `thorough` before a release.
 
 ## What's shown so far
 

@@ -1,0 +1,15 @@
+{
+  "verdict": "maybe",
+  "address": "",
+  "blockers": ["a", "b", "c", "d"],
+  "open_decisions": [{ "question": "The name" }],
+  "decided": [],
+  "assumed": [],
+  "not_verified": [],
+  "shots": [],
+  "measure_exit": "0",
+  "files_written": [],
+  "rounds": 5,
+  "stopped_by": "ship",
+  "mood": "good"
+}

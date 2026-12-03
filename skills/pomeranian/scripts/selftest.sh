@@ -24,7 +24,7 @@ for _ in $(seq 50); do (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null && break
 kill -0 "$server" 2>/dev/null || { echo "selftest: the fixture server did not start"; exit 2; }
 base="http://127.0.0.1:$port"
 status=0
-cores="$(nproc 2>/dev/null || echo 4)"
+cores="$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)"
 jobs_at_once="${POMERANIAN_SELFTEST_JOBS:-$((cores + 2 < 8 ? cores + 2 : 8))}"
 
 # run <id> <args>: one measurement, its output in $outs/<id>.out and its exit code in
@@ -37,7 +37,8 @@ run() {
 }
 # spawn <command...>: in the background, once fewer than $jobs_at_once are running.
 spawn() {
-  while [ "$(jobs -rp | wc -l)" -ge "$jobs_at_once" ]; do wait -n; done
+  # A short sleep, not `wait -n`: macOS ships bash 3.2, which has no `wait -n`.
+  while [ "$(jobs -rp | wc -l)" -ge "$jobs_at_once" ]; do sleep 0.2; done
   "$@" &
 }
 # use <id>: the expectations below read that run's output and exit code.
@@ -438,6 +439,20 @@ trace card "$work" rc page
 trace card "$work" rv || { echo "trace card: a finished review did not exit 0"; status=1; }
 expect "trace card" "review done"
 refuse "trace card" "motion"
+
+# The agent's JSON result: a good one passes, a planted bad one names each problem, and the
+# example in agents/pomeranian.md stays valid against the schema.
+check_result() { node "$here/result-check.mjs" "$@" >"$out" 2>&1; }
+check_result "$here/fixtures/result-good.json" || { echo "result-check: the good result did not exit 0"; status=1; }
+check_result "$here/fixtures/result-bad.json"
+[ "$?" -eq 1 ] || { echo "result-check: the bad result did not exit 1"; status=1; }
+for want in "result has no self_reviewed" "result.verdict is \"maybe\"" "result.blockers has more than 3 items" \
+  "result.open_decisions[0] has no undo" "result.measure_exit is string, not integer" "result.rounds is over 3" \
+  "result has an unknown field mood"; do
+  expect "result bad" "$want"
+done
+sed -n '/^   ```json/,/^   ```$/p' "$here/../../../agents/pomeranian.md" | sed '1d;$d' >"$work/agent-result.json"
+check_result "$work/agent-result.json" || { echo "result-check: the example in agents/pomeranian.md is not valid"; status=1; }
 
 # Tool selection: the owner's cases score the good picks clean; planted over-selection fails.
 select_eval() { node "$here/selection-eval.mjs" "$here/../assets/routing-cases.json" "$@" >"$out" 2>&1; }

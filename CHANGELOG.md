@@ -6,6 +6,11 @@
 - **Three scene blocks in the kit.** An isometric line scene (a process as objects on a table, SVG), an exploded layer stack (real interface on tilted planes, CSS 3D) and a soft 3D diorama (React Three Fiber, loaded only on screen, a still image without WebGL). Each takes its content through props, pauses off screen, has a pause control and holds still under reduced motion. The diorama adds `three` 0.187.0, `@react-three/fiber` 9.8.2 and `@react-three/drei` 10.7.9, all MIT.
 - **New tools.** The kit scenes, 3dicons, `dimensional-drawing`, Stable Fast 3D (photo to GLB; the owner's yes, as the photo leaves the machine) and Spark (a splat viewer for a captured place or product).
 - **Measure waits for entrances.** A state is judged once its finite animations end (up to 1.5 s), so a fade is never judged half-way; loops are not waited on.
+- **A result a factory can trust.** The agent's JSON result follows `assets/result.schema.json` and adds `self_reviewed`, `files_written`, `rounds` and `stopped_by`; `scripts/result-check.mjs` checks one, and the selftest keeps the agent's example valid.
+- **A hard stop.** At most two build and review rounds (one at `quick`, three at `thorough`) and the effort's time box; at the cap it hands over "not yet" with the blockers named.
+- **No network without a yes.** A missing skill or tool is named in the hand-over, never fetched; called by an agent, it is an open decision.
+- **Helper agents get only the tools their job needs:** the judge cannot write, the direction agent cannot run commands.
+- **Spark** is pinned at 2.4.0 behind the owner's yes, like the other heavy tools.
 - **Settings keep focus.** After a save, focus moves to the message before Save and Discard leave.
 
 ## 2.2.0

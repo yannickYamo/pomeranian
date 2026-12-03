@@ -39,7 +39,12 @@ it and say what was left out.
 
 **Stop when** the verdict says ship. On "not yet", fix its blockers; start a second
 fresh look only for a critical fix, checking only that. Hand over with fixes not
-re-reviewed marked as such. Never hand over a known blocker unfixed.
+re-reviewed marked as such.
+
+**Hard stop.** At most two build and review rounds (one at `quick`, three at
+`thorough`), and never past the effort's time box (`optional/run.md`, the budget). At the
+cap, stop and hand over: the verdict "not yet", the blockers still open, and why it
+stopped. A blocker is never hidden; it is handed over named.
 
 **Return, in this order, and nothing else:**
 1. The verdict: ship, or not yet with at most three blockers.
@@ -55,13 +60,17 @@ re-reviewed marked as such. Never hand over a known blocker unfixed.
    reworded, things moved), each with how to undo it.
 6. What is not verified, and why (a state you could not reach, or could not see finished).
 7. What you assumed, one line each.
-8. Last, for a caller that reads machines, one fenced JSON block holding the same facts:
+8. Last, for a caller that reads machines, one fenced JSON block holding the same facts,
+   valid against `skills/pomeranian/assets/result.schema.json`:
    ```json
-   {"verdict": "ship | not yet", "address": "", "blockers": [],
+   {"verdict": "ship", "address": "", "blockers": [],
     "open_decisions": [{"question": "", "default": "", "undo": ""}],
     "decided": [{"what": "", "undo": ""}], "assumed": [], "not_verified": [],
-    "shots": [], "measure_exit": 0}
+    "shots": [], "measure_exit": 0, "self_reviewed": false, "files_written": [],
+    "rounds": 1, "stopped_by": "ship"}
    ```
+   `self_reviewed` is true when no fresh reviewer gave the verdict; `stopped_by` is
+   `ship`, `round limit` or `time limit`. `node scripts/result-check.mjs <file>` checks it.
 
 An answered open decision is written to `.pomeranian/rulings.md` in the project; read it
 first on every run and honour it.
