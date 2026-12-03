@@ -31,6 +31,15 @@ export interface SegmentedControlProps<T extends string> {
 const STEP = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 } as const;
 const isStepKey = (key: string): key is keyof typeof STEP => key in STEP;
 
+/** The enabled option a key moves to, or null for a key the group does not handle. */
+function indexForKey(key: string, current: number, count: number): number | null {
+  if (key === "Home") return 0;
+  if (key === "End") return count - 1;
+  if (!isStepKey(key)) return null;
+  if (current === -1) return STEP[key] > 0 ? 0 : count - 1;
+  return (current + STEP[key] + count) % count;
+}
+
 /**
  * One of a few options, with a thumb that slides to the choice. It is a radio group: Tab
  * reaches the checked option, arrow keys move and select.
@@ -62,12 +71,8 @@ export function SegmentedControl<T extends string>({
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const current = enabled.findIndex((option) => option.value === selected);
-    let index: number;
-    if (event.key === "Home") index = 0;
-    else if (event.key === "End") index = enabled.length - 1;
-    else if (!isStepKey(event.key)) return;
-    else if (current === -1) index = STEP[event.key] > 0 ? 0 : enabled.length - 1;
-    else index = (current + STEP[event.key] + enabled.length) % enabled.length;
+    const index = indexForKey(event.key, current, enabled.length);
+    if (index === null) return;
 
     event.preventDefault();
     const next = enabled[index];

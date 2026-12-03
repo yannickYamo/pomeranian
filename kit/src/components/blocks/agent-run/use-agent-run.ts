@@ -17,35 +17,13 @@ const DONE_AT: Record<RunPhase, number> = {
 };
 
 /**
- * The run's clock: each step finishes after its own duration, the agent stops for review
- * after planning and on a failed test, and its steps fold whenever it stops working.
+ * Whenever the agent stops working, its steps fold into one line, so what it stopped for
+ * (the change to approve, the failure, the result) leads. They are one press away.
  */
-export function useAgentRun(initialPhase: RunPhase, failTests: boolean) {
-  const [runKey, setRunKey] = useState(0);
-  const [phase, setPhase] = useState<RunPhase>(initialPhase);
-  const [done, setDone] = useState(DONE_AT[initialPhase]);
-  const [failing, setFailing] = useState(failTests);
-  const [openId, setOpenId] = useState<string | null>(null);
+function useStepFold(phase: RunPhase, active: boolean) {
   const [folded, setFolded] = useState(true);
   // The steps fold by themselves when the run ends; only a fold the person pressed for animates.
   const [pressedFold, setPressedFold] = useState(false);
-  const [pullRequest, setPullRequest] = useState(false);
-  // The control a person pressed often goes away with the phase; focus stays in the run.
-  const body = useRef<HTMLDivElement>(null);
-  const keepFocus = () => body.current?.focus({ preventScroll: true });
-
-  // The run lives in a pane of fixed height, so a run that grows or folds never moves the page
-  // around it. The pane follows the newest step, as a log does.
-  useEffect(() => {
-    const pane = body.current;
-    if (pane) pane.scrollTop = pane.scrollHeight;
-  }, [phase, done]);
-
-  const active = phase === "working" || phase === "writing";
-  const current = active ? STEPS[done] : undefined;
-
-  // Whenever the agent stops working, its steps fold into one line, so what it stopped for
-  // (the change to approve, the failure, the result) leads. They are one press away.
   const [lastPhase, setLastPhase] = useState(phase);
   // A fold the person did not press for leaves in the same frame as what replaces it: the steps'
   // region is drawn afresh, with no exit to wait on, or the result would appear below the steps
@@ -61,6 +39,48 @@ export function useAgentRun(initialPhase: RunPhase, failTests: boolean) {
       setFoldKey((key) => key + 1);
     }
   }
+
+  return {
+    folded,
+    foldKey,
+    pressedFold,
+    toggleFold: () => {
+      setPressedFold(true);
+      setFolded(!folded);
+    },
+    /** A new run starts folded, with no press remembered. */
+    resetFold: () => {
+      setFolded(true);
+      setPressedFold(false);
+    },
+  };
+}
+
+/**
+ * The run's clock: each step finishes after its own duration, the agent stops for review
+ * after planning and on a failed test, and its steps fold whenever it stops working.
+ */
+export function useAgentRun(initialPhase: RunPhase, failTests: boolean) {
+  const [runKey, setRunKey] = useState(0);
+  const [phase, setPhase] = useState<RunPhase>(initialPhase);
+  const [done, setDone] = useState(DONE_AT[initialPhase]);
+  const [failing, setFailing] = useState(failTests);
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [pullRequest, setPullRequest] = useState(false);
+  // The control a person pressed often goes away with the phase; focus stays in the run.
+  const body = useRef<HTMLDivElement>(null);
+  const keepFocus = () => body.current?.focus({ preventScroll: true });
+
+  // The run lives in a pane of fixed height, so a run that grows or folds never moves the page
+  // around it. The pane follows the newest step, as a log does.
+  useEffect(() => {
+    const pane = body.current;
+    if (pane) pane.scrollTop = pane.scrollHeight;
+  }, [phase, done]);
+
+  const active = phase === "working" || phase === "writing";
+  const current = active ? STEPS[done] : undefined;
+  const { resetFold, ...fold } = useStepFold(phase, active);
 
   useEffect(() => {
     if (!current) return;
@@ -79,8 +99,7 @@ export function useAgentRun(initialPhase: RunPhase, failTests: boolean) {
     setPhase("working");
     setDone(0);
     setOpenId(null);
-    setFolded(true);
-    setPressedFold(false);
+    resetFold();
     setPullRequest(false);
     keepFocus();
   };
@@ -108,13 +127,7 @@ export function useAgentRun(initialPhase: RunPhase, failTests: boolean) {
     current,
     openId,
     toggleStep: (id: string) => setOpenId(openId === id ? null : id),
-    folded,
-    foldKey,
-    pressedFold,
-    toggleFold: () => {
-      setPressedFold(true);
-      setFolded(!folded);
-    },
+    ...fold,
     pullRequest,
     openPullRequest: () => {
       setPullRequest(true);

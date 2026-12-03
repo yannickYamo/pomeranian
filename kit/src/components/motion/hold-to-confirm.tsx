@@ -54,6 +54,21 @@ function paintFill(fill: HTMLSpanElement | null, drainRef: RefObject<AnimationPl
   fill.style.transform = `scaleX(${progress})`;
 }
 
+/** One pending animation frame at a time, cancelled on demand and on unmount. */
+function useAnimationFrame() {
+  const frameRef = useRef<number | null>(null);
+  const cancel = useCallback(() => {
+    if (frameRef.current === null) return;
+    window.cancelAnimationFrame(frameRef.current);
+    frameRef.current = null;
+  }, []);
+  const request = useCallback((callback: FrameRequestCallback) => {
+    frameRef.current = window.requestAnimationFrame(callback);
+  }, []);
+  useEffect(() => cancel, [cancel]);
+  return { cancel, request };
+}
+
 interface HoldOptions {
   disabled?: boolean;
   duration: number;
@@ -70,7 +85,6 @@ function useHoldProgress({ disabled, duration, onConfirm, resetAfter }: HoldOpti
   const activePointerRef = useRef<number | null>(null);
   const activeInputRef = useRef<ConfirmationInput | null>(null);
   const activeKeyRef = useRef<string | null>(null);
-  const animationFrameRef = useRef<number | null>(null);
   const resetTimerRef = useRef<number | null>(null);
   const onConfirmRef = useRef(onConfirm);
   const startedAtRef = useRef(0);
@@ -83,11 +97,7 @@ function useHoldProgress({ disabled, duration, onConfirm, resetAfter }: HoldOpti
     onConfirmRef.current = onConfirm;
   }, [onConfirm]);
 
-  const clearAnimationFrame = useCallback(() => {
-    if (animationFrameRef.current === null) return;
-    window.cancelAnimationFrame(animationFrameRef.current);
-    animationFrameRef.current = null;
-  }, []);
+  const { cancel: clearAnimationFrame, request: requestFrame } = useAnimationFrame();
 
   const reset = useCallback(() => {
     clearAnimationFrame();
@@ -118,8 +128,8 @@ function useHoldProgress({ disabled, duration, onConfirm, resetAfter }: HoldOpti
       complete();
       return;
     }
-    animationFrameRef.current = window.requestAnimationFrame(updateProgress);
-  }, [complete, duration, paint]);
+    requestFrame(updateProgress);
+  }, [complete, duration, paint, requestFrame]);
 
   const begin = useCallback(
     (input: ConfirmationInput) => {
@@ -129,10 +139,10 @@ function useHoldProgress({ disabled, duration, onConfirm, resetAfter }: HoldOpti
       startedAtRef.current = performance.now();
       paint(0);
       setStatus("holding");
-      animationFrameRef.current = window.requestAnimationFrame(updateProgress);
+      requestFrame(updateProgress);
       return true;
     },
-    [disabled, paint, status, updateProgress],
+    [disabled, paint, requestFrame, status, updateProgress],
   );
 
   const cancel = useCallback(() => {
@@ -153,11 +163,10 @@ function useHoldProgress({ disabled, duration, onConfirm, resetAfter }: HoldOpti
 
   useEffect(
     () => () => {
-      clearAnimationFrame();
       drainRef.current?.stop();
       if (resetTimerRef.current !== null) window.clearTimeout(resetTimerRef.current);
     },
-    [clearAnimationFrame],
+    [],
   );
 
   return { status, fillRef, activePointerRef, activeInputRef, activeKeyRef, begin, cancel };

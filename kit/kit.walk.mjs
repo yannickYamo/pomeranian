@@ -9,6 +9,16 @@ async function focusIsBack(api, opener, part) {
 }
 
 export default async function steps(api) {
+  await fields(api);
+  await overlays(api);
+  await lists(api);
+  await microInteractions(api);
+  await assistant(api);
+  await blocks(api);
+}
+
+// ---- Floor parts ----
+async function fields(api) {
   const { page, check, assert, firstErrorFocused } = api;
 
   // Button: pending, then done. Pending keeps focus on the button.
@@ -67,6 +77,10 @@ export default async function steps(api) {
     "tabs: the second tab is selected",
     (await page.getByRole("tab", { name: "Activity" }).getAttribute("aria-selected")) === "true",
   );
+}
+
+async function overlays(api) {
+  const { page, check } = api;
 
   // Dialog: open, closed by Escape, then by its Cancel button.
   await page.click("#open-dialog");
@@ -124,6 +138,10 @@ export default async function steps(api) {
   await toasts.filter({ hasText: "Change undone" }).waitFor();
   await check("toast: after its action");
   await toasts.first().waitFor({ state: "detached", timeout: 15000 });
+}
+
+async function lists(api) {
+  const { page, check, assert } = api;
 
   // Accordion: the first item open.
   await page.getByRole("button", { name: "What is kept?" }).click();
@@ -146,10 +164,6 @@ export default async function steps(api) {
   await check("list: loaded after retry");
   await page.click("#list-long");
   await check("list: long content");
-
-  await microInteractions(api);
-  await assistant(api);
-  await blocks(api);
 }
 
 // A face swap or a roll takes up to 400 ms; a state is measured once it has landed.
@@ -157,9 +171,14 @@ const landed = (page) => page.waitForTimeout(450);
 
 // ---- Micro-interactions ----
 async function microInteractions(api) {
+  await presses(api);
+  await holdToConfirm(api);
+  await choices(api);
+}
+
+async function presses(api) {
   const { page, check, assert } = api;
   const attr = (selector, name) => page.locator(selector).getAttribute(name);
-  const focusedText = () => page.evaluate(() => document.activeElement?.textContent ?? "");
 
   // Number ticker: a change, a very large count, none.
   await page.click("#ticker-add");
@@ -204,6 +223,10 @@ async function microInteractions(api) {
   await page.locator('#undo-archive[data-pending="false"]').waitFor({ timeout: 10000 });
   await landed(page);
   await check("undo: committed");
+}
+
+async function holdToConfirm(api) {
+  const { page, check, assert } = api;
 
   // Hold to confirm: a short press does nothing; a full hold confirms; the keyboard holds too.
   const hold = page.locator("#hold-delete");
@@ -225,6 +248,11 @@ async function microInteractions(api) {
   await page.keyboard.up("Space");
   assert("hold: the keyboard can hold", (await hold.getAttribute("data-status")) === "confirmed");
   await page.locator('#hold-delete[data-status="idle"]').waitFor({ timeout: 5000 });
+}
+
+async function choices(api) {
+  const { page, check, assert } = api;
+  const focusedText = () => page.evaluate(() => document.activeElement?.textContent ?? "");
 
   // Status badge: syncing, synced, failed.
   await page.click("#badge-run");
@@ -312,20 +340,27 @@ async function assistant(api) {
 }
 
 // ---- Blocks ----
+const within = (page, id) => page.evaluate((id) => Boolean(document.getElementById(id)?.contains(document.activeElement)), id);
+
 async function blocks(api) {
+  await agentRun(api);
+  await metricsBlock(api);
+  await settingsBlock(api);
+}
+
+async function agentRun(api) {
   const { page, check, assert } = api;
-  const within = (id) => page.evaluate((id) => Boolean(document.getElementById(id)?.contains(document.activeElement)), id);
 
   // Agent run: review, approve, writing, done, the pull request, the steps opened.
   const run = page.locator("#agent-block");
   await check("agent run: waiting for review");
   await run.getByRole("button", { name: "Approve and write" }).click();
-  assert("agent run: focus stays in the run after approval", await within("agent-block"));
+  assert("agent run: focus stays in the run after approval", await within(page, "agent-block"));
   await check("agent run: writing", { loading: true });
   await run.getByRole("button", { name: "Open pull request" }).waitFor();
   await check("agent run: done");
   await run.getByRole("button", { name: "Open pull request" }).click();
-  assert("agent run: focus stays in the run after opening", await within("agent-block"));
+  assert("agent run: focus stays in the run after opening", await within(page, "agent-block"));
   await check("agent run: pull request opened");
   await run.getByRole("button", { name: /^Ran 8 steps/ }).click();
   await run.getByRole("button", { name: /^Planned/ }).click();
@@ -345,13 +380,17 @@ async function blocks(api) {
   await landed(page);
   await check("agent run: the failed step opened");
   await run.getByRole("button", { name: "Run the tests again" }).click();
-  assert("agent run: focus stays in the run after a retry", await within("agent-block"));
+  assert("agent run: focus stays in the run after a retry", await within(page, "agent-block"));
   await run.getByRole("button", { name: "Open pull request" }).waitFor();
   await check("agent run: done after a retry");
   await page.click("#agent-rejected");
   await check("agent run: rejected");
   await page.click("#agent-long");
   await check("agent run: long content");
+}
+
+async function metricsBlock(api) {
+  const { page, check, assert } = api;
 
   // Metrics: a range, another figure, no comparison, a point inspected; then every state.
   const metrics = page.locator("#metrics-block");
@@ -377,12 +416,16 @@ async function blocks(api) {
   await page.click("#metrics-error");
   await check("metrics: error");
   await metrics.getByRole("button", { name: "Try again" }).click();
-  assert("metrics: focus stays in the block after a retry", await within("metrics-block"));
+  assert("metrics: focus stays in the block after a retry", await within(page, "metrics-block"));
   await check("metrics: retrying", { loading: true });
   await metrics.locator("fieldset").waitFor();
   await check("metrics: loaded after retry");
   await page.click("#metrics-long");
   await check("metrics: long content");
+}
+
+async function settingsBlock(api) {
+  const { page, check, assert } = api;
 
   // Settings: edited, saving, saved; another section; discarded; a bad address refused at its field.
   const settings = page.locator("section[aria-labelledby=settings-title]");
