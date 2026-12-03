@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## 2.2.0
+
+- **A signature effect only where it belongs.** A public page or a new product's identity ships one; a screen used all day, an internal tool or a change inside an existing product adds none unless the brief asks, and its signature is the designed key figure.
+- **Ready to plug in.** The brief takes a Copy line (supplied words are final, placed, never rewritten); the agent ends with a JSON result; answered decisions persist in `.pomeranian/rulings.md`. One direction by default, a second on request or at `thorough`.
+- **Pinned installs.** Every shadcn command names 4.23.0.
+- **A selftest that holds on any machine.** Lines that depended on font metrics or load now match the message, not the exact number.
 
 - **A short guide, one home per rule.** `references/screens.md` holds how a screen serves its job (it replaces `outcome-first-rules.md` and `laws.md`), `look.md` holds the bar, the world and the tells (it replaces `art-direction.md`), and `delight.md` holds micro-interactions and one table of motion values (it replaces `craft-and-delight.md` and `motion.md`). `customer.md` opens with six questions, each asked once with a suggested answer. New in the practice: wayfinding, density set by how often a screen is used, cognitive accessibility, and five checks a person runs. The heavier process (the fleet, staged runs, judges, the measuring manual) moves to `optional/`. `scripts/structure.mjs` fails when a named file or section is missing, when a sentence of 12 or more words is in two files, or when a file outgrows its limit.
 - **`pomeranian-review`, the end-of-build review.** The design tools' critics and polish run on the built screens, then a fresh verdict. It is not done until every step the change needs has run.

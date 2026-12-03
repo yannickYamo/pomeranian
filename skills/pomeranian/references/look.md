@@ -102,7 +102,7 @@ The register sets the world's volume:
 
 | Register | The world shows in | Motion |
 |---|---|---|
-| **Worked in all day** (editor, inbox, dashboard) | A face set for density, one designed figure, the colour of state, one drawn element | The touch, and a signature only where it speeds the work |
+| **Worked in all day** (editor, inbox, dashboard) | A face set for density, one designed figure, the colour of state, one drawn element | The touch; an added effect only when the brief asks |
 | **Visited** (order, track, book) | Every screen: the ground, the device, the figure | The value and trust moments with character |
 | **Public page** (landing, pricing, portfolio) | The whole first screen: the world is the argument | One signature move, an entrance with room |
 

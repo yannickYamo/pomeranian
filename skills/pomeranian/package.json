@@ -1,11 +1,13 @@
 {
   "name": "pomeranian",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "private": true,
   "description": "The measuring script of the Pomeranian design skill.",
   "license": "MIT",
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "measure": "node scripts/measure.mjs",
     "test": "bash scripts/selftest.sh",

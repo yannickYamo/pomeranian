@@ -20,14 +20,16 @@ and others give parts, never a second look; a clashing part is redone in the wor
 winning tool's critic binds; the other's advises. The brief's placement beats any tool's
 layout.
 
-**Signature.** Every new or redesigned surface ships one at the register's volume, and it
-is a pick of its own (the `signature` part), never left out; a change inside an existing
-product ships none. `effects-and-trends.md`'s five questions choose the effect, and the
-effect names the tool. On a quiet register the signature may be static (the designed
-figure, a dithered picture by Paper Shaders) or one moment that speeds the work (a figure
-that rolls in place by NumberFlow, a view transition by transitions-dev); it never loops,
-and it never moves on a screen used all day unless it speeds the work. Public page: a shader ground (Paper
-Shaders), 3D (React Three Fiber) or a scroll scene (GSAP, or `epic-design` with no WebGL).
+**Signature.** A public page, or a new product finding its identity, ships one effect at
+the register's volume as a pick of its own (the `signature` part). A screen used all day,
+an internal or operations tool, and a change inside an existing product add no effect
+unless the brief asks: there the signature is the designed key figure itself, built from
+type and the tokens. `effects-and-trends.md`'s five questions choose the effect, and the
+effect names the tool. Asked for on a quiet register, it is static (a dithered picture by
+Paper Shaders) or one moment that speeds the work (a figure that rolls in place by
+NumberFlow, a view transition by transitions-dev), and it never loops. Public page: a
+shader ground (Paper Shaders), 3D (React Three Fiber) or a scroll scene (GSAP, or
+`epic-design` with no WebGL).
 
 Each pick is a Tools line entry, keyed by the part names in
 `code` below (the keys of `assets/routing-cases.json`).

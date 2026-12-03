@@ -29,7 +29,7 @@ The skill is in your agent's skills folder (for example `~/.claude/skills/pomera
    waiting on a person, and its finish review and documenter left to the conductor's
    judges).
    Controls come from the floor, never hand-made: the project's own components; else
-   shadcn on Base UI (`npx shadcn@latest init`), themed through the bridge in
+   shadcn on Base UI (`npx shadcn@4.23.0 init`), themed through the bridge in
    `assets/tokens.css` so they carry the world; plain HTML uses native elements on the
    same tokens. Only parts proven in the repository's `kit/` are the floor. Motion comes
    last, from the delight plan, with the motion skills. Fetch a missing tool the way
@@ -44,8 +44,9 @@ The skill is in your agent's skills folder (for example `~/.claude/skills/pomera
    `scripts/fragments/worst-case.mjs`, and `scripts/fragments/first-view.mjs` on every
    screen) and only grows: a fix round adds assertions,
    never drops or loosens one.
-5. **Signature, never none:** the delight plan's moving moments with the motion skills,
-   then the one signature effect the Tools line names, at the register's volume, shaped by
+5. **Signature, when the Tools line names one:** the delight plan's moving moments with
+   the motion skills, then the one signature effect the Tools line names (a public page or
+   a new product's identity; on a quiet screen only when the brief asks), shaped by
    the five questions of `effects-and-trends.md`
    (React Bits in React; elsewhere the same effect in plain code with GSAP, Motion,
    anime.js or a small WebGL library), with a still for reduced motion and slow phones.

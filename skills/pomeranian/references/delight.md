@@ -92,8 +92,8 @@ What moves, for every file of this skill, is this one list. **With character:**
 4. **The touch:** press feedback and a hover that answers at once.
 
 **Plainly:** the standard component transitions. **Nothing else.** On a screen used all
-day, only the touch and a moment that speeds the work move; the signature may be static
-(`tools.md`, "Signature").
+day, only the touch and a moment that speeds the work move; the signature is the designed
+figure, with no added effect unless the brief asks (`tools.md`, "Signature").
 
 ## 5. The values
 

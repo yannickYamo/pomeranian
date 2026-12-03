@@ -38,7 +38,7 @@ means every blocking check passes. They come from the counted failure modes in `
 | J-6 | No text touches a line, a mark or a neighbour; nothing passes the right edge; worst-case names at 320 never cut what the customer reads | both | yes |
 | J-7 | The brief's Screens line holds: the top job leads with no press, every control in the first view serves a listed job (`first-view.mjs`), the rest is folded with its reason; at the main width the job gets most of the screen (no empty half, no phone column) | both | yes |
 | J-8 | No cluster of tells (three of one family), nothing in the category's own look, and the world's volume fits the register | art | yes |
-| J-9 | One signature, built with a named tool (Paper Shaders dither, grain or mesh; glass on controls; a transitions.dev or Motion transition; a 3D or scroll scene), noticed in a 3 s clip set beside the bar's captures; only the delight plan's moments move, each once | art | yes |
+| J-9 | On a public page or a new product's identity, one signature built with a named tool (Paper Shaders dither, grain or mesh; glass on controls; a transitions.dev or Motion transition; a 3D or scroll scene), noticed in a 3 s clip set beside the bar's captures; on any other screen, no added effect unless the brief asked; only the delight plan's moments move, each once | art | yes |
 
 Then minor findings, listed only.
 
