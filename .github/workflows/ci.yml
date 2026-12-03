@@ -46,6 +46,8 @@ jobs:
             skills/pomeranian/package-lock.json
       - run: npm ci
         working-directory: kit
+      - run: npm run lint
+        working-directory: kit
       - run: npm run build
         working-directory: kit
       - name: Serve the build
