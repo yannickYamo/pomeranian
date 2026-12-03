@@ -48,6 +48,7 @@ import { AssistantPart, ToolApprovalPart } from "./demos/ai";
 import { HoldPart, NumberTickerPart, SegmentedPart, StatusBadgePart, SubmitPart, UndoPart } from "./demos/micro";
 import { IsoLinePart } from "./demos/scenes";
 import { LayerStackPart } from "./demos/scenes-stack";
+import { DioramaPart } from "./demos/scenes-diorama";
 import { Part } from "./part";
 
 
@@ -473,6 +474,7 @@ export default function App() {
         <h2 className="pt-4 text-lg font-medium">Scenes</h2>
         <IsoLinePart />
         <LayerStackPart />
+        <DioramaPart />
       </main>
       <Toaster />
     </TooltipProvider>

@@ -1,0 +1,15 @@
+/* The room the board sits in. Light: an even studio, brighter where the board is. Dark: a
+   dim room with one pool of light on the board, never the light scene inverted. */
+.diorama-stage {
+  background:
+    radial-gradient(ellipse 62% 58% at 50% 56%, var(--raised), transparent 78%),
+    var(--surface);
+}
+
+@media (prefers-color-scheme: dark) {
+  .diorama-stage {
+    background:
+      radial-gradient(ellipse 52% 48% at 49% 58%, color-mix(in oklch, var(--raised) 78%, var(--text-quiet)), transparent 74%),
+      color-mix(in oklch, var(--ground) 72%, black);
+  }
+}

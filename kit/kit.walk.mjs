@@ -16,6 +16,7 @@ export default async function steps(api) {
   await assistant(api);
   await blocks(api);
   await scenes(api);
+  await diorama(api);
 }
 
 // ---- Floor parts ----
@@ -581,4 +582,63 @@ async function layerStackSamples(api, planes) {
     assert(`layer stack: ${id} draws ${count} planes`, (await planes()) === count);
     await check(`layer stack: ${id === "long" ? "long label" : `${id} layers`}`);
   }
+}
+
+// The diorama is measured as this browser draws it: live where it has WebGL, the still
+// image where it has none. Either way the labels are real text and a list names each station.
+async function dioramaState(api, value, stations) {
+  const { page, assert } = api;
+  const figure = page.locator("[data-diorama]");
+  await page.click(`#diorama-${value}`);
+  await page.locator("section[aria-labelledby=diorama-title]").scrollIntoViewIfNeeded();
+  if (value !== "loading") await page.locator('[data-diorama]:not([data-diorama="loading"])').waitFor({ timeout: 20000 });
+  const mode = await figure.getAttribute("data-diorama");
+  await figure.locator(".diorama-label").nth(stations - 1).waitFor();
+  assert(`diorama ${value}: a list names every station`, (await figure.locator("figcaption li").count()) === stations);
+  const hidden = await figure.evaluate((el) => [...el.querySelectorAll("canvas, img")].every((pic) => pic.closest("[aria-hidden=true]")));
+  assert(`diorama ${value}: the drawing is hidden from screen readers`, hidden);
+  return mode;
+}
+
+async function diorama(api) {
+  const { page, check, assert } = api;
+  const figure = page.locator("[data-diorama]");
+  const pause = figure.locator("[data-diorama-pause]");
+
+  // Default: live and moving, with a pause button of 44 px; or the still where WebGL is missing.
+  const mode = await dioramaState(api, "default", 4);
+  await check("diorama: default");
+  if (mode === "live") {
+    const box = await pause.boundingBox();
+    assert("diorama: the pause button is a 44 px target", box.width >= 44 && box.height >= 44);
+    await pause.click();
+    assert("diorama: paused, it offers play", (await pause.getAttribute("aria-label")) === "Play the workshop");
+    await check("diorama: paused");
+    await pause.click();
+  }
+
+  // Loading: the still image with its labels, until the first frame.
+  await dioramaState(api, "loading", 4);
+  assert("diorama loading: the still image shows", await figure.locator("img").isVisible());
+  await check("diorama: loading", { loading: true });
+
+  // No WebGL: the still image, its labels as text, nothing moving and no pause.
+  assert("diorama no WebGL: the still, not a canvas", (await dioramaState(api, "nowebgl", 4)) === "still");
+  assert("diorama no WebGL: no pause button", (await pause.count()) === 0);
+  await check("diorama: no WebGL");
+
+  // Reduced motion: a still frame, and so no pause button.
+  const reduced = await dioramaState(api, "reduced", 4);
+  assert("diorama reduced motion: held still", reduced === "reduced" || reduced === "still");
+  assert("diorama reduced motion: no pause button", (await pause.count()) === 0);
+  await check("diorama: reduced motion");
+
+  // Three and five stations, and a label long enough to wrap.
+  await dioramaState(api, "three", 3);
+  await check("diorama: three stations");
+  await dioramaState(api, "five", 5);
+  await check("diorama: five stations");
+  await dioramaState(api, "long", 4);
+  assert("diorama long label: shown whole", (await figure.innerText()).includes("Check every seam twice before it ships"));
+  await check("diorama: long label");
 }

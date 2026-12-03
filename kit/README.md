@@ -27,7 +27,8 @@ To use a block or micro-interaction in another app, bring:
 - the `@/` alias pointing at your `src/` (in `vite.config.ts` and `tsconfig.json`);
 - the `cn` helper: `src/lib/utils.ts`, which re-exports the `cn` package at 0.5.2;
 - the tokens: `src/index.css` imports `skills/pomeranian/assets/tokens.css` by relative path, so copy `tokens.css` into your app and import it from your own stylesheet;
-- `motion` at exactly 12.43.0.
+- `motion` at exactly 12.43.0;
+- for `scenes/diorama` only: `three` 0.187.0, `@react-three/fiber` 9.8.2 and `@react-three/drei` 10.7.9, exactly. Its two still images live in its folder; re-shoot them if you change the default scene.
 
 ## Proven blocks and micro-interactions
 
@@ -37,7 +38,9 @@ dependency is `motion` at exactly 12.43.0; every colour, radius, shadow and font
 theme, and every duration and spring from `src/lib/motion.ts`.
 
 The gate a new piece passes to join: its source read (no network, telemetry, external URLs or
-eval; dependencies only `motion` and what the kit has); our tokens only, no catalogue look;
+eval; dependencies only `motion` and what the kit has, except that one block, `scenes/diorama`,
+may use `three` 0.187.0, `@react-three/fiber` 9.8.2 and `@react-three/drei` 10.7.9 at exactly those
+versions, loaded lazily so no other page carries them); our tokens only, no catalogue look;
 every state shown on the page (default, loading, empty, error, long content, disabled); durations
 inside `delight.md` (press 100–160 ms, a sequence ends by 450 ms, nothing over 500 ms), still
 under reduced motion, a press acknowledged at once, undo over a confirm, 44 px targets on touch,
@@ -64,3 +67,4 @@ lucide; springs and durations from `src/lib/motion.ts`; touch heights `pointer-c
 | `blocks/settings-page` | Edit profile, notifications, security, billing; save or discard | default, unsaved changes, invalid email, save failed with retry, saved, long values | built on the kit's Field, Input, Select, Switch; tab content without animation; invalid field focused in its section; Ctrl/Cmd+S saves |
 | `scenes/iso-line` | A product's process drawn as objects on a table: a screen feeds slabs that step down to the right | default, each stage active, paused, reduced motion, long label, two and five stages | ours, not adapted: a 150-line isometric helper (`iso.ts`) and the scene as data (`scene.ts`); faces on theme tokens, ink on paper in light; slabs rise once inside 450 ms; the active object lifts on the default spring; the flowing route pauses off screen and has a 44 px pause control; still under reduced motion |
 | `scenes/layer-stack` | An exploded isometric stack of planes, each holding real UI, with labelled leaders and points travelling up dotted connectors | default, a layer focused, a layer lifted, paused, reduced motion, two layers, five layers, long label | new here, not adapted: CSS 3D with no perspective; the scene is data (`layers`, `connectors`); entrance and lift on the default spring with a 40 ms stagger; points loop only on screen, with a 44 px pause control; still and open under reduced motion |
+| `scenes/diorama` | A soft clay workshop: items enter, pass the stations, leave finished. Stations and items are data | default (live, with pause), loading (still image), no WebGL, reduced motion, three stations, five stations, long label | our own (no third-party source); palette derived from `--accent` and `--ground` at runtime; three.js only in a lazy chunk; paused off screen and in a hidden tab; still under reduced motion; DPR capped at 2; labels are real text pills, a hidden list names each station |
