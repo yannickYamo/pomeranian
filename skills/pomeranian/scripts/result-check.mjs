@@ -18,7 +18,7 @@ const kind = (value) => (Array.isArray(value) ? "array" : value === null ? "null
 const fits = (value, type) => kind(value) === type || (type === "number" && kind(value) === "integer");
 
 /** Every problem with `value` at `where`, against `rule`. */
-export function problems(value, rule, where = "result") {
+function problems(value, rule, where = "result") {
   if (rule.enum && !rule.enum.includes(value)) return [`${where} is ${JSON.stringify(value)}, not one of ${rule.enum.join(", ")}`];
   if (rule.type && !fits(value, rule.type)) return [`${where} is ${kind(value)}, not ${rule.type}`];
   const found = [];
@@ -58,4 +58,5 @@ function main(argv) {
   return 1;
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) process.exitCode = main(process.argv.slice(2));
+// Always runs: a check that compares its own path with argv[1] does nothing through a symlink.
+process.exitCode = main(process.argv.slice(2));

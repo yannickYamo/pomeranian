@@ -453,6 +453,10 @@ for want in "result has no self_reviewed" "result.verdict is \"maybe\"" "result.
 done
 sed -n '/^   ```json/,/^   ```$/p' "$here/../../../agents/pomeranian.md" | sed '1d;$d' >"$work/agent-result.json"
 check_result "$work/agent-result.json" || { echo "result-check: the example in agents/pomeranian.md is not valid"; status=1; }
+# Called through a symlink (as /tmp is on some systems), it still checks.
+ln -s "$here" "$work/scripts-link"
+node "$work/scripts-link/result-check.mjs" "$here/fixtures/result-bad.json" >"$out" 2>&1
+[ "$?" -eq 1 ] || { echo "result-check: through a symlink, the bad result did not exit 1"; status=1; }
 
 # Tool selection: the owner's cases score the good picks clean; planted over-selection fails.
 select_eval() { node "$here/selection-eval.mjs" "$here/../assets/routing-cases.json" "$@" >"$out" 2>&1; }
