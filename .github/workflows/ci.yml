@@ -16,8 +16,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
-      - run: npx playwright-core install --with-deps chromium
+          cache: npm
+          cache-dependency-path: skills/pomeranian/package-lock.json
+      - run: npm ci
+      # The browser is cached per playwright-core version; its system libraries are not.
+      - id: playwright
+        run: echo "version=$(node -p "require('playwright-core/package.json').version")" >> "$GITHUB_OUTPUT"
+      - id: browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ms-playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+      - if: steps.browsers.outputs.cache-hit != 'true'
+        run: npx playwright-core install --with-deps chromium
+      - if: steps.browsers.outputs.cache-hit == 'true'
+        run: npx playwright-core install-deps chromium
       - run: npm run lint
       - run: npm test
   kit:
@@ -27,6 +40,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            kit/package-lock.json
+            skills/pomeranian/package-lock.json
       - run: npm ci
         working-directory: kit
       - run: npm run build
@@ -37,10 +54,23 @@ jobs:
           nohup npx vite preview --host 127.0.0.1 --port 4173 --strictPort > preview.log 2>&1 &
           for i in $(seq 1 30); do curl -sf http://127.0.0.1:4173/ >/dev/null && exit 0; sleep 1; done
           echo "the preview server did not start"; exit 1
-      - run: npm install
+      # Measuring needs only playwright-core: the linters stay in the test job.
+      - run: npm ci --omit=dev
         working-directory: skills/pomeranian
-      - run: npx playwright-core install --with-deps chromium
+      - id: playwright
         working-directory: skills/pomeranian
+        run: echo "version=$(node -p "require('playwright-core/package.json').version")" >> "$GITHUB_OUTPUT"
+      - id: browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ms-playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+      - if: steps.browsers.outputs.cache-hit != 'true'
+        working-directory: skills/pomeranian
+        run: npx playwright-core install --with-deps chromium
+      - if: steps.browsers.outputs.cache-hit == 'true'
+        working-directory: skills/pomeranian
+        run: npx playwright-core install-deps chromium
       - name: Measure the kit (light)
         working-directory: skills/pomeranian
         run: node scripts/measure.mjs http://127.0.0.1:4173/ --steps ../../kit/kit.walk.mjs --widths 1280,390
