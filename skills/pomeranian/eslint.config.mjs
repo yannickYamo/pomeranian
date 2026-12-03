@@ -6,6 +6,12 @@ export default [
   {
     files: ["scripts/**/*.mjs"],
     languageOptions: { ecmaVersion: 2024, sourceType: "module", globals: { ...globals.node, ...globals.browser } },
-    rules: { eqeqeq: "error", "prefer-const": "error", "no-var": "error", "no-unused-vars": ["error", { caughtErrors: "none" }] },
+    rules: {
+      eqeqeq: "error",
+      "prefer-const": "error",
+      "no-var": "error",
+      "no-unused-vars": ["error", { caughtErrors: "none" }],
+      "max-lines-per-function": ["error", { max: 80, skipBlankLines: true, skipComments: true }],
+    },
   },
 ];

@@ -16,6 +16,19 @@ Adding a part: `npx shadcn@4.23.0 add <part>` in `kit/`, show it in `src/App.tsx
 states, open and close it in `kit.walk.mjs` with a `check()` per state. It enters the floor only
 when both runs exit 0; a shadcn default that fails is fixed in `src/components/ui/`, not in measure.
 
+`npm run lint` in `kit/` type-checks and fails on any function over 80 lines.
+
+## Copy a block
+
+To use a block or micro-interaction in another app, bring:
+
+- the piece's folder (or file), and any `src/components/ui/` or `src/components/motion/` part it imports;
+- `src/lib/motion.ts`, and `src/components/blocks/shared/` if the block imports from it;
+- the `@/` alias pointing at your `src/` (in `vite.config.ts` and `tsconfig.json`);
+- the `cn` helper: `src/lib/utils.ts`, which re-exports the `cn` package at 0.5.2;
+- the tokens: `src/index.css` imports `skills/pomeranian/assets/tokens.css` by relative path, so copy `tokens.css` into your app and import it from your own stylesheet;
+- `motion` at exactly 12.43.0.
+
 ## Proven blocks and micro-interactions
 
 Thirteen pieces adapted from better-design (MIT, credited in `THIRD_PARTY.md`). For an app
