@@ -1,5 +1,5 @@
 {
-  "about": "Contexts with the right tool per part, labelled by the owner, for scoring tool selection (references/tools.md) with scripts/selection-eval.mjs. `labels` are the parts the case needs, each one tool name or a list of names for the same pick; a part left unpicked counts as the floor. `open` lists parts the case may also take, unscored. `not` lists tools that would be over-selection; so does any other part picked with a tool. Add a case whenever the owner corrects a pick.",
+  "about": "Contexts with the right tool per part, labelled by the owner (a case marked `proposed` awaits its label), for scoring tool selection (references/tools.md) with scripts/selection-eval.mjs. `labels` are the parts the case needs, each one tool name or a list of names for the same pick; a part left unpicked counts as the floor. `open` lists parts the case may also take, unscored. `not` lists tools that would be over-selection; so does any other part picked with a tool. Add a case whenever the owner corrects a pick.",
   "cases": [
     {
       "id": "existing-site-polish",
@@ -26,7 +26,6 @@
       "labels": {
         "directions": "Hallmark"
       },
-      "needs_yes": ["Hallmark"],
       "open": ["signature"],
       "not": ["better-design systems"]
     },
@@ -55,7 +54,6 @@
       "labels": {
         "frame animation": "oil-motion"
       },
-      "needs_yes": ["oil-motion"],
       "open": ["directions", "signature"],
       "not": ["React Three Fiber with drei"]
     },
@@ -65,7 +63,6 @@
       "labels": {
         "3d": ["headless Blender to GLB to Three.js", "blender-web-3d-skill"]
       },
-      "needs_yes": ["blender-web-3d-skill"],
       "open": ["directions", "signature"],
       "not": ["oil-motion"]
     },
@@ -148,7 +145,6 @@
       "labels": {
         "directions": "scroll-craft"
       },
-      "needs_yes": ["scroll-craft"],
       "proposed": "written for the lean rule; awaiting the owner's label"
     }
   ]

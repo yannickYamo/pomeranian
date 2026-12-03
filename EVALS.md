@@ -62,9 +62,9 @@ Counted from the judge reports of one blind round (four briefs, the walk and the
 
 Beyond the modes: two of the 60 were regressions made by a fix round (so steps files only grow); three findings were reversed by a later fresh judge, and one rule got three answers from three judges (so rulings are logged and read first); three were missed by the measuring script (text past the edge under clipped overflow, a shift at the press, focus lost to `<body>`).
 
-## Calibration
+## The owner's blind votes so far
 
-The labels are the owner's blind votes: for each pair, the side picked, whether each would ship, and the reason, mapped to a check. That gives each check a pass or fail label per side.
+For each pair: the side picked, whether each would ship, and the reason, mapped to a check. These are labels, not a calibration: nine rows (one not voted), none held out, and no rate computed from them.
 
 | Round | Brief | Owner picked | Owner's reason, as a check | Judges on the Pomeranian side |
 |---|---|---|---|---|
@@ -78,20 +78,21 @@ The labels are the owner's blind votes: for each pair, the side picked, whether 
 | 8 | plant watering, phone | Pomeranian (both would ship) | good | not yet: J-5, J-6, J-7 (stricter than the owner) |
 | 9 | developer tool, landing page, three builds | none would ship; leaned Pomeranian | bugs and unfinished controls: J-2 fail; the dither's rendering defects | art ship; walk not yet: J-2, J-3 |
 
-Each blind round asks two questions, in this order: which serves you better (what is shown, what is hidden, how fast the job is done), then which looks better. The checks of the first (J-1 to J-7) are calibrated on the first answer, J-8 and J-9 on the second; the first ranks first.
+Each blind round asks two questions, in this order: which serves you better (what is shown, what is hidden, how fast the job is done), then which looks better. The first ranks first.
 
-- **Split** the labels 10–20% train (examples in a check's critique), 40–45% dev (tuning) and 40–45% test (read once per change) once there are about 20 labelled pairs; until then no rate is claimed.
-- **Report** TPR (the owner failed it and the judge failed it) and TNR (the owner passed it and the judge passed it) per check, never raw agreement. The target is about 90% each.
-- **Shadow first:** a new or changed check or judge runs beside the current one, its verdict traced but not acted on, until its test rates are reported.
-- **Selection accuracy:** `scripts/selection-eval.mjs` scores picks on `skills/pomeranian/assets/routing-cases.json` (contexts the owner labelled, each with the right tool per part and the tools that would be over-selection), written by an agent that read only `references/tools.md` and each case's context. It fails on any over-selection or accuracy under `--min` (0.8). Each live `route` event the owner marks right or wrong counts too. A change to `tools.md` is promoted only when its score matches or beats the current one.
-- **Per stage:** `trace.mjs summary` gives the transition failure matrix (the last stage that succeeded against the stage that failed).
-- **Review:** about 100 traces first, random then targeted, the owner writing the most upstream error of each; then 30 minutes a week. A trace is JSONL, so it reads as a spreadsheet.
+## Tool selection: a scorer self-check
 
-## Changing the skill
+`scripts/selection-eval.mjs` scores picks against `skills/pomeranian/assets/routing-cases.json`: 16 cases, 10 labelled by the owner and 6 proposed and awaiting a label. It fails on any over-selection or on accuracy under `--min` (0.8). The picks it is tested with, `scripts/fixtures/picks-good.json`, were written by hand from the same labels, so they pass by construction. No case is held out, and no agent writes picks. What it shows is that the scorer counts hits, misses and over-selection correctly; it says nothing yet about how well `references/tools.md` picks.
 
-- **Golden set.** Every significant bug becomes a regression fixture in the self-test or a steps assertion. A change to a rule, a check, a judge or a model is promoted only if it beats the current one on the fixed brief set (the self-test plus the four briefs above); a small gain is rerun before it is believed.
-- **Rule addresses.** A prose rule is addressed by its file and the first words of its line (`screens.md: Hick`), so rules carry no inline tags to maintain; the ablation run lists each rule it removed by that address. The judges' checks keep their IDs, `J-1` to `J-9`.
-- **Ablation, on each model release,** by a model that did not write the rules: a novelty scan first flags what the new model already does unprompted; then each flagged rule is removed and the fixed brief set rerun with the checks. A rule whose removal moves no check rate and no owner pick is cut. Exact values (thresholds, tokens) stay unless a run shows them unused. A "never" that can be measured becomes a check in the script instead. Cuts go through a reviewed pull request; the tag before it is the rollback.
+## The real eval, after about 20 real runs
+
+Once the owner has labelled about 20 real runs:
+
+1. **Error analysis first.** Read every run, write down the most upstream failure of each, and group them into modes, as in the failure-mode table above.
+2. **A golden set of real failures.** Each mode gets cases from those runs: a fixture, a steps assertion, or a selection case with the owner's label. Significant bugs already become regression fixtures in the self-test.
+3. **Held-out labels.** Checks and selection are scored on labels they were not written or tuned on, reported as the true-positive rate (the owner failed it and the check failed it) and the true-negative rate (the owner passed it and the check passed it), never raw agreement.
+
+Model judges of taste are close to random against a person's eye, so the owner's eye stays the final judge of the look. Model judges are kept for what a receipt can answer: a state reached, a figure recomputed, a line crossed.
 
 ## Time and tokens
 
@@ -99,7 +100,8 @@ On the same consumer apps, the budgeted method took about 20 minutes and about 1
 
 ## What is not established
 
-- **The checks are not yet calibrated.** Until test TPR and TNR exist, a judge's "ship" is a first opinion.
+- **The judges' checks are not calibrated.** No held-out labels exist, so a judge's "ship" is a first opinion.
+- **Tool selection is not measured.** Only the scorer is tested; no real picks have been scored.
 - **The script is a floor, not a judge.** In the rebuild it raised no failure on a first build that was missing a whole column and had not loaded its typeface. A person or a reviewer caught those. It does not see whether the main content gets room, whether a figure wraps, or anything about meaning.
 - **Few runs.** One rebuild and one request with a baseline, each run once. The public-page path, the reference path and the correction round have not been run on a real project. A set of requests across surfaces, each built with and without the skill and judged blind by a person, would make "better" a number.
 - **Not every exemption is in the self-test.** The skips for sticky bars, nested controls, wrapped links, drawings and screen-reader text were checked on a separate set of pages, not by `npm test`.
