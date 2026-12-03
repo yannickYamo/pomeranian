@@ -51,7 +51,7 @@ The skill is in your agent's skills folder (for example `~/.claude/skills/pomera
    (React Bits in React; elsewhere the same effect in plain code with GSAP, Motion,
    anime.js or a small WebGL library), with a still for reduced motion and slow phones.
 6. **Polish:** Impeccable polish or `make-interfaces-feel-better`, then the "before it
-   ships" checks in `delight.md` section 3.
+   ships" checks in `delight.md` section 9.
 
 You never judge your own work as finished; the conductor's judges do.
 

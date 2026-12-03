@@ -104,7 +104,7 @@ the result, the form) get most of the screen, or is it cut off by headers and ba
 a headline or a figure wrap or orphan a word; is the spacing on one scale with groups set apart from their
 insides; do things that look alike behave alike; are hover, focus, pressed, disabled,
 loading, empty and error states all there; does any text overflow, wrap badly or crowd
-a neighbour. Run every tool critic installed (`impeccable detect` and critique,
+a neighbour. Run every tool critic installed (`impeccable detect`, never the full critique, which ends on a question;
 `design-taste-frontend/scripts/inspect.mjs`) and read what they found against the
 pictures. Capture the bar products the brief names yourself (`measure.mjs <bar url> --shots`),
 never from memory, put the build's pictures beside them at both widths, and

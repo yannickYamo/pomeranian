@@ -71,10 +71,9 @@
       "context": "A desktop dashboard for a small shop to handle today's orders, worked in all day, React.",
       "labels": {
         "directions": "Impeccable",
-        "figures": "NumberFlow",
-        "signature": "transitions-dev"
+        "figures": "NumberFlow"
       },
-      "not": ["Paper Shaders", "Taste", "GSAP", "React Bits"]
+      "not": ["Paper Shaders", "Taste", "GSAP", "React Bits", "transitions-dev"]
     },
     {
       "id": "phone-app-money",

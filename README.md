@@ -109,8 +109,10 @@ Pomeranian is one small agent with one job, so a writing tool or a software fact
 **Out:** the built screens, the verdict, and the open decisions, each with the default it took. The last block of the reply is the same, for machines:
 
 ```json
-{"verdict": "ship | not yet", "blockers": [], "open_decisions": [{"question": "", "default": "", "undo": ""}],
- "assumed": [], "not_verified": [], "shots": [], "measure_exit": 0}
+{"verdict": "ship | not yet", "address": "", "blockers": [],
+ "open_decisions": [{"question": "", "default": "", "undo": ""}],
+ "decided": [{"what": "", "undo": ""}], "assumed": [], "not_verified": [],
+ "shots": [], "measure_exit": 0}
 ```
 
 Answered decisions go into `.pomeranian/rulings.md`, and every later run honors them. Ask for `quick` on a prototype, `layout` for a tidier pass, `standard` for a new screen (the default) or `thorough` before a release.

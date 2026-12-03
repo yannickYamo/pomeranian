@@ -205,8 +205,9 @@ below the fold. Motion durations: `delight.md`.
   another step ends in "…". Everything works by keyboard alone.
 
 ## 15. Widths and targets
-- **Widths** checked: 1280, 390 and 320 by default; a product used only at a desk, its
-  main width and one more.
+- **Widths** measured: 1280 and 390 by default (`measure.mjs`'s own default); add 320 for
+  worst-case names (J-6) and at `thorough`. A product used only at a desk: its main width
+  and one more.
 - **Targets:** 44 px on touch, 24 px at the least with a pointer; the hit area is larger
   than a small mark, and pressable rows have no dead gaps between them.
 - The answer leads, with the picture on the same screen. No sideways page scroll; a

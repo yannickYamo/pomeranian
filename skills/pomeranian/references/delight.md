@@ -1,9 +1,7 @@
 # Delight and motion: what is earned, and the values
 
 This file is which moments are earned, what may move, at what values, and how it holds
-under reduced motion. The people
-named in brackets are the source of each rule, from their public talks and interviews;
-quoted words are theirs, the rest paraphrase. The craft of a single animation (press
+under reduced motion. The craft of a single animation (press
 scale, origins, interruption, springs, gestures) belongs to the motion skills: read `emil-design-eng`,
 `animate`, `choreograph` and `gestures`. This file cites them rather than restating them.
 

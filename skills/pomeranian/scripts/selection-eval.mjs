@@ -57,6 +57,10 @@ let hits = 0;
 let scored = 0;
 let over = 0;
 for (const c of cases) {
+  if (c.proposed) {
+    console.log(`-- ${c.id} (proposed, awaiting a label: not scored)`);
+    continue;
+  }
   const picked = Object.fromEntries(Object.entries(picks[c.id] ?? {}).map(([part, tool]) => [norm(part), tool]));
   const labels = Object.fromEntries(Object.entries(c.labels ?? {}).map(([part, want]) => [norm(part), want]));
   const open = new Set((c.open ?? []).map(norm));

@@ -56,8 +56,9 @@ Minutes, and no question the files can answer.
   reaches the outcome fastest, with one line on why. The owner sees the shapes only if
   they asked to explore.
 - **Look**, when it is not set: from a reference, `from-a-reference.md` replaces the rest
-  of this section. Otherwise two or three directions, one per tool (Impeccable's world
-  step, Taste's draw), written, not built. Choose by asking in order: does the device
+  of this section. Otherwise one direction from the tool that fits the surface (Impeccable's world
+  step, Taste's draw), written, not built; a second from the other tool when the owner
+  asks or at `thorough` (`look.md` section 3). Choose by asking in order: does the device
   carry the answer; is it outside the category's own look; does its volume fit the
   register; is it the world in the sentence, or a better one? The first question that
   separates them decides; on a tie, the lead tool for the surface in `tools.md`. Keep the
@@ -123,7 +124,7 @@ is a strong first opinion; the owner has the last word on taste.
 To the owner, in plain words (SKILL.md, "Talking to the owner"): the page, what is better
 for their customers, the walk from a cold start to the outcome in presses and seconds,
 what was assumed, the calls that are theirs with a recommendation each, and the calls
-made for them (the direction and the two not taken, labels reworded, things moved), each
+made for them (the direction and any not taken, labels reworded, things moved), each
 easy to undo. Then what to watch after launch: the moment that shows a customer got
 value, the event to record, and a fifteen-minute test with three real customers
 (`customer.md` section 10). In a file in the project: what was verified and how, what
@@ -154,7 +155,7 @@ Kept in the project's `.pomeranian/`, read at intake and by every reviewer.
 ## 8. The budget
 
 Time and tokens are part of the product. Each step is boxed:
-- **The context pack** about 5 minutes; **directions** two or three in parallel, about 5
+- **The context pack** about 5 minutes; **directions** one, or two in parallel at `thorough`, about 5
   to 10 minutes, written, not built; **the identity** (with no brand) about 5 minutes;
   **the look loop** at most two short rounds. The look is never the step saved.
 - **Read** only the references a step names for this job; never all.
@@ -177,7 +178,7 @@ harnesses stop a started agent from starting more, so only the conductor fans ou
 
 | Agent | Gets | Returns |
 |---|---|---|
-| `pomeranian-direction`, two or three in parallel | the pack and one tool to drive | one direction, written |
+| `pomeranian-direction`, one (two at `thorough`) | the pack and one tool to drive | one direction, written |
 | `pomeranian-builder` | the pack and the chosen direction's sheet | the build, measured until nothing fails |
 | `pomeranian-judge`, two in parallel | the running build, the pack, the pictures, the steps file, one lens | the checks of `optional/reviewer-briefs.md`, ship or not yet |
 

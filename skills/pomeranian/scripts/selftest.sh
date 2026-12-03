@@ -444,10 +444,14 @@ select_eval() { node "$here/selection-eval.mjs" "$here/../assets/routing-cases.j
 select_eval "$here/fixtures/picks-good.json" || { echo "selection-eval: the good picks did not exit 0"; status=1; }
 expect "selection good" "over-selection 0"
 refuse "selection good" "  miss "
+expect "selection good" "(proposed, awaiting a label: not scored)"
 select_eval "$here/fixtures/picks-over.json"
 [ "$?" -eq 1 ] || { echo "selection-eval: planted over-selection did not exit 1"; status=1; }
 expect "selection over" "over-selection 4"
-expect "selection over" "over  motion: transitions-dev is in the case's not list"
+expect "selection over" "over  signature: transitions-dev is in the case's not list"
+expect "selection over" "over  motion: GSAP is in the case's not list"
+expect "selection over" "over  type: Utopia, a part this case does not need"
+refuse "selection over" "  miss "
 expect "selection over" "over  system: Taste, a part this case does not need"
 select_eval "$here/fixtures/picks-good.json" --min 1.5
 [ "$?" -eq 2 ] || { echo "selection-eval: a --min above 1 was not refused"; status=1; }

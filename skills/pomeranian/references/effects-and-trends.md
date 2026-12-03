@@ -80,7 +80,7 @@ Where the person is the product, the page may be an experience. The bar is in
 - **A still, sober version** of the same page, linked openly; reduced motion, no WebGL
   and a slow phone get it, with every word and action. The heavy-piece rules above hold.
 - **Archive images, not generated ones:** Wikimedia Commons, Library of Congress,
-  Rijksmuseum, NASA, Biodiversity Heritage Library. Public domain or CC only, the source
+  Rijksmuseum, Wellcome Collection, Biodiversity Heritage Library. Public domain or CC only, the source
   recorded for each, a mono caption with the source under each, and a colophon listing
   the faces and the image licences.
 - Each move still passes the five questions below.

@@ -27,7 +27,9 @@
   "work-screen-dashboard": {
     "directions": "Impeccable",
     "figures": "NumberFlow",
-    "signature": "transitions-dev"
+    "signature": "transitions-dev",
+    "motion": "GSAP",
+    "type": "Utopia"
   },
   "phone-app-money": {
     "figures": "NumberFlow",

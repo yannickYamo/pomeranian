@@ -50,26 +50,26 @@ Each pick is a Tools line entry, keyed by the part names in
 | **Layout** (`layout`) | | | | | |
 | Impeccable `layout`, `typeset` | Regroups an existing screen's order, rhythm and type | An existing screen's composition or type is off | A new build (the direction owns it) | As Impeccable | The brief's placement |
 | **Components** (`components`, `drawer`, `chart`) | | | | | |
-| The floor | Accessible controls on the system | Always first | | Installed, or `npx shadcn` | Component, states, tokens |
+| The floor | Accessible controls on the system | Always first | | Installed, or `npx shadcn@4.23.0` | Component, states, tokens |
 | Base UI | Swipe drawer, combobox, one-time code | A drawer or sheet in React | Plain HTML: native `<dialog>` | npm | Tokens |
-| better-design registry | Micro-interactions with character; model-interface blocks | A new piece joins only through the kit's gate (`kit/README.md`) | The floor has it | npx shadcn add; needs `motion` | Its source read |
-| React Bits | One show-stopper piece | React, the direction needs one | A second piece; not React | npx shadcn add; Commons Clause | Its source read |
+| better-design registry | Micro-interactions with character; model-interface blocks | A new piece joins only through the kit's gate (`kit/README.md`) | The floor has it | `npx shadcn@4.23.0 add`; needs `motion` | Its source read |
+| React Bits | One show-stopper piece | React, the direction needs one | A second piece; not React | `npx shadcn@4.23.0 add`; Commons Clause | Its source read |
 | `dataviz` with Recharts | A chart that reads right | Any chart | One figure | With shadcn | Units, `screens.md` §12 |
 | **Motion** (`motion`, `figures`, `frame animation`; values and library in `delight.md`) | | | | | |
-| transitions-dev, then transitions-polish | Ready CSS transitions for components and thinking states | Component motion; a quiet screen's view transition | Motion the plan doesn't name | `npx transitions-dev add`, free ones need no account | Timing tokens |
+| transitions-dev, then transitions-polish | Ready CSS transitions for components and thinking states | Component motion; a quiet screen's view transition | Motion the plan doesn't name | `npx transitions-dev@0.3.0 add`, free ones need no account | Timing tokens |
 | Motion skills (`animate`, `choreograph`, `gestures`) | One animation decided in order; several together; drag and sheets | A delight moment no recipe covers | A standard transition | Skill | The moment |
 | GSAP (`gsap-*` skills) | Timelines and scroll scrubbing | A sequence or scroll scene | One enter or hover | npm | The moment |
-| NumberFlow | A figure that rolls to its new value | A figure changes in place | Static figures | `@number-flow/react` or `number-flow` | The format |
+| NumberFlow | A figure that rolls to its new value | A figure changes in place | Static figures | `npm i -E @number-flow/react@0.6.2` or `number-flow` | The format |
 | oil-motion **(yes)** | Frames from a video driven by scroll, pointer or drag | Footage to scrub | No footage; else GSAP on a `<canvas>` | Python, ffmpeg | The footage |
 | **Signature effects** (`signature`, `3d`) | | | | | |
-| Paper Shaders | Grounds and pictures: dither, halftone, grain, mesh | A public page's ground; a dithered picture on a quiet screen | Behind work content | `npm i -E @paper-design/shaders-react`, the latest release, any stack | A still for reduced motion |
+| Paper Shaders | Grounds and pictures: dither, halftone, grain, mesh | A public page's ground; a dithered picture on a quiet screen | Behind work content | `npm i -E @paper-design/shaders-react@0.0.82`, any stack | A still for reduced motion |
 | `epic-design` | Scroll storytelling in 2.5D, no WebGL | A cinematic public page | A work screen | Skill | Scenes in the brief's order |
 | scroll-craft **(yes)** | A whole page where scroll is the timeline: video scrubbed, pinned acts, a layered hero, a page grammar checked against earlier builds | A public page whose brief is the scroll experience itself | A product screen; one scroll scene (GSAP); 2.5D effects in a normal page (`epic-design`) | Plugin (MIT), Chrome, ffmpeg; its image and video generation is a paid third-party service that receives your images, off unless the owner says yes | Real brand photos and footage, or that yes |
 | React Three Fiber with drei | Real 3D, compressed by glTF-Transform | A page built around one object | Decoration | npm, heavy | A model or a primitive |
 | blender-web-3d-skill **(yes)** | Headless Blender to GLB to Three.js | The object must be modelled | A primitive will do | Blender, third-party | The object |
 | **Imagery** (`imagery`, `demo`) | | | | | |
 | One icon set (Lucide, Phosphor, Tabler) | Icons in the text colour | One set per project | The project has one | npm | |
-| hairline | Interactive isometric line figures | A drawn device in line | Photographs fit better | `npm i @lucasmarkes/hairline` | The figure |
+| hairline | Interactive isometric line figures | A drawn device in line | Photographs fit better | `npm i -E @lucasmarkes/hairline@0.5.1` | The figure |
 | `stageshow` | The product's own UI as the hero; cursor demos | The product is the picture | A screenshot is enough | Skill | The built screens |
 | Remotion MCP **(yes)** | Programmatic video | A product film | A still | Hosted: no secrets or private code | Stageshow screens |
 | **Polish and critique** (`polish`, `critique`; `pomeranian-review` runs them; a pick only when polish is the job) | | | | | |

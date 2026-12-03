@@ -116,12 +116,12 @@ function readFlags(argv) {
 
 function parseArgs(argv) {
   const { url, flags } = readFlags(argv);
-  const numbers = (text) => String(text).split(",").map(Number).filter(Boolean);
+  const numbers = (text) => String(text).split(",").map(Number);
   for (const name of ["widths", "scale"]) {
-    if (flags[name] !== undefined && !numbers(flags[name]).length) throw new Error(`--${name} needs numbers, as in 1280,390`);
+    if (flags[name] !== undefined && !numbers(flags[name]).every((n) => n > 0)) throw new Error(`--${name} needs numbers, as in 1280,390`);
   }
   const timeout = Number(flags.timeout ?? DEFAULT_TIMEOUT_S);
-  if (!(timeout > 0 && timeout <= MAX_TIMEOUT_S))
+  if (!(timeout >= 1 && timeout <= MAX_TIMEOUT_S))
     throw new Error(`--timeout needs a number of seconds from 1 to ${MAX_TIMEOUT_S}, as in 120`);
   const hosts = (text) =>
     text

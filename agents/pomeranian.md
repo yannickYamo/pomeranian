@@ -48,7 +48,7 @@ re-reviewed marked as such. Never hand over a known blocker unfixed.
    one sentence.
 4. Open decisions: only what an owner must decide (the world and the direction you
    built on, and the alternative if a second was made; brand, the product's real name, the
-   words they use with customers, a price, removing anything the product says), each
+   words they use with customers unless a Copy file supplies them, a price, removing anything the product says), each
    with the default you built on. Never a label's wording that only makes a figure
    clearer: you decide that.
 5. What you decided for them (the direction, and any you did not take, labels
@@ -57,8 +57,10 @@ re-reviewed marked as such. Never hand over a known blocker unfixed.
 7. What you assumed, one line each.
 8. Last, for a caller that reads machines, one fenced JSON block holding the same facts:
    ```json
-   {"verdict": "ship | not yet", "blockers": [], "open_decisions": [{"question": "", "default": "", "undo": ""}],
-    "assumed": [], "not_verified": [], "shots": [], "measure_exit": 0}
+   {"verdict": "ship | not yet", "address": "", "blockers": [],
+    "open_decisions": [{"question": "", "default": "", "undo": ""}],
+    "decided": [{"what": "", "undo": ""}], "assumed": [], "not_verified": [],
+    "shots": [], "measure_exit": 0}
    ```
 
 An answered open decision is written to `.pomeranian/rulings.md` in the project; read it

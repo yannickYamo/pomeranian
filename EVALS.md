@@ -46,43 +46,31 @@ It wins most clearly where the customer works in the product or looks after mone
 
 ## Failure modes
 
-Counted from the judge reports of one blind round (four briefs, the walk and the art at each judging, 20 reports): the three worst findings of each, 60 in all, each sorted into one mode, plus the owner's reasons from an earlier blind vote. The judges' checks (`optional/reviewer-briefs.md`) come from this table.
+Counted from 20 independent judge reports on four blind comparisons (the walk and the art for each build): the three worst findings of each, 60 in all, each sorted into one mode, plus the reasons a person gave when picking blind. The judges' checks (`optional/reviewer-briefs.md`) come from this table.
 
 | Mode | Count | Example | Check |
 |---|---|---|---|
 | Layout collision or overflow: text on a line, a mark or a neighbour; content past the edge | 16 | code cut off at 390 behind a body that clipped overflow; a ring drawn through the figure | J-6 |
 | A state broken or unreached, or focus lost | 11 | one watering made the item vanish on phones; focus dropped to `<body>` | J-2 |
 | The world or the answer dropped: below the fold, out of the lower half, or a device that no longer carries it | 8 | the proof below the fold at 1440; the lower half turned to plain cards | J-1 |
-| Clustered tells, or the wrong volume for the register | 7, and 2 owner reasons | a boxed tag on every row; owner: generic on a landing page, too loud on a screen worked in | J-8 |
+| Clustered tells, or the wrong volume for the register | 7, and 2 owner reasons | a boxed tag on every row; a person: generic on a landing page, too loud on a screen worked in | J-8 |
 | Desktop composition: an empty half, or a phone column | 6 | 1280 as a phone column on a coloured field | J-7 |
 | A figure wrong, missing or said two ways | 5 | a missed deadline shown as a calm normal state | J-3 |
 | Input misread | 3 | a second keypad dot turned 12.34 into 1,234 | J-4 |
 | A verb of the request not delivered | 2 | "reminds", with no reminder | J-5 |
 | Motion not earned: a planned moment missing, or waiting for a press | 2 | the signature resting on its weakest frame until pressed | J-9 |
 
-Beyond the modes: two of the 60 were regressions made by a fix round (so steps files only grow); three findings were reversed by a later fresh judge, and one rule got three answers from three judges (so rulings are logged and read first); three were missed by the measuring script (text past the edge under clipped overflow, a shift at the press, focus lost to `<body>`).
+Beyond the modes: two of the 60 were regressions made by a fix (so steps files only grow); three findings were reversed by a later fresh judge, and one rule got three answers from three judges (so rulings are logged and read first); three were missed by the measuring script (text past the edge under clipped overflow, a shift at the press, focus lost to `<body>`).
 
-## The owner's blind votes so far
+## What a person picked, blind
 
-For each pair: the side picked, whether each would ship, and the reason, mapped to a check. These are labels, not a calibration: nine rows (one not voted), none held out, and no rate computed from them.
+One person compared Pomeranian's builds with the strongest design skill working alone, without knowing which was which, and said for each pair which they would use and why. On the consumer phone apps, Pomeranian was picked for being simpler and having its own identity. On a landing page and a screen worked in all day, the other side was picked: the art was generic on the page and too loud on the work screen. Later comparisons failed builds on missing features, broken behaviour and graphics below the bar, which is why the art now comes from the tools and every state is walked before a verdict. These are labels, not a calibration: under ten pairs, none held out, and no rate computed from them.
 
-| Round | Brief | Owner picked | Owner's reason, as a check | Judges on the Pomeranian side |
-|---|---|---|---|---|
-| 7 | grocery budget, phone | Pomeranian | simpler, its own identity | not judged by checks |
-| 7 | plant watering, phone | Pomeranian | simpler, its own identity | not judged by checks |
-| 7 | developer tool, landing page | Taste | generic art: J-8 fail | not judged by checks |
-| 7 | shop order desk | Taste | too loud for a screen worked in: J-8 fail | not judged by checks |
-| 8 | grocery budget, phone | Taste | missing features and broken behaviour: J-2 fail | not yet: J-4, J-2 |
-| 8 | developer tool, landing page | Taste (Pomeranian had the more distinct look) | animation and graphics below the bar: J-9 fail | not yet: J-1, J-7 |
-| 8 | shop order desk | not voted | | ship |
-| 8 | plant watering, phone | Pomeranian (both would ship) | good | not yet: J-5, J-6, J-7 (stricter than the owner) |
-| 9 | developer tool, landing page, three builds | none would ship; leaned Pomeranian | bugs and unfinished controls: J-2 fail; the dither's rendering defects | art ship; walk not yet: J-2, J-3 |
-
-Each blind round asks two questions, in this order: which serves you better (what is shown, what is hidden, how fast the job is done), then which looks better. The first ranks first.
+Each comparison asks two questions, in this order: which serves you better (what is shown, what is hidden, how fast the job is done), then which looks better. The first ranks first.
 
 ## Tool selection: a scorer self-check
 
-`scripts/selection-eval.mjs` scores picks against `skills/pomeranian/assets/routing-cases.json`: 16 cases, 10 labelled by the owner and 6 proposed and awaiting a label. It fails on any over-selection or on accuracy under `--min` (0.8). The picks it is tested with, `scripts/fixtures/picks-good.json`, were written by hand from the same labels, so they pass by construction. No case is held out, and no agent writes picks. What it shows is that the scorer counts hits, misses and over-selection correctly; it says nothing yet about how well `references/tools.md` picks.
+`scripts/selection-eval.mjs` scores picks against `skills/pomeranian/assets/routing-cases.json`: 16 cases, 10 labelled by the owner and 6 proposed; a proposed case is listed but not scored until it has a label. It fails on any over-selection or on accuracy under `--min` (0.8). The picks it is tested with, `scripts/fixtures/picks-good.json`, were written by hand from the same labels, so they pass by construction. No case is held out, and no agent writes picks. What it shows is that the scorer counts hits, misses and over-selection correctly; it says nothing yet about how well `references/tools.md` picks.
 
 ## The real eval, after about 20 real runs
 
