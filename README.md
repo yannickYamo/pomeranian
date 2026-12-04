@@ -53,10 +53,12 @@ Pomeranian doesn't compete with the best design tools. It briefs them with your 
 | Your controls | Your own components; else shadcn on Base UI and the kit's proven blocks | Always first |
 | A product screen's direction and polish | [Impeccable](https://github.com/pbakaus/impeccable) | Screens people work in |
 | A public page's direction | [Taste](https://github.com/Leonxlnx/taste-skill) | Landing pages, marketing sites |
-| A look taken from a site you name | designlang | You gave a reference |
+| A look taken from a site you name | designlang, with awesome-design-md for orientation | You gave a reference |
 | Motion | [Motion skills](https://github.com/emilkowalski/skills), [Motion](https://motion.dev), [GSAP](https://github.com/greensock/gsap-skills), transitions.dev | Only where motion answers the person |
 | A figure that changes | NumberFlow, or the kit's number ticker | A value updates in place |
 | A signature | Paper Shaders, React Three Fiber, GSAP scroll scenes, scroll-craft | Louder on a public page, quiet on a work screen |
+| An illustration | The kit's scenes, 3dicons, `dimensional-drawing` | A picture explains what words can't |
+| A product film | HyperFrames, rendered on your machine | You ask for a film |
 | Charts | Recharts with the dataviz rules | Any chart |
 | The last 10% | make-interfaces-feel-better | Every finish |
 | Proof | `measure.mjs` in a real browser | Every build |
@@ -65,13 +67,14 @@ Your components come first. A tool joins only for a job they don't do well, with
 
 ## The kit
 
-Agents build faster and better from parts that already work. The kit has 13 proven pieces on top of the basic controls:
+Agents build faster and better from parts that already work. The kit has 16 proven pieces on top of the basic controls:
 
 - **Small moments:** a figure that rolls, a submit button that shows progress then a check, an undo with a draining ring, hold to confirm, a status badge, a segmented control.
 - **AI and agents:** a prompt box, a thinking indicator, a streaming reply, a tool approval.
 - **Whole blocks:** an agent run with an approval diff, a metrics dashboard, a settings page.
+- **Scenes:** an isometric line drawing of your process, an exploded stack of your real screens, a soft 3D diorama. Each takes your product's names, figures and screens through props.
 
-Every piece takes your tokens and has every state designed: loading, empty, error and long content. Each one is measured in CI in light and dark, at desktop and phone width, with reduced motion and 44 px touch targets. The pieces are adapted from better-design (MIT), with the states it lacked added. The [kit's README](kit/README.md) says what to copy into your project.
+Every piece takes your tokens and has every state designed: loading, empty, error and long content. Each one is measured in CI in light and dark, at desktop and phone width, with reduced motion and 44 px touch targets. The controls and blocks are adapted from better-design (MIT), with the states it lacked added; the scenes are original. The [kit's README](kit/README.md) says what to copy into your project.
 
 On a demo product, a spend page rebuilt from the blocks went from a flat table to tiles with rolling figures, spend against the cap over time and ranked bars. No figure was lost, and it measured clean at 1280, 390 and 320 px.
 

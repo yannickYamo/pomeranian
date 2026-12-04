@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.2.0
 
 - **Visuals that look designed.** `references/visuals.md` starts every illustration from its one sentence, picks the family by what it must show, starts from a proven scene or a tool, and fills it with the product's own detail: real names and figures, the product's screen inside, objects from the customer's world, one texture, live state. A scene built on placeholders is not done. The brief gains a Visuals line.
 - **Three scene blocks in the kit.** An isometric line scene (a process as objects on a table, SVG), an exploded layer stack (real interface on tilted planes, CSS 3D) and a soft 3D diorama (React Three Fiber, loaded only on screen, a still image without WebGL). Each takes its content through props, pauses off screen, has a pause control and holds still under reduced motion. The diorama adds `three` 0.187.0, `@react-three/fiber` 9.8.2 and `@react-three/drei` 10.7.9, all MIT.
@@ -16,8 +16,6 @@
 - **A product film, made on your machine.** HyperFrames (Apache-2.0) renders it from plain HTML and is the film tool by default; Remotion stays for projects already on it, run locally, with its licence terms stated. Both need a yes.
 - **Spark** is pinned at 2.4.0 behind the owner's yes, like the other heavy tools.
 - **Settings keep focus.** After a save, focus moves to the message before Save and Discard leave.
-
-## 2.2.0
 
 - **A signature effect only where it belongs.** A public page or a new product's identity ships one; a screen used all day, an internal tool or a change inside an existing product adds none unless the brief asks, and its signature is the designed key figure.
 - **Ready to plug in.** The brief takes a Copy line (supplied words are final, placed, never rewritten); the agent ends with a JSON result; answered decisions persist in `.pomeranian/rulings.md`. One direction by default, a second on request or at `thorough`.
