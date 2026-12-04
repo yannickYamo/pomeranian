@@ -42,7 +42,7 @@ Each pick is a Tools line entry, keyed by the part names in
 | Impeccable | Directions from the audience's world; live variants in place | An existing product or site; a screen people work in; a personal site (experience mode) | A change inside an existing look | Skill, a fetched binary, model calls | `PRODUCT.md`, surface brief |
 | Taste (`design-taste-frontend`) | Researched directions with section blueprints | A new public page, art- or image-led; a new app screen (`--app`) | Editing an existing site; internal tools | Skill; node | World sentence, job, the brief's order |
 | designlang **(yes, unless installed)** | A site's tokens and `DESIGN.md`, extracted | The owner gave a reference site (`from-a-reference.md`) | No reference | `npm i -g -E designlang@13.4.1`, MIT; network, browser | The address |
-| better-design systems | About a hundred finished systems as shadcn themes | A third direction, no brand | A brand exists; a company's look | npx, network | The world to push toward |
+| better-design systems | About a hundred finished systems as shadcn themes | A third direction, no brand | A brand exists; a company's look | `npx shadcn@4.23.0 add <registry url>`, network | The world to push toward |
 | Hallmark **(yes)** | Templates to pick from; `sloplint --before/--kept` | The person wants to pick a template | Otherwise | Third-party skill | |
 | **Type** (`type`; the floor is the direction's pair on the `tokens.css` scale) | | | | | |
 | Google Fonts, Fontshare, Velvetyne | Real faces, self-hosted | A new direction | The brand fixes the face | Download | Each face's licence read |
@@ -59,7 +59,7 @@ Each pick is a Tools line entry, keyed by the part names in
 | transitions-dev, then transitions-polish | Ready CSS transitions for components and thinking states | Component motion; a quiet screen's view transition | Motion the plan doesn't name | `npx transitions-dev@0.3.0 add`, free ones need no account | Timing tokens |
 | Motion skills (`animate`, `choreograph`, `gestures`) | One animation decided in order; several together; drag and sheets | A delight moment no recipe covers | A standard transition | Skill | The moment |
 | GSAP (`gsap-*` skills) | Timelines and scroll scrubbing | A sequence or scroll scene | One enter or hover | npm | The moment |
-| NumberFlow | A figure that rolls to its new value | A figure changes in place | Static figures | `npm i -E @number-flow/react@0.6.2` or `number-flow` | The format |
+| NumberFlow | A figure that rolls to its new value | A figure changes in place | Static figures | `npm i -E @number-flow/react@0.6.2` | The format |
 | oil-motion **(yes)** | Frames from a video driven by scroll, pointer or drag | Footage to scrub | No footage; else GSAP on a `<canvas>` | Python, ffmpeg | The footage |
 | **Signature effects** (`signature`, `3d`) | | | | | |
 | Paper Shaders | Grounds and pictures: dither, halftone, grain, mesh | A public page's ground; a dithered picture on a quiet screen | Behind work content | `npm i -E @paper-design/shaders-react@0.0.82`, any stack | A still for reduced motion |
@@ -76,7 +76,8 @@ Each pick is a Tools line entry, keyed by the part names in
 | One icon set (Lucide, Phosphor, Tabler) | Icons in the text colour | One set per project | The project has one | npm | |
 | hairline | Interactive isometric line figures | A drawn device in line | Photographs fit better | `npm i -E @lucasmarkes/hairline@0.5.1` | The figure |
 | `stageshow` | The product's own UI as the hero; cursor demos | The product is the picture | A screenshot is enough | Skill | The built screens |
-| Remotion MCP **(yes)** | Programmatic video | A product film | A still | Hosted: no secrets or private code | Stageshow screens |
+| HyperFrames **(yes)** | A product film rendered from plain HTML, on this machine | A product film | A still; a demo inside the page (`stageshow`) | `npm i -E hyperframes@0.10.15`, Apache-2.0; Node 22, ffmpeg, headless Chrome. Its `share`, cloud render and hosted media need a second yes | Stageshow screens, the timing tokens |
+| Remotion **(yes)** | A product film in React | The project already uses Remotion | Any other film (HyperFrames) | `npm i -E remotion@4.0.548`, with its own skills, on this machine. Free for one person or a company of up to three; a larger company needs its paid licence | Stageshow screens |
 | **Polish and critique** (`polish`, `critique`; `pomeranian-review` runs them; a pick only when polish is the job) | | | | | |
 | Impeccable (`detect`, `polish`, `critique`) | Detector and critic; polish keeps the look | Its direction won (binds), else advises | | Model calls; `critique` only from the session | Running page, bar |
 | Taste (`inspect.mjs`, `lint.mjs`) | Inspector and critic | Its direction won (binds), else advises | | node | Running page, register |
@@ -115,13 +116,16 @@ A library goes into the project like any dependency, at an exact version, its so
 first. Nothing is installed or downloaded to run without the owner's yes: a missing skill
 or tool is named in the hand-over with its source below, and the work goes on with the
 installed tools, then `look.md`'s recipes. A critic runs only when it is installed, never
-through a download. Reading a page the owner named is the task itself; a page found by a
+through a download. A project dependency is the build's own work and needs no separate
+yes: the component and transition CLIs (`npx shadcn`, `npx transitions-dev`, a registry
+`add`) copy pinned source into the project, and each is listed in the hand-over. Reading a page the owner named is the task itself; a page found by a
 search is named in the hand-over. Called by an agent, the missing tool is an open
 decision, never a fetch. Sources on GitHub: Impeccable
 `pbakaus/impeccable`, Taste `Leonxlnx/taste-skill`, the motion skills `emilkowalski/skills`,
 GSAP `greensock/gsap-skills`, stageshow `benjitaylor/skills`, hairline
 `lucasmarkes/hairline`, Hallmark `nutlope/hallmark`, awwwards `juliobsz/skills`,
-oil-motion `oil-oil/oil-motion`, `czlonkowski/blender-web-3d-skill`.
+oil-motion `oil-oil/oil-motion`, `czlonkowski/blender-web-3d-skill`, HyperFrames
+`heygen-com/hyperframes`, Remotion `remotion-dev/remotion`.
 
 Check every licence; nothing imitates another company's brand. Stale, never chosen: Vaul,
 Typetura, Huetone, Theatre.js, `@tremor/react`, gltfjsx.

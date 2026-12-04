@@ -37,7 +37,7 @@ const readJson = (file) => {
     fail(`cannot read ${file}: ${error.message}`);
   }
 };
-const { cases } = readJson(files[0]);
+const cases = readJson(files[0])?.cases;
 const picks = readJson(files[1]);
 if (!Array.isArray(cases)) fail(`${files[0]} has no "cases" list`);
 if (!picks || typeof picks !== "object" || Array.isArray(picks)) fail(`${files[1]} is not {caseId: {part: tool}}`);

@@ -58,7 +58,8 @@ function main(argv) {
     console.error(`result-check: ${argv[0]} is not readable JSON (${error.message})`);
     return 2;
   }
-  const found = [...problems(result, schema), ...contradictions(result)];
+  const shaped = problems(result, schema);
+  const found = shaped.length ? shaped : contradictions(result);
   if (!found.length) {
     console.log("result: valid");
     return 0;

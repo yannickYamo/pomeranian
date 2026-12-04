@@ -25,6 +25,7 @@ screenshot or a figure, not an illustration.
 | One real 3D object | A model in the page | React Three Fiber; 3dicons (CC0); from a photo, Stable Fast 3D **(yes)**; `blender-web-3d-skill` **(yes)** | Loud |
 | A real place or product, captured | A gaussian splat in the page | Spark **(yes)**, with a poster still | Loud |
 | A story told by scrolling | Pinned scenes, scrubbed video | GSAP; `epic-design`; scroll-craft **(yes)** | Loud |
+| A film of the product, for a launch or a page | The built screens, moving, as a video file | HyperFrames **(yes)**, from `stageshow` screens | Loud |
 | How a component is built | Anatomy or spec sheet | `dimensional-drawing` | Either |
 | A figure is the answer | The chart or the number itself, set large | `dataviz`, NumberFlow | Either |
 

@@ -1,11 +1,16 @@
 // Walks every floor part of the kit through its states, for skills/pomeranian/scripts/measure.mjs.
 // Every overlay is opened, measured, closed, and focus must be back on what opened it.
 
-const focusedId = (page) => page.evaluate(() => document.activeElement?.id ?? "");
+const focusedId = (page) =>
+  page.evaluate(() => document.activeElement?.id ?? "");
 
 async function focusIsBack(api, opener, part) {
   const now = await focusedId(api.page);
-  api.assert(`${part}: focus returns to the opener`, now === opener, `focus is on "${now || "body"}", not #${opener}`);
+  api.assert(
+    `${part}: focus returns to the opener`,
+    now === opener,
+    `focus is on "${now || "body"}", not #${opener}`,
+  );
 }
 
 export default async function steps(api) {
@@ -26,7 +31,11 @@ async function fields(api) {
   // Button: pending, then done. Pending keeps focus on the button.
   await page.click("#save");
   await check("button: pending", { loading: true });
-  assert("button: pending keeps focus", (await focusedId(page)) === "save", "focus left the pending button");
+  assert(
+    "button: pending keeps focus",
+    (await focusedId(page)) === "save",
+    "focus left the pending button",
+  );
   await page.locator("#save:not([aria-busy])").waitFor();
   await check("button: saved");
 
@@ -40,15 +49,27 @@ async function fields(api) {
     return (
       field?.getAttribute("aria-invalid") === "true" &&
       Boolean(error?.textContent?.trim()) &&
-      (field.getAttribute("aria-describedby") ?? "").split(" ").includes("email-error")
+      (field.getAttribute("aria-describedby") ?? "")
+        .split(" ")
+        .includes("email-error")
     );
   });
-  assert("text field: the error is tied to the field", tied, "aria-invalid or aria-describedby missing");
-  assert("text field: the error moves focus to the field", (await focusedId(page)) === "email");
+  assert(
+    "text field: the error is tied to the field",
+    tied,
+    "aria-invalid or aria-describedby missing",
+  );
+  assert(
+    "text field: the error moves focus to the field",
+    (await focusedId(page)) === "email",
+  );
   await page.fill("#email", "name.example");
   await page.click("#email-submit");
   await check("text field: error, no @");
-  assert("text field: focus back on the field after a second error", (await focusedId(page)) === "email");
+  assert(
+    "text field: focus back on the field after a second error",
+    (await focusedId(page)) === "email",
+  );
   await page.fill("#email", "someone@example.com");
   await page.click("#email-submit");
   await check("text field: accepted");
@@ -60,7 +81,10 @@ async function fields(api) {
   await page.getByRole("option", { name: "Every week" }).click();
   await page.getByRole("listbox").waitFor({ state: "hidden" });
   await check("select: chosen");
-  assert("select: shows the choice", (await page.locator("#repeat").textContent()).includes("Every week"));
+  assert(
+    "select: shows the choice",
+    (await page.locator("#repeat").textContent()).includes("Every week"),
+  );
   await focusIsBack(api, "repeat", "select");
 
   // Checkbox and switch: both on.
@@ -69,7 +93,9 @@ async function fields(api) {
   await box.click();
   await toggle.click();
   await check("checkbox and switch: on");
-  const on = (await box.getAttribute("aria-checked")) === "true" && (await toggle.getAttribute("aria-checked")) === "true";
+  const on =
+    (await box.getAttribute("aria-checked")) === "true" &&
+    (await toggle.getAttribute("aria-checked")) === "true";
   assert("checkbox and switch: both read as checked", on);
 
   // Tabs: the second tab.
@@ -77,7 +103,9 @@ async function fields(api) {
   await check("tabs: second tab");
   assert(
     "tabs: the second tab is selected",
-    (await page.getByRole("tab", { name: "Activity" }).getAttribute("aria-selected")) === "true",
+    (await page
+      .getByRole("tab", { name: "Activity" })
+      .getAttribute("aria-selected")) === "true",
   );
 }
 
@@ -92,7 +120,10 @@ async function overlays(api) {
   await page.getByRole("dialog").waitFor({ state: "hidden" });
   await focusIsBack(api, "open-dialog", "dialog (Escape)");
   await page.click("#open-dialog");
-  await page.getByRole("dialog").getByRole("button", { name: "Cancel" }).click();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Cancel" })
+    .click();
   await page.getByRole("dialog").waitFor({ state: "hidden" });
   await focusIsBack(api, "open-dialog", "dialog (Cancel)");
 
@@ -150,7 +181,9 @@ async function lists(api) {
   await check("accordion: open");
   assert(
     "accordion: the item reads as expanded",
-    (await page.getByRole("button", { name: "What is kept?" }).getAttribute("aria-expanded")) === "true",
+    (await page
+      .getByRole("button", { name: "What is kept?" })
+      .getAttribute("aria-expanded")) === "true",
   );
 
   // List: loading, empty, error, retry, loaded, very long content.
@@ -186,7 +219,10 @@ async function presses(api) {
   await page.click("#ticker-add");
   await landed(page);
   await check("number ticker: changed");
-  assert("number ticker: reads the new figure", (await page.locator("#ticker-value .sr-only").textContent()) === "170");
+  assert(
+    "number ticker: reads the new figure",
+    (await page.locator("#ticker-value .sr-only").textContent()) === "170",
+  );
   await page.click("#ticker-large");
   await landed(page);
   await check("number ticker: long content");
@@ -196,12 +232,34 @@ async function presses(api) {
 
   // Submit button: pending keeps focus and its width, then success; a failure names the retry.
   const width = (await page.locator("#submit-ok").boundingBox()).width;
+  // The demo stays pending until the walk lets go, so the state is measured whole.
+  await page.evaluate(
+    () => (document.documentElement.dataset.holdPending = ""),
+  );
   await page.click("#submit-ok");
-  assert("submit: pending keeps focus", (await focusedId(page)) === "submit-ok");
-  assert("submit: pending keeps the width", Math.abs((await page.locator("#submit-ok").boundingBox()).width - width) < 1);
-  assert("submit: still pending when measured", (await page.locator("#submit-ok").getAttribute("data-status")) === "pending");
+  assert(
+    "submit: pending keeps focus",
+    (await focusedId(page)) === "submit-ok",
+  );
+  assert(
+    "submit: pending keeps the width",
+    Math.abs((await page.locator("#submit-ok").boundingBox()).width - width) <
+      1,
+  );
+  assert(
+    "submit: still pending when measured",
+    (await page.locator("#submit-ok").getAttribute("data-status")) ===
+      "pending",
+  );
   await check("submit: pending", { loading: true });
-  assert("submit: pending through the measure", (await page.locator("#submit-ok").getAttribute("data-status")) === "pending");
+  assert(
+    "submit: pending through the measure",
+    (await page.locator("#submit-ok").getAttribute("data-status")) ===
+      "pending",
+  );
+  await page.evaluate(
+    () => delete document.documentElement.dataset.holdPending,
+  );
   await page.locator('#submit-ok[data-status="success"]').waitFor();
   await landed(page);
   await check("submit: success");
@@ -210,21 +268,32 @@ async function presses(api) {
   await page.locator('#submit-fail[data-status="failure"]').waitFor();
   await landed(page);
   await check("submit: failure");
-  assert("submit: a failure names the retry", (await page.locator("#submit-fail").innerText()).includes("Try again"));
+  assert(
+    "submit: a failure names the retry",
+    (await page.locator("#submit-fail").innerText()).includes("Try again"),
+  );
 
   // Undo button: the action runs at once and offers Undo; Undo reverses it; left alone, it commits.
   await page.click("#undo-archive");
-  assert("undo: the action ran at once", (await attr("#undo-archive", "data-pending")) === "true");
+  assert(
+    "undo: the action ran at once",
+    (await attr("#undo-archive", "data-pending")) === "true",
+  );
   await landed(page);
   await check("undo: open");
   await page.click("#undo-archive");
-  assert("undo: Undo reverses it", (await attr("#undo-archive", "data-pending")) === "false");
+  assert(
+    "undo: Undo reverses it",
+    (await attr("#undo-archive", "data-pending")) === "false",
+  );
   await landed(page);
   await check("undo: undone");
   await page.click("#undo-archive");
   await page.mouse.move(0, 0);
   await page.focus("#ticker-add");
-  await page.locator('#undo-archive[data-pending="false"]').waitFor({ timeout: 10000 });
+  await page
+    .locator('#undo-archive[data-pending="false"]')
+    .waitFor({ timeout: 10000 });
   await landed(page);
   await check("undo: committed");
 }
@@ -237,26 +306,44 @@ async function holdToConfirm(api) {
   await hold.hover();
   await page.mouse.down();
   await page.waitForTimeout(250);
-  assert("hold: the press is answered at once", (await hold.getAttribute("data-status")) === "holding");
+  assert(
+    "hold: the press is answered at once",
+    (await hold.getAttribute("data-status")) === "holding",
+  );
   await page.mouse.up();
-  assert("hold: an early release does nothing", (await hold.getAttribute("data-status")) === "idle");
+  assert(
+    "hold: an early release does nothing",
+    (await hold.getAttribute("data-status")) === "idle",
+  );
   await page.mouse.down();
-  await page.waitForTimeout(1400);
+  const confirmed = page.locator('#hold-delete[data-status="confirmed"]');
+  const held = await confirmed.waitFor({ timeout: 5000 }).then(
+    () => true,
+    () => false,
+  );
   await page.mouse.up();
-  assert("hold: a full hold confirms", (await hold.getAttribute("data-status")) === "confirmed");
+  assert("hold: a full hold confirms", held);
   await check("hold: confirmed");
-  await page.locator('#hold-delete[data-status="idle"]').waitFor({ timeout: 5000 });
+  await page
+    .locator('#hold-delete[data-status="idle"]')
+    .waitFor({ timeout: 5000 });
   await page.focus("#hold-delete");
   await page.keyboard.down("Space");
-  await page.waitForTimeout(1400);
+  const keyed = await confirmed.waitFor({ timeout: 5000 }).then(
+    () => true,
+    () => false,
+  );
   await page.keyboard.up("Space");
-  assert("hold: the keyboard can hold", (await hold.getAttribute("data-status")) === "confirmed");
-  await page.locator('#hold-delete[data-status="idle"]').waitFor({ timeout: 5000 });
+  assert("hold: the keyboard can hold", keyed);
+  await page
+    .locator('#hold-delete[data-status="idle"]')
+    .waitFor({ timeout: 5000 });
 }
 
 async function choices(api) {
   const { page, check, assert } = api;
-  const focusedText = () => page.evaluate(() => document.activeElement?.textContent ?? "");
+  const focusedText = () =>
+    page.evaluate(() => document.activeElement?.textContent ?? "");
 
   // Status badge: syncing, synced, failed.
   await page.click("#badge-run");
@@ -279,9 +366,14 @@ async function choices(api) {
   await page.keyboard.press("ArrowRight");
   assert(
     "segmented: arrows skip the unavailable option",
-    (await page.getByRole("radio", { name: "Board", exact: true }).getAttribute("aria-checked")) === "true",
+    (await page
+      .getByRole("radio", { name: "Board", exact: true })
+      .getAttribute("aria-checked")) === "true",
   );
-  assert("segmented: focus follows the choice", (await focusedText()) === "Board");
+  assert(
+    "segmented: focus follows the choice",
+    (await focusedText()) === "Board",
+  );
   await landed(page);
   await check("segmented: chosen by keyboard");
 }
@@ -289,7 +381,8 @@ async function choices(api) {
 // ---- Assistant and agent ----
 async function assistant(api) {
   const { page, check, assert } = api;
-  const focusedText = () => page.evaluate(() => document.activeElement?.textContent ?? "");
+  const focusedText = () =>
+    page.evaluate(() => document.activeElement?.textContent ?? "");
   const log = page.getByRole("log", { name: "Conversation" });
 
   // Empty, a draft, sent: thinking, then streaming; a follow-up typed mid-answer; stopped.
@@ -307,8 +400,14 @@ async function assistant(api) {
   await check("assistant: a follow-up while it answers", { loading: true });
   await page.getByRole("button", { name: "Stop the answer" }).click();
   await page.getByText("Stopped. What arrived is kept.").waitFor();
-  assert("assistant: Stop puts focus in the field", (await focusedId(page)) === "ai-field");
-  assert("assistant: the draft survives a stop", (await page.inputValue("#ai-field")) === "Only the overdue ones");
+  assert(
+    "assistant: Stop puts focus in the field",
+    (await focusedId(page)) === "ai-field",
+  );
+  assert(
+    "assistant: the draft survives a stop",
+    (await page.inputValue("#ai-field")) === "Only the overdue ones",
+  );
   await check("assistant: stopped");
 
   for (const [id, name] of [
@@ -318,7 +417,11 @@ async function assistant(api) {
     ["long", "long content"],
   ]) {
     await page.click(`#ai-${id}`);
-    if (id === "error") assert("assistant: the error keeps the message", (await page.inputValue("#ai-field")).length > 0);
+    if (id === "error")
+      assert(
+        "assistant: the error keeps the message",
+        (await page.inputValue("#ai-field")).length > 0,
+      );
     await check(`assistant: ${name}`);
   }
 
@@ -330,11 +433,16 @@ async function assistant(api) {
   await landed(page);
   await check("approval: allowed, undo open");
   await card().getByRole("button", { name: "Undo" }).click();
-  assert("approval: Undo asks again, focus on Allow", (await focusedText()) === "Allow");
+  assert(
+    "approval: Undo asks again, focus on Allow",
+    (await focusedText()) === "Allow",
+  );
   await landed(page);
   await check("approval: asking again");
   await card().getByRole("button", { name: "Allow" }).click();
-  await card().getByRole("button", { name: "Undo" }).waitFor({ state: "detached", timeout: 8000 });
+  await card()
+    .getByRole("button", { name: "Undo" })
+    .waitFor({ state: "detached", timeout: 8000 });
   await landed(page);
   await check("approval: allowed");
   await page.click("#approval-reset");
@@ -344,7 +452,12 @@ async function assistant(api) {
 }
 
 // ---- Blocks ----
-const within = (page, id) => page.evaluate((id) => Boolean(document.getElementById(id)?.contains(document.activeElement)), id);
+const within = (page, id) =>
+  page.evaluate(
+    (id) =>
+      Boolean(document.getElementById(id)?.contains(document.activeElement)),
+    id,
+  );
 
 async function blocks(api) {
   await agentRun(api);
@@ -359,12 +472,18 @@ async function agentRun(api) {
   const run = page.locator("#agent-block");
   await check("agent run: waiting for review");
   await run.getByRole("button", { name: "Approve and write" }).click();
-  assert("agent run: focus stays in the run after approval", await within(page, "agent-block"));
+  assert(
+    "agent run: focus stays in the run after approval",
+    await within(page, "agent-block"),
+  );
   await check("agent run: writing", { loading: true });
   await run.getByRole("button", { name: "Open pull request" }).waitFor();
   await check("agent run: done");
   await run.getByRole("button", { name: "Open pull request" }).click();
-  assert("agent run: focus stays in the run after opening", await within(page, "agent-block"));
+  assert(
+    "agent run: focus stays in the run after opening",
+    await within(page, "agent-block"),
+  );
   await check("agent run: pull request opened");
   await run.getByRole("button", { name: /^Ran 8 steps/ }).click();
   await run.getByRole("button", { name: /^Planned/ }).click();
@@ -384,7 +503,10 @@ async function agentRun(api) {
   await landed(page);
   await check("agent run: the failed step opened");
   await run.getByRole("button", { name: "Run the tests again" }).click();
-  assert("agent run: focus stays in the run after a retry", await within(page, "agent-block"));
+  assert(
+    "agent run: focus stays in the run after a retry",
+    await within(page, "agent-block"),
+  );
   await run.getByRole("button", { name: "Open pull request" }).waitFor();
   await check("agent run: done after a retry");
   await page.click("#agent-rejected");
@@ -402,7 +524,10 @@ async function metricsBlock(api) {
   await landed(page);
   await check("metrics: 7 days");
   await metrics.locator("label", { hasText: "Overdue tasks" }).click();
-  assert("metrics: the figure reads as chosen", await metrics.getByRole("radio", { name: /Overdue tasks/ }).isChecked());
+  assert(
+    "metrics: the figure reads as chosen",
+    await metrics.getByRole("radio", { name: /Overdue tasks/ }).isChecked(),
+  );
   await check("metrics: another figure");
   await metrics.getByRole("switch").click();
   await check("metrics: no comparison");
@@ -420,7 +545,10 @@ async function metricsBlock(api) {
   await page.click("#metrics-error");
   await check("metrics: error");
   await metrics.getByRole("button", { name: "Try again" }).click();
-  assert("metrics: focus stays in the block after a retry", await within(page, "metrics-block"));
+  assert(
+    "metrics: focus stays in the block after a retry",
+    await within(page, "metrics-block"),
+  );
   await check("metrics: retrying", { loading: true });
   await metrics.locator("fieldset").waitFor();
   await check("metrics: loaded after retry");
@@ -433,8 +561,10 @@ async function settingsBlock(api) {
 
   // Settings: edited, saving, saved; another section; discarded; a bad address refused at its field.
   const settings = page.locator("section[aria-labelledby=settings-title]");
-  const inSettings = () => settings.evaluate((el) => el.contains(document.activeElement));
-  const save = () => settings.getByRole("button", { name: /^(Save|Try again)$/ });
+  const inSettings = () =>
+    settings.evaluate((el) => el.contains(document.activeElement));
+  const save = () =>
+    settings.getByRole("button", { name: /^(Save|Try again)$/ });
   await settings.getByLabel("Full name").fill("Workspace Lead");
   await check("settings: edited");
   await save().click();
@@ -446,16 +576,27 @@ async function settingsBlock(api) {
   await settings.getByRole("switch", { name: "Daily summary" }).click();
   await check("settings: another section, edited");
   await settings.getByRole("button", { name: "Discard" }).click();
-  assert("settings: focus stays in the block after discarding", await inSettings());
+  assert(
+    "settings: focus stays in the block after discarding",
+    await inSettings(),
+  );
   // The state is the bar gone, not the bar fading: wait for it to leave on a slow machine.
-  await settings.getByRole("button", { name: "Discard" }).waitFor({ state: "detached" });
+  await settings
+    .getByRole("button", { name: "Discard" })
+    .waitFor({ state: "detached" });
   await check("settings: discarded");
   await settings.getByRole("tab", { name: "Billing" }).click();
   await settings.getByLabel("Send invoices to").fill("billing");
   await save().click();
   const field = settings.getByLabel("Send invoices to");
-  assert("settings: the error moves focus to the field", await field.evaluate((el) => el === document.activeElement));
-  assert("settings: the field reads as invalid", (await field.getAttribute("aria-invalid")) === "true");
+  assert(
+    "settings: the error moves focus to the field",
+    await field.evaluate((el) => el === document.activeElement),
+  );
+  assert(
+    "settings: the field reads as invalid",
+    (await field.getAttribute("aria-invalid")) === "true",
+  );
   await check("settings: a bad address");
 
   // A save that fails keeps every change and offers a retry, which saves.
@@ -463,7 +604,10 @@ async function settingsBlock(api) {
   await settings.getByLabel("Full name").fill("Workspace Lead");
   await save().click();
   await settings.getByRole("alert").waitFor();
-  assert("settings: a failed save keeps the change", (await settings.getByLabel("Full name").inputValue()) === "Workspace Lead");
+  assert(
+    "settings: a failed save keeps the change",
+    (await settings.getByLabel("Full name").inputValue()) === "Workspace Lead",
+  );
   await check("settings: save failed");
   await save().click();
   await settings.getByText("Changes saved", { exact: true }).waitFor();
@@ -477,7 +621,8 @@ async function scenes(api) {
   const { page, check, assert } = api;
   const scene = page.locator("#iso-scene");
   const current = () => scene.locator("li[aria-current=step]").innerText();
-  const flowing = async () => (await scene.getAttribute("data-flowing")) === "true";
+  const flowing = async () =>
+    (await scene.getAttribute("data-flowing")) === "true";
 
   // Default: named for what it shows, the first stage active, its route flowing.
   await scene.scrollIntoViewIfNeeded();
@@ -485,16 +630,35 @@ async function scenes(api) {
   await check("iso scene: default");
   // The steps are read once, from the list of names; the figure's name is one line without them.
   const named = (await scene.getAttribute("aria-label")) ?? "";
-  assert("iso scene: the figure says what the process is", named.startsWith("A process in 3 steps") && !named.includes("Check"), named);
-  assert("iso scene: the drawing is hidden from screen readers", (await scene.locator(":scope > div > svg").getAttribute("aria-hidden")) === "true");
-  assert("iso scene: the list reads the steps in order", (await scene.locator("li").allInnerTexts()).join(" ").replace(/\s+/g, " ") === "Draft Check Ship");
+  assert(
+    "iso scene: the figure says what the process is",
+    named.startsWith("A process in 3 steps") && !named.includes("Check"),
+    named,
+  );
+  assert(
+    "iso scene: the drawing is hidden from screen readers",
+    (await scene.locator(":scope > div > svg").getAttribute("aria-hidden")) ===
+      "true",
+  );
+  assert(
+    "iso scene: the list reads the steps in order",
+    (await scene.locator("li").allInnerTexts())
+      .join(" ")
+      .replace(/\s+/g, " ") === "Draft Check Ship",
+  );
 
   // Each stage made active by the segmented control: the highlight and the flow follow it.
   for (const name of ["Check", "Ship", "Draft"]) {
-    await page.locator("#scene-step").getByRole("radio", { name, exact: true }).click();
+    await page
+      .locator("#scene-step")
+      .getByRole("radio", { name, exact: true })
+      .click();
     await landed(page);
     await check(`iso scene: ${name} active`);
-    assert(`iso scene: ${name} reads as the current step`, (await current()).includes(name));
+    assert(
+      `iso scene: ${name} reads as the current step`,
+      (await current()).includes(name),
+    );
   }
 
   // The loop has a pause; paused, nothing flows.
@@ -507,14 +671,24 @@ async function scenes(api) {
   // Reduced motion: still, final state, no loop and so no pause control.
   await page.click("#scene-still");
   await landed(page);
-  assert("iso scene: still under reduced motion", !(await flowing()) && (await scene.getByRole("button").count()) === 0);
+  assert(
+    "iso scene: still under reduced motion",
+    !(await flowing()) && (await scene.getByRole("button").count()) === 0,
+  );
   await check("iso scene: reduced motion");
 
   // A long label, then two and five stages.
-  for (const [id, count] of [["long", 3], ["two", 2], ["five", 5]]) {
+  for (const [id, count] of [
+    ["long", 3],
+    ["two", 2],
+    ["five", 5],
+  ]) {
     await page.click(`#scene-${id}`);
     await landed(page);
-    assert(`iso scene: ${id} shows ${count} stage names`, (await scene.locator("li").count()) === count);
+    assert(
+      `iso scene: ${id} shows ${count} stage names`,
+      (await scene.locator("li").count()) === count,
+    );
     await check(`iso scene: ${id}`);
   }
   await isoDetail(api);
@@ -529,22 +703,42 @@ async function isoDetail(api) {
   await page.click("#scene-detail");
   await landed(page);
   const glass = scene.locator("foreignObject[data-iso-screen]");
-  assert("iso scene detail: the product's screen is on the glass", (await glass.count()) === 1 && ((await glass.textContent()) ?? "").includes("Order 1042"));
+  assert(
+    "iso scene detail: the product's screen is on the glass",
+    (await glass.count()) === 1 &&
+      ((await glass.textContent()) ?? "").includes("Order 1042"),
+  );
   const box = await glass.boundingBox();
-  assert("iso scene detail: the screen sits inside the drawing", Boolean(box) && box.width > 20 && box.height > 10, JSON.stringify(box));
-  assert("iso scene detail: each step shows its figure", (await scene.locator("li").allInnerTexts()).join(" ").includes("240 today"));
-  assert("iso scene detail: the caller's name", ((await scene.getAttribute("aria-label")) ?? "").startsWith("How an order moves"));
+  assert(
+    "iso scene detail: the screen sits inside the drawing",
+    Boolean(box) && box.width > 20 && box.height > 10,
+    JSON.stringify(box),
+  );
+  assert(
+    "iso scene detail: each step shows its figure",
+    (await scene.locator("li").allInnerTexts()).join(" ").includes("240 today"),
+  );
+  assert(
+    "iso scene detail: the caller's name",
+    ((await scene.getAttribute("aria-label")) ?? "").startsWith(
+      "How an order moves",
+    ),
+  );
   await check("iso scene: product detail");
 }
 
 // The positions of the travelling points, to tell whether they move.
 const dotPlaces = (page) =>
-  page.evaluate(() => [...document.querySelectorAll("#layer-stack-block [data-travel-dot]")].map((dot) => getComputedStyle(dot).transform).join("|"));
+  page.evaluate(() =>
+    [...document.querySelectorAll("#layer-stack-block [data-travel-dot]")]
+      .map((dot) => getComputedStyle(dot).transform)
+      .join("|"),
+  );
 
 // Off screen the points pause once the observer has said so: up to 2 s on a slow machine,
 // then they must hold for 300 ms.
 async function heldStill(page) {
-  for (const until = Date.now() + 2000; Date.now() < until; ) {
+  for (const until = Date.now() + 2000; Date.now() < until;) {
     const at = await dotPlaces(page);
     await page.waitForTimeout(300);
     if (at === (await dotPlaces(page))) return true;
@@ -554,7 +748,7 @@ async function heldStill(page) {
 
 // Whether the points move, read until they do: the loop starts once the block is seen.
 async function travelling(page) {
-  for (const until = Date.now() + 2000; Date.now() < until; ) {
+  for (const until = Date.now() + 2000; Date.now() < until;) {
     const at = await dotPlaces(page);
     await page.waitForTimeout(300);
     if (at !== (await dotPlaces(page))) return true;
@@ -566,31 +760,53 @@ async function layerStack(api) {
   const { page, check, assert } = api;
   const block = page.locator("#layer-stack-block");
   const planes = () => block.locator("[data-layer]").count();
-  const pause = block.getByRole("button", { name: /^(Pause|Play) the moving points$/ });
+  const pause = block.getByRole("button", {
+    name: /^(Pause|Play) the moving points$/,
+  });
 
   // Default: opened on arrival, points travelling, a pause control of 44 px, a list for screen readers.
   await block.scrollIntoViewIfNeeded();
   await landed(page);
   await check("layer stack: default");
   const box = await pause.boundingBox();
-  assert("layer stack: the pause control is 44 px", box && box.width >= 44 && box.height >= 44, JSON.stringify(box));
-  assert("layer stack: a hidden list names the layers in order", (await block.locator("ol.sr-only li").allTextContents()).join(" ").startsWith("Your tools"));
+  assert(
+    "layer stack: the pause control is 44 px",
+    box && box.width >= 44 && box.height >= 44,
+    JSON.stringify(box),
+  );
+  assert(
+    "layer stack: a hidden list names the layers in order",
+    (await block.locator("ol.sr-only li").allTextContents())
+      .join(" ")
+      .startsWith("Your tools"),
+  );
   assert("layer stack: the points travel", await travelling(page));
 
   // Off screen, the points stop; paused, they stop where they are.
   await page.evaluate(() => window.scrollTo(0, 0));
-  assert("layer stack: off screen, the points are paused", await heldStill(page));
+  assert(
+    "layer stack: off screen, the points are paused",
+    await heldStill(page),
+  );
   await block.scrollIntoViewIfNeeded();
   await page.waitForTimeout(200);
   await pause.click();
-  assert("layer stack: the control now offers Play", (await pause.getAttribute("aria-label")) === "Play the moving points");
+  assert(
+    "layer stack: the control now offers Play",
+    (await pause.getAttribute("aria-label")) === "Play the moving points",
+  );
   assert("layer stack: paused, the points hold still", await heldStill(page));
   await check("layer stack: paused");
 
   // A label focused lifts its layer.
   await page.focus('[data-layer-label="assistant"]');
   await landed(page);
-  assert("layer stack: focus lifts the layer", (await block.locator('[data-layer="assistant"]').getAttribute("data-active")) === "true");
+  assert(
+    "layer stack: focus lifts the layer",
+    (await block
+      .locator('[data-layer="assistant"]')
+      .getAttribute("data-active")) === "true",
+  );
   await check("layer stack: a layer focused");
   await layerStackSamples(api, planes);
 }
@@ -600,11 +816,20 @@ async function layerStackSamples(api, planes) {
   const block = page.locator("#layer-stack-block");
   await page.click("#stack-focused");
   await landed(page);
-  assert("layer stack: the lifted label reads as pressed", (await page.getAttribute('#layer-stack-block [data-layer-label="assistant"]', "aria-pressed")) === "true");
+  assert(
+    "layer stack: the lifted label reads as pressed",
+    (await page.getAttribute(
+      '#layer-stack-block [data-layer-label="assistant"]',
+      "aria-pressed",
+    )) === "true",
+  );
   await check("layer stack: a layer lifted");
   await page.click("#stack-still");
   await landed(page);
-  assert("layer stack: still has no pause control and no moving points", (await block.getByRole("button", { name: /moving points/ }).count()) === 0);
+  assert(
+    "layer stack: still has no pause control and no moving points",
+    (await block.getByRole("button", { name: /moving points/ }).count()) === 0,
+  );
   await check("layer stack: reduced motion");
   for (const [id, count] of [
     ["two", 2],
@@ -613,17 +838,31 @@ async function layerStackSamples(api, planes) {
   ]) {
     await page.click(`#stack-${id}`);
     await landed(page);
-    assert(`layer stack: ${id} draws ${count} planes`, (await planes()) === count);
-    await check(`layer stack: ${id === "long" ? "long label" : `${id} layers`}`);
+    assert(
+      `layer stack: ${id} draws ${count} planes`,
+      (await planes()) === count,
+    );
+    await check(
+      `layer stack: ${id === "long" ? "long label" : `${id} layers`}`,
+    );
   }
 
   // Product detail: each label carries the product's figure under it, in the label's own name.
   await page.click("#stack-detail");
   await landed(page);
   const label = block.locator('[data-layer-label="data"]');
-  assert("layer stack detail: the figure sits under its label", (await label.innerText()).includes("48,210 records"));
-  const pressed = await block.getByRole("button", { name: /Play|Pause/ }).getAttribute("aria-pressed");
-  assert("layer stack detail: the pause control states whether it is pressed", pressed === "false", String(pressed));
+  assert(
+    "layer stack detail: the figure sits under its label",
+    (await label.innerText()).includes("48,210 records"),
+  );
+  const pressed = await block
+    .getByRole("button", { name: /Play|Pause/ })
+    .getAttribute("aria-pressed");
+  assert(
+    "layer stack detail: the pause control states whether it is pressed",
+    pressed === "false",
+    String(pressed),
+  );
   await check("layer stack: product detail");
 }
 
@@ -633,12 +872,27 @@ async function dioramaState(api, value, stations) {
   const { page, assert } = api;
   const figure = page.locator("[data-diorama]");
   await page.click(`#diorama-${value}`);
-  await page.locator("section[aria-labelledby=diorama-title]").scrollIntoViewIfNeeded();
-  if (value !== "loading") await page.locator('[data-diorama]:not([data-diorama="loading"])').waitFor({ timeout: 20000 });
+  await page
+    .locator("section[aria-labelledby=diorama-title]")
+    .scrollIntoViewIfNeeded();
+  if (value !== "loading")
+    await page
+      .locator('[data-diorama]:not([data-diorama="loading"])')
+      .waitFor({ timeout: 20000 });
   const mode = await figure.getAttribute("data-diorama");
-  await figure.locator(".diorama-label").nth(stations - 1).waitFor();
-  assert(`diorama ${value}: a list names every station`, (await figure.locator("figcaption li").count()) === stations);
-  const hidden = await figure.evaluate((el) => [...el.querySelectorAll("canvas, img")].every((pic) => pic.closest("[aria-hidden=true]")));
+  await figure
+    .locator(".diorama-label")
+    .nth(stations - 1)
+    .waitFor();
+  assert(
+    `diorama ${value}: a list names every station`,
+    (await figure.locator("figcaption li").count()) === stations,
+  );
+  const hidden = await figure.evaluate((el) =>
+    [...el.querySelectorAll("canvas, img")].every((pic) =>
+      pic.closest("[aria-hidden=true]"),
+    ),
+  );
   assert(`diorama ${value}: the drawing is hidden from screen readers`, hidden);
   return mode;
 }
@@ -653,27 +907,45 @@ async function diorama(api) {
   await check("diorama: default");
   if (mode === "live") {
     const box = await pause.boundingBox();
-    assert("diorama: the pause button is a 44 px target", box.width >= 44 && box.height >= 44);
+    assert(
+      "diorama: the pause button is a 44 px target",
+      box.width >= 44 && box.height >= 44,
+    );
     await pause.click();
-    assert("diorama: paused, it offers play", (await pause.getAttribute("aria-label")) === "Play the workshop");
+    assert(
+      "diorama: paused, it offers play",
+      (await pause.getAttribute("aria-label")) === "Play the workshop",
+    );
     await check("diorama: paused");
     await pause.click();
   }
 
   // Loading: the still image with its labels, until the first frame.
   await dioramaState(api, "loading", 4);
-  assert("diorama loading: the still image shows", await figure.locator("img").isVisible());
+  assert(
+    "diorama loading: the still image shows",
+    await figure.locator("img").isVisible(),
+  );
   await check("diorama: loading", { loading: true });
 
   // No WebGL: the still image, its labels as text, nothing moving and no pause.
-  assert("diorama no WebGL: the still, not a canvas", (await dioramaState(api, "nowebgl", 4)) === "still");
+  assert(
+    "diorama no WebGL: the still, not a canvas",
+    (await dioramaState(api, "nowebgl", 4)) === "still",
+  );
   assert("diorama no WebGL: no pause button", (await pause.count()) === 0);
   await check("diorama: no WebGL");
 
   // Reduced motion: a still frame, and so no pause button.
   const reduced = await dioramaState(api, "reduced", 4);
-  assert("diorama reduced motion: held still", reduced === "reduced" || reduced === "still");
-  assert("diorama reduced motion: no pause button", (await pause.count()) === 0);
+  assert(
+    "diorama reduced motion: held still",
+    reduced === "reduced" || reduced === "still",
+  );
+  assert(
+    "diorama reduced motion: no pause button",
+    (await pause.count()) === 0,
+  );
   await check("diorama: reduced motion");
 
   // Three and five stations, and a label long enough to wrap.
@@ -682,7 +954,12 @@ async function diorama(api) {
   await dioramaState(api, "five", 5);
   await check("diorama: five stations");
   await dioramaState(api, "long", 4);
-  assert("diorama long label: shown whole", (await figure.innerText()).includes("Check every seam twice before it ships"));
+  assert(
+    "diorama long label: shown whole",
+    (await figure.innerText()).includes(
+      "Check every seam twice before it ships",
+    ),
+  );
   await check("diorama: long label");
   await dioramaDetail(api);
 }
@@ -692,13 +969,29 @@ async function dioramaDetail(api) {
   const { page, check, assert } = api;
   const figure = page.locator("[data-diorama]");
   const mode = await dioramaState(api, "detail", 4);
-  assert("diorama detail: a label shows its figure", (await figure.locator(".diorama-label").nth(2).innerText()).includes("12 checked"));
+  assert(
+    "diorama detail: a label shows its figure",
+    (await figure.locator(".diorama-label").nth(2).innerText()).includes(
+      "12 checked",
+    ),
+  );
   const caption = await figure.locator("figcaption").textContent();
-  assert("diorama detail: the caller's caption is read", caption.startsWith("How an order moves through the shop today"), caption);
-  assert("diorama detail: each station is read in the product's words", caption.includes("Checked: where each order is checked, 12 checked"), caption);
+  assert(
+    "diorama detail: the caller's caption is read",
+    caption.startsWith("How an order moves through the shop today"),
+    caption,
+  );
+  assert(
+    "diorama detail: each station is read in the product's words",
+    caption.includes("Checked: where each order is checked, 12 checked"),
+    caption,
+  );
   if (mode === "live") {
     const pause = figure.locator("[data-diorama-pause]");
-    assert("diorama detail: the pause button states whether it is pressed", (await pause.getAttribute("aria-pressed")) === "false");
+    assert(
+      "diorama detail: the pause button states whether it is pressed",
+      (await pause.getAttribute("aria-pressed")) === "false",
+    );
   }
   await check("diorama: product detail");
 }

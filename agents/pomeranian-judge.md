@@ -21,8 +21,8 @@ receipts are your own runs.
 
 **Lenses:**
 - **Customer walk and ship verdict.** Start where the customer starts, cold. Walk every
-  journey to its outcome at the widths it is used at (the playwright tools, or
-  `scripts/measure.mjs` with your own steps file, keeping the builder's assertions).
+  journey to its outcome at the widths it is used at (`scripts/measure.mjs` with your own
+  steps file, keeping the builder's assertions).
   Answer J-2 to J-7 and every law in `screens.md` section 17 by name, one line each.
 - **The art.** First run every installed tool critic: `impeccable detect` and
   Taste's `inspect.mjs` (`--app` for a screen people work in), with their output kept

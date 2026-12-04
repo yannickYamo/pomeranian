@@ -7,10 +7,11 @@
 - **New tools.** The kit scenes, 3dicons, `dimensional-drawing`, Stable Fast 3D (photo to GLB; the owner's yes, as the photo leaves the machine) and Spark (a splat viewer for a captured place or product).
 - **Measure waits for entrances.** A state is judged once its finite animations end (up to 1.5 s), so a fade is never judged half-way; loops are not waited on.
 - **A result a caller can check.** The agent's JSON result follows `assets/result.schema.json` and adds `self_reviewed`, `files_written`, `rounds` and `stopped_by`; `scripts/result-check.mjs` checks one, and the selftest keeps the agent's example valid.
-- **No check passes without checking.** The review card counts only completed steps, shows skipped ones and anything left to the owner; an eval with nothing scored fails; a result that says ship with blockers open is refused; `structure.mjs` reads every skill's references and no longer excuses a missing file on a line that names another tool.
+- **No check passes without checking.** The review card counts only completed steps, shows skipped ones and anything left to the owner; an eval with nothing scored fails; a result that says ship with blockers open is refused; `structure.mjs` reads every skill's references and excuses a path only under another tool's own folder; `measure.mjs` refuses a stray word or a one-dash flag; `--dark` is proven on a page that fails only in dark.
 - **A hard stop.** At most two build and review rounds (one at `quick`, three at `thorough`) and any time limit the caller names; at the cap it hands over "not yet" with the blockers named.
 - **No install without a yes.** A missing skill or tool is named in the hand-over, never fetched; called by an agent, it is an open decision. Reading a reference page the owner named is the task itself.
 - **Helper agents get only the tools their job needs:** the judge has no editing tools, and no helper can start another agent.
+- **A product film, made on your machine.** HyperFrames (Apache-2.0) renders it from plain HTML and is the film tool by default; Remotion stays for projects already on it, run locally, with its licence terms stated. Both need a yes.
 - **Spark** is pinned at 2.4.0 behind the owner's yes, like the other heavy tools.
 - **Settings keep focus.** After a save, focus moves to the message before Save and Discard leave.
 

@@ -102,7 +102,9 @@ function readFlags(argv) {
       continue;
     }
     if (!arg.startsWith("--")) {
-      url ??= arg;
+      // One address, and flags with two dashes: a stray word or `-steps` is never ignored.
+      if (arg.startsWith("-") || url !== undefined) throw new Error(`unexpected argument ${arg}`);
+      url = arg;
       continue;
     }
     const [name, inline] = arg.slice(2).split(/=(.*)/s);
@@ -173,6 +175,7 @@ async function prepare(options) {
     if (typeof steps !== "function") throw new Error(`${options.steps} must export a default async function`);
   }
   const before = options.compare ? JSON.parse(readFileSync(options.compare, "utf8")) : null;
+  if (options.compare && (!before || typeof before !== "object")) throw new Error(`${options.compare} is not an inventory`);
   if (options.har) checkRecording(options.har);
   if (options.shots) {
     try {

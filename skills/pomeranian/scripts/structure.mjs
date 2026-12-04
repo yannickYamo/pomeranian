@@ -47,6 +47,7 @@ const theirPaths = new Set([
   "scripts/lint.mjs",
   "scripts/impeccable",
 ]);
+const theirFolders = new Set(["design-taste-frontend", "<design-taste-frontend>", "impeccable", "<impeccable>"]);
 const theirFiles = new Set(["critique.md", "tells.md", "craft-floor.md", "app-screens.md"]);
 const rel = (file) => path.relative(repo, file);
 const words = (text) => text.split(/\s+/).filter(Boolean).length;
@@ -60,7 +61,7 @@ for (const file of checked) {
     const [target] = match;
     const before = text.slice(Math.max(0, match.index - 40), match.index);
     const under = before.match(/([\w<>-]+)\/$/)?.[1] ?? "";
-    if (theirPaths.has(target) || (under && !/pomeranian/.test(under))) continue;
+    if (theirPaths.has(target) || theirFolders.has(under)) continue;
     const candidates = [path.join(skill, target), path.join(path.dirname(file), target), path.join(repo, target)];
     if (!candidates.some((candidate) => existsSync(candidate) && statSync(candidate).isFile()))
       findings.push(`${rel(file)} names ${target}, which does not exist`);

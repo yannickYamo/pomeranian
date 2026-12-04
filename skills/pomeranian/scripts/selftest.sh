@@ -144,6 +144,8 @@ spawn run stepped "$base/stepped.html" --widths 1280
 spawn run stepped-steps "$base/stepped.html" --widths 1280 --steps "$here/fixtures/steps.mjs"
 spawn run stepped-budget "$base/stepped.html" --widths 1280 --steps "$here/fixtures/steps-budget.mjs"
 spawn run stepped-dark "$base/stepped.html" --widths 1280 --dark
+spawn run dark-light "$base/dark.html" --widths 1280
+spawn run dark-dark "$base/dark.html" --widths 1280 --dark
 spawn run stepped-reload "$base/stepped.html" --widths 1280 --steps "$here/fixtures/reload.walk.mjs"
 spawn run flags "$base/stepped.html" --widths 1280 --decision --json --wait 0
 spawn run label "$base/label.html" --widths 1280 --steps "$here/fixtures/label.walk.mjs"
@@ -208,6 +210,12 @@ use stepped-budget
 expect "stepped.html budget" "FAIL the walk to this state is over budget"
 use stepped-dark
 expect "stepped.html --dark" "0 failing check(s)"
+# --dark measures the dark theme: a page that fails only there is clean without the flag.
+use dark-light
+expect "dark.html" "0 failing check(s)"
+use dark-dark
+expect "dark.html --dark" "FAIL text contrast under WCAG AA"
+expect "dark.html --dark" "p#note"
 use label
 expect "label.html" "INFO the walk to this state: 1 press,"
 # --json prints the report as JSON, --decision tightens the word budget, --wait sets the settle.
@@ -400,7 +408,9 @@ out="$log"
 node "$here/structure.mjs" >"$out" 2>&1 || { echo "structure: the repository has findings:"; grep "^FAIL" "$out"; status=1; }
 copy="$work/repo"; mkdir -p "$copy/skills"
 cp -r "$here/../../../agents" "$copy/"; cp -r "$here/../../pomeranian-review" "$copy/skills/"
-mkdir -p "$copy/skills/pomeranian"; (cd "$here/.." && cp -r SKILL.md references assets optional "$copy/skills/pomeranian/")
+mkdir -p "$copy/skills/pomeranian/scripts"; (cd "$here/.." && cp -r SKILL.md references assets optional "$copy/skills/pomeranian/")
+cp -r "$here/." "$copy/skills/pomeranian/scripts/"
+node "$here/structure.mjs" "$copy" >"$out" 2>&1 || { echo "structure: the copy has findings before any is planted:"; grep "^FAIL" "$out"; status=1; }
 r="$copy/skills/pomeranian/references"
 echo "See \`references/gone.md\` and \`screens.md\` section 40." >> "$r/web-pages.md"
 echo "This sentence is planted twice so the one home per rule check has something to find here." | tee -a "$r/look.md" >> "$r/delight.md"
@@ -410,6 +420,7 @@ echo "See \`run.md\` for the stages." >> "$r/customer.md"
 # and the review skill's own references are read too.
 echo "Taste reads \`references/missing.md\` and \`tool.md\` section 7." >> "$r/look.md"
 echo "See \`references/absent.md\`. [John Roe]" >> "$copy/skills/pomeranian-review/references/full-pass.md"
+echo "See \`my-project/references/elsewhere.md\`." >> "$r/customer.md"
 yes "word" | head -1300 | tr '\n' ' ' >> "$copy/skills/pomeranian-review/SKILL.md"
 if node "$here/structure.mjs" "$copy" >"$out" 2>&1; then echo "structure: planted faults passed"; status=1; fi
 expect structure "names references/gone.md, which does not exist"
@@ -422,6 +433,7 @@ expect structure "names references/missing.md, which does not exist"
 expect structure "cites a section of tool.md"
 expect structure "full-pass.md names references/absent.md, which does not exist"
 expect structure "full-pass.md cites a person, [John Roe]"
+expect structure "names references/elsewhere.md, which does not exist"
 
 # The review card: refused shapes, then a card that is not done until every step ran.
 trace() { node "$here/trace.mjs" "$@" >"$out" 2>&1; }
@@ -459,6 +471,22 @@ trace add "$work" rf review_step '{"step":"verdict","tool":"reviewer","findings"
 if trace card "$work" rf component; then echo "trace card: a failed step passed the review"; status=1; fi
 expect "trace card" "✗ scan (detect): failed, not completed"
 expect "trace card" "~ finish (checklist): 2 found, 2 fixed; left to the owner: kept: the wide table"
+# A review whose verdict was skipped is not done, and left is a list.
+for step in scan finish verdict; do trace add "$work" rs review_step "{\"step\":\"$step\",\"tool\":\"t\",\"skipped\":\"not installed\"}"; done
+if trace card "$work" rs component; then echo "trace card: a review with every step skipped passed"; status=1; fi
+expect "trace card" "✗ verdict (t): skipped, not installed; a review needs its verdict"
+trace add "$work" rs review_step '{"step":"scan","tool":"t","findings":1,"fixed":1,"left":"x"}'
+[ "$?" -eq 2 ] || { echo "trace: a left that is not a list was not refused"; status=1; }
+# One address, and flags with two dashes: anything else is refused, never ignored.
+for bad in "-steps walk.mjs" "extra-word"; do
+  node "$here/measure.mjs" "$base/good.html" $bad >"$out" 2>&1
+  [ "$?" -eq 2 ] || { echo "measure: \"$bad\" was not refused with exit 2"; status=1; }
+done
+echo null >"$work/null.json"
+check_null() { if node "$here/$1" "${@:2}" >"$out" 2>&1 || grep -q "TypeError" "$out"; then echo "$1: a file holding null was not refused cleanly"; status=1; fi; }
+check_null result-check.mjs "$work/null.json"
+check_null selection-eval.mjs "$work/null.json" "$work/null.json"
+check_null measure.mjs "$base/good.html" --widths 1280 --compare "$work/null.json"
 
 # The agent's JSON result: a good one passes, a planted bad one names each problem, and the
 # example in agents/pomeranian.md stays valid against the schema.

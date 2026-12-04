@@ -56,6 +56,7 @@ function checkReviewStep(data) {
     throw new Refused("a review_step carries findings and fixed (whole numbers, fixed no more than found), or skipped with why");
   else if (data.fixed < data.findings && !(Array.isArray(data.left) && data.left.length))
     throw new Refused("a review_step that leaves findings open names them in left");
+  if (data.left !== undefined && !Array.isArray(data.left)) throw new Refused("a review_step's left is a list");
 }
 
 function add(projectDir, runId, event, json = "{}") {
@@ -112,12 +113,16 @@ function card(projectDir, runId, scope = "screen") {
       open++;
       return `✗ ${id} (${step.tool}): ${step.status}, not completed`;
     }
+    if (step.skipped && id === "verdict") {
+      open++;
+      return `✗ ${id} (${step.tool}): skipped, ${step.skipped}; a review needs its verdict`;
+    }
     if (step.skipped) {
       skipped++;
       return `? ${id} (${step.tool}): skipped, ${step.skipped}; the owner's to judge`;
     }
     const head = `${id} (${step.tool}): ${step.findings} found, ${step.fixed} fixed`;
-    const left = step.left?.length ? `; left to the owner: ${step.left.join("; ")}` : "";
+    const left = Array.isArray(step.left) && step.left.length ? `; left to the owner: ${step.left.join("; ")}` : "";
     return left ? `~ ${head}${left}` : `✓ ${head}`;
   };
   const lines = [

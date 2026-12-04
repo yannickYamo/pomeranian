@@ -11,7 +11,12 @@ import { Button } from "@/components/ui/button";
 
 import { Part } from "../part";
 
-const wait = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms));
+/** Resolves after `ms`, or later while the page holds it (`data-hold-pending` on the root), so a test can measure the pending state. */
+const wait = (ms: number) =>
+  new Promise<void>((resolve) => {
+    const done = () => (document.documentElement.dataset.holdPending === undefined ? resolve() : window.setTimeout(done, 50));
+    window.setTimeout(done, ms);
+  });
 
 export function NumberTickerPart() {
   const [open, setOpen] = useState(42);
