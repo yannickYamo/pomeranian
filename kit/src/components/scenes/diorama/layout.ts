@@ -19,8 +19,8 @@ export const SPAN = 15.2;
 
 /** One cycle: items rest at a station, then glide to the next one together. */
 export const REST = 0.9;
-export const GLIDE = 1.7;
-export const CYCLE = REST + GLIDE;
+const GLIDE = 1.7;
+const CYCLE = REST + GLIDE;
 /** The moment the still frame shows: items resting at their stations, mid-way through the stream. */
 export const STILL_TIME = 3 * CYCLE + 0.55;
 
@@ -33,7 +33,7 @@ export function stationX(index: number, count: number): number {
 }
 
 /** Below this stage width the labels stagger further apart, so neighbours never touch. */
-export const NARROW = 480;
+const NARROW = 480;
 
 export function labelAnchor(index: number, count: number, kind: StationKind, width: number): Vec3 {
   const lift = index % 2 === 1 ? (width < NARROW ? 1.5 : 0.45) : 0;

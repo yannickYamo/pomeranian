@@ -98,7 +98,7 @@ function RollingText({ text, className }: { text: string; className?: string }) 
   );
 }
 
-export interface PointTipRow {
+interface PointTipRow {
   label: string;
   value: string;
   /** Draws the marker as a dashed line, for an earlier period. */

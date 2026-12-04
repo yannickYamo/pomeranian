@@ -32,19 +32,35 @@ const skills = readdirSync(path.join(repo, "skills"))
   .map((name) => path.join(repo, "skills", name, "SKILL.md"))
   .filter((file) => existsSync(file));
 const references = markdown(path.join(skill, "references"));
+// Every skill's own references: read for links, citations and people, like the main ones.
+const otherReferences = readdirSync(path.join(repo, "skills"))
+  .filter((name) => name !== "pomeranian")
+  .flatMap((name) => markdown(path.join(repo, "skills", name, "references")));
 const guidance = [...skills, ...references, path.join(skill, "assets", "BRIEF.md")];
-const checked = [...guidance, ...markdown(path.join(skill, "optional")), ...markdown(path.join(repo, "agents"))];
+const optional = markdown(path.join(skill, "optional"));
+const checked = [...guidance, ...otherReferences, ...optional, ...markdown(path.join(repo, "agents"))];
+// Other tools' own files, named in the guidance: these exact paths and names are theirs.
+const theirPaths = new Set([
+  "references/tells.md",
+  "references/critique.md",
+  "scripts/inspect.mjs",
+  "scripts/lint.mjs",
+  "scripts/impeccable",
+]);
+const theirFiles = new Set(["critique.md", "tells.md", "craft-floor.md", "app-screens.md"]);
 const rel = (file) => path.relative(repo, file);
 const words = (text) => text.split(/\s+/).filter(Boolean).length;
 
 // 1. Links
 for (const file of checked) {
-  // A path on a line that names another tool (Taste's scripts/inspect.mjs) is that tool's.
-  const text = readFileSync(file, "utf8")
-    .split("\n")
-    .filter((line) => !/\b(taste|impeccable|design-taste-frontend|scroll-craft)\b/i.test(line))
-    .join("\n");
-  for (const [target] of text.matchAll(/\b(?:references|assets|scripts|optional)\/[\w./-]+\.(?:md|mjs|json|css|sh|html)\b/g)) {
+  // Another tool's path is skipped only when it is one of theirs by name, or sits under
+  // that tool's folder (design-taste-frontend/references/…); anything else must exist.
+  const text = readFileSync(file, "utf8");
+  for (const match of text.matchAll(/\b(?:references|assets|scripts|optional)\/[\w./-]+\.(?:md|mjs|json|css|sh|html)\b/g)) {
+    const [target] = match;
+    const before = text.slice(Math.max(0, match.index - 40), match.index);
+    const under = before.match(/([\w<>-]+)\/$/)?.[1] ?? "";
+    if (theirPaths.has(target) || (under && !/pomeranian/.test(under))) continue;
     const candidates = [path.join(skill, target), path.join(path.dirname(file), target), path.join(repo, target)];
     if (!candidates.some((candidate) => existsSync(candidate) && statSync(candidate).isFile()))
       findings.push(`${rel(file)} names ${target}, which does not exist`);
@@ -53,12 +69,16 @@ for (const file of checked) {
 
 // 1b. A citation "file.md section N" (or §N) names a section that file has ("## N.").
 const headings = new Map();
-for (const file of [...references, ...markdown(path.join(skill, "optional"))])
+for (const file of [...references, ...otherReferences, ...optional])
   headings.set(path.basename(file), new Set([...readFileSync(file, "utf8").matchAll(/^## (\d+)[a-z]?\./gm)].map((m) => m[1])));
 for (const file of checked) {
   const text = readFileSync(file, "utf8").replace(/\s+/g, " ");
   for (const [, name, list] of text.matchAll(/([\w-]+\.md)`? (?:section|sections|§) ?(\d+(?:(?:, | and | to |-)\d+)*)/g)) {
-    if (!headings.has(name)) continue;
+    if (theirFiles.has(name)) continue;
+    if (!headings.has(name)) {
+      findings.push(`${rel(file)} cites a section of ${name}, a file with no numbered sections here`);
+      continue;
+    }
     for (const n of list.match(/\d+/g))
       if (!headings.get(name).has(n)) findings.push(`${rel(file)} cites ${name} section ${n}, which it does not have`);
   }
@@ -81,7 +101,7 @@ for (const file of guidance) {
 // 1d. No people: guidance cites practice by what it says, never by who said it. A bracketed
 //     source is a company or a published guide (the list below), never a person's name.
 const sources = new Set(["Vercel", "Apple HIG", "Refactoring UI", "Twilio", "WCAG"]);
-for (const file of [...guidance, ...markdown(path.join(skill, "optional"))]) {
+for (const file of [...guidance, ...otherReferences, ...optional]) {
   const text = readFileSync(file, "utf8").replace(/\s+/g, " ");
   for (const [, inside] of text.matchAll(/\[([A-Z][^[\]]*?)\](?!\()/g))
     for (const name of inside

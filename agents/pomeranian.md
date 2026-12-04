@@ -42,7 +42,7 @@ fresh look only for a critical fix, checking only that. Hand over with fixes not
 re-reviewed marked as such.
 
 **Hard stop.** At most two build and review rounds (one at `quick`, three at
-`thorough`), and never past the effort's time box (`optional/run.md`, the budget). At the
+`thorough`), and never past a time limit the caller names. At the
 cap, stop and hand over: the verdict "not yet", the blockers still open, and why it
 stopped. A blocker is never hidden; it is handed over named.
 

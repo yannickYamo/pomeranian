@@ -6,7 +6,7 @@
 export const W = 320;
 export const H = 224;
 /** The distance between two open layers: wide for a few, closer for many, so the stack keeps its height. */
-export const gapFor = (count: number) => (count <= 2 ? 120 : count === 3 ? 100 : 78);
+const gapFor = (count: number) => (count <= 2 ? 120 : count === 3 ? 100 : 78);
 /** The distance between two layers of the closed stack, before the entrance. */
 export const CLOSED = 6;
 /** How far a layer rises when its label is hovered, focused or pressed. */
@@ -19,7 +19,7 @@ const SIN = Math.sin(TILT);
 /** Half the stack's width on screen: a plane's corner to corner, seen at 45 degrees. */
 export const HALF_WIDE = (W + H) / (2 * Math.SQRT2);
 /** Half a plane's height on screen. */
-export const HALF_TALL = HALF_WIDE * COS;
+const HALF_TALL = HALF_WIDE * COS;
 /** Where a plane's left corner lands, from the stack's origin, before its height on Z. */
 const CORNER_Y = ((W - H) / (2 * Math.SQRT2)) * COS;
 

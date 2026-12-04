@@ -7,9 +7,10 @@
 - **New tools.** The kit scenes, 3dicons, `dimensional-drawing`, Stable Fast 3D (photo to GLB; the owner's yes, as the photo leaves the machine) and Spark (a splat viewer for a captured place or product).
 - **Measure waits for entrances.** A state is judged once its finite animations end (up to 1.5 s), so a fade is never judged half-way; loops are not waited on.
 - **A result a caller can check.** The agent's JSON result follows `assets/result.schema.json` and adds `self_reviewed`, `files_written`, `rounds` and `stopped_by`; `scripts/result-check.mjs` checks one, and the selftest keeps the agent's example valid.
-- **A hard stop.** At most two build and review rounds (one at `quick`, three at `thorough`) and the effort's time box; at the cap it hands over "not yet" with the blockers named.
-- **No network without a yes.** A missing skill or tool is named in the hand-over, never fetched; called by an agent, it is an open decision.
-- **Helper agents get only the tools their job needs:** the judge cannot write, the direction agent cannot run commands.
+- **No check passes without checking.** The review card counts only completed steps, shows skipped ones and anything left to the owner; an eval with nothing scored fails; a result that says ship with blockers open is refused; `structure.mjs` reads every skill's references and no longer excuses a missing file on a line that names another tool.
+- **A hard stop.** At most two build and review rounds (one at `quick`, three at `thorough`) and any time limit the caller names; at the cap it hands over "not yet" with the blockers named.
+- **No install without a yes.** A missing skill or tool is named in the hand-over, never fetched; called by an agent, it is an open decision. Reading a reference page the owner named is the task itself.
+- **Helper agents get only the tools their job needs:** the judge has no editing tools, and no helper can start another agent.
 - **Spark** is pinned at 2.4.0 behind the owner's yes, like the other heavy tools.
 - **Settings keep focus.** After a save, focus moves to the message before Save and Discard leave.
 

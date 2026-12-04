@@ -283,8 +283,11 @@ for bad in 0 99999 abc; do
   [ "$code" -eq 2 ] || { echo "--timeout $bad was accepted"; status=1; }
 done
 use shots-locked
-[ "$code" -eq 2 ] || { echo "an unwritable --shots folder was not an error"; status=1; }
-expect "--shots unwritable" "cannot be written to"
+# Root writes anywhere, so a locked folder proves nothing there.
+if [ "$(id -u)" -ne 0 ]; then
+  [ "$code" -eq 2 ] || { echo "an unwritable --shots folder was not an error"; status=1; }
+  expect "--shots unwritable" "cannot be written to"
+fi
 use har-bad
 [ "$code" -eq 2 ] || { echo "a --har file that is not a recording was not an error"; status=1; }
 expect "--har bad" "is not a HAR recording"
@@ -381,6 +384,8 @@ use form-good
 expect "form.html?good" "0 failing check(s), 0 warning(s)"
 
 use history-narrow
+[ "$code" -le 1 ] || { echo "steps history: the narrow run did not measure (exit $code)"; status=1; }
+expect "steps history, narrow after wide" "== 320 px"
 refuse "steps history, narrow after wide" "steps an earlier run had are gone"
 [ -s "$outs/history-written.json" ] || { echo "steps history: not written under the folder measure ran from"; status=1; }
 use history-dropped
@@ -401,6 +406,10 @@ echo "See \`references/gone.md\` and \`screens.md\` section 40." >> "$r/web-page
 echo "This sentence is planted twice so the one home per rule check has something to find here." | tee -a "$r/look.md" >> "$r/delight.md"
 echo "Ship the smallest step first. [Jane Doe]" >> "$r/screens.md"
 echo "See \`run.md\` for the stages." >> "$r/customer.md"
+# Naming another tool does not excuse a missing file, an unknown file's section is flagged,
+# and the review skill's own references are read too.
+echo "Taste reads \`references/missing.md\` and \`tool.md\` section 7." >> "$r/look.md"
+echo "See \`references/absent.md\`. [John Roe]" >> "$copy/skills/pomeranian-review/references/full-pass.md"
 yes "word" | head -1300 | tr '\n' ' ' >> "$copy/skills/pomeranian-review/SKILL.md"
 if node "$here/structure.mjs" "$copy" >"$out" 2>&1; then echo "structure: planted faults passed"; status=1; fi
 expect structure "names references/gone.md, which does not exist"
@@ -409,6 +418,10 @@ expect structure "this sentence is planted twice"
 expect structure "skills/pomeranian-review/SKILL.md body is"
 expect structure "cites a person, [Jane Doe]"
 expect structure "names run.md bare"
+expect structure "names references/missing.md, which does not exist"
+expect structure "cites a section of tool.md"
+expect structure "full-pass.md names references/absent.md, which does not exist"
+expect structure "full-pass.md cites a person, [John Roe]"
 
 # The review card: refused shapes, then a card that is not done until every step ran.
 trace() { node "$here/trace.mjs" "$@" >"$out" 2>&1; }
@@ -425,20 +438,27 @@ trace add "$work" rv review_step '{"step":"type","tool":"typeset","skipped":"not
 if trace card "$work" rv; then echo "trace card: an unfinished review exited 0"; status=1; fi
 expect "trace card" "~ layout (layout): 3 found, 2 fixed; left to the owner: title edge"
 expect "trace card" "? type (typeset): skipped, not installed"
-expect "trace card" "review not done: 4 required step(s) never ran"
+expect "trace card" "review not done: 4 required step(s) never ran or did not complete"
 for step in critique polish finish verdict; do trace add "$work" rv review_step "{\"step\":\"$step\",\"tool\":\"t\",\"findings\":0,\"fixed\":0}"; done
 trace add "$work" rc review_step '{"step":"scan","tool":"detect","findings":0,"fixed":0}'
 trace add "$work" rc review_step '{"step":"finish","tool":"checklist","findings":1,"fixed":1}'
 if trace card "$work" rc component; then echo "trace card: a component review without its verdict exited 0"; status=1; fi
-expect "trace card" "review not done: 1 required step(s) never ran"
+expect "trace card" "review not done: 1 required step(s) never ran or did not complete"
 refuse "trace card" "layout"
 trace add "$work" rc review_step '{"step":"verdict","tool":"reviewer","findings":0,"fixed":0}'
 trace card "$work" rc component || { echo "trace card: a finished component review did not exit 0"; status=1; }
 trace card "$work" rc page
 [ "$?" -eq 2 ] || { echo "trace card: an unknown scope was not refused"; status=1; }
 trace card "$work" rv || { echo "trace card: a finished review did not exit 0"; status=1; }
-expect "trace card" "review done"
+expect "trace card" "review done, 1 step(s) skipped"
 refuse "trace card" "motion"
+# A step that failed is never a pass, and a waiver is shown even when the counts match.
+trace add "$work" rf review_step '{"status":"failed","step":"scan","tool":"detect","findings":0,"fixed":0}'
+trace add "$work" rf review_step '{"step":"finish","tool":"checklist","findings":2,"fixed":2,"left":["kept: the wide table"]}'
+trace add "$work" rf review_step '{"step":"verdict","tool":"reviewer","findings":0,"fixed":0}'
+if trace card "$work" rf component; then echo "trace card: a failed step passed the review"; status=1; fi
+expect "trace card" "✗ scan (detect): failed, not completed"
+expect "trace card" "~ finish (checklist): 2 found, 2 fixed; left to the owner: kept: the wide table"
 
 # The agent's JSON result: a good one passes, a planted bad one names each problem, and the
 # example in agents/pomeranian.md stays valid against the schema.
@@ -452,6 +472,13 @@ for want in "result has no self_reviewed" "result.verdict is \"maybe\"" "result.
   expect "result bad" "$want"
 done
 sed -n '/^   ```json/,/^   ```$/p' "$here/../../../agents/pomeranian.md" | sed '1d;$d' >"$work/agent-result.json"
+# Valid fields that contradict one another are refused, and an eval with nothing scored fails.
+sed 's/"verdict": "not yet"/"verdict": "ship"/' "$here/fixtures/result-good.json" >"$work/result-contradiction.json"
+check_result "$work/result-contradiction.json"
+[ "$?" -eq 1 ] || { echo "result-check: ship with blockers open did not exit 1"; status=1; }
+expect "result contradiction" "result says ship with blockers open"
+echo '{"cases": []}' >"$work/no-cases.json"; echo '{}' >"$work/no-picks.json"
+if node "$here/selection-eval.mjs" "$work/no-cases.json" "$work/no-picks.json" >"$out" 2>&1; then echo "selection-eval: an empty eval passed"; status=1; fi
 check_result "$work/agent-result.json" || { echo "result-check: the example in agents/pomeranian.md is not valid"; status=1; }
 # Called through a symlink (as /tmp is on some systems), it still checks.
 ln -s "$here" "$work/scripts-link"

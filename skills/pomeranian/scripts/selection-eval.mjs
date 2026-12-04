@@ -86,7 +86,9 @@ for (const c of cases) {
   for (const line of lines) console.log(line);
 }
 
-const accuracy = scored ? hits / scored : 1;
+// A pass with nothing in it is not a pass.
+if (!scored) fail("no labelled part was scored: the cases need at least one label");
+const accuracy = hits / scored;
 console.log(`\naccuracy ${accuracy.toFixed(2)} (${hits}/${scored}), minimum ${min}`);
 console.log(`over-selection ${over}`);
 process.exit(over > 0 || accuracy < min ? 1 : 0);

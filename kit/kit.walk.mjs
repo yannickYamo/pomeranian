@@ -199,7 +199,9 @@ async function presses(api) {
   await page.click("#submit-ok");
   assert("submit: pending keeps focus", (await focusedId(page)) === "submit-ok");
   assert("submit: pending keeps the width", Math.abs((await page.locator("#submit-ok").boundingBox()).width - width) < 1);
+  assert("submit: still pending when measured", (await page.locator("#submit-ok").getAttribute("data-status")) === "pending");
   await check("submit: pending", { loading: true });
+  assert("submit: pending through the measure", (await page.locator("#submit-ok").getAttribute("data-status")) === "pending");
   await page.locator('#submit-ok[data-status="success"]').waitFor();
   await landed(page);
   await check("submit: success");
@@ -550,6 +552,16 @@ async function heldStill(page) {
   return false;
 }
 
+// Whether the points move, read until they do: the loop starts once the block is seen.
+async function travelling(page) {
+  for (const until = Date.now() + 2000; Date.now() < until; ) {
+    const at = await dotPlaces(page);
+    await page.waitForTimeout(300);
+    if (at !== (await dotPlaces(page))) return true;
+  }
+  return false;
+}
+
 async function layerStack(api) {
   const { page, check, assert } = api;
   const block = page.locator("#layer-stack-block");
@@ -563,9 +575,7 @@ async function layerStack(api) {
   const box = await pause.boundingBox();
   assert("layer stack: the pause control is 44 px", box && box.width >= 44 && box.height >= 44, JSON.stringify(box));
   assert("layer stack: a hidden list names the layers in order", (await block.locator("ol.sr-only li").allTextContents()).join(" ").startsWith("Your tools"));
-  const before = await dotPlaces(page);
-  await page.waitForTimeout(300);
-  assert("layer stack: the points travel", before !== (await dotPlaces(page)));
+  assert("layer stack: the points travel", await travelling(page));
 
   // Off screen, the points stop; paused, they stop where they are.
   await page.evaluate(() => window.scrollTo(0, 0));
@@ -574,10 +584,7 @@ async function layerStack(api) {
   await page.waitForTimeout(200);
   await pause.click();
   assert("layer stack: the control now offers Play", (await pause.getAttribute("aria-label")) === "Play the moving points");
-  await page.waitForTimeout(100); // the pause lands on the next frame
-  const held = await dotPlaces(page);
-  await page.waitForTimeout(300);
-  assert("layer stack: paused, the points hold still", held === (await dotPlaces(page)));
+  assert("layer stack: paused, the points hold still", await heldStill(page));
   await check("layer stack: paused");
 
   // A label focused lifts its layer.

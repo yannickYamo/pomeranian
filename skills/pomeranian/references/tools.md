@@ -38,10 +38,10 @@ Each pick is a Tools line entry, keyed by the part names in
 
 | Tool | The job only it does | Use when | Not when | Cost | Needs from us |
 |---|---|---|---|---|---|
-| **Direction** (`directions`: one pick, a second direction is the user's call; `system` is the winner's, except from a reference site, where designlang's extraction is the `system` pick) | | | | | |
+| **Direction** (`directions`: one pick, a second direction is the user's call, or a `thorough` run's; `system` is the winner's, except from a reference site, where designlang's extraction is the `system` pick) | | | | | |
 | Impeccable | Directions from the audience's world; live variants in place | An existing product or site; a screen people work in; a personal site (experience mode) | A change inside an existing look | Skill, a fetched binary, model calls | `PRODUCT.md`, surface brief |
 | Taste (`design-taste-frontend`) | Researched directions with section blueprints | A new public page, art- or image-led; a new app screen (`--app`) | Editing an existing site; internal tools | Skill; node | World sentence, job, the brief's order |
-| designlang | A site's tokens and `DESIGN.md`, extracted | The owner gave a reference site (`from-a-reference.md`) | No reference | npx, network, browser | The address |
+| designlang **(yes, unless installed)** | A site's tokens and `DESIGN.md`, extracted | The owner gave a reference site (`from-a-reference.md`) | No reference | `npm i -g -E designlang@13.4.1`, MIT; network, browser | The address |
 | better-design systems | About a hundred finished systems as shadcn themes | A third direction, no brand | A brand exists; a company's look | npx, network | The world to push toward |
 | Hallmark **(yes)** | Templates to pick from; `sloplint --before/--kept` | The person wants to pick a template | Otherwise | Third-party skill | |
 | **Type** (`type`; the floor is the direction's pair on the `tokens.css` scale) | | | | | |
@@ -112,9 +112,11 @@ no one answering.
 ## Fetching and sources
 
 A library goes into the project like any dependency, at an exact version, its source read
-first. Nothing is fetched from the network without the owner's yes: a missing skill or
-tool is named in the hand-over with its source below, and the work goes on with the
-installed tools, then `look.md`'s recipes. Called by an agent, the missing tool is an open
+first. Nothing is installed or downloaded to run without the owner's yes: a missing skill
+or tool is named in the hand-over with its source below, and the work goes on with the
+installed tools, then `look.md`'s recipes. A critic runs only when it is installed, never
+through a download. Reading a page the owner named is the task itself; a page found by a
+search is named in the hand-over. Called by an agent, the missing tool is an open
 decision, never a fetch. Sources on GitHub: Impeccable
 `pbakaus/impeccable`, Taste `Leonxlnx/taste-skill`, the motion skills `emilkowalski/skills`,
 GSAP `greensock/gsap-skills`, stageshow `benjitaylor/skills`, hairline

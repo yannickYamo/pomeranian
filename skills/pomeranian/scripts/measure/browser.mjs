@@ -30,7 +30,7 @@ export function loadPlaywright() {
       }
     }
   }
-  throw new Error("Playwright not found. Run `npm install` in this skill's folder, or `npm i -D playwright-core` in the project.");
+  throw new Error("Playwright not found. Run `npm install` in this skill's folder.");
 }
 
 export async function launch(chromium) {

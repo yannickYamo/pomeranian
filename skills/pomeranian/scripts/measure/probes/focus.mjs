@@ -37,7 +37,7 @@ export function pressTracker(h) {
 }
 
 // How each tab stop looks where focus could show, and which one has focus.
-export function focusLooks(h) {
+function focusLooks(h) {
   const stops = [...document.querySelectorAll(h.FOCUSABLE)]
     .filter((el) => !el.disabled && h.shown(el, false) && el.getBoundingClientRect().width > 0)
     .slice(0, 40);
@@ -99,7 +99,7 @@ export function modalState(h) {
 // Settled is on one element for two frames and not on a focus guard (a hidden or zero-size
 // sentinel a modal puts on each side, which hands focus back on its own); a busy machine
 // may take a while, so the wait is capped at 1.5 s rather than fixed.
-export function settledModalFocus() {
+function settledModalFocus() {
   const guard = (a) => {
     const r = a.getBoundingClientRect();
     return a !== document.body && (a.getAttribute("aria-hidden") === "true" || (r.width <= 1 && r.height <= 1));

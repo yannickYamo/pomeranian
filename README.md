@@ -34,7 +34,7 @@ You see the finished front end. Behind it:
 
 1. **The customer.** Six questions, asked once, each with a suggested answer. Press Enter and the suggestion stands. Who it's for, what hurts, what they came to do, how you will know they got value.
 2. **The screens.** Each screen's jobs are ranked by who comes and how often. That sets what leads, what is folded away and what is cut.
-3. **The look.** The product's world in one sentence, then one direction from the tool that fits the surface. A second direction is yours to ask for.
+3. **The look.** The product's world in one sentence, then one direction from the tool that fits the surface. A second direction is yours to ask for, and a release gets two.
 4. **Built from proven parts.** Blocks and controls from the kit, themed by your tokens, with one tool per job and a reason for each.
 5. **Measured in a browser.** The whole journey at desktop and phone width, every state once it has settled, and the presses and seconds to the outcome. On a redesign, no figure, word or test hook may go missing.
 6. **Reviewed.** The design tools' own critics read the built screens and their polish is applied. Then a fresh reviewer gives the verdict: ship, or not yet with at most three blockers.
@@ -116,7 +116,7 @@ Pomeranian is one small agent with one job, so a writing tool or another agent c
  "rounds": 1, "stopped_by": "ship"}
 ```
 
-It follows `skills/pomeranian/assets/result.schema.json`; `scripts/result-check.mjs` checks one. Answered decisions go into `.pomeranian/rulings.md`, and every later run honors them. It stops after two build and review rounds (three at `thorough`) or its time box, and says why. It fetches nothing from the network without your yes, and each helper agent gets only the tools its job needs. Ask for `quick` on a prototype, `layout` for a tidier pass, `standard` for a new screen (the default) or `thorough` before a release.
+It follows `skills/pomeranian/assets/result.schema.json`; `scripts/result-check.mjs` checks one. Answered decisions go into `.pomeranian/rulings.md`, and every later run honors them. It stops after two build and review rounds (three at `thorough`) or the time limit you give it, and says why. It installs nothing from the network without your yes, and each helper agent gets only the tools its job needs. Ask for `quick` on a prototype, `layout` for a tidier pass, `standard` for a new screen (the default) or `thorough` before a release.
 
 ## What's shown so far
 

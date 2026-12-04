@@ -36,6 +36,16 @@ function problems(value, rule, where = "result") {
   return found;
 }
 
+/** Fields that are each valid but cannot be true together. */
+function contradictions(result) {
+  const found = [];
+  const ship = result.verdict === "ship";
+  if (ship && result.blockers?.length) found.push("result says ship with blockers open");
+  if (ship && result.measure_exit) found.push("result says ship with a failing measure");
+  if (ship !== (result.stopped_by === "ship")) found.push(`result says ${result.verdict} but stopped by ${result.stopped_by}`);
+  return found;
+}
+
 function main(argv) {
   if (argv.length !== 1 || argv[0].startsWith("-")) {
     console.error("usage: result-check.mjs <result.json>");
@@ -48,7 +58,7 @@ function main(argv) {
     console.error(`result-check: ${argv[0]} is not readable JSON (${error.message})`);
     return 2;
   }
-  const found = problems(result, schema);
+  const found = [...problems(result, schema), ...contradictions(result)];
   if (!found.length) {
     console.log("result: valid");
     return 0;

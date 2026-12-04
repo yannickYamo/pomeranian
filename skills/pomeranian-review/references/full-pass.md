@@ -65,6 +65,6 @@ run (`screen` by default):
 - ✓ it ran and everything it found was fixed;
 - ~ it ran and some findings are left to the owner, named;
 - ? it was skipped, with why: the owner's to judge;
-- ✗ it never ran.
+- ✗ it never ran, or it failed or timed out.
 
 When kept, report the card as it printed, above the before and after pictures.

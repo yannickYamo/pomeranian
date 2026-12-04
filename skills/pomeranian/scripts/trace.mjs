@@ -85,8 +85,8 @@ function lastSteps(projectDir, runId) {
   for (const text of readFileSync(file, "utf8").split("\n")) {
     if (!text.trim()) continue;
     try {
-      const { event, data } = JSON.parse(text);
-      if (event === "review_step") last.set(data.step, data);
+      const { event, data, status } = JSON.parse(text);
+      if (event === "review_step") last.set(data.step, { ...data, status });
     } catch {
       // a line that is not JSON is skipped
     }
@@ -99,6 +99,7 @@ function card(projectDir, runId, scope = "screen") {
   if (!projectDir || !runId) throw new Refused(USAGE);
   const last = lastSteps(projectDir, runId);
   let open = 0;
+  let skipped = 0;
   const line = ([id, what], required) => {
     const step = last.get(id);
     if (!step) {
@@ -106,9 +107,18 @@ function card(projectDir, runId, scope = "screen") {
       open++;
       return `✗ ${id}: never ran (${what})`;
     }
-    if (step.skipped) return `? ${id} (${step.tool}): skipped, ${step.skipped}; the owner's to judge`;
+    // Only a completed step counts: one that failed or timed out is never a pass.
+    if (step.status !== "completed") {
+      open++;
+      return `✗ ${id} (${step.tool}): ${step.status}, not completed`;
+    }
+    if (step.skipped) {
+      skipped++;
+      return `? ${id} (${step.tool}): skipped, ${step.skipped}; the owner's to judge`;
+    }
     const head = `${id} (${step.tool}): ${step.findings} found, ${step.fixed} fixed`;
-    return step.fixed < step.findings ? `~ ${head}; left to the owner: ${step.left.join("; ")}` : `✓ ${head}`;
+    const left = step.left?.length ? `; left to the owner: ${step.left.join("; ")}` : "";
+    return left ? `~ ${head}${left}` : `✓ ${head}`;
   };
   const lines = [
     ...REVIEW.map((s) => line(s, scope === "screen" || COMPONENT.has(s[0]))),
@@ -116,7 +126,8 @@ function card(projectDir, runId, scope = "screen") {
   ].filter(Boolean);
   console.log(`pomeranian review, run ${runId} (${scope})`);
   for (const text of lines) console.log(`  ${text}`);
-  console.log(open ? `review not done: ${open} required step(s) never ran` : "review done");
+  const done = skipped ? `review done, ${skipped} step(s) skipped: the owner's to judge` : "review done";
+  console.log(open ? `review not done: ${open} required step(s) never ran or did not complete` : done);
   if (open) process.exitCode = 1;
 }
 
