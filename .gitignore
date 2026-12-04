@@ -1,1 +1,4 @@
 node_modules/
+
+# Local run records from measure.mjs (absolute paths)
+.pomeranian/

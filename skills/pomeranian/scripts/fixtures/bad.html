@@ -41,6 +41,10 @@
 <p class="clip">A long label that its box cuts off with no sign</p>
 <span class="over">Text laid over</span><span class="under">other text</span>
 <p class="sizes"><span style="font-size:14px">a</span> <span style="font-size:15px">b</span> <span style="font-size:17px">c</span> <span style="font-size:18px">d</span> <span style="font-size:19px">e</span> <span style="font-size:21px">f</span> <span style="font-size:22px">g</span></p>
-<script>setTimeout(() => { document.getElementById('late').style.height = '300px'; }, 300);</script>
+<script>
+  // The shift lands after the first paint on any machine: a change before it is no shift.
+  addEventListener("load", () => requestAnimationFrame(() => requestAnimationFrame(() =>
+    setTimeout(() => { document.getElementById('late').style.height = '300px'; }, 150))));
+</script>
 </body>
 </html>

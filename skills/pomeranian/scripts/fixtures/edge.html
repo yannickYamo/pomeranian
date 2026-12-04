@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<title>Edge fixture</title>
+<style>
+  /* The page clips its overflow, so it never scrolls sideways, yet a code block runs past
+     the edge at 390 and a strip scrolls with its scrollbar hidden and no name. The named
+     strip scrolls on purpose and is not raised. A right-to-left block runs past the left
+     edge. */
+  html, body { overflow-x: clip; }
+  body { font: 16px/1.5 system-ui; margin: 16px; background: #fff; color: #111; }
+  pre { width: 454px; margin: 0 0 16px; font: 14px/1.4 ui-monospace, monospace; }
+  .strip { overflow-x: auto; scrollbar-width: none; white-space: nowrap; margin-bottom: 16px; }
+  .named { overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+</style>
+</head>
+<body>
+<h1>Edges</h1>
+<pre>npm install the-package --save-exact --registry local</pre>
+<div dir="rtl"><pre class="rtl">npm install the-package --save-exact --registry local</pre></div>
+<div class="strip"><span class="hid">A strip of words that is much wider than any phone screen can show at once</span></div>
+<div class="named" role="region" aria-label="Tags"><span class="kept">A named strip of words that is much wider than a phone screen</span></div>
+</body>
+</html>

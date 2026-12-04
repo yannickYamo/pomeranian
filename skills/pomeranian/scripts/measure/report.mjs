@@ -1,0 +1,52 @@
+// The report: findings kept per state as { fail, warn, info } buckets, counted, and
+// printed as FAIL, WARN, INFO and PASS lines (or JSON with --json).
+
+/** Adds `item` under `key` in a bucket of findings. */
+export const push = (bucket, key, item) => {
+  (bucket[key] ||= []).push(item);
+};
+
+/** The first line of an error's message, for a one-line finding. */
+export const firstLine = (error) => String(error?.message ?? error).split("\n")[0];
+
+/** Counts the failing and warning keys of every state into the report. */
+export function tally(report) {
+  for (const { states } of report.widths) {
+    for (const result of Object.values(states)) {
+      report.fail += Object.keys(result.fail).length;
+      report.warn += Object.keys(result.warn).length;
+    }
+  }
+}
+
+function printState(width, state, result, maxShown) {
+  console.log(`\n== ${width} px${state === "as loaded" ? "" : ` · ${state}`} ==`);
+  for (const level of ["fail", "warn", "info"]) {
+    for (const [key, items] of Object.entries(result[level])) {
+      const head = `${level.toUpperCase().padEnd(4)} ${key}`;
+      if (level === "info") {
+        console.log(`${head}: ${items.join(", ")}`);
+        continue;
+      }
+      console.log(`${head} (${items.length})`);
+      for (const item of items.slice(0, maxShown)) console.log(`       - ${item}`);
+      if (items.length > maxShown) console.log(`       ... ${items.length - maxShown} more (--max to see them)`);
+    }
+  }
+  if (!Object.keys(result.fail).length) console.log("PASS no measurable law broken here");
+}
+
+export function print(report, maxShown) {
+  console.log(`pomeranian measure: ${report.url}`);
+  for (const { width, states } of report.widths) {
+    for (const [state, result] of Object.entries(states)) printState(width, state, result, maxShown);
+  }
+  const untried = Math.max(0, ...report.widths.map(({ states }) => states["as loaded"].untried || 0));
+  if (!report.stepped && untried) {
+    console.log(`\nOnly the page as loaded was measured. ${untried} button(s) open states that were not: add --steps to walk them.`);
+  }
+  const unseen = report.stepped ? "wrong destinations, copy" : "states behind a press, wrong destinations, copy";
+  console.log(
+    `\n${report.fail} failing check(s), ${report.warn} warning(s). Not measured here: ${unseen}, the outcome vocabulary, taste. See optional/verify.md.`,
+  );
+}

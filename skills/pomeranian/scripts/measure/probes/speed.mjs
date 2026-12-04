@@ -1,0 +1,68 @@
+// Laws of speed: the layout shift reaching a state, the time from a press to the first
+// change (Doherty), and the signs that a page is still loading. The probes run inside
+// the page and refer to nothing outside themselves.
+
+// A layout-shift total kept on the page, so a state reached by steps can be read too.
+// Installed as an init script.
+export function watchLayoutShift() {
+  window.__dmShift = 0;
+  try {
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.__dmShift += entry.value;
+    }).observe({ type: "layout-shift", buffered: true });
+  } catch {
+    // layout-shift entries are not supported in this browser
+  }
+}
+
+// The shift since the last reading, which starts the count again.
+export function takeShift() {
+  const total = window.__dmShift || 0;
+  window.__dmShift = 0;
+  return total;
+}
+
+// Milliseconds from a press to the first change in the page; -1 when the selector is absent.
+export function pressToChange(selector) {
+  const el = document.querySelector(selector);
+  if (!el) return -1;
+  return new Promise((resolve) => {
+    const start = performance.now();
+    const observer = new MutationObserver(() => {
+      observer.disconnect();
+      requestAnimationFrame(() => resolve(performance.now() - start));
+    });
+    observer.observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true });
+    el.click();
+    setTimeout(() => {
+      observer.disconnect();
+      resolve(Infinity);
+    }, 3000);
+  });
+}
+
+// What on screen says the page is still loading. Sure signs: a busy region, a progress
+// bar with no value (a meter with a value is not loading), a short "Loading…" line. A
+// class name (skeleton, spinner) is only a likely sign: plenty of pages keep such a class
+// on something finished.
+export function busyProbe(h) {
+  const shown = (el) => h.shown(el) && h.sized(el.getBoundingClientRect());
+  const sure = new Set();
+  const likely = new Set();
+  for (const signs of ['[aria-busy="true"]', "progress:not([value])", '[role="progressbar"]:not([aria-valuenow])']) {
+    for (const el of document.querySelectorAll(signs)) if (shown(el)) sure.add(h.name(el));
+  }
+  // A short line that is only a loading message, with its ellipsis: "Updating…", "Loading data...".
+  const message = /^(loading|updating|fetching|refreshing|syncing|connecting)\b[^.]{0,30}(…|\.\.\.)$/i;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const text = node.textContent.replace(/\s+/g, " ").trim();
+    if (text.length <= 48 && message.test(text) && node.parentElement && shown(node.parentElement)) sure.add(h.name(node.parentElement));
+  }
+  const loadingClass = /(^|[-_])(skeleton|spinner|loader|loading)($|[-_])/i;
+  for (const el of document.querySelectorAll("[class]")) {
+    if (typeof el.className !== "string") continue;
+    if (el.className.split(/\s+/).some((token) => loadingClass.test(token)) && shown(el)) likely.add(h.name(el));
+  }
+  return { sure: [...sure].slice(0, 20), likely: [...likely].slice(0, 20) };
+}

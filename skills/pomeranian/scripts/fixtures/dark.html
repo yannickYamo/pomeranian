@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light dark">
+<title>Dark fixture</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.5 system-ui; margin: 24px; background: #fff; color: #111; max-width: 60ch; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #111; color: #eee; }
+    #note { color: #333; }
+  }
+</style>
+</head>
+<body>
+<h1>Clean in light</h1>
+<p id="note">The defect on this page is only in the dark theme.</p>
+</body>
+</html>

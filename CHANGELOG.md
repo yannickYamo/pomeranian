@@ -1,5 +1,111 @@
 # Changelog
 
+## 2.2.0
+
+- **Visuals that look designed.** `references/visuals.md` starts every illustration from its one sentence, picks the family by what it must show, starts from a proven scene or a tool, and fills it with the product's own detail: real names and figures, the product's screen inside, objects from the customer's world, one texture, live state. A scene built on placeholders is not done. The brief gains a Visuals line.
+- **Three scene blocks in the kit.** An isometric line scene (a process as objects on a table, SVG), an exploded layer stack (real interface on tilted planes, CSS 3D) and a soft 3D diorama (React Three Fiber, loaded only on screen, a still image without WebGL). Each takes its content through props, pauses off screen, has a pause control and holds still under reduced motion. The diorama adds `three` 0.187.0, `@react-three/fiber` 9.8.2 and `@react-three/drei` 10.7.9, all MIT.
+- **New tools.** The kit scenes, 3dicons, `dimensional-drawing`, Stable Fast 3D (photo to GLB; the owner's yes, as the photo leaves the machine) and Spark (a splat viewer for a captured place or product).
+- **Measure waits for entrances.** A state is judged once its finite animations end (up to 1.5 s), so a fade is never judged half-way; loops are not waited on.
+- **A result a caller can check.** The agent's JSON result follows `assets/result.schema.json` and adds `self_reviewed`, `files_written`, `rounds` and `stopped_by`; `scripts/result-check.mjs` checks one, and the selftest keeps the agent's example valid.
+- **No check passes without checking.** The review card counts only completed steps, shows skipped ones and anything left to the owner; an eval with nothing scored fails; a result that says ship with blockers open is refused; `structure.mjs` reads every skill's references and excuses a path only under another tool's own folder; `measure.mjs` refuses a stray word or a one-dash flag; `--dark` is proven on a page that fails only in dark.
+- **Every build is measured.** The skill, the defaults and the result agree: where the measure could not run, `measure_exit` is `null` and the hand-over says why.
+- **A hard stop.** At most two build and review rounds (one at `quick`, three at `thorough`) and any time limit the caller names; at the cap it hands over "not yet" with the blockers named.
+- **No install without a yes.** A missing skill or tool is named in the hand-over, never fetched; called by an agent, it is an open decision. Reading a reference page the owner named is the task itself.
+- **Helper agents get only the tools their job needs:** the judge has no editing tools, and no helper can start another agent.
+- **A named product as a reference** starts from its written system in awesome-design-md (MIT), checked against the live page; the pattern is taken, never the company.
+- **A product film, made on your machine.** HyperFrames (Apache-2.0) renders it from plain HTML and is the film tool by default; Remotion stays for projects already on it, run locally, with its licence terms stated. Both need a yes.
+- **Spark** is pinned at 2.4.0 behind the owner's yes, like the other heavy tools.
+- **Settings keep focus.** After a save, focus moves to the message before Save and Discard leave.
+
+- **A signature effect only where it belongs.** A public page or a new product's identity ships one; a screen used all day, an internal tool or a change inside an existing product adds none unless the brief asks, and its signature is the designed key figure.
+- **Ready to plug in.** The brief takes a Copy line (supplied words are final, placed, never rewritten); the agent ends with a JSON result; answered decisions persist in `.pomeranian/rulings.md`. One direction by default, a second on request or at `thorough`.
+- **Pinned installs.** Every install the guide names carries an exact version.
+- **A selftest that holds on any machine.** Lines that depended on font metrics or load now match the message, not the exact number.
+
+- **A short guide, one home per rule.** `references/screens.md` holds how a screen serves its job (it replaces `outcome-first-rules.md` and `laws.md`), `look.md` holds the bar, the world and the tells (it replaces `art-direction.md`), and `delight.md` holds micro-interactions and one table of motion values (it replaces `craft-and-delight.md` and `motion.md`). `customer.md` opens with six questions, each asked once with a suggested answer. New in the practice: wayfinding, density set by how often a screen is used, cognitive accessibility, and five checks a person runs. The heavier process (the fleet, staged runs, judges, the measuring manual) moves to `optional/`. `scripts/structure.mjs` fails when a named file or section is missing, when a sentence of 12 or more words is in two files, or when a file outgrows its limit.
+- **`pomeranian-review`, the end-of-build review.** The design tools' critics and polish run on the built screens, then a fresh verdict. It is not done until every step the change needs has run.
+- **scroll-craft** is listed for a page where scroll is the timeline; its paid generation stays off without the owner's yes.
+- **One home for tools, and selection is lean.** `references/tools.md` replaces `toolbox.md` and the conductor's routing table: a selection rule (start from the job, the floor first, a tool only for a job the floor and the model don't do well, one per job, installed first, the owner's yes for anything third-party), then one table classifying each tool by job with use when, not when and cost. The router agent is gone; `scripts/selection-eval.mjs` scores picks against the owner's cases and fails on over-selection.
+- **Screens and their jobs lead.** The brief's feature order becomes a Screens line: each screen's jobs ranked by who comes and how often, what leads with no press, what is folded away and why, what is cut. Hiding what the person does not need yet is the taste the skill is for; the look serves it.
+- **A complexity budget, measured.** The standing fragment `scripts/fragments/first-view.mjs` fails a screen whose first view shows a control that serves none of its jobs. J-7 answers from it, and the selftest's broken form trips it.
+- **A record per screen.** `.pomeranian/screens.md` keeps what is shown, folded and cut, with the reason, and the hand-over shows it as choices.
+- **Controls come from a floor, never hand-made.** The builder takes the project's components, else shadcn on Base UI themed through the tokens, and only parts proven in the repository's `kit/`.
+- **Blind comparisons ask two questions:** which serves you better, then which looks better. The first ranks first.
+- **A small change gets a small review.** `pomeranian-review` names its scope in its first lines: scan, finish and verdict for one component, the full pass for a new or redesigned screen. Its body is about half the size; each tool's commands, the step log and the card move to `references/full-pass.md`, read only for the full pass. The card is optional record-keeping; the steps stay required.
+- **One optional run file.** `optional/conductor.md` folds into `optional/run.md`: the context pack, the stages, the budget, and the fleet as a short optional pattern. Vote tracking and routing accuracy are gone. Together with a leaner `optional/verify.md`, which points to `measure.mjs --help` instead of repeating its flags, the optional process is about half the size.
+- **The run record is the rulings and the per-screen record.** The trace keeps only the review's steps and card; docs no longer name the summary or the other event types.
+- **The `pomeranian` agent reads only its path:** `SKILL.md` and the references for its surface, not the whole optional process before it builds.
+- **Honest evals.** `EVALS.md` says the selection eval checks the scorer only (hand-written picks pass by construction, nothing held out, no agent writes picks), and sets out the real eval after about 20 labelled runs: error analysis, a golden set of real failures, held-out true-positive and true-negative rates, with the owner's eye as the final judge of taste. Claims with no data behind them are removed, and so is the unread `needs_yes` key in the selection cases.
+- **Plugging Pomeranian in.** The README says what another system gives it, what it returns, and that it never waits on a person when an agent calls it.
+
+## 2.1.0
+
+- **A small model routes.** The new `pomeranian-router` agent (a fast, small model) reads the context pack and picks one instrument per part from a closed list, with a confidence and a reason. Under 0.6, the top two run as challengers. Who decides:
+  - **where the person is:** on an existing site Impeccable edits in place; on a new one Taste originates, or Hallmark when the person wants to pick a template;
+  - **the register:** a personal site gets the expressive register;
+  - **the stack, what is installed, and the owner's yeses.**
+
+  It is scored on `assets/routing-cases.json`, and a new router runs in shadow before it replaces the old one.
+- **Every build ships a signature.** Quiet screens get a dithered or grained picture, glass on the controls, a view transition or a figure that rolls in place. Public pages get a shader ground, 3D or a scroll scene. The register sets the volume, never whether there is one.
+- **Judges answer named pass/fail checks instead of a score.** There are nine checks (`J-1` to `J-9`), counted from real failures. Each answer cites a receipt: the measuring JSON, a steps assertion, a critic's output or a named picture.
+  - Ship means every blocking check passes.
+  - Judges capture the bar products themselves and set the build beside them. At least one bar product is art-level.
+  - Judges read the project's rulings first and may flag them, never reverse them. A fix that would break a skill rule is flagged, never applied.
+- **Calibration and evals** (`EVALS.md`):
+  - failure modes with counts;
+  - the owner's blind votes as labels;
+  - TPR and TNR per check, never raw agreement;
+  - shadow runs for new judges;
+  - a golden set;
+  - rule addresses and ablation on each model release, by a model that did not write the rules.
+- **The run record** (`scripts/trace.mjs`): one JSONL event per step. Its summary prints the transition failure matrix, TPR/TNR against the owner's votes, and routing accuracy. Rulings and owner corrections are kept in `.pomeranian/rulings.md`.
+- **The measuring script** now catches:
+  - text or a control past either edge of the screen, even when the page clips overflow;
+  - focus left on `<body>` after a press;
+  - blocked paste, and focus not on the first error (`firstErrorFocused`);
+  - font weight that changes on hover;
+  - a missing theme-color or color-scheme;
+  - anchors hidden under a sticky header;
+  - loops that play off-screen, and long autoplay with no pause.
+
+  Steps files only grow: names are kept per width in `.pomeranian/steps-history.json`. Two standing fragments, `input-fuzz` (amounts) and `worst-case` (names), and `assert()` come with it.
+- **The request's verbs are checked against the stack before the build.** A verb the stack cannot deliver becomes an open decision.
+- **Better-design** is a third source of directions, with micro-interactions, sound and counted copy rules. Ten more laws were added, among them recognition over recall, default effect, error prevention and signifiers.
+- **Tools.**
+  - Base UI's drawer replaces the unmaintained Vaul.
+  - React Bits and Animate UI carry the Commons Clause note.
+  - Paper Shaders is pinned.
+  - NumberFlow, auto-animate, View Transitions, OGL, Utopia, Harmonizer, Leonardo and icon and chart picks were added.
+  - Stale tools are named so they are never chosen.
+  - Third-party skills (Hallmark, the awwwards jury, oil-motion, Blender to web) and the Inspo MCP run only with the owner's yes.
+- **Rules folded into the existing sections:**
+  - Material 3 springs and one-light shadows, as tokens;
+  - Vercel's web interface guidelines;
+  - first run, activation and notifications;
+  - agent UX (progress shape, one yes/no in place, a quota that is never a dead end);
+  - an expressive register for personal sites (the world drawn from the person, chapters, archive images with a colophon, a sober fallback).
+- Run-order scaffolding that a strong model does not need was removed.
+
+## 2.0.0
+
+- **Pomeranian conducts; the best tools make the art.** It owns the result, the look included, by giving the design tools the context only it has, never by competing with them. Taste, Impeccable, Motion skills, GSAP, Motion, shadcn, React Bits and the rest are used whenever installed, and fetched when missing. Its own recipes are kept as the fallback for a part no tool can make.
+- **New: `conductor.md`.**
+  - The context pack: customer, motivators, job, the first screen's answer, feature order, states, AI in the product, register, the world in one sentence, the category's own look to avoid, the bar, the delight plan.
+  - Which tool owns which part.
+  - How each tool is briefed in its own format: Impeccable's `PRODUCT.md`; Taste's `--brief`, `--sector` and `--kind`; a moment list for the motion skills.
+  - The fleet of agents, and judging.
+- **New agents** `pomeranian-direction`, `pomeranian-builder` and `pomeranian-judge`. Two or three directions are dealt in parallel by different tools. The builder keeps the pack's placement. Two fresh judges score against the bar, and anything under 8 out of 10 goes back.
+- **New: `craft-and-delight.md`.**
+  - Motivators and a delight plan in three kinds (low, deep, surface), with their shares.
+  - Checks that a delight is welcome in every situation.
+  - Micro-interactions: forgiving pointers and inputs, saving without asking, keys, speed as a feeling.
+  - Type tested on the real screens.
+  - The whole journey walked before shipping.
+  - What reads as AI-made.
+- **`art-direction.md`** says what a direction must hold and how to judge one: the bar, the world, type, colour, composition, images, signature motion, template tells, the look loop. The register sets how loud the world is: quiet on a screen people work in all day.
+- **The brief** carries the motivators, the feature order, the register, the category's own look, the delight plan and which tool made which part.
+- **The measuring script** catches template tells: a typeface named but not served, a public page set in a system face, the violet gradient, controls in more than two accent hues. `--page` marks a public page.
+
 ## 1.8.0
 
 - Who decides what: a label that reads wrong is fixed and listed as decided, easy to undo. What the product says (figures, status words, units, claims) is the owner's: moved or restyled freely, never removed or reworded without them.

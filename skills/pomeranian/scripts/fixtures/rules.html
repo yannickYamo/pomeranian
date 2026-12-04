@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interface rules fixture</title>
+<style>
+  /* Each line breaks one interface rule: a dark page that never says so and no theme-color,
+     a link that turns bold on hover, a sticky header over a link target with no margin, a
+     loop playing far below the fold, a large loop with no pause control, and a field that
+     refuses paste. */
+  body { font: 16px/1.5 system-ui; margin: 0; background: #111; color: #eee; }
+  header { position: sticky; top: 0; height: 64px; background: #222; display: flex; align-items: center; gap: 16px; padding: 0 16px; }
+  a { color: #9cf; display: inline-block; min-height: 24px; }
+  a:hover { font-weight: 700; }
+  a:active { opacity: 0.8; }
+  a:focus-visible, input:focus-visible { outline: 2px solid #9cf; }
+  main { padding: 16px; }
+  input { font: inherit; min-height: 44px; }
+  @keyframes drift { to { transform: translateX(40px); } }
+  .marquee { width: 240px; height: 80px; background: #333; animation: drift 3s linear infinite alternate; }
+  .far { margin-top: 2400px; width: 60px; height: 60px; background: #333; animation: drift 2s linear infinite; }
+  #part { margin-top: 400px; }
+</style>
+</head>
+<body>
+<header><a href="#part">Part</a></header>
+<main>
+<h1>Rules</h1>
+<label for="code">Code</label> <input id="code" onpaste="return false">
+<div class="marquee" aria-hidden="true"></div>
+<h2 id="part">The part a link jumps to</h2>
+<div class="far" aria-hidden="true"></div>
+</main>
+</body>
+</html>

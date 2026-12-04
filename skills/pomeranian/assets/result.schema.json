@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yannickYamo/pomeranian/skills/pomeranian/assets/result.schema.json",
+  "title": "Pomeranian result",
+  "description": "The last block of the pomeranian agent's reply, for a caller that reads machines.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "verdict",
+    "address",
+    "blockers",
+    "open_decisions",
+    "decided",
+    "assumed",
+    "not_verified",
+    "shots",
+    "measure_exit",
+    "self_reviewed",
+    "files_written",
+    "rounds",
+    "stopped_by"
+  ],
+  "properties": {
+    "verdict": { "enum": ["ship", "not yet"] },
+    "address": { "type": "string", "description": "Where the build runs or lives: a URL or a path." },
+    "blockers": { "type": "array", "maxItems": 3, "items": { "type": "string" } },
+    "open_decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["question", "default", "undo"],
+        "properties": {
+          "question": { "type": "string" },
+          "default": { "type": "string" },
+          "undo": { "type": "string" }
+        }
+      }
+    },
+    "decided": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["what", "undo"],
+        "properties": { "what": { "type": "string" }, "undo": { "type": "string" } }
+      }
+    },
+    "assumed": { "type": "array", "items": { "type": "string" } },
+    "not_verified": { "type": "array", "items": { "type": "string" } },
+    "shots": { "type": "array", "items": { "type": "string" } },
+    "measure_exit": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "The measure script's exit code; null when it could not run, and then not_verified says why."
+    },
+    "self_reviewed": { "type": "boolean", "description": "True when no fresh reviewer gave the verdict." },
+    "files_written": { "type": "array", "items": { "type": "string" } },
+    "rounds": { "type": "integer", "minimum": 1, "maximum": 3 },
+    "stopped_by": { "enum": ["ship", "round limit", "time limit"] }
+  }
+}

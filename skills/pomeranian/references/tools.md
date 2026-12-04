@@ -1,0 +1,132 @@
+# Tools: which one, for which job
+
+## The selection rule
+
+1. Start from the job and the surface (the brief's Job, Screens, Register).
+2. The floor is the project's own components; else the kit: shadcn on Base UI
+   (`npx shadcn@4.23.0 init`) plus the proven blocks and micro-interactions listed in
+   `kit/README.md` when it is present, all themed through `assets/tokens.css`. For an app
+   screen, start from a proven block whose job matches before composing from controls.
+   Plain HTML takes native elements on the same tokens.
+3. Add a tool only for a job the floor and the model alone don't do well, and write the
+   reason in the brief's Tools line ("figures: NumberFlow, the total changes in place").
+4. One tool per job, never two.
+5. Prefer the tool already installed.
+6. A third-party install, MCP, hook or paid account needs the owner's yes after a read of
+   its source. Rows marked **(yes)** wait for it; meanwhile the next row runs.
+
+**Conflict.** One world owns the screen: the tool whose direction won writes the system,
+and others give parts, never a second look; a clashing part is redone in the world. The
+winning tool's critic binds; the other's advises. The brief's placement beats any tool's
+layout.
+
+**Signature.** A public page, or a new product finding its identity, ships one effect at
+the register's volume as a pick of its own (the `signature` part). A screen used all day,
+an internal or operations tool, and a change inside an existing product add no effect
+unless the brief asks: there the signature is the designed key figure itself, built from
+type and the tokens. `effects-and-trends.md`'s five questions choose the effect, and the
+effect names the tool. Asked for on a quiet register, it is static (a dithered picture by
+Paper Shaders) or one moment that speeds the work (a figure that rolls in place by
+NumberFlow, a view transition by transitions-dev), and it never loops. Public page: a
+shader ground (Paper Shaders), 3D (React Three Fiber) or a scroll scene (GSAP, or
+`epic-design` with no WebGL).
+
+Each pick is a Tools line entry, keyed by the part names in
+`code` below (the keys of `assets/routing-cases.json`).
+
+## The table
+
+| Tool | The job only it does | Use when | Not when | Cost | Needs from us |
+|---|---|---|---|---|---|
+| **Direction** (`directions`: one pick, a second direction is the user's call, or a `thorough` run's; `system` is the winner's, except from a reference site, where designlang's extraction is the `system` pick) | | | | | |
+| Impeccable | Directions from the audience's world; live variants in place | An existing product or site; a screen people work in; a personal site (experience mode) | A change inside an existing look | Skill, a fetched binary, model calls | `PRODUCT.md`, surface brief |
+| Taste (`design-taste-frontend`) | Researched directions with section blueprints | A new public page, art- or image-led; a new app screen (`--app`) | Editing an existing site; internal tools | Skill; node | World sentence, job, the brief's order |
+| designlang **(yes, unless installed)** | A site's tokens and `DESIGN.md`, extracted | The owner gave a reference site (`from-a-reference.md`) | No reference | `npm i -g -E designlang@13.4.1`, MIT; network, browser | The address |
+| awesome-design-md **(yes)** | Written design systems of well-known products, one `DESIGN.md` each | The owner named a product as the reference (`from-a-reference.md`) | No named product | Read one file from `VoltAgent/awesome-design-md`, `Stability-AI/stable-fast-3d` at commit `dd50aa8`, MIT; first, for orientation. designlang then captures the live page, and that capture is the `system` pick | The product named |
+| better-design systems | About a hundred finished systems as shadcn themes | A third direction, no brand | A brand exists; a company's look | `npx shadcn@4.23.0 add <registry url>`, network | The world to push toward |
+| Hallmark **(yes)** | Templates to pick from; `sloplint --before/--kept` | The person wants to pick a template | Otherwise | Third-party skill | |
+| **Type** (`type`; the floor is the direction's pair on the `tokens.css` scale) | | | | | |
+| Google Fonts, Fontshare, Velvetyne | Real faces, self-hosted | A new direction | The brand fixes the face | Download | Each face's licence read |
+| Utopia | One fluid `clamp()` scale | A public page | A work screen | None | Two widths |
+| **Layout** (`layout`) | | | | | |
+| Impeccable `layout`, `typeset` | Regroups an existing screen's order, rhythm and type | An existing screen's composition or type is off | A new build (the direction owns it) | As Impeccable | The brief's placement |
+| **Components** (`components`, `drawer`, `chart`) | | | | | |
+| The floor | Accessible controls on the system | Always first | | Installed, or `npx shadcn@4.23.0` | Component, states, tokens |
+| Base UI | Swipe drawer, combobox, one-time code | A drawer or sheet in React | Plain HTML: native `<dialog>` | npm | Tokens |
+| better-design registry | Micro-interactions with character; model-interface blocks | A new piece joins only through the kit's gate (`kit/README.md`) | The floor has it | `npx shadcn@4.23.0 add`; needs `motion` | Its source read |
+| React Bits | One show-stopper piece | React, the direction needs one | A second piece; not React | `npx shadcn@4.23.0 add`; Commons Clause | Its source read |
+| `dataviz` with Recharts | A chart that reads right | Any chart | One figure | With shadcn | Units, `screens.md` §12 |
+| **Motion** (`motion`, `figures`, `frame animation`; values and library in `delight.md`) | | | | | |
+| transitions-dev, then transitions-polish | Ready CSS transitions for components and thinking states | Component motion; a quiet screen's view transition | Motion the plan doesn't name | `npx transitions-dev@0.3.0 add`, free ones need no account | Timing tokens |
+| Motion skills (`animate`, `choreograph`, `gestures`) | One animation decided in order; several together; drag and sheets | A delight moment no recipe covers | A standard transition | Skill | The moment |
+| GSAP (`gsap-*` skills) | Timelines and scroll scrubbing | A sequence or scroll scene | One enter or hover | npm | The moment |
+| NumberFlow | A figure that rolls to its new value | A figure changes in place | Static figures | `npm i -E @number-flow/react@0.6.2` | The format |
+| oil-motion **(yes)** | Frames from a video driven by scroll, pointer or drag | Footage to scrub | No footage; else GSAP on a `<canvas>` | Python, ffmpeg | The footage |
+| **Signature effects** (`signature`, `3d`) | | | | | |
+| Paper Shaders | Grounds and pictures: dither, halftone, grain, mesh | A public page's ground; a dithered picture on a quiet screen | Behind work content | `npm i -E @paper-design/shaders-react@0.0.82`, any stack | A still for reduced motion |
+| `epic-design` | Scroll storytelling in 2.5D, no WebGL | A cinematic public page | A work screen | Skill | Scenes in the brief's order |
+| scroll-craft **(yes)** | A whole page where scroll is the timeline: video scrubbed, pinned acts, a layered hero, a page grammar checked against earlier builds | A public page whose brief is the scroll experience itself | A product screen; one scroll scene (GSAP); 2.5D effects in a normal page (`epic-design`) | Plugin (MIT), Chrome, ffmpeg; its image and video generation is a paid third-party service that receives your images, off unless the owner says yes | Real brand photos and footage, or that yes |
+| React Three Fiber with drei | Real 3D, compressed by glTF-Transform | A page built around one object | Decoration | npm, heavy | A model or a primitive |
+| Stable Fast 3D **(yes: the photo leaves the machine)** | One photo or sketch to a textured GLB | This product's own object in a diorama or hero; nothing procedural or CC0 fits | A stylised clay object (procedural primitives); a character | Hosted Space `stabilityai/stable-fast-3d` (sends the photo to a service), or local on CPU from `Stability-AI/stable-fast-3d` at commit `ff21fc4`; Stability Community License: register, ends above $1M revenue; never bundle the weights, the output GLB is yours | Then `blender-web-3d-skill` to decimate and compress; a still for reduced motion |
+| Spark **(yes)** | A real place or product as a gaussian splat, mixed with three.js | A hero where the real thing, captured, is the point | Anything a photo does as well; low-end phones without the poster | `npm i -E @sparkjsdev/spark@2.4.0`, MIT; capture with a phone app, never the graphdeco trainer (non-commercial) | A compressed SPZ or SOG file; a poster still |
+| blender-web-3d-skill **(yes)** | Headless Blender to GLB to Three.js | The object must be modelled | A primitive will do | Blender, third-party | The object |
+| **Imagery** (`imagery`, `demo`; `visuals.md` picks the family first) | | | | | |
+| The kit's scenes | Isometric line scene, exploded layer stack, soft 3D diorama | A process, a product among its tools, a warm consumer story | One figure answers the job | In `kit/`; the diorama adds three.js | Tokens, still frame |
+| 3dicons | CC0 rendered 3D objects | One object, no time to model | A scene with its own light | Download, CC0 | Credit optional |
+| `dimensional-drawing` | Anatomy or spec sheet of a component | How a component is built | Marketing hero | Skill | The component |
+| One icon set (Lucide, Phosphor, Tabler) | Icons in the text colour | One set per project | The project has one | npm | |
+| hairline | Interactive isometric line figures | A drawn device in line | Photographs fit better | `npm i -E @lucasmarkes/hairline@0.5.1` | The figure |
+| `stageshow` | The product's own UI as the hero; cursor demos | The product is the picture | A screenshot is enough | Skill | The built screens |
+| HyperFrames **(yes)** | A product film rendered from plain HTML, on this machine | A product film | A still; a demo inside the page (`stageshow`) | `npm i -E hyperframes@0.10.15`, Apache-2.0; Node 22, ffmpeg, headless Chrome. Its `share`, cloud render and hosted media need a second yes | Stageshow screens, the timing tokens |
+| Remotion **(yes)** | A product film in React | The project already uses Remotion | Any other film (HyperFrames) | `npm i -E remotion@4.0.548`, with its own skills, on this machine. Free for one person or a company of up to three; a larger company needs its paid licence | Stageshow screens |
+| **Polish and critique** (`polish`, `critique`; `pomeranian-review` runs them; a pick only when polish is the job) | | | | | |
+| Impeccable (`detect`, `polish`, `critique`) | Detector and critic; polish keeps the look | Its direction won (binds), else advises | | Model calls; `critique` only from the session | Running page, bar |
+| Taste (`inspect.mjs`, `lint.mjs`) | Inspector and critic | Its direction won (binds), else advises | | node | Running page, register |
+| `make-interfaces-feel-better`, then `emil-design-eng` | The last 10%: alignment, radii, wrapping, hit areas | Every finish | | Skill | Built screens |
+| **Accessibility** (`accessibility`) | | | | | |
+| `accessibility`, `frontend-a11y`, chrome-devtools a11y tree | Reading order, announcements, focus flow | A complex widget | `measure.mjs` covers it | Skill, browser | The states |
+| **Hostile content** (`hostile content`) | | | | | |
+| `break-ui` | Worst-case data with a fix per break | User-entered content | The standing fragments suffice | Skill | The component |
+| **Measurement** (`measurement`; `measure.mjs --steps` always runs, the floor, not a pick) | | | | | |
+| chrome-devtools MCP | Traces, Lighthouse | A page is slow | Speed is fine | Browser | Address |
+| playwright MCP, `e2e-testing` | Journeys across pages and logins | A steps file cannot walk it | It can | Browser | The journey |
+| `browser-qa` | Ship or not, after deploy | A deployed build | Local only | Browser | Address |
+
+Also **(yes)**: Inspo MCP, the Figma MCP, the awwwards `/jury` (observations as receipts,
+score ignored), Limora, paid template libraries. An MCP loads only for its job.
+
+## Briefing each tool
+
+Translate the brief into each tool's format; never paste it whole. The world sentence and
+the bar travel with every tool's brief. Answer its questions from the brief, or take its path for
+no one answering.
+
+- **Impeccable.** Its `PRODUCT.md`, surface brief and direction modes, filled from the
+  brief as its own docs say: product truth only, inferred lines marked.
+- **Taste.** Its draw, keep and redraw options, filled from the brief as its own docs say:
+  three dealt, one taken, the brand's palette and type kept when it fixes them.
+- **Motion tools.** One line per delight-plan moment: what happens, why it moves, how long
+  the user waits, the register. A signature moment may take its own curve; the rest move
+  at `delight.md` section 5.
+- **Component libraries.** The component, its states, the tokens; never its default look.
+- **Critics.** The running page, the bar, the register; never the builder's opinion.
+
+## Fetching and sources
+
+A library goes into the project like any dependency, at an exact version, its source read
+first. Nothing is installed or downloaded to run without the owner's yes: a missing skill
+or tool is named in the hand-over with its source below, and the work goes on with the
+installed tools, then `look.md`'s recipes. A critic runs only when it is installed, never
+through a download. A project dependency is the build's own work and needs no separate
+yes: the component and transition CLIs (`npx shadcn`, `npx transitions-dev`, a registry
+`add`) copy pinned source into the project, and each is listed in the hand-over. Reading a page the owner named is the task itself; a page found by a
+search is named in the hand-over. Called by an agent, the missing tool is an open
+decision, never a fetch. Sources on GitHub: Impeccable
+`pbakaus/impeccable`, Taste `Leonxlnx/taste-skill`, the motion skills `emilkowalski/skills`,
+GSAP `greensock/gsap-skills`, stageshow `benjitaylor/skills`, hairline
+`lucasmarkes/hairline`, Hallmark `nutlope/hallmark`, awwwards `juliobsz/skills`,
+oil-motion `oil-oil/oil-motion`, `czlonkowski/blender-web-3d-skill`, HyperFrames
+`heygen-com/hyperframes`, `VoltAgent/awesome-design-md`, Remotion `remotion-dev/remotion`.
+
+Check every licence; nothing imitates another company's brand. Stale, never chosen: Vaul,
+Typetura, Huetone, Theatre.js, `@tremor/react`, gltfjsx.

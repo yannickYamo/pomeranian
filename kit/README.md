@@ -1,0 +1,72 @@
+# Floor kit
+
+The parts every Pomeranian front end starts from: shadcn/ui on Base UI, themed only by
+`skills/pomeranian/assets/tokens.css` through its bridge section. One page shows each part
+in every state, and `kit.walk.mjs` drives them all through `measure.mjs`, light and dark,
+at 1280 and 390 px: contrast, target size, visible focus, focus back on the opener after
+every overlay, focus on the field after an error, reduced motion. CI runs it as the `kit` job.
+
+Run it as CI does, from the repo root:
+
+    cd kit && npm ci && npm run build && (npx vite preview --host 127.0.0.1 --port 4173 --strictPort &) && cd ..
+    cd skills/pomeranian && npm install
+    node scripts/measure.mjs http://127.0.0.1:4173/ --steps ../../kit/kit.walk.mjs --widths 1280,390 [--dark]
+
+Adding a part: `npx shadcn@4.23.0 add <part>` in `kit/`, show it in `src/App.tsx` in each of its
+states, open and close it in `kit.walk.mjs` with a `check()` per state. It enters the floor only
+when both runs exit 0; a shadcn default that fails is fixed in `src/components/ui/`, not in measure.
+
+`npm run lint` in `kit/` type-checks and fails on any function over 80 lines.
+
+## Copy a block
+
+To use a block or micro-interaction in another app, bring:
+
+- the piece's folder (or file), and any `src/components/ui/` or `src/components/motion/` part it imports;
+- `src/lib/motion.ts`, and `src/components/blocks/shared/` if the block imports from it;
+- the `@/` alias pointing at your `src/` (in `vite.config.ts` and `tsconfig.json`);
+- the `cn` helper: `src/lib/utils.ts`, which re-exports the `cn` package at 0.5.2;
+- the tokens: `src/index.css` imports `skills/pomeranian/assets/tokens.css` by relative path, so copy `tokens.css` into your app and import it from your own stylesheet;
+- `motion` at exactly 12.43.0;
+- for `scenes/diorama` only: `three` 0.187.0, `@react-three/fiber` 9.8.2 and `@react-three/drei` 10.7.9, exactly. Its two still images live in its folder; re-shoot them when you change the default scene or the tokens.
+
+## Proven blocks and micro-interactions
+
+Sixteen pieces: thirteen adapted from better-design (MIT, credited in `THIRD_PARTY.md`) and
+three original scenes (`visuals.md` picks among them). For an app screen, start from the block
+whose job matches before composing from controls. The only new dependency is `motion` at
+exactly 12.43.0, plus three.js for the diorama alone; every colour, radius, shadow and font
+comes from the theme, and every duration and spring from `src/lib/motion.ts`.
+
+The gate a new piece passes to join: its source read (no network, telemetry, external URLs or
+eval; dependencies only `motion` and what the kit has, except that one block, `scenes/diorama`,
+may use `three` 0.187.0, `@react-three/fiber` 9.8.2 and `@react-three/drei` 10.7.9 at exactly those
+versions, loaded lazily so no other page carries them); our tokens only, no catalogue look;
+every state shown on the page (default, loading, empty, error, long content, disabled); durations
+inside `delight.md` (press 100–160 ms, a sequence ends by 450 ms, nothing over 500 ms; a scene's ambient loop
+is the one exception: one story, a pause control, stopped off screen, for public pages), still
+under reduced motion, a press acknowledged at once, undo over a confirm, 44 px targets on touch,
+visible focus; neutral sample content; and both measure runs exit 0.
+
+Changed in all of them: backdrop blur and catalogue shadows removed (`--shadow-float` where
+something floats); radii to `rounded-lg`/`rounded-xl`; icon packs and injected SVG replaced by
+lucide; springs and durations from `src/lib/motion.ts`; touch heights `pointer-coarse:h-11`.
+
+| Piece | Job | States on the page | Changed to pass |
+|---|---|---|---|
+| `motion/number-ticker` | A figure that rolls to its new value | value, growing, large, zero | roll 600 → 400 ms; instant under reduced motion; resting digits hidden, not only clipped |
+| `motion/submit-button` | A press that shows working, done or failed in place | default, pending, success, error, disabled with reason | swap 160 ms, fade 150 ms; `aria-busy`; press scale from the token rule |
+| `motion/undo-button` | Act now, undo for a few seconds, instead of a confirm | default, undo window, done, disabled with reason | the draining ring holds still under reduced motion |
+| `motion/hold-to-confirm` | Only for what cannot be undone | default, holding, confirmed, disabled with reason | hold 1600 → 1200 ms; drain on the default spring; progress by opacity under reduced motion |
+| `motion/status-badge` | A live state word that swaps in place | live, running, failed, static set, long label | success on `--success`; long labels truncate with a title |
+| `motion/segmented-control` | Pick one view of the same content | each option, disabled option with reason | thumb ring instead of shadow; label press scale removed; `aria-describedby` |
+| `motion/prompt-box` | Ask the assistant; stop a reply | empty, thinking, streaming, error (draft kept), disabled with reason, long | glyphs enter from 0.95 (was 0.6); `error` and `disabledReason` added; stop returns focus to the field |
+| `motion/streaming-reply` | An answer arriving word by word | streaming, answered, stopped, long | per-word fade removed (words caught mid-fade failed contrast); caret still under reduced motion; finished answer announced once |
+| `motion/thinking-indicator` | The assistant is working, and on what | thinking with changing labels | label swaps by fade only, 160 ms; still under reduced motion; each new label is announced |
+| `motion/tool-approval` | Approve or decline an action the agent proposes, with undo | asking, approved (undo window), declined, long action | resize on the default spring; long actions wrap; undo hit area no longer clipped |
+| `blocks/agent-run` | Watch an agent work, review its change, see the result | empty, working, waiting for review, writing, failed with retry, rejected, done, long | fixed-height log pane so the page never moves; steps fold when the agent stops, instantly unless pressed; failure shown with retry from the failed step; focus kept in the run |
+| `blocks/metrics-dashboard` | Read a workspace's figures and their trend | loaded, loading (skeleton at final size), empty, error with retry, long labels | chart on `primary` (no `--chart-*`); bars by `scaleX`, not width; native radios for the figure picker; download removed |
+| `blocks/settings-page` | Edit profile, notifications, security, billing; save or discard | default, unsaved changes, invalid email, save failed with retry, saved, long values | built on the kit's Field, Input, Select, Switch; tab content without animation; invalid field focused in its section; Ctrl/Cmd+S saves |
+| `scenes/iso-line` | A product's process drawn as objects on a table: a screen feeds slabs that step down to the right | default, each stage active, paused, reduced motion, long label, two and five stages | ours, not adapted: a 150-line isometric helper (`iso.ts`) and the scene as data (`scene.ts`); faces on theme tokens, ink on paper in light; slabs rise once inside 450 ms; the active object lifts on the default spring; the flowing route pauses off screen and has a 44 px pause control; still under reduced motion |
+| `scenes/layer-stack` | An exploded isometric stack of planes, each holding real UI, with labelled leaders and points travelling up dotted connectors | default, a layer focused, a layer lifted, paused, reduced motion, two layers, five layers, long label | new here, not adapted: CSS 3D with no perspective; the scene is data (`layers`, `connectors`); entrance and lift on the default spring with a 40 ms stagger; points loop only on screen, with a 44 px pause control; still and open under reduced motion |
+| `scenes/diorama` | A soft clay workshop: items enter, pass the stations, leave finished. Stations and items are data | default (live, with pause), loading (still image), no WebGL, reduced motion, three stations, five stations, long label | our own (no third-party source); palette derived from `--accent` and `--ground` at runtime; three.js only in a lazy chunk; paused off screen and in a hidden tab; still under reduced motion; DPR capped at 2; labels are real text pills, a hidden list names each station |

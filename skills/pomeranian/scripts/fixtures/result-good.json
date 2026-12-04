@@ -1,0 +1,15 @@
+{
+  "verdict": "not yet",
+  "address": "http://127.0.0.1:5173/",
+  "blockers": ["The total leaves out the tip"],
+  "open_decisions": [{ "question": "The product's name", "default": "Tally", "undo": "Rename in src/brand.ts" }],
+  "decided": [{ "what": "The answer leads the first screen", "undo": "Move the summary card back below the form" }],
+  "assumed": ["Most people arrive on a phone"],
+  "not_verified": ["The offline state"],
+  "shots": ["shots/390-home.png"],
+  "measure_exit": 1,
+  "self_reviewed": false,
+  "files_written": ["src/App.tsx"],
+  "rounds": 2,
+  "stopped_by": "round limit"
+}

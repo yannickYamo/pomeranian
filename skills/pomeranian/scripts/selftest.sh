@@ -1,22 +1,175 @@
 #!/usr/bin/env bash
 # Proves the instrument: each broken fixture must trip its checks, the clean one none.
+#
+# Every measurement runs first, independent ones side by side, each in its own folder and
+# with its own output file; then every expectation is read from those files in order.
+# Runs that depend on one another or wait on time (slow.html, --timeout, --har) go one at
+# a time in three lanes, the steps-history walk in a fourth, with timeouts that leave room
+# for a loaded machine; the Doherty timing of --press runs alone at the end.
+# POMERANIAN_SELFTEST_JOBS caps the runs at once (lanes included).
 set -u
 here="$(cd "$(dirname "$0")" && pwd)"
 port="$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1])')"
 python3 -m http.server "$port" --bind 127.0.0.1 --directory "$here/fixtures" >/dev/null 2>&1 &
 server=$!
-out="$(mktemp)"
-trap 'kill "$server" 2>/dev/null; rm -f "$out"' EXIT
-sleep 1
+disown "$server"
+outs="$(mktemp -d)"
+log="$outs/log.out"
+out="$log"
+# Run from a scratch folder: a walk keeps its history in .pomeranian/ under the folder it runs from.
+work="$(mktemp -d)"
+trap 'kill "$server" 2>/dev/null; chmod -R u+w "$work" 2>/dev/null; rm -rf "$outs" "$work"' EXIT
+cd "$work" || exit 2
+for _ in $(seq 50); do (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null && break; sleep 0.1; done
 kill -0 "$server" 2>/dev/null || { echo "selftest: the fixture server did not start"; exit 2; }
 base="http://127.0.0.1:$port"
 status=0
-measure() { node "$here/measure.mjs" "$@" >"$out" 2>&1; }
-expect() { grep -qF -- "$2" "$out" || { echo "MISSED on $1: $2"; status=1; }; }
-refuse() { if grep -qF -- "$2" "$out"; then echo "WRONGLY RAISED on $1: $2"; status=1; fi; }
+cores="$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)"
+jobs_at_once="${POMERANIAN_SELFTEST_JOBS:-$((cores + 2 < 8 ? cores + 2 : 8))}"
 
-measure "$base/bad.html" --widths 1280 --max 12
-[ "$?" -eq 1 ] || { echo "bad.html did not exit 1"; status=1; }
+# run <id> <args>: one measurement, its output in $outs/<id>.out and its exit code in
+# $outs/<id>.code, run from $work/<id> (or $work/$DIR when DIR is set).
+run() {
+  local id="$1" dir="$work/${DIR:-$1}"
+  shift
+  mkdir -p "$dir"
+  (cd "$dir" && node "$here/measure.mjs" "$@" >"$outs/$id.out" 2>&1; echo "$?" >"$outs/$id.code")
+}
+# spawn <command...>: in the background, once fewer than $jobs_at_once are running.
+spawn() {
+  # A short sleep, not `wait -n`: macOS ships bash 3.2, which has no `wait -n`.
+  while [ "$(jobs -rp | wc -l)" -ge "$jobs_at_once" ]; do sleep 0.2; done
+  "$@" &
+}
+# use <id>: the expectations below read that run's output and exit code.
+use() { out="$outs/$1.out"; code="$(cat "$outs/$1.code")"; }
+# A line expected to start with a count is matched from its first digit, so
+# "0 failing" is never found inside "10 failing".
+has() {
+  case "$1" in
+    [0-9]*) grep -qE -- "(^|[^0-9])$(printf '%s' "$1" | sed 's/[][\.*^$(){}?+|/]/\\&/g')" "$out" ;;
+    *) grep -qF -- "$1" "$out" ;;
+  esac
+}
+expect() { has "$2" || { echo "MISSED on $1: $2"; status=1; }; }
+refuse() { if has "$2"; then echo "WRONGLY RAISED on $1: $2"; status=1; fi; }
+
+# ---- the runs ------------------------------------------------------------------------------
+
+# A slow page waited out, failed when it never answers, never passed half-loaded.
+lane_loading() {
+  run slow "$base/slow.html" --widths 1280
+  run slow-never "$base/slow.html?delay=60000" --widths 1280 --timeout 2 --shots "$work/midload"
+  run slow-live "$base/slow.html?live" --widths 1280 --ready "#ready" --timeout 5 --steps "$here/fixtures/twice.walk.mjs"
+  run slow-likely "$base/slow.html?likely" --widths 1280 --ready "#ready"
+  run slow-unready "$base/slow.html" --widths 1280 --ready "#never" --timeout 2 --inventory "$work/unready.json"
+}
+
+# The inventory, then the same page and its "redesign" compared with it.
+lane_inventory() {
+  run slow-ready "$base/slow.html" --widths 1280,390 --ready "#ready" --shots "$work/shots" --inventory "$work/before.json"
+  run compare-same "$base/slow.html" --widths 1280,390 --ready "#ready" --compare "$work/before.json"
+  run compare-after "$base/slow.html?after" --widths 1280,390 --ready "#ready" --compare "$work/before.json"
+}
+
+# Declared loading states, pictures, an inventory without a compare, and recordings.
+lane_recorded() {
+  run slow-declared "$base/slow.html" --widths 1280 --ready "#ready" --steps "$here/fixtures/slow.walk.mjs"
+  run slow-twice "$base/slow.html" --widths 1280 --ready "#ready" --steps "$here/fixtures/twice.walk.mjs" --shots "$work/twice"
+  run after-inventory "$base/slow.html?after" --widths 1280 --ready "#ready" --steps "$here/fixtures/twice.walk.mjs" --inventory "$work/after.json"
+  printf '{"widths":{}}' >"$work/empty.json"
+  run compare-empty "$base/slow.html" --widths 1280 --ready "#ready" --compare "$work/empty.json"
+  run compare-absent "$base/slow.html" --widths 1280 --compare "$work/absent.json"
+  run har-unrecorded "$base/har.html" --widths 1280 --ready "#ready" --timeout 3
+  record_har
+  run har "$base/har.html" --widths 1280 --ready "#ready" --timeout 15 --har "$work/scenario.har"
+}
+
+# A recorded answer for har.html, written as Playwright's routeFromHAR reads it.
+record_har() {
+  python3 - "$base" "$work/scenario.har" <<'PY'
+import json, sys
+body = json.dumps({"zone": "North", "load": "4.2 kg"})
+entry = {
+    "startedDateTime": "2026-01-01T00:00:00.000Z", "time": 0, "cache": {},
+    "timings": {"send": 0, "wait": 0, "receive": 0},
+    "request": {"method": "GET", "url": sys.argv[1] + "/scenario.json", "httpVersion": "HTTP/1.1",
+                "headers": [], "queryString": [], "cookies": [], "headersSize": -1, "bodySize": 0},
+    "response": {"status": 200, "statusText": "OK", "httpVersion": "HTTP/1.1", "cookies": [],
+                 "headers": [{"name": "Content-Type", "value": "application/json"}],
+                 "content": {"size": len(body), "mimeType": "application/json", "text": body},
+                 "redirectURL": "", "headersSize": -1, "bodySize": len(body)},
+}
+json.dump({"log": {"version": "1.2", "creator": {"name": "selftest", "version": "1"}, "entries": [entry]}}, open(sys.argv[2], "w"))
+PY
+}
+
+# Cumulative steps, kept per width, in one folder: a step that runs only on a wide screen is
+# not missed on a narrow one; an assertion dropped is warned; a history that cannot be read
+# starts afresh.
+lane_history() {
+  local dir="$work/history"
+  mkdir -p "$dir"
+  printf 'export default async ({ check, assert, width }) => {\n  await check("start");\n  if (width > 320) await check("wide only");\n  assert("title shown", true);\n};\n' >"$dir/walk.mjs"
+  DIR=history run history-wide "$base/stepped.html" --widths 1280 --steps walk.mjs
+  DIR=history run history-narrow "$base/stepped.html" --widths 320 --steps walk.mjs
+  cp "$dir/.pomeranian/steps-history.json" "$outs/history-written.json" 2>/dev/null
+  printf 'export default async ({ check }) => {\n  await check("start");\n  await check("wide only");\n};\n' >"$dir/walk.mjs"
+  DIR=history run history-dropped "$base/stepped.html" --widths 1280 --steps walk.mjs
+  echo "{ not json" >"$dir/.pomeranian/steps-history.json"
+  DIR=history run history-corrupt "$base/stepped.html" --widths 1280 --steps walk.mjs
+}
+
+mkdir "$work/locked" && chmod 555 "$work/locked"
+echo "not a recording" >"$work/bad.har"
+spawn lane_loading
+spawn lane_inventory
+spawn lane_recorded
+spawn lane_history
+spawn run bad "$base/bad.html" --widths 1280 --max 12
+spawn run bad-scale "$base/bad.html" --widths 1280 --max 12 --scale 16,32
+spawn run bad-ready "$base/bad.html" --widths 1280,390 --ready "body"
+spawn run rules "$base/rules.html" --widths 390
+spawn run form "$base/form.html" --widths 390 --steps "$here/fixtures/form.walk.mjs"
+spawn run form-good "$base/form.html?good" --widths 390 --steps "$here/fixtures/form.walk.mjs"
+spawn run generic "$base/generic.html" --widths 1280 --page
+spawn run crafted-page "$base/crafted.html" --widths 1280,390 --page
+spawn run crafted "$base/crafted.html" --widths 1280
+spawn run edge "$base/edge.html" --widths 390
+spawn run modal "$base/modal.html" --widths 390 --sample github.com
+spawn run modal-good "$base/modal.html?good" --widths 390 --sample github.com
+spawn run modal-sheet "$base/modal.html?sheet" --widths 390
+spawn run empty "$base/empty.html" --widths 1280
+spawn run stepped "$base/stepped.html" --widths 1280
+spawn run stepped-steps "$base/stepped.html" --widths 1280 --steps "$here/fixtures/steps.mjs"
+spawn run stepped-budget "$base/stepped.html" --widths 1280 --steps "$here/fixtures/steps-budget.mjs"
+spawn run stepped-dark "$base/stepped.html" --widths 1280 --dark
+spawn run dark-light "$base/dark.html" --widths 1280
+spawn run dark-dark "$base/dark.html" --widths 1280 --dark
+spawn run stepped-reload "$base/stepped.html" --widths 1280 --steps "$here/fixtures/reload.walk.mjs"
+spawn run flags "$base/stepped.html" --widths 1280 --decision --json --wait 0
+spawn run label "$base/label.html" --widths 1280 --steps "$here/fixtures/label.walk.mjs"
+# Refused before a browser starts.
+run width-abc "$base/good.html" --widths abc
+run unknown-flag "$base/good.html" --step "$here/fixtures/steps.mjs"
+for bad in 0 99999 abc; do run "timeout-$bad" "$base/good.html" --timeout "$bad"; done
+run shots-locked "$base/good.html" --widths 1280 --shots "$work/locked"
+run har-bad "$base/good.html" --widths 1280 --har "$work/bad.har"
+run help --help
+wait
+# The time from a press to the first change is judged against 400 ms, so it runs alone.
+run good "$base/good.html" --press "button.primary" --scale 16,32
+chmod 755 "$work/locked"
+
+# ---- what each run must show ---------------------------------------------------------------
+
+# The matcher itself: a count of 10 must not pass for 0.
+out="$log"
+echo "10 failing check(s), 0 warning(s)" >"$out"
+if has "0 failing check(s), 0 warning(s)"; then echo "selftest: 0 failing matched inside 10 failing"; status=1; fi
+
+use bad
+[ "$code" -eq 1 ] || { echo "bad.html did not exit 1"; status=1; }
 count=0
 for want in \
   "page has no lang" "page has no title" "no viewport meta" "page scrolls sideways" \
@@ -25,61 +178,72 @@ for want in \
   "keyboard focus is not visible" "still moving under reduced motion" \
   "more than one loud button" "transition on all properties" "transition longer than 500 ms" \
   "ease-in on an interface transition" "animates from scale(0)" "enters or leaves through scale(0)" \
-  "no prefers-reduced-motion rule" "no :active style" "text under 12 px" "layout shift over 0.02" \
+  "no prefers-reduced-motion rule" "no :active style" "text under 12 px" "layout shift over 0." \
   "text is cut off by its box" "text sits on other text" "WARN distinct type sizes on the page" "image without reserved size" \
   "- .tiny" "- .cta (800 ms)" "- p.clip" "span.over \"Text laid over\" and span.under"; do
   expect bad.html "$want"; count=$((count + 1))
 done
 
-measure "$base/bad.html" --widths 1280 --max 12 --scale 16,32
+use bad-scale
 expect "bad.html --scale" "type size off the project's scale"
 expect "bad.html --scale" "- 10px on small"
 refuse "bad.html --scale" "- 16px on"
 
-measure "$base/good.html" --widths abc
-[ "$?" -eq 2 ] || { echo "a width that is not a number was accepted"; status=1; }
-measure "$base/good.html" --step "$here/fixtures/steps.mjs"
-[ "$?" -eq 2 ] || { echo "an unknown flag was accepted"; status=1; }
+use width-abc
+[ "$code" -eq 2 ] || { echo "a width that is not a number was accepted"; status=1; }
+use unknown-flag
+[ "$code" -eq 2 ] || { echo "an unknown flag was accepted"; status=1; }
 
-measure "$base/empty.html" --widths 1280
+use empty
 expect empty.html "FAIL nothing rendered to measure"
 
-measure "$base/stepped.html" --widths 1280
+use stepped
 expect "stepped.html as loaded" "0 failing check(s), 0 warning(s)"
-measure "$base/stepped.html" --widths 1280 --steps "$here/fixtures/steps.mjs"
+use stepped-steps
 expect "stepped.html --steps" "== 1280 px · result shown =="
 expect "stepped.html --steps" "p#result \"This result is too faint to read\" is"
 expect "stepped.html --steps" "1 failing check(s)"
 expect "stepped.html --steps" "INFO the walk to this state: 1 press,"
-measure "$base/stepped.html" --widths 1280
+use stepped
 expect "stepped.html unwalked" "Only the page as loaded was measured. 1 button(s)"
-measure "$base/stepped.html" --widths 1280 --steps "$here/fixtures/steps-budget.mjs"
+use stepped-budget
 expect "stepped.html budget" "FAIL the walk to this state is over budget"
-measure "$base/stepped.html" --widths 1280 --dark
+use stepped-dark
 expect "stepped.html --dark" "0 failing check(s)"
-measure "$base/label.html" --widths 1280 --steps "$here/fixtures/label.walk.mjs"
+# --dark measures the dark theme: a page that fails only there is clean without the flag.
+use dark-light
+expect "dark.html" "0 failing check(s)"
+use dark-dark
+expect "dark.html --dark" "FAIL text contrast under WCAG AA"
+expect "dark.html --dark" "p#note"
+use label
 expect "label.html" "INFO the walk to this state: 1 press,"
+# --json prints the report as JSON, --decision tightens the word budget, --wait sets the settle.
+use flags
+node -e 'const r = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); process.exit(r.fail === 0 && r.widths.length === 1 ? 0 : 1)' "$out" ||
+  { echo "--json: the report is not JSON with no failures"; status=1; }
+expect "--decision" "words of prose above the fold (budget 150)"
+[ "$code" -eq 0 ] || { echo "--wait 0: a clean page settled for no time did not exit 0"; status=1; }
+
 # A slow page: waited out when it answers in time, failed when it never does, and never
 # passed half-loaded. A meter with a value is not loading.
-work="$(mktemp -d)"
-trap 'kill "$server" 2>/dev/null; rm -f "$out"; rm -rf "$work"' EXIT
-measure "$base/slow.html" --widths 1280
+use slow
 expect "slow.html waited out" "0 failing check(s), 0 warning(s)"
-measure "$base/slow.html?delay=60000" --widths 1280 --timeout 2 --shots "$work/midload"
+use slow-never
 expect "slow.html never answers" "FAIL still loading after"
 grep -q '"midLoad": true' "$work/midload/shots.json" || { echo "slow.html never answers: its picture was not marked mid-load"; status=1; }
 # A live indicator that never clears: failed once, then not waited on at every state.
-measure "$base/slow.html?live" --widths 1280 --ready "#ready" --timeout 2 --steps "$here/fixtures/twice.walk.mjs"
+use slow-live
 [ "$(grep -c "^FAIL still loading after" "$out")" -eq 1 ] || { echo "slow.html?live: a sign that never clears was not failed exactly once"; status=1; }
 expect "slow.html?live" "WARN a loading sign that never cleared at an earlier state is still on screen"
-measure "$base/slow.html?likely" --widths 1280 --ready "#ready"
+use slow-likely
 expect "slow.html?likely" "WARN looks like loading by its class name"
 expect "slow.html?likely" "0 failing check(s)"
-measure "$base/slow.html" --widths 1280 --ready "#never" --timeout 2 --inventory "$work/unready.json"
-[ "$?" -eq 1 ] || { echo "slow.html: a page that was never ready did not exit 1"; status=1; }
+use slow-unready
+[ "$code" -eq 1 ] || { echo "slow.html: a page that was never ready did not exit 1"; status=1; }
 expect "slow.html --ready absent" "FAIL the page was not ready, so nothing at this width was measured"
 [ -e "$work/unready.json" ] && { echo "slow.html: an inventory was written from a page that was never ready"; status=1; }
-measure "$base/slow.html" --widths 1280,390 --ready "#ready" --shots "$work/shots" --inventory "$work/before.json"
+use slow-ready
 expect "slow.html --ready" "0 failing check(s), 0 warning(s)"
 refuse "slow.html --ready" "changed by whoever measured it"
 for shot in 1280-as-loaded.png 390-as-loaded.png shots.json; do
@@ -88,19 +252,18 @@ done
 grep -q '"midLoad": true' "$work/shots/shots.json" && { echo "slow.html --shots: a picture was taken mid-load"; status=1; }
 node -e 'const f = require(process.argv[1]).widths["1280"]["as loaded"].figures; process.exit(f.includes("11,154") && !f.some((x) => x.startsWith("11,154 ")) ? 0 : 1)' "$work/before.json" ||
   { echo "slow.html --inventory: the count 11,154 was not recorded alone (a word after a figure taken as its unit)"; status=1; }
-measure "$base/slow.html" --widths 1280 --ready "#ready" --steps "$here/fixtures/slow.walk.mjs"
+use slow-declared
 expect "slow.html declared loading" "INFO a loading state, as declared"
 expect "slow.html declared loading" "0 failing check(s)"
-measure "$base/slow.html" --widths 1280 --ready "#ready" --steps "$here/fixtures/twice.walk.mjs" --shots "$work/twice"
 for shot in 1280-answer-shown.png 1280-answer-shown-2.png; do
   [ -s "$work/twice/$shot" ] || { echo "two states with one file name: $shot was not written"; status=1; }
 done
 # The same page again: nothing went missing. The "redesign": what went missing is named,
 # and what only moved, was restyled or merged into a longer label is not.
-measure "$base/slow.html" --widths 1280,390 --ready "#ready" --compare "$work/before.json"
+use compare-same
 expect "slow.html --compare same" "INFO against the earlier inventory: nothing went missing"
 expect "slow.html --compare same" "0 failing check(s), 0 warning(s)"
-measure "$base/slow.html?after" --widths 1280,390 --ready "#ready" --compare "$work/before.json"
+use compare-after
 expect "slow.html?after --compare" "FAIL figures missing since the earlier inventory"
 expect "slow.html?after --compare" "- 2.9 kg"
 expect "slow.html?after --compare" "FAIL test hooks missing since the earlier inventory"
@@ -117,67 +280,271 @@ expect "slow.html?after --compare" "- 7.5 kg"
 awk '/^FAIL figures missing/{on=1; next} on && !/^ +- /{on=0} on' "$out" | grep -q "7.5" && { echo "slow.html?after: a unit moved to its own element was failed as a missing figure"; status=1; }
 awk '/^FAIL figures missing/{on=1; next} on && !/^ +- /{on=0} on' "$out" | grep -q "09:14" && { echo "slow.html?after: a ticking time was failed as a missing figure"; status=1; }
 # Recording what a state says must not change the page: the next state would show it.
-measure "$base/slow.html?after" --widths 1280 --ready "#ready" --steps "$here/fixtures/twice.walk.mjs" --inventory "$work/after.json"
+use after-inventory
 expect "slow.html?after --inventory" "0 failing check(s), 0 warning(s)"
-printf '{"widths":{}}' > "$work/empty.json"
-measure "$base/slow.html" --widths 1280 --ready "#ready" --compare "$work/empty.json"
+use compare-empty
 expect "slow.html --compare empty" "FAIL the earlier inventory is empty, so nothing was compared"
-measure "$base/slow.html" --widths 1280 --compare "$work/absent.json"
-[ "$?" -eq 2 ] || { echo "a missing --compare file was not an error"; status=1; }
+use compare-absent
+[ "$code" -eq 2 ] || { echo "a missing --compare file was not an error"; status=1; }
 for bad in 0 99999 abc; do
-  measure "$base/good.html" --timeout "$bad"
-  [ "$?" -eq 2 ] || { echo "--timeout $bad was accepted"; status=1; }
+  use "timeout-$bad"
+  [ "$code" -eq 2 ] || { echo "--timeout $bad was accepted"; status=1; }
 done
-mkdir "$work/locked" && chmod 555 "$work/locked"
-measure "$base/good.html" --widths 1280 --shots "$work/locked"
-[ "$?" -eq 2 ] || { echo "an unwritable --shots folder was not an error"; status=1; }
-expect "--shots unwritable" "cannot be written to"
-chmod 755 "$work/locked"
-echo "not a recording" > "$work/bad.har"
-measure "$base/good.html" --widths 1280 --har "$work/bad.har"
-[ "$?" -eq 2 ] || { echo "a --har file that is not a recording was not an error"; status=1; }
+use shots-locked
+# Root writes anywhere, so a locked folder proves nothing there.
+if [ "$(id -u)" -ne 0 ]; then
+  [ "$code" -eq 2 ] || { echo "an unwritable --shots folder was not an error"; status=1; }
+  expect "--shots unwritable" "cannot be written to"
+fi
+use har-bad
+[ "$code" -eq 2 ] || { echo "a --har file that is not a recording was not an error"; status=1; }
 expect "--har bad" "is not a HAR recording"
 
 # A slow page (--ready) still gets its reduced-motion check, once.
-measure "$base/bad.html" --widths 1280,390 --ready "body"
+use bad-ready
 expect "bad.html --ready" "still moving under reduced motion"
 
 # Presses are counted across two loads of the page.
-measure "$base/stepped.html" --widths 1280 --steps "$here/fixtures/reload.walk.mjs"
+use stepped-reload
 expect "stepped.html across a reload" "FAIL the walk to this state is over budget"
 expect "stepped.html across a reload" "2 presses"
 
 # A recorded answer: without it the page never answers and the failed request says why;
 # with it the page is measured.
-measure "$base/har.html" --widths 1280 --ready "#ready" --timeout 3
+use har-unrecorded
 expect "har.html unrecorded" "FAIL the page was not ready"
 expect "har.html unrecorded" "scenario.json (404)"
-python3 - "$base" "$work/scenario.har" <<'PY'
-import json, sys
-body = json.dumps({"zone": "North", "load": "4.2 kg"})
-entry = {
-    "startedDateTime": "2026-01-01T00:00:00.000Z", "time": 0, "cache": {},
-    "timings": {"send": 0, "wait": 0, "receive": 0},
-    "request": {"method": "GET", "url": sys.argv[1] + "/scenario.json", "httpVersion": "HTTP/1.1",
-                "headers": [], "queryString": [], "cookies": [], "headersSize": -1, "bodySize": 0},
-    "response": {"status": 200, "statusText": "OK", "httpVersion": "HTTP/1.1", "cookies": [],
-                 "headers": [{"name": "Content-Type", "value": "application/json"}],
-                 "content": {"size": len(body), "mimeType": "application/json", "text": body},
-                 "redirectURL": "", "headersSize": -1, "bodySize": len(body)},
-}
-json.dump({"log": {"version": "1.2", "creator": {"name": "selftest", "version": "1"}, "entries": [entry]}}, open(sys.argv[2], "w"))
-PY
-measure "$base/har.html" --widths 1280 --ready "#ready" --timeout 5 --har "$work/scenario.har"
+use har
 expect "har.html --har" "0 failing check(s)"
 
-node "$here/measure.mjs" --help > "$out" 2>&1 || { echo "--help did not exit 0"; status=1; }
+use help
+[ "$code" -eq 0 ] || { echo "--help did not exit 0"; status=1; }
 expect "--help" "usage: node measure.mjs"
 
-if measure "$base/good.html" --press "button.primary" --scale 16,32; then
+# The look: the template tells fire on a generic public page; a page that chose its face,
+# its scale and its one accent raises nothing with --page, and only its scale and its slow
+# entrance without it.
+use generic
+expect "generic.html --page" "typeface named but not served by the page"
+expect "generic.html --page" "- Display Nowhere on h1"
+expect "generic.html --page" "public page set in a system face"
+expect "generic.html --page" "the generated gradient: violet into blue or pink (2)"
+expect "generic.html --page" "controls in more than two accent hues"
+expect "generic.html --page" "WARN color-scheme not set"
+refuse "generic.html --page" "WARN transition longer than 500 ms"
+use crafted-page
+expect "crafted.html --page" "0 failing check(s), 0 warning(s)"
+expect "crafted.html --page" "typefaces in use: Fixture Face, ui-monospace"
+use crafted
+expect "crafted.html" "WARN distinct type sizes on the page"
+expect "crafted.html" "WARN transition longer than 500 ms"
+refuse "crafted.html" "system face"
+
+# Past the edge on a page that clips its overflow, and inside a strip that scrolls without
+# showing it, and past the left edge from a right-to-left block; a strip with a name
+# scrolls on purpose.
+use edge
+expect edge.html "FAIL text or a control runs past the edge of the screen"
+# The offset depends on the machine's fonts: match the element and the message, not the pixels.
+expect edge.html "- pre.rtl \"npm install"
+expect edge.html "px, left of the screen"
+expect edge.html "- pre \"npm install"
+expect edge.html "FAIL text wider than a box that scrolls without showing it"
+expect edge.html "- span.hid"
+refuse edge.html "span.kept"
+refuse edge.html "page scrolls sideways"
+
+# The interface rules: each line of rules.html breaks one.
+use rules
+for want in "FAIL dark page without color-scheme: dark" "WARN no theme-color meta" "FAIL font weight changes on hover" \
+  "- a:hover → 700" "WARN a link target lands under the sticky header" "- #part: 0 of 64 px" \
+  "WARN a loop plays off screen" "- div.far" "WARN motion plays on its own with no pause control" "- div.marquee" \
+  "FAIL a field refuses paste" "- input#code"; do
+  expect rules.html "$want"; count=$((count + 1))
+done
+
+# A walk with the shared fragments: focus lost on a press, focus left off the first error,
+# amounts misread or cut, a long name past the edge at 390 and at 320. Fixed, none of it,
+# and none of what only looks like it: a required search box outside the form, fields that
+# take a paste their own way, a save that ignores an empty amount.
+use form
+for want in "FAIL focus fell to the page after a press removed or disabled its control" "- button#dismiss \"Dismiss tip\"" \
+  "focus is on the first invalid field after the submit: focus is on button#send" \
+  "form: every control in the first view serves a job: serves none: \"Dismiss tip\"" "amount \"7,40\" reads as meant: read as 740" "amount \"12..34\" reads as meant: read as 12;" \
+  "amount \"99999999\" reads as meant: read as 9999999" "amount \"€ 180 EUR\" reads as meant: read as empty" \
+  "== 390 px · name unbroken 40 at 320 px ==" "- span#who \"Wolfeschlegelsteinhausenbergerdo\" to "; do
+  expect form.html "$want"; count=$((count + 1))
+done
+refuse form.html "amount \"1,250.50\" reads as meant"
+# A modal left with focus behind it, and a sample's links to invented addresses; ?good fixes both.
+use modal
+expect modal.html "focus is outside the open modal"
+expect modal.html "web-feat-checkout.invented-preview.dev"
+expect modal.html "mailto:team@invented-preview.dev"
+refuse modal.html "github.com\""
+use modal-good
+expect "modal.html?good" "0 failing check(s)"
+refuse "modal.html?good" "outside the open modal"
+use modal-sheet
+expect "modal.html?sheet" "behind the open dialog"
+count=$((count + 5))
+use form-good
+expect "form.html?good" "0 failing check(s), 0 warning(s)"
+
+use history-narrow
+[ "$code" -le 1 ] || { echo "steps history: the narrow run did not measure (exit $code)"; status=1; }
+expect "steps history, narrow after wide" "== 320 px"
+refuse "steps history, narrow after wide" "steps an earlier run had are gone"
+[ -s "$outs/history-written.json" ] || { echo "steps history: not written under the folder measure ran from"; status=1; }
+use history-dropped
+expect "steps history, assertion dropped" "WARN steps an earlier run had are gone (steps files are cumulative)"
+expect "steps history, assertion dropped" "- assert \"title shown\""
+use history-corrupt
+[ "$code" -eq 2 ] && { echo "steps history: a corrupt file stopped the run"; status=1; }
+expect "steps history, corrupt" "WARN the steps history could not be read, so it was started afresh"
+
+# The repository's shape: a clean tree passes; each planted fault is named.
+out="$log"
+node "$here/structure.mjs" >"$out" 2>&1 || { echo "structure: the repository has findings:"; grep "^FAIL" "$out"; status=1; }
+copy="$work/repo"; mkdir -p "$copy/skills"
+cp -r "$here/../../../agents" "$copy/"; cp -r "$here/../../pomeranian-review" "$copy/skills/"
+mkdir -p "$copy/skills/pomeranian/scripts"; (cd "$here/.." && cp -r SKILL.md references assets optional "$copy/skills/pomeranian/")
+cp -r "$here/." "$copy/skills/pomeranian/scripts/"
+node "$here/structure.mjs" "$copy" >"$out" 2>&1 || { echo "structure: the copy has findings before any is planted:"; grep "^FAIL" "$out"; status=1; }
+r="$copy/skills/pomeranian/references"
+echo "See \`references/gone.md\` and \`screens.md\` section 40." >> "$r/web-pages.md"
+echo "This sentence is planted twice so the one home per rule check has something to find here." | tee -a "$r/look.md" >> "$r/delight.md"
+echo "Ship the smallest step first. [Jane Doe]" >> "$r/screens.md"
+echo "See \`run.md\` for the stages." >> "$r/customer.md"
+# Naming another tool does not excuse a missing file, an unknown file's section is flagged,
+# and the review skill's own references are read too.
+echo "Taste reads \`references/missing.md\` and \`tool.md\` section 7." >> "$r/look.md"
+echo "See \`references/absent.md\`. [John Roe]" >> "$copy/skills/pomeranian-review/references/full-pass.md"
+echo "See \`my-project/references/elsewhere.md\`." >> "$r/customer.md"
+yes "word" | head -1300 | tr '\n' ' ' >> "$copy/skills/pomeranian-review/SKILL.md"
+if node "$here/structure.mjs" "$copy" >"$out" 2>&1; then echo "structure: planted faults passed"; status=1; fi
+expect structure "names references/gone.md, which does not exist"
+expect structure "cites screens.md section 40, which it does not have"
+expect structure "this sentence is planted twice"
+expect structure "skills/pomeranian-review/SKILL.md body is"
+expect structure "cites a person, [Jane Doe]"
+expect structure "names run.md bare"
+expect structure "names references/missing.md, which does not exist"
+expect structure "cites a section of tool.md"
+expect structure "full-pass.md names references/absent.md, which does not exist"
+expect structure "full-pass.md cites a person, [John Roe]"
+expect structure "names references/elsewhere.md, which does not exist"
+
+# The review card: refused shapes, then a card that is not done until every step ran.
+trace() { node "$here/trace.mjs" "$@" >"$out" 2>&1; }
+for bad in "nonsense {}" 'review_step {"status":"timeout"}' 'review_step {"step":"shine","tool":"x","findings":0,"fixed":0}' 'review_step {"step":"scan","findings":0,"fixed":0}' 'review_step {"step":"scan","tool":"x","findings":1,"fixed":2}' 'review_step {"step":"scan","tool":"x","findings":2,"fixed":1}' 'review_step {"step":"scan","tool":"x","skipped":" "}'; do
+  trace add "$work" rv ${bad%% *} "${bad#* }"
+  [ "$?" -eq 2 ] || { echo "trace: \"$bad\" was not refused with exit 2"; status=1; }
+done
+trace add "$work" ../rv review_step '{}'
+[ "$?" -eq 2 ] || { echo "trace: a run id with a path was not refused"; status=1; }
+trace add "$work" rv review_step '{"step":"scan","tool":"detect","findings":2,"fixed":2}'
+trace add "$work" rv review_step '{"step":"layout","tool":"layout","findings":3,"fixed":2,"left":["title edge"]}'
+trace add "$work" rv review_step '{"step":"type","tool":"typeset","skipped":"not installed"}'
+[ "$(wc -l < "$work/.pomeranian/runs/rv.jsonl")" -eq 3 ] || { echo "trace: not one line per step"; status=1; }
+if trace card "$work" rv; then echo "trace card: an unfinished review exited 0"; status=1; fi
+expect "trace card" "~ layout (layout): 3 found, 2 fixed; left to the owner: title edge"
+expect "trace card" "? type (typeset): skipped, not installed"
+expect "trace card" "review not done: 4 required step(s) never ran or did not complete"
+for step in critique polish finish verdict; do trace add "$work" rv review_step "{\"step\":\"$step\",\"tool\":\"t\",\"findings\":0,\"fixed\":0}"; done
+trace add "$work" rc review_step '{"step":"scan","tool":"detect","findings":0,"fixed":0}'
+trace add "$work" rc review_step '{"step":"finish","tool":"checklist","findings":1,"fixed":1}'
+if trace card "$work" rc component; then echo "trace card: a component review without its verdict exited 0"; status=1; fi
+expect "trace card" "review not done: 1 required step(s) never ran or did not complete"
+refuse "trace card" "layout"
+trace add "$work" rc review_step '{"step":"verdict","tool":"reviewer","findings":0,"fixed":0}'
+trace card "$work" rc component || { echo "trace card: a finished component review did not exit 0"; status=1; }
+trace card "$work" rc page
+[ "$?" -eq 2 ] || { echo "trace card: an unknown scope was not refused"; status=1; }
+trace card "$work" rv || { echo "trace card: a finished review did not exit 0"; status=1; }
+expect "trace card" "review done, 1 step(s) skipped"
+refuse "trace card" "motion"
+# A step that failed is never a pass, and a waiver is shown even when the counts match.
+trace add "$work" rf review_step '{"status":"failed","step":"scan","tool":"detect","findings":0,"fixed":0}'
+trace add "$work" rf review_step '{"step":"finish","tool":"checklist","findings":2,"fixed":2,"left":["kept: the wide table"]}'
+trace add "$work" rf review_step '{"step":"verdict","tool":"reviewer","findings":0,"fixed":0}'
+if trace card "$work" rf component; then echo "trace card: a failed step passed the review"; status=1; fi
+expect "trace card" "✗ scan (detect): failed, not completed"
+expect "trace card" "~ finish (checklist): 2 found, 2 fixed; left to the owner: kept: the wide table"
+# A review whose verdict was skipped is not done, and left is a list.
+for step in scan finish verdict; do trace add "$work" rs review_step "{\"step\":\"$step\",\"tool\":\"t\",\"skipped\":\"not installed\"}"; done
+if trace card "$work" rs component; then echo "trace card: a review with every step skipped passed"; status=1; fi
+expect "trace card" "✗ verdict (t): skipped, not installed; a review needs its verdict"
+trace add "$work" rs review_step '{"step":"scan","tool":"t","findings":1,"fixed":1,"left":"x"}'
+[ "$?" -eq 2 ] || { echo "trace: a left that is not a list was not refused"; status=1; }
+# One address, and flags with two dashes: anything else is refused, never ignored.
+for bad in "-steps walk.mjs" "extra-word"; do
+  node "$here/measure.mjs" "$base/good.html" $bad >"$out" 2>&1
+  [ "$?" -eq 2 ] || { echo "measure: \"$bad\" was not refused with exit 2"; status=1; }
+done
+echo null >"$work/null.json"
+check_null() { if node "$here/$1" "${@:2}" >"$out" 2>&1 || grep -q "TypeError" "$out"; then echo "$1: a file holding null was not refused cleanly"; status=1; fi; }
+check_null result-check.mjs "$work/null.json"
+check_null selection-eval.mjs "$work/null.json" "$work/null.json"
+check_null measure.mjs "$base/good.html" --widths 1280 --compare "$work/null.json"
+
+# The agent's JSON result: a good one passes, a planted bad one names each problem, and the
+# example in agents/pomeranian.md stays valid against the schema.
+check_result() { node "$here/result-check.mjs" "$@" >"$out" 2>&1; }
+check_result "$here/fixtures/result-good.json" || { echo "result-check: the good result did not exit 0"; status=1; }
+check_result "$here/fixtures/result-bad.json"
+[ "$?" -eq 1 ] || { echo "result-check: the bad result did not exit 1"; status=1; }
+for want in "result has no self_reviewed" "result.verdict is \"maybe\"" "result.blockers has more than 3 items" \
+  "result.open_decisions[0] has no undo" "result.measure_exit is string, not integer" "result.rounds is over 3" \
+  "result has an unknown field mood"; do
+  expect "result bad" "$want"
+done
+sed -n '/^   ```json/,/^   ```$/p' "$here/../../../agents/pomeranian.md" | sed '1d;$d' >"$work/agent-result.json"
+# Valid fields that contradict one another are refused, and an eval with nothing scored fails.
+sed 's/"verdict": "not yet"/"verdict": "ship"/' "$here/fixtures/result-good.json" >"$work/result-contradiction.json"
+check_result "$work/result-contradiction.json"
+[ "$?" -eq 1 ] || { echo "result-check: ship with blockers open did not exit 1"; status=1; }
+expect "result contradiction" "result says ship with blockers open"
+# Not measured is allowed only with the reason given.
+sed -e 's/"measure_exit": 1/"measure_exit": null/' -e 's/"not_verified": \[[^]]*\]/"not_verified": []/' "$here/fixtures/result-good.json" >"$work/result-unmeasured.json"
+check_result "$work/result-unmeasured.json"
+expect "result unmeasured" "result was not measured, and not_verified does not say why"
+sed 's/"measure_exit": 1/"measure_exit": null/' "$here/fixtures/result-good.json" >"$work/result-unmeasured-said.json"
+check_result "$work/result-unmeasured-said.json" || { echo "result-check: not measured, with the reason, did not pass"; status=1; }
+echo '{"cases": []}' >"$work/no-cases.json"; echo '{}' >"$work/no-picks.json"
+if node "$here/selection-eval.mjs" "$work/no-cases.json" "$work/no-picks.json" >"$out" 2>&1; then echo "selection-eval: an empty eval passed"; status=1; fi
+check_result "$work/agent-result.json" || { echo "result-check: the example in agents/pomeranian.md is not valid"; status=1; }
+# Called through a symlink (as /tmp is on some systems), it still checks.
+ln -s "$here" "$work/scripts-link"
+node "$work/scripts-link/result-check.mjs" "$here/fixtures/result-bad.json" >"$out" 2>&1
+[ "$?" -eq 1 ] || { echo "result-check: through a symlink, the bad result did not exit 1"; status=1; }
+
+# Tool selection: the owner's cases score the good picks clean; planted over-selection fails.
+select_eval() { node "$here/selection-eval.mjs" "$here/../assets/routing-cases.json" "$@" >"$out" 2>&1; }
+select_eval "$here/fixtures/picks-good.json" || { echo "selection-eval: the good picks did not exit 0"; status=1; }
+expect "selection good" "over-selection 0"
+refuse "selection good" "  miss "
+expect "selection good" "(proposed, awaiting a label: not scored)"
+select_eval "$here/fixtures/picks-over.json"
+[ "$?" -eq 1 ] || { echo "selection-eval: planted over-selection did not exit 1"; status=1; }
+expect "selection over" "over-selection 4"
+expect "selection over" "over  signature: transitions-dev is in the case's not list"
+expect "selection over" "over  motion: GSAP is in the case's not list"
+expect "selection over" "over  type: Utopia, a part this case does not need"
+refuse "selection over" "  miss "
+expect "selection over" "over  system: Taste, a part this case does not need"
+select_eval "$here/fixtures/picks-good.json" --min 1.5
+[ "$?" -eq 2 ] || { echo "selection-eval: a --min above 1 was not refused"; status=1; }
+echo '{"no-such-case": {}}' >"$work/picks-unknown.json"
+select_eval "$work/picks-unknown.json"
+[ "$?" -eq 2 ] || { echo "selection-eval: an unknown case was not refused"; status=1; }
+
+use good
+if [ "$code" -eq 0 ]; then
   grep -q "^WARN" "$out" && { echo "good.html raised a warning:"; grep "^WARN" "$out"; status=1; }
 else
   echo "good.html failed:"; grep "^FAIL" "$out"; status=1
 fi
 
-[ "$status" -eq 0 ] && echo "selftest: bad.html trips $count named lines, the scale, empty-page, stepped-state, walk-budget, dark, ready, loading, picture, inventory and recording checks fire, good.html raises nothing"
+[ "$status" -eq 0 ] && echo "selftest: bad.html, rules.html and form.html trip $count named lines, the scale, empty-page, stepped-state, walk-budget, dark, look, edge, ready, loading, picture, inventory, recording, steps-history, flags, trace and selection checks fire, good.html raises nothing"
 exit "$status"

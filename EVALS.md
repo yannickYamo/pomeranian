@@ -28,7 +28,7 @@ A coding agent was given this skill and one task: redesign a live monitoring das
 
 ## The measuring script
 
-`npm test` runs the self-test: a broken page must trip 30 named lines, the script must exit 1 on it and 2 on a bad flag, the scale, empty-page and stepped-state checks must fire, and a clean page with a scrolling pane under a sticky bar must raise nothing. A page that answers late must be waited out, fail when it never answers or never gets ready, and pass a declared loading state; a live indicator that never clears must fail once, not at every state; and a redesign that dropped one figure, one status word and one test hook must have those three named, with a moved unit, a hidden label and a moved clock flagged for a look and nothing else raised. Each check added in 1.8 was broken on purpose once to see the self-test fail.
+`npm test` runs the self-test: a broken page must trip 30 named lines, the script must exit 1 on it and 2 on a bad flag, the scale, empty-page and stepped-state checks must fire, and a clean page with a scrolling pane under a sticky bar must raise nothing. A page that answers late must be waited out, fail when it never answers or never gets ready, and pass a declared loading state; a live indicator that never clears must fail once, not at every state; and a redesign that dropped one figure, one status word and one test hook must have those three named, with a moved unit, a hidden label and a moved clock flagged for a look and nothing else raised. A generic public page must show its template tells (an unserved typeface, a system face, the violet gradient, too many accent hues), and a crafted one that serves its own face must raise nothing as a public page. Each check added in 1.8 and 2.0 was broken on purpose once to see the self-test fail.
 
 ## Blind, side by side
 
@@ -40,7 +40,47 @@ One person judged, blind, pairs of working apps built from the same one-line req
 | Products worked in (a job board, a support inbox, a monthly money view, settings, a dashboard) | most | most |
 | Consumer apps (ordering, booking, sharing costs) | fewer than half at first; 2 of 2 with brand before screens and the category's conventions first | close to even at first; 2 of 2 against 1 of 2 |
 
+Against the strongest design skill working alone (Taste), with Pomeranian making the art itself, the same judge picked Pomeranian on both consumer phone apps (a grocery budget and plant watering, for simplicity and identity) and Taste on a developer tool's landing page and a shop's order desk. Pomeranian's own art was generic on the landing page and too loud on the work-in screen. That result is why 2.0 drives the tools for the art instead of competing with them, keeps the world quiet on screens people work in, and rules out the category's own look.
+
 It wins most clearly where the customer works in the product or looks after money or property. Consumer apps, where the category has a strong look, were its weakest until it started from the category's conventions and its own brand. One person judged, so one person's taste is a limit of this test.
+
+## Failure modes
+
+Counted from 20 independent judge reports on four blind comparisons (the walk and the art for each build): the three worst findings of each, 60 in all, each sorted into one mode, plus the reasons a person gave when picking blind. The judges' checks (`optional/reviewer-briefs.md`) come from this table.
+
+| Mode | Count | Example | Check |
+|---|---|---|---|
+| Layout collision or overflow: text on a line, a mark or a neighbour; content past the edge | 16 | code cut off at 390 behind a body that clipped overflow; a ring drawn through the figure | J-6 |
+| A state broken or unreached, or focus lost | 11 | one watering made the item vanish on phones; focus dropped to `<body>` | J-2 |
+| The world or the answer dropped: below the fold, out of the lower half, or a device that no longer carries it | 8 | the proof below the fold at 1440; the lower half turned to plain cards | J-1 |
+| Clustered tells, or the wrong volume for the register | 7, and 2 owner reasons | a boxed tag on every row; a person: generic on a landing page, too loud on a screen worked in | J-8 |
+| Desktop composition: an empty half, or a phone column | 6 | 1280 as a phone column on a coloured field | J-7 |
+| A figure wrong, missing or said two ways | 5 | a missed deadline shown as a calm normal state | J-3 |
+| Input misread | 3 | a second keypad dot turned 12.34 into 1,234 | J-4 |
+| A verb of the request not delivered | 2 | "reminds", with no reminder | J-5 |
+| Motion not earned: a planned moment missing, or waiting for a press | 2 | the signature resting on its weakest frame until pressed | J-9 |
+
+Beyond the modes: two of the 60 were regressions made by a fix (so steps files only grow); three findings were reversed by a later fresh judge, and one rule got three answers from three judges (so rulings are logged and read first); three were missed by the measuring script (text past the edge under clipped overflow, a shift at the press, focus lost to `<body>`).
+
+## What a person picked, blind
+
+One person compared Pomeranian's builds with the strongest design skill working alone, without knowing which was which, and said for each pair which they would use and why. On the consumer phone apps, Pomeranian was picked for being simpler and having its own identity. On a landing page and a screen worked in all day, the other side was picked: the art was generic on the page and too loud on the work screen. Later comparisons failed builds on missing features, broken behaviour and graphics below the bar, which is why the art now comes from the tools and every state is walked before a verdict. These are labels, not a calibration: under ten pairs, none held out, and no rate computed from them.
+
+Each comparison asks two questions, in this order: which serves you better (what is shown, what is hidden, how fast the job is done), then which looks better. The first ranks first.
+
+## Tool selection: a scorer self-check
+
+`scripts/selection-eval.mjs` scores picks against `skills/pomeranian/assets/routing-cases.json`: 16 cases, 10 labelled by the owner and 6 proposed; a proposed case is listed but not scored until it has a label. It fails on any over-selection or on accuracy under `--min` (0.8). The picks it is tested with, `scripts/fixtures/picks-good.json`, were written by hand from the same labels, so they pass by construction. No case is held out, and no agent writes picks. What it shows is that the scorer counts hits, misses and over-selection correctly; it says nothing yet about how well `references/tools.md` picks.
+
+## The real eval, after about 20 real runs
+
+Once the owner has labelled about 20 real runs:
+
+1. **Error analysis first.** Read every run, write down the most upstream failure of each, and group them into modes, as in the failure-mode table above.
+2. **A golden set of real failures.** Each mode gets cases from those runs: a fixture, a steps assertion, or a selection case with the owner's label. Significant bugs already become regression fixtures in the self-test.
+3. **Held-out labels.** Checks and selection are scored on labels they were not written or tuned on, reported as the true-positive rate (the owner failed it and the check failed it) and the true-negative rate (the owner passed it and the check passed it), never raw agreement.
+
+Model judges of taste are close to random against a person's eye, so the owner's eye stays the final judge of the look. Model judges are kept for what a receipt can answer: a state reached, a figure recomputed, a line crossed.
 
 ## Time and tokens
 
@@ -48,7 +88,9 @@ On the same consumer apps, the budgeted method took about 20 minutes and about 1
 
 ## What is not established
 
+- **The judges' checks are not calibrated.** No held-out labels exist, so a judge's "ship" is a first opinion.
+- **Tool selection is not measured.** Only the scorer is tested; no real picks have been scored.
 - **The script is a floor, not a judge.** In the rebuild it raised no failure on a first build that was missing a whole column and had not loaded its typeface. A person or a reviewer caught those. It does not see whether the main content gets room, whether a figure wraps, or anything about meaning.
 - **Few runs.** One rebuild and one request with a baseline, each run once. The public-page path, the reference path and the correction round have not been run on a real project. A set of requests across surfaces, each built with and without the skill and judged blind by a person, would make "better" a number.
 - **Not every exemption is in the self-test.** The skips for sticky bars, nested controls, wrapped links, drawings and screen-reader text were checked on a separate set of pages, not by `npm test`.
-- **Limits stated in [verify.md](skills/pomeranian/references/verify.md):** content below the fold that the steps do not scroll to, a layout shift within half a second of a press, the inside of web components and frames.
+- **Limits stated in [verify.md](skills/pomeranian/optional/verify.md):** content below the fold that the steps do not scroll to, a layout shift within half a second of a press, the inside of web components and frames.

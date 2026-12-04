@@ -23,6 +23,7 @@
   --text-lg: 1.25rem;     /* 20 */
   --text-xl: 1.75rem;     /* 28 */
   --text-2xl: 2.5rem;     /* 40 */
+  --text-figure: 4rem;    /* 64: the designed figure; its cents or unit at 60%. Add both to --scale when measuring */
   --leading-tight: 1.2;
   --leading-body: 1.5;
   --measure: 65ch;        /* reading prose: 45 to 75 characters */
@@ -35,7 +36,7 @@
   --target-min: 24px;     /* pointer */
   --target-touch: 44px;   /* touch */
 
-  /* ---- primitive: motion (references/motion.md) ---- */
+  /* ---- primitive: motion (references/delight.md) ---- */
   --dur-press: 160ms;     /* press feedback */
   --dur-fast: 125ms;      /* tooltip, tone step */
   --dur-base: 200ms;      /* menu, popover, select */
@@ -47,6 +48,16 @@
   --press-scale: 0.97;
   --enter-scale: 0.95;    /* never 0 */
   --knob-stretch: 1.12;   /* a moving thumb at mid-travel */
+  /* Springs (Material 3): "damping-ratio stiffness", read by a JS spring (Motion's
+     bounce is about 1 minus the ratio). Effects (opacity, colour) never bounce.
+     A tool uses the standard three; expressive is for play and public pages. */
+  --spring-effects: 1 1600;
+  --spring-fast: 0.9 1400;      /* small things */
+  --spring-default: 0.9 700;
+  --spring-slow: 0.9 300;       /* large things */
+  --spring-expressive-fast: 0.6 800;
+  --spring-expressive-default: 0.8 380;
+  --spring-expressive-slow: 0.8 200;
 
   /* ---- primitive: layers, by name ---- */
   --z-base: 0;
@@ -71,8 +82,11 @@
   --success: oklch(0.5 0.13 150);
   --focus: oklch(0.45 0.15 255);
 
-  /* ---- semantic: elevation. A shadow only on what floats ---- */
-  --shadow-float: 0 1px 2px oklch(0 0 0 / 0.08), 0 8px 24px oklch(0 0 0 / 0.12);
+  /* ---- semantic: elevation. A shadow only on what floats. One light for all: y offset
+     twice x, two layers or more, more blur and less opacity as it rises, tinted with
+     the ground's hue (never black). Never animate it (references/delight.md) ---- */
+  --shadow-color: 0.35 0.03 255;     /* L C H of the ground's hue, darker and greyer */
+  --shadow-float: 0.5px 1px 2px oklch(var(--shadow-color) / 0.14), 4px 8px 24px oklch(var(--shadow-color) / 0.1);
 }
 
 /* Dark, from the same inputs: its own tone steps, not an inversion. Used when the
@@ -92,8 +106,34 @@
     --warning: oklch(0.8 0.12 80);
     --success: oklch(0.76 0.13 150);
     --focus: oklch(0.72 0.13 255);
-    --shadow-float: 0 1px 2px oklch(0 0 0 / 0.4), 0 8px 24px oklch(0 0 0 / 0.5);
+    --shadow-color: 0.08 0.01 255;
+    --shadow-float: 0.5px 1px 2px oklch(var(--shadow-color) / 0.5), 4px 8px 24px oklch(var(--shadow-color) / 0.4);
   }
+}
+
+/* ---- bridge: shadcn/ui's theme slots read Pomeranian's, so its components take the
+   project's world without restyling. Pointers only, so one block serves light and dark:
+   the slots it points at change with the scheme. shadcn's --accent is already ours by
+   name: a highlighted item takes the one accent, with --accent-text on it ---- */
+:root {
+  --background: var(--ground);
+  --foreground: var(--text);
+  --card: var(--raised);
+  --card-foreground: var(--text);
+  --popover: var(--raised);
+  --popover-foreground: var(--text);
+  --primary: var(--accent);
+  --primary-foreground: var(--accent-text);
+  --secondary: var(--surface);
+  --secondary-foreground: var(--text);
+  --muted: var(--surface);
+  --muted-foreground: var(--text-quiet);
+  --accent-foreground: var(--accent-text);
+  --destructive: var(--danger);
+  --border: var(--line-color);         /* dividers */
+  --input: var(--control-line);        /* a field's edge: 3:1 */
+  --ring: var(--focus);
+  --radius: var(--radius-md);
 }
 
 /* Press feedback on everything pressable. */

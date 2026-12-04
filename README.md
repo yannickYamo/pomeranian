@@ -1,13 +1,82 @@
 # Pomeranian
 
-Pomeranian is how good product teams design, written down so a coding agent can follow it. It starts from your customer, puts the answer they came for on the first screen, keeps the choices few, and earns their trust in the details. Then it checks the result in a real browser, has someone who didn't build it decide whether it ships, and hands you a finished app.
+Pomeranian is a product designer and art director for your coding agent. Ask your agent for a screen, and Pomeranian works out who it's for, what they came to do and what the first screen has to answer. Then it hands each part of the art to the design tool that does that part best, checks the result in a real browser, and has someone who didn't build it decide whether it ships.
 
-Use it on its own, or plug it into a software factory as the agent that owns the front end: one line in, a ship verdict out.
+It's open source, works with any coding agent that reads skills, and can run as its own agent when another agent hands it the front end.
 
 [![CI](https://github.com/yannickYamo/pomeranian/actions/workflows/ci.yml/badge.svg)](https://github.com/yannickYamo/pomeranian/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 <p align="center"><img src="assets/pomeranian.png" alt="A small, fluffy orange Pomeranian, smiling" width="240"></p>
+
+## What the people using your product get
+
+- **The answer on the first screen, in their words.** "You owe €78." "Arrives 9:46." Nobody fills in a form to earn an answer.
+- **One clear action per screen.** What they rarely need is folded away, never deleted.
+- **No blank start and no tour.** They see their data, or a ready example they can change.
+- **Speed they can feel.** Every press answers at once, and nothing jumps while they read.
+- **No screen left to chance.** The empty page, the slow load, the error, the long name and the phone each get a design.
+- **Usable by everyone.** Contrast, target sizes and keyboard focus are checked against WCAG 2.2 AA.
+- **A product that looks like itself.** Cover the logo and it's still yours.
+- **Delight where it is earned.** Mostly friction removed. Then a figure that rolls to its new value, an undo when something goes, proof that the thing they pressed worked.
+
+## Why your agent needs it
+
+Ask an agent for something "clean, modern and delightful" and you get the average of every app it has seen. The same rounded cards and soft gradient. A form where the answer should be. Ten options where one would do. Put ten of them side by side and they are one product.
+
+What makes a product good is a set of decisions nobody writes down: what comes first for this customer, what the product decides on their behalf, and when to stop adding. The teams people love make these on purpose. Linear asks before you close an issue you have just started. Wise shows the money arriving. Square tuned one animation until servers in a busy restaurant stopped hesitating before their next tap.
+
+Pomeranian writes those decisions down and makes them before anything is drawn. The look is where the design tools are strongest, so it leaves the look to them and gives them the context they lack.
+
+## How it works
+
+You see the finished front end. Behind it:
+
+1. **The customer.** Six questions, asked once, each with a suggested answer. Press Enter and the suggestion stands. Who it's for, what hurts, what they came to do, how you will know they got value.
+2. **The screens.** Each screen's jobs are ranked by who comes and how often. That sets what leads, what is folded away and what is cut.
+3. **The look.** The product's world in one sentence, then one direction from the tool that fits the surface. A second direction is yours to ask for, and a release gets two.
+4. **Built from proven parts.** Blocks and controls from the kit, themed by your tokens, with one tool per job and a reason for each.
+5. **Measured in a browser.** The whole journey at desktop and phone width, every state once it has settled, and the presses and seconds to the outcome. On a redesign, no figure, word or test hook may go missing.
+6. **Reviewed.** The design tools' own critics read the built screens and their polish is applied. Then a fresh reviewer gives the verdict: ship, or not yet with at most three blockers.
+7. **Handed over.** What it decided and how to undo each one, what it assumed, what it could not verify, and the calls that are yours.
+
+A one-line fix gets the fix, the measure and the review, not the whole path. Teams that want more can add the optional run in `skills/pomeranian/optional/run.md`: several directions in parallel, a builder fleet and two judges.
+
+You keep the process. Your requirements, your flow, your design system and your final say come first. Pomeranian decides layout and the wording of a confusing label, and tells you. What your product says, a figure, a status or a claim, is yours: it never removes or rewords one without you.
+
+## The tools it drives
+
+Pomeranian doesn't compete with the best design tools. It briefs them with your customer and your screens, and picks one by the job in front of it.
+
+| The job | The tool it reaches for | When |
+|---|---|---|
+| Your controls | Your own components; else shadcn on Base UI and the kit's proven blocks | Always first |
+| A product screen's direction and polish | [Impeccable](https://github.com/pbakaus/impeccable) | Screens people work in |
+| A public page's direction | [Taste](https://github.com/Leonxlnx/taste-skill) | Landing pages, marketing sites |
+| A look taken from a site you name | designlang, with awesome-design-md for orientation | You gave a reference |
+| Motion | [Motion skills](https://github.com/emilkowalski/skills), [Motion](https://motion.dev), [GSAP](https://github.com/greensock/gsap-skills), transitions.dev | Only where motion answers the person |
+| A figure that changes | NumberFlow, or the kit's number ticker | A value updates in place |
+| A signature | Paper Shaders, React Three Fiber, GSAP scroll scenes, scroll-craft | Louder on a public page, quiet on a work screen |
+| An illustration | The kit's scenes, 3dicons, `dimensional-drawing` | A picture explains what words can't |
+| A product film | HyperFrames, rendered on your machine | You ask for a film |
+| Charts | Recharts with the dataviz rules | Any chart |
+| The last 10% | make-interfaces-feel-better | Every finish |
+| Proof | `measure.mjs` in a real browser | Every build |
+
+Your components come first. A tool joins only for a job they don't do well, with the reason written down, and anything third-party waits for your yes. Every tool, with when to use it, when not to and what it costs, is in [`tools.md`](skills/pomeranian/references/tools.md).
+
+## The kit
+
+Agents build faster and better from parts that already work. The kit has 16 proven pieces on top of the basic controls:
+
+- **Small moments:** a figure that rolls, a submit button that shows progress then a check, an undo with a draining ring, hold to confirm, a status badge, a segmented control.
+- **AI and agents:** a prompt box, a thinking indicator, a streaming reply, a tool approval.
+- **Whole blocks:** an agent run with an approval diff, a metrics dashboard, a settings page.
+- **Scenes:** an isometric line drawing of your process, an exploded stack of your real screens, a soft 3D diorama. Each takes your product's names, figures and screens through props.
+
+Every piece takes your tokens and has every state designed: loading, empty, error and long content. Each one is measured in CI in light and dark, at desktop and phone width, with reduced motion and 44 px touch targets. The controls and blocks are adapted from better-design (MIT), with the states it lacked added; the scenes are original. The [kit's README](kit/README.md) says what to copy into your project.
+
+On a demo product, a spend page rebuilt from the blocks went from a flat table to tiles with rolling figures, spend against the cap over time and ranked bars. No figure was lost, and it measured clean at 1280, 390 and 320 px.
 
 ## Install
 
@@ -16,11 +85,9 @@ git clone https://github.com/yannickYamo/pomeranian
 cd pomeranian/skills/pomeranian && npm install
 ```
 
-Then put `skills/pomeranian` where your coding agent looks for skills, for example `~/.claude/skills/` for Claude Code or `~/.codex/skills/` for Codex. An agent that doesn't read `SKILL.md` skills can be told to read `skills/pomeranian/SKILL.md` before any front-end work.
+Put `skills/pomeranian` and `skills/pomeranian-review` where your agent looks for skills: `~/.claude/skills/` for Claude Code, `~/.codex/skills/` for Codex. To run it as its own agent, use `agents/pomeranian.md`.
 
-To run it as its own agent, use `agents/pomeranian.md`: copy it to `~/.claude/agents/` in Claude Code, or give its text to your orchestrator as the front-end agent's instructions.
-
-Needs Node 20 or later and Chrome. No account and no network calls of its own.
+It needs Node 20 or later and Chrome. There is no account. It never connects a service, adds a hook or uses a paid account without you.
 
 ## Use it
 
@@ -28,108 +95,43 @@ Talk to your agent the way you would talk to a designer:
 
 > Build the phone app where our customers place an order.
 
-> Make our onboarding feel like Linear's. Keep our colours.
+> Design the home screen of our running app, phone first, and make it unmistakably ours.
+
+> Make our onboarding feel like Linear's. Keep our colors.
 
 > Our admin console is overwhelming. Make it calmer.
 
-That's all. It decides the rest and tells you what it assumed. Layout and the wording of a confusing label are its calls, so it fixes them instead of asking. What your product says (a figure, a status, a claim) is yours: it never removes or rewords one without you.
+That's all. It decides the rest and tells you what it assumed.
 
-**From another agent.** Give it the request and the project folder. It never stops to ask a person. It returns, in this order:
+## Plugging it in
 
-- a ship verdict, from a reviewer that didn't build the app;
-- desktop and phone screenshots;
-- what the customer now gets;
-- the few decisions only an owner can make (your brand, your product's real name, the words you use with customers), each already built on a sensible default;
-- what it decided for you, each easy to undo;
-- anything it could not verify, and why;
-- what it assumed.
+Pomeranian is one small agent with one job, so a writing tool or another agent can hand it the front end. Called by another agent, it never waits on a person.
 
-The calling agent decides whether to ask its human. A new app takes about 20 minutes. Ask for `quick` on a prototype, `layout` for a calmer, tidier pass on a screen you already have, or `thorough` before a release.
+**In:** `PRODUCT.md`, `DESIGN.md`, the brief, and a Copy line naming the file of words from your writing tool. Your writing tool owns the voice and the words. Pomeranian owns the design, the build, the measure and the review. Supplied words are final: they are placed, never rewritten, and a length that doesn't fit comes back as a decision.
 
-## What good looks like
+**Out:** the built screens, the verdict, and the open decisions, each with the default it took. The last block of the reply is the same, for machines:
 
-These are the ideas Pomeranian builds on. Each one comes from a team whose product people love, and each one is checked on every app it builds.
-
-- **Start from the customer, not the screen.** Who arrives, from where, wanting what, and what could stop them. An occasional customer wants one press and reassurance. Someone working under pressure wants the next task and the facts behind it. Someone managing money wants totals that add up. The answer sets what comes first, how dense the screen is, and how it feels.
-- **The answer first, in their words.** The first screen shows what they came for: "You owe €78", "Your order arrives 9:46", "£2,775 still to come in". When it needs their input, it starts from a sensible guess and updates as they change it. Nobody fills in a form to earn an answer.
-- **The product absorbs the complexity.** Like reordering a favourite: one press, and everything the product could decide is already decided. What's left on screen is only what the customer alone can choose. Then it shows progress in their terms ("Arrives in 3 min"), not the system's.
-- **Fewer choices, not less information.** One recommended action, with the facts that make it trustworthy beside it. At most three options in view. Each fact once per screen. Everything else is one press away.
-- **Detail that earns trust.** Motion where it proves something happened (the money arriving), keeps their work safe (a draft kept, an undo), answers a press at once, or marks a moment they earned. Everything else stays still.
-- **Brand before screens.** It builds in your design system. With none, it makes a small identity first: a name and mark, a type pair, colours drawn from the feeling of the moment, and one element only your product has. It follows what the best current apps in your category do, then adds character on top.
-- **Only ship what you'd ship.** Nothing broken, the answer on the first screen, one clear action, nothing that looks generated. If it could be mistaken for a template, it isn't done.
-
-## What your customers get
-
-- **A first screen that answers.** No blank starts and no tour of tooltips. On their next visit, they're right where they left off.
-- **Speed they can feel.** Every press answers at once, nothing jumps while they read, and their data never waits behind a spinner.
-- **No screen left to chance.** The empty page, the slow load, the error and the phone each get a design.
-- **Usable by everyone.** Contrast, target sizes and keyboard use meet the accessibility standard (WCAG 2.2 AA).
-- **Your brand, not a template.** From an example, it takes how the page works, never the other company's look.
-
-## How it works
-
-You see a finished app. Behind it, on every build:
-
-1. **The customer card.** It infers who the customer is, their moment, the progress they want, what worries them, and the habit to beat. It writes the card down and never asks you for it.
-2. **The shape.** It sketches two or three layouts in a few lines and keeps the one with the fewest presses to the outcome.
-3. **Brand, then look.** The look goes to the best design skill you have installed, like [Impeccable](https://github.com/pbakaus/impeccable) or [Taste](https://github.com/Leonxlnx/taste-skill). It hands over the facts, the shape and the brand, so they style the right app instead of guessing at one. The final polish and motion go to [Emil Kowalski's skills](https://github.com/emilkowalski/skills).
-4. **Measured in a browser.** It walks the whole journey at desktop and phone width, checks every state once it has settled, and counts the presses and seconds to the outcome. On a redesign, it checks that no figure or test hook was lost, and flags any missing label for a look.
-5. **One fresh reviewer.** A reviewer that didn't build it walks it as the customer, logs every moment of friction, and says ship, or not yet with at most three blockers. The blockers get fixed before you see anything. The verdict says what it did not cover. Anything you catch that the reviewer missed becomes a check the next reviewer makes.
-6. **Handed over with what to watch.** You get the moment that shows a customer got value, the event to record, and a 15-minute test with three real customers.
-
-Time and tokens are part of the product. It reads only what the job needs, looks at screenshots where they decide something, waits on a slow screen once rather than for every picture, and runs one review pass. Ask for more pictures than the job needs and it tells you the cost and does the smaller set first.
-
-<details>
-<summary>Under the hood</summary>
-
-<br>
-
-| Part | What it holds |
-|------|---------------|
-| [Customer first](skills/pomeranian/references/customer.md) | Who it's for, the one press, trust moments, friction placed by consequence, words true at that moment |
-| [Product UI](skills/pomeranian/references/outcome-first-rules.md) and [public pages](skills/pomeranian/references/web-pages.md) | Answer first, figures, charts, menus, opinion, delight; landing, pricing, sign-up, first run |
-| [Defaults](skills/pomeranian/references/defaults.md) | What each kind of page must have, tokens, scales, the states every component ships with |
-| [Laws](skills/pomeranian/references/laws.md) | Doherty, Fitts, Hick, Von Restorff, Gestalt, Tesler and Peak-End as thresholds a browser can check |
-| [Motion](skills/pomeranian/references/motion.md) | Where it must move, values, curves, reduced motion |
-| [Toolbox](skills/pomeranian/references/toolbox.md) | Brand before screens, and which installed skill does which part best |
-| [From a reference](skills/pomeranian/references/from-a-reference.md) | What the reference makes easy, captured and built in your brand |
-| [Reviewer briefs](skills/pomeranian/assets/reviewer-briefs.md) | The customer walk, the ship verdict, journeys, craft, hostile content |
-| [Measuring script](skills/pomeranian/references/verify.md) | Contrast, targets, overlap, cut-off text, type off your scale, layout shift, focus, at every state of a journey; settled screenshots; what a redesign lost |
-| [The agent](agents/pomeranian.md) | One line in, a verdict and the owner's open decisions out |
-
-The script on a page that is fine until you press its button:
-
-```text
-== 1280 px ==
-PASS no measurable law broken here
-
-== 1280 px · result shown ==
-FAIL text contrast under WCAG AA (1)
-       - p#result "This result is too faint to read" is 1.67:1, needs 4.5:1
+```json
+{"verdict": "ship", "address": "", "blockers": [],
+ "open_decisions": [{"question": "", "default": "", "undo": ""}],
+ "decided": [{"what": "", "undo": ""}], "assumed": [], "not_verified": [],
+ "shots": [], "measure_exit": 0, "self_reviewed": false, "files_written": [],
+ "rounds": 1, "stopped_by": "ship"}
 ```
 
-</details>
-
-## Why not just ask the agent
-
-Ask for "clean, modern and delightful" and you get the average of every app the model has seen: a form where the answer should be, ten options where one would do, motion everywhere or nowhere, a look nobody chose. What makes a product good is a set of decisions nobody writes down. What comes first for this customer. What the product decides for them. Which moments need proof that something happened. When to stop adding. Pomeranian writes those decisions down, and checks them in a browser instead of trusting the code.
+It follows `skills/pomeranian/assets/result.schema.json`; `scripts/result-check.mjs` checks one. Answered decisions go into `.pomeranian/rulings.md`, and every later run honors them. It stops after two build and review rounds (three at `thorough`) or the time limit you give it, and says why. It installs nothing from the network without your yes, and each helper agent gets only the tools its job needs. Ask for `quick` on a prototype, `layout` for a tidier pass, `standard` for a new screen (the default) or `thorough` before a release.
 
 ## What's shown so far
 
-- **Judged blind against the same agent without it.** Working apps were built from one-line requests: a job board, a support inbox, a monthly money view, booking, ordering, shared expenses. Pomeranian was picked most often where people work in the product. With brand before screens, it was picked on consumer apps too.
-- **The answer comes first.** Asked for a page where an operator can see and book the next free slot, it opened on the answer: what, where, in how long, with one button to book it.
-- **Correct without being asked.** Its reviewer finds the bugs a customer would hit before you see the app: a job sent twice, a total that left out the tip, an address dropped at checkout.
+- **Judged blind against the same agent without it.** Working apps were built from one-line requests, and Pomeranian was picked most often where people work in the product.
+- **Against the strongest design skill working alone,** it won both consumer phone apps on simplicity and identity, and lost a landing page and a dashboard on the art. That's why the art now comes from the tools.
 - **The checker is proven.** It catches all 30 defects planted in its test page and stays quiet on a clean one.
 
-How each was measured, and what isn't established yet, is in [EVALS](EVALS.md).
+Not yet shown: a real eval of its tool choices. That comes from real runs labeled by people. How each result was measured is in [EVALS](EVALS.md).
 
-## Why it exists
+## Why we built it
 
-Most products lose people in small moments. A customer fills in a form before they see an answer, chooses between options they never needed, or presses pay without being sure what it will cost. After they press, nothing tells them it worked, so they check again or write to support.
-
-The teams people love handle these moments on purpose. Linear asks before you close an issue you have just started, because losing it would feel worse than the interruption. Wise shows the money arriving, because customers didn't know their transfer was instant until they could see it. Square tuned one animation until servers in a busy restaurant stopped hesitating before their next tap.
-
-Coding agents now build front ends in minutes, and they miss these moments, because the decisions behind them are rarely written down. Pomeranian writes them down and checks them in a browser, so an agent starts from what those teams learned. It runs as one small agent with one job, so a software factory can trust it with the front end.
+Coding agents build front ends in minutes, and they miss the moments people feel: the answer behind a form, the choice nobody needed, the press with no sign it worked. The decisions behind those moments are rarely written down. We wrote them down, handed the art to the tools that do it best, and check the result in a browser instead of trusting the code.
 
 ## License
 

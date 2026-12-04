@@ -1,0 +1,111 @@
+// The steps walk: the `check`, `assert` and `firstErrorFocused` a steps file is given,
+// the presses and seconds of the walk to each state against its budget, and the history
+// that keeps steps files cumulative.
+
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { firstErrorFocus } from "./probes/focus.mjs";
+import { inPage } from "./probes/helpers.mjs";
+import { firstLine, push } from "./report.mjs";
+import { recordState, settle } from "./state.mjs";
+
+// The walk to a state against its budget: presses and seconds from the start of the steps.
+function judgeWalk(result, presses, seconds, { presses: pressBudget, seconds: secondsBudget }) {
+  const walk = `${presses} press${presses === 1 ? "" : "es"}, ${seconds.toFixed(1)} s`;
+  if (pressBudget !== undefined && presses > pressBudget)
+    push(result.fail, "the walk to this state is over budget", `${walk}; budget ${pressBudget} presses`);
+  else if (secondsBudget !== undefined && seconds > secondsBudget)
+    push(result.fail, "the walk to this state is over budget", `${walk}; budget ${secondsBudget} s`);
+  else push(result.info, "the walk to this state", walk);
+}
+
+/**
+ * Runs a steps file at one width, adding each state it checks to `states`.
+ * @returns {Promise<string>} the name of the state the walk ended in
+ */
+export async function walkSteps(steps, { page, options, run, width, phone, states, pressed }) {
+  const walked = (run.walked[width] = { checks: new Set(), assertions: new Set() });
+  // Seconds of the walk do not count the time spent measuring.
+  const started = Date.now();
+  let measuring = 0;
+  let latest = "as loaded";
+  const before = pressed.count;
+  await page.evaluate(() => window.__pomeranianFocusLost?.());
+  const check = async (name, { presses: pressBudget, seconds: secondsBudget, loading = false } = {}) => {
+    walked.checks.add(String(name));
+    // The customer waits for loading too, so the wait counts in the walk's seconds.
+    const settled = loading ? null : await settle(page, options, (run.lingering[width] ||= new Set()));
+    const lost = (await page.evaluate(() => window.__pomeranianFocusLost?.())) ?? [];
+    const presses = pressed.count - before;
+    const seconds = (Date.now() - started - measuring) / 1000;
+    const from = Date.now();
+    await page.waitForTimeout(250);
+    let key = String(name);
+    for (let n = 2; Object.hasOwn(states, key); n++) key = `${name} (${n})`; // a name used twice keeps both
+    const result = await recordState(page, options, run, { width, phone, state: key, loading, settled });
+    judgeWalk(result, presses, seconds, { presses: pressBudget, seconds: secondsBudget });
+    if (lost.length) result.fail["focus fell to the page after a press removed or disabled its control"] = lost;
+    states[key] = result;
+    latest = key;
+    measuring += Date.now() - from;
+  };
+  // An assertion fails the state measured last, so a steps file checks, then asserts.
+  const assert = (name, ok, detail = "") => {
+    walked.assertions.add(String(name));
+    if (!ok) push(states[latest].fail, "an assertion in the steps failed", detail ? `${name}: ${detail}` : String(name));
+  };
+  const firstErrorFocused = async (scope = null) => {
+    const { ok, detail } = await inPage(page, firstErrorFocus, scope);
+    assert("focus is on the first invalid field after the submit", ok, detail);
+  };
+  const loaded = states["as loaded"];
+  try {
+    await steps({ page, check, assert, firstErrorFocused, width, phone });
+    if (Object.keys(states).length === 1) push(loaded.fail, "the steps file measured no state", "it never called check()");
+  } catch (error) {
+    push(loaded.fail, "the steps file stopped", firstLine(error));
+  }
+  return latest;
+}
+
+function readHistory(historyFile, first) {
+  if (!existsSync(historyFile)) return {};
+  try {
+    const history = JSON.parse(readFileSync(historyFile, "utf8"));
+    if (!history || typeof history !== "object" || Array.isArray(history)) throw new Error("not an object");
+    return history;
+  } catch (error) {
+    push(first.warn, "the steps history could not be read, so it was started afresh", `${historyFile}: ${firstLine(error)}`);
+    return {};
+  }
+}
+
+/**
+ * A build's steps only grow: a fix round may add checks and assertions, never drop them, or
+ * the regression they caught comes back unseen. The names each width walked are kept in
+ * .pomeranian/steps-history.json in the folder measure.mjs is run from (the project),
+ * under the steps file's path; a name walked before and missing now is warned. To retire
+ * a step on purpose, delete its name from that file. A file that cannot be read is
+ * warned and started afresh.
+ */
+export function keepStepsCumulative(report, file, walked) {
+  const historyFile = path.join(process.cwd(), ".pomeranian", "steps-history.json");
+  const history = readHistory(historyFile, report.widths[0].states["as loaded"]);
+  const inside = path.relative(process.cwd(), file);
+  const key = (inside.startsWith("..") ? file : inside).split(path.sep).join("/");
+  const kept = (history[key] ||= {});
+  for (const { width, states } of report.widths) {
+    const now = walked[width];
+    if (!now) continue;
+    const before = (kept[width] ||= { checks: [], assertions: [] });
+    const gone = [
+      ...before.checks.filter((name) => !now.checks.has(name)).map((name) => `check "${name}"`),
+      ...before.assertions.filter((name) => !now.assertions.has(name)).map((name) => `assert "${name}"`),
+    ];
+    if (gone.length) states["as loaded"].warn["steps an earlier run had are gone (steps files are cumulative)"] = gone;
+    before.checks = [...new Set([...before.checks, ...now.checks])];
+    before.assertions = [...new Set([...before.assertions, ...now.assertions])];
+  }
+  mkdirSync(path.dirname(historyFile), { recursive: true });
+  writeFileSync(historyFile, JSON.stringify(history, null, 2));
+}

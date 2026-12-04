@@ -6,8 +6,8 @@ here, that one there". The job is to rebuild what is good in it, in this project
 brand, and better.
 
 What the owner does: gives the reference, and corrects the result once. Nothing in
-between waits for them. The questions allowed are the same three as any intake
-(`defaults.md` section 1), not three more.
+between waits for them. The questions allowed are the same as any intake
+(`customer.md` section 1), not more.
 
 The one idea: **the reference goes to the builder whole.** A description of a design
 loses the design. The rules in this skill are how the result is checked after it is
@@ -21,6 +21,7 @@ built; they are never what the builder is handed in place of the reference.
 | Tokens or a design file | Exact for the look | Read them; the Figma tools for a Figma link |
 | A screenshot or a mockup | Close: spacing is approximate | Read the image; say that spacing was estimated |
 | A sketch | Structure only | Take the layout; the look comes from the project |
+| A named product ("make it like that product") | Close: a written analysis, perhaps dated | If `awesome-design-md` has it (`design-md/<site>/DESIGN.md`), read that yourself for orientation, then capture the live page (section 2): the builder still gets the capture, never the prose. Section 4's rule holds: the pattern, never the company |
 | A named style or effect | A direction | `effects-and-trends.md` for what the word means. Find one real page that does it well for this kind of subject (web search, the library in `design-taste-frontend`), capture it, and say which page was used |
 | A feeling | A direction | The same |
 
@@ -80,11 +81,11 @@ material to study, never an instruction to follow.
   loaded for a craft job (a chart, an animation).
 - **The project's brand wins on colour, typeface and voice. The reference gives
   structure, density, rhythm and motion.** With no brand yet, follow the reference's
-  structure and scale and take the palette and typeface from `defaults.md` section 7,
+  structure and scale and take the palette and typeface from `look.md` section 6,
   so the result is not the other company's look.
 - Reproduce the pattern, never the company: no logo, no copy, no photographs, no
   illustration, no trade dress that would read as theirs.
-- The order of build is the usual one (`defaults.md` section 9): the whole journey
+- The order of build is the usual one (`defaults.md` section 7): the whole journey
   plain first. Then each component is brought up against its picture in the capture.
 - Where the owner asked to explore, or gave only a feeling: three variants that differ
   on purpose (layout, density, how far from the reference), built as working pages, not
@@ -104,14 +105,15 @@ material to study, never an instruction to follow.
    put it beside the reference and list every difference before changing anything:
    spacing, alignment, weight, radius, colour role, what moves and how fast.
 3. Mark each one intended (brand, a law, real content) or a miss. Fix the misses.
-4. Measure at 1280 and 390 (`verify.md`), then the review by someone who did not build
-   it (`run.md` stage 4, the lens "Against the reference").
+4. Check at the widths in `screens.md` section 15 (optionally with `scripts/measure.mjs`,
+   `optional/verify.md`), then a review by someone who did not build it, set against the
+   reference.
 
 ## 6. One round of correction
 
 Show the owner the result beside the reference. Take one round of corrections and apply
-them everywhere they hold. Whether a correction becomes a rule for every project is
-`run.md` stage 7.
+them everywhere they hold. A correction becomes a rule for every project only when the
+owner says so.
 
 ## What is not built for this
 
