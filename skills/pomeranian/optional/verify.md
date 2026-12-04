@@ -83,7 +83,8 @@ export default async function steps({ page, check, phone }) {
 
 It fails, per state and width, on what it can prove: a page that never got ready or
 never stopped loading, console errors and failed requests, sideways scroll and text past
-the edge, lost or invisible focus and modals that leak it, small, unnamed or competing
+the edge, lost or invisible focus and modals that leak it, a press that changes the
+screen with nothing announced, small, unnamed or competing
 controls, contrast under WCAG AA, motion under reduced motion, layout shift over 0.1, a
 slow press, a walk over budget, a lost figure on a redesign, and the cheap mechanical
 checks of Vercel's web interface guidelines. It warns on craft a person decides: cut-off

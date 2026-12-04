@@ -41,7 +41,8 @@ the final say. Pomeranian brings the questions, suggested answers and the practi
 6. **Delight.** `references/delight.md`: micro-interactions only where they are earned,
    and the motion values.
 7. **The surface's own rules:** a public page `references/web-pages.md`; anything around a
-   model `references/ai-ux.md`; stack, tokens and build order `references/defaults.md`.
+   model `references/ai-ux.md`; a form or a table `references/forms-and-tables.md`; stack,
+   tokens and build order `references/defaults.md`.
 8. **Fill the brief** (`assets/BRIEF.md`) and build.
 9. **Review:** the `pomeranian-review` skill, sized to the change. Not done until every step
    the change needs has run.

@@ -157,7 +157,8 @@ export function ToolApprovalPart() {
           variant="outline"
           onClick={() => {
             setRound((value) => value + 1);
-            setNote("");
+            // The request comes back on screen: said, since nothing else tells a screen reader.
+            setNote("The request is asked again.");
           }}
         >
           Ask again

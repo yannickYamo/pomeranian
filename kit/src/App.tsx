@@ -43,7 +43,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Toaster } from "@/components/ui/sonner";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
-import { AgentRunPart, MetricsPart, SettingsPart } from "./demos/blocks";
+import { AgentRunPart, DataTablePart, MetricsPart, SettingsPart } from "./demos/blocks";
 import { AssistantPart, ToolApprovalPart } from "./demos/ai";
 import { HoldPart, NumberTickerPart, SegmentedPart, StatusBadgePart, SubmitPart, UndoPart } from "./demos/micro";
 import { IsoLinePart } from "./demos/scenes";
@@ -471,6 +471,7 @@ export default function App() {
         <AgentRunPart />
         <MetricsPart />
         <SettingsPart />
+        <DataTablePart />
         <h2 className="pt-4 text-lg font-medium">Scenes</h2>
         <IsoLinePart />
         <LayerStackPart />

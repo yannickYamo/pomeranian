@@ -36,7 +36,7 @@ You see the finished front end. Behind it:
 2. **The screens.** Each screen's jobs are ranked by who comes and how often. That sets what leads, what is folded away and what is cut.
 3. **The look.** The product's world in one sentence, then one direction from the tool that fits the surface. A second direction is yours to ask for, and a release gets two.
 4. **Built from proven parts.** Blocks and controls from the kit, themed by your tokens, with one tool per job and a reason for each.
-5. **Measured in a browser.** The whole journey at desktop and phone width, every state once it has settled, and the presses and seconds to the outcome. On a redesign, no figure, word or test hook may go missing.
+5. **Measured in a browser.** The whole journey at desktop and phone width, every state once it has settled, and the presses and seconds to the outcome. A press that changes the screen without telling a screen reader fails. On a redesign, no figure, word or test hook may go missing.
 6. **Reviewed.** The design tools' own critics read the built screens and their polish is applied. Then a fresh reviewer gives the verdict: ship, or not yet with at most three blockers.
 7. **Handed over.** What it decided and how to undo each one, what it assumed, what it could not verify, and the calls that are yours.
 
@@ -67,14 +67,14 @@ Your components come first. A tool joins only for a job they don't do well, with
 
 ## The kit
 
-Agents build faster and better from parts that already work. The kit has 16 proven pieces on top of the basic controls:
+Agents build faster and better from parts that already work. The kit has 17 proven pieces on top of the basic controls:
 
 - **Small moments:** a figure that rolls, a submit button that shows progress then a check, an undo with a draining ring, hold to confirm, a status badge, a segmented control.
 - **AI and agents:** a prompt box, a thinking indicator, a streaming reply, a tool approval.
-- **Whole blocks:** an agent run with an approval diff, a metrics dashboard, a settings page.
+- **Whole blocks:** an agent run with an approval diff, a metrics dashboard, a data table that sorts, filters, selects and pages, and a settings page that recovers when you were signed out, someone else edited the same thing, or the connection dropped.
 - **Scenes:** an isometric line drawing of your process, an exploded stack of your real screens, a soft 3D diorama. Each takes your product's names, figures and screens through props.
 
-Every piece takes your tokens and has every state designed: loading, empty, error and long content. Each one is measured in CI in light and dark, at desktop and phone width, with reduced motion and 44 px touch targets. The controls and blocks are adapted from better-design (MIT), with the states it lacked added; the scenes are original. The [kit's README](kit/README.md) says what to copy into your project.
+Every piece takes your tokens and has every state designed: loading, empty, error and long content. Each one is measured in CI in light and dark, at desktop and phone width, with reduced motion and 44 px touch targets. The controls and blocks are adapted from better-design (MIT), with the states it lacked added; the scenes are original. The [kit's README](kit/README.md) says what to copy into your project. The kit is React; the guide and the measure work on any stack.
 
 On a demo product, a spend page rebuilt from the blocks went from a flat table to tiles with rolling figures, spend against the cap over time and ranked bars. No figure was lost, and it measured clean at 1280, 390 and 320 px.
 

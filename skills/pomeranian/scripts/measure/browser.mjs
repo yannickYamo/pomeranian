@@ -6,6 +6,7 @@ import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { announceScript } from "./probes/announce.mjs";
 import { invisibleFocus, pasteBlocked, pressTracker } from "./probes/focus.mjs";
 import { inPage, pageHelpers } from "./probes/helpers.mjs";
 import { motionProbe } from "./probes/motion.mjs";
@@ -83,6 +84,7 @@ async function openContext(browser, options, { viewport, phone, steps, pressed }
     pressed.count++;
   });
   await context.addInitScript({ content: `(${pressTracker})((${pageHelpers})());` });
+  await context.addInitScript({ content: announceScript(pageHelpers) });
   return context;
 }
 

@@ -9,7 +9,7 @@
 <style>
   /* As served, the defects a walk must catch: a dismiss button that takes focus with it, a
      submit that leaves focus on the button, an amount read loosely and cut at 7 digits,
-     and a name card that never wraps on a page that clips its overflow. ?good fixes each.
+     and a name card that never wraps on a page that clips its overflow, changed in silence. ?good fixes each.
      Never raised: an empty required search box outside the form, fields that take a paste
      their own way (digits dropped, or filled a moment later), and a save that ignores an
      empty amount. */
@@ -51,6 +51,8 @@
 <script>
   const good = location.search.includes("good");
   document.body.classList.toggle("good", good);
+  // The fixed page says the greeting when it changes; the broken one changes it in silence.
+  if (good) document.querySelector(".card").setAttribute("role", "status");
   const $ = (id) => document.getElementById(id);
   if (!good) $("amount").maxLength = 7;
   $("dismiss").onclick = () => {

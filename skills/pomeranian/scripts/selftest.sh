@@ -132,6 +132,7 @@ spawn run bad-ready "$base/bad.html" --widths 1280,390 --ready "body"
 spawn run rules "$base/rules.html" --widths 390
 spawn run form "$base/form.html" --widths 390 --steps "$here/fixtures/form.walk.mjs"
 spawn run form-good "$base/form.html?good" --widths 390 --steps "$here/fixtures/form.walk.mjs"
+spawn run announce "$base/announce.html" --widths 1280 --steps "$here/fixtures/announce.walk.mjs"
 spawn run generic "$base/generic.html" --widths 1280 --page
 spawn run crafted-page "$base/crafted.html" --widths 1280,390 --page
 spawn run crafted "$base/crafted.html" --widths 1280
@@ -372,6 +373,7 @@ for want in "FAIL focus fell to the page after a press removed or disabled its c
   "focus is on the first invalid field after the submit: focus is on button#send" \
   "form: every control in the first view serves a job: serves none: \"Dismiss tip\"" "amount \"7,40\" reads as meant: read as 740" "amount \"12..34\" reads as meant: read as 12;" \
   "amount \"99999999\" reads as meant: read as 9999999" "amount \"€ 180 EUR\" reads as meant: read as empty" \
+  "FAIL a press changed the screen and nothing was announced" "- button#add \"Add\", then \"Hello, " \
   "== 390 px · name unbroken 40 at 320 px ==" "- span#who \"Wolfeschlegelsteinhausenbergerdo\" to "; do
   expect form.html "$want"; count=$((count + 1))
 done
@@ -390,6 +392,14 @@ expect "modal.html?sheet" "behind the open dialog"
 count=$((count + 5))
 use form-good
 expect "form.html?good" "0 failing check(s), 0 warning(s)"
+# New words after a press are fine when focus moves to them, the button says its own
+# change, a status already there changes or an alert is shown; a label, a removed chip and
+# a ticking clock are not new words. The silent ones fail: at once, after the loading
+# state, gone before the check, behind a cleared status, before moving on, and on Enter.
+use announce
+for id in silent late clears toast then go; do expect announce.html "- button#$id \""; done
+for id in moves expands says warns copy remove like; do refuse announce.html "- button#$id \""; done
+refuse announce.html "console error"
 
 use history-narrow
 [ "$code" -le 1 ] || { echo "steps history: the narrow run did not measure (exit $code)"; status=1; }

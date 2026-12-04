@@ -35,7 +35,8 @@ that says the amount. Settings: every change visibly saved or not, the risky act
 apart. A tool: the answer, what it assumed, how to change each assumption.
 
 This file leads for any tool or app; `web-pages.md` for someone who has not chosen yet;
-`ai-ux.md` on top when a model does the work. A tool's register is quiet and dense, a
+`ai-ux.md` on top when a model does the work; `forms-and-tables.md` for a form, a table
+or a save that can fail. A tool's register is quiet and dense, a
 landing page's loud: a rule right for one is wrong for the other.
 
 ## 2. Each screen, written down
@@ -139,6 +140,10 @@ Built with the component, not after. A design with only its happy state is not d
 - "No answer came" is not "it failed": say "not worked out" and keep the last honest
   state.
 - A long job shows the real steps it is taking. Progress is never faked.
+- **Said, not only shown.** A change the eye would catch is announced or takes focus: a
+  result, a save, a count after a filter (`role="status"`), an error (`role="alert"`).
+  The region is on the page before its words change. Loading is said once. In a steps walk,
+  `measure.mjs` fails a button press that changes the screen in silence.
 - The words for each moment follow `customer.md` section 7. No internal names or codes.
 
 ## 10. Timing
@@ -175,8 +180,12 @@ below the fold. Motion durations: `delight.md`.
   is never treated as measured. Each result says whether it is read, interpolated or
   assumed; assumed inputs give a range.
 - Three significant figures, tabular digits, right-aligned. A unit after a no-break
-  space, an en dash for no value, the spoken prefix (3.73 MJ), one thousands grouping.
+  space, an en dash for no value, the spoken prefix (3.73 MJ), the locale's thousands grouping.
 - Status is never colour alone: icon and word. Name the subject when two are on screen.
+- Numbers, money, dates and plurals are written by the platform's formatter for the
+  person's locale (`Intl`), never joined by hand. A date that reads two ways spells its
+  month, and a time names its zone when two could apply. Text grows by a third in
+  translation, and the layout mirrors for a right-to-left language.
 
 ## 12. The picture and charts
 - One picture of the thing stays through every step and carries the result on itself,
@@ -227,7 +236,8 @@ undone.
 **The script fails on:** Fitts (pointer targets under 24 px, WCAG 2.5.8); contrast (4.5:1 on
 every ground the text sits on, 3:1 for large text); one press, one target; sideways
 scroll; unreachable content; keyboard reach, visible focus and spoken names; movement
-under reduced motion; layout shift over 0.1; with `--press`, over 400 ms to the first
+under reduced motion; layout shift over 0.1; in a steps walk, a button press that shows
+new words with nothing announced; with `--press`, over 400 ms to the first
 change (Doherty).
 
 **It warns or counts, and a person judges:** Von Restorff (one loud action), Hick
@@ -237,7 +247,7 @@ over 0.02, transitions over 500 ms.
 
 **It does not catch:** Miller's chunking past about nine; a shift within half a second
 of a press; anything below the fold the steps never reach; the inside of a web
-component or frame; whether the answer leads, a figure wraps or the words are true.
+component or frame; words shown by opacity or height that nothing announces; whether the answer leads, a figure wraps or the words are true.
 Check these by hand or with a project test. The full list is in `optional/verify.md`.
 
 **Judgment laws:**
