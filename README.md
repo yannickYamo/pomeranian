@@ -2,7 +2,7 @@
 
 Pomeranian is a product designer and art director for your coding agent. Ask your agent for a screen, and Pomeranian works out who it's for, what they came to do and what the first screen has to answer. Then it hands each part of the art to the design tool that does that part best, checks the result in a real browser, and has someone who didn't build it decide whether it ships.
 
-It's open source, works with any coding agent that reads skills, and can run as the agent that owns the front end inside a software factory.
+It's open source, works with any coding agent that reads skills, and can run as its own agent when another agent hands it the front end.
 
 [![CI](https://github.com/yannickYamo/pomeranian/actions/workflows/ci.yml/badge.svg)](https://github.com/yannickYamo/pomeranian/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -102,7 +102,7 @@ That's all. It decides the rest and tells you what it assumed.
 
 ## Plugging it in
 
-Pomeranian is one small agent with one job, so a writing tool or a software factory can hand it the front end. Called by another agent, it never waits on a person.
+Pomeranian is one small agent with one job, so a writing tool or another agent can hand it the front end. Called by another agent, it never waits on a person.
 
 **In:** `PRODUCT.md`, `DESIGN.md`, the brief, and a Copy line naming the file of words from your writing tool. Your writing tool owns the voice and the words. Pomeranian owns the design, the build, the measure and the review. Supplied words are final: they are placed, never rewritten, and a length that doesn't fit comes back as a decision.
 
