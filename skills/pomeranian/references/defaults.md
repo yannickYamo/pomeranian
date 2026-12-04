@@ -97,5 +97,5 @@ inventing them. So:
 4. One section or screen at a time. One change per round of review.
 5. States and hostile content.
 6. Motion, last, and little (`delight.md`).
-7. Review with the `pomeranian-review` skill; optionally measure with `scripts/measure.mjs`
+7. Measure with `scripts/measure.mjs`, then review with the `pomeranian-review` skill
    (`optional/verify.md`).

@@ -324,6 +324,10 @@ async function holdToConfirm(api) {
   await page.mouse.up();
   assert("hold: a full hold confirms", held);
   await check("hold: confirmed");
+  assert(
+    "hold: still confirmed when measured",
+    (await hold.getAttribute("data-status")) === "confirmed",
+  );
   await page
     .locator('#hold-delete[data-status="idle"]')
     .waitFor({ timeout: 5000 });
@@ -905,7 +909,11 @@ async function diorama(api) {
   // Default: live and moving, with a pause button of 44 px; or the still where WebGL is missing.
   const mode = await dioramaState(api, "default", 4);
   // The measuring browser draws WebGL in software, so the live checks below always run.
-  assert("diorama: the scene is live in the measuring browser", mode === "live", String(mode));
+  assert(
+    "diorama: the scene is live in the measuring browser",
+    mode === "live",
+    String(mode),
+  );
   await check("diorama: default");
   if (mode === "live") {
     const box = await pause.boundingBox();

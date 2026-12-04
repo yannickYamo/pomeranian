@@ -76,10 +76,11 @@ steps unless asked.
 - Called by another agent: never wait on a person. Return the owner's calls as open
   decisions, each with the default you built on.
 
-## Optional proof tools
+## Proof tools
 
 - `scripts/measure.mjs` measures every state of a built page in a browser and fails on
-  what it can prove; `optional/verify.md` is its manual.
+  what it can prove; `optional/verify.md` is its manual. Run it on every build. Where
+  node or a browser is missing, say in the hand-over that the build was not measured.
 - `kit/` in the repository holds components proven in every state, light and dark.
 - `optional/` holds a heavier process for teams that want one: a staged run with an
   optional fleet of agents (`optional/run.md`) and briefs for fresh reviewers

@@ -505,6 +505,12 @@ sed 's/"verdict": "not yet"/"verdict": "ship"/' "$here/fixtures/result-good.json
 check_result "$work/result-contradiction.json"
 [ "$?" -eq 1 ] || { echo "result-check: ship with blockers open did not exit 1"; status=1; }
 expect "result contradiction" "result says ship with blockers open"
+# Not measured is allowed only with the reason given.
+sed -e 's/"measure_exit": 1/"measure_exit": null/' -e 's/"not_verified": \[[^]]*\]/"not_verified": []/' "$here/fixtures/result-good.json" >"$work/result-unmeasured.json"
+check_result "$work/result-unmeasured.json"
+expect "result unmeasured" "result was not measured, and not_verified does not say why"
+sed 's/"measure_exit": 1/"measure_exit": null/' "$here/fixtures/result-good.json" >"$work/result-unmeasured-said.json"
+check_result "$work/result-unmeasured-said.json" || { echo "result-check: not measured, with the reason, did not pass"; status=1; }
 echo '{"cases": []}' >"$work/no-cases.json"; echo '{}' >"$work/no-picks.json"
 if node "$here/selection-eval.mjs" "$work/no-cases.json" "$work/no-picks.json" >"$out" 2>&1; then echo "selection-eval: an empty eval passed"; status=1; fi
 check_result "$work/agent-result.json" || { echo "result-check: the example in agents/pomeranian.md is not valid"; status=1; }

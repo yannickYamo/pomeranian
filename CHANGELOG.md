@@ -8,6 +8,7 @@
 - **Measure waits for entrances.** A state is judged once its finite animations end (up to 1.5 s), so a fade is never judged half-way; loops are not waited on.
 - **A result a caller can check.** The agent's JSON result follows `assets/result.schema.json` and adds `self_reviewed`, `files_written`, `rounds` and `stopped_by`; `scripts/result-check.mjs` checks one, and the selftest keeps the agent's example valid.
 - **No check passes without checking.** The review card counts only completed steps, shows skipped ones and anything left to the owner; an eval with nothing scored fails; a result that says ship with blockers open is refused; `structure.mjs` reads every skill's references and excuses a path only under another tool's own folder; `measure.mjs` refuses a stray word or a one-dash flag; `--dark` is proven on a page that fails only in dark.
+- **Every build is measured.** The skill, the defaults and the result agree: where the measure could not run, `measure_exit` is `null` and the hand-over says why.
 - **A hard stop.** At most two build and review rounds (one at `quick`, three at `thorough`) and any time limit the caller names; at the cap it hands over "not yet" with the blockers named.
 - **No install without a yes.** A missing skill or tool is named in the hand-over, never fetched; called by an agent, it is an open decision. Reading a reference page the owner named is the task itself.
 - **Helper agents get only the tools their job needs:** the judge has no editing tools, and no helper can start another agent.

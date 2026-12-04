@@ -15,12 +15,13 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const schema = JSON.parse(fs.readFileSync(path.join(here, "../assets/result.schema.json"), "utf8"));
 
 const kind = (value) => (Array.isArray(value) ? "array" : value === null ? "null" : Number.isInteger(value) ? "integer" : typeof value);
-const fits = (value, type) => kind(value) === type || (type === "number" && kind(value) === "integer");
+const fits = (value, type) => [type].flat().some((t) => kind(value) === t || (t === "number" && kind(value) === "integer"));
 
 /** Every problem with `value` at `where`, against `rule`. */
 function problems(value, rule, where = "result") {
   if (rule.enum && !rule.enum.includes(value)) return [`${where} is ${JSON.stringify(value)}, not one of ${rule.enum.join(", ")}`];
-  if (rule.type && !fits(value, rule.type)) return [`${where} is ${kind(value)}, not ${rule.type}`];
+  if (rule.type && !fits(value, rule.type)) return [`${where} is ${kind(value)}, not ${[rule.type].flat().join(" or ")}`];
+  if (value === null) return [];
   const found = [];
   if (rule.minimum !== undefined && value < rule.minimum) found.push(`${where} is under ${rule.minimum}`);
   if (rule.maximum !== undefined && value > rule.maximum) found.push(`${where} is over ${rule.maximum}`);
@@ -42,6 +43,8 @@ function contradictions(result) {
   const ship = result.verdict === "ship";
   if (ship && result.blockers?.length) found.push("result says ship with blockers open");
   if (ship && result.measure_exit) found.push("result says ship with a failing measure");
+  if (result.measure_exit === null && !result.not_verified?.length)
+    found.push("result was not measured, and not_verified does not say why");
   if (ship !== (result.stopped_by === "ship")) found.push(`result says ${result.verdict} but stopped by ${result.stopped_by}`);
   return found;
 }

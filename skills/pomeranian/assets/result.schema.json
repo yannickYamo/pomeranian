@@ -49,7 +49,11 @@
     "assumed": { "type": "array", "items": { "type": "string" } },
     "not_verified": { "type": "array", "items": { "type": "string" } },
     "shots": { "type": "array", "items": { "type": "string" } },
-    "measure_exit": { "type": "integer", "minimum": 0 },
+    "measure_exit": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "The measure script's exit code; null when it could not run, and then not_verified says why."
+    },
     "self_reviewed": { "type": "boolean", "description": "True when no fresh reviewer gave the verdict." },
     "files_written": { "type": "array", "items": { "type": "string" } },
     "rounds": { "type": "integer", "minimum": 1, "maximum": 3 },

@@ -69,7 +69,8 @@ stopped. A blocker is never hidden; it is handed over named.
     "shots": [], "measure_exit": 0, "self_reviewed": false, "files_written": [],
     "rounds": 1, "stopped_by": "ship"}
    ```
-   `self_reviewed` is true when no fresh reviewer gave the verdict; `stopped_by` is
+   `self_reviewed` is true when no fresh reviewer gave the verdict; `measure_exit` is `null`
+   when the measure could not run, with the reason in `not_verified`; `stopped_by` is
    `ship`, `round limit` or `time limit`. `node scripts/result-check.mjs <file>` checks it.
 
 An answered open decision is written to `.pomeranian/rulings.md` in the project; read it
