@@ -21,6 +21,7 @@ built; they are never what the builder is handed in place of the reference.
 | Tokens or a design file | Exact for the look | Read them; the Figma tools for a Figma link |
 | A screenshot or a mockup | Close: spacing is approximate | Read the image; say that spacing was estimated |
 | A sketch | Structure only | Take the layout; the look comes from the project |
+| A named product ("make it like that product") | Close: a written analysis, perhaps dated | If `awesome-design-md` has it (`design-md/<site>/DESIGN.md`), read that as the starting system, then capture the live page where exactness matters (section 2). Section 4's rule holds: the pattern, never the company |
 | A named style or effect | A direction | `effects-and-trends.md` for what the word means. Find one real page that does it well for this kind of subject (web search, the library in `design-taste-frontend`), capture it, and say which page was used |
 | A feeling | A direction | The same |
 

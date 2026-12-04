@@ -11,6 +11,7 @@
 - **A hard stop.** At most two build and review rounds (one at `quick`, three at `thorough`) and any time limit the caller names; at the cap it hands over "not yet" with the blockers named.
 - **No install without a yes.** A missing skill or tool is named in the hand-over, never fetched; called by an agent, it is an open decision. Reading a reference page the owner named is the task itself.
 - **Helper agents get only the tools their job needs:** the judge has no editing tools, and no helper can start another agent.
+- **A named product as a reference** starts from its written system in awesome-design-md (MIT), checked against the live page; the pattern is taken, never the company.
 - **A product film, made on your machine.** HyperFrames (Apache-2.0) renders it from plain HTML and is the film tool by default; Remotion stays for projects already on it, run locally, with its licence terms stated. Both need a yes.
 - **Spark** is pinned at 2.4.0 behind the owner's yes, like the other heavy tools.
 - **Settings keep focus.** After a save, focus moves to the message before Save and Discard leave.

@@ -42,6 +42,7 @@ Each pick is a Tools line entry, keyed by the part names in
 | Impeccable | Directions from the audience's world; live variants in place | An existing product or site; a screen people work in; a personal site (experience mode) | A change inside an existing look | Skill, a fetched binary, model calls | `PRODUCT.md`, surface brief |
 | Taste (`design-taste-frontend`) | Researched directions with section blueprints | A new public page, art- or image-led; a new app screen (`--app`) | Editing an existing site; internal tools | Skill; node | World sentence, job, the brief's order |
 | designlang **(yes, unless installed)** | A site's tokens and `DESIGN.md`, extracted | The owner gave a reference site (`from-a-reference.md`) | No reference | `npm i -g -E designlang@13.4.1`, MIT; network, browser | The address |
+| awesome-design-md **(yes)** | Written design systems of well-known products, one `DESIGN.md` each | The owner named a product as the reference (`from-a-reference.md`) | No named product; the live page is at hand (designlang) | Read one file from `VoltAgent/awesome-design-md` at a commit, MIT | The product named |
 | better-design systems | About a hundred finished systems as shadcn themes | A third direction, no brand | A brand exists; a company's look | `npx shadcn@4.23.0 add <registry url>`, network | The world to push toward |
 | Hallmark **(yes)** | Templates to pick from; `sloplint --before/--kept` | The person wants to pick a template | Otherwise | Third-party skill | |
 | **Type** (`type`; the floor is the direction's pair on the `tokens.css` scale) | | | | | |
@@ -125,7 +126,7 @@ decision, never a fetch. Sources on GitHub: Impeccable
 GSAP `greensock/gsap-skills`, stageshow `benjitaylor/skills`, hairline
 `lucasmarkes/hairline`, Hallmark `nutlope/hallmark`, awwwards `juliobsz/skills`,
 oil-motion `oil-oil/oil-motion`, `czlonkowski/blender-web-3d-skill`, HyperFrames
-`heygen-com/hyperframes`, Remotion `remotion-dev/remotion`.
+`heygen-com/hyperframes`, `VoltAgent/awesome-design-md`, Remotion `remotion-dev/remotion`.
 
 Check every licence; nothing imitates another company's brand. Stale, never chosen: Vaul,
 Typetura, Huetone, Theatre.js, `@tremor/react`, gltfjsx.

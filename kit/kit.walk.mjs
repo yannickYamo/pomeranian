@@ -904,6 +904,8 @@ async function diorama(api) {
 
   // Default: live and moving, with a pause button of 44 px; or the still where WebGL is missing.
   const mode = await dioramaState(api, "default", 4);
+  // The measuring browser draws WebGL in software, so the live checks below always run.
+  assert("diorama: the scene is live in the measuring browser", mode === "live", String(mode));
   await check("diorama: default");
   if (mode === "live") {
     const box = await pause.boundingBox();
