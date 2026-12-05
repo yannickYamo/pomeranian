@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<title>Reach fixture</title>
+<script>
+  // ?good: zoom is left alone and nothing that takes focus sits under the bar.
+  // ?scalable: zoom is blocked the other way.
+  const good = location.search.includes("good");
+  const meta = document.querySelector("meta[name=viewport]");
+  if (good) meta.content = "width=device-width, initial-scale=1";
+  if (location.search.includes("scalable")) meta.content = "width=device-width, initial-scale=1, user-scalable=no";
+  document.documentElement.classList.toggle("good", good);
+</script>
+<style>
+  body { font: 16px/1.5 system-ui; margin: 24px; background: #fff; color: #111; }
+  a, button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: #111; }
+  a:focus-visible, button:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+  button { font: inherit; border: 1px solid #8a8a8a; border-radius: 8px; background: #fff; }
+  .at { position: absolute; left: 24px; }
+  /* The bar covers the last 80 px of an 800 px window. */
+  #partly { top: 690px; }
+  #covered { top: 745px; left: 240px; }
+  .good #covered { top: 560px; }
+  /* An empty layer with no ground of its own (where toasts would appear) covers nothing. */
+  #clear { top: 300px; left: 900px; }
+  .toasts { position: fixed; right: 0; top: 240px; width: 390px; height: 200px; margin: 0; padding: 24px; box-sizing: border-box; list-style: none; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; height: 80px; display: flex; align-items: center; justify-content: flex-end; padding: 0 24px; background: #fff; border-top: 1px solid #8a8a8a; }
+</style>
+</head>
+<body>
+<h1>Reach</h1>
+<p>A bar that stays put must not hide the control the keyboard is on.</p>
+<a class="at" id="partly" href="#partly">Half in view</a>
+<a class="at" id="covered" href="#covered">Under the bar</a>
+<a class="at" id="clear" href="#clear">Under nothing painted</a>
+<ol class="toasts" aria-label="Notifications"></ol>
+<div class="bar"><button id="inbar">In the bar</button></div>
+</body>
+</html>

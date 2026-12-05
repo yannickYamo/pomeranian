@@ -1,0 +1,14 @@
+{
+  "name": "pomeranian",
+  "description": "Pomeranian, the design skill and harness for coding agents.",
+  "owner": {
+    "name": "yannickYamo"
+  },
+  "plugins": [
+    {
+      "name": "pomeranian",
+      "source": "./",
+      "description": "Design skill and harness for coding agents: starts from the customer, picks the right design tool for each part, and measures every state of the built page in a browser."
+    }
+  ]
+}

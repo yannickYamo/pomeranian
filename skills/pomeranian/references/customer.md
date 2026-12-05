@@ -171,6 +171,32 @@ For anything automated or model-driven; `ai-ux.md` has the surfaces.
   believed the product could do, and whether they would come back.
 - **The other checks a person runs**: `screens.md` section 18.
 - **Between variants**: the measure that decides is chosen before looking.
+- **A guardrail beside each measure**: one figure that must not get worse (refunds,
+  cancellations, support contacts, the time the job takes). A variant that wins the
+  measure and loses the guardrail has not won.
 - **After launch** (in the hand-over): the action from question 4, the event to record
   to see it, and a fifteen-minute test with three real customers: the task to give
   them, and the result that would change the design.
+
+## 11. Money and consent, said straight
+Where a product could gain by confusing the person is where trust is won or lost.
+- **A choice.** No is as easy as yes: both quiet or both alike, never a loud yes beside
+  a faint no, the same number of presses, in
+  plain words that never shame ("No thanks", never "No, I like paying more"). A no is
+  remembered, not asked again on the next screen.
+- **Consent.** Nothing is ticked for the person. Each purpose is asked by itself, when
+  it is needed, and is withdrawn where it was given, as easily.
+- **The price.** The whole price is shown before the first step, fees and tax rule
+  included, and it does not grow at the checkout. Nothing paid is put in a basket for
+  them.
+- **A trial or a renewal.** The date and the amount of the next charge are said before
+  the card is asked for, and again before the charge.
+- **A paid limit.** Reaching it says what is kept, what stops and what each way on
+  costs. Their work is never held back to sell the upgrade.
+- **A failed payment.** Said in place, with its fix (the card, the date, a retry) and
+  what stays on meanwhile.
+- **Leaving.** Cancelling takes the route joining took, in no more steps. One offer to
+  stay, once; then the end date and what happens to their data.
+- **Urgency and proof.** A countdown, a stock count or "3 people are looking" appears
+  only when it is true.
+- A change to any of these is judged with its guardrail (section 10).

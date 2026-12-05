@@ -6,6 +6,7 @@
 //                          [--ready "<css selector>"] [--timeout 30] [--shots <dir>] [--dark] [--page]
 //                          [--sample <hosts|none>]
 //                          [--inventory <file.json>] [--compare <before.json>] [--har <file.har>]
+//                          [--summary <file.md>] [--axe]
 //
 // FAIL  a measurable law is broken (exit code 1).
 // WARN  a craft rule looks broken; a person or a reviewer decides.
@@ -38,6 +39,11 @@
 //          here (a licence, the docs), since an invented address sends the person nowhere.
 // --har    replay a recorded answer (Playwright's routeFromHAR) so a slow scenario is
 //          waited on once, when it was recorded, not on every run.
+// --summary  the totals and each failing check, appended to a file as Markdown: in a build,
+//          the file its own page reads (on GitHub, "$GITHUB_STEP_SUMMARY").
+// --axe    also run axe-core at every state, if the project measure.mjs is run from has
+//          it installed: serious and critical findings fail, the others warn. It is never
+//          installed here; without it the report says axe was not run.
 //
 // Order within a width: the page as loaded, the keyboard pass, --press, then the steps.
 // Only what is on screen is compared for collisions, so a steps file scrolls to what
@@ -52,12 +58,13 @@
 // browser.mjs (one width), state.mjs (one state), steps.mjs (the walk), inventory.mjs,
 // report.mjs, and probes/ (the laws, one module per family, run inside the page).
 
-import { accessSync, constants, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { accessSync, appendFileSync, constants, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { launch, loadPlaywright, measureWidth } from "./measure/browser.mjs";
 import { compareInventories } from "./measure/inventory.mjs";
-import { firstLine, print, tally } from "./measure/report.mjs";
+import { firstLine, print, push, summary, tally } from "./measure/report.mjs";
 import { keepStepsCumulative } from "./measure/steps.mjs";
 
 const VALUE_FLAGS = new Set([
@@ -74,13 +81,14 @@ const VALUE_FLAGS = new Set([
   "compare",
   "har",
   "sample",
+  "summary",
 ]);
-const SWITCHES = new Set(["decision", "json", "dark", "help", "page"]);
+const SWITCHES = new Set(["decision", "json", "dark", "help", "page", "axe"]);
 const DEFAULT_TIMEOUT_S = 30;
 const MAX_TIMEOUT_S = 3600;
 const USAGE =
   'usage: node measure.mjs <url> [--widths 1280,390] [--steps <file.mjs>] [--scale 13,15,20] [--decision] [--press "<selector>"] [--dark] [--page] [--sample <hosts|none>] [--wait <ms>] [--max <n>] [--json]\n' +
-  '                        [--ready "<selector>"] [--timeout <s>] [--shots <dir>] [--inventory <file.json>] [--compare <before.json>] [--har <file.har>]\n' +
+  '                        [--ready "<selector>"] [--timeout <s>] [--shots <dir>] [--inventory <file.json>] [--compare <before.json>] [--har <file.har>] [--summary <file.md>] [--axe]\n' +
   "See optional/verify.md for what it checks and how to write a steps file.";
 
 // The flags as written: `--name value`, `--name=value` or a switch; the first bare word is the url.
@@ -150,6 +158,8 @@ function parseArgs(argv) {
     compare: flags.compare ?? null,
     har: flags.har ?? null,
     sample: flags.sample ? hosts(flags.sample) : null,
+    summary: flags.summary ?? null,
+    axe: Boolean(flags.axe),
   };
 }
 
@@ -167,8 +177,19 @@ function checkRecording(file) {
   if (!Array.isArray(entries)) throw new Error(`--har: ${file} is not a HAR recording (no log.entries)`);
 }
 
+// axe-core as the project has it, or null: the project chose its version, and nothing is
+// installed to get one.
+function projectAxe() {
+  try {
+    return readFileSync(createRequire(path.join(process.cwd(), "package.json")).resolve("axe-core/axe.min.js"), "utf8");
+  } catch {
+    return null;
+  }
+}
+
 // Everything that can be wrong with the command is found before the browser starts.
 async function prepare(options) {
+  options.axeSource = options.axe ? projectAxe() : null;
   let steps = null;
   if (options.steps) {
     steps = (await import(pathToFileURL(path.resolve(options.steps)).href)).default;
@@ -177,6 +198,13 @@ async function prepare(options) {
   const before = options.compare ? JSON.parse(readFileSync(options.compare, "utf8")) : null;
   if (options.compare && (!before || typeof before !== "object")) throw new Error(`${options.compare} is not an inventory`);
   if (options.har) checkRecording(options.har);
+  if (options.summary) {
+    try {
+      appendFileSync(options.summary, "");
+    } catch (error) {
+      throw new Error(`--summary: ${options.summary} cannot be written to (${error.code || error.message})`, { cause: error });
+    }
+  }
   if (options.shots) {
     try {
       mkdirSync(options.shots, { recursive: true });
@@ -192,6 +220,7 @@ async function prepare(options) {
 // not ready would be an empty baseline that every later compare passes against, so it is
 // not written, and an earlier one is kept.
 function writeFiles(options, run) {
+  if (options.summary) appendFileSync(options.summary, summary(run.report));
   if (options.shots) writeFileSync(path.join(options.shots, "shots.json"), JSON.stringify({ url: options.url, shots: run.shots }, null, 2));
   if (options.inventory && !run.unready)
     writeFileSync(options.inventory, JSON.stringify({ url: options.url, widths: run.inventory }, null, 2));
@@ -222,9 +251,12 @@ async function main() {
   } finally {
     await browser.close();
   }
+  if (options.axe && !options.axeSource)
+    push(report.widths[0].states["as loaded"].warn, "axe was asked for and not run", "axe-core is not installed in this project");
   if (before) compareInventories(report, before, run.inventory);
   if (steps && !run.unready) keepStepsCumulative(report, path.resolve(options.steps), run.walked);
   tally(report);
+  run.report = report;
   writeFiles(options, run);
   if (options.json) console.log(JSON.stringify(report, null, 2));
   else print(report, options.maxShown);

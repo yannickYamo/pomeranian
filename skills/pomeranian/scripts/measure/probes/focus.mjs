@@ -1,4 +1,5 @@
-// Laws of focus and modals: visible keyboard focus, focus kept inside an open modal (by
+// Laws of focus and modals: visible keyboard focus, focus never under a bar that stays
+// put, focus kept inside an open modal (by
 // its attributes or by the scrim it is drawn over), focus not lost when a press removes
 // its control, focus on the first invalid field after a submit, and fields that refuse a
 // paste. Functions taking `h` run inside the page; the others drive it from Node.
@@ -52,20 +53,69 @@ function focusLooks(h) {
   return { looks: stops.map(lookAround), index, name: index === -1 ? null : h.name(document.activeElement, 30, true) };
 }
 
-/** Tabs through every stop and names those whose look does not change with focus. */
-export async function invisibleFocus(page) {
+// The focused control wholly under a bar that stays put (position fixed or sticky): the
+// keyboard is on something the person cannot see. Read at the control's corners and
+// centre once the scroll that focus started has stopped (the control holds its place for
+// three frames; one still moving after 2 s is not judged). A bar is something painted: a
+// layer with no ground of its own, such as an empty toast area, covers nothing. A cover
+// over most of the window is a scrim, which the modal laws judge; a control in the bar
+// itself is in view.
+async function focusCovered(h) {
+  const el = document.activeElement;
+  if (!el || el === document.body) return null;
+  const until = performance.now() + 2000;
+  for (let was = NaN, same = 0; same < 3;) {
+    if (performance.now() > until) return null;
+    const { top } = el.getBoundingClientRect();
+    same = top === was ? same + 1 : 0;
+    was = top;
+    await new Promise(requestAnimationFrame);
+  }
+  const r = el.getBoundingClientRect();
+  if (r.width < 2 || r.height < 2 || r.top < 0 || r.left < 0 || r.bottom > innerHeight || r.right > innerWidth) return null;
+  const bar = (x, y) => {
+    const top = document.elementFromPoint(x, y);
+    if (!top || el.contains(top) || top.contains(el)) return null;
+    let painted = /^(img|svg|video|canvas)$/i.test(top.tagName);
+    for (let node = top; node && node !== document.body; node = node.parentElement) {
+      const cs = getComputedStyle(node);
+      const ground = cs.backgroundColor.match(/[\d.]+/g) ?? [];
+      painted ||= (ground.length > 3 ? Number(ground[3]) : ground.length ? 1 : 0) > 0 || cs.backgroundImage !== "none";
+      painted ||= Boolean(cs.backdropFilter && cs.backdropFilter !== "none");
+      if (cs.position !== "fixed" && cs.position !== "sticky") continue;
+      if (!painted) return null;
+      const box = node.getBoundingClientRect();
+      return node.contains(el) || box.width * box.height > 0.5 * innerWidth * innerHeight ? null : node;
+    }
+    return null;
+  };
+  const xs = [r.left + 1, (r.left + r.right) / 2, r.right - 1];
+  const ys = [r.top + 1, (r.top + r.bottom) / 2, r.bottom - 1];
+  const bars = xs.flatMap((x) => ys.map((y) => bar(x, y)));
+  return bars.every(Boolean) ? `${h.name(el, 30, true)} is under ${h.label(bars[0])}` : null;
+}
+
+/**
+ * Tabs through every stop.
+ * @returns {Promise<{missing: string[], covered: string[]}>} the stops whose look does not
+ *   change with focus, and those that take focus wholly under a bar that stays put
+ */
+export async function keyboardPass(page) {
   const before = await inPage(page, focusLooks);
   const missing = new Set();
+  const covered = new Set();
   for (let i = 0; i < before.looks.length; i++) {
     await page.keyboard.press("Tab");
     const now = await inPage(page, focusLooks);
     if (now.index !== -1 && now.looks[now.index] === before.looks[now.index]) missing.add(now.name);
+    const under = await inPage(page, focusCovered);
+    if (under) covered.add(under);
   }
   await page.evaluate(() => {
     document.activeElement?.blur?.();
     scrollTo(0, 0);
   });
-  return [...missing];
+  return { missing: [...missing], covered: [...covered] };
 }
 
 // An open modal owns the keyboard: focus left behind it types into what the person cannot

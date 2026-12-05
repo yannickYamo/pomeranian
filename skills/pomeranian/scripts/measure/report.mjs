@@ -1,5 +1,6 @@
 // The report: findings kept per state as { fail, warn, info } buckets, counted, and
-// printed as FAIL, WARN, INFO and PASS lines (or JSON with --json).
+// printed as FAIL, WARN, INFO and PASS lines (or JSON with --json), or written as a short
+// Markdown summary for a build's own page (--summary).
 
 /** Adds `item` under `key` in a bucket of findings. */
 export const push = (bucket, key, item) => {
@@ -49,4 +50,24 @@ export function print(report, maxShown) {
   console.log(
     `\n${report.fail} failing check(s), ${report.warn} warning(s). Not measured here: ${unseen}, the outcome vocabulary, taste. See optional/verify.md.`,
   );
+}
+
+/** The report as Markdown: the totals, then one row per failing check. */
+export function summary(report) {
+  const cell = (text) =>
+    String(text)
+      .replace(/[&<>`]/g, (c) => `&#${c.charCodeAt(0)};`)
+      .replace(/\|/g, "\\|")
+      .replace(/\s+/g, " ")
+      .slice(0, 160);
+  const rows = report.widths.flatMap(({ width, states }) =>
+    Object.entries(states).flatMap(([state, result]) =>
+      Object.entries(result.fail).map(
+        ([key, items]) => `| ${width} | ${cell(state)} | ${cell(key)} | ${items.length} | ${cell(items[0])} |`,
+      ),
+    ),
+  );
+  const head = `### Pomeranian measure\n\n${cell(report.url)}: **${report.fail} failing check(s), ${report.warn} warning(s)**\n`;
+  if (!rows.length) return `${head}\nNo measurable law is broken at ${report.widths.map(({ width }) => width).join(" and ")} px.\n`;
+  return `${head}\n| Width | State | Failing check | Count | First |\n| --- | --- | --- | --- | --- |\n${rows.join("\n")}\n`;
 }

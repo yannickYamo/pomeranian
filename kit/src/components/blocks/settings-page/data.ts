@@ -59,6 +59,28 @@ export const LONG_SAVED: SettingsForm = {
   email: "maximiliana.alexandra.konstantinopoulou-vandersteen@a-long-example-domain.example.com",
 };
 
+/** Why a save did not go through. A conflict carries the other person's value for each field at odds. */
+export type SaveProblem = { reason: "failed" | "signed-out" | "offline" } | { reason: "conflict"; theirs: Partial<SettingsForm> };
+export type SaveResult = { ok: true } | ({ ok: false } & SaveProblem);
+/** Stores the form. `base` is the copy the edits started from, so the store can tell an edit made meanwhile. */
+export type SaveSettings = (form: SettingsForm, base: SettingsForm) => Promise<SaveResult>;
+
+export const FIELD_LABELS: Record<keyof SettingsForm, string> = {
+  photo: "Photo",
+  name: "Full name",
+  role: "Role",
+  email: "Email",
+  timeZone: "Time zone",
+  assigned: "Assigned to you",
+  mentions: "Comments and mentions",
+  dailySummary: "Daily summary",
+  productNews: "Product news",
+  signInAlerts: "Sign-in alerts",
+  lockAfterIdle: "Lock after 10 minutes",
+  invoiceName: "Name on invoices",
+  invoiceEmail: "Send invoices to",
+};
+
 export type ToggleKey = "assigned" | "mentions" | "dailySummary" | "productNews" | "signInAlerts" | "lockAfterIdle";
 
 export interface ToggleRow {
@@ -86,6 +108,13 @@ export const TIME_ZONES = [
   { value: "America/New_York", label: "New York (EST)" },
   { value: "Asia/Singapore", label: "Singapore (SGT)" },
 ];
+
+/** A field's value in words, as its control shows it. */
+export function shownValue(key: keyof SettingsForm, value: SettingsForm[keyof SettingsForm]) {
+  if (typeof value === "boolean") return value ? "On" : "Off";
+  if (key === "timeZone") return TIME_ZONES.find((zone) => zone.value === value)?.label ?? value;
+  return value || "Empty";
+}
 
 /** How many fields differ from the saved copy. */
 export function countChanges(form: SettingsForm, saved: SettingsForm) {
