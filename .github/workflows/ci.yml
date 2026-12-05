@@ -48,6 +48,8 @@ jobs:
         working-directory: kit
       - run: npm run lint
         working-directory: kit
+      - run: npm test
+        working-directory: kit
       - run: npm run build
         working-directory: kit
       - name: Serve the build

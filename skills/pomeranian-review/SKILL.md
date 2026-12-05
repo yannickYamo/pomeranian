@@ -50,7 +50,8 @@ catch what the detectors do not.
    on touch (24 px with a pointer), consistent shadows and borders.
 7. **motion**, only when motion changed: `review-animations`, then `transitions-polish`.
 8. **verdict.** Someone who did not polish it, and beside it one walk of the top job as
-   the customer. Fix the top three findings, look once more, stop.
+   the customer. Where the agent can start another agent, that reader is `pomeranian-judge`,
+   and its word is the final one. Fix the top three findings, look once more, stop.
 
 Measure after each step, not each edit; a polish that breaks a state is undone. When the
 owner's word reverses an assertion in the steps file, change that assertion and say so;

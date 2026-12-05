@@ -5,10 +5,10 @@
 // A layout-shift total kept on the page, so a state reached by steps can be read too.
 // Installed as an init script.
 export function watchLayoutShift() {
-  window.__dmShift = 0;
+  window.__pomeranianShift = 0;
   try {
     new PerformanceObserver((list) => {
-      for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.__dmShift += entry.value;
+      for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.__pomeranianShift += entry.value;
     }).observe({ type: "layout-shift", buffered: true });
   } catch {
     // layout-shift entries are not supported in this browser
@@ -17,8 +17,8 @@ export function watchLayoutShift() {
 
 // The shift since the last reading, which starts the count again.
 export function takeShift() {
-  const total = window.__dmShift || 0;
-  window.__dmShift = 0;
+  const total = window.__pomeranianShift || 0;
+  window.__pomeranianShift = 0;
   return total;
 }
 
@@ -45,7 +45,7 @@ export function pressToChange(selector) {
 // bar with no value (a meter with a value is not loading), a short "Loading…" line. A
 // class name (skeleton, spinner) is only a likely sign: plenty of pages keep such a class
 // on something finished.
-export function busyProbe(h) {
+export function busyProbe(h, patterns) {
   const shown = (el) => h.shown(el) && h.sized(el.getBoundingClientRect());
   const sure = new Set();
   const likely = new Set();
@@ -53,11 +53,14 @@ export function busyProbe(h) {
     for (const el of document.querySelectorAll(signs)) if (shown(el)) sure.add(h.name(el));
   }
   // A short line that is only a loading message, with its ellipsis: "Updating…", "Loading data...".
-  const message = /^(loading|updating|fetching|refreshing|syncing|connecting)\b[^.]{0,30}(…|\.\.\.)$/i;
+  // The patterns are built from the project's words (measure/limits.mjs, `loadingPatterns`).
+  const message = new RegExp(patterns.message, "iu");
+  const line = new RegExp(patterns.line, "u");
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     const text = node.textContent.replace(/\s+/g, " ").trim();
-    if (text.length <= 48 && message.test(text) && node.parentElement && shown(node.parentElement)) sure.add(h.name(node.parentElement));
+    if (text.length <= 48 && (message.test(text) || line.test(text)) && node.parentElement && shown(node.parentElement))
+      sure.add(h.name(node.parentElement));
   }
   const loadingClass = /(^|[-_])(skeleton|spinner|loader|loading)($|[-_])/i;
   for (const el of document.querySelectorAll("[class]")) {

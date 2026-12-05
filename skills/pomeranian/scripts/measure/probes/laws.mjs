@@ -56,7 +56,7 @@ return out;
 /**
  * Measures the laws on the page as it is now.
  * @param {import("playwright-core").Page} page
- * @param {{decision: boolean, phone: boolean, scale: number[]|null, publicPage: boolean}} opts
+ * @param {{decision: boolean, phone: boolean, scale: number[]|null, publicPage: boolean, limits: object}} opts
  * @returns {Promise<{fail: object, warn: object, info: object}>}
  */
 export function measureLaws(page, opts) {

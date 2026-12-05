@@ -1,0 +1,108 @@
+// The command line: which flags exist, what each takes, and the options they make.
+// Nothing here touches the browser or the disk, so it is tested on its own.
+
+import { LIMITS } from "./limits.mjs";
+
+const VALUE_FLAGS = new Set([
+  "widths",
+  "press",
+  "max",
+  "wait",
+  "steps",
+  "scale",
+  "ready",
+  "timeout",
+  "shots",
+  "inventory",
+  "compare",
+  "har",
+  "sample",
+  "summary",
+  "config",
+]);
+const SWITCHES = new Set(["decision", "json", "dark", "help", "page", "axe"]);
+const DEFAULT_TIMEOUT_S = 30;
+const MAX_TIMEOUT_S = 3600;
+export const USAGE =
+  'usage: node measure.mjs <url> [--widths 1280,390] [--steps <file.mjs>] [--scale 13,15,20] [--decision] [--press "<selector>"] [--dark] [--page] [--sample <hosts|none>] [--wait <ms>] [--max <n>] [--json]\n' +
+  '                        [--ready "<selector>"] [--timeout <s>] [--shots <dir>] [--inventory <file.json>] [--compare <before.json>] [--har <file.har>] [--summary <file.md>] [--axe] [--config <file.json>]\n' +
+  "See optional/verify.md for what it checks and how to write a steps file.";
+
+// The flags as written: `--name value`, `--name=value` or a switch; the first bare word is the url.
+/** A whole number flag, or its default; anything else stops the run with the flag named. */
+function count(value, fallback, name) {
+  if (value === undefined) return fallback;
+  const n = Number(value);
+  if (!Number.isInteger(n) || n < 0) throw new Error(`${name} takes a whole number, not "${value}"`);
+  return n;
+}
+
+export function readFlags(argv) {
+  const flags = {};
+  let url;
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i];
+    if (arg === "-h") {
+      flags.help = true;
+      continue;
+    }
+    if (!arg.startsWith("--")) {
+      // One address, and flags with two dashes: a stray word or `-steps` is never ignored.
+      if (arg.startsWith("-") || url !== undefined) throw new Error(`unexpected argument ${arg}`);
+      url = arg;
+      continue;
+    }
+    const [name, inline] = arg.slice(2).split(/=(.*)/s);
+    if (VALUE_FLAGS.has(name)) flags[name] = inline ?? argv[++i];
+    else if (SWITCHES.has(name)) flags[name] = true;
+    else throw new Error(`unknown flag --${name}`);
+    if (flags[name] === undefined) throw new Error(`--${name} needs a value`);
+  }
+  return { url, flags };
+}
+
+/**
+ * The command line as options, with every default filled in. A flag it does not know, a
+ * missing value or a number out of range throws, naming the flag.
+ * @param {string[]} argv the arguments after the script's name
+ */
+export function parseArgs(argv) {
+  const { url, flags } = readFlags(argv);
+  const numbers = (text) => String(text).split(",").map(Number);
+  for (const name of ["widths", "scale"]) {
+    if (flags[name] !== undefined && !numbers(flags[name]).every((n) => n > 0)) throw new Error(`--${name} needs numbers, as in 1280,390`);
+  }
+  const timeout = Number(flags.timeout ?? DEFAULT_TIMEOUT_S);
+  if (!(timeout >= 1 && timeout <= MAX_TIMEOUT_S))
+    throw new Error(`--timeout needs a number of seconds from 1 to ${MAX_TIMEOUT_S}, as in 120`);
+  const hosts = (text) =>
+    text
+      .split(",")
+      .map((h) => h.trim().toLowerCase())
+      .filter(Boolean);
+  return {
+    url,
+    widths: numbers(flags.widths ?? "1280,390"),
+    scale: flags.scale ? numbers(flags.scale) : null,
+    steps: flags.steps ?? null,
+    press: flags.press ?? null,
+    decision: Boolean(flags.decision),
+    dark: Boolean(flags.dark),
+    page: Boolean(flags.page),
+    help: Boolean(flags.help),
+    json: Boolean(flags.json),
+    maxShown: count(flags.max, 6, "--max"),
+    settle: count(flags.wait, 800, "--wait"),
+    ready: flags.ready ?? null,
+    timeoutMs: timeout * 1000,
+    shots: flags.shots ?? null,
+    inventory: flags.inventory ?? null,
+    compare: flags.compare ?? null,
+    har: flags.har ?? null,
+    sample: flags.sample ? hosts(flags.sample) : null,
+    summary: flags.summary ?? null,
+    axe: Boolean(flags.axe),
+    config: flags.config ?? null,
+    limits: LIMITS,
+  };
+}

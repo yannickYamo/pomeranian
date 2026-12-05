@@ -21,7 +21,11 @@ import { fileURLToPath } from "node:url";
 const here = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // A copy of the repository can be checked instead (the selftest plants faults in one).
 const repo = process.argv[2] ? path.resolve(process.argv[2]) : path.resolve(here, "../..");
-const skill = path.join(repo, "skills", "pomeranian");
+// The skill folder installed on its own (copied into an agent's skills folder) has no
+// repository around it: then only this skill is read, never the folders beside it.
+const whole = Boolean(process.argv[2]) || existsSync(path.join(repo, ".claude-plugin", "plugin.json"));
+const skill = whole ? path.join(repo, "skills", "pomeranian") : here;
+const skillDirs = whole ? readdirSync(path.join(repo, "skills")).map((name) => path.join(repo, "skills", name)) : [here];
 const findings = [];
 
 const markdown = (dir) =>
@@ -30,17 +34,14 @@ const markdown = (dir) =>
         .filter((name) => name.endsWith(".md"))
         .map((name) => path.join(dir, name))
     : [];
-const skills = readdirSync(path.join(repo, "skills"))
-  .map((name) => path.join(repo, "skills", name, "SKILL.md"))
-  .filter((file) => existsSync(file));
+const skills = skillDirs.map((dir) => path.join(dir, "SKILL.md")).filter((file) => existsSync(file));
 const references = markdown(path.join(skill, "references"));
 // Every skill's own references: read for links, citations and people, like the main ones.
-const otherReferences = readdirSync(path.join(repo, "skills"))
-  .filter((name) => name !== "pomeranian")
-  .flatMap((name) => markdown(path.join(repo, "skills", name, "references")));
+const otherReferences = skillDirs.filter((dir) => dir !== skill).flatMap((dir) => markdown(path.join(dir, "references")));
+const agents = whole ? markdown(path.join(repo, "agents")) : [];
 const guidance = [...skills, ...references, path.join(skill, "assets", "BRIEF.md")];
 const optional = markdown(path.join(skill, "optional"));
-const checked = [...guidance, ...otherReferences, ...optional, ...markdown(path.join(repo, "agents"))];
+const checked = [...guidance, ...otherReferences, ...optional, ...agents];
 // Other tools' own files, named in the guidance: these exact paths and names are theirs.
 const theirPaths = new Set([
   "references/tells.md",
@@ -146,7 +147,7 @@ for (const file of references) {
 // " #" (a comment from there on), or a first character YAML keeps for itself.
 const quoted = (value) => /^"(?:[^"\\]|\\.)*"$/.test(value) || /^'(?:[^']|'')*'$/.test(value);
 const unsafe = (value) => /: |:$| #/.test(value) || /^[[\]{}>|*&!%@`#,?'"]|^- /.test(value);
-for (const file of [...skills, ...markdown(path.join(repo, "agents"))]) {
+for (const file of [...skills, ...agents]) {
   const front = /^---\n([\s\S]*?)\n---\n/.exec(readFileSync(file, "utf8"))?.[1];
   if (front === undefined) {
     findings.push(`${rel(file)} has no frontmatter`);

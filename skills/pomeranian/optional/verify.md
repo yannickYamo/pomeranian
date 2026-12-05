@@ -102,7 +102,9 @@ meaning. Focus under a bar is read on the page as loaded, at a desktop width, ta
 control hidden by a top header on the way back is a person's to check. `--axe`
 adds axe-core's own findings when the project has it installed, and says so when it
 does not; running the measure on every pull request is in `optional/ci.md`.
-`bash scripts/selftest.sh` proves the script on planted faults; run it after
+`--config <file.json>` sets a project's own limits and adds its loading words in any
+language (`scripts/measure/limits.mjs` lists them); a limit taken from a standard can be
+made stricter, never looser. `npm test` proves the script on planted faults; run it after
 changing the script.
 
 ## The laws of verifying (they cost the most to learn)

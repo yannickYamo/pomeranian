@@ -1,7 +1,8 @@
 import { type RefObject, useEffect, useMemo, useRef, useState } from "react";
 
-import { compareCells, formatCell, pluralOf } from "../shared/format";
+import { formatCell, pluralOf } from "../shared/format";
 import type { DataColumn, DataRow, DataTableLabels, Noun, Sort } from "./data";
+import { matching, pageOf, sortRows } from "./rows.ts";
 
 interface DataTableOptions {
   rows: DataRow[];
@@ -17,14 +18,6 @@ interface DataTableOptions {
   onArchive?: (ids: string[]) => void;
   /** Where focus goes when the control it was on leaves. */
   region: RefObject<HTMLElement | null>;
-}
-
-/** The rows a filter keeps: any searchable cell, as shown, holds the words typed. */
-function matching(rows: DataRow[], columns: DataColumn[], query: string, locale?: string) {
-  const wanted = query.trim().toLocaleLowerCase(locale);
-  if (!wanted) return rows;
-  const searched = columns.filter((column) => !column.unsearchable);
-  return rows.filter((row) => searched.some((column) => formatCell(row[column.key], column, locale).toLocaleLowerCase(locale).includes(wanted)));
 }
 
 /** The sort, held here or by the consumer. */
@@ -91,13 +84,8 @@ export function useDataTable({ rows, columns, noun, labels, pageSize, locale, on
 
   const kept = useMemo(() => rows.filter((row) => !archived.hidden.has(row.id)), [rows, archived.hidden]);
   const filtered = useMemo(() => matching(kept, columns, query, locale), [kept, columns, query, locale]);
-  const sorted = useMemo(
-    () => (sort ? [...filtered].sort((a, b) => compareCells(a[sort.key], b[sort.key], locale, sort.descending)) : filtered),
-    [filtered, sort, locale],
-  );
-  const pages = Math.max(1, Math.ceil(sorted.length / pageSize));
-  const current = Math.min(page, pages - 1);
-  const pageRows = sorted.slice(current * pageSize, (current + 1) * pageSize);
+  const sorted = useMemo(() => sortRows(filtered, sort, locale), [filtered, sort, locale]);
+  const { pages, current, pageRows } = pageOf(sorted, page, pageSize);
   const selected = new Set(pageRows.filter((row) => ticked.has(row.id)).map((row) => row.id));
   const rangeOf = (index: number) => labels.range(whole(index * pageSize + 1), whole(Math.min(sorted.length, (index + 1) * pageSize)), whole(sorted.length));
 

@@ -16,7 +16,6 @@ import { firstLine, push } from "./report.mjs";
 import { recordState } from "./state.mjs";
 import { walkSteps } from "./steps.mjs";
 
-const DOHERTY_MS = 400;
 const SKILL_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 
 export function loadPlaywright() {
@@ -110,12 +109,12 @@ async function waitUntilReady(page, options, loaded) {
   return true;
 }
 
-async function timePress(page, selector, loaded) {
+async function timePress(page, selector, loaded, limit) {
   const ms = await page.evaluate(pressToChange, selector);
   const key = `press "${selector}" to first change`;
   if (ms === -1) push(loaded.fail, key, "selector not found");
   else if (!Number.isFinite(ms)) push(loaded.fail, key, "nothing changed within 3 s");
-  else if (ms > DOHERTY_MS) push(loaded.fail, key, `${Math.round(ms)} ms (Doherty: ${DOHERTY_MS} ms)`);
+  else if (ms > limit) push(loaded.fail, key, `${Math.round(ms)} ms (Doherty: ${limit} ms)`);
   else push(loaded.info, key, `${Math.round(ms)} ms`);
 }
 
@@ -130,7 +129,7 @@ async function measureReady(page, options, steps, walk) {
     if (missing.length) loaded.fail["keyboard focus is not visible"] = missing;
     if (covered.length) loaded.fail["keyboard focus lands under a bar that stays put (scroll-padding, or room for the bar)"] = covered;
   }
-  if (options.press) await timePress(page, options.press, loaded);
+  if (options.press) await timePress(page, options.press, loaded, options.limits.pressMs);
   loaded.untried = await inPage(page, untriedControls);
   const latest = steps ? await walkSteps(steps, { page, options, ...walk }) : "as loaded";
   const blocked = await page.evaluate(pasteBlocked);

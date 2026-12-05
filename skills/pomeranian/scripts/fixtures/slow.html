@@ -27,7 +27,7 @@
      another unit moved into its own flex item, a chart label was merged with its time,
      and the update time moved on a minute.
      ?likely keeps a skeleton class on finished content; ?live adds a progress bar with
-     no value that never clears. -->
+     no value that never clears; ?stuck=<words> leaves that line on the finished page. -->
 <main id="app" aria-busy="true"><p>Updating…</p></main>
 <script>
   const query = new URLSearchParams(location.search);
@@ -54,11 +54,13 @@
       average +
       `<label for="use">Link in use</label> <progress id="use" value="62" max="100">62%</progress>` +
       `<div role="progressbar" aria-label="Capacity" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">40%</div>` +
+      (query.has("stuck") ? `<p id="stuck"></p>` : "") +
       (query.has("likely") ? `<div class="card-skeleton">Ready</div>` : "") +
       (query.has("live") ? `<div class="live" role="progressbar" aria-label="Live feed">Live</div>` : "") +
       `<p>${label}</p>` +
       `<table><thead><tr><th>Group</th><th>Load</th><th>Status</th></tr></thead>` +
       `<tbody>${(after ? [...rows].reverse() : rows).map(row).join("")}</tbody></table>`;
+    if (query.has("stuck")) document.getElementById("stuck").textContent = query.get("stuck");
     new MutationObserver(() => {
       if (document.getElementById("banner")) return;
       const banner = document.createElement("p");

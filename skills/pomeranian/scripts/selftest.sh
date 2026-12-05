@@ -62,6 +62,14 @@ lane_loading() {
   run slow-never "$base/slow.html?delay=60000" --widths 1280 --timeout 2 --shots "$work/midload"
   run slow-live "$base/slow.html?live" --widths 1280 --ready "#ready" --timeout 5 --steps "$here/fixtures/twice.walk.mjs"
   run slow-likely "$base/slow.html?likely" --widths 1280 --ready "#ready"
+  # A loading line in another language; a project's own word, without and with its --config.
+  printf '{"limits":{"pressMs":250},"loadingWords":["Even geduld"]}' >"$work/limits.json"
+  printf '{"limits":{"pressMs":900}}' >"$work/looser.json"
+  run stuck-french "$base/slow.html?stuck=Chargement%E2%80%A6" --widths 1280 --ready "#ready" --timeout 3
+  run stuck-own "$base/slow.html?stuck=Even%20geduld%E2%80%A6" --widths 1280 --ready "#ready" --timeout 3
+  run stuck-config "$base/slow.html?stuck=Even%20geduld%E2%80%A6" --widths 1280 --ready "#ready" --timeout 3 --config "$work/limits.json"
+  run config-looser "$base/slow.html" --widths 1280 --config "$work/looser.json"
+  run config-absent "$base/slow.html" --widths 1280 --config "$work/no-such.json"
   run slow-unready "$base/slow.html" --widths 1280 --ready "#never" --timeout 2 --inventory "$work/unready.json"
 }
 
@@ -255,6 +263,17 @@ expect "slow.html?live" "WARN a loading sign that never cleared at an earlier st
 use slow-likely
 expect "slow.html?likely" "WARN looks like loading by its class name"
 expect "slow.html?likely" "0 failing check(s)"
+use stuck-french
+expect "slow.html stuck in French" "FAIL still loading after"
+use stuck-own
+expect "slow.html a project's word, no --config" "0 failing check(s)"
+use stuck-config
+expect "slow.html a project's word, --config" "FAIL still loading after"
+use config-looser
+[ "$code" -eq 2 ] || { echo "--config: a standard's limit made looser was accepted"; status=1; }
+expect "--config looser" "pressMs can be made stricter than 400, not looser"
+use config-absent
+[ "$code" -eq 2 ] || { echo "--config: a file that is not there was accepted"; status=1; }
 use slow-unready
 [ "$code" -eq 1 ] || { echo "slow.html: a page that was never ready did not exit 1"; status=1; }
 expect "slow.html --ready absent" "FAIL the page was not ready, so nothing at this width was measured"
@@ -473,6 +492,8 @@ expect "steps history, corrupt" "WARN the steps history could not be read, so it
 # The repository's shape: a clean tree passes; each planted fault is named.
 out="$log"
 node "$here/structure.mjs" >"$out" 2>&1 || { echo "structure: the repository has findings:"; grep "^FAIL" "$out"; status=1; }
+# The planted copy needs the whole repository (the agents and the review skill beside this one).
+if [ -f "$here/../../../.claude-plugin/plugin.json" ]; then
 copy="$work/repo"; mkdir -p "$copy/skills"
 cp -r "$here/../../../agents" "$copy/"; cp -r "$here/../../pomeranian-review" "$copy/skills/"
 mkdir -p "$copy/skills/pomeranian/scripts"; (cd "$here/.." && cp -r SKILL.md references assets optional "$copy/skills/pomeranian/")
@@ -506,6 +527,9 @@ expect structure "cites a section of tool.md"
 expect structure "full-pass.md names references/absent.md, which does not exist"
 expect structure "full-pass.md cites a person, [John Roe]"
 expect structure "names references/elsewhere.md, which does not exist"
+else
+  echo "selftest: this skill is installed on its own, so the repository-wide structure faults were not planted"
+fi
 
 # The review card: refused shapes, then a card that is not done until every step ran.
 trace() { node "$here/trace.mjs" "$@" >"$out" 2>&1; }
@@ -618,5 +642,5 @@ else
   echo "good.html failed:"; grep "^FAIL" "$out"; status=1
 fi
 
-[ "$status" -eq 0 ] && echo "selftest: bad.html, rules.html and form.html trip $count named lines, the scale, empty-page, stepped-state, walk-budget, dark, look, edge, ready, loading, picture, inventory, recording, steps-history, flags, media, reach, summary, axe, trace and selection checks fire, good.html raises nothing"
+[ "$status" -eq 0 ] && echo "selftest: bad.html, rules.html and form.html trip $count named lines, the scale, empty-page, stepped-state, walk-budget, dark, look, edge, ready, loading, picture, inventory, recording, steps-history, flags, config, media, reach, summary, axe, trace and selection checks fire, good.html raises nothing"
 exit "$status"
