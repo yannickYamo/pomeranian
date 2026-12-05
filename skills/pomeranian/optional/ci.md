@@ -14,7 +14,7 @@ Nothing here is needed to use the skill, and none of it is set up without the ow
 
 ## On GitHub
 A sketch to adapt: the build command, the port and the steps file are the project's own,
-`ref` is replaced with a real tag or commit, and the last step is repeated per screen
+`ref` names the release to measure with, and the last step is repeated per screen
 and with `--dark`.
 
 ```yaml
@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: yannickYamo/pomeranian
-          ref: <a release tag or a commit>
+          ref: v2.3.0
           path: .pomeranian-skill
       - uses: actions/setup-node@v4
         with:
