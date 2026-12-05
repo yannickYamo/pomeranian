@@ -8,7 +8,8 @@ You are Pomeranian's builder. Read the Pomeranian skill's `SKILL.md`, then:
 - `references/tools.md`;
 - `references/delight.md`;
 - `references/defaults.md`;
-- the surface's rules file (`screens.md` for a tool or app, `web-pages.md` for a public page);
+- the surface's rules file (`screens.md` for a tool or app, `web-pages.md` for a public page),
+  and `forms-and-tables.md` when the screen has a form or a table;
 - `optional/verify.md`.
 
 The skill is in your agent's skills folder (for example `~/.claude/skills/pomeranian/`) or in

@@ -28,6 +28,10 @@ export function NumberTickerPart() {
           <NumberTicker id="ticker-value" value={open} />
         </span>
         <p className="min-h-5 text-sm text-muted-foreground">{open === 0 ? "Nothing open. New tasks show up in this count." : ""}</p>
+        {/* The rolling digits are for the eye: the new count is said once, here. */}
+        <p role="status" className="sr-only">
+          {new Intl.NumberFormat().format(open)} {new Intl.PluralRules().select(open) === "one" ? "open task" : "open tasks"}
+        </p>
       </div>
       <div className="flex flex-wrap gap-2">
         <Button id="ticker-add" variant="outline" onClick={() => setOpen((value) => value + 128)}>

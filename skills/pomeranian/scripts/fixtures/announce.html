@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Announce fixture</title>
+<style>
+  /* Presses that each change what is on screen. Some tell a screen reader (focus moves to
+     the new heading, the button says it is expanded, a status that was already there
+     changes, an alert is shown) or change nothing worth saying (a label beside a sentence,
+     a chip removed, a clock ticking). The others change the screen in silence. */
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 32px; color: #111; background: #fff; }
+  button { font: inherit; min-height: 44px; padding: 0 20px; margin: 0 8px 8px 0; border-radius: 8px; border: 1px solid #1d4ed8; background: #1d4ed8; color: #fff; }
+  input { font: inherit; min-height: 44px; padding: 0 12px; border: 1px solid #555; border-radius: 8px; }
+  button:focus-visible, h2:focus-visible, input:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<h1>Ways to show a result</h1>
+<p>The clock reads <span id="clock">10</span> seconds on this page.</p>
+<button id="moves">Open the report</button>
+<button id="expands" aria-expanded="false" aria-controls="panel">Show the details</button>
+<button id="says">Save the draft</button>
+<button id="warns">Check the total</button>
+<p>Invite link: example.com/join <button id="copy">Copy</button></p>
+<p id="chips">Filters: Red Blue Green <button id="remove">Clear red</button></p>
+<button id="like">Like</button>
+<button id="silent">Work it out</button>
+<button id="late">Fetch the forecast</button>
+<button id="clears">Send the answer</button>
+<button id="toast">Archive the note</button>
+<button id="then">Add a member</button>
+<form id="search" onsubmit="return false"><label for="q">Find</label> <input id="q" name="q"> <button id="go">Search</button></form>
+<label for="other">Another field</label> <input id="other">
+<h2 id="report" tabindex="-1" hidden>The report for this month is ready</h2>
+<p id="panel" hidden>Details: twelve entries, three of them new.</p>
+<p id="status" role="status"></p>
+<p id="alert" role="alert" hidden>The total does not match the entries.</p>
+<p id="out"></p>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const out = (words) => ($("out").textContent = words);
+  setInterval(() => ($("clock").textContent = String(Number($("clock").textContent) + 1)), 200);
+  $("moves").onclick = () => { $("report").hidden = false; $("report").focus(); };
+  $("expands").onclick = () => { $("panel").hidden = false; $("expands").setAttribute("aria-expanded", "true"); };
+  $("says").onclick = () => ($("status").textContent = "Your draft is saved on this device.");
+  $("warns").onclick = () => ($("alert").hidden = false);
+  $("copy").onclick = () => ($("copy").textContent = "Copied");
+  $("remove").onclick = () => ($("chips").firstChild.data = "Filters: Blue Green ");
+  // A drawing added on a press has no text to read, and must not stop the page.
+  $("like").onclick = () => document.body.appendChild(document.createElementNS("http://www.w3.org/2000/svg", "svg")).setAttribute("width", "8");
+  $("silent").onclick = () => out("The answer is forty-two, worked out just now.");
+  $("late").onclick = () => setTimeout(() => out("Rain is expected from noon until the evening."), 300);
+  $("clears").onclick = () => { $("status").textContent = ""; out("Your answer went to everyone in the group."); };
+  $("toast").onclick = () => {
+    const note = document.body.appendChild(document.createElement("p"));
+    note.textContent = "The note moved to the archive folder.";
+    setTimeout(() => note.remove(), 400);
+  };
+  $("then").onclick = () => out("A new member joined the workspace today.");
+  $("search").addEventListener("submit", () => out("Nine results were found for that search."));
+</script>
+</body>
+</html>

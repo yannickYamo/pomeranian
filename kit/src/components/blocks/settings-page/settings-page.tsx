@@ -5,11 +5,16 @@
 // backdrop blur, and its room is held so nothing below it moves; and the states the
 // source lacked: an invalid address refused at its field with focus there, a failed save
 // that keeps every change and offers a retry, saved said once where it happened, and long
-// content.
+// content. Ours: what a save does when it cannot save. Signed out, the edits stay and the
+// save resumes after signing in; offline, it goes again when the connection is back; on
+// someone else's edit to the same field, both values are shown and one is chosen.
 import { type KeyboardEvent, useId, useRef } from "react";
 
+import { cn } from "@/lib/utils";
+
 import { BlockFrame } from "../shared/block-frame";
-import { SAVED, SECTIONS, type SectionId, type SettingsForm } from "./data";
+import { ConflictNotice } from "./conflict-notice";
+import { SAVED, SECTIONS, type SaveResult, type SaveSettings, type SectionId, type SettingsForm } from "./data";
 import { SaveBar } from "./save-bar";
 import { SectionContent } from "./sections";
 import { SectionTabs } from "./section-tabs";
@@ -18,28 +23,42 @@ import { useSettingsForm } from "./use-settings-form";
 export interface SettingsPageProps {
   /** The values as last saved. */
   initial?: SettingsForm;
-  /** Set to make the next save fail, as a lost connection would. The retry after it succeeds. */
-  failNextSave?: boolean;
+  /**
+   * Stores the form and says how it went: saved, failed, signed out, offline, or at odds
+   * with someone else's edit (with their values). Left out, every save succeeds after a moment.
+   */
+  save?: SaveSettings;
+  /** Signs the person in again after a save found the session gone; the save then resumes. */
+  signIn?: () => Promise<void>;
+  /** Keeps unsaved edits in this tab's storage under this name, so a reload does not lose them. Left out, nothing is stored. */
+  draftKey?: string;
   className?: string;
 }
+
+const later = <T,>(value: T, ms: number) => new Promise<T>((resolve) => window.setTimeout(() => resolve(value), ms));
+const saveAfterAMoment: SaveSettings = () => later<SaveResult>({ ok: true }, 900);
+const signInAfterAMoment = () => later(undefined, 600);
 
 /**
  * Account settings in four sections. Editing any field brings up a save bar that counts the
  * pending changes; Save, or Control or Command with S inside the block, stores them.
- * Discard puts every field back.
+ * Discard puts every field back. A save that cannot go through keeps every change on
+ * screen and offers the way on.
  */
-export function SettingsPage({ initial = SAVED, failNextSave = false, className }: SettingsPageProps) {
+export function SettingsPage({ initial = SAVED, save: send = saveAfterAMoment, signIn = signInAfterAMoment, draftKey, className }: SettingsPageProps) {
   // Save and Discard go away once used; focus moves to what replaced them, never to the page.
   const bar = useRef<HTMLDivElement>(null);
   const barMessage = useRef<HTMLParagraphElement>(null);
   const panel = useRef<HTMLDivElement>(null);
+  const notice = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const baseId = useId();
   const fieldId = (key: string) => `${baseId}-${key}`;
   const tabId = (id: SectionId) => `${baseId}-tab-${id}`;
   const panelId = `${baseId}-panel`;
-  const settings = useSettingsForm({ initial, failNextSave, fieldId, bar, barMessage, panel });
-  const { active, save } = settings;
+  const settings = useSettingsForm({ initial, send, signIn, draftKey, fieldId, bar, barMessage, panel, notice });
+  const { active, save, problem } = settings;
+  const conflict = problem?.reason === "conflict" ? problem.theirs : null;
   const section = SECTIONS.find((item) => item.id === active) ?? SECTIONS[0]!;
 
   const onKeyDown = (event: KeyboardEvent) => {
@@ -63,22 +82,29 @@ export function SettingsPage({ initial = SAVED, failNextSave = false, className 
 
         <div className="flex min-w-0 flex-col">
           {/* A tab's content appears: it is opened too often to be waited on. */}
-          <div ref={panel} id={panelId} role="tabpanel" aria-labelledby={tabId(active)} tabIndex={-1} className="flex flex-col gap-6 p-4 outline-none @2xl:p-6">
-            <div>
-              <h4 className="text-lg font-medium">{section.title}</h4>
-              <p className="text-sm text-muted-foreground">{section.helper}</p>
+          <div ref={panel} id={panelId} role="tabpanel" aria-labelledby={tabId(active)} tabIndex={-1} className="p-4 outline-none @2xl:p-6">
+            {/* A conflict takes the fields' place until it is settled: they keep their room, so nothing below moves. */}
+            <div className="grid *:col-start-1 *:row-start-1">
+              <div inert={conflict !== null} className={cn("flex flex-col gap-6", conflict && "invisible")}>
+                <div>
+                  <h4 className="text-lg font-medium">{section.title}</h4>
+                  <p className="text-sm text-muted-foreground">{section.helper}</p>
+                </div>
+                <SectionContent active={active} form={settings.form} errors={settings.errors} update={settings.update} fieldId={fieldId} />
+              </div>
+              {conflict ? <ConflictNotice noticeRef={notice} theirs={conflict} form={settings.form} onResolve={settings.resolve} /> : null}
             </div>
-            <SectionContent active={active} form={settings.form} errors={settings.errors} update={settings.update} fieldId={fieldId} />
           </div>
 
           <SaveBar
             barRef={bar}
             messageRef={barMessage}
             changes={settings.changes}
-            saving={settings.saving}
-            failed={settings.failed}
+            busy={settings.busy}
+            problem={problem}
             justSaved={settings.justSaved}
             onSave={save}
+            onSignIn={settings.signInAgain}
             onDiscard={settings.discard}
           />
           <p role="status" className="sr-only">

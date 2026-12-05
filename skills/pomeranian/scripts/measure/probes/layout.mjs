@@ -1,4 +1,4 @@
-// Laws of the document and its layout: lang, title and viewport, the colour scheme, a
+// Laws of the document and its layout: lang, title and viewport, zoom, the colour scheme, a
 // page that scrolls sideways, text or a control past an edge, content above the top,
 // and a link target landing under a sticky header. Each runs inside the page with the
 // law context `c` (see laws.mjs) and refers to nothing outside itself.
@@ -6,7 +6,12 @@
 export function documentLaws({ add, p }) {
   if (!document.documentElement.lang) add("fail", "page has no lang", "html");
   if (!document.title.trim()) add("fail", "page has no title", "head");
-  if (!document.querySelector("meta[name=viewport]")) add("fail", "no viewport meta", "head");
+  const viewport = document.querySelector("meta[name=viewport]")?.content;
+  if (viewport === undefined) add("fail", "no viewport meta", "head");
+  // A person who needs larger text pinches to zoom: the page never takes that away.
+  const most = Number(/maximum-scale\s*=\s*([\d.]+)/i.exec(viewport ?? "")?.[1] ?? 2);
+  if (/user-scalable\s*=\s*(no|0|false)\b/i.test(viewport ?? "") || most < 2)
+    add("fail", "the viewport meta blocks zoom (user-scalable=no, or maximum-scale under 2)", viewport);
   // A missing theme-color only leaves the browser's bar in its own colour: a warning. A dark
   // page that never says so gets light form controls, scrollbars and autofill: a failure.
   if (!document.querySelector("meta[name=theme-color]")) add("warn", "no theme-color meta", "head");

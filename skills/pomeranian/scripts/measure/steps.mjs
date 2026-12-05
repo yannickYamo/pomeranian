@@ -9,6 +9,9 @@ import { inPage } from "./probes/helpers.mjs";
 import { firstLine, push } from "./report.mjs";
 import { recordState, settle } from "./state.mjs";
 
+const SILENT =
+  "a press changed the screen and nothing was announced: change a live region that is already on the page (role=status, role=alert), or move focus to the new content";
+
 // The walk to a state against its budget: presses and seconds from the start of the steps.
 function judgeWalk(result, presses, seconds, { presses: pressBudget, seconds: secondsBudget }) {
   const walk = `${presses} press${presses === 1 ? "" : "es"}, ${seconds.toFixed(1)} s`;
@@ -30,12 +33,13 @@ export async function walkSteps(steps, { page, options, run, width, phone, state
   let measuring = 0;
   let latest = "as loaded";
   const before = pressed.count;
-  await page.evaluate(() => window.__pomeranianFocusLost?.());
+  await page.evaluate(() => (window.__pomeranianFocusLost?.(), window.__pomeranianSilent?.()));
   const check = async (name, { presses: pressBudget, seconds: secondsBudget, loading = false } = {}) => {
     walked.checks.add(String(name));
     // The customer waits for loading too, so the wait counts in the walk's seconds.
     const settled = loading ? null : await settle(page, options, (run.lingering[width] ||= new Set()));
     const lost = (await page.evaluate(() => window.__pomeranianFocusLost?.())) ?? [];
+    const silent = (await page.evaluate((keep) => window.__pomeranianSilent?.(keep), loading)) ?? [];
     const presses = pressed.count - before;
     const seconds = (Date.now() - started - measuring) / 1000;
     const from = Date.now();
@@ -45,6 +49,7 @@ export async function walkSteps(steps, { page, options, run, width, phone, state
     const result = await recordState(page, options, run, { width, phone, state: key, loading, settled });
     judgeWalk(result, presses, seconds, { presses: pressBudget, seconds: secondsBudget });
     if (lost.length) result.fail["focus fell to the page after a press removed or disabled its control"] = lost;
+    if (silent.length) result.fail[SILENT] = silent;
     states[key] = result;
     latest = key;
     measuring += Date.now() - from;

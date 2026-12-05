@@ -132,6 +132,20 @@ spawn run bad-ready "$base/bad.html" --widths 1280,390 --ready "body"
 spawn run rules "$base/rules.html" --widths 390
 spawn run form "$base/form.html" --widths 390 --steps "$here/fixtures/form.walk.mjs"
 spawn run form-good "$base/form.html?good" --widths 390 --steps "$here/fixtures/form.walk.mjs"
+spawn run announce "$base/announce.html" --widths 1280 --steps "$here/fixtures/announce.walk.mjs"
+spawn run reach "$base/reach.html" --widths 1280,390 --summary "$work/reach.md"
+spawn run reach-scalable "$base/reach.html?scalable" --widths 390 --summary "$work/reach.md"
+run summary-locked "$base/good.html" --widths 1280 --summary "$work/no-such-folder/s.md"
+spawn run reach-good "$base/reach.html?good" --widths 1280,390 --axe --summary "$work/reach-good.md"
+# A stand-in for axe-core in the folder the run starts from: nothing is installed.
+mkdir -p "$work/axe/node_modules/axe-core"
+cat >"$work/axe/node_modules/axe-core/axe.min.js" <<'JS'
+window.axe = { run: async () => ({ violations: [
+  { id: "planted-serious", impact: "serious", help: "A planted serious finding", nodes: [{ target: ["h1"] }] },
+  { id: "planted-minor", impact: "minor", help: "A planted minor finding", nodes: [{ target: ["p"] }] },
+] }) };
+JS
+spawn run axe "$base/reach.html?good" --widths 1280 --axe
 spawn run generic "$base/generic.html" --widths 1280 --page
 spawn run crafted-page "$base/crafted.html" --widths 1280,390 --page
 spawn run crafted "$base/crafted.html" --widths 1280
@@ -372,6 +386,7 @@ for want in "FAIL focus fell to the page after a press removed or disabled its c
   "focus is on the first invalid field after the submit: focus is on button#send" \
   "form: every control in the first view serves a job: serves none: \"Dismiss tip\"" "amount \"7,40\" reads as meant: read as 740" "amount \"12..34\" reads as meant: read as 12;" \
   "amount \"99999999\" reads as meant: read as 9999999" "amount \"€ 180 EUR\" reads as meant: read as empty" \
+  "FAIL a press changed the screen and nothing was announced" "- button#add \"Add\", then \"Hello, " \
   "== 390 px · name unbroken 40 at 320 px ==" "- span#who \"Wolfeschlegelsteinhausenbergerdo\" to "; do
   expect form.html "$want"; count=$((count + 1))
 done
@@ -390,6 +405,43 @@ expect "modal.html?sheet" "behind the open dialog"
 count=$((count + 5))
 use form-good
 expect "form.html?good" "0 failing check(s), 0 warning(s)"
+# New words after a press are fine when focus moves to them, the button says its own
+# change, a status already there changes or an alert is shown; a label, a removed chip and
+# a ticking clock are not new words. The silent ones fail: at once, after the loading
+# state, gone before the check, behind a cleared status, before moving on, and on Enter.
+# Zoom left to the person, focus never under a bar that stays put, and the two outputs a
+# build asks for: a summary, and axe when the project has it.
+use reach
+expect reach.html "FAIL the viewport meta blocks zoom"
+expect reach.html "FAIL keyboard focus lands under a bar that stays put"
+expect reach.html "- a#covered \"Under the bar\" is under"
+refuse reach.html "a#partly"
+refuse reach.html "button#inbar"
+refuse reach.html "a#clear"
+use reach-scalable
+expect "reach.html?scalable" "- width=device-width, initial-scale=1, user-scalable=no"
+use summary-locked
+[ "$code" -eq 2 ] || { echo "--summary to a folder that does not exist was accepted"; status=1; }
+expect "--summary locked" "cannot be written to"
+# Both runs wrote to one file: the second is added, not written over the first.
+out="$work/reach.md"
+[ "$(grep -c '^### Pomeranian measure' "$out")" -eq 2 ] || { echo "--summary did not append"; status=1; }
+expect "reach.html --summary" "**3 failing check(s)"
+expect "reach.html --summary" "| 390 | as loaded | the viewport meta blocks zoom"
+use reach-good
+expect "reach.html?good" "0 failing check(s)"
+expect "reach.html?good --axe absent" "WARN axe was asked for and not run"
+out="$work/reach-good.md"
+expect "reach.html?good --summary" "No measurable law is broken at 1280 and 390 px."
+use axe
+expect "--axe" "FAIL axe: A planted serious finding (planted-serious)"
+expect "--axe" "WARN axe: A planted minor finding (planted-minor)"
+[ "$code" -eq 1 ] || { echo "--axe: a serious finding did not exit 1"; status=1; }
+
+use announce
+for id in silent late clears toast then go; do expect announce.html "- button#$id \""; done
+for id in moves expands says warns copy remove like; do refuse announce.html "- button#$id \""; done
+refuse announce.html "console error"
 
 use history-narrow
 [ "$code" -le 1 ] || { echo "steps history: the narrow run did not measure (exit $code)"; status=1; }
@@ -546,5 +598,5 @@ else
   echo "good.html failed:"; grep "^FAIL" "$out"; status=1
 fi
 
-[ "$status" -eq 0 ] && echo "selftest: bad.html, rules.html and form.html trip $count named lines, the scale, empty-page, stepped-state, walk-budget, dark, look, edge, ready, loading, picture, inventory, recording, steps-history, flags, trace and selection checks fire, good.html raises nothing"
+[ "$status" -eq 0 ] && echo "selftest: bad.html, rules.html and form.html trip $count named lines, the scale, empty-page, stepped-state, walk-budget, dark, look, edge, ready, loading, picture, inventory, recording, steps-history, flags, reach, summary, axe, trace and selection checks fire, good.html raises nothing"
 exit "$status"

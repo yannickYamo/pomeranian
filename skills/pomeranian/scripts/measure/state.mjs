@@ -12,6 +12,27 @@ import { firstLine, push } from "./report.mjs";
 
 const SAMPLE_LINKS = "a sample build links to an address outside the page: answer in the page, or name the host in --sample";
 
+// axe-core's own findings at this state, under its rule names: serious and critical ones
+// fail, the others warn. The source is the project's copy; a page it cannot run on says so.
+async function axeFindings(page, source, result) {
+  try {
+    await page.evaluate(source);
+    const found = await page.evaluate(() =>
+      window.axe
+        .run()
+        .then(({ violations }) =>
+          violations.map(({ id, impact, help, nodes }) => ({ id, impact, help, at: nodes.map((node) => node.target.join(" ")) })),
+        ),
+    );
+    for (const { id, impact, help, at } of found) {
+      const level = impact === "serious" || impact === "critical" ? "fail" : "warn";
+      for (const where of at) push(result[level], `axe: ${help} (${id})`, where);
+    }
+  } catch (error) {
+    push(result.warn, "axe was asked for and not run", firstLine(error));
+  }
+}
+
 async function measureState(page, options, phone) {
   const result = await measureLaws(page, { decision: options.decision, phone, scale: options.scale, publicPage: options.page });
   const shift = await page.evaluate(takeShift);
@@ -24,6 +45,7 @@ async function measureState(page, options, phone) {
     const invented = outbound.filter((host) => !allowed.some((a) => host === a || host.endsWith(`.${a}`)));
     if (invented.length) result.fail[SAMPLE_LINKS] = invented;
   }
+  if (options.axeSource) await axeFindings(page, options.axeSource, result);
   if (shift > 0.1) push(result.fail, "layout shift over 0.1 reaching this state", shift.toFixed(3));
   else if (shift > 0.02) push(result.warn, "layout shift over 0.02 reaching this state", shift.toFixed(3));
   else push(result.info, "layout shift reaching this state", shift.toFixed(3));

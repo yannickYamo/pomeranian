@@ -17,7 +17,7 @@
 <body>
 <h1>Clean until pressed</h1>
 <p>The defect on this page is only in the state behind the button.</p>
-<button id="run" onclick="document.getElementById('result').hidden = false">Show the result</button>
-<p id="result" hidden>This result is too faint to read.</p>
+<button id="run" onclick="document.getElementById('result').textContent = 'This result is too faint to read.'">Show the result</button>
+<p id="result" role="status"></p>
 </body>
 </html>

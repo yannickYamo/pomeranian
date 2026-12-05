@@ -195,7 +195,8 @@ async function lists(api) {
   await check("list: error");
   await page.click("#list-retry");
   await check("list: retrying", { loading: true });
-  await page.locator("[data-slot=table]").waitFor();
+  // The list's own table: the data table further down is on the page the whole time.
+  await page.locator("th", { hasText: /^Updated$/ }).waitFor();
   await check("list: loaded after retry");
   await page.click("#list-long");
   await check("list: long content");
@@ -467,6 +468,7 @@ async function blocks(api) {
   await agentRun(api);
   await metricsBlock(api);
   await settingsBlock(api);
+  await tableBlock(api);
 }
 
 async function agentRun(api) {
@@ -616,8 +618,407 @@ async function settingsBlock(api) {
   await save().click();
   await settings.getByText("Changes saved", { exact: true }).waitFor();
   await check("settings: saved after a retry");
+  await settingsRecovery(api, settings);
   await page.click("#settings-long");
   await check("settings: long content");
+}
+
+// What a save does when it cannot save: signed out, offline, someone else's edit.
+async function settingsRecovery({ page, check, assert }, settings) {
+  const name = settings.getByLabel("Full name");
+  const said = () => settings.getByRole("status").last().innerText();
+  const inSettings = () =>
+    settings.evaluate((el) => el.contains(document.activeElement));
+  const saveAs = async (sample) => {
+    await page.click(`#settings-${sample}`);
+    await name.fill("Workspace Lead");
+    await settings.getByRole("button", { name: "Save", exact: true }).click();
+    await settings.getByRole("alert").first().waitFor();
+    return (await name.inputValue()) === "Workspace Lead";
+  };
+  const saved = () =>
+    settings.getByText("Changes saved", { exact: true }).waitFor();
+  // What the demo's save was sent: how many times, and the name in the last one.
+  const sent = async () => {
+    const block = page.locator("#settings-block");
+    return {
+      saves: Number(await block.getAttribute("data-saves")),
+      name: await block.getAttribute("data-sent-name"),
+    };
+  };
+
+  assert("settings: signed out, the change is kept", await saveAs("signed-out"));
+  await check("settings: signed out");
+  await settings.getByRole("button", { name: "Sign in again" }).click();
+  await saved();
+  assert(
+    "settings: after signing in the save resumes with nothing retyped",
+    (await said()).startsWith("Signed in again.") && (await inSettings()),
+    await said(),
+  );
+  assert(
+    "settings: the resumed save sends the value that was typed",
+    (await name.inputValue()) === "Workspace Lead" &&
+      (await sent()).name === "Workspace Lead" &&
+      (await sent()).saves === 2,
+    JSON.stringify(await sent()),
+  );
+  await check("settings: saved after signing in");
+
+  assert("settings: offline, the change is kept", await saveAs("offline"));
+  await check("settings: offline");
+  // The connection can be reported back more than once: the save still goes once.
+  await page.evaluate(() => {
+    window.dispatchEvent(new Event("online"));
+    window.dispatchEvent(new Event("online"));
+  });
+  await saved();
+  assert(
+    "settings: back online, the save goes again by itself",
+    (await said()).startsWith("Back online. 1 change saved."),
+    await said(),
+  );
+  assert(
+    "settings: back online, the save is sent once",
+    (await sent()).saves === 2,
+    JSON.stringify(await sent()),
+  );
+  await check("settings: saved once back online");
+
+  // A resumed save is checked like any other: an address broken meanwhile is refused at its field.
+  await saveAs("offline");
+  const email = settings.getByLabel("Email", { exact: true });
+  await email.fill("abc");
+  await page.evaluate(() => window.dispatchEvent(new Event("online")));
+  await settings.getByText("An email address needs").waitFor();
+  assert(
+    "settings: back online, a bad address is refused and not sent",
+    (await email.getAttribute("aria-invalid")) === "true" &&
+      (await email.evaluate((el) => el === document.activeElement)) &&
+      (await sent()).saves === 1,
+    JSON.stringify(await sent()),
+  );
+  await check("settings: back online with a bad address");
+  await settingsConflict({ page, check, assert }, settings, saveAs, saved);
+  await settingsDraft({ page, check, assert }, settings);
+}
+
+// Unsaved edits kept on the device: they come back when the block is opened again, and go once discarded.
+async function settingsDraft({ page, check, assert }, settings) {
+  const name = settings.getByLabel("Full name");
+  await page.click("#settings-draft");
+  const first = await name.inputValue();
+  await name.fill("Workspace Lead");
+  await page.click("#settings-draft");
+  assert(
+    "settings: a draft comes back when the block is opened again",
+    (await name.inputValue()) === "Workspace Lead" &&
+      (await settings.getByText("unsaved change").count()) === 1,
+    await name.inputValue(),
+  );
+  await check("settings: draft restored");
+  await settings.getByRole("button", { name: "Discard" }).click();
+  await page.click("#settings-draft");
+  assert(
+    "settings: a discarded draft is forgotten",
+    (await name.inputValue()) === first,
+    await name.inputValue(),
+  );
+}
+
+async function settingsConflict({ check, assert }, settings, saveAs, saved) {
+  const name = settings.getByLabel("Full name");
+  const notice = settings.getByRole("alert").filter({ hasText: "Someone else" });
+  const inSettings = () =>
+    settings.evaluate((el) => el.contains(document.activeElement));
+
+  assert("settings: a conflict overwrites nothing", await saveAs("conflict"));
+  await notice.waitFor();
+  const shown = await notice.innerText();
+  assert(
+    "settings: a conflict shows their value beside yours",
+    shown.includes("Workspace Lead") && shown.includes("Workspace Admin"),
+    shown,
+  );
+  assert(
+    "settings: a conflict moves focus to its notice",
+    await notice.evaluate((el) => el === document.activeElement),
+  );
+  await check("settings: edit conflict");
+  await notice.getByRole("button", { name: "Keep mine" }).click();
+  assert("settings: focus stays in the block after Keep mine", await inSettings());
+  await saved();
+  assert(
+    "settings: Keep mine saves your value",
+    (await name.inputValue()) === "Workspace Lead",
+  );
+  await check("settings: conflict settled, mine kept");
+
+  await saveAs("conflict");
+  await notice.getByRole("button", { name: "Use theirs" }).click();
+  await notice.waitFor({ state: "detached" });
+  const left = await settings.getByRole("status").last().innerText();
+  assert(
+    "settings: Use theirs takes their value and leaves nothing to save",
+    (await name.inputValue()) === "Workspace Admin" &&
+      (await inSettings()) &&
+      left === "Their value is kept. Nothing is left to save." &&
+      (await settings.getByRole("button", { name: "Save", exact: true }).count()) === 0,
+    `${await name.inputValue()} | ${left}`,
+  );
+  await check("settings: conflict settled, theirs used");
+
+  // Discard in a conflict never puts back the value someone else has replaced.
+  await saveAs("conflict");
+  await settings.getByRole("button", { name: "Discard" }).click();
+  await notice.waitFor({ state: "detached" });
+  assert(
+    "settings: Discard in a conflict shows their value, not the stale one",
+    (await name.inputValue()) === "Workspace Admin" && (await inSettings()),
+    await name.inputValue(),
+  );
+  await check("settings: conflict discarded");
+}
+
+// The data table: sorted, filtered, ticked, archived and undone, paged; then every state.
+async function tableBlock(api) {
+  const { page, check, assert } = api;
+  const table = page.locator("#table-block");
+  const count = () => table.getByRole("status").first().innerText();
+  const head = (name) => table.getByRole("columnheader", { name });
+  const amounts = async () =>
+    (await table.locator("tbody tr td:last-child").allInnerTexts()).map((text) =>
+      Number(text.replace(/[^0-9.]/g, "")),
+    );
+  const said = () => table.getByRole("status").last().innerText();
+  await table.scrollIntoViewIfNeeded();
+  await check("table: default");
+
+  const unsorted = await amounts();
+  await head("Amount").getByRole("button").click();
+  const rising = await amounts();
+  assert(
+    "table: a press on a header sorts by it",
+    rising.join() !== unsorted.join() &&
+      rising.every((value, i) => i === 0 || value >= rising[i - 1]),
+    rising.join(" "),
+  );
+  assert(
+    "table: the sorted column says so",
+    (await head("Amount").getAttribute("aria-sort")) === "ascending",
+  );
+  assert(
+    "table: the sort is announced",
+    (await said()) === "Sorted by Amount, ascending.",
+    await said(),
+  );
+  await check("table: sorted");
+  await head("Amount").getByRole("button").click();
+  const falling = await amounts();
+  assert(
+    "table: a second press reverses the order",
+    (await head("Amount").getAttribute("aria-sort")) === "descending" &&
+      falling.length === 10 &&
+      falling.every((value, i) => i === 0 || value <= falling[i - 1]),
+    falling.join(" "),
+  );
+  await tableSelection(api, table, head);
+
+  await tableFilter(api, table, count);
+  await tableArchive(api, table, count);
+
+  const next = table.getByRole("button", { name: "Next" });
+  await next.click();
+  assert(
+    "table: focus stays in the block after paging",
+    await within(page, "table-block"),
+  );
+  assert(
+    "table: the range shown is announced",
+    (await said()) === "11–20 of 46",
+    await said(),
+  );
+  await check("table: the second page");
+  // To the last page, where Next has nothing left to do: focus must not fall to the page.
+  for (let i = 0; i < 3; i++) await next.click();
+  assert(
+    "table: on the last page Next is off and focus stays in the block",
+    (await next.getAttribute("aria-disabled")) === "true" &&
+      (await said()) === "41–46 of 46" &&
+      (await within(page, "table-block")),
+    `${await next.getAttribute("aria-disabled")} | ${await said()}`,
+  );
+  await check("table: the last page");
+  await tableStates(api, table);
+}
+
+// Ticking: select all ticks the page, and a sort starts the selection afresh, so a bulk
+// action never touches a row that has moved off screen.
+async function tableSelection({ assert }, table, head) {
+  const rows = table.getByRole("checkbox", { name: /^Select INV/ });
+  const all = table.getByRole("checkbox", { name: /^Select all/ });
+  const ticked = () => table.locator("tbody [role=checkbox][aria-checked=true]").count();
+  assert(
+    "table: select all is named for the rows it ticks",
+    (await all.getAttribute("aria-label")) === "Select all 10 invoices on this page",
+    await all.getAttribute("aria-label"),
+  );
+  await all.click();
+  assert(
+    "table: select all ticks every row on the page",
+    (await ticked()) === 10 &&
+      (await table.getByText("10 selected", { exact: true }).count()) === 1,
+    String(await ticked()),
+  );
+  await all.click();
+  await rows.nth(0).click();
+  await rows.nth(1).click();
+  await head("Invoice").getByRole("button").click();
+  assert(
+    "table: a sort starts the selection afresh",
+    (await ticked()) === 0 &&
+      (await all.getAttribute("aria-checked")) === "false" &&
+      (await table.getByText(/ selected$/).count()) === 0,
+    String(await ticked()),
+  );
+}
+
+async function tableFilter({ check, assert }, table, count) {
+  // Typed, as a person does, so the rows leaving count as the answer to a key.
+  const search = table.getByRole("searchbox");
+  await search.pressSequentially("bakery");
+  assert(
+    "table: the count of matches is announced",
+    (await count()) === "6 of 48 invoices",
+    await count(),
+  );
+  await check("table: filtered");
+  await search.fill("");
+  await search.pressSequentially("zzz");
+  await check("table: nothing matches the filter");
+  await table.getByRole("button", { name: "Clear filter" }).click();
+  assert(
+    "table: clearing the filter puts focus in it and brings the rows back",
+    (await search.evaluate((el) => el === document.activeElement)) &&
+      (await count()) === "48 invoices",
+    await count(),
+  );
+}
+
+async function tableArchive({ page, check, assert }, table, count) {
+  const rows = table.getByRole("checkbox", { name: /^Select INV/ });
+  const all = table.getByRole("checkbox", { name: /^Select all/ });
+  const first = await rows.nth(0).getAttribute("aria-label");
+  const second = await rows.nth(1).getAttribute("aria-label");
+  await rows.nth(0).click();
+  await rows.nth(1).click();
+  assert(
+    "table: some rows ticked shows on select all as mixed",
+    (await all.getAttribute("aria-checked")) === "mixed",
+  );
+  await check("table: rows selected");
+  await table.getByRole("button", { name: "Archive" }).click();
+  assert(
+    "table: focus stays in the block after archiving",
+    await within(page, "table-block"),
+  );
+  assert(
+    "table: archived rows leave at once",
+    (await count()) === "46 invoices",
+    await count(),
+  );
+  await landed(page);
+  await check("table: archived, undo open");
+  await table.getByRole("button", { name: "Undo" }).click();
+  assert(
+    "table: undo restores the rows, ticked as they were",
+    (await count()) === "48 invoices" &&
+      (await rows.nth(0).getAttribute("aria-label")) === first &&
+      (await rows.nth(1).getAttribute("aria-label")) === second &&
+      (await rows.nth(0).getAttribute("aria-checked")) === "true" &&
+      (await rows.nth(1).getAttribute("aria-checked")) === "true",
+    await count(),
+  );
+  await landed(page);
+  await check("table: restored");
+  await table.getByRole("button", { name: "Archive" }).click();
+  await table
+    .getByRole("button", { name: "Undo" })
+    .waitFor({ state: "detached", timeout: 8000 });
+  assert(
+    "table: focus stays in the block once the archive is final",
+    await within(page, "table-block"),
+  );
+  await check("table: archived for good");
+}
+
+async function tableStates({ page, check, assert }, table) {
+  await page.click("#table-loading");
+  await check("table: loading", { loading: true });
+  await page.click("#table-empty");
+  await check("table: empty");
+  await table.getByRole("button", { name: "Show the sample invoices" }).click();
+  assert(
+    "table: focus stays in the block after the empty action",
+    await within(page, "table-block"),
+  );
+  const rows = table.getByRole("checkbox", { name: /^Select INV/ });
+  const retry = async () => {
+    await table.getByRole("button", { name: "Try again" }).click();
+    const inside = await within(page, "table-block");
+    await rows.first().waitFor();
+    return inside;
+  };
+  await page.click("#table-error");
+  assert(
+    "table: a failed first load shows no count and no rows",
+    (await rows.count()) === 0 && (await table.getByRole("searchbox").count()) === 0,
+  );
+  await check("table: error");
+  await table.getByRole("button", { name: "Try again" }).click();
+  assert(
+    "table: focus stays in the block after a retry",
+    await within(page, "table-block"),
+  );
+  await check("table: retrying", { loading: true });
+  await rows.first().waitFor();
+  await check("table: loaded after retry");
+  await page.click("#table-stale");
+  assert(
+    "table: a failed refresh keeps the rows on screen and claims no count",
+    (await rows.count()) === 10 &&
+      (await table.getByRole("alert").count()) === 1 &&
+      (await table.getByRole("status").first().innerText()) === "",
+    String(await rows.count()),
+  );
+  await check("table: refresh failed, rows kept");
+  assert("table: focus stays in the block after retrying a refresh", await retry());
+
+  // An archive the person saw happen is made final even if the table leaves inside the undo window.
+  const leaving = (await rows.nth(0).getAttribute("aria-label")).replace("Select ", "");
+  await rows.nth(0).click();
+  await table.getByRole("button", { name: "Archive" }).click();
+  await page.click("#table-long");
+  const archived = (await table.getAttribute("data-archived")) ?? "";
+  assert(
+    "table: an archive is made final when the table leaves before the undo runs out",
+    archived.split(" ").includes(leaving),
+    `${leaving} not in "${archived}"`,
+  );
+  await check("table: long content");
+  // A cut cell opens in place by a press, so its whole text is reached by key and touch.
+  const cut = table.locator("tbody button[aria-expanded=false]");
+  if (await cut.count()) {
+    await cut.first().click();
+    assert(
+      "table: a cut cell opens in place",
+      (await table.locator("tbody button[aria-expanded=true]").count()) === 1 &&
+        (await within(page, "table-block")),
+    );
+    await check("table: long content, a cell opened");
+  }
+  await page.click("#table-one");
+  await check("table: one row");
 }
 
 // ---- Scenes ----

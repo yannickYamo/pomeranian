@@ -20,7 +20,8 @@ commits, no messages, nothing outside the project folder.
 
 **Read only what the work needs:** `SKILL.md`, then the references its path names for
 this surface (`references/screens.md` for an app or a dashboard, `references/web-pages.md`
-for a public page, `references/ai-ux.md` around a model), each when its step comes. The
+for a public page, `references/ai-ux.md` around a model, `references/forms-and-tables.md`
+for a form or a table), each when its step comes. The
 heavier process in `optional/` is read only when a step calls for it, never up front.
 
 If you can start agents, the fleet is an option (`optional/run.md` section 9). If you
