@@ -133,6 +133,8 @@ spawn run rules "$base/rules.html" --widths 390
 spawn run form "$base/form.html" --widths 390 --steps "$here/fixtures/form.walk.mjs"
 spawn run form-good "$base/form.html?good" --widths 390 --steps "$here/fixtures/form.walk.mjs"
 spawn run announce "$base/announce.html" --widths 1280 --steps "$here/fixtures/announce.walk.mjs"
+spawn run media "$base/media.html" --widths 1280
+spawn run media-good "$base/media.html?good" --widths 1280,390
 spawn run reach "$base/reach.html" --widths 1280,390 --summary "$work/reach.md"
 spawn run reach-scalable "$base/reach.html?scalable" --widths 390 --summary "$work/reach.md"
 run summary-locked "$base/good.html" --widths 1280 --summary "$work/no-such-folder/s.md"
@@ -411,6 +413,19 @@ expect "form.html?good" "0 failing check(s), 0 warning(s)"
 # state, gone before the check, behind a cleared status, before moving on, and on Enter.
 # Zoom left to the person, focus never under a bar that stays put, and the two outputs a
 # build asks for: a summary, and axe when the project has it.
+# A film used as the picture: muted and inline, a poster, at rest under reduced motion, and
+# not loaded three screens before it is seen. Put right, nothing is raised.
+use media
+expect media.html "FAIL a video that plays on its own is not muted and inline"
+expect media.html "- video#loud \"Film loud\""
+expect media.html "FAIL a video used as the picture has no poster"
+expect media.html "- video#bare \"Film bare\""
+expect media.html "- video#bare: a video plays on its own"
+expect media.html "WARN a video far below the first screen loads with the page"
+refuse media.html "- video#far \"Film far\" has no poster"
+use media-good
+expect "media.html?good" "0 failing check(s)"
+refuse "media.html?good" "a video"
 use reach
 expect reach.html "FAIL the viewport meta blocks zoom"
 expect reach.html "FAIL keyboard focus lands under a bar that stays put"
@@ -603,5 +618,5 @@ else
   echo "good.html failed:"; grep "^FAIL" "$out"; status=1
 fi
 
-[ "$status" -eq 0 ] && echo "selftest: bad.html, rules.html and form.html trip $count named lines, the scale, empty-page, stepped-state, walk-budget, dark, look, edge, ready, loading, picture, inventory, recording, steps-history, flags, reach, summary, axe, trace and selection checks fire, good.html raises nothing"
+[ "$status" -eq 0 ] && echo "selftest: bad.html, rules.html and form.html trip $count named lines, the scale, empty-page, stepped-state, walk-budget, dark, look, edge, ready, loading, picture, inventory, recording, steps-history, flags, media, reach, summary, axe, trace and selection checks fire, good.html raises nothing"
 exit "$status"

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.5.0
+
+- **A product on a stage.** A new kit scene, `scenes/product-stage`: the object in front of a word set as large as the stage, on a ground that changes with the item picked. Arrows, dots, arrow keys and a swipe change the item, the change is said, and nothing plays by itself.
+- **A film scrubbed by the scroll.** A new kit scene, `scenes/scroll-film`: stills drawn to a canvas as the section passes, with a chapter of words for each part. The poster is painted first, the stills load only when the film is near, the stage stays put for one screen, and reduced motion gets the poster with every chapter as text.
+- **Films are measured.** `measure.mjs` fails a video used as the picture that plays on its own without being muted and inline, one with no poster, and one still playing under reduced motion; it warns on one far below the first screen that loads with the page.
+- **Stage compositions in the guide.** `references/effects-and-trends.md` names the first-screen compositions (product stage, scroll film, configurator, gallery walk, shelf, particle figure), what builds each and what picture each needs, and where that picture comes from: the owner's own first, then drawn or modelled, then generated with the owner's yes.
+
 ## 2.4.0
 
 - **A draft that never puts back an old value.** The settings page keeps only the fields the person edited, on the device, across a reload or a closed tab. Opened again, every other field shows what is saved now, and a field both the person and someone else changed is asked about, theirs beside yours.

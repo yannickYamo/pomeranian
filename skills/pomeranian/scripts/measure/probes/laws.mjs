@@ -6,7 +6,7 @@
 import { imageLaws } from "./figures.mjs";
 import { pageHelpers } from "./helpers.mjs";
 import { aboveTopLaw, anchorLaw, documentLaws, edgeLaws, pastEdge, sidewaysLaw } from "./layout.mjs";
-import { hoverWeightLaw, loopLaws, resolveVars, sheetLaws, styleRuleLaws, transitionOf, walkRules } from "./motion.mjs";
+import { hoverWeightLaw, loopLaws, mediaLaws, resolveVars, sheetLaws, styleRuleLaws, transitionOf, walkRules } from "./motion.mjs";
 import { boxHelpers, colourHelpers, paintHelpers } from "./paint.mjs";
 import { accentLaw, faceLaws, gradientLaw, vividHue } from "./public-page.mjs";
 import { accessibleName, firstScreenLaws, hitArea, overlapLaw, targetLaws, touchLaw } from "./targets.mjs";
@@ -34,6 +34,7 @@ const LAWS = [
   imageLaws,
   anchorLaw,
   loopLaws,
+  mediaLaws,
   touchLaw,
   sheetLaws,
   hoverWeightLaw,

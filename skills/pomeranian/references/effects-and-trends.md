@@ -67,6 +67,41 @@ A centrepiece that is heavy must not cost the page its first second.
   pins the page for more than one screen.
 - A 3D object that can be turned answers the keyboard and has a reset.
 
+## Stage compositions: a first screen built around one thing
+The loud public pages of 2026 are mostly one of these. Each is a composition, not an
+effect: it needs a picture or footage of this product, and it is only as good as that.
+
+| Composition | What it is | Built with | It needs |
+|---|---|---|---|
+| Product stage | The object in front of a word set as large as the screen, on a ground that changes with the item picked | `kit/src/components/scenes/product-stage` | A cut-out of each item, lit alike |
+| Scroll film | Footage scrubbed by the scroll: a camera move through a place, a product assembling | `kit/src/components/scenes/scroll-film`; a whole page of it, scroll-craft | A frame sequence, or footage to cut into one (oil-motion) |
+| Configurator | One 3D object whose colour or parts change on a press | React Three Fiber | A model with named materials |
+| Gallery walk, tunnel | Pictures hung in a 3D room or along a tube the scroll travels | React Three Fiber, with a plain grid of the same pictures | The pictures, and their order |
+| Shelf, wall | A row of objects; picking one brings it forward with its details | Product stage's parts, or React Three Fiber | A cut-out of each object |
+| Particle figure | A shape drawn in points that gather and scatter | React Three Fiber points, or OGL | A model or a depth picture to sample |
+
+- **One per page, on the first screen.** Below it the page is a page: words, proof, the action.
+- **The picture is the work.** A composition with a stock or mismatched picture reads as a
+  template at once. Every item is lit from the same side, cut out cleanly, at one scale.
+- **The words do not wait for it.** The name, the line and the action are in the page
+  before the picture arrives and are never part of it.
+- The heavy-piece rules above hold for each, and `measure.mjs` fails a film that is not
+  muted and inline, has no poster, or still plays under reduced motion.
+
+## Where the picture comes from
+In this order, and the hand-over says which:
+1. **The owner's own:** product photographs, renders, footage. Ask for them before
+   anything is made.
+2. **Drawn or modelled for this product:** an SVG drawing, primitives in React Three
+   Fiber, a CC0 object (3dicons), a model from a photo (`tools.md`).
+3. **Generated (yes):** an image or video model the owner already uses. The prompt leaves
+   the machine and may cost money, so it waits for the owner; called by an agent it is an
+   open decision, and the composition ships with a drawn stand-in. Never a real person's
+   likeness, another company's product or a mark. The source and the licence are recorded
+   beside each file.
+- A sequence is exported at the size it is shown, as compressed stills: 40 to 80 frames
+  carry one screen of scrolling.
+
 ## The expressive register: a personal or portfolio site
 Where the person is the product, the page may be an experience. The bar is in
 `look.md` section 1; reach it from this person's world, never by copying it.
