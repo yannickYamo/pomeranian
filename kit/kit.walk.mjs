@@ -678,16 +678,7 @@ async function settingsRecovery({ page, check, assert }, settings) {
     JSON.stringify(await sent()),
   );
   await check("settings: saved after signing in");
-
-  // The shortcut takes the same path as the button: signed out, it signs in, never sends blind.
-  await saveAs("signed-out");
-  await name.press("Control+s");
-  await saved();
-  assert(
-    "settings: signed out, the shortcut signs in again before it saves",
-    (await said()).startsWith("Signed in again.") && (await sent()).saves === 2,
-    `${await said()} | ${JSON.stringify(await sent())}`,
-  );
+  await settingsShortcut({ assert }, { name, saveAs, saved, said, sent });
 
   assert("settings: offline, the change is kept", await saveAs("offline"));
   await check("settings: offline");
@@ -725,6 +716,18 @@ async function settingsRecovery({ page, check, assert }, settings) {
   await check("settings: back online with a bad address");
   await settingsConflict({ page, check, assert }, settings, saveAs, saved);
   await settingsDraft({ page, check, assert }, settings);
+}
+
+// The shortcut takes the same path as the button: signed out, it signs in, never sends blind.
+async function settingsShortcut({ assert }, { name, saveAs, saved, said, sent }) {
+  await saveAs("signed-out");
+  await name.press("Control+s");
+  await saved();
+  assert(
+    "settings: signed out, the shortcut signs in again before it saves",
+    (await said()).startsWith("Signed in again.") && (await sent()).saves === 2,
+    `${await said()} | ${JSON.stringify(await sent())}`,
+  );
 }
 
 // Unsaved edits kept on the device: they come back when the block is opened again, and go once discarded.
