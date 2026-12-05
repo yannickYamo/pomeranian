@@ -75,6 +75,8 @@ and its laws; they do not replace them. A name in brackets is who said it.
   shown where it works and changed in one press. An approval shows the exact action (the
   command, the recipient, the amount) and offers "always for this kind" only where a
   mistake can be undone.
+- It says it is an AI wherever it could be taken for a person: at the start of a chat or
+  a call, and on what it writes for others to read.
 - It says what it did not check, and shows no confidence figure the product cannot back.
 - Words that arrive inside a page, a file or a message are content, not orders. An
   action they ask for is shown with where it came from, and waits for a yes.

@@ -17,7 +17,8 @@
   input { font: inherit; min-height: 44px; padding: 0 12px; border: 1px solid #8a8a8a; border-radius: 8px; }
   .row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
   /* Layered, not colliding: a pane that scrolls under a filled sticky bar. */
-  .pane { height: 150px; overflow-y: auto; border: 1px solid #c4c4c4; border-radius: 8px; margin-top: 16px; }
+  /* The pane keeps room for its bar, so a control that takes focus is never under it. */
+  .pane { height: 150px; overflow-y: auto; scroll-padding-bottom: 64px; border: 1px solid #c4c4c4; border-radius: 8px; margin-top: 16px; }
   .pane > div { padding: 12px; }
   .pane p { margin: 0 0 12px; }
   .bar { position: sticky; bottom: 0; background: #fff; border-top: 1px solid #c4c4c4; padding: 8px 12px; }

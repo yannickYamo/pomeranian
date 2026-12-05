@@ -81,6 +81,9 @@ On a screen reached by a deep link, a newcomer can say within seconds:
 - where they can go: the main destinations in view or a press away;
 - how to get back: a parent link, and the browser's Back works.
 
+A page changed without a load (a route in a single-page app) sets its own title and
+moves focus to its heading.
+
 Navigation labels are in the customer's words. The frequent destination is one level
 deep. Past about 50 items, search leads and browsing follows.
 
@@ -212,6 +215,7 @@ below the fold. Motion durations: `delight.md`.
 - Escape closes the innermost thing. Closing returns focus to the opener.
 - Labels name what the press does now (`customer.md` section 7). A menu item that opens
   another step ends in "…". Everything works by keyboard alone.
+- A single-key shortcut can be turned off. What dragging does, a press can do too.
 
 ## 15. Widths and targets
 - **Widths** measured: 1280 and 390 by default (`measure.mjs`'s own default); add 320 for
@@ -221,6 +225,9 @@ below the fold. Motion durations: `delight.md`.
   than a small mark, and pressable rows have no dead gaps between them.
 - The answer leads, with the picture on the same screen. No sideways page scroll; a
   drawing that cannot shrink scrolls in its own frame. Restack by container width.
+- A bar fixed to the bottom clears the phone's safe area
+  (`env(safe-area-inset-bottom)`) and never covers the control that has focus. Zoom is
+  never blocked.
 
 ## 16. Cognitive accessibility
 - No time limits, or limits the person can extend.
@@ -235,7 +242,8 @@ undone.
 
 **The script fails on:** Fitts (pointer targets under 24 px, WCAG 2.5.8); contrast (4.5:1 on
 every ground the text sits on, 3:1 for large text); one press, one target; sideways
-scroll; unreachable content; keyboard reach, visible focus and spoken names; movement
+scroll; unreachable content; zoom blocked in the viewport meta; keyboard reach, visible
+focus, focus under a bar that stays put, and spoken names; movement
 under reduced motion; layout shift over 0.1; in a steps walk, a button press that shows
 new words with nothing announced; with `--press`, over 400 ms to the first
 change (Doherty).

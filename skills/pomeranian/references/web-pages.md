@@ -67,6 +67,7 @@ about:
   timeline and the date of the first charge.
 - Mark a plan as recommended only when it is, and say why in a few words. A "Most
   popular" tag on the middle plan by reflex is a tell.
+- The whole price, the next charge and the way out: `customer.md` section 11.
 
 ## 5. First run and empty states
 The first mile (no blank start, no tour) is in `customer.md` section 5, value before
@@ -95,7 +96,8 @@ purpose, never by accident:
   no personalisation behind them, because they made the product feel made for them.
   [Twilio]
 - A choice put as accept or decline converts better than one with "skip" or "maybe
-  later".
+  later". This is for a step of set-up. A purchase, a consent or a permission prompt
+  follows `customer.md` section 11.
 - If set-up is what makes the product work, do not offer a way round it.
 
 ### Delight and reward

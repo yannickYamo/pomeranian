@@ -74,7 +74,7 @@ Agents build faster and better from parts that already work. The kit has 17 prov
 - **Whole blocks:** an agent run with an approval diff, a metrics dashboard, a data table that sorts, filters, selects and pages, and a settings page that recovers when you were signed out, someone else edited the same thing, or the connection dropped.
 - **Scenes:** an isometric line drawing of your process, an exploded stack of your real screens, a soft 3D diorama. Each takes your product's names, figures and screens through props.
 
-Every piece takes your tokens and has every state designed: loading, empty, error and long content. Each one is measured in CI in light and dark, at desktop and phone width, with reduced motion and 44 px touch targets. The controls and blocks are adapted from better-design (MIT), with the states it lacked added; the scenes are original. The [kit's README](kit/README.md) says what to copy into your project. The kit is React; the guide and the measure work on any stack.
+Every piece takes your tokens and has every state designed: loading, empty, error and long content. Each one is measured in CI in light and dark, at desktop and phone width, with reduced motion and 44 px touch targets. The controls and blocks are adapted from better-design (MIT), with the states it lacked added; the scenes are original. The [kit's README](kit/README.md) says what to copy into your project. The kit is React. The guide applies to any front end, and the measure reads any page served over http, whatever built it; a native app gets the guide, not the measure.
 
 On a demo product, a spend page rebuilt from the blocks went from a flat table to tiles with rolling figures, spend against the cap over time and ranked bars. No figure was lost, and it measured clean at 1280, 390 and 320 px.
 
@@ -86,6 +86,16 @@ cd pomeranian/skills/pomeranian && npm install
 ```
 
 Put `skills/pomeranian` and `skills/pomeranian-review` where your agent looks for skills: `~/.claude/skills/` for Claude Code, `~/.codex/skills/` for Codex. To run it as its own agent, use `agents/pomeranian.md`.
+
+In Claude Code it also installs as a plugin, skills and agents together:
+
+```
+/plugin install pomeranian --marketplace yannickYamo/pomeranian
+```
+
+The measure then needs `npm install` once, in the installed `skills/pomeranian` folder.
+
+To run the measure on every pull request, `skills/pomeranian/optional/ci.md` has the job: it fails the build on a broken law and writes the failing checks to the build's summary.
 
 It needs Node 20 or later and Chrome. There is no account. It never connects a service, adds a hook or uses a paid account without you.
 

@@ -18,6 +18,9 @@ table (`blocks/data-table`) and a settings page with every failed save
   the product can work out is not a field.
 - A field's width, keyboard and `autocomplete` say what goes in it: a short box for a
   postcode, the number pad for an amount, the browser filling a name or an address.
+- A name is one field that takes any name: one letter, an apostrophe, a hyphen, a
+  space, any script, no forced capitals. An address takes what the country uses, and a
+  phone number takes spaces and a country code.
 - Check a field when the person leaves it, never on the first keystrokes. Once it is
   marked wrong, clear the mark the moment it is right.
 - On a submit with errors, each error is at its field in words that say the fix, and

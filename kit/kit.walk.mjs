@@ -195,7 +195,8 @@ async function lists(api) {
   await check("list: error");
   await page.click("#list-retry");
   await check("list: retrying", { loading: true });
-  await page.locator("[data-slot=table]").waitFor();
+  // The list's own table: the data table further down is on the page the whole time.
+  await page.locator("th", { hasText: /^Updated$/ }).waitFor();
   await check("list: loaded after retry");
   await page.click("#list-long");
   await check("list: long content");

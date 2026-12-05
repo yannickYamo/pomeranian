@@ -1,6 +1,8 @@
 ---
 name: pomeranian
 description: Best practice for building a front end people love to use, and which design tool to use for each part. It starts from the customer (who it is for, what hurts, what they came to do), decides what each screen leads with and what it hides, picks the smallest set of tools for the look (Taste, Impeccable, motion and component tools), and ends with a review by their critics. Use for any UI work: building, redesigning or reviewing a page, app screen, dashboard, component or animation, or when asked for "pomeranian" or to make it delightful. Not for backend work.
+license: MIT
+compatibility: Any agent that reads skills. The measure needs Node 20 or later and Chrome or Playwright's Chromium; it reads any page served over http.
 ---
 
 # Pomeranian
@@ -29,7 +31,8 @@ the final say. Pomeranian brings the questions, suggested answers and the practi
 
 1. **Read first:** the project's files, tokens and `.pomeranian/rulings.md` if present.
 2. **The customer.** `references/customer.md`: six questions, each with your suggested
-   answer, asked once; no answer keeps the suggestion.
+   answer, asked once; no answer keeps the suggestion. Where the product
+   takes money or asks for consent: section 11.
 3. **The screens.** `references/screens.md`: the job decides the first screen; per
    screen, jobs ranked, what leads, what is folded and what is cut.
 4. **The look.** `references/look.md`: the bar, the world in one sentence, the register.

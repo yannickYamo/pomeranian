@@ -7,6 +7,11 @@
 - **Formats by locale.** Numbers, money, dates and plurals come from the platform's formatter, never joined by hand; text may grow in translation and the layout mirrors for a right-to-left language.
 - **Around a model, brought up to date.** `references/ai-ux.md` adds: what the model can see, shown and removable; long output beside the conversation with versions; runs that outlive the tab; the expected time and cost before a long run; a cut-off reply that says so; how far an agent may act, set once in plain words; approvals that show the exact action; memories shown as they are made; what was not checked; words inside a page or a file treated as content, not orders; and a conversation a screen reader can follow, announced when a reply ends.
 - **A data table in the kit.** Sort, filter with the count announced, selection with an undoable bulk action, pages, and every state: loading, empty, no match, error, long content. Figures are formatted for the locale, and rows restack as cards when narrow.
+- **Money and consent, said straight.** `references/customer.md` section 11: no is as easy as yes, nothing is ticked for the person, the whole price is shown up front, a paid limit says what is kept, a failed payment shows its fix, and cancelling takes no more steps than joining. Each measure gets a guardrail that must not get worse.
+- **Two more laws measured.** `measure.mjs` fails a viewport meta that blocks zoom, and a control that takes keyboard focus wholly under a bar that stays put.
+- **More rules for reach.** A page changed without a load sets its title and moves focus; a name field takes any name; dragging has a press beside it; a single-key shortcut can be turned off; a bottom bar clears the phone's safe area; an AI says it is one.
+- **Ready for a build.** `--summary <file>` writes the totals and each failing check as Markdown, and `optional/ci.md` is the job that runs the measure on every pull request. `--axe` adds axe-core's findings when the project already has it, and says so when it does not.
+- **Installs as a plugin.** A plugin manifest carries the skills and the agents together, and each skill states its licence and what it needs.
 - **The settings page recovers.** Signed out, an edit conflict and offline each keep what was typed, say what happened at the place and offer the way on.
 
 ## 2.2.0

@@ -1,6 +1,8 @@
 ---
 name: pomeranian-review
 description: The end-of-build review of a front end. The best design tools' critics read the built screens, polish what they find, and a fresh reader gives the verdict, so misplaced lines, ragged edges, mixed type sizes and unfinished details are caught before a person sees them. Use when a page, app screen or component is built and about to be shown or shipped, or when asked to review, polish, finish or "check the details" of built UI. Not for choosing a direction or building from nothing (use pomeranian), and not for backend work.
+license: MIT
+compatibility: Any agent that reads skills. Used with the pomeranian skill, which holds the scripts.
 ---
 
 # The end-of-build review

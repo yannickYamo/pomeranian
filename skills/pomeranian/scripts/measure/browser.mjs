@@ -7,7 +7,7 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { announceScript } from "./probes/announce.mjs";
-import { invisibleFocus, pasteBlocked, pressTracker } from "./probes/focus.mjs";
+import { keyboardPass, pasteBlocked, pressTracker } from "./probes/focus.mjs";
 import { inPage, pageHelpers } from "./probes/helpers.mjs";
 import { motionProbe } from "./probes/motion.mjs";
 import { pressToChange, watchLayoutShift } from "./probes/speed.mjs";
@@ -126,8 +126,9 @@ async function measureReady(page, options, steps, walk) {
   const loaded = states["as loaded"];
   Object.assign(loaded, await recordState(page, options, walk.run, { width, phone, state: "as loaded" }));
   if (!phone) {
-    const missing = await invisibleFocus(page);
+    const { missing, covered } = await keyboardPass(page);
     if (missing.length) loaded.fail["keyboard focus is not visible"] = missing;
+    if (covered.length) loaded.fail["keyboard focus lands under a bar that stays put (scroll-padding, or room for the bar)"] = covered;
   }
   if (options.press) await timePress(page, options.press, loaded);
   loaded.untried = await inPage(page, untriedControls);
