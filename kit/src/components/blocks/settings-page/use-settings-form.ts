@@ -1,6 +1,7 @@
 import { type RefObject, useEffect, useRef, useState } from "react";
 
 import { pluralOf } from "../shared/format";
+import { keepDraft, readDraft } from "./draft";
 import { countChanges, looksLikeEmail, type SaveProblem, type SaveResult, type SaveSettings, type SectionId, type SettingsForm } from "./data";
 
 export type EmailField = "email" | "invoiceEmail";
@@ -23,7 +24,7 @@ interface SettingsFormOptions {
   send: SaveSettings;
   /** Signs the person in again after the session ran out. */
   signIn: () => Promise<void>;
-  /** Keeps unsaved edits on the device under this name, so a reload or a closed tab does not lose them. */
+  /** Keeps unsaved edits on the device under this name, so a reload or a closed tab does not lose them; only the edited fields are kept. */
   draftKey?: string;
   /** The id of a field's control, so a refused save can focus it. */
   fieldId: (key: string) => string;
@@ -71,14 +72,23 @@ function useLandFocus(notice: RefObject<HTMLDivElement | null>) {
   return { field, onNotice };
 }
 
-/** Runs `retry` when the connection comes back, while `waiting` for it. */
+/**
+ * Runs `retry` when the connection comes back, while `waiting` for it. The browser does not
+ * always say so (a server out of reach while the network is up), so coming back to the tab
+ * tries too.
+ */
 function useBackOnline(waiting: boolean, retry: () => void) {
   const latest = useLatest(retry);
   useEffect(() => {
     if (!waiting) return;
     const again = () => latest.current();
+    const shown = () => document.visibilityState === "visible" && again();
     window.addEventListener("online", again);
-    return () => window.removeEventListener("online", again);
+    document.addEventListener("visibilitychange", shown);
+    return () => {
+      window.removeEventListener("online", again);
+      document.removeEventListener("visibilitychange", shown);
+    };
   }, [waiting]);
 }
 
@@ -137,34 +147,15 @@ function useConflict({ problem, form, saved, notice, panel, run, focusInBar, ...
   return { resolve, discard };
 }
 
-/** The unsaved edits kept on the device under `key`, over the saved values. Storage that is full or switched off is not an error. */
-function readDraft(key: string | undefined, initial: SettingsForm): SettingsForm {
-  if (!key) return initial;
-  try {
-    const kept = window.sessionStorage.getItem(key);
-    return kept ? { ...initial, ...(JSON.parse(kept) as Partial<SettingsForm>) } : initial;
-  } catch {
-    return initial;
-  }
-}
-
-/** Keeps the edits while there are any, and forgets them once saved or discarded. */
-function keepDraft(key: string | undefined, form: SettingsForm, saved: SettingsForm) {
-  if (!key) return;
-  try {
-    if (countChanges(form, saved) === 0) window.sessionStorage.removeItem(key);
-    else window.sessionStorage.setItem(key, JSON.stringify(form));
-  } catch {
-    // The draft is a convenience: without storage the edits still sit on screen.
-  }
-}
-
+/** The errors left once the fields in `keys` were edited. */
+const without = (errors: FieldErrors, keys: string[]): FieldErrors => (keys.some((key) => key in errors) ? Object.fromEntries(Object.entries(errors).filter(([key]) => !keys.includes(key))) : errors);
 const savedSaid = (count: number) => `${count} ${pluralOf(count, "change", "changes")} saved.`;
 const FAILED: SaveResult = { ok: false, reason: "failed" };
 
 /**
  * The settings form: the section shown, the values as edited and as last saved, and the save.
- * Every save, a resumed one too, refuses an invalid address at its field, and only one is
+ * Every way to save, the button and the shortcut alike, takes one path: signed out, it offers
+ * the sign-in. Every save, a resumed one too, refuses an invalid address at its field, and only one is
  * ever on its way. When it cannot go through (a failure, a session that ran out, no
  * connection, someone else's edit to the same field) every change stays on screen and the
  * way on is offered; nothing is overwritten silently.
@@ -172,9 +163,10 @@ const FAILED: SaveResult = { ok: false, reason: "failed" };
 export function useSettingsForm({ initial, send, signIn, draftKey, fieldId, bar, barMessage, panel, notice }: SettingsFormOptions) {
   const [active, setActive] = useState<SectionId>("profile");
   const [saved, setSaved] = useState<SettingsForm>(initial);
-  const [form, setForm] = useState<SettingsForm>(() => readDraft(draftKey, initial));
+  const [restored] = useState(() => readDraft(draftKey, initial));
+  const [form, setForm] = useState<SettingsForm>(restored.form);
   const [busy, setBusy] = useState<"saving" | "signing-in" | null>(null);
-  const [problem, setProblem] = useState<SaveProblem | null>(null);
+  const [problem, setProblem] = useState<SaveProblem | null>(restored.problem);
   const [justSaved, setJustSaved] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [announce, setAnnounce] = useState("");
@@ -184,8 +176,7 @@ export function useSettingsForm({ initial, send, signIn, draftKey, fieldId, bar,
   const sending = useRef(false);
   const focusInBar = () => Boolean(bar.current?.contains(document.activeElement));
   const changes = countChanges(form, saved);
-  useEffect(() => keepDraft(draftKey, form, saved), [draftKey, form, saved]);
-
+  useEffect(() => keepDraft(draftKey, form, saved, problem?.reason === "conflict" ? problem.theirs : null), [draftKey, form, saved, problem]);
   // An address at fault stops the save at its field, with focus there.
   const refused = (next: SettingsForm) => {
     const found = findErrors(next);
@@ -215,6 +206,7 @@ export function useSettingsForm({ initial, send, signIn, draftKey, fieldId, bar,
       if (!alive.current) return;
       setBusy(null);
       if (!result.ok) {
+        setAnnounce(""); // the page's alert says the reason; "Saving" is not left standing
         setProblem(result);
         land.onNotice.current = result.reason === "conflict";
         return;
@@ -236,12 +228,11 @@ export function useSettingsForm({ initial, send, signIn, draftKey, fieldId, bar,
     // A plain failure is forgotten on the next edit; a lost session, connection or a conflict is not.
     setProblem((current) => (current?.reason === "failed" ? null : current));
     setAnnounce("");
-    const cleared = Object.keys(patch).filter((key) => key in errors);
-    if (cleared.length) setErrors((current) => Object.fromEntries(Object.entries(current).filter(([key]) => !cleared.includes(key))));
+    setErrors((current) => without(current, Object.keys(patch)));
   };
 
   const save = () => {
-    if (changes > 0 && !busy && problem?.reason !== "conflict") run(form, saved);
+    if (changes > 0 && !busy && problem?.reason !== "conflict") return problem?.reason === "signed-out" ? signInAgain() : run(form, saved);
   };
 
   // Signed in again, the save resumes with nothing retyped. A sign-in that fails leaves the edits and the offer.

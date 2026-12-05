@@ -56,6 +56,9 @@ jobs:
   runner, and seeded with sample data, never a customer's.
 - One steps file per screen, kept beside the code it walks, so a pull request that
   changes a screen changes its walk in the same diff.
+- The names each walk asserted are kept in `.pomeranian/steps-history.json`, in the folder
+  the measure runs from. Commit that file: a runner starts empty, and without it a build
+  cannot warn that a step walked before is gone.
 - `--axe` adds axe-core's findings when the project already has it as a dependency.
 - A check that fails on a pull request is fixed or ruled on by the owner
   (`.pomeranian/rulings.md`). It is never skipped by loosening the command.

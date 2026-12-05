@@ -109,6 +109,8 @@ export function useDataTable({ rows, columns, noun, labels, pageSize, locale, on
   const sortBy = (column: DataColumn) => {
     const descending = sort?.key === column.key && !sort.descending;
     setSort({ key: column.key, descending });
+    // A new order starts at its first row: page 3 of another order is nowhere the person chose.
+    setPage(0);
     setTicked(new Set());
     setAnnounce(labels.sorted(column.label, descending));
   };

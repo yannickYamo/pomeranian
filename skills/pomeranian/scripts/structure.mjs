@@ -11,6 +11,8 @@
 // 2. One home per rule: no sentence of 12 or more words appears in two files.
 // 3. Size: a SKILL.md body stays under 1,200 words, a reference under 3,200, so the
 //    guidance stays short enough to read whole.
+// 4. Frontmatter: every skill and agent opens with a name and a description that a strict
+//    YAML reader takes, so no loader drops the file. A value holding ": " is quoted.
 
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
@@ -137,6 +139,28 @@ for (const file of skills) {
 for (const file of references) {
   const count = words(readFileSync(file, "utf8"));
   if (count > 3200) findings.push(`${rel(file)} is ${count} words; keep a reference under 3,200`);
+}
+
+// 4. Frontmatter
+// A plain value a strict reader stops at or misreads: a ": " inside it, a trailing ":", a
+// " #" (a comment from there on), or a first character YAML keeps for itself.
+const quoted = (value) => /^"(?:[^"\\]|\\.)*"$/.test(value) || /^'(?:[^']|'')*'$/.test(value);
+const unsafe = (value) => /: |:$| #/.test(value) || /^[[\]{}>|*&!%@`#,?'"]|^- /.test(value);
+for (const file of [...skills, ...markdown(path.join(repo, "agents"))]) {
+  const front = /^---\n([\s\S]*?)\n---\n/.exec(readFileSync(file, "utf8"))?.[1];
+  if (front === undefined) {
+    findings.push(`${rel(file)} has no frontmatter`);
+    continue;
+  }
+  const keys = new Set();
+  for (const line of front.split("\n")) {
+    const [, key, value = ""] = /^([A-Za-z][\w-]*):(?: +(.*))?$/.exec(line) ?? [];
+    if (!key) findings.push(`${rel(file)} frontmatter has a line that is not "key: value": ${line.slice(0, 40)}`);
+    else if (!quoted(value.trim()) && unsafe(value.trim()))
+      findings.push(`${rel(file)} frontmatter "${key}" needs quotes: a strict YAML reader stops inside it`);
+    if (key) keys.add(key);
+  }
+  for (const need of ["name", "description"]) if (!keys.has(need)) findings.push(`${rel(file)} frontmatter has no ${need}`);
 }
 
 for (const finding of findings) console.log(`FAIL ${finding}`);

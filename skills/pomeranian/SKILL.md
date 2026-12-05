@@ -1,6 +1,6 @@
 ---
 name: pomeranian
-description: Best practice for building a front end people love to use, and which design tool to use for each part. It starts from the customer (who it is for, what hurts, what they came to do), decides what each screen leads with and what it hides, picks the smallest set of tools for the look (Taste, Impeccable, motion and component tools), and ends with a review by their critics. Use for any UI work: building, redesigning or reviewing a page, app screen, dashboard, component or animation, or when asked for "pomeranian" or to make it delightful. Not for backend work.
+description: 'Best practice for building a front end people love to use, and which design tool to use for each part. It starts from the customer (who it is for, what hurts, what they came to do), decides what each screen leads with and what it hides, picks the smallest set of tools for the look (Taste, Impeccable, motion and component tools), and ends with a review by their critics. Use for any UI work: building, redesigning or reviewing a page, app screen, dashboard, component or animation, or when asked for "pomeranian" or to make it delightful. Not for backend work.'
 license: MIT
 compatibility: Any agent that reads skills. The measure needs Node 20 or later and Chrome or Playwright's Chromium; it reads any page served over http.
 ---

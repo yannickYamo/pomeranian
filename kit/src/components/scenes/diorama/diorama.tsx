@@ -119,7 +119,7 @@ export function Diorama(props: DioramaProps) {
           {live && wanted && (
             <Fallback onFail={() => setFailed(true)}>
               <Suspense fallback={null}>
-                <Scene stations={stations} items={items} decor={decor} palette={palette} playing={playing} onReady={() => setReady(true)} />
+                <Scene stations={stations} items={items} decor={decor} palette={palette} playing={playing} onReady={() => setReady(true)} onLost={() => setFailed(true)} />
               </Suspense>
             </Fallback>
           )}

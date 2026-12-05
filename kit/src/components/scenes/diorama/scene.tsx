@@ -24,6 +24,8 @@ export type SceneProps = {
   palette: Palette;
   playing: boolean;
   onReady: () => void;
+  /** The browser took the 3D context away mid-session: the canvas is blank from here on. */
+  onLost: () => void;
 };
 
 const CAMERA_AT: [number, number, number] = [
@@ -85,7 +87,7 @@ function Labels({ stations, palette }: { stations: Station[]; palette: Palette }
   ));
 }
 
-function Workshop({ stations, items, decor, palette }: Omit<SceneProps, "playing" | "onReady">) {
+function Workshop({ stations, items, decor, palette }: Omit<SceneProps, "playing" | "onReady" | "onLost">) {
   const n = stations.length;
   return (
     <group>
@@ -103,7 +105,7 @@ function Workshop({ stations, items, decor, palette }: Omit<SceneProps, "playing
   );
 }
 
-export default function Scene({ stations, items, decor, palette, playing, onReady }: SceneProps) {
+export default function Scene({ stations, items, decor, palette, playing, onReady, onLost }: SceneProps) {
   // The labels join once the first frame is drawn: drei's Html can miss its first render
   // when it mounts in the same commit as the canvas, and the still's labels cover until then.
   const [drawn, setDrawn] = useState(false);
@@ -117,6 +119,7 @@ export default function Scene({ stations, items, decor, palette, playing, onRead
       onCreated={({ gl }) => {
         gl.toneMapping = NeutralToneMapping;
         gl.setClearColor(0x000000, 0);
+        gl.domElement.addEventListener("webglcontextlost", onLost, { once: true });
       }}
     >
       <Fit />

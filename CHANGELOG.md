@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.4.0
+
+- **A draft that never puts back an old value.** The settings page keeps only the fields the person edited, on the device, across a reload or a closed tab. Opened again, every other field shows what is saved now, and a field both the person and someone else changed is asked about, theirs beside yours.
+- **A failed save is said aloud.** The reason goes into an alert that is on the page before it has words, and "Saving" is not left standing. `measure.mjs` no longer counts an alert as spoken when its role is added to an element in the same moment as its words.
+- **One path for every save.** Control or Command with S takes the button's path: signed out, it signs in again and then saves.
+- **Smaller kit fixes.** Sorting the data table starts at its first page; the offline save also retries when the person comes back to the tab; the diorama shows its still picture when the browser takes the 3D context away.
+- **New rules in the guide.** `references/forms-and-tables.md`: what a draft holds, one path for every save, a sort that starts at page one, and how a failed save is spoken.
+- **Loads in any agent.** Every skill and agent opens with frontmatter a strict YAML reader takes, and `structure.mjs` checks it. The manual install names all four agents.
+- **A licence is part of the yes.** A component under a licence that limits selling or use waits for the owner, and each added component is listed with its licence.
+
 ## 2.3.0
 
 - **Forms, tables and failed saves.** A new reference, `references/forms-and-tables.md`: conventional patterns first on a screen used all day; how a form asks, checks and saves; how a table sorts, filters, selects, pages and restacks; and what a save does when the person was signed out, someone else changed the same thing, or the connection dropped.

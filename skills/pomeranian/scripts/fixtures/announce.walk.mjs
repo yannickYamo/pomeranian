@@ -1,6 +1,6 @@
 // Walks announce.html: one check after each press, so each finding lands on its own state.
 export default async function steps({ page, check }) {
-  for (const id of ["moves", "expands", "says", "warns", "copy", "remove", "like", "silent", "clears"]) {
+  for (const id of ["moves", "expands", "says", "warns", "copy", "remove", "like", "silent", "dressed", "clears"]) {
     await page.click(`#${id}`);
     await check(`after ${id}`);
   }

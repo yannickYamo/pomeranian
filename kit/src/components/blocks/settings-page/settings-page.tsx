@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 import { BlockFrame } from "../shared/block-frame";
 import { ConflictNotice } from "./conflict-notice";
 import { SAVED, SECTIONS, type SaveResult, type SaveSettings, type SectionId, type SettingsForm } from "./data";
-import { SaveBar } from "./save-bar";
+import { PROBLEMS, SaveBar } from "./save-bar";
 import { SectionContent } from "./sections";
 import { SectionTabs } from "./section-tabs";
 import { useSettingsForm } from "./use-settings-form";
@@ -30,7 +30,7 @@ export interface SettingsPageProps {
   save?: SaveSettings;
   /** Signs the person in again after a save found the session gone; the save then resumes. */
   signIn?: () => Promise<void>;
-  /** Keeps unsaved edits in this tab's storage under this name, so a reload does not lose them. Left out, nothing is stored. */
+  /** Keeps the edited fields on the device under this name, so a reload or a closed tab does not lose them. Left out, nothing is stored. */
   draftKey?: string;
   className?: string;
 }
@@ -109,6 +109,10 @@ export function SettingsPage({ initial = SAVED, save: send = saveAfterAMoment, s
           />
           <p role="status" className="sr-only">
             {settings.announce}
+          </p>
+          {/* Always on the page, so its words are spoken when they change. A conflict is said by its own notice. */}
+          <p role="alert" className="sr-only">
+            {problem && !settings.busy && problem.reason !== "conflict" ? PROBLEMS[problem.reason] : ""}
           </p>
         </div>
       </div>
