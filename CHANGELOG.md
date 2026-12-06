@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.10.1
+
+- **Failure states judged fairly.** A long list that becomes a short message keeps its place: the region only fails when it collapses (under half its height and under 48 px). An empty state that is good news ("No orders waiting") is let off the next step with `emptyAction: false`. A real figure such as "500 orders" is no longer read as the machine talking; "status 500" and "HTTP 502" still are. Only the forced requests' own failures are left out of the report, so any other console error in that time is still the page's.
+- **Each failure says the fix.** "No control in the region: offer the next step there (try again, or the first action)", and the like for each rule.
+- **Text over a picture the pointer passes through is read.** A canvas sky or a decorative photo made with `pointer-events: none` was skipped by the pixel contrast check; it is now judged like any other picture.
+
 ## 2.10.0
 
 - **The failure states are measured, not hoped for.** A new standing fragment, `scripts/fragments/failure-states.mjs`, opens a screen again with its data requests answered empty, with a server error, three seconds late and with the connection gone, and measures each. Every one must keep its place, say what happened in new words rather than the machine's ("undefined", "status 500", "Failed to fetch") and offer a next step; an error and an offline state must also be in a status or alert region. The slow state is measured while it waits and again when the data arrives. The failures it forces are not reported as the page's own.

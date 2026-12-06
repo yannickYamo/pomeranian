@@ -12,21 +12,25 @@
   li { padding: 8px 0; border-bottom: 1px solid #c4c4c4; }
   button { font: inherit; padding: 8px 16px; min-height: 44px; }
   button:active { transform: translateY(1px); }
-  .good #orders { min-height: 200px; }
+  .good #orders { min-height: 120px; }
 </style>
 </head>
 <body>
 <!-- A screen whose list comes from orders.json. As served, a failure shows the machine's
      words ("Error: ..."), an empty answer leaves nothing, and a late answer collapses the
      list. ?good says each in words, keeps the list's place, offers a next step and puts a
-     failure in a status region that was on the page before. -->
+     failure in a status region that was on the page before. With ?good, &long shows forty
+     orders, so a short message replaces a long list; &calm makes the empty state good news
+     with nothing to do; &stray logs an error that has nothing to do with the data. -->
 <main>
   <h1>Orders</h1>
   <section id="orders" aria-label="Orders"></section>
   <p id="said" role="status"></p>
 </main>
 <script>
-  const good = new URLSearchParams(location.search).has("good");
+  const query = new URLSearchParams(location.search);
+  const good = query.has("good");
+  if (query.has("stray")) console.error("the weather widget could not start");
   if (good) document.body.classList.add("good");
   const list = document.getElementById("orders");
   const said = document.getElementById("said");
@@ -36,10 +40,12 @@
     try {
       const answer = await fetch("orders.json", { cache: "no-store" });
       if (!answer.ok) throw new Error(`status ${answer.status}`);
-      const orders = await answer.json();
+      let orders = await answer.json();
+      if (query.has("long") && orders.length) orders = Array.from({ length: 40 }, (_, i) => ({ ...orders[i % orders.length], name: `Order ${i + 1}` }));
       said.textContent = "";
       if (!orders.length) {
-        show(good ? `<p>No orders yet. New orders appear here as they come in.</p><button type="button">Take an order</button>` : "");
+        if (good && query.has("calm")) return show(`<p>No orders waiting. Everything is served.</p>`);
+        show(good ? `<p>No orders yet. Your first 500 orders carry no fee.</p><button type="button">Take an order</button>` : "");
         return;
       }
       show(`<ul>${orders.map((o) => `<li>${o.name}, ${o.items} items</li>`).join("")}</ul>`);

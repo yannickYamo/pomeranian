@@ -142,6 +142,9 @@ spawn run form "$base/form.html" --widths 390 --steps "$here/fixtures/form.walk.
 spawn run form-good "$base/form.html?good" --widths 390 --steps "$here/fixtures/form.walk.mjs"
 spawn run states "$base/states.html" --widths 390 --steps "$here/fixtures/states.walk.mjs"
 spawn run states-good "$base/states.html?good" --widths 390 --steps "$here/fixtures/states.walk.mjs"
+spawn run states-long "$base/states.html?good&long" --widths 390 --steps "$here/fixtures/states.walk.mjs"
+spawn run states-calm "$base/states.html?good&calm" --widths 390 --steps "$here/fixtures/states.walk.mjs"
+spawn run states-stray "$base/states.html?good&stray" --widths 390 --steps "$here/fixtures/states.walk.mjs"
 spawn run announce "$base/announce.html" --widths 1280 --steps "$here/fixtures/announce.walk.mjs"
 spawn run media "$base/media.html" --widths 1280
 spawn run media-good "$base/media.html?good" --widths 1280,390
@@ -445,6 +448,18 @@ refuse states.html "failed requests"
 refuse states.html "console errors"
 use states-good
 expect "states.html?good" "0 failing check(s), 0 warning(s)"
+# A long list that becomes a short message keeps its place; an empty state that is good news
+# needs no action when the walk says so; a real figure of 500 is not the machine talking; an
+# error that has nothing to do with the forced requests is still the page's.
+use states-long
+expect "states.html?good&long" "0 failing check(s), 0 warning(s)"
+use states-calm
+expect "states.html?good&calm" "0 failing check(s), 0 warning(s)"
+use states-stray
+expect "states.html?good&stray" "FAIL console errors"
+expect "states.html?good&stray" "- the weather widget could not start"
+refuse "states.html?good&stray" "orders.json"
+count=$((count + 1))
 # New words after a press are fine when focus moves to them, the button says its own
 # change, a status already there changes or an alert is shown; a label, a removed chip and
 # a ticking clock are not new words. The silent ones fail: at once, after the loading
@@ -470,12 +485,13 @@ use onpicture
 expect onpicture.html "FAIL text on a picture under WCAG AA (read from the pixels behind it)"
 expect onpicture.html "- p#on-photo"
 expect onpicture.html "- p#on-canvas"
+expect onpicture.html "- p#on-fog"
 refuse onpicture.html "- p#on-stars"
-expect onpicture.html "INFO text on a picture, read from its pixels: 3"
+expect onpicture.html "INFO text on a picture, read from its pixels: 4"
 refuse onpicture.html "check contrast by eye"
 use onpicture-good
 expect "onpicture.html?good" "0 failing check(s)"
-expect "onpicture.html?good" "INFO text on a picture, read from its pixels: 3"
+expect "onpicture.html?good" "INFO text on a picture, read from its pixels: 4"
 use reach
 expect reach.html "FAIL the viewport meta blocks zoom"
 expect reach.html "FAIL keyboard focus lands under a bar that stays put"

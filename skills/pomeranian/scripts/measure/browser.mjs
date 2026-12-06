@@ -6,7 +6,7 @@ import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { forced } from "./forced.mjs";
+import { forced, wasForced } from "./forced.mjs";
 import { announceScript } from "./probes/announce.mjs";
 import { keyboardPass, pasteBlocked, pressTracker } from "./probes/focus.mjs";
 import { inPage, pageHelpers } from "./probes/helpers.mjs";
@@ -49,12 +49,16 @@ export async function launch(chromium) {
 
 const favicon = (address) => /\/favicon\.ico(\?|$)/.test(address || "");
 // A failure forced on purpose, or the browser's own request for an icon, is not the page's fault.
-const ignored = (page, address) => forced.has(page) || favicon(address);
+const ignored = (page, address) => wasForced(page, address) || favicon(address);
+// While requests are failed on purpose, the page logging that a request failed is handling it.
+const networkLine = (page, text) =>
+  forced.has(page) && /Failed to fetch|NetworkError|Load failed|net::ERR_|status (code )?5\d\d/i.test(text);
 
 // Console errors and failed requests, kept for the report.
 function watchErrors(page, consoleErrors, failedRequests) {
   page.on("console", (message) => {
-    if (message.type() === "error" && !ignored(page, message.location()?.url)) consoleErrors.add(message.text().slice(0, 140));
+    if (message.type() === "error" && !ignored(page, message.location()?.url) && !networkLine(page, message.text()))
+      consoleErrors.add(message.text().slice(0, 140));
   });
   if (!failedRequests) return;
   page.on("pageerror", (error) => forced.has(page) || consoleErrors.add(String(error.message).slice(0, 140)));
