@@ -54,8 +54,10 @@ export default async function steps({ page, check, phone }) {
 - **Standing fragments:** every amount field runs `scripts/fragments/input-fuzz.mjs`,
   every name field `scripts/fragments/worst-case.mjs`, every screen's first view
   `scripts/fragments/first-view.mjs` with that screen's jobs (a control that serves
-  none is folded or cut). Dates and addresses get a wrong, a pasted and an empty entry
-  by hand. Each fragment's options are in its header.
+  none is folded or cut). Every screen whose data comes over the network runs
+  `scripts/fragments/failure-states.mjs` with its data requests: empty, a server error,
+  three seconds late and offline, each in words, in its place, with a next step. Dates
+  and addresses get a wrong, a pasted and an empty entry by hand. Each fragment's options are in its header.
 - **A state meant to show loading** is declared, `check("connecting", { loading: true })`;
   so is a live indicator that never clears, or every state waits the whole timeout.
 - Name it `<screen>.walk.mjs` beside the project's tests: a name with `.test.` or

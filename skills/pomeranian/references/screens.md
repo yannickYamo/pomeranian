@@ -130,6 +130,7 @@ Built with the component, not after. A design with only its happy state is not d
   disabled a refusal.
 - **Empty** says what belongs here and offers one action. **Error** says what happened,
   what was kept and the next step, at the place. **Success** is said once, where it happened.
+  The walk forces them on each screen's data (`scripts/fragments/failure-states.mjs`).
 - **Stale**, **held** (an earlier moment, never rewritten by a control) and **stopped**
   (with how long ago) are states too.
 - Long, short and missing content: wrap, truncate with the full text reachable, or an

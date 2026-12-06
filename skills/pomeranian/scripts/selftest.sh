@@ -140,6 +140,8 @@ spawn run bad-ready "$base/bad.html" --widths 1280,390 --ready "body"
 spawn run rules "$base/rules.html" --widths 390
 spawn run form "$base/form.html" --widths 390 --steps "$here/fixtures/form.walk.mjs"
 spawn run form-good "$base/form.html?good" --widths 390 --steps "$here/fixtures/form.walk.mjs"
+spawn run states "$base/states.html" --widths 390 --steps "$here/fixtures/states.walk.mjs"
+spawn run states-good "$base/states.html?good" --widths 390 --steps "$here/fixtures/states.walk.mjs"
 spawn run announce "$base/announce.html" --widths 1280 --steps "$here/fixtures/announce.walk.mjs"
 spawn run media "$base/media.html" --widths 1280
 spawn run media-good "$base/media.html?good" --widths 1280,390
@@ -428,6 +430,21 @@ expect "modal.html?sheet" "behind the open dialog"
 count=$((count + 5))
 use form-good
 expect "form.html?good" "0 failing check(s), 0 warning(s)"
+# The failure states a steps file never reaches, forced on the data requests: an empty answer
+# that leaves nothing, a server error and a lost connection shown in the machine's words, a
+# late answer that collapses the list. Put right, nothing is raised, and the failures forced
+# on purpose are not reported as the page's own.
+use states
+for want in "orders: empty keeps its place: 0 of" "orders: empty says what happened in words: no new words in the region" \
+  "orders: empty offers a next step: no control in the region" "orders: server error says what happened in words: shows \"status 500\"" \
+  "orders: server error is said aloud: no status or alert region holds the words" "orders: slow keeps its place while waiting: 0 of" \
+  "orders: offline says what happened in words: shows \"Failed to fetch\"" "orders: offline offers a next step: no control in the region"; do
+  expect states.html "$want"; count=$((count + 1))
+done
+refuse states.html "failed requests"
+refuse states.html "console errors"
+use states-good
+expect "states.html?good" "0 failing check(s), 0 warning(s)"
 # New words after a press are fine when focus moves to them, the button says its own
 # change, a status already there changes or an alert is shown; a label, a removed chip and
 # a ticking clock are not new words. The silent ones fail: at once, after the loading
@@ -657,5 +674,5 @@ else
   echo "good.html failed:"; grep "^FAIL" "$out"; status=1
 fi
 
-[ "$status" -eq 0 ] && echo "selftest: bad.html, rules.html and form.html trip $count named lines, the scale, empty-page, stepped-state, walk-budget, dark, look, edge, ready, loading, picture, inventory, recording, steps-history, flags, config, media, pixels, reach, summary, axe, trace and selection checks fire, good.html raises nothing"
+[ "$status" -eq 0 ] && echo "selftest: bad.html, rules.html and form.html trip $count named lines, the scale, empty-page, stepped-state, walk-budget, dark, look, edge, ready, loading, picture, inventory, recording, steps-history, flags, config, media, pixels, failure-states, reach, summary, axe, trace and selection checks fire, good.html raises nothing"
 exit "$status"
