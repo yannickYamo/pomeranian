@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: yannickYamo/pomeranian
-          ref: v2.11.0
+          ref: v2.12.0
           path: .pomeranian-skill
       - uses: actions/setup-node@v4
         with:
@@ -47,6 +47,18 @@ jobs:
         run: >
           node .pomeranian-skill/skills/pomeranian/scripts/measure.mjs http://127.0.0.1:4173/
           --steps design/app.walk.mjs --summary "$GITHUB_STEP_SUMMARY"
+```
+
+## A gate for the agent itself
+Also optional. In Claude Code, a Stop hook can refuse "done" until the result is backed:
+the agent writes its result to `.pomeranian/result.json`, and the hook runs the checker,
+which opens the measure's run record and the judges' reports. Exit 2 sends the agent back
+with the problems named; a session with no result is left alone. Add it to the project's
+`.claude/settings.json`, with the path to where this skill is installed:
+
+```json
+{"hooks": {"Stop": [{"hooks": [{"type": "command",
+  "command": "[ -f .pomeranian/result.json ] || exit 0; node ~/.claude/skills/pomeranian/scripts/result-check.mjs .pomeranian/result.json >&2 || exit 2"}]}]}}
 ```
 
 ## Keeping it honest

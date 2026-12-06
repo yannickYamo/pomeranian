@@ -168,11 +168,19 @@ Time and tokens are part of the product. Each step is boxed:
   or a recording (`verify.md`), and tell the script what "answered" looks like instead
   of raising the wait.
 - **Measure** one width while building; the full walk before the review and after fixes.
+  Pictures are the window by default, the cheapest for a model to read; `--full-shots`
+  only where the lower half is judged.
+- **No progress stops a round.** When the measure's `Next:` line says the same checks
+  failed as in the run before, change the approach once, then hand over
+  (`stopped_by: "no progress"`).
 - Say in the hand-over what was skipped and why.
 
 ## 9. The fleet (optional)
 
-When the session can start agents, each part can run in its own fresh context; the
+One agent is the default: a fleet costs several times one agent's tokens, so start agents
+only for work that runs side by side. Every brief puts what does not change first (the
+skill, the references, the pack) and the round's findings last, so the stable part is
+read from cache. When the session can start agents, each part can run in its own fresh context; the
 session running the skill (the conductor) starts them and judges what comes back. Most
 harnesses stop a started agent from starting more, so only the conductor fans out.
 

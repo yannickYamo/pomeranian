@@ -666,9 +666,26 @@ check_result "$work/result-unmeasured.json"
 expect "result unmeasured" "result was not measured, and not_verified does not say why"
 sed 's/"measure_exit": 1/"measure_exit": null/' "$here/fixtures/result-good.json" >"$work/result-unmeasured-said.json"
 check_result "$work/result-unmeasured-said.json" || { echo "result-check: not measured, with the reason, did not pass"; status=1; }
+# Receipts: a result that names the measure's run record is held to it. The states run ended
+# with exit 1, so a result claiming 1 passes, one claiming 0 is caught, and a judge report
+# that does not exist is named.
+record="$work/states/.pomeranian/measure-last.json"
+[ -f "$record" ] || { echo "measure: no run record written"; status=1; }
+sed "s|\"stopped_by\": \"round limit\"|\"stopped_by\": \"round limit\", \"receipts\": {\"measure\": \"$record\"}|" "$here/fixtures/result-good.json" >"$work/result-backed.json"
+check_result "$work/result-backed.json" || { echo "result-check: a result its run record backs did not pass"; cat "$out"; status=1; }
+sed 's/"measure_exit": 1/"measure_exit": 0/' "$work/result-backed.json" >"$work/result-unbacked.json"
+check_result "$work/result-unbacked.json"
+[ "$?" -eq 1 ] && grep -q "the run record says 1" "$out" || { echo "result-check: a claim its run record contradicts was not caught"; status=1; }
+sed "s|\"receipts\": {|\"receipts\": {\"judges\": [\"$work/no-such-judge.md\"], |" "$work/result-backed.json" >"$work/result-nojudge.json"
+check_result "$work/result-nojudge.json"
+[ "$?" -eq 1 ] && grep -q "no-such-judge.md does not exist" "$out" || { echo "result-check: a missing judge report was not caught"; status=1; }
+grep -q "^Next: " "$outs/states.out" || { echo "measure: no Next line"; status=1; }
 echo '{"cases": []}' >"$work/no-cases.json"; echo '{}' >"$work/no-picks.json"
 if node "$here/selection-eval.mjs" "$work/no-cases.json" "$work/no-picks.json" >"$out" 2>&1; then echo "selection-eval: an empty eval passed"; status=1; fi
-check_result "$work/agent-result.json" || { echo "result-check: the example in agents/pomeranian.md is not valid"; status=1; }
+# Checked where a passing run left its record, which the example names as its receipt.
+DIR=example run example "$base/good.html" --widths 1280
+echo "ship" >"$work/example/.pomeranian/judge-walk.md"
+(cd "$work/example" && check_result "$work/agent-result.json") || { echo "result-check: the example in agents/pomeranian.md is not valid"; cat "$out"; status=1; }
 # Called through a symlink (as /tmp is on some systems), it still checks.
 ln -s "$here" "$work/scripts-link"
 node "$work/scripts-link/result-check.mjs" "$here/fixtures/result-bad.json" >"$out" 2>&1
@@ -701,5 +718,5 @@ else
   echo "good.html failed:"; grep "^FAIL" "$out"; status=1
 fi
 
-[ "$status" -eq 0 ] && echo "selftest: bad.html, rules.html and form.html trip $count named lines, the scale, empty-page, stepped-state, walk-budget, dark, look, edge, ready, loading, picture, inventory, recording, steps-history, flags, config, media, pixels, failure-states, one-look, reach, summary, axe, trace and selection checks fire, good.html raises nothing"
+[ "$status" -eq 0 ] && echo "selftest: bad.html, rules.html and form.html trip $count named lines, the scale, empty-page, stepped-state, walk-budget, dark, look, edge, ready, loading, picture, inventory, recording, steps-history, flags, config, media, pixels, failure-states, one-look, reach, summary, axe, trace, receipts and selection checks fire, good.html raises nothing"
 exit "$status"

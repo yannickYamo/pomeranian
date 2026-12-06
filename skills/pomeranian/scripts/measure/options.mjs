@@ -20,12 +20,12 @@ const VALUE_FLAGS = new Set([
   "summary",
   "config",
 ]);
-const SWITCHES = new Set(["decision", "json", "dark", "help", "page", "axe"]);
+const SWITCHES = new Set(["decision", "json", "dark", "help", "page", "axe", "full-shots"]);
 const DEFAULT_TIMEOUT_S = 30;
 const MAX_TIMEOUT_S = 3600;
 export const USAGE =
   'usage: node measure.mjs <url> [--widths 1280,390] [--steps <file.mjs>] [--scale 13,15,20] [--decision] [--press "<selector>"] [--dark] [--page] [--sample <hosts|none>] [--wait <ms>] [--max <n>] [--json]\n' +
-  '                        [--ready "<selector>"] [--timeout <s>] [--shots <dir>] [--inventory <file.json>] [--compare <before.json>] [--har <file.har>] [--summary <file.md>] [--axe] [--config <file.json>]\n' +
+  '                        [--ready "<selector>"] [--timeout <s>] [--shots <dir>] [--full-shots] [--inventory <file.json>] [--compare <before.json>] [--har <file.har>] [--summary <file.md>] [--axe] [--config <file.json>]\n' +
   "See optional/verify.md for what it checks and how to write a steps file.";
 
 // The flags as written: `--name value`, `--name=value` or a switch; the first bare word is the url.
@@ -96,6 +96,7 @@ export function parseArgs(argv) {
     ready: flags.ready ?? null,
     timeoutMs: timeout * 1000,
     shots: flags.shots ?? null,
+    fullShots: Boolean(flags["full-shots"]),
     inventory: flags.inventory ?? null,
     compare: flags.compare ?? null,
     har: flags.har ?? null,

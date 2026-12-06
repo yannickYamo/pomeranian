@@ -70,6 +70,7 @@ import { launch, loadPlaywright, measureWidth } from "./measure/browser.mjs";
 import { compareInventories } from "./measure/inventory.mjs";
 import { withConfig } from "./measure/limits.mjs";
 import { parseArgs, USAGE } from "./measure/options.mjs";
+import { recordRun } from "./measure/record.mjs";
 import { firstLine, print, push, summary, tally } from "./measure/report.mjs";
 import { oneLookPerAction } from "./measure/state.mjs";
 import { keepStepsCumulative } from "./measure/steps.mjs";
@@ -179,9 +180,14 @@ async function main() {
   tally(report);
   run.report = report;
   writeFiles(options, run);
-  if (options.json) console.log(JSON.stringify(report, null, 2));
-  else print(report, options.maxShown);
-  return report.fail ? 1 : 0;
+  const exit = report.fail ? 1 : 0;
+  const next = recordRun(report, options, exit);
+  if (options.json) console.log(JSON.stringify({ ...report, next }, null, 2));
+  else {
+    print(report, options.maxShown);
+    console.log(next);
+  }
+  return exit;
 }
 
 try {

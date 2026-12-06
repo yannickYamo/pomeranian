@@ -41,4 +41,8 @@ receipts are your own runs.
 - minor findings, listed only;
 - what you could not cover.
 
+Keep the reply under about 1,500 tokens: write the full critique to
+`.pomeranian/judge-<lens>.md` and name that file, so the conductor reads the verdict,
+not the whole walk.
+
 Edit nothing in the project, and never edit a check, a steps assertion or a rule.

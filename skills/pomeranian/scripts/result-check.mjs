@@ -3,7 +3,10 @@
 //
 //   node result-check.mjs <result.json>
 //
-// Exit 0 when it is valid, 1 with each problem named, 2 on a usage error. It reads the
+// Exit 0 when it is valid, 1 with each problem named, 2 on a usage error. When the result
+// names its receipts, they are opened: the measure's run record must exist, have measured
+// at least one state and end with the exit code the result claims, and each judge's report
+// must exist. Paths are read from the folder it is run in, else beside the result. It reads the
 // subset of JSON Schema the result schema uses (type, enum, required, properties,
 // additionalProperties, items, minimum, maximum, maxItems), with no dependency.
 
@@ -49,6 +52,33 @@ function contradictions(result) {
   return found;
 }
 
+/** Claims the receipts do not back. */
+function unbacked(result, resultFile) {
+  const found = [];
+  const locate = (file) => [path.resolve(file), path.resolve(path.dirname(resultFile), file)].find((at) => fs.existsSync(at));
+  const measure = result.receipts?.measure;
+  if (measure) {
+    const at = locate(measure);
+    const record = (() => {
+      try {
+        return at && JSON.parse(fs.readFileSync(at, "utf8"));
+      } catch {
+        return null;
+      }
+    })();
+    if (!record) found.push(`receipts.measure ${measure} cannot be read`);
+    else {
+      if (record.exit !== result.measure_exit)
+        found.push(`result says measure_exit ${result.measure_exit}, the run record says ${record.exit}`);
+      if (!record.states) found.push("the run record measured no state");
+    }
+  } else if (result.measure_exit !== null && result.receipts) found.push("result says it was measured and names no run record");
+  for (const report of result.receipts?.judges ?? []) if (!locate(report)) found.push(`receipts.judges ${report} does not exist`);
+  if (result.verdict === "ship" && result.self_reviewed === false && result.receipts && !result.receipts.judges?.length)
+    found.push("result says a fresh reviewer gave the verdict and names no judge report");
+  return found;
+}
+
 function main(argv) {
   if (argv.length !== 1 || argv[0].startsWith("-")) {
     console.error("usage: result-check.mjs <result.json>");
@@ -62,7 +92,7 @@ function main(argv) {
     return 2;
   }
   const shaped = problems(result, schema);
-  const found = shaped.length ? shaped : contradictions(result);
+  const found = shaped.length ? shaped : [...contradictions(result), ...unbacked(result, argv[0])];
   if (!found.length) {
     console.log("result: valid");
     return 0;
