@@ -71,7 +71,7 @@ Each pick is a Tools line entry, keyed by the part names in
 | Spark **(yes)** | A real place or product as a gaussian splat, mixed with three.js | A hero where the real thing, captured, is the point | Anything a photo does as well; low-end phones without the poster | `npm i -E @sparkjsdev/spark@2.4.0`, MIT; capture with a phone app, never the graphdeco trainer (non-commercial) | A compressed SPZ or SOG file; a poster still |
 | blender-web-3d-skill **(yes)** | Headless Blender to GLB to Three.js | The object must be modelled | A primitive will do | Blender, third-party | The object |
 | **Imagery** (`imagery`, `demo`; `visuals.md` picks the family first) | | | | | |
-| The kit's scenes | Isometric line scene, exploded layer stack, soft 3D diorama | A process, a product among its tools, a warm consumer story | One figure answers the job | In `kit/`; the diorama adds three.js | Tokens, still frame |
+| The kit's scenes | Isometric line scene, exploded layer stack, soft 3D diorama, product stage, scroll film | A process, a product among its tools, a warm consumer story, the product as an object, a place travelled by scrolling | One figure answers the job | In `kit/`; the diorama adds three.js | Tokens, still frame |
 | 3dicons | CC0 rendered 3D objects | One object, no time to model | A scene with its own light | Download, CC0 | Credit optional |
 | `dimensional-drawing` | Anatomy or spec sheet of a component | How a component is built | Marketing hero | Skill | The component |
 | One icon set (Lucide, Phosphor, Tabler) | Icons in the text colour | One set per project | The project has one | npm | |

@@ -148,7 +148,7 @@ export function modalState(h) {
 // Where focus settles after a Tab in an open modal: inside it, or somewhere else, named.
 // Settled is on one element for two frames and not on a focus guard (a hidden or zero-size
 // sentinel a modal puts on each side, which hands focus back on its own); a busy machine
-// may take a while, so the wait is capped at 1.5 s rather than fixed.
+// may take a while, so the wait is capped at 1.5 s, or 6 s while focus is still on a guard.
 function settledModalFocus() {
   const guard = (a) => {
     const r = a.getBoundingClientRect();
@@ -168,7 +168,15 @@ function settledModalFocus() {
       if (!done) resolve(read());
       done = true;
     };
-    setTimeout(finish, 1500);
+    // Still on a guard at the cap, the modal has not handed focus back yet: that is a slow
+    // machine, not an escape, so it is given until 6 s before it is read as it stands.
+    let waited = 0;
+    const cap = () => {
+      waited += 1500;
+      if (waited < 6000 && document.activeElement && guard(document.activeElement)) setTimeout(cap, 1500);
+      else finish();
+    };
+    setTimeout(cap, 1500);
     const tick = () => {
       const a = document.activeElement;
       frames = a === last ? frames + 1 : 0;

@@ -29,6 +29,24 @@ export function loopLaws({ add, h, targets }) {
   for (const item of autoplay) add("warn", "motion plays on its own with no pause control", item);
 }
 
+// A video used as the picture (no controls of its own). On a phone it plays only when muted
+// and inline; until its file arrives the page paints its poster, or nothing; and one far
+// below the first screen has no reason to load with the page.
+export function mediaLaws({ add, h }) {
+  for (const video of document.querySelectorAll("video")) {
+    if (video.controls || !h.visible(video)) continue;
+    const r = video.getBoundingClientRect();
+    if (r.width < 48 || r.height < 48) continue;
+    const name = h.label(video);
+    if (video.autoplay && !(video.muted && video.playsInline))
+      add("fail", "a video that plays on its own is not muted and inline (a phone leaves it blank or opens it full screen)", name);
+    if (!video.poster) add("fail", "a video used as the picture has no poster (nothing is painted until its file arrives)", name);
+    const far = r.top + scrollY > innerHeight * 3;
+    if (far && (video.autoplay || video.preload === "auto" || video.readyState > 1))
+      add("warn", "a video far below the first screen loads with the page (preload=none, and play it near the viewport)", name);
+  }
+}
+
 // A value with its var() tokens replaced by what the root defines.
 export function resolveVars(text, depth = 0) {
   if (depth > 5) return text;
@@ -177,6 +195,10 @@ export function motionProbe(h) {
     if (!moved.length && !endless) continue;
     const name = animation.animationName || animation.transitionProperty || "animation";
     found.push(`${el ? h.tag(el, 1) : "?"}: ${name}${endless ? " (endless)" : ""}${moved.length ? ` moves ${moved.join(",")}` : ""}`);
+  }
+  // A film that is part of the picture is motion too: under reduced motion it rests on its poster.
+  for (const video of document.querySelectorAll("video")) {
+    if (!video.paused && !video.ended && !video.controls && h.visible(video)) found.push(`${h.tag(video, 1)}: a video plays on its own`);
   }
   return found;
 }

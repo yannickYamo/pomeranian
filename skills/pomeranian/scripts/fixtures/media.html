@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101820">
+<title>Media fixture: videos used as the picture</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; font: 16px/1.5 Georgia, serif; color: #14181d; background: #f4f1ea; }
+  main { max-width: 40rem; margin: 0 auto; padding: 24px; }
+  video { display: block; width: 320px; height: 180px; background: #1d2a3a; }
+  button { font: inherit; min-height: 44px; padding: 0 16px; }
+  button:active { transform: translateY(1px); }
+  .far { margin-top: 3200px; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none; transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Videos used as the picture</h1>
+  <p>Each one below stands for a hero film. The plain page plants the faults; with ?good they are put right.</p>
+  <div id="stage"></div>
+  <p><button id="pause" hidden>Pause the film</button></p>
+  <div id="below"></div>
+</main>
+<script>
+  const good = location.search === "?good";
+  const still = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='180'%3E%3Crect width='320' height='180' fill='%231d2a3a'/%3E%3C/svg%3E";
+  const film = (id, set) => {
+    const video = document.createElement("video");
+    video.id = id;
+    video.loop = true;
+    video.setAttribute("aria-label", `Film ${id}`);
+    set(video);
+    video.src = "loop.webm";
+    return video;
+  };
+  const quiet = (video) => { video.muted = true; video.playsInline = true; };
+  const stage = document.getElementById("stage");
+  if (good) {
+    // Muted and inline, a poster, a pause control, and it does not start under reduced motion.
+    const video = film("fine", (v) => { quiet(v); v.poster = still; v.preload = "none"; });
+    stage.append(video);
+    const pause = document.getElementById("pause");
+    pause.hidden = false;
+    pause.onclick = () => (video.paused ? video.play() : video.pause());
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) video.play();
+  } else {
+    // Plays on its own with sound on and not inline: a phone shows it blank or full screen.
+    stage.append(film("loud", (v) => { v.autoplay = true; v.poster = still; }));
+    // No poster: nothing is painted until the file arrives. It also plays under reduced motion.
+    stage.append(film("bare", (v) => { quiet(v); v.autoplay = true; }));
+    // Three screens down, loading with the page.
+    const far = film("far", (v) => { quiet(v); v.autoplay = true; v.poster = still; });
+    far.className = "far";
+    document.getElementById("below").append(far);
+  }
+</script>
+</body>
+</html>

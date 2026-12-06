@@ -1103,7 +1103,118 @@ async function tableStates({ page, check, assert }, table) {
 }
 
 // ---- Scenes ----
+// A product on a stage: every way to change the item, the change said, and the dark ground.
+async function productStage({ page, check, assert }) {
+  const block = page.locator("#product-stage-block");
+  const stage = block.locator("[data-product-stage]");
+  const said = () => block.getByRole("status").innerText();
+  const ground = () => stage.locator("> div").first().evaluate((el) => getComputedStyle(el).backgroundColor);
+  await block.scrollIntoViewIfNeeded();
+  await check("stage: default");
+  const first = await ground();
+  await block.getByRole("button", { name: "Next" }).click();
+  await block.getByRole("heading", { name: "Mango smoothie" }).waitFor();
+  await page.waitForTimeout(500);
+  assert(
+    "stage: Next shows the next item, says so, and the ground changes with it",
+    (await said()) === "Mango smoothie, 2 of 3" && (await ground()) !== first,
+    `${await said()} | ${await ground()}`,
+  );
+  await check("stage: second item");
+  await block.getByRole("button", { name: "Mango smoothie" }).focus();
+  await page.keyboard.press("ArrowRight");
+  await block.getByRole("heading", { name: "Greens smoothie" }).waitFor();
+  await page.waitForTimeout(500);
+  assert(
+    "stage: the arrow keys change the item from the picker",
+    (await said()) === "Greens smoothie, 3 of 3",
+    await said(),
+  );
+  await check("stage: dark ground");
+  await block.getByRole("button", { name: "Add to bag" }).click();
+  assert(
+    "stage: the action acts on the item on the stage",
+    (await page.locator("#product-stage-block + [role=status]").innerText()) === "Greens smoothie added to your bag.",
+  );
+  await page.click("#stage-still");
+  await block.getByRole("button", { name: "Next" }).click();
+  await block.getByRole("heading", { name: "Mango smoothie" }).waitFor();
+  assert(
+    "stage: still, the item changes and nothing travels",
+    (await stage.getAttribute("data-product-stage")) === "still",
+  );
+  await check("stage: reduced motion");
+  await page.click("#stage-long");
+  await check("stage: long content");
+  await page.click("#stage-one");
+  assert(
+    "stage: one item has no picker",
+    (await block.getByRole("button", { name: "Next" }).count()) === 0,
+  );
+  await check("stage: one item");
+}
+
+// A film scrubbed by the scroll: the poster first, the frame and the chapter follow the
+// scroll, the stage stays put for one screen, and every chapter's words are in the page.
+async function scrollFilm({ page, check, assert }) {
+  const film = page.locator("#scroll-film-block [data-scroll-film]");
+  const to = (part) =>
+    film.evaluate((el, at) => {
+      const track = el.firstElementChild;
+      const span = track.offsetHeight - track.firstElementChild.offsetHeight;
+      scrollTo(0, track.getBoundingClientRect().top + scrollY + span * at);
+    }, part);
+  const shown = () => film.locator("[data-film-chapter=shown] h3").allInnerTexts();
+  const reached = (part) =>
+    page.waitForFunction(
+      (at) => Math.abs(Number(document.querySelector("#scroll-film-block [data-film-progress]")?.dataset.filmProgress) - at) < 0.03,
+      part,
+    );
+  await to(0);
+  await film.locator("canvas:not(.invisible)").waitFor();
+  assert(
+    "film: every chapter's words are in the page from the start",
+    (await film.locator("h3").count()) === 3 && (await film.locator("img").getAttribute("alt")).length > 20,
+  );
+  await check("film: the start");
+  await to(0.5);
+  await reached(0.5);
+  await page.waitForTimeout(400);
+  assert(
+    "film: midway, the second chapter is shown and the stage has stayed put",
+    (await shown()).join() === "First light" &&
+      Math.abs(await film.evaluate((el) => el.firstElementChild.firstElementChild.getBoundingClientRect().top)) < 2,
+    (await shown()).join(),
+  );
+  await check("film: midway");
+  await to(1);
+  await reached(1.0);
+  await page.waitForTimeout(400);
+  assert("film: the end shows the last chapter", (await shown()).join() === "Open for the day", (await shown()).join());
+  assert(
+    "film: the stage is held for one screen of scrolling, no more",
+    await film.evaluate((el) => el.firstElementChild.offsetHeight <= el.firstElementChild.firstElementChild.offsetHeight * 2 + 1),
+  );
+  await check("film: the end");
+  await page.click("#film-still");
+  const still = page.locator("#scroll-film-block [data-scroll-film=still]");
+  await still.waitFor();
+  assert(
+    "film: still, it is the poster with every chapter set out",
+    (await still.locator("canvas").count()) === 0 && (await still.locator("[data-film-chapter=shown]").count()) === 3,
+  );
+  await check("film: reduced motion");
+  await page.click("#film-long");
+  await check("film: long content");
+}
+
+async function stageScenes(api) {
+  await productStage(api);
+  await scrollFilm(api);
+}
+
 async function scenes(api) {
+  await stageScenes(api);
   const { page, check, assert } = api;
   const scene = page.locator("#iso-scene");
   const current = () => scene.locator("li[aria-current=step]").innerText();
