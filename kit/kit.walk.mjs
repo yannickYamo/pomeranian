@@ -1226,6 +1226,19 @@ async function atmosphere({ page, check, assert }) {
     assert(`atmosphere: the ${kind} is drawn and moving`, (await scene.getAttribute("data-state")) === "live" && (await moving()), await scene.getAttribute("data-state"));
     await check(`atmosphere: ${kind}`);
   }
+  // A lost context leaves the ground; when the browser gives it back, the sky comes back.
+  // The extension is kept from before the loss: a lost context hands out none.
+  const context = (call) =>
+    block.locator("canvas").evaluate((el, name) => {
+      el.lose ??= el.getContext("webgl2")?.getExtension("WEBGL_lose_context");
+      el.lose?.[name]();
+    }, call);
+  await context("loseContext");
+  await block.locator("[data-state=plain]").waitFor({ timeout: 5_000 }).catch(() => {});
+  const plain = (await scene.getAttribute("data-state")) === "plain";
+  await context("restoreContext");
+  await block.locator("[data-state=live]").waitFor({ timeout: 15_000 }).catch(() => {});
+  assert("atmosphere: a lost context shows the ground, and the sky returns with it", plain && (await moving()), await scene.getAttribute("data-state"));
   const pause = block.getByRole("button", { name: "Pause the background" });
   await pause.click();
   await block.locator("[data-state=paused]").waitFor();

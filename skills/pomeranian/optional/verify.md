@@ -86,7 +86,8 @@ never stopped loading, console errors and failed requests, sideways scroll and t
 the edge, zoom blocked in the viewport meta, lost or invisible focus, focus under a bar
 that stays put and modals that leak it, a press that changes the
 screen with nothing announced, small, unnamed or competing
-controls, contrast under WCAG AA, motion under reduced motion, a film used as the picture
+controls, contrast under WCAG AA (text on a picture, a canvas or a film read against the
+pixels behind it, at their weakest tenth), motion under reduced motion, a film used as the picture
 that is not muted and inline or has no poster, layout shift over 0.1, a
 slow press, a walk over budget, a lost figure on a redesign, and the cheap mechanical
 checks of Vercel's web interface guidelines. It warns on craft a person decides: cut-off

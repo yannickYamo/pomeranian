@@ -18,6 +18,8 @@ const LATE_RUN = 20;
 interface Program {
   gl: WebGL2RenderingContext;
   draw: (time: number, pointer: [number, number]) => void;
+  /** Gives the program, its shaders and its buffer back to the GPU. */
+  free: () => void;
 }
 
 function compile(gl: WebGL2RenderingContext, type: number, source: string) {
@@ -25,22 +27,37 @@ function compile(gl: WebGL2RenderingContext, type: number, source: string) {
   if (!shader) return null;
   gl.shaderSource(shader, source);
   gl.compileShader(shader);
-  return gl.getShaderParameter(shader, gl.COMPILE_STATUS) ? shader : null;
+  if (gl.getShaderParameter(shader, gl.COMPILE_STATUS) || gl.isContextLost()) return shader;
+  // Said in the console, so a mistake in a shader fails the measure instead of passing as a plain ground.
+  console.error(`atmosphere: a shader did not compile: ${gl.getShaderInfoLog(shader) ?? ""}`);
+  gl.deleteShader(shader);
+  return null;
 }
 
 /** The compiled atmosphere, or null where it cannot be made. */
 function build(canvas: HTMLCanvasElement, kind: AtmosphereKind, colors: AtmosphereColors): Program | null {
   const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "low-power" });
-  const vertex = gl && compile(gl, gl.VERTEX_SHADER, VERTEX);
-  const fragment = gl && compile(gl, gl.FRAGMENT_SHADER, fragmentOf(kind));
-  const program = gl?.createProgram();
-  if (!gl || !vertex || !fragment || !program) return null;
+  if (!gl || gl.isContextLost()) return null;
+  const vertex = compile(gl, gl.VERTEX_SHADER, VERTEX);
+  const fragment = compile(gl, gl.FRAGMENT_SHADER, fragmentOf(kind));
+  const program = gl.createProgram();
+  const buffer = gl.createBuffer();
+  const free = () => {
+    gl.deleteProgram(program);
+    gl.deleteShader(vertex);
+    gl.deleteShader(fragment);
+    gl.deleteBuffer(buffer);
+  };
+  if (!vertex || !fragment || !program || !buffer) return free(), null;
   gl.attachShader(program, vertex);
   gl.attachShader(program, fragment);
   gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+    console.error(`atmosphere: the shaders did not link: ${gl.getProgramInfoLog(program) ?? ""}`);
+    return free(), null;
+  }
   gl.useProgram(program);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const at = gl.getAttribLocation(program, "p");
   gl.enableVertexAttribArray(at);
@@ -55,7 +72,7 @@ function build(canvas: HTMLCanvasElement, kind: AtmosphereKind, colors: Atmosphe
     gl.uniform2f(pointer, lean[0], lean[1]);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
-  return { gl, draw };
+  return { gl, draw, free };
 }
 
 /** Where the pointer leans, from -1 to 1 each way, eased; it stays in the middle on touch. */
@@ -127,28 +144,38 @@ export function useAtmosphere(root: RefObject<HTMLElement | null>, canvas: RefOb
   const clock = useRef(STILL_AT);
   const palette = JSON.stringify(colors);
 
-  // Made once per atmosphere and palette, and only when it first comes on screen.
+  // Made once per atmosphere and palette, and only when it first comes on screen; made again
+  // when a lost context comes back, and given back to the GPU when it changes or leaves.
   const wanted = onScreen || made.current !== null;
+  const [restored, setRestored] = useState(0);
   useEffect(() => {
     const el = canvas.current;
     if (!el || !wanted) return;
-    const program = build(el, kind, JSON.parse(palette) as AtmosphereColors);
-    made.current = program;
-    if (!program) return setState("plain");
-    fit(el, 1);
-    program.draw(clock.current, [0, 0]);
-    setState("still");
+    let gone = false;
     const lost = (event: Event) => {
       event.preventDefault();
+      gone = true;
       made.current = null;
       setState("plain");
     };
+    const back = () => setRestored((count) => count + 1);
     el.addEventListener("webglcontextlost", lost);
+    el.addEventListener("webglcontextrestored", back);
+    const program = build(el, kind, JSON.parse(palette) as AtmosphereColors);
+    made.current = program;
+    if (program) {
+      fit(el, 1);
+      program.draw(clock.current, [0, 0]);
+    }
+    setState(program ? "still" : "plain");
     return () => {
       el.removeEventListener("webglcontextlost", lost);
+      el.removeEventListener("webglcontextrestored", back);
+      // Objects from before a loss belong to no context: there is nothing to give back.
+      if (program && !gone && !program.gl.isContextLost()) program.free();
       made.current = null;
     };
-  }, [canvas, kind, palette, wanted]);
+  }, [canvas, kind, palette, wanted, restored]);
 
   useEffect(() => {
     const el = canvas.current;

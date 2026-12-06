@@ -143,6 +143,8 @@ spawn run form-good "$base/form.html?good" --widths 390 --steps "$here/fixtures/
 spawn run announce "$base/announce.html" --widths 1280 --steps "$here/fixtures/announce.walk.mjs"
 spawn run media "$base/media.html" --widths 1280
 spawn run media-good "$base/media.html?good" --widths 1280,390
+spawn run onpicture "$base/onpicture.html" --widths 1280
+spawn run onpicture-good "$base/onpicture.html?good" --widths 1280
 spawn run reach "$base/reach.html" --widths 1280,390 --summary "$work/reach.md"
 spawn run reach-scalable "$base/reach.html?scalable" --widths 390 --summary "$work/reach.md"
 run summary-locked "$base/good.html" --widths 1280 --summary "$work/no-such-folder/s.md"
@@ -445,6 +447,18 @@ refuse media.html "- video#far \"Film far\" has no poster"
 use media-good
 expect "media.html?good" "0 failing check(s)"
 refuse "media.html?good" "a video"
+
+# Text on a picture is judged against the pixels behind it, not the page's colour.
+use onpicture
+expect onpicture.html "FAIL text on a picture under WCAG AA (read from the pixels behind it)"
+expect onpicture.html "- p#on-photo"
+expect onpicture.html "- p#on-canvas"
+refuse onpicture.html "- p#on-stars"
+expect onpicture.html "INFO text on a picture, read from its pixels: 3"
+refuse onpicture.html "check contrast by eye"
+use onpicture-good
+expect "onpicture.html?good" "0 failing check(s)"
+expect "onpicture.html?good" "INFO text on a picture, read from its pixels: 3"
 use reach
 expect reach.html "FAIL the viewport meta blocks zoom"
 expect reach.html "FAIL keyboard focus lands under a bar that stays put"
@@ -643,5 +657,5 @@ else
   echo "good.html failed:"; grep "^FAIL" "$out"; status=1
 fi
 
-[ "$status" -eq 0 ] && echo "selftest: bad.html, rules.html and form.html trip $count named lines, the scale, empty-page, stepped-state, walk-budget, dark, look, edge, ready, loading, picture, inventory, recording, steps-history, flags, config, media, reach, summary, axe, trace and selection checks fire, good.html raises nothing"
+[ "$status" -eq 0 ] && echo "selftest: bad.html, rules.html and form.html trip $count named lines, the scale, empty-page, stepped-state, walk-budget, dark, look, edge, ready, loading, picture, inventory, recording, steps-history, flags, config, media, pixels, reach, summary, axe, trace and selection checks fire, good.html raises nothing"
 exit "$status"

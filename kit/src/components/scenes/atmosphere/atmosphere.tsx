@@ -27,9 +27,13 @@ export interface AtmosphereProps {
   children?: ReactNode;
 }
 
+// The scrim belongs to the words, not to the stage: however many lines they wrap to, the
+// ground lies under every one of them at 80% or more, and fades out above them.
 const SCRIMS = {
-  bottom: "bg-[linear-gradient(to_top,color-mix(in_oklab,var(--ground)_88%,transparent),transparent_62%)]",
-  center: "bg-[radial-gradient(ellipse_at_center,color-mix(in_oklab,var(--ground)_72%,transparent),transparent_70%)]",
+  bottom:
+    "inset-x-0 -top-24 bottom-0 bg-[linear-gradient(to_top,color-mix(in_oklab,var(--ground)_90%,transparent),color-mix(in_oklab,var(--ground)_80%,transparent)_calc(100%-6rem),transparent)]",
+  center:
+    "-inset-x-16 -inset-y-12 bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--ground)_85%,transparent)_70%,transparent)]",
 };
 
 export function Atmosphere({ kind, colors, words = "bottom", still = false, className, children }: AtmosphereProps) {
@@ -59,8 +63,10 @@ export function Atmosphere({ kind, colors, words = "bottom", still = false, clas
         aria-hidden="true"
         className={cn("absolute inset-0 -z-20 size-full transition-opacity duration-(--dur-slow) ease-(--ease-out)", drawn ? "opacity-100" : "opacity-0")}
       />
-      <div aria-hidden="true" className={cn("absolute inset-0 -z-10", SCRIMS[words])} />
-      <div className="relative w-full p-6 @2xl:p-10">{children}</div>
+      <div className={cn("relative isolate p-6 @2xl:p-10", words === "bottom" && "w-full")}>
+        <div aria-hidden="true" className={cn("absolute -z-10", SCRIMS[words])} />
+        {children}
+      </div>
       {!reduced && state !== "plain" && (
         <Button
           variant="outline"

@@ -1,0 +1,150 @@
+// Text on a picture, read from the pixels behind it. The page marks such text and keeps
+// its lines and ink (probes/text.mjs, `pictured`); here its ink is made clear for one
+// screenshot, so what is left under each line is the picture alone, and each line is
+// judged against those pixels.
+
+import { inflateSync } from "node:zlib";
+
+import { firstLine, push } from "./report.mjs";
+
+const SIGNATURE = "89504e470d0a1a0a";
+
+/**
+ * A PNG as rows of RGBA bytes. Takes the 8-bit, non-interlaced RGB and RGBA files a browser
+ * writes for a screenshot; anything else throws, naming what it is.
+ * @param {Buffer} file
+ * @returns {{width: number, height: number, data: Uint8Array}} four bytes per pixel
+ */
+export function decodePng(file) {
+  if (file.subarray(0, 8).toString("hex") !== SIGNATURE) throw new Error("not a PNG");
+  let width = 0;
+  let height = 0;
+  let type = 0;
+  const parts = [];
+  for (let at = 8; at + 8 <= file.length;) {
+    const length = file.readUInt32BE(at);
+    const name = file.toString("latin1", at + 4, at + 8);
+    const body = file.subarray(at + 8, at + 8 + length);
+    if (name === "IHDR") {
+      [width, height, type] = [body.readUInt32BE(0), body.readUInt32BE(4), body[9]];
+      if (body[8] !== 8 || (type !== 2 && type !== 6) || body[12] !== 0)
+        throw new Error(`a PNG of depth ${body[8]}, colour type ${type}, interlace ${body[12]}`);
+    } else if (name === "IDAT") parts.push(body);
+    else if (name === "IEND") break;
+    at += 12 + length;
+  }
+  const raw = inflateSync(Buffer.concat(parts));
+  const step = type === 6 ? 4 : 3;
+  const stride = width * step;
+  const rows = new Uint8Array(stride * height);
+  for (let y = 0; y < height; y++) unfilter(raw, rows, y, stride, step);
+  const data = new Uint8Array(width * height * 4);
+  for (let i = 0, j = 0; i < width * height; i++, j += step) {
+    data.set([rows[j], rows[j + 1], rows[j + 2], step === 4 ? rows[j + 3] : 255], i * 4);
+  }
+  return { width, height, data };
+}
+
+/** Undoes one row's PNG filter, from `raw` (a filter byte, then the row) into `rows`. */
+function unfilter(raw, rows, y, stride, step) {
+  const filter = raw[y * (stride + 1)];
+  const from = y * (stride + 1) + 1;
+  const at = y * stride;
+  for (let x = 0; x < stride; x++) {
+    const left = x >= step ? rows[at + x - step] : 0;
+    const up = y > 0 ? rows[at + x - stride] : 0;
+    const corner = x >= step && y > 0 ? rows[at + x - stride - step] : 0;
+    let add = 0;
+    if (filter === 1) add = left;
+    else if (filter === 2) add = up;
+    else if (filter === 3) add = (left + up) >> 1;
+    else if (filter === 4) {
+      const guess = left + up - corner;
+      const [a, b, c] = [Math.abs(guess - left), Math.abs(guess - up), Math.abs(guess - corner)];
+      add = a <= b && a <= c ? left : b <= c ? up : corner;
+    } else if (filter !== 0) throw new Error(`a PNG row with filter ${filter}`);
+    rows[at + x] = (raw[from + x] + add) & 255;
+  }
+}
+
+const channel = (value) => {
+  const v = value / 255;
+  return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+};
+const luminance = (r, g, b) => 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+
+/**
+ * How a line of text reads on the pixels behind it: the contrast its ink makes with each
+ * pixel under its lines, taken at the weakest tenth, so a few stars or a sparkle behind one
+ * letter do not decide it but a bright patch under a word does.
+ * @param {{width: number, height: number, data: Uint8Array}} image
+ * @param {number[][]} lines [left, top, right, bottom] in the image's pixels
+ * @param {number[]} ink [r, g, b, alpha]
+ * @returns {number|null} the contrast ratio, or null when no pixel was under the lines
+ */
+export function contrastOnPixels(image, lines, ink) {
+  const ratios = [];
+  const [r, g, b, alpha] = ink;
+  for (const [left, top, right, bottom] of lines) {
+    for (let y = Math.max(0, top); y < Math.min(image.height, bottom); y++) {
+      for (let x = Math.max(0, left); x < Math.min(image.width, right); x++) {
+        const i = (y * image.width + x) * 4;
+        const [pr, pg, pb] = [image.data[i], image.data[i + 1], image.data[i + 2]];
+        const under = luminance(pr, pg, pb);
+        const over = luminance(r * alpha + pr * (1 - alpha), g * alpha + pg * (1 - alpha), b * alpha + pb * (1 - alpha));
+        const [hi, lo] = over > under ? [over, under] : [under, over];
+        ratios.push((hi + 0.05) / (lo + 0.05));
+      }
+    }
+  }
+  if (!ratios.length) return null;
+  ratios.sort((m, n) => m - n);
+  return ratios[Math.floor(ratios.length * 0.1)];
+}
+
+/** Hides the marked text's ink for one screenshot, then puts the page back as it was. */
+async function pictureWithoutInk(page) {
+  const style = await page.addStyleTag({
+    content: "[data-pomeranian-ink]{color:transparent!important;-webkit-text-fill-color:transparent!important;transition:none!important}",
+  });
+  try {
+    return await page.screenshot({ type: "png", scale: "css", caret: "hide", timeout: 15_000 });
+  } finally {
+    await style.evaluate((el) => el.remove()).catch(() => {});
+  }
+}
+
+const FAILS = "text on a picture under WCAG AA (read from the pixels behind it)";
+
+/**
+ * Judges the text a state found on a picture against the picture's own pixels, and takes
+ * the marks off the page. A screenshot that cannot be taken or read leaves that text to
+ * the eye, and says so.
+ */
+export async function pictureContrast(page, result) {
+  const pictured = result.pictured ?? [];
+  delete result.pictured;
+  if (!pictured.length) return;
+  try {
+    const image = decodePng(await pictureWithoutInk(page));
+    let read = 0;
+    for (const { label, ink, needed, lines } of pictured) {
+      const ratio = contrastOnPixels(image, lines, ink);
+      if (ratio === null) continue;
+      read++;
+      if (ratio + 0.005 < needed)
+        push(result.fail, FAILS, `${label} is ${ratio.toFixed(2)}:1 where the picture is least kind to it, needs ${needed}:1`);
+    }
+    push(result.info, "text on a picture, read from its pixels", String(read));
+  } catch (error) {
+    push(
+      result.info,
+      "text on a picture or gradient (check contrast by eye)",
+      `${pictured.length}: the picture could not be read (${firstLine(error)})`,
+    );
+  } finally {
+    await page
+      .evaluate(() => document.querySelectorAll("[data-pomeranian-ink]").forEach((el) => el.removeAttribute("data-pomeranian-ink")))
+      .catch(() => {});
+  }
+}
