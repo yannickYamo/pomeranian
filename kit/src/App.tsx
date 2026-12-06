@@ -49,6 +49,7 @@ import { HoldPart, NumberTickerPart, SegmentedPart, StatusBadgePart, SubmitPart,
 import { IsoLinePart } from "./demos/scenes";
 import { LayerStackPart } from "./demos/scenes-stack";
 import { DioramaPart } from "./demos/scenes-diorama";
+import { AtmospherePart } from "./demos/scenes-atmosphere";
 import { ProductStagePart, ScrollFilmPart } from "./demos/scenes-stage";
 import { Part } from "./part";
 
@@ -474,6 +475,7 @@ export default function App() {
         <SettingsPart />
         <DataTablePart />
         <h2 className="pt-4 text-lg font-medium">Scenes</h2>
+        <AtmospherePart />
         <ProductStagePart />
         <ScrollFilmPart />
         <IsoLinePart />

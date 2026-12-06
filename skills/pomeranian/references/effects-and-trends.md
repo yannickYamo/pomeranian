@@ -88,6 +88,41 @@ effect: it needs a picture or footage of this product, and it is only as good as
 - The heavy-piece rules above hold for each, and `measure.mjs` fails a film that is not
   muted and inline, has no poster, or still plays under reduced motion.
 
+## Atmospheres: a living sky behind the first screen
+The background that makes a page feel like a place: a galaxy, a sky torn open, an eclipse.
+Light, gas and fluid are drawn live by one fragment shader: no file to load, the
+project's own colours, and it leans with the pointer. A thing with objects in it (a
+floating island, a character, a city) is a film, and follows the film rules above.
+
+| Atmosphere | How it is drawn | It says |
+|---|---|---|
+| Nebula | Noise fed back into its own position twice, so the gas folds; dust lanes dim the stars behind | Vast, unhurried, unknown |
+| Spiral galaxy | Two arms on a logarithmic spiral in a tilted disc, knots of light along them, a hot core | Scale, a centre everything turns on |
+| Eclipse, corona | A dark disc; flames from noise read around the circle and thinned with distance; a thin bright ring | An arrival, one moment |
+| Planet horizon | A huge circle below the screen: a thin bright line of air, a wide haze, lights on the night side | Overview, reach, calm |
+| Aurora | Curtains hung from wavering lines, fading upwards, streaked along their length | Quiet wonder, the north, signal |
+| Torn sky, rift | A ragged line that breathes open in a clouded sky; another sky through it, its light spilling on the clouds | A break from before, a way through |
+| Black hole | A disc of light bent round a dark circle: the far side lifted above it, one side brighter | Gravity, the irreversible |
+| Warp, star tunnel | Stars streaked from one vanishing point, faster towards the edge | Speed, departure |
+| Liquid chrome, silk | A height field from slow noise, lit as metal or as cloth with one soft highlight | Luxury, material, calm |
+| Dot terrain | A grid of points lifted by a travelling wave, fading with distance | Data, signal, the measurable |
+| Light sweep, horizon glow | One soft band of light on black, drifting; the quietest of these | Focus, a product about to appear |
+
+- **In the kit:** `scenes/atmosphere` draws the first six (`kind`), each from four colours:
+  the ground and three lights. Pass the project's palette; the atmosphere's own colours are
+  a starting point, never the brand. The others are built the same way, from its hook.
+- **Chosen by what it says**, from the brief's world, never because it is impressive. One
+  per page, behind the first screen or one chapter; a page of them is a screensaver.
+- **Slow.** A sky moves at the edge of notice: a nebula takes a minute to change shape.
+  Fast motion behind words is a distraction, and it is what makes these look cheap.
+- **The words win.** They sit on a scrim of the ground colour, and the brightest part of
+  the picture is composed away from them. Contrast is measured against the ground.
+- **It costs nothing when unseen.** Drawn only on screen and with the tab in front, at 1.5
+  canvas pixels per pixel at most, smaller when frames run late. It has a pause control,
+  one still frame under reduced motion, and the ground alone where WebGL is missing.
+- **Depth comes from layers:** far stars that barely move, the body, a near haze, and a
+  vignette. Dithered by one grey level, or a dark gradient bands.
+
 ## Where the picture comes from
 In this order, and the hand-over says which:
 1. **The owner's own:** product photographs, renders, footage. Ask for them before

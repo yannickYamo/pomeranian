@@ -23,6 +23,7 @@ screenshot or a figure, not an illustration.
 | The product itself is the picture | The product's own UI as the hero, cursor demos | `stageshow` | Either |
 | A ground or a picture with texture | Dither, halftone, grain, mesh | Paper Shaders | Loud; static when quiet |
 | One product, or a few of a kind, shown as the object itself | Product stage: the object before a huge word, the ground changing with the pick | `kit/src/components/scenes/product-stage` | Loud |
+| A feeling of place behind the first screen: vast, calm, an arrival, a way through | Atmosphere: a nebula, galaxy, eclipse, planet horizon, aurora or torn sky drawn live by a shader | `kit/src/components/scenes/atmosphere` | Loud; quiet: the light sweep, or none |
 | A place, a making or a journey, travelled by scrolling | Scroll film: stills scrubbed by the scroll, with chapters of words | `kit/src/components/scenes/scroll-film` | Loud; quiet: `still` only |
 | One real 3D object | A model in the page | React Three Fiber; 3dicons (CC0); from a photo, Stable Fast 3D **(yes)**; `blender-web-3d-skill` **(yes)** | Loud |
 | A real place or product, captured | A gaussian splat in the page | Spark **(yes)**, with a poster still | Loud |

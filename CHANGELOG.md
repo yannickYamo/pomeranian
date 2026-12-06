@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.7.0
+
+- **Atmospheres.** A new kit scene, `scenes/atmosphere`: a living sky behind the first screen, drawn on the spot by one fragment shader. Six of them: a nebula, a spiral galaxy, an eclipse, a planet's horizon, an aurora and a sky torn open onto light. No picture or film to load and no 3D library; each takes four colours, so it is the project's own. The ground is painted before the first frame and stays where WebGL is missing, the words sit on a scrim, and it rests off screen, when paused and under reduced motion.
+- **How each sky is made.** `references/effects-and-trends.md` has a new section: eleven atmospheres, how each is drawn, what it says, and the rules that keep one from looking cheap (slow, one per page, the words win, nothing spent when unseen).
+
 ## 2.6.0
 
 - **Unit tests.** The logic that needs no page is tested on its own with Node's test runner, in seconds and with no new dependency: the measure's flags, limits, inventory comparison, report and steps history (`skills/pomeranian/scripts/test/`), and the kit's draft, settings rules and table filter, sort and pages (`kit/test/`). `npm test` runs them in both, and so does CI.

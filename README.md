@@ -67,12 +67,12 @@ Your components come first. A tool joins only for a job they don't do well, with
 
 ## The kit
 
-Agents build faster and better from parts that already work. The kit has 19 proven pieces on top of the basic controls:
+Agents build faster and better from parts that already work. The kit has 20 proven pieces on top of the basic controls:
 
 - **Small moments:** a figure that rolls, a submit button that shows progress then a check, an undo with a draining ring, hold to confirm, a status badge, a segmented control.
 - **AI and agents:** a prompt box, a thinking indicator, a streaming reply, a tool approval.
 - **Whole blocks:** an agent run with an approval diff, a metrics dashboard, a data table that sorts, filters, selects and pages, and a settings page that recovers when you were signed out, someone else edited the same thing, or the connection dropped.
-- **Scenes:** an isometric line drawing of your process, an exploded stack of your real screens, a soft 3D diorama, your product on a stage in front of a word as large as the screen, and a film scrubbed by the scroll. Each takes your product's names, figures, pictures and screens through props.
+- **Scenes:** an isometric line drawing of your process, an exploded stack of your real screens, a soft 3D diorama, your product on a stage in front of a word as large as the screen, a film scrubbed by the scroll, and living skies drawn by a shader: a nebula, a galaxy, an eclipse, a planet's horizon, an aurora and a sky torn open onto light. Each takes your product's names, figures, pictures and screens through props.
 
 Every piece takes your tokens and has every state designed: loading, empty, error and long content. Each one is measured in CI in light and dark, at desktop and phone width, with reduced motion and 44 px touch targets. The controls and blocks are adapted from better-design (MIT), with the states it lacked added; the scenes are original. The [kit's README](kit/README.md) says what to copy into your project. The kit is React. The guide applies to any front end, and the measure reads any page served over http, whatever built it; a native app gets the guide, not the measure.
 
