@@ -29,7 +29,9 @@ the final say. Pomeranian brings the questions, suggested answers and the practi
 
 ## The path
 
-1. **Read first:** the project's files, tokens and `.pomeranian/rulings.md` if present.
+1. **Read first:** the project's files, tokens, `.pomeranian/rulings.md` if present, and
+   `DESIGN.md`: its Patterns and Corrections are the product's memory, and a new screen
+   follows them.
 2. **The customer.** `references/customer.md`: six questions, each with your suggested
    answer, asked once; no answer keeps the suggestion. Where the product
    takes money or asks for consent: section 11.
@@ -49,8 +51,13 @@ the final say. Pomeranian brings the questions, suggested answers and the practi
 8. **Fill the brief** (`assets/BRIEF.md`) and build.
 9. **Review:** the `pomeranian-review` skill, sized to the change. Not done until every step
    the change needs has run.
+10. **Remember:** each new screen's patterns go into `DESIGN.md` under "Patterns": where
+   the primary action sits, how a list, a detail and an edit work, what an empty state
+   says, each action's one label. The next feature starts from them.
 
-A one-line fix is fixed and reviewed; it is not put through the whole path.
+A one-line fix is fixed and reviewed; it is not put through the whole path. A change
+inside an existing product also walks the screens next to it, so the measure sees an
+action that now looks two ways.
 
 ## The ten that matter most
 

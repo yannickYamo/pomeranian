@@ -145,6 +145,8 @@ spawn run states-good "$base/states.html?good" --widths 390 --steps "$here/fixtu
 spawn run states-long "$base/states.html?good&long" --widths 390 --steps "$here/fixtures/states.walk.mjs"
 spawn run states-calm "$base/states.html?good&calm" --widths 390 --steps "$here/fixtures/states.walk.mjs"
 spawn run states-stray "$base/states.html?good&stray" --widths 390 --steps "$here/fixtures/states.walk.mjs"
+spawn run drift "$base/drift.html" --widths 390 --steps "$here/fixtures/drift.walk.mjs"
+spawn run drift-good "$base/drift.html?good" --widths 390 --steps "$here/fixtures/drift.walk.mjs"
 spawn run announce "$base/announce.html" --widths 1280 --steps "$here/fixtures/announce.walk.mjs"
 spawn run media "$base/media.html" --widths 1280
 spawn run media-good "$base/media.html?good" --widths 1280,390
@@ -460,6 +462,15 @@ expect "states.html?good&stray" "FAIL console errors"
 expect "states.html?good&stray" "- the weather widget could not start"
 refuse "states.html?good&stray" "orders.json"
 count=$((count + 1))
+# One action, one look: a Save filled on one screen and outlined on the next is drift; a tab
+# that changes look when selected is its state. Kept to one look, nothing is raised.
+use drift
+expect drift.html "WARN one action looks two ways across the walk (one action, one look)"
+expect drift.html "radius 8px → radius 2px (\"as loaded\" → \"billing\")"
+refuse drift.html "\"profile\":"
+use drift-good
+expect "drift.html?good" "0 failing check(s), 0 warning(s)"
+count=$((count + 1))
 # New words after a press are fine when focus moves to them, the button says its own
 # change, a status already there changes or an alert is shown; a label, a removed chip and
 # a ticking clock are not new words. The silent ones fail: at once, after the loading
@@ -690,5 +701,5 @@ else
   echo "good.html failed:"; grep "^FAIL" "$out"; status=1
 fi
 
-[ "$status" -eq 0 ] && echo "selftest: bad.html, rules.html and form.html trip $count named lines, the scale, empty-page, stepped-state, walk-budget, dark, look, edge, ready, loading, picture, inventory, recording, steps-history, flags, config, media, pixels, failure-states, reach, summary, axe, trace and selection checks fire, good.html raises nothing"
+[ "$status" -eq 0 ] && echo "selftest: bad.html, rules.html and form.html trip $count named lines, the scale, empty-page, stepped-state, walk-budget, dark, look, edge, ready, loading, picture, inventory, recording, steps-history, flags, config, media, pixels, failure-states, one-look, reach, summary, axe, trace and selection checks fire, good.html raises nothing"
 exit "$status"

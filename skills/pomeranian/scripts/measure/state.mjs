@@ -129,12 +129,42 @@ async function saveShot(page, options, run, result, { width, state, midLoad }) {
 }
 
 /** Everything done at one state: the laws, whether it settled, the screenshot and the inventory. */
+// Each action's look in this state, kept per width for the walk's one-look check.
+function keepLooks(run, width, state, result) {
+  const looks = result.looks ?? [];
+  delete result.looks;
+  const seen = ((run.looks ||= {})[width] ||= new Map());
+  for (const { key, label, look } of looks) {
+    const kept = seen.get(key) ?? seen.set(key, { label, looks: new Map() }).get(key);
+    if (!kept.looks.has(look)) kept.looks.set(look, state);
+  }
+}
+
+/** One action, one look: across the walk at one width, an action shown two ways is warned. */
+export function oneLookPerAction(report, run) {
+  for (const { width, states } of report.widths) {
+    const drifted = [...(run.looks?.[width]?.values() ?? [])].filter(({ looks }) => looks.size > 1);
+    if (!drifted.length) continue;
+    states["as loaded"].warn["one action looks two ways across the walk (one action, one look)"] = drifted.map(({ label, looks }) => {
+      const [[first, at], ...others] = [...looks];
+      const parts = first.split("; ");
+      // Only what differs, first look against each other one.
+      const diffs = others.map(([look, state]) => {
+        const changed = look.split("; ").flatMap((part, i) => (part === parts[i] ? [] : [`${parts[i]} → ${part}`]));
+        return `${changed.join(", ")} ("${at}" → "${state}")`;
+      });
+      return `"${label}": ${diffs.join(" | ")}`;
+    });
+  }
+}
+
 export async function recordState(page, options, run, { width, phone, state, loading = false, settled = null }) {
   const lingering = (run.lingering[width] ||= new Set());
   const waited = loading
     ? { busy: await inPage(page, busyProbe, loadingPatterns(options.limits)), fresh: [], waited: 0 }
     : (settled ?? (await settle(page, options, lingering)));
   const result = await measureState(page, options, phone);
+  keepLooks(run, width, state, result);
   judgeLoading(result, waited, loading, lingering);
   if (options.shots) await saveShot(page, options, run, result, { width, state, midLoad: Boolean(waited.fresh.length && !loading) });
   if (run.inventory) (run.inventory[width] ||= Object.create(null))[state] = await readInventory(page);

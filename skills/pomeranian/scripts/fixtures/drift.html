@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<title>Drift fixture</title>
+<style>
+  body { font: 16px/1.5 system-ui; margin: 24px; background: #fff; color: #111; max-width: 60ch; }
+  button { font: inherit; min-height: 44px; padding: 8px 16px; border-radius: 8px; border: 0; background: #1d4ed8; color: #fff; }
+  button:active { transform: translateY(1px); }
+  .ghost { background: transparent; color: #1d4ed8; border: 1px solid #1d4ed8; border-radius: 2px; }
+  [role=tab] { background: transparent; color: #111; border: 0; }
+  [role=tab][aria-selected=true] { background: #e5e7eb; }
+  section[hidden] { display: none; }
+  input { font: inherit; min-height: 44px; }
+</style>
+</head>
+<body>
+<!-- Two screens of one product. As served, the second screen's Save is outlined with a
+     sharp corner while the first one's is filled: one action, two looks. ?good keeps one
+     look. The tabs change look when selected, which is their state, not drift. -->
+<main>
+  <div role="tablist" aria-label="Screens">
+    <button role="tab" id="t1" aria-selected="true">Profile</button>
+    <button role="tab" id="t2" aria-selected="false">Billing</button>
+  </div>
+  <section id="profile"><h1>Profile</h1><label for="n">Name</label> <input id="n" value="Ada"> <button>Save</button></section>
+  <section id="billing" hidden><h1>Billing</h1><label for="c">Card name</label> <input id="c" value="Ada L"> <button id="save2">Save</button></section>
+</main>
+<script>
+  if (location.search !== "?good") document.getElementById("save2").className = "ghost";
+  const tabs = [...document.querySelectorAll("[role=tab]")];
+  tabs.forEach((tab, i) => tab.addEventListener("click", () => {
+    tabs.forEach((t, j) => t.setAttribute("aria-selected", String(i === j)));
+    document.getElementById("profile").hidden = i !== 0;
+    document.getElementById("billing").hidden = i !== 1;
+  }));
+</script>
+</body>
+</html>
