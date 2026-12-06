@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.7.1
+
+- **A draft does not stay for good.** The settings draft is forgotten after a week, and the kit and the guide say to keep it under the signed-in person's id, so a shared computer never shows one person's edits to the next.
+- **The film fills sooner.** `scenes/scroll-film` fetches four stills at a time, and a parent that passes the same addresses in a new array no longer starts the downloads again.
+- **A stage with nothing on it.** `scenes/product-stage` renders nothing for an empty list and shows the last item when the list gets shorter.
+- **One steps history per project.** The history is keyed on the project's real path, so a project reached through a link keeps the same record.
+- **Limits that agree.** `--config` refuses a shift worth a look that is not below the shift that fails.
+
 ## 2.7.0
 
 - **Atmospheres.** A new kit scene, `scenes/atmosphere`: a living sky behind the first screen, drawn on the spot by one fragment shader. Six of them: a nebula, a spiral galaxy, an eclipse, a planet's horizon, an aurora and a sky torn open onto light. No picture or film to load and no 3D library; each takes four colours, so it is the project's own. The ground is painted before the first frame and stays where WebGL is missing, the words sit on a scrim, and it rests off screen, when paused and under reduced motion.

@@ -511,8 +511,9 @@ echo "See \`references/absent.md\`. [John Roe]" >> "$copy/skills/pomeranian-revi
 echo "See \`my-project/references/elsewhere.md\`." >> "$r/customer.md"
 yes "word" | head -1300 | tr '\n' ' ' >> "$copy/skills/pomeranian-review/SKILL.md"
 # A description a strict YAML reader stops inside, and an agent with no description at all.
-sed -i '0,/^description: .*/s//description: Reviews a screen: every state, at two widths./' "$copy/agents/pomeranian-judge.md"
-sed -i '/^description: /d' "$copy/agents/pomeranian-builder.md"
+node -e 'const fs = require("fs"); const [judge, builder] = process.argv.slice(1);
+  fs.writeFileSync(judge, fs.readFileSync(judge, "utf8").replace(/^description: .*$/m, "description: Reviews a screen: every state, at two widths."));
+  fs.writeFileSync(builder, fs.readFileSync(builder, "utf8").replace(/^description: .*\n/m, ""));' "$copy/agents/pomeranian-judge.md" "$copy/agents/pomeranian-builder.md"
 if node "$here/structure.mjs" "$copy" >"$out" 2>&1; then echo "structure: planted faults passed"; status=1; fi
 expect structure "names references/gone.md, which does not exist"
 expect structure "cites screens.md section 40, which it does not have"

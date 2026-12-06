@@ -9,11 +9,12 @@ const SWIPE = 48;
  * has a press beside it.
  */
 export function useStage(count: number, initial: number) {
-  const [index, setIndex] = useState(Math.min(Math.max(initial, 0), count - 1));
+  const [index, setIndex] = useState(Math.max(0, Math.min(initial, count - 1)));
   const [direction, setDirection] = useState<1 | -1>(1);
   const start = useRef<number | null>(null);
 
   const show = (next: number, way?: 1 | -1) => {
+    if (count < 1) return;
     const to = (next + count) % count;
     if (to === index) return;
     setDirection(way ?? (to > index ? 1 : -1));

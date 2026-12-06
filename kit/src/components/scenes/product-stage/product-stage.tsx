@@ -96,10 +96,12 @@ export function ProductStage({ title, items, initial = 0, action, still = false,
   const reduced = useReducedMotion();
   const calm = still || Boolean(reduced);
   const stage = useStage(items.length, initial);
-  const item = items[stage.index]!;
+  // A list that got shorter shows its last item; an empty one shows nothing.
+  const item = items[Math.min(stage.index, items.length - 1)];
   const { frame, lean, rest } = useLean(calm);
   const nameId = useId();
 
+  if (!item) return null;
   return (
     <section aria-roledescription="carousel" aria-label={title} data-product-stage={calm ? "still" : "live"} className={cn("@container", className)}>
       <div

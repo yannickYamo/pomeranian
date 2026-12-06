@@ -61,6 +61,8 @@ export function withConfig(config) {
       throw new Error(`--config: ${name} can be made stricter than ${LIMITS[name]}, not looser`);
     out[name] = value;
   }
+  if (!(out.shiftWarn < out.shiftFail))
+    throw new Error(`--config: shiftWarn (${out.shiftWarn}) must stay below shiftFail (${out.shiftFail})`);
   for (const name of LISTS) {
     const more = config[name] ?? [];
     if (!Array.isArray(more) || more.some((word) => typeof word !== "string" || !word.trim()))

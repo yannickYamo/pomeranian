@@ -1,6 +1,6 @@
 // A steps file only grows: the names walked are kept, and one gone missing is warned.
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, realpathSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { beforeEach, test } from "node:test";
@@ -10,7 +10,7 @@ const home = process.cwd();
 let folder;
 beforeEach(() => {
   process.chdir(home);
-  folder = mkdtempSync(path.join(tmpdir(), "pomeranian-history-"));
+  folder = realpathSync(mkdtempSync(path.join(tmpdir(), "pomeranian-history-")));
   process.chdir(folder);
 });
 
@@ -51,4 +51,16 @@ test("a history that cannot be read is warned and started afresh", () => {
   keepStepsCumulative(run, path.join(folder, "app.walk.mjs"), walked(["home"]));
   assert.ok(run.widths[0].states["as loaded"].warn["the steps history could not be read, so it was started afresh"]);
   assert.deepEqual(history()["app.walk.mjs"]["1280"].checks, ["home"]);
+});
+
+test("a project reached through a link keeps one history, under the same key", () => {
+  writeFileSync(path.join(folder, "app.walk.mjs"), "");
+  keepStepsCumulative(report(), path.join(folder, "app.walk.mjs"), walked(["home", "open"]));
+  const link = path.join(realpathSync(mkdtempSync(path.join(tmpdir(), "pomeranian-link-"))), "project");
+  symlinkSync(folder, link);
+  process.chdir(link);
+  const run = report();
+  keepStepsCumulative(run, path.join(link, "app.walk.mjs"), walked(["home"]));
+  assert.deepEqual(run.widths[0].states["as loaded"].warn[GONE], ['check "open"']);
+  assert.deepEqual(Object.keys(history()), ["app.walk.mjs"]);
 });
