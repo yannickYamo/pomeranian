@@ -1208,7 +1208,41 @@ async function scrollFilm({ page, check, assert }) {
   await check("film: long content");
 }
 
+// The atmospheres: each is drawn and moving, pauses on its control, and rests as one frame
+// under reduced motion with no control to pause.
+async function atmosphere({ page, check, assert }) {
+  const block = page.locator("#atmosphere-block");
+  const scene = block.locator("[data-atmosphere]");
+  const frames = async () => Number((await block.locator("canvas").getAttribute("data-frames")) ?? 0);
+  const moving = async () => {
+    const before = await frames();
+    await page.waitForFunction((was) => Number(document.querySelector("#atmosphere-block canvas")?.dataset.frames ?? 0) > was + 2, before, { timeout: 15_000 }).catch(() => {});
+    return (await frames()) > before + 2;
+  };
+  await block.scrollIntoViewIfNeeded();
+  for (const kind of ["nebula", "galaxy", "eclipse", "horizon", "aurora", "rift"]) {
+    await page.locator(`#atmosphere-${kind}`).click();
+    await block.locator(`[data-atmosphere=${kind}][data-state=live]`).waitFor({ timeout: 15_000 }).catch(() => {});
+    assert(`atmosphere: the ${kind} is drawn and moving`, (await scene.getAttribute("data-state")) === "live" && (await moving()), await scene.getAttribute("data-state"));
+    await check(`atmosphere: ${kind}`);
+  }
+  const pause = block.getByRole("button", { name: "Pause the background" });
+  await pause.click();
+  await block.locator("[data-state=paused]").waitFor();
+  assert("atmosphere: Pause stops the drawing and the control says so", !(await moving()) && (await block.getByRole("button", { name: "Play the background" }).getAttribute("aria-pressed")) === "true");
+  await check("atmosphere: paused");
+  await page.locator("#atmosphere-own").click();
+  await block.locator("[data-state=live]").waitFor({ timeout: 15_000 }).catch(() => {});
+  assert("atmosphere: a project's colours set the ground", (await scene.evaluate((el) => getComputedStyle(el).backgroundColor)) === "rgb(12, 10, 9)");
+  await check("atmosphere: own colours");
+  await page.locator("#atmosphere-still").click();
+  await block.locator("[data-state=still]").waitFor();
+  assert("atmosphere: reduced motion is one frame with no pause control", !(await moving()) && (await block.getByRole("button").count()) === 1, `${await block.getByRole("button").count()} buttons`);
+  await check("atmosphere: reduced motion");
+}
+
 async function stageScenes(api) {
+  await atmosphere(api);
   await productStage(api);
   await scrollFilm(api);
 }
