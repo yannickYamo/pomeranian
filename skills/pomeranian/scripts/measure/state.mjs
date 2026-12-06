@@ -109,7 +109,8 @@ function judgeLoading(result, { busy, fresh, waited }, loading, lingering) {
 }
 
 // One picture per state per width, named after the state; two states with one file name
-// each keep their own.
+// each keep their own. The window by default, the cheapest picture for a model to read;
+// the whole page with --full-shots, for judging what lies below the first screen.
 async function saveShot(page, options, run, result, { width, state, midLoad }) {
   const slug =
     state
@@ -120,7 +121,7 @@ async function saveShot(page, options, run, result, { width, state, midLoad }) {
   for (let n = 2; run.shotFiles.has(file); n++) file = path.join(options.shots, `${width}-${slug}-${n}.png`);
   run.shotFiles.add(file);
   try {
-    await page.screenshot({ path: file, fullPage: true });
+    await page.screenshot({ path: file, fullPage: options.fullShots });
     run.shots.push({ width, state, file, midLoad });
     push(result.info, "screenshot", file);
   } catch (error) {

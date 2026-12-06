@@ -139,10 +139,12 @@ Pomeranian is one small agent with one job, so a writing tool or another agent c
  "open_decisions": [{"question": "", "default": "", "undo": ""}],
  "decided": [{"what": "", "undo": ""}], "assumed": [], "not_verified": [],
  "shots": [], "measure_exit": 0, "self_reviewed": false, "files_written": [],
- "rounds": 1, "stopped_by": "ship"}
+ "rounds": 1, "stopped_by": "ship",
+ "receipts": {"measure": ".pomeranian/measure-last.json", "judges": [".pomeranian/judge-walk.md"]},
+ "cost": {"elapsed_ms": 0, "tokens": null, "agents_started": 0, "refs_loaded": []}}
 ```
 
-It follows `skills/pomeranian/assets/result.schema.json`; `scripts/result-check.mjs` checks one. Answered decisions go into `.pomeranian/rulings.md`, and every later run honors them. It stops after two build and review rounds (three at `thorough`) or the time limit you give it, and says why. It installs nothing from the network without your yes, and each helper agent gets only the tools its job needs. Ask for `quick` on a prototype, `layout` for a tidier pass, `standard` for a new screen (the default) or `thorough` before a release.
+It follows `skills/pomeranian/assets/result.schema.json`. `scripts/result-check.mjs` checks one against its receipts: the measure writes a run record, so "measured, nothing failing" is never only typed. An optional stop hook (`optional/ci.md`) can hold the agent to it. Answered decisions go into `.pomeranian/rulings.md`, and every later run honors them. It stops after two build and review rounds (three at `thorough`) or the time limit you give it, and says why. It installs nothing from the network without your yes, and each helper agent gets only the tools its job needs. Ask for `quick` on a prototype, `layout` for a tidier pass, `standard` for a new screen (the default) or `thorough` before a release.
 
 ## What's shown so far
 

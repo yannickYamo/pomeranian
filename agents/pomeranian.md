@@ -45,7 +45,8 @@ re-reviewed marked as such.
 **Hard stop.** At most two build and review rounds (one at `quick`, three at
 `thorough`), and never past a time limit the caller names. At the
 cap, stop and hand over: the verdict "not yet", the blockers still open, and why it
-stopped. A blocker is never hidden; it is handed over named.
+stopped. Stop too when the measure's `Next:` line says no progress (the same checks
+failed twice): change the approach once, or hand over with `stopped_by: "no progress"`. A blocker is never hidden; it is handed over named.
 
 **Return, in this order, and nothing else:**
 1. The verdict: ship, or not yet with at most three blockers.
@@ -68,11 +69,17 @@ stopped. A blocker is never hidden; it is handed over named.
     "open_decisions": [{"question": "", "default": "", "undo": ""}],
     "decided": [{"what": "", "undo": ""}], "assumed": [], "not_verified": [],
     "shots": [], "measure_exit": 0, "self_reviewed": false, "files_written": [],
-    "rounds": 1, "stopped_by": "ship"}
+    "rounds": 1, "stopped_by": "ship",
+    "receipts": {"measure": ".pomeranian/measure-last.json", "judges": [".pomeranian/judge-walk.md"]},
+    "cost": {"elapsed_ms": 0, "tokens": null, "agents_started": 0, "refs_loaded": []}}
    ```
    `self_reviewed` is true when no fresh reviewer gave the verdict; `measure_exit` is `null`
    when the measure could not run, with the reason in `not_verified`; `stopped_by` is
-   `ship`, `round limit` or `time limit`. `node scripts/result-check.mjs <file>` checks it.
+   `ship`, `round limit`, `time limit` or `no progress`. `receipts` names the files behind
+   the claims (the measure's run record, each judge's report) and `cost` what the run took
+   (tokens `null` when the harness does not say). Write the same block to
+   `.pomeranian/result.json`; `node scripts/result-check.mjs <file>` checks it against its
+   receipts.
 
 An answered open decision is written to `.pomeranian/rulings.md` in the project; read it
 first on every run and honour it.

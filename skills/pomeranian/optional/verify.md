@@ -66,6 +66,13 @@ export default async function steps({ page, check, phone }) {
 - Name it `<screen>.walk.mjs` beside the project's tests: a name with `.test.` or
   `.spec.` is picked up by the test runner and fails there.
 
+## What a run leaves
+- `.pomeranian/measure-last.json` in the folder it ran from: the address, the steps file
+  and its hash, the exit code and the failing checks. A result names it as its receipt.
+- A last line, `Next:`, with the one next step: the first failing check to fix, the walk
+  to add, or the review. Two runs failing the same checks say "no progress".
+- Pictures with `--shots` are the window; `--full-shots` takes whole pages.
+
 ## Slow pages, pictures and redesigns
 
 - **Say what "answered" looks like** (`--ready`) rather than raising the wait, which only

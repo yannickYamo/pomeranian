@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.12.0
+
+- **Claims backed by receipts.** Every measure run writes `.pomeranian/measure-last.json`: the address, the steps file and its hash, the exit code and the failing checks. The result names it under `receipts`, with each judge's report, and `result-check.mjs` opens them: a result whose measure exit the record contradicts, a record that measured nothing, or a judge report that does not exist is refused. An optional Stop hook (`optional/ci.md`) holds an agent to it.
+- **What the run cost.** The result can carry `cost`: elapsed time, tokens when the harness reports them, agents started and the references read.
+- **No progress stops a round.** The measure ends with one `Next:` line: the first failing check to fix, the walk to add, or the review. When the same checks fail as in the run before, it says "no progress", and the agent changes the approach once or hands over with `stopped_by: "no progress"`.
+- **Fewer tokens.** Pictures are the window by default (`--full-shots` for whole pages); a judge keeps its reply short and writes the full critique to a file; one agent is the default, and every brief puts what does not change first so it is read from cache.
+
 ## 2.11.0
 
 - **The product remembers its design.** Every run reads the project's `DESIGN.md` first, and each new screen writes its patterns there under "Patterns": where the primary action sits, how a list, a detail and an edit work, what an empty state says, each action's one label. The next feature starts from them.
