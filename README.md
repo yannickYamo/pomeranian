@@ -56,9 +56,10 @@ Pomeranian doesn't compete with the best design tools. It briefs them with your 
 | A look taken from a site you name | designlang, with awesome-design-md for orientation | You gave a reference |
 | Motion | [Motion skills](https://github.com/emilkowalski/skills), [Motion](https://motion.dev), [GSAP](https://github.com/greensock/gsap-skills), transitions.dev | Only where motion answers the person |
 | A figure that changes | NumberFlow, or the kit's number ticker | A value updates in place |
-| A signature | Paper Shaders, React Three Fiber, GSAP scroll scenes, scroll-craft | Louder on a public page, quiet on a work screen |
-| An illustration | The kit's scenes, 3dicons, `dimensional-drawing` | A picture explains what words can't |
-| A product film | HyperFrames, rendered on your machine | You ask for a film |
+| A playful moment | sakuga-vfx for a control that bursts like hand-drawn animation; pixelfx for a pixel-art world | The one win a playful product celebrates, never a work screen |
+| A signature | Paper Shaders, React Three Fiber, GSAP scroll scenes, scroll-craft, WebGL fluid | Louder on a public page, quiet on a work screen |
+| An illustration | The kit's scenes, 3dicons, `dimensional-drawing`, rough.js for a diagram drawn by hand | A picture explains what words can't |
+| A product film | HyperFrames, rendered on your machine; huashu-motion for a film with music you steer frame by frame | You ask for a film |
 | Charts | Recharts with the dataviz rules | Any chart |
 | The last 10% | make-interfaces-feel-better | Every finish |
 | Proof | `measure.mjs` in a real browser | Every build |
