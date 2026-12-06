@@ -61,9 +61,11 @@ Each pick is a Tools line entry, keyed by the part names in
 | Motion skills (`animate`, `choreograph`, `gestures`) | One animation decided in order; several together; drag and sheets | A delight moment no recipe covers | A standard transition | Skill | The moment |
 | GSAP (`gsap-*` skills) | Timelines and scroll scrubbing | A sequence or scroll scene | One enter or hover | npm | The moment |
 | NumberFlow | A figure that rolls to its new value | A figure changes in place | Static figures | `npm i -E @number-flow/react@0.6.2` | The format |
+| sakuga-vfx | A control that reacts like a hand-drawn animation when used: it squashes, bursts and throws drawn smoke and sound-effect lettering, then rests plain | A playful consumer product or a game: the one confirm, check-off or achievement the delight plan names | A screen used all day; a form people fill to get something done; money, health or anything that went wrong; a second moment on the same screen | `npx shadcn@4.23.0 add finktheartist/sakuga-vfx/<control>` (commit `58e1fae`), MIT: one file per control, no dependencies, about 47 kB; real buttons and inputs inside, calm under reduced motion | Its `--sk-*` colours set from the tokens; the moment |
 | oil-motion **(yes)** | Frames from a video driven by scroll, pointer or drag | Footage to scrub | No footage; else GSAP on a `<canvas>` | Python, ffmpeg | The footage |
 | **Signature effects** (`signature`, `3d`) | | | | | |
 | Paper Shaders | Grounds and pictures: dither, halftone, grain, mesh | A public page's ground; a dithered picture on a quiet screen | Behind work content | `npm i -E @paper-design/shaders-react@0.0.82`, any stack | A still for reduced motion |
+| WebGL fluid (`webgl-fluid-enhanced`) | Colour that swirls like ink in water behind the pointer: a real fluid simulation | A public page whose world is ink, paint, liquid or play, on the first screen | Behind text people read; a work screen; the only picture on a phone | `npm i -E webgl-fluid-enhanced@0.8.0`, MIT, any stack; runs every frame until paused | The palette in hex; the atmosphere rules (`effects-and-trends.md`) |
 | `epic-design` | Scroll storytelling in 2.5D, no WebGL | A cinematic public page | A work screen | Skill | Scenes in the brief's order |
 | scroll-craft **(yes)** | A whole page where scroll is the timeline: video scrubbed, pinned acts, a layered hero, a page grammar checked against earlier builds | A public page whose brief is the scroll experience itself | A product screen; one scroll scene (GSAP); 2.5D effects in a normal page (`epic-design`) | Plugin (MIT), Chrome, ffmpeg; its image and video generation is a paid third-party service that receives your images, off unless the owner says yes | Real brand photos and footage, or that yes |
 | React Three Fiber with drei | Real 3D, compressed by glTF-Transform | A page built around one object | Decoration | npm, heavy | A model or a primitive |
@@ -76,8 +78,11 @@ Each pick is a Tools line entry, keyed by the part names in
 | `dimensional-drawing` | Anatomy or spec sheet of a component | How a component is built | Marketing hero | Skill | The component |
 | One icon set (Lucide, Phosphor, Tabler) | Icons in the text colour | One set per project | The project has one | npm | |
 | hairline | Interactive isometric line figures | A drawn device in line | Photographs fit better | `npm i -E @lucasmarkes/hairline@0.5.1` | The figure |
+| rough.js, rough-notation | Shapes drawn by hand: sketchy lines and hatched fills; a hand-drawn circle or underline on words | An explainer or a docs diagram that should read as a whiteboard sketch; an idea shown as not final; a world that is hand-made | A chart people read figures from (`dataviz`); a work screen; words drawn by it | `npm i -E roughjs@4.6.6 rough-notation@0.5.1`, MIT, about 9 kB and 3 kB | A fixed `seed`; colours from the tokens; real text |
+| pixelfx | Pixel-art effects as small code: fire, sparks, pickups, transitions | A game, or a product whose world is pixel art | Any other product | `npm i github:patch-gg/pixelfx#5294518`, or copy one effect's file, MIT | A palette ramp from the tokens; a still for reduced motion (it has none) |
 | `stageshow` | The product's own UI as the hero; cursor demos | The product is the picture | A screenshot is enough | Skill | The built screens |
-| HyperFrames **(yes)** | A product film rendered from plain HTML, on this machine | A product film | A still; a demo inside the page (`stageshow`) | `npm i -E hyperframes@0.10.15`, Apache-2.0; Node 22, ffmpeg, headless Chrome. Its `share`, cloud render and hosted media need a second yes | Stageshow screens, the timing tokens |
+| HyperFrames **(yes)** | A product film rendered from plain HTML, on this machine | A product film | A still; a demo inside the page (`stageshow`); a directed film with its own score (huashu-motion) | `npm i -E hyperframes@0.10.15`, Apache-2.0; Node 22, ffmpeg, headless Chrome. Its `share`, cloud render and hosted media need a second yes | Stageshow screens, the timing tokens |
+| huashu-motion **(yes)** | A launch or explainer film an agent directs: three directions, a score written to the cuts, then changes made by pointing at a frame in a local studio | The owner wants a film with music and wants to steer it frame by frame | The built screens filmed as they are (HyperFrames); a demo inside the page (`stageshow`) | `npx skills add alchaincyf/huashu-motion` (v0.6.1, commit `69b9195`), MIT; Node 22, the installed Chrome, ffmpeg; GSAP under its no-charge licence. Its voice downloads speech models on first use; its cartoon character and music library are not MIT | The built page's address for its `grab`, the world sentence, the palette and the timing tokens |
 | Remotion **(yes)** | A product film in React | The project already uses Remotion | Any other film (HyperFrames) | `npm i -E remotion@4.0.548`, with its own skills, on this machine. Free for one person or a company of up to three; a larger company needs its paid licence | Stageshow screens |
 | **Polish and critique** (`polish`, `critique`; `pomeranian-review` runs them; a pick only when polish is the job) | | | | | |
 | Impeccable (`detect`, `polish`, `critique`) | Detector and critic; polish keeps the look | Its direction won (binds), else advises | | Model calls; `critique` only from the session | Running page, bar |
@@ -128,7 +133,12 @@ decision, never a fetch. Sources on GitHub: Impeccable
 GSAP `greensock/gsap-skills`, stageshow `benjitaylor/skills`, hairline
 `lucasmarkes/hairline`, Hallmark `nutlope/hallmark`, awwwards `juliobsz/skills`,
 oil-motion `oil-oil/oil-motion`, `czlonkowski/blender-web-3d-skill`, HyperFrames
-`heygen-com/hyperframes`, `VoltAgent/awesome-design-md`, Remotion `remotion-dev/remotion`.
+`heygen-com/hyperframes`, `VoltAgent/awesome-design-md`, Remotion `remotion-dev/remotion`,
+rough.js `rough-stuff/rough`, rough-notation `rough-stuff/rough-notation`, sakuga-vfx
+`finktheartist/sakuga-vfx`, WebGL fluid `michaelbrusegard/WebGL-Fluid-Enhanced`, pixelfx
+`patch-gg/pixelfx`, huashu-motion `alchaincyf/huashu-motion`.
 
 Check every licence; nothing imitates another company's brand. Stale, never chosen: Vaul,
-Typetura, Huetone, Theatre.js, `@tremor/react`, gltfjsx.
+Typetura, Huetone, Theatre.js, `@tremor/react`, gltfjsx. Read, not routed: manim (a
+maths film made outside the page) and huashu-art-motion (its films copy named shows and it
+clones voices).

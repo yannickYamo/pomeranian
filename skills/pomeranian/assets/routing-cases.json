@@ -73,7 +73,7 @@
         "directions": "Impeccable",
         "figures": "NumberFlow"
       },
-      "not": ["Paper Shaders", "Taste", "GSAP", "React Bits", "transitions-dev"]
+      "not": ["Paper Shaders", "Taste", "GSAP", "React Bits", "transitions-dev", "sakuga-vfx", "WebGL fluid"]
     },
     {
       "id": "phone-app-money",
@@ -145,6 +145,49 @@
         "directions": "scroll-craft"
       },
       "proposed": "written for the lean rule; awaiting the owner's label"
+    },
+    {
+      "id": "explainer-sketch",
+      "context": "A docs page for a developer tool explaining how its sync settles conflicts; the team wants the diagram to feel like a whiteboard sketch.",
+      "labels": {
+        "imagery": "rough.js"
+      },
+      "not": ["React Three Fiber with drei", "Paper Shaders", "dataviz"]
+    },
+    {
+      "id": "playful-check-off",
+      "context": "A habit app for teenagers, React: checking off today's habit should feel like a win.",
+      "labels": {
+        "motion": "sakuga-vfx"
+      },
+      "open": ["directions", "signature", "figures"],
+      "not": ["React Bits", "GSAP", "WebGL fluid"]
+    },
+    {
+      "id": "stir-the-colours",
+      "context": "A new landing page for a studio that makes paints and inks; visitors should be able to stir the colours on the first screen.",
+      "labels": {
+        "signature": "WebGL fluid"
+      },
+      "open": ["directions", "imagery"],
+      "not": ["Paper Shaders", "React Three Fiber with drei", "sakuga-vfx"]
+    },
+    {
+      "id": "scored-launch-film",
+      "context": "A forty-second launch film with music for a note-taking app; the owner wants to steer it by pointing at frames.",
+      "labels": {
+        "demo": "huashu-motion"
+      },
+      "not": ["HyperFrames", "Remotion"]
+    },
+    {
+      "id": "pixel-game-page",
+      "context": "A landing page for an indie pixel-art game; the title should burst into pixel sparks.",
+      "labels": {
+        "signature": "pixelfx"
+      },
+      "open": ["directions", "imagery"],
+      "not": ["Paper Shaders", "WebGL fluid", "sakuga-vfx"]
     }
   ]
 }

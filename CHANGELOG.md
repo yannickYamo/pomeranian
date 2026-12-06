@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.9.0
+
+- **Five more tools, each wired with its context.** `tools.md` routes rough.js and rough-notation (a diagram drawn by hand, a hand-drawn mark on the words that matter), sakuga-vfx (a control that reacts like hand-drawn animation, for the one moment a playful product celebrates), WebGL fluid (colour the pointer stirs, on a public first screen), pixelfx (pixel-art effects, for a game or a pixel-art world) and huashu-motion (a scored launch film steered by pointing at frames). Each row says where the tool never goes: no sketch for figures people read, no anime burst on a work screen, a form, money or an error, no fluid behind text.
+- **Examples that keep the page's rules.** `effects-and-trends.md` shows each one wired: the sketch seeded so it draws the same on every load, in the token colours with real text; the reacting control coloured from the tokens; the fluid in hex from the tokens, paused off screen, on a hidden tab and by its button, and still under reduced motion.
+- **Five new routing cases** score these picks, and the dashboard case now counts the anime burst and the fluid as over-selection.
+
 ## 2.8.0
 
 - **Text on a picture is read from its pixels.** `measure.mjs` used to leave text over a photograph, a canvas, a film or a gradient to the eye, and judged text over an image beside it against the page's colour instead. It now hides that text's ink for one screenshot and judges each line against the pixels behind it, at their weakest tenth: a few stars do not fail a heading, a bright patch under a word does. Only text off screen is still left to the eye.
