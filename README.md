@@ -17,7 +17,8 @@ It's open source and works with any coding agent that reads skills. It is the de
 - **Speed they can feel.** Every press answers at once, and nothing jumps while they read.
 - **No screen left to chance.** The empty page, the slow load, the error, the long name and the phone each get a design.
 - **Usable by everyone.** Contrast, target sizes and keyboard focus are checked against WCAG 2.2 AA.
-- **A product that looks like itself.** Cover the logo and it's still yours.
+- **A product that looks like itself.** Cover the logo and it's still yours. The tenth screen follows the first: one action keeps one name and one look everywhere.
+- **Usable by agents and terminals too.** Every main action has a route in code, and an agent can reach every state by role and name.
 - **Delight where it is earned.** Mostly friction removed. Then a figure that rolls to its new value, an undo when something goes, proof that the thing they pressed worked.
 
 ## Why your agent needs it
@@ -36,9 +37,9 @@ You see the finished front end. Behind it:
 2. **The screens.** Each screen's jobs are ranked by who comes and how often. That sets what leads, what is folded away and what is cut.
 3. **The look.** The product's world in one sentence, then one direction from the tool that fits the surface. A second direction is yours to ask for, and a release gets two.
 4. **Built from proven parts.** Blocks and controls from the kit, themed by your tokens, with one tool per job and a reason for each.
-5. **Measured in a browser.** The whole journey at desktop and phone width, every state once it has settled, and the presses and seconds to the outcome. A press that changes the screen without telling a screen reader fails. On a redesign, no figure, word or test hook may go missing.
+5. **Measured in a browser.** The whole journey at desktop and phone width, every state once it has settled, and the presses and seconds to the outcome. A press that changes the screen without telling a screen reader fails. A button that looks one way here and another on the next screen is named. On a redesign, no figure, word or test hook may go missing.
 6. **Reviewed.** The design tools' own critics read the built screens and their polish is applied. Then a fresh reviewer gives the verdict: ship, or not yet with at most three blockers.
-7. **Handed over.** What it decided and how to undo each one, what it assumed, what it could not verify, and the calls that are yours.
+7. **Handed over.** What it decided and how to undo each one, what it assumed, what it could not verify, and the calls that are yours. Each new screen's patterns go into your `DESIGN.md`, so the next feature starts from them instead of from scratch.
 
 A one-line fix gets the fix, the measure and the review, not the whole path. Teams that want more can add the optional run in `skills/pomeranian/optional/run.md`: several directions in parallel, a builder fleet and two judges.
 
@@ -89,7 +90,7 @@ cd pomeranian/skills/pomeranian && npm install
 node scripts/measure.mjs https://your-site.example
 ```
 
-It checks the page at desktop and phone width and exits 1 on a broken law. Add `--steps <file>` to walk a journey and forced failures through every state (`optional/verify.md`), `--dark` for the dark theme, `--help` for the rest.
+It checks the page at desktop and phone width, exits 1 on a broken law, and ends with the one thing to do next. Add `--steps <file>` to walk a journey and forced failures through every state (`optional/verify.md`), `--agent-walk` to prove an agent can walk it by role and name alone, `--dark` for the dark theme, `--help` for the rest.
 
 ## Install
 
@@ -144,7 +145,7 @@ Pomeranian is one small agent with one job, so a writing tool or another agent c
  "cost": {"elapsed_ms": 0, "tokens": null, "agents_started": 0, "refs_loaded": []}}
 ```
 
-It follows `skills/pomeranian/assets/result.schema.json`. `scripts/result-check.mjs` checks one against its receipts: the measure writes a run record, so "measured, nothing failing" is never only typed. An optional stop hook (`optional/ci.md`) can hold the agent to it. Answered decisions go into `.pomeranian/rulings.md`, and every later run honors them. It stops after two build and review rounds (three at `thorough`) or the time limit you give it, and says why. It installs nothing from the network without your yes, and each helper agent gets only the tools its job needs. Ask for `quick` on a prototype, `layout` for a tidier pass, `standard` for a new screen (the default) or `thorough` before a release.
+It follows `skills/pomeranian/assets/result.schema.json`. `scripts/result-check.mjs` checks one against its receipts: the measure writes a run record, so "measured, nothing failing" is never only typed. An optional stop hook (`optional/ci.md`) can hold the agent to it. Answered decisions go into `.pomeranian/rulings.md`, and every later run honors them. It stops after two build and review rounds (three at `thorough`), at the time limit you give it, or when a round fixes nothing, and says why. It installs nothing from the network without your yes, and each helper agent gets only the tools its job needs. Ask for `quick` on a prototype, `layout` for a tidier pass, `standard` for a new screen (the default) or `thorough` before a release.
 
 ## What's shown so far
 
