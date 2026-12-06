@@ -149,6 +149,7 @@ spawn run drift "$base/drift.html" --widths 390 --steps "$here/fixtures/drift.wa
 spawn run drift-good "$base/drift.html?good" --widths 390 --steps "$here/fixtures/drift.walk.mjs"
 spawn run drift-fake "$base/drift.html?good&fake" --widths 390 --steps "$here/fixtures/drift.agent.walk.mjs" --agent-walk
 spawn run drift-agent-css "$base/drift.html?good" --widths 390 --steps "$here/fixtures/drift.walk.mjs" --agent-walk
+spawn run states-agent "$base/states.html?good" --widths 390 --steps "$here/fixtures/states.walk.mjs" --agent-walk
 spawn run drift-scripted "$base/drift.html?good" --widths 390 --steps "$here/fixtures/drift.scripted.walk.mjs"
 spawn run announce "$base/announce.html" --widths 1280 --steps "$here/fixtures/announce.walk.mjs"
 spawn run media "$base/media.html" --widths 1280
@@ -481,6 +482,11 @@ expect "drift.html?good&fake" "WARN a field invites typing and cannot be typed i
 expect "drift.html?good&fake" "0 failing check(s)"
 use drift-agent-css
 expect "--agent-walk with a CSS selector" "page.click is not a way an agent finds a control"
+# A shared fragment reads the page underneath, so it runs under --agent-walk.
+use states-agent
+refuse "states.walk.mjs under --agent-walk" "--agent-walk:"
+refuse "states.walk.mjs under --agent-walk" "the steps file stopped"
+expect "states.walk.mjs under --agent-walk" "0 failing check(s)"
 use drift-scripted
 expect drift.scripted.walk.mjs "WARN the walk reaches a state by script, not as a person would"
 expect drift.scripted.walk.mjs "line 4 fires an event no one made"
@@ -694,12 +700,21 @@ check_result "$work/result-unbacked.json"
 sed "s|\"receipts\": {|\"receipts\": {\"judges\": [\"$work/no-such-judge.md\"], |" "$work/result-backed.json" >"$work/result-nojudge.json"
 check_result "$work/result-nojudge.json"
 [ "$?" -eq 1 ] && grep -q "no-such-judge.md does not exist" "$out" || { echo "result-check: a missing judge report was not caught"; status=1; }
+sed "s|\"receipts\": {|\"receipts\": {\"judges\": [\".\"], |" "$work/result-backed.json" >"$work/result-folderjudge.json"
+check_result "$work/result-folderjudge.json"
+[ "$?" -eq 1 ] && grep -q "receipts.judges . does not exist" "$out" || { echo "result-check: a folder passed as a judge report"; status=1; }
 grep -q "^Next: " "$outs/states.out" || { echo "measure: no Next line"; status=1; }
 # Two runs failing the same checks on the same page say there was no progress.
 DIR=noprogress run noprogress-1 "$base/bad.html" --widths 390
 DIR=noprogress run noprogress-2 "$base/bad.html" --widths 390
 grep -q "^Next: fix " "$outs/noprogress-1.out" || { echo "measure: the first failing run did not name a fix"; status=1; }
 grep -q "(no progress)" "$outs/noprogress-2.out" || { echo "measure: a second identical failing run did not say no progress"; status=1; }
+# Another width is another measurement, never "no progress"; a run that stops on its command
+# replaces the record with exit 2, so an older record never stands in for it.
+DIR=noprogress run noprogress-3 "$base/bad.html" --widths 1280
+grep -q "(no progress)" "$outs/noprogress-3.out" && { echo "measure: a run at another width said no progress"; status=1; }
+DIR=noprogress run noprogress-4 "$base/bad.html" --steps "$work/no-such-steps.mjs"
+grep -q '"exit": 2' "$work/noprogress/.pomeranian/measure-last.json" || { echo "measure: a stopped run left the older record in place"; status=1; }
 echo '{"cases": []}' >"$work/no-cases.json"; echo '{}' >"$work/no-picks.json"
 if node "$here/selection-eval.mjs" "$work/no-cases.json" "$work/no-picks.json" >"$out" 2>&1; then echo "selection-eval: an empty eval passed"; status=1; fi
 # Checked where a passing run left its record, which the example names as its receipt.

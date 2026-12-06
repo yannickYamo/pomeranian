@@ -22,7 +22,7 @@
 //   chrome   matches for controls every screen carries (skip link, the product's mark,
 //            a menu button); they serve the page, not a job. Kept short on purpose.
 
-import { inPage } from "../measure/probes/helpers.mjs";
+import { inPage, unwrapped } from "../measure/probes/helpers.mjs";
 
 // The controls in the window, each with its name and the job it matched, if any. Runs
 // inside the page with the shared helper set `h`.
@@ -43,7 +43,8 @@ function controlsInView(h, entries) {
   });
 }
 
-export default async function firstView({ page, check, assert }, { screen, jobs, chrome = [] }) {
+export default async function firstView({ page: walked, check, assert }, { screen, jobs, chrome = [] }) {
+  const page = unwrapped(walked);
   await check(`${screen}: first view`);
   const entries = Object.entries(jobs).flatMap(([job, ms]) => ms.map((m) => ({ job, m })));
   for (const m of chrome) entries.push({ job: null, m });

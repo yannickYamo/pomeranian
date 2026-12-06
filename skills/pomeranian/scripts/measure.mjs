@@ -70,7 +70,7 @@ import { launch, loadPlaywright, measureWidth } from "./measure/browser.mjs";
 import { compareInventories } from "./measure/inventory.mjs";
 import { withConfig } from "./measure/limits.mjs";
 import { parseArgs, USAGE } from "./measure/options.mjs";
-import { recordRun } from "./measure/record.mjs";
+import { recordRun, recordStopped } from "./measure/record.mjs";
 import { firstLine, print, push, summary, tally } from "./measure/report.mjs";
 import { oneLookPerAction } from "./measure/state.mjs";
 import { keepStepsCumulative } from "./measure/steps.mjs";
@@ -194,5 +194,6 @@ try {
   process.exitCode = await main();
 } catch (error) {
   console.error(error.message);
+  recordStopped(error.message);
   process.exitCode = 2;
 }

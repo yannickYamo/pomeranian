@@ -22,14 +22,32 @@ function readPrevious(file) {
   }
 }
 
+const recordFile = () => path.join(process.cwd(), ".pomeranian", "measure-last.json");
+
+// What was measured, beside the address and the steps: a run at other widths or in dark
+// is a different measurement, never "no progress".
+const howOf = (options) =>
+  JSON.stringify([options.widths, options.dark, options.decision, options.press, options.scale, options.page, options.agentWalk]);
+
+/** A run that stopped before measuring (exit 2) replaces the record, so an older one never stands in for it. */
+export function recordStopped(reason) {
+  try {
+    mkdirSync(path.dirname(recordFile()), { recursive: true });
+    writeFileSync(recordFile(), JSON.stringify({ at: new Date().toISOString(), exit: 2, states: 0, stopped: reason }, null, 2));
+  } catch {
+    // Nothing to keep: the command itself is what failed.
+  }
+}
+
 /** Writes the run record and returns the line that says what to do next. */
 export function recordRun(report, options, exit) {
-  const file = path.join(process.cwd(), ".pomeranian", "measure-last.json");
+  const file = recordFile();
   const steps = options.steps ? path.resolve(options.steps) : null;
   const record = {
     at: new Date().toISOString(),
     url: options.url,
     widths: options.widths,
+    how: howOf(options),
     steps: steps && existsSync(steps) ? { file: steps, sha256: createHash("sha256").update(readFileSync(steps)).digest("hex") } : null,
     exit,
     states: report.widths.reduce((n, { states }) => n + Object.keys(states).length, 0),
@@ -48,6 +66,7 @@ export function recordRun(report, options, exit) {
     previous &&
     previous.url === record.url &&
     previous.steps?.sha256 === record.steps?.sha256 &&
+    previous.how === record.how &&
     record.failing.length &&
     previous.failing?.join("\n") === record.failing.join("\n");
   if (same) return `Next: the same checks failed as in the run before (no progress). Change the approach, or stop and report them.`;

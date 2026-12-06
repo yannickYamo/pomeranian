@@ -5,7 +5,7 @@
 import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { firstErrorFocus } from "./probes/focus.mjs";
-import { inPage } from "./probes/helpers.mjs";
+import { inPage, REAL_PAGE } from "./probes/helpers.mjs";
 import { firstLine, push } from "./report.mjs";
 import { recordState, settle } from "./state.mjs";
 
@@ -59,9 +59,14 @@ const AGENT_WAYS = new Set([
   "on",
   "off",
 ]);
+// The skill's own fragments still read the page underneath (inPage unwraps it).
+const BY_POINT = new Set(["mouse", "touchscreen"]);
 function asAgent(page) {
   return new Proxy(page, {
     get(target, name) {
+      if (name === REAL_PAGE) return target;
+      if (BY_POINT.has(name))
+        throw new Error(`--agent-walk: page.${name} presses by position, not as an agent finds a control; use getByRole or getByLabel`);
       const value = Reflect.get(target, name);
       if (typeof value !== "function") return value;
       if (typeof name === "string" && !AGENT_WAYS.has(name))
