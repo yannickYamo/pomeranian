@@ -31,6 +31,10 @@ table (`blocks/data-table`) and a settings page with every failed save
   a Save press, and the page says while changes are unsaved. One screen uses one of the
   two, or says which part does which. Unsaved changes are kept as a draft on leaving; where
   they cannot be kept, the page asks once.
+- A draft holds only the fields the person changed. Opened again, every other field shows
+  what is saved now, and a drafted field someone else saved since is asked about (section 4).
+- Every way to save takes one path: the button, the shortcut and a save that resumes meet
+  the same checks and the same recovery.
 - A long form is split by topic. Each step is saved, Back keeps everything, and a draft
   survives a closed tab.
 
@@ -42,7 +46,8 @@ table (`blocks/data-table`) and a settings page with every failed save
 - Words left, figures right in tabular digits, one date format, an en dash in an empty
   cell. A unit every row shares goes in the header.
 - A column that sorts has a button in its header, and the header cell says the direction
-  (`aria-sort`). One sort at a time, kept in the URL.
+  (`aria-sort`). One sort at a time, kept in the URL. A new sort or filter starts at the
+  first page.
 - The filter sits above the table and the count that matched is said ("12 of 48"). No
   match offers the way back in one press.
 - Selection is a box on each row and one for all. The bulk actions appear with the
@@ -70,5 +75,8 @@ table (`blocks/data-table`) and a settings page with every failed save
   What cannot work offline is disabled with the reason.
 - **Timed out or failed.** The control returns to what it was, with the reason and a
   retry. A retry never sends twice: not a payment, not a message.
+- **Said aloud.** The reason is put into an alert that was on the page, empty, before the
+  save: a role added together with its words is often not spoken. The "Saving" message
+  does not outlive the failure.
 - A session about to end warns in time and is extended in one press (`screens.md`
   section 16).

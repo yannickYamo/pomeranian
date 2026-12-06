@@ -26,6 +26,8 @@
 //          from, and one walked before and missing now is warned. To retire one on purpose,
 //          delete its name from that file.
 // --scale  the project's type sizes in px; any other size in use is reported.
+// --max    how many examples are printed under each finding (6).
+// --wait   how long, in ms, the page is left to settle before a state is read (800).
 // --ready  nothing is measured until this element is visible; a page that never gets
 //          there fails instead of being measured half-loaded. --timeout is in seconds.
 // --shots  one screenshot per state per width, taken when that state was measured, with

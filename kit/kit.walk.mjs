@@ -608,8 +608,19 @@ async function settingsBlock(api) {
   // A save that fails keeps every change and offers a retry, which saves.
   await page.click("#settings-fails");
   await settings.getByLabel("Full name").fill("Workspace Lead");
+  // The alert is on the page before it has anything to say: a role added with its words is often not spoken.
+  const alert = settings.locator("p[role=alert]");
+  assert(
+    "settings: the alert is on the page, empty, before a save fails",
+    (await alert.count()) === 1 && (await alert.innerText()) === "",
+  );
   await save().click();
-  await settings.getByRole("alert").waitFor();
+  await alert.filter({ hasText: "Not saved" }).waitFor();
+  assert(
+    "settings: a failed save is said by the alert, and Saving is not left standing",
+    (await settings.getByRole("status").last().innerText()) === "",
+    await settings.getByRole("status").last().innerText(),
+  );
   assert(
     "settings: a failed save keeps the change",
     (await settings.getByLabel("Full name").inputValue()) === "Workspace Lead",
@@ -633,7 +644,10 @@ async function settingsRecovery({ page, check, assert }, settings) {
     await page.click(`#settings-${sample}`);
     await name.fill("Workspace Lead");
     await settings.getByRole("button", { name: "Save", exact: true }).click();
-    await settings.getByRole("alert").first().waitFor();
+    await settings
+      .getByRole("alert")
+      .filter({ hasText: /kept here|Someone else/ })
+      .waitFor();
     return (await name.inputValue()) === "Workspace Lead";
   };
   const saved = () =>
@@ -664,6 +678,7 @@ async function settingsRecovery({ page, check, assert }, settings) {
     JSON.stringify(await sent()),
   );
   await check("settings: saved after signing in");
+  await settingsShortcut({ assert }, { name, saveAs, saved, said, sent });
 
   assert("settings: offline, the change is kept", await saveAs("offline"));
   await check("settings: offline");
@@ -703,6 +718,18 @@ async function settingsRecovery({ page, check, assert }, settings) {
   await settingsDraft({ page, check, assert }, settings);
 }
 
+// The shortcut takes the same path as the button: signed out, it signs in, never sends blind.
+async function settingsShortcut({ assert }, { name, saveAs, saved, said, sent }) {
+  await saveAs("signed-out");
+  await name.press("Control+s");
+  await saved();
+  assert(
+    "settings: signed out, the shortcut signs in again before it saves",
+    (await said()).startsWith("Signed in again.") && (await sent()).saves === 2,
+    `${await said()} | ${JSON.stringify(await sent())}`,
+  );
+}
+
 // Unsaved edits kept on the device: they come back when the block is opened again, and go once discarded.
 async function settingsDraft({ page, check, assert }, settings) {
   const name = settings.getByLabel("Full name");
@@ -722,6 +749,54 @@ async function settingsDraft({ page, check, assert }, settings) {
   assert(
     "settings: a discarded draft is forgotten",
     (await name.inputValue()) === first,
+    await name.inputValue(),
+  );
+  await settingsDraftMeanwhile({ page, check, assert }, settings);
+}
+
+// A draft opened after someone else saved: a field the person never touched shows what is
+// saved now, and a field both changed is asked about, not overwritten.
+async function settingsDraftMeanwhile({ page, check, assert }, settings) {
+  const name = settings.getByLabel("Full name");
+  const role = settings.getByLabel("Role");
+  const notice = settings.getByRole("alert").filter({ hasText: "Someone else" });
+  await page.click("#settings-draft");
+  await role.fill("Delivery lead");
+  await page.click("#settings-draft-theirs");
+  assert(
+    "settings: a draft brings back only the field that was edited, over what is saved now",
+    (await role.inputValue()) === "Delivery lead" &&
+      (await name.inputValue()) === "Workspace Admin" &&
+      /unsaved change$/.test((await settings.getByText("unsaved change").innerText()).trim()) &&
+      (await notice.count()) === 0,
+    `${await role.inputValue()} | ${await name.inputValue()}`,
+  );
+  await check("settings: draft restored over someone else's save");
+  await settings.getByRole("button", { name: "Discard" }).click();
+
+  await page.click("#settings-draft");
+  await name.fill("Workspace Lead");
+  await page.click("#settings-draft-theirs");
+  await notice.waitFor();
+  const shown = await notice.innerText();
+  assert(
+    "settings: a drafted field someone else saved since is asked about",
+    shown.includes("Workspace Lead") && shown.includes("Workspace Admin"),
+    shown,
+  );
+  // Opened once more before it is settled, the question is still there.
+  await page.click("#settings-draft-theirs");
+  assert(
+    "settings: an unsettled draft conflict comes back with the draft",
+    (await notice.count()) === 1,
+  );
+  await check("settings: draft at odds with someone else's save");
+  await notice.getByRole("button", { name: "Use theirs" }).click();
+  await notice.waitFor({ state: "detached" });
+  await page.click("#settings-draft-theirs");
+  assert(
+    "settings: a settled draft conflict is forgotten",
+    (await name.inputValue()) === "Workspace Admin" && (await notice.count()) === 0,
     await name.inputValue(),
   );
 }
@@ -849,6 +924,12 @@ async function tableBlock(api) {
     `${await next.getAttribute("aria-disabled")} | ${await said()}`,
   );
   await check("table: the last page");
+  // A new order starts at its first row.
+  await head("Customer").getByRole("button").click();
+  assert(
+    "table: sorting goes back to the first page",
+    (await table.getByRole("button", { name: "Previous" }).getAttribute("aria-disabled")) === "true",
+  );
   await tableStates(api, table);
 }
 

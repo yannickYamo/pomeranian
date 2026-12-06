@@ -42,7 +42,7 @@ Each pick is a Tools line entry, keyed by the part names in
 | Impeccable | Directions from the audience's world; live variants in place | An existing product or site; a screen people work in; a personal site (experience mode) | A change inside an existing look | Skill, a fetched binary, model calls | `PRODUCT.md`, surface brief |
 | Taste (`design-taste-frontend`) | Researched directions with section blueprints | A new public page, art- or image-led; a new app screen (`--app`) | Editing an existing site; internal tools | Skill; node | World sentence, job, the brief's order |
 | designlang **(yes, unless installed)** | A site's tokens and `DESIGN.md`, extracted | The owner gave a reference site (`from-a-reference.md`) | No reference | `npm i -g -E designlang@13.4.1`, MIT; network, browser | The address |
-| awesome-design-md **(yes)** | Written design systems of well-known products, one `DESIGN.md` each | The owner named a product as the reference (`from-a-reference.md`) | No named product | Read one file from `VoltAgent/awesome-design-md`, `Stability-AI/stable-fast-3d` at commit `dd50aa8`, MIT; first, for orientation. designlang then captures the live page, and that capture is the `system` pick | The product named |
+| awesome-design-md **(yes)** | Written design systems of well-known products, one `DESIGN.md` each | The owner named a product as the reference (`from-a-reference.md`) | No named product | Read one file from `VoltAgent/awesome-design-md` at commit `dd50aa8`, MIT; first, for orientation. designlang then captures the live page, and that capture is the `system` pick | The product named |
 | better-design systems | About a hundred finished systems as shadcn themes | A third direction, no brand | A brand exists; a company's look | `npx shadcn@4.23.0 add <registry url>`, network | The world to push toward |
 | Hallmark **(yes)** | Templates to pick from; `sloplint --before/--kept` | The person wants to pick a template | Otherwise | Third-party skill | |
 | **Type** (`type`; the floor is the direction's pair on the `tokens.css` scale) | | | | | |
@@ -54,7 +54,7 @@ Each pick is a Tools line entry, keyed by the part names in
 | The floor | Accessible controls on the system | Always first | | Installed, or `npx shadcn@4.23.0` | Component, states, tokens |
 | Base UI | Swipe drawer, combobox, one-time code | A drawer or sheet in React | Plain HTML: native `<dialog>` | npm | Tokens |
 | better-design registry | Micro-interactions with character; model-interface blocks | A new piece joins only through the kit's gate (`kit/README.md`) | The floor has it | `npx shadcn@4.23.0 add`; needs `motion` | Its source read |
-| React Bits | One show-stopper piece | React, the direction needs one | A second piece; not React | `npx shadcn@4.23.0 add`; Commons Clause | Its source read |
+| React Bits **(yes: Commons Clause)** | One show-stopper piece | React, the direction needs one | A second piece; not React | `npx shadcn@4.23.0 add`; Commons Clause | Its source read |
 | `dataviz` with Recharts | A chart that reads right | Any chart | One figure | With shadcn | Units, `screens.md` §12 |
 | **Motion** (`motion`, `figures`, `frame animation`; values and library in `delight.md`) | | | | | |
 | transitions-dev, then transitions-polish | Ready CSS transitions for components and thinking states | Component motion; a quiet screen's view transition | Motion the plan doesn't name | `npx transitions-dev@0.3.0 add`, free ones need no account | Timing tokens |
@@ -119,7 +119,9 @@ or tool is named in the hand-over with its source below, and the work goes on wi
 installed tools, then `look.md`'s recipes. A critic runs only when it is installed, never
 through a download. A project dependency is the build's own work and needs no separate
 yes: the component and transition CLIs (`npx shadcn`, `npx transitions-dev`, a registry
-`add`) copy pinned source into the project, and each is listed in the hand-over. Reading a page the owner named is the task itself; a page found by a
+`add`) copy pinned source into the project, and each is listed in the hand-over with its
+licence. A licence that limits selling or use (Commons Clause, non-commercial, no licence
+at all) is never taken on the build's own word: it waits for the owner's yes. Reading a page the owner named is the task itself; a page found by a
 search is named in the hand-over. Called by an agent, the missing tool is an open
 decision, never a fetch. Sources on GitHub: Impeccable
 `pbakaus/impeccable`, Taste `Leonxlnx/taste-skill`, the motion skills `emilkowalski/skills`,

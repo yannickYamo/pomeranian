@@ -25,7 +25,7 @@ interface SaveBarProps {
 }
 
 /** What stopped the save, what was kept, and what happens next. */
-const PROBLEMS: Record<SaveProblem["reason"], string> = {
+export const PROBLEMS: Record<SaveProblem["reason"], string> = {
   failed: "Not saved. Your changes are kept here.",
   "signed-out": "You were signed out. Your changes are kept here.",
   offline: "You're offline. Your changes are kept here and will save when you're back.",
@@ -54,8 +54,6 @@ export function SaveBar({ barRef, messageRef, changes, busy, problem, justSaved,
   const reduceMotion = useReducedMotion();
   const saving = busy !== null;
   const failed = problem !== null && !saving;
-  // A conflict is said once, by its notice, which also takes focus: the bar only points to it.
-  const alert = failed && problem.reason !== "conflict";
   const signedOut = problem?.reason === "signed-out";
   const showBar = changes > 0 || saving || justSaved;
   const away = reduceMotion ? { opacity: 0 } : { opacity: 0, y: "0.75rem", scale: ENTER_SCALE };
@@ -78,7 +76,7 @@ export function SaveBar({ barRef, messageRef, changes, busy, problem, justSaved,
               failed ? "border-destructive/50" : "border-border",
             )}
           >
-            <p ref={messageRef} tabIndex={-1} role={alert ? "alert" : undefined} className={cn("rounded-sm text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50", failed && "text-destructive")}>
+            <p ref={messageRef} tabIndex={-1} className={cn("rounded-sm text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50", failed && "text-destructive")}>
               <BarMessage busy={busy} problem={problem} changes={changes} />
             </p>
             {changes > 0 || saving ? (

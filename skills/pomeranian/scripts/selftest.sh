@@ -439,7 +439,7 @@ expect "--axe" "WARN axe: A planted minor finding (planted-minor)"
 [ "$code" -eq 1 ] || { echo "--axe: a serious finding did not exit 1"; status=1; }
 
 use announce
-for id in silent late clears toast then go; do expect announce.html "- button#$id \""; done
+for id in silent dressed late clears toast then go; do expect announce.html "- button#$id \""; done
 for id in moves expands says warns copy remove like; do refuse announce.html "- button#$id \""; done
 refuse announce.html "console error"
 
@@ -474,12 +474,17 @@ echo "Taste reads \`references/missing.md\` and \`tool.md\` section 7." >> "$r/l
 echo "See \`references/absent.md\`. [John Roe]" >> "$copy/skills/pomeranian-review/references/full-pass.md"
 echo "See \`my-project/references/elsewhere.md\`." >> "$r/customer.md"
 yes "word" | head -1300 | tr '\n' ' ' >> "$copy/skills/pomeranian-review/SKILL.md"
+# A description a strict YAML reader stops inside, and an agent with no description at all.
+sed -i '0,/^description: .*/s//description: Reviews a screen: every state, at two widths./' "$copy/agents/pomeranian-judge.md"
+sed -i '/^description: /d' "$copy/agents/pomeranian-builder.md"
 if node "$here/structure.mjs" "$copy" >"$out" 2>&1; then echo "structure: planted faults passed"; status=1; fi
 expect structure "names references/gone.md, which does not exist"
 expect structure "cites screens.md section 40, which it does not have"
 expect structure "this sentence is planted twice"
 expect structure "skills/pomeranian-review/SKILL.md body is"
 expect structure "cites a person, [Jane Doe]"
+expect structure 'agents/pomeranian-judge.md frontmatter "description" needs quotes'
+expect structure "agents/pomeranian-builder.md frontmatter has no description"
 expect structure "names run.md bare"
 expect structure "names references/missing.md, which does not exist"
 expect structure "cites a section of tool.md"

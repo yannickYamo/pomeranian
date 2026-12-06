@@ -26,6 +26,7 @@
 <p id="chips">Filters: Red Blue Green <button id="remove">Clear red</button></p>
 <button id="like">Like</button>
 <button id="silent">Work it out</button>
+<button id="dressed">Save the plan</button>
 <button id="late">Fetch the forecast</button>
 <button id="clears">Send the answer</button>
 <button id="toast">Archive the note</button>
@@ -37,6 +38,7 @@
 <p id="status" role="status"></p>
 <p id="alert" role="alert" hidden>The total does not match the entries.</p>
 <p id="out"></p>
+<p id="bar">No changes to save.</p>
 <script>
   const $ = (id) => document.getElementById(id);
   const out = (words) => ($("out").textContent = words);
@@ -49,6 +51,8 @@
   $("remove").onclick = () => ($("chips").firstChild.data = "Filters: Blue Green ");
   // A drawing added on a press has no text to read, and must not stop the page.
   $("like").onclick = () => document.body.appendChild(document.createElementNS("http://www.w3.org/2000/svg", "svg")).setAttribute("width", "8");
+  // The role arrives with the words, on an element that was already there.
+  $("dressed").onclick = () => { $("bar").setAttribute("role", "alert"); $("bar").textContent = "The plan was not saved. Your changes are kept."; };
   $("silent").onclick = () => out("The answer is forty-two, worked out just now.");
   $("late").onclick = () => setTimeout(() => out("Rain is expected from noon until the evening."), 300);
   $("clears").onclick = () => { $("status").textContent = ""; out("Your answer went to everyone in the group."); };

@@ -3,6 +3,10 @@
 // control's own state stayed the same, so a screen reader user is told nothing.
 // Installed as an init script; `h` is the page helpers.
 //
+// An element that was already on the page and is given its alert role or aria-live in the
+// same moment as its words is not counted as spoken: a screen reader often ignores a live
+// role that was not there before the words changed.
+//
 // It judges a button (and Enter in a field, as a press on its form's submit button), from
 // the press until the next press, key or typed character. It does not see: live regions
 // inside a shadow root, text that was already in the page and is shown by opacity or
@@ -43,6 +47,7 @@ export function announceJudge(h, c) {
     arrived: new Set(shownNow(c.ARRIVES)),
     fields: new WeakSet(shownNow(c.FIELD)),
     appeared: new Set(),
+    dressed: new WeakSet(),
     said: false,
     moved: false,
     reported: false,
@@ -50,7 +55,7 @@ export function announceJudge(h, c) {
   const spoken = (p) =>
     p.said ||
     [...p.live].some(([region, was]) => region.isConnected && clean(region.textContent) && clean(region.textContent) !== was) ||
-    shownNow(c.ARRIVES).some((el) => !p.arrived.has(el) && clean(el.textContent));
+    shownNow(c.ARRIVES).some((el) => !p.arrived.has(el) && !p.dressed.has(el) && clean(el.textContent));
   // New lines: on the page now, or shown and already gone (a message that left by itself).
   // A line whose words were all in one old line is that line with something removed.
   const added = (p) => {
@@ -111,6 +116,8 @@ export function announceTracker(h, c, j) {
   addEventListener("focusin", focused, true);
   const seen = (record) => {
     const at = record.target.nodeType === 1 ? record.target : record.target.parentElement;
+    // A role or aria-live put on an element that was already there: it arrives too late to speak these words.
+    if (record.type === "attributes") return void pending.dressed.add(at);
     if (!at || pending.el.contains(at)) return;
     const region = at.closest(c.LIVE);
     const now = region && clean(region.textContent);
@@ -126,6 +133,7 @@ export function announceTracker(h, c, j) {
     subtree: true,
     childList: true,
     characterData: true,
+    attributeFilter: ["role", "aria-live"],
   });
 }
 

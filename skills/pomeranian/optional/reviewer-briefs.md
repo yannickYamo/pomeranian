@@ -7,7 +7,7 @@ them to find. Fill the angle brackets only.
 
 Every reviewer is told the same five things:
 - You did not build this and you are not here to approve it. You get no build context:
-  never the builder's notes, its `measure.txt` or its account of what it did.
+  never the builder's notes, its measure output or its account of what it did.
 - Read `.pomeranian/rulings.md` first. You may flag a ruling, never reverse it. A fix you
   would ask for that breaks this skill's rules or a ruling goes to the conductor marked
   "breaks <rule>", never to the builder as a fix.
@@ -38,7 +38,7 @@ means every blocking check passes. They come from the counted failure modes in `
 | J-6 | No text touches a line, a mark or a neighbour; nothing passes the right edge; worst-case names at 320 never cut what the customer reads | both | yes |
 | J-7 | The brief's Screens line holds: the top job leads with no press, every control in the first view serves a listed job (`first-view.mjs`), the rest is folded with its reason; at the main width the job gets most of the screen (no empty half, no phone column) | both | yes |
 | J-8 | No cluster of tells (three of one family), nothing in the category's own look, and the world's volume fits the register | art | yes |
-| J-9 | On a public page or a new product's identity, one signature built with a named tool (Paper Shaders dither, grain or mesh; glass on controls; a transitions.dev or Motion transition; a 3D or scroll scene), noticed in a 3 s clip set beside the bar's captures; on any other screen, no added effect unless the brief asked; only the delight plan's moments move, each once | art | yes |
+| J-9 | On a public page or a new product's identity, one signature built with a named tool (Paper Shaders dither, grain or mesh; glass on controls; a transitions.dev or Motion transition; a 3D or scroll scene), noticed in the shots of its first and last frame set beside the bar's captures; on any other screen, no added effect unless the brief asked; only the delight plan's moments move, each once | art | yes |
 
 Then minor findings, listed only.
 

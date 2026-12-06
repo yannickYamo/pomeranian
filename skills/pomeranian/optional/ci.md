@@ -14,7 +14,7 @@ Nothing here is needed to use the skill, and none of it is set up without the ow
 
 ## On GitHub
 A sketch to adapt: the build command, the port and the steps file are the project's own,
-`ref` is replaced with a real tag or commit, and the last step is repeated per screen
+`ref` names the release to measure with, and the last step is repeated per screen
 and with `--dark`.
 
 ```yaml
@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: yannickYamo/pomeranian
-          ref: <a release tag or a commit>
+          ref: v2.3.0
           path: .pomeranian-skill
       - uses: actions/setup-node@v4
         with:
@@ -56,6 +56,9 @@ jobs:
   runner, and seeded with sample data, never a customer's.
 - One steps file per screen, kept beside the code it walks, so a pull request that
   changes a screen changes its walk in the same diff.
+- The names each walk asserted are kept in `.pomeranian/steps-history.json`, in the folder
+  the measure runs from. Commit that file: a runner starts empty, and without it a build
+  cannot warn that a step walked before is gone.
 - `--axe` adds axe-core's findings when the project already has it as a dependency.
 - A check that fails on a pull request is fixed or ruled on by the owner
   (`.pomeranian/rulings.md`). It is never skipped by loosening the command.

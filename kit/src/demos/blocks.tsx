@@ -93,7 +93,7 @@ export function MetricsPart() {
   );
 }
 
-type SettingsSample = "default" | "long" | "fails" | "signed-out" | "offline" | "conflict" | "draft";
+type SettingsSample = "default" | "long" | "fails" | "signed-out" | "offline" | "conflict" | "draft" | "draft-theirs";
 
 const SETTINGS_SAMPLES: { value: SettingsSample; label: string }[] = [
   { value: "default", label: "Default" },
@@ -103,7 +103,12 @@ const SETTINGS_SAMPLES: { value: SettingsSample; label: string }[] = [
   { value: "offline", label: "Offline on save" },
   { value: "conflict", label: "Edit conflict" },
   { value: "draft", label: "Draft kept" },
+  { value: "draft-theirs", label: "Draft, changed meanwhile" },
 ];
+
+/** The account after someone else saved a new name, for a draft opened again later. */
+const SAVED_BY_THEM = { ...SAVED, name: "Workspace Admin" };
+const SETTINGS_INITIAL: Partial<Record<SettingsSample, typeof SAVED>> = { long: LONG_SAVED, "draft-theirs": SAVED_BY_THEM };
 
 /** What the first save of each sample comes back with; every save after it succeeds. */
 const FIRST_SAVE: Partial<Record<SettingsSample, SaveProblem>> = {
@@ -146,7 +151,7 @@ export function SettingsPart() {
         }}
       />
       <div id="settings-block" data-saves={sent.length} data-sent-name={sent.at(-1) ?? ""}>
-        <SettingsPage key={round} initial={sample === "long" ? LONG_SAVED : SAVED} save={save} draftKey={sample === "draft" ? "kit-settings-draft" : undefined} />
+        <SettingsPage key={round} initial={SETTINGS_INITIAL[sample] ?? SAVED} save={save} draftKey={sample.startsWith("draft") ? "kit-settings-draft" : undefined} />
       </div>
     </Part>
   );
