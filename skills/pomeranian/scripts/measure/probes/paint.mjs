@@ -127,12 +127,27 @@ export function boxHelpers(h, rgba) {
   // A picture, canvas or film painted under the middle of an element's box, before anything
   // filled: its colour is not the one its ancestors set.
   const PICTURE = "img,canvas,video,picture,svg image";
+  // The hit test skips what the pointer passes through, and a picture behind text is often
+  // made so (a canvas sky, a decorative photo). While the laws run in this task, every
+  // element is made hit-testable; the style goes once the task ends.
+  let hitAll = null;
+  const everythingHit = () => {
+    if (hitAll) return;
+    hitAll = document.createElement("style");
+    hitAll.textContent = "*, *::before, *::after { pointer-events: auto !important; }";
+    document.documentElement.append(hitAll);
+    queueMicrotask(() => {
+      hitAll.remove();
+      hitAll = null;
+    });
+  };
   const onPicture = (el) => {
     const r = el.getBoundingClientRect();
     const [x, y] = [r.left + r.width / 2, r.top + r.height / 2];
     if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) return false;
+    everythingHit();
     const stack = document.elementsFromPoint(x, y);
-    // Below the element and what is inside it; an element the pointer passes through is not in the stack.
+    // Below the element and what is inside it.
     for (const node of stack.slice(stack.findLastIndex((at) => el.contains(at)) + 1)) {
       if (node.matches(PICTURE)) return true;
       const cs = getComputedStyle(node);

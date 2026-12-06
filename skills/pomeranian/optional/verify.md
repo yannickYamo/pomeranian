@@ -56,7 +56,8 @@ export default async function steps({ page, check, phone }) {
   `scripts/fragments/first-view.mjs` with that screen's jobs (a control that serves
   none is folded or cut). Every screen whose data comes over the network runs
   `scripts/fragments/failure-states.mjs` with its data requests: empty, a server error,
-  three seconds late and offline, each in words, in its place, with a next step. Dates
+  three seconds late and offline, each in words, in its place, with a next step
+  (`emptyAction: false` when empty is good news with nothing to do). Dates
   and addresses get a wrong, a pasted and an empty entry by hand. Each fragment's options are in its header.
 - **A state meant to show loading** is declared, `check("connecting", { loading: true })`;
   so is a live indicator that never clears, or every state waits the whole timeout.

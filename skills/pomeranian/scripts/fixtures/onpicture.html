@@ -26,6 +26,8 @@
   <div class="hero" style="background:#fff"><canvas id="night" width="640" height="150"></canvas><p id="on-canvas" style="color:#1b1b1b">Words over a night drawn on a canvas</p></div>
   <!-- A field of stars behind white words: a few bright points never decide it. -->
   <div class="hero"><canvas id="stars" width="640" height="150"></canvas><p class="light" id="on-stars">Words over a field of stars</p></div>
+  <!-- A pale canvas the pointer passes through, as a decorative sky often is: it still sits behind the words. -->
+  <div class="hero"><canvas id="fog" width="640" height="150" style="pointer-events:none"></canvas><p class="light" id="on-fog">Words over a fog the pointer passes through</p></div>
 </main>
 <script>
   const good = location.search === "?good";
@@ -40,6 +42,9 @@
   stars.fillRect(0, 0, 640, 150);
   stars.fillStyle = "#ffffff";
   for (let i = 0; i < 180; i++) stars.fillRect((i * 97) % 640, (i * 53) % 150, 2, 2);
+  const fog = document.getElementById("fog").getContext("2d");
+  fog.fillStyle = good ? "#1d2330" : "#e9edf2";
+  fog.fillRect(0, 0, 640, 150);
 </script>
 </body>
 </html>
