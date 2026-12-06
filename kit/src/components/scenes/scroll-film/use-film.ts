@@ -20,9 +20,16 @@ function cover(canvas: HTMLCanvasElement, image: HTMLImageElement) {
   context.drawImage(image, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height);
 }
 
-/** The frames as images, fetched one after another once `wanted`; `onFrame` is told as each arrives. */
+/** How many stills are on their way at once: enough to fill the film soon on a slow line, few enough to leave the page its share. */
+const AT_ONCE = 4;
+
+/**
+ * The frames as images, fetched a few at a time, in order, once `wanted`; `onFrame` is told as
+ * each arrives. A new array of the same addresses is the same film: nothing is fetched again.
+ */
 function useFrames(urls: string[], wanted: boolean, onFrame: () => void) {
   const frames = useRef<(HTMLImageElement | undefined)[]>([]);
+  const film = urls.join("\n");
   const told = useRef(onFrame);
   useEffect(() => {
     told.current = onFrame;
@@ -31,24 +38,27 @@ function useFrames(urls: string[], wanted: boolean, onFrame: () => void) {
     if (!wanted) return;
     let live = true;
     frames.current = [];
-    const fetchFrom = (index: number) => {
-      if (!live || index >= urls.length) return;
+    const list = film.split("\n");
+    let next = 0;
+    const fetchNext = () => {
+      if (!live || next >= list.length) return;
+      const index = next++;
       const image = new Image();
       image.decoding = "async";
       image.onload = () => {
         if (!live) return;
         frames.current[index] = image;
         told.current();
-        fetchFrom(index + 1);
+        fetchNext();
       };
-      image.onerror = () => fetchFrom(index + 1);
-      image.src = urls[index]!;
+      image.onerror = fetchNext;
+      image.src = list[index]!;
     };
-    fetchFrom(0);
+    for (let lane = 0; lane < AT_ONCE; lane++) fetchNext();
     return () => {
       live = false;
     };
-  }, [urls, wanted]);
+  }, [film, wanted]);
   return frames;
 }
 

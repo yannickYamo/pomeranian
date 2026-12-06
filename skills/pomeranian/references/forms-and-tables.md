@@ -33,6 +33,8 @@ table (`blocks/data-table`) and a settings page with every failed save
   they cannot be kept, the page asks once.
 - A draft holds only the fields the person changed. Opened again, every other field shows
   what is saved now, and a drafted field someone else saved since is asked about (section 4).
+  It is kept under the signed-in person's id and forgotten after a set time (a week): a
+  shared computer never shows one person's edits to the next.
 - Every way to save takes one path: the button, the shortcut and a save that resumes meet
   the same checks and the same recovery.
 - A long form is split by topic. Each step is saved, Back keeps everything, and a draft

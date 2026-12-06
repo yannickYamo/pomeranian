@@ -2,7 +2,7 @@
 // the presses and seconds of the walk to each state against its budget, and the history
 // that keeps steps files cumulative.
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { firstErrorFocus } from "./probes/focus.mjs";
 import { inPage } from "./probes/helpers.mjs";
@@ -94,9 +94,19 @@ function readHistory(historyFile, first) {
  * warned and started afresh.
  */
 export function keepStepsCumulative(report, file, walked) {
-  const historyFile = path.join(process.cwd(), ".pomeranian", "steps-history.json");
+  // The folder and the file by their real paths: reached through a link, the key stays the same.
+  const real = (at) => {
+    try {
+      return realpathSync(at);
+    } catch {
+      return at;
+    }
+  };
+  const folder = real(process.cwd());
+  file = real(file);
+  const historyFile = path.join(folder, ".pomeranian", "steps-history.json");
   const history = readHistory(historyFile, report.widths[0].states["as loaded"]);
-  const inside = path.relative(process.cwd(), file);
+  const inside = path.relative(folder, file);
   const key = (inside.startsWith("..") ? file : inside).split(path.sep).join("/");
   const kept = (history[key] ||= {});
   for (const { width, states } of report.widths) {

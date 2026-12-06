@@ -30,7 +30,11 @@ export interface SettingsPageProps {
   save?: SaveSettings;
   /** Signs the person in again after a save found the session gone; the save then resumes. */
   signIn?: () => Promise<void>;
-  /** Keeps the edited fields on the device under this name, so a reload or a closed tab does not lose them. Left out, nothing is stored. */
+  /**
+   * Keeps the edited fields on the device under this name, so a reload or a closed tab does not lose them; a draft is
+   * forgotten after a week. Put the signed-in person's id in the name, or two accounts on one browser share a draft.
+   * Left out, nothing is stored.
+   */
   draftKey?: string;
   className?: string;
 }

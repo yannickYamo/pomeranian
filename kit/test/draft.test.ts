@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
 
 import { SAVED, type SettingsForm } from "../src/components/blocks/settings-page/data.ts";
-import { keepDraft, readDraft } from "../src/components/blocks/settings-page/draft.ts";
+import { DRAFT_DAYS, keepDraft, readDraft } from "../src/components/blocks/settings-page/draft.ts";
 
 const KEY = "draft";
 let store = new Map<string, string>();
@@ -32,7 +32,7 @@ test("with no key nothing is kept and the saved values are the form", () => {
 
 test("only the edited fields are kept, each with the value it started from", () => {
   keepDraft(KEY, edited({ name: "Lead", dailySummary: true }), SAVED, null);
-  assert.deepEqual(JSON.parse(store.get(KEY)!), { name: { mine: "Lead", was: SAVED.name }, dailySummary: { mine: true, was: false } });
+  assert.deepEqual(JSON.parse(store.get(KEY)!).fields, { name: { mine: "Lead", was: SAVED.name }, dailySummary: { mine: true, was: false } });
 });
 
 test("a draft comes back over the saved values", () => {
@@ -57,7 +57,7 @@ test("a field both edited comes back as a conflict, with theirs", () => {
 test("an open conflict is kept without its starting value, so it is asked again", () => {
   const now = edited({ name: "Admin" });
   keepDraft(KEY, { ...now, name: "Lead" }, now, { name: "Admin" });
-  assert.deepEqual(JSON.parse(store.get(KEY)!), { name: { mine: "Lead" } });
+  assert.deepEqual(JSON.parse(store.get(KEY)!).fields, { name: { mine: "Lead" } });
   assert.deepEqual(readDraft(KEY, now).problem, { reason: "conflict", theirs: { name: "Admin" } });
 });
 
@@ -73,7 +73,9 @@ test("saved or discarded, the draft is forgotten", () => {
 });
 
 test("a kept value of another kind, an unknown field and an old whole-form draft are ignored", () => {
-  store.set(KEY, JSON.stringify({ name: { mine: 7, was: "x" }, gone: { mine: "x", was: "y" }, role: "Planner", email: null }));
+  store.set(KEY, JSON.stringify({ at: Date.now(), fields: { name: { mine: 7, was: "x" }, gone: { mine: "x", was: "y" }, role: "Planner", email: null } }));
+  assert.deepEqual(readDraft(KEY, SAVED), { form: SAVED, problem: null });
+  store.set(KEY, JSON.stringify({ name: { mine: "Lead", was: SAVED.name } }));
   assert.deepEqual(readDraft(KEY, SAVED), { form: SAVED, problem: null });
 });
 
@@ -83,4 +85,18 @@ test("a draft that is not JSON, or storage that is off, is not an error", () => 
   broken = true;
   assert.deepEqual(readDraft(KEY, SAVED), { form: SAVED, problem: null });
   assert.doesNotThrow(() => keepDraft(KEY, edited({ name: "Lead" }), SAVED, null));
+});
+
+test("a draft is restored within its days and forgotten after them", () => {
+  const day = 86_400_000;
+  const then = Date.UTC(2026, 0, 1);
+  keepDraft(KEY, edited({ name: "Lead" }), SAVED, null, then);
+  assert.equal(readDraft(KEY, SAVED, then + (DRAFT_DAYS - 1) * day).form.name, "Lead");
+  assert.deepEqual(readDraft(KEY, SAVED, then + (DRAFT_DAYS + 1) * day), { form: SAVED, problem: null });
+  assert.equal(store.has(KEY), false);
+});
+
+test("a draft dated in the future is not trusted", () => {
+  keepDraft(KEY, edited({ name: "Lead" }), SAVED, null, Date.UTC(2030, 0, 1));
+  assert.deepEqual(readDraft(KEY, SAVED, Date.UTC(2026, 0, 1)), { form: SAVED, problem: null });
 });

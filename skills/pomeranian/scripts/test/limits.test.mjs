@@ -27,6 +27,12 @@ test("words are added to the defaults and the defaults are left alone", () => {
   assert.ok(!LIMITS.loadingWords.includes("Bezig met laden"));
 });
 
+test("the shift worth a look stays below the shift that fails", () => {
+  assert.throws(() => withConfig({ limits: { shiftFail: 0.01 } }), /shiftWarn \(0\.02\) must stay below shiftFail \(0\.01\)/);
+  assert.throws(() => withConfig({ limits: { shiftWarn: 0.1 } }), /must stay below/);
+  assert.equal(withConfig({ limits: { shiftFail: 0.05, shiftWarn: 0.01 } }).shiftWarn, 0.01);
+});
+
 const refused = [
   [null, /needs a JSON object/],
   [[], /needs a JSON object/],
