@@ -79,6 +79,18 @@ Every piece takes your tokens and has every state designed: loading, empty, erro
 
 On a demo product, a spend page rebuilt from the blocks went from a flat table to tiles with rolling figures, spend against the cap over time and ranked bars. No figure was lost, and it measured clean at 1280, 390 and 320 px.
 
+## Try the measure on any page
+
+The measure works on its own, on any stack served over http:
+
+```bash
+git clone https://github.com/yannickYamo/pomeranian
+cd pomeranian/skills/pomeranian && npm install
+node scripts/measure.mjs https://your-site.example
+```
+
+It checks the page at desktop and phone width and exits 1 on a broken law. Add `--steps <file>` to walk a journey and forced failures through every state (`optional/verify.md`), `--dark` for the dark theme, `--help` for the rest.
+
 ## Install
 
 ```bash
@@ -136,7 +148,7 @@ It follows `skills/pomeranian/assets/result.schema.json`; `scripts/result-check.
 
 - **Judged blind against the same agent without it.** Working apps were built from one-line requests, and Pomeranian was picked most often where people work in the product.
 - **Against the strongest design skill working alone,** it won both consumer phone apps on simplicity and identity, and lost a landing page and a dashboard on the art. That's why the art now comes from the tools.
-- **The checker is proven.** It catches all 59 faults planted in its test pages and stays quiet on a clean one.
+- **The checker is proven.** It catches all 67 faults planted in its test pages and stays quiet on a clean one.
 
 Not yet shown: a real eval of its tool choices. That comes from real runs labeled by people. How each result was measured is in [EVALS](EVALS.md).
 

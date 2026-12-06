@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<title>Orders fixture</title>
+<style>
+  body { font: 16px/1.5 system-ui; margin: 24px; background: #fff; color: #111; max-width: 60ch; }
+  ul { padding: 0; list-style: none; }
+  li { padding: 8px 0; border-bottom: 1px solid #c4c4c4; }
+  button { font: inherit; padding: 8px 16px; min-height: 44px; }
+  button:active { transform: translateY(1px); }
+  .good #orders { min-height: 200px; }
+</style>
+</head>
+<body>
+<!-- A screen whose list comes from orders.json. As served, a failure shows the machine's
+     words ("Error: ..."), an empty answer leaves nothing, and a late answer collapses the
+     list. ?good says each in words, keeps the list's place, offers a next step and puts a
+     failure in a status region that was on the page before. -->
+<main>
+  <h1>Orders</h1>
+  <section id="orders" aria-label="Orders"></section>
+  <p id="said" role="status"></p>
+</main>
+<script>
+  const good = new URLSearchParams(location.search).has("good");
+  if (good) document.body.classList.add("good");
+  const list = document.getElementById("orders");
+  const said = document.getElementById("said");
+  const show = (html) => (list.innerHTML = html);
+  if (good) show(`<p>Loading your orders…</p>`);
+  async function load() {
+    try {
+      const answer = await fetch("orders.json", { cache: "no-store" });
+      if (!answer.ok) throw new Error(`status ${answer.status}`);
+      const orders = await answer.json();
+      said.textContent = "";
+      if (!orders.length) {
+        show(good ? `<p>No orders yet. New orders appear here as they come in.</p><button type="button">Take an order</button>` : "");
+        return;
+      }
+      show(`<ul>${orders.map((o) => `<li>${o.name}, ${o.items} items</li>`).join("")}</ul>`);
+    } catch (error) {
+      if (!good) return show(`<p>Error: ${error.message}</p>`);
+      const words = navigator.onLine ? "We could not load your orders." : "You are offline, so your orders could not load.";
+      said.textContent = words;
+      show(`<p>${words} Nothing you entered is lost.</p><button type="button" id="retry">Try again</button>`);
+      document.getElementById("retry").addEventListener("click", load);
+    }
+  }
+  load();
+</script>
+</body>
+</html>

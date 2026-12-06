@@ -6,6 +6,7 @@ import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { forced } from "./forced.mjs";
 import { announceScript } from "./probes/announce.mjs";
 import { keyboardPass, pasteBlocked, pressTracker } from "./probes/focus.mjs";
 import { inPage, pageHelpers } from "./probes/helpers.mjs";
@@ -47,19 +48,22 @@ export async function launch(chromium) {
 }
 
 const favicon = (address) => /\/favicon\.ico(\?|$)/.test(address || "");
+// A failure forced on purpose, or the browser's own request for an icon, is not the page's fault.
+const ignored = (page, address) => forced.has(page) || favicon(address);
 
 // Console errors and failed requests, kept for the report.
 function watchErrors(page, consoleErrors, failedRequests) {
   page.on("console", (message) => {
-    if (message.type() === "error" && !favicon(message.location()?.url)) consoleErrors.add(message.text().slice(0, 140));
+    if (message.type() === "error" && !ignored(page, message.location()?.url)) consoleErrors.add(message.text().slice(0, 140));
   });
   if (!failedRequests) return;
-  page.on("pageerror", (error) => consoleErrors.add(String(error.message).slice(0, 140)));
+  page.on("pageerror", (error) => forced.has(page) || consoleErrors.add(String(error.message).slice(0, 140)));
   page.on("requestfailed", (request) => {
-    if (!favicon(request.url())) failedRequests.add(`${request.url().slice(0, 100)} (${request.failure()?.errorText || "failed"})`);
+    if (!ignored(page, request.url())) failedRequests.add(`${request.url().slice(0, 100)} (${request.failure()?.errorText || "failed"})`);
   });
   page.on("response", (response) => {
-    if (response.status() >= 400 && !favicon(response.url())) failedRequests.add(`${response.url().slice(0, 100)} (${response.status()})`);
+    if (response.status() >= 400 && !ignored(page, response.url()))
+      failedRequests.add(`${response.url().slice(0, 100)} (${response.status()})`);
   });
 }
 

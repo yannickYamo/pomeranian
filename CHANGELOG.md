@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.10.0
+
+- **The failure states are measured, not hoped for.** A new standing fragment, `scripts/fragments/failure-states.mjs`, opens a screen again with its data requests answered empty, with a server error, three seconds late and with the connection gone, and measures each. Every one must keep its place, say what happened in new words rather than the machine's ("undefined", "status 500", "Failed to fetch") and offer a next step; an error and an offline state must also be in a status or alert region. The slow state is measured while it waits and again when the data arrives. The failures it forces are not reported as the page's own.
+- **Try the measure on its own.** The README opens with three commands that run the measure on any page served over http.
+
 ## 2.9.0
 
 - **Five more tools, each wired with its context.** `tools.md` routes rough.js and rough-notation (a diagram drawn by hand, a hand-drawn mark on the words that matter), sakuga-vfx (a control that reacts like hand-drawn animation, for the one moment a playful product celebrates), WebGL fluid (colour the pointer stirs, on a public first screen), pixelfx (pixel-art effects, for a game or a pixel-art world) and huashu-motion (a scored launch film steered by pointing at frames). Each row says where the tool never goes: no sketch for figures people read, no anime burst on a work screen, a form, money or an error, no fluid behind text.
