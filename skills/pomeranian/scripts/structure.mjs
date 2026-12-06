@@ -10,7 +10,8 @@
 //    No guidance file cites a person by name.
 // 2. One home per rule: no sentence of 12 or more words appears in two files.
 // 3. Size: a SKILL.md body stays under 1,200 words, a reference under 3,200, so the
-//    guidance stays short enough to read whole.
+//    guidance stays short enough to read whole; and the whole guide stays under its
+//    frozen total, so a new rule replaces an old one.
 // 4. Frontmatter: every skill and agent opens with a name and a description that a strict
 //    YAML reader takes, so no loader drops the file. A value holding ": " is quoted.
 
@@ -141,6 +142,12 @@ for (const file of references) {
   const count = words(readFileSync(file, "utf8"));
   if (count > 3200) findings.push(`${rel(file)} is ${count} words; keep a reference under 3,200`);
 }
+// The whole guide is frozen at its size: a new rule replaces an old one, never adds to it.
+const TOTAL = 25000;
+const total = [...skills, ...references].reduce((sum, file) => sum + words(readFileSync(file, "utf8")), 0);
+if (total > TOTAL)
+  findings.push(`the guide is ${total} words; it is frozen under ${TOTAL.toLocaleString("en")}, so cut a rule for each one added`);
+if (process.env.POMERANIAN_WORDS) console.log(`guide: ${total} words`);
 
 // 4. Frontmatter
 // A plain value a strict reader stops at or misreads: a ": " inside it, a trailing ":", a

@@ -51,7 +51,9 @@ all of this on every pull request.
   module with no browser and no React in it, and comes with a unit test. A number the
   measure judges by goes in `scripts/measure/limits.mjs`, not in the probe.
 - **A new rule in a guide** goes in the one reference that owns the subject. Other files
-  point to it by file and section.
+  point to it by file and section. Since 3.0 the guide is frozen at its size
+  (`scripts/structure.mjs`): a new rule replaces one that it makes unneeded, and a fix
+  is welcome; a new feature is not.
 - **A new kit part** is shown in every state and walked in `kit/kit.walk.mjs`, with a
   `check()` per state.
 - **A user-facing change** gets a line in `CHANGELOG.md`.

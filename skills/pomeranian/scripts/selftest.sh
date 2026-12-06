@@ -591,6 +591,7 @@ expect structure "names references/gone.md, which does not exist"
 expect structure "cites screens.md section 40, which it does not have"
 expect structure "this sentence is planted twice"
 expect structure "skills/pomeranian-review/SKILL.md body is"
+expect structure "it is frozen under 25,000, so cut a rule for each one added"
 expect structure "cites a person, [Jane Doe]"
 expect structure 'agents/pomeranian-judge.md frontmatter "description" needs quotes'
 expect structure "agents/pomeranian-builder.md frontmatter has no description"
