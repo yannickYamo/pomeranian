@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101820">
+<title>Picture fixture: text read against the pixels behind it</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; font: 16px/1.5 Georgia, serif; color: #14181d; background: #f4f1ea; }
+  main { max-width: 44rem; margin: 0 auto; padding: 24px; display: grid; gap: 16px; }
+  .hero { position: relative; height: 150px; border-radius: 8px; overflow: hidden; }
+  .hero > img, .hero > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .hero > p { position: relative; margin: 0; padding: 16px; font-size: 20px; }
+  .light { color: #fff; }
+  .shaded { color: #fff; background: linear-gradient(to top, rgb(0 0 0 / 0.75), rgb(0 0 0 / 0.75)); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Text on pictures</h1>
+  <p>The plain page plants the faults; with ?good they are put right.</p>
+  <!-- White words on a pale photograph: the page's own colour behind is dark, the picture is not. -->
+  <div class="hero"><img alt="" width="640" height="150" id="pale"><p class="light" id="on-photo">Words over a pale morning sky</p></div>
+  <!-- Dark words on a canvas that is dark: the page behind is white, so CSS alone would pass them. -->
+  <div class="hero" style="background:#fff"><canvas id="night" width="640" height="150"></canvas><p id="on-canvas" style="color:#1b1b1b">Words over a night drawn on a canvas</p></div>
+  <!-- A field of stars behind white words: a few bright points never decide it. -->
+  <div class="hero"><canvas id="stars" width="640" height="150"></canvas><p class="light" id="on-stars">Words over a field of stars</p></div>
+</main>
+<script>
+  const good = location.search === "?good";
+  const sky = (top, bottom) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='640' height='150'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='${top}'/><stop offset='1' stop-color='${bottom}'/></linearGradient></defs><rect width='640' height='150' fill='url(#g)'/></svg>`)}`;
+  document.getElementById("pale").src = good ? sky("#1e2a44", "#0d1322") : sky("#dfe9f5", "#f8fbff");
+  const night = document.getElementById("night").getContext("2d");
+  night.fillStyle = "#151a26";
+  night.fillRect(0, 0, 640, 150);
+  if (good) document.getElementById("on-canvas").style.color = "#f2f4f8";
+  const stars = document.getElementById("stars").getContext("2d");
+  stars.fillStyle = "#05060f";
+  stars.fillRect(0, 0, 640, 150);
+  stars.fillStyle = "#ffffff";
+  for (let i = 0; i < 180; i++) stars.fillRect((i * 97) % 640, (i * 53) % 150, 2, 2);
+</script>
+</body>
+</html>

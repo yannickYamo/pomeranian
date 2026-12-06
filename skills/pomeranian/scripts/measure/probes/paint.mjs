@@ -124,5 +124,23 @@ export function boxHelpers(h, rgba) {
     return Boolean(node.textContent.trim() && el && !el.closest("script,style,noscript,template") && h.visible(el) && !srOnly(el));
   };
 
-  return { srOnly, clipped, filledUpTo, crossOf, inside, frontOf, readable };
+  // A picture, canvas or film painted under the middle of an element's box, before anything
+  // filled: its colour is not the one its ancestors set.
+  const PICTURE = "img,canvas,video,picture,svg image";
+  const onPicture = (el) => {
+    const r = el.getBoundingClientRect();
+    const [x, y] = [r.left + r.width / 2, r.top + r.height / 2];
+    if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) return false;
+    const stack = document.elementsFromPoint(x, y);
+    // Below the element and what is inside it; an element the pointer passes through is not in the stack.
+    for (const node of stack.slice(stack.findLastIndex((at) => el.contains(at)) + 1)) {
+      if (node.matches(PICTURE)) return true;
+      const cs = getComputedStyle(node);
+      if (cs.backgroundImage !== "none") return true;
+      if (rgba(cs.backgroundColor)[3] >= 0.999) return false;
+    }
+    return false;
+  };
+
+  return { srOnly, clipped, filledUpTo, crossOf, inside, frontOf, readable, onPicture };
 }

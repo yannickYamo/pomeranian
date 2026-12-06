@@ -48,8 +48,33 @@ export function readRun(c, node, range) {
   return true;
 }
 
+// Text over a picture, a canvas, a film or a gradient has no one colour behind it. Its own
+// lines on screen are kept, with its ink, for the measure to read the pixels behind them
+// (pixels.mjs); text off screen, or past the first 60, is left to the eye.
+export function pictured({ h, p, text }, el, cs, needed) {
+  const lines = [];
+  const range = document.createRange();
+  for (const node of el.childNodes) {
+    if (node.nodeType !== 3 || !node.textContent.trim()) continue;
+    range.selectNodeContents(node);
+    for (const r of range.getClientRects()) {
+      const box = p.clipped(el, r, true);
+      const [left, top] = [Math.max(0, box.left), Math.max(0, box.top)];
+      const [right, bottom] = [Math.min(innerWidth, box.right), Math.min(innerHeight, box.bottom)];
+      if (right - left > 2 && bottom - top > 2) lines.push([left, top, right, bottom].map(Math.round));
+    }
+  }
+  if (!lines.length || text.pictured.length >= 60) return void text.unjudged++;
+  let opacity = 1;
+  for (let node = el; node && node.nodeType === 1; node = node.parentElement) opacity *= parseFloat(getComputedStyle(node).opacity);
+  const ink = p.rgba(cs.color);
+  el.setAttribute("data-pomeranian-ink", "");
+  text.pictured.push({ label: h.label(el), ink: [ink[0], ink[1], ink[2], ink[3] * opacity], needed, lines });
+}
+
 // Size and contrast, once per element.
-export function readElement({ add, h, p, text }, el) {
+export function readElement(c, el) {
+  const { add, h, p, text } = c;
   const cs = getComputedStyle(el);
   const size = Math.round(parseFloat(cs.fontSize) * 100) / 100;
   const drawn = el.closest("svg"); // a drawing's text scales with the drawing
@@ -57,19 +82,18 @@ export function readElement({ add, h, p, text }, el) {
   if (size < 12 && !drawn) add("warn", "text under 12 px", `${h.label(el)} at ${size}px`);
   if (el.closest("[disabled],[aria-disabled=true]")) return;
   const bg = p.ground(el);
-  if (!bg) return void text.unjudged++;
+  const needed = size >= 24 || (size >= 18.66 && parseInt(cs.fontWeight, 10) >= 700) ? 3 : 4.5;
+  if (!bg || p.onPicture(el)) return pictured(c, el, cs, needed);
   let opacity = 1;
   for (let node = el; node && node.nodeType === 1; node = node.parentElement) opacity *= parseFloat(getComputedStyle(node).opacity);
   const ink = p.rgba(cs.color);
   const ratio = p.contrast(p.over([ink[0], ink[1], ink[2], ink[3] * opacity], bg), bg);
-  const large = size >= 24 || (size >= 18.66 && parseInt(cs.fontWeight, 10) >= 700);
-  const needed = large ? 3 : 4.5;
   text.judged++;
   if (ratio + 0.005 < needed) add("fail", "text contrast under WCAG AA", `${h.label(el)} is ${ratio.toFixed(2)}:1, needs ${needed}:1`);
 }
 
 export function textLaws(c) {
-  c.text = { seen: new Set(), cutWarned: new Set(), sizes: new Map(), blocks: [], unjudged: 0, words: 0, judged: 0 };
+  c.text = { seen: new Set(), cutWarned: new Set(), sizes: new Map(), blocks: [], pictured: [], unjudged: 0, words: 0, judged: 0 };
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   const range = document.createRange();
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
@@ -83,14 +107,16 @@ export function textLaws(c) {
 }
 
 // A page that drew nothing would pass every check below by having nothing to check.
-export function contentCounts({ add, h, opts, targets, text }) {
+export function contentCounts(c) {
+  const { add, h, opts, targets, text } = c;
   const pictures = [...document.querySelectorAll("img,canvas,svg,video")].filter((el) => h.visible(el)).length;
   const shadows = [...document.querySelectorAll("body *")].filter((el) => el.shadowRoot).length;
   if (shadows) add("info", "components with a shadow root, whose insides were not measured", String(shadows));
   if (!text.seen.size && !targets.length && !pictures && !shadows)
     add("fail", "nothing rendered to measure", "no visible text, controls or pictures");
   add("info", "measured", `${targets.length} controls, ${text.seen.size} text elements, ${text.judged} judged for contrast`);
-  if (text.unjudged) add("info", "text on a picture or gradient (check contrast by eye)", String(text.unjudged));
+  if (text.unjudged) add("info", "text on a picture or gradient off screen (check contrast by eye)", String(text.unjudged));
+  if (text.pictured.length) c.out.pictured = text.pictured;
   const budget = opts.decision ? opts.limits.decisionWords : opts.limits.proseWords;
   add(text.words > budget ? "warn" : "info", `words of prose above the fold (budget ${budget})`, String(text.words));
 }

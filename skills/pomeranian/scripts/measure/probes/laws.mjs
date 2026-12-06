@@ -10,12 +10,12 @@ import { hoverWeightLaw, loopLaws, mediaLaws, resolveVars, sheetLaws, styleRuleL
 import { boxHelpers, colourHelpers, paintHelpers } from "./paint.mjs";
 import { accentLaw, faceLaws, gradientLaw, vividHue } from "./public-page.mjs";
 import { accessibleName, firstScreenLaws, hitArea, overlapLaw, targetLaws, touchLaw } from "./targets.mjs";
-import { contentCounts, cutBy, headingRows, readElement, readRun, textLaws, textOnTextLaw, typeScaleLaw } from "./text.mjs";
+import { contentCounts, cutBy, headingRows, pictured, readElement, readRun, textLaws, textOnTextLaw, typeScaleLaw } from "./text.mjs";
 
 // Called by the laws, never run on their own.
 const HELPERS = [
   ...[pageHelpers, paintHelpers, colourHelpers, boxHelpers],
-  ...[pastEdge, hitArea, accessibleName, cutBy, readRun, readElement],
+  ...[pastEdge, hitArea, accessibleName, cutBy, readRun, readElement, pictured],
   ...[resolveVars, transitionOf, styleRuleLaws, walkRules, vividHue],
 ];
 const LAWS = [

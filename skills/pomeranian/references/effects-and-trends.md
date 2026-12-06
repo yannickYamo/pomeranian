@@ -116,7 +116,8 @@ floating island, a character, a city) is a film, and follows the film rules abov
 - **Slow.** A sky moves at the edge of notice: a nebula takes a minute to change shape.
   Fast motion behind words is a distraction, and it is what makes these look cheap.
 - **The words win.** They sit on a scrim of the ground colour, and the brightest part of
-  the picture is composed away from them. Contrast is measured against the ground.
+  the picture is composed away from them. The measure reads their contrast from the
+  pixels behind them, so a project's brighter palette fails where it really fails.
 - **It costs nothing when unseen.** Drawn only on screen and with the tab in front, at 1.5
   canvas pixels per pixel at most, smaller when frames run late. It has a pause control,
   one still frame under reduced motion, and the ground alone where WebGL is missing.

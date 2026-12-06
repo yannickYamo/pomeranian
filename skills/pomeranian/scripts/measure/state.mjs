@@ -5,6 +5,7 @@ import path from "node:path";
 import { readInventory } from "./inventory.mjs";
 import { modalState, walkModal } from "./probes/focus.mjs";
 import { inPage } from "./probes/helpers.mjs";
+import { pictureContrast } from "./pixels.mjs";
 import { measureLaws } from "./probes/laws.mjs";
 import { outboundHosts } from "./probes/public-page.mjs";
 import { loadingPatterns } from "./limits.mjs";
@@ -37,6 +38,7 @@ async function axeFindings(page, source, result) {
 async function measureState(page, options, phone) {
   const { limits } = options;
   const result = await measureLaws(page, { decision: options.decision, phone, scale: options.scale, publicPage: options.page, limits });
+  await pictureContrast(page, result);
   const shift = await page.evaluate(takeShift);
   const { trapped, walk } = await inPage(page, modalState);
   if (walk && !trapped.length) trapped.push(...(await walkModal(page)));

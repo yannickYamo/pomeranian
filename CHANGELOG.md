@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.8.0
+
+- **Text on a picture is read from its pixels.** `measure.mjs` used to leave text over a photograph, a canvas, a film or a gradient to the eye, and judged text over an image beside it against the page's colour instead. It now hides that text's ink for one screenshot and judges each line against the pixels behind it, at their weakest tenth: a few stars do not fail a heading, a bright patch under a word does. Only text off screen is still left to the eye.
+- **The atmosphere gives back what it took.** `scenes/atmosphere` frees its program, shaders and buffer when its kind or colours change and when it leaves, comes back when the browser restores a lost context, and says in the console when a shader does not compile, so the measure fails it instead of showing a plain ground.
+- **The words win at every width.** The new check found the atmosphere's heading rising above its scrim onto the brightest part of four skies at phone width. The scrim now belongs to the words: every line they wrap to sits on the ground at 80% or more.
+
 ## 2.7.1
 
 - **A draft does not stay for good.** The settings draft is forgotten after a week, and the kit and the guide say to keep it under the signed-in person's id, so a shared computer never shows one person's edits to the next.
