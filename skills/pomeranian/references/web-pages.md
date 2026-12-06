@@ -13,6 +13,9 @@ never a promise of the same lift.
   one call to action sit above the fold.
 - The clearest clue to what the product is sits above the fold too: the product itself,
   a real screenshot, a short demo. Never a stock photo, never an invented dashboard.
+  Where the product turns input into a result, the first screen holds the real field:
+  typing works there, with no click-through, and the result shows before any sign-up. A
+  box drawn like a field that cannot be typed in is a broken promise.
 
 - No label, pill or kicker above the headline. Say it in the sentence or delete it.
 - The hero is not exactly one viewport tall, and never says "scroll down". Let a strip
@@ -60,7 +63,8 @@ about:
 - Three to five value points, then the action.
 
 ## 4. Pricing
-- Tiers are named for who they are for. The highest is shown first, as the anchor.
+- Tiers are named for who they are for. A new consumer product starts with one tier,
+  monthly and yearly; with several, the highest is shown first, as the anchor.
 - Four to six points and one action per tier. The annual saving is stated (15 to 20% is
   usual).
 - Show the monthly figure for an annual price, worked out. For a trial, show the

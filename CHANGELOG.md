@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.13.0
+
+- **Users beyond the screen.** A new reference, `beyond-the-screen.md`, read only when a product has them: every primary action has a route in code with one name everywhere; a terminal says every state with exit codes and `--json`; an API error carries its fix; a retry never does the work twice; an agent at the screen finds every control by role and name. The customer card asks what else drives the product.
+- **`--agent-walk`.** The steps may find controls only by role and name; any other way stops the walk with the method named. Passing it means an agent can use the product.
+- **A walk a person can take.** The measure warns when the steps reach a state by firing an event, writing into the page or jumping by address, naming the line. A line that must says why with `// scripted: <reason>`.
+- **A field that cannot be typed in.** The measure warns about a field that invites typing and cannot take it: read-only with a placeholder, covered, or a text cursor on something not editable. A public first screen that turns input into a result holds the real field, with the result before any sign-up.
+- **The whole customer life.** The activation milestone is a habit, never the sign-up; a streak may count the habit and forgive early misses; coming back after weeks shows what changed and one next step; notifications stop by themselves after a quiet spell; the paid gate sits at the moment of value; a live redesign ships in steps; a changing figure says when it was true; a new consumer product starts with one tier; with no reference, nine to twelve real screens of the category set the floor before the look.
+
 ## 2.12.0
 
 - **Claims backed by receipts.** Every measure run writes `.pomeranian/measure-last.json`: the address, the steps file and its hash, the exit code and the failing checks. The result names it under `receipts`, with each judge's report, and `result-check.mjs` opens them: a result whose measure exit the record contradicts, a record that measured nothing, or a judge report that does not exist is refused. An optional Stop hook (`optional/ci.md`) holds an agent to it.

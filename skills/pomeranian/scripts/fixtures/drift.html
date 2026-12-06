@@ -20,7 +20,8 @@
 <body>
 <!-- Two screens of one product. As served, the second screen's Save is outlined with a
      sharp corner while the first one's is filled: one action, two looks. ?good keeps one
-     look. The tabs change look when selected, which is their state, not drift. -->
+     look. The tabs change look when selected, which is their state, not drift. &fake makes
+     the first field read-only with a placeholder: it asks for typing it cannot take. -->
 <main>
   <div role="tablist" aria-label="Screens">
     <button role="tab" id="t1" aria-selected="true">Profile</button>
@@ -30,7 +31,10 @@
   <section id="billing" hidden><h1>Billing</h1><label for="c">Card name</label> <input id="c" value="Ada L"> <button id="save2">Save</button></section>
 </main>
 <script>
-  if (location.search !== "?good") document.getElementById("save2").className = "ghost";
+  const query = new URLSearchParams(location.search);
+  if (!query.has("good")) document.getElementById("save2").className = "ghost";
+  // &fake: the first field cannot be typed in, though it asks to be.
+  if (query.has("fake")) Object.assign(document.getElementById("n"), { readOnly: true, value: "", placeholder: "Type your name" });
   const tabs = [...document.querySelectorAll("[role=tab]")];
   tabs.forEach((tab, i) => tab.addEventListener("click", () => {
     tabs.forEach((t, j) => t.setAttribute("aria-selected", String(i === j)));

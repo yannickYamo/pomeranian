@@ -12,6 +12,65 @@ import { recordState, settle } from "./state.mjs";
 const SILENT =
   "a press changed the screen and nothing was announced: change a live region that is already on the page (role=status, role=alert), or move focus to the new content";
 
+// A state reached by script is not one a person can reach: lines of the steps file that
+// fire events no one made, write into the page, or jump by address. Reading the page is
+// fine. A line that must do it says why at its end: `// scripted: <reason>`.
+const SHORTCUTS = [
+  [/\.dispatchEvent\(/, "fires an event no one made"],
+  [/\.(?:value|checked|selected|hidden|disabled|innerHTML|textContent)\s*=(?!=)/, "writes into the page"],
+  [/\b(?:page|frame)\.goto\(/, "jumps by address"],
+];
+function shortcuts(file) {
+  let text;
+  try {
+    text = readFileSync(file, "utf8");
+  } catch {
+    return [];
+  }
+  return text.split("\n").flatMap((line, i) => {
+    if (/^\s*(\/\/|\*)/.test(line) || /\/\/ scripted: \S/.test(line)) return [];
+    const found = SHORTCUTS.find(([pattern]) => pattern.test(line));
+    return found ? [`line ${i + 1} ${found[1]}: ${line.trim().slice(0, 80)}`] : [];
+  });
+}
+
+// With --agent-walk the steps reach every state as an agent would, by role and name: any
+// other way to find or press a control stops the walk with the method named.
+const AGENT_WAYS = new Set([
+  "getByRole",
+  "getByLabel",
+  "getByText",
+  "getByPlaceholder",
+  "getByAltText",
+  "getByTitle",
+  "keyboard",
+  "waitForTimeout",
+  "waitForLoadState",
+  "waitForURL",
+  "url",
+  "title",
+  "reload",
+  "goBack",
+  "goForward",
+  "context",
+  "viewportSize",
+  "route",
+  "unroute",
+  "on",
+  "off",
+]);
+function asAgent(page) {
+  return new Proxy(page, {
+    get(target, name) {
+      const value = Reflect.get(target, name);
+      if (typeof value !== "function") return value;
+      if (typeof name === "string" && !AGENT_WAYS.has(name))
+        throw new Error(`--agent-walk: page.${name} is not a way an agent finds a control; use getByRole or getByLabel`);
+      return value.bind(target);
+    },
+  });
+}
+
 // The walk to a state against its budget: presses and seconds from the start of the steps.
 function judgeWalk(result, presses, seconds, { presses: pressBudget, seconds: secondsBudget }) {
   const walk = `${presses} press${presses === 1 ? "" : "es"}, ${seconds.toFixed(1)} s`;
@@ -65,8 +124,11 @@ export async function walkSteps(steps, { page, options, run, width, phone, state
   };
   const loaded = states["as loaded"];
   try {
-    await steps({ page, check, assert, firstErrorFocused, width, phone });
+    const by = options.agentWalk ? asAgent(page) : page;
+    await steps({ page: by, check, assert, firstErrorFocused, width, phone });
     if (Object.keys(states).length === 1) push(loaded.fail, "the steps file measured no state", "it never called check()");
+    const short = options.steps ? shortcuts(options.steps) : [];
+    if (short.length) loaded.warn["the walk reaches a state by script, not as a person would"] = short;
   } catch (error) {
     push(loaded.fail, "the steps file stopped", firstLine(error));
   }

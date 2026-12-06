@@ -684,8 +684,8 @@ async function settingsRecovery({ page, check, assert }, settings) {
   await check("settings: offline");
   // The connection can be reported back more than once: the save still goes once.
   await page.evaluate(() => {
-    window.dispatchEvent(new Event("online"));
-    window.dispatchEvent(new Event("online"));
+    window.dispatchEvent(new Event("online")); // scripted: the connection reported back twice
+    window.dispatchEvent(new Event("online")); // scripted: the connection reported back twice
   });
   await saved();
   assert(
@@ -704,7 +704,7 @@ async function settingsRecovery({ page, check, assert }, settings) {
   await saveAs("offline");
   const email = settings.getByLabel("Email", { exact: true });
   await email.fill("abc");
-  await page.evaluate(() => window.dispatchEvent(new Event("online")));
+  await page.evaluate(() => window.dispatchEvent(new Event("online"))); // scripted: the connection comes back
   await settings.getByText("An email address needs").waitFor();
   assert(
     "settings: back online, a bad address is refused and not sent",

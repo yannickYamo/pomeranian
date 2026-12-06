@@ -13,7 +13,8 @@ lifted exactly. A suggestion with no evidence behind it is marked assumed.
 1. **Who is it for, and what are they doing the moment before they open it?** The
    customer the product is built for, the one who uses it most and would miss it most,
    not everyone. Where they come from, on what device, with how much
-   time, and what they already use: they expect this to work like that.
+   time, and what they already use: they expect this to work like that. And what else
+   drives it: a script, an agent or a terminal is a user too (`beyond-the-screen.md`).
 2. **What hurts? Tell it as the last time it happened, in a customer's words.** A
    specific day, not a category of pain. Build so that day cannot happen again.
    Name what it felt like as well as what went wrong.
@@ -23,7 +24,10 @@ lifted exactly. A suggestion with no evidence behind it is marked assumed.
    next feature, built in.
 4. **Which action shows they got value, and what number will be watched?** For
    something new: the moment a customer would call the one where it solved their
-   problem. This is the activation milestone the first mile is built toward.
+   problem. This is the activation milestone the first mile is built toward: an early
+   sign of a habit (a second real use within the week), never the sign-up, and counted
+   per team where a team uses it. It is a default: where the owner measures no
+   activation, the first real use stands in.
 5. **What would a customer say to a friend after using it?** One sentence in their
    voice: the brief's claim.
 6. **What is this not for?** The non-goals decide what is cut.
@@ -109,7 +113,10 @@ These moments are built and checked like any other state.
   after they have seen the inside, and again later, never as a gate.
 - **The second visit.** They return to where they left and see what changed since. The
   reason to come back is the smallest meaningful unit of use (one lesson, one pass
-  booked), not a score.
+  booked). A count of it, such as a streak, is fine when it counts the habit itself and
+  forgives a missed day early on.
+- **Back after weeks.** What changed while they were away, their work and progress still
+  there, nothing taught again, and one next step.
 
 ## 6. Friction placed by consequence
 
@@ -158,7 +165,8 @@ For anything automated or model-driven; `ai-ux.md` has the surfaces.
 ## 9. What stays in the user's process
 
 - **Notifications and growth loops** follow the user's own policy; Pomeranian builds the
-  off switch with each type.
+  off switch with each type, and each type stops by itself after a quiet spell (a week
+  without a visit) until they come back.
 - **Product principles** live in the project's `DESIGN.md` when the user keeps them;
   every review checks against them.
 - **Dashboards and analytics** belong to the user's measurement programme; the hand-over
@@ -192,7 +200,9 @@ Where a product could gain by confusing the person is where trust is won or lost
 - **A trial or a renewal.** The date and the amount of the next charge are said before
   the card is asked for, and again before the charge.
 - **A paid limit.** Reaching it says what is kept, what stops and what each way on
-  costs. Their work is never held back to sell the upgrade.
+  costs. Their work is never held back to sell the upgrade. The gate sits at the moment
+  of value (the export, the share), never before the first result; what they love and
+  what lets them bring others stays free.
 - **A failed payment.** Said in place, with its fix (the card, the date, a retry) and
   what stays on meanwhile.
 - **Leaving.** Cancelling takes the route joining took, in no more steps. One offer to

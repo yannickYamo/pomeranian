@@ -179,7 +179,8 @@ below the fold. Motion durations: `delight.md`.
 - **Done is not disabled** (section 8).
 - **The same quantity reads the same everywhere.** Where two places could differ
   (rounded and exact, with and without a margin), each says which it is, or they match.
-  This is the commonest way a correct product looks wrong.
+  The commonest way a correct product looks wrong.
+- A changing figure says when it was true ("as of 09:40").
 - A typed figure is labelled the person's; a chosen one, chosen, with the reason. Typed
   is never treated as measured. Each result says whether it is read, interpolated or
   assumed; assumed inputs give a range.
@@ -188,7 +189,7 @@ below the fold. Motion durations: `delight.md`.
 - Status is never colour alone: icon and word. Name the subject when two are on screen.
 - Numbers, money, dates and plurals are written by the platform's formatter for the
   person's locale (`Intl`), never joined by hand. A date that reads two ways spells its
-  month, and a time names its zone when two could apply. Text grows by a third in
+  month, and a time names its zone when two could. Text grows by a third in
   translation, and the layout mirrors for a right-to-left language.
 
 ## 12. The picture and charts

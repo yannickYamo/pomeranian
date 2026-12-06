@@ -150,7 +150,7 @@ It follows `skills/pomeranian/assets/result.schema.json`. `scripts/result-check.
 
 - **Judged blind against the same agent without it.** Working apps were built from one-line requests, and Pomeranian was picked most often where people work in the product.
 - **Against the strongest design skill working alone,** it won both consumer phone apps on simplicity and identity, and lost a landing page and a dashboard on the art. That's why the art now comes from the tools.
-- **The checker is proven.** It catches all 69 faults planted in its test pages and stays quiet on a clean one.
+- **The checker is proven.** It catches all 70 faults planted in its test pages and stays quiet on a clean one.
 
 Not yet shown: a real eval of its tool choices. That comes from real runs labeled by people. How each result was measured is in [EVALS](EVALS.md).
 

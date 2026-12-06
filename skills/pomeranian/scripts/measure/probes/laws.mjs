@@ -4,7 +4,7 @@
 // (sideways, targets, areas, text, hoverWeights). LAWS run in the order of the report.
 
 import { imageLaws } from "./figures.mjs";
-import { controlLooks } from "./looks.mjs";
+import { controlLooks, fakeInput } from "./looks.mjs";
 import { pageHelpers } from "./helpers.mjs";
 import { aboveTopLaw, anchorLaw, documentLaws, edgeLaws, pastEdge, sidewaysLaw } from "./layout.mjs";
 import { hoverWeightLaw, loopLaws, mediaLaws, resolveVars, sheetLaws, styleRuleLaws, transitionOf, walkRules } from "./motion.mjs";
@@ -20,6 +20,8 @@ const HELPERS = [
   ...[resolveVars, transitionOf, styleRuleLaws, walkRules, vividHue],
 ];
 const LAWS = [
+  // First, before a law changes how the page is hit.
+  fakeInput,
   documentLaws,
   sidewaysLaw,
   edgeLaws,

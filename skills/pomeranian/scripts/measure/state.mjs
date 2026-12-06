@@ -144,7 +144,15 @@ function keepLooks(run, width, state, result) {
 /** One action, one look: across the walk at one width, an action shown two ways is warned. */
 export function oneLookPerAction(report, run) {
   for (const { width, states } of report.widths) {
-    const drifted = [...(run.looks?.[width]?.values() ?? [])].filter(({ looks }) => looks.size > 1);
+    // Two looks in one state are two controls that share a name; drift is a new look in a
+    // later state.
+    const drifted = [...(run.looks?.[width]?.values() ?? [])]
+      .map(({ label, looks }) => {
+        const all = [...looks];
+        const at = all[0][1];
+        return { label, looks: new Map([all[0], ...all.filter(([, state]) => state !== at)]) };
+      })
+      .filter(({ looks }) => looks.size > 1);
     if (!drifted.length) continue;
     states["as loaded"].warn["one action looks two ways across the walk (one action, one look)"] = drifted.map(({ label, looks }) => {
       const [[first, at], ...others] = [...looks];
