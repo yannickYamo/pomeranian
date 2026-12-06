@@ -147,6 +147,9 @@ spawn run states-calm "$base/states.html?good&calm" --widths 390 --steps "$here/
 spawn run states-stray "$base/states.html?good&stray" --widths 390 --steps "$here/fixtures/states.walk.mjs"
 spawn run drift "$base/drift.html" --widths 390 --steps "$here/fixtures/drift.walk.mjs"
 spawn run drift-good "$base/drift.html?good" --widths 390 --steps "$here/fixtures/drift.walk.mjs"
+spawn run drift-fake "$base/drift.html?good&fake" --widths 390 --steps "$here/fixtures/drift.agent.walk.mjs" --agent-walk
+spawn run drift-agent-css "$base/drift.html?good" --widths 390 --steps "$here/fixtures/drift.walk.mjs" --agent-walk
+spawn run drift-scripted "$base/drift.html?good" --widths 390 --steps "$here/fixtures/drift.scripted.walk.mjs"
 spawn run announce "$base/announce.html" --widths 1280 --steps "$here/fixtures/announce.walk.mjs"
 spawn run media "$base/media.html" --widths 1280
 spawn run media-good "$base/media.html?good" --widths 1280,390
@@ -466,10 +469,21 @@ count=$((count + 1))
 # that changes look when selected is its state. Kept to one look, nothing is raised.
 use drift
 expect drift.html "WARN one action looks two ways across the walk (one action, one look)"
-expect drift.html "radius 8px → radius 2px (\"as loaded\" → \"billing\")"
+expect drift.html "filled → no fill, no border → a border, rounded corners → square corners (\"as loaded\" → \"billing\")"
 refuse drift.html "\"profile\":"
 use drift-good
 expect "drift.html?good" "0 failing check(s), 0 warning(s)"
+count=$((count + 1))
+# A field that asks for typing and cannot take it; a walk by role and name passes, a walk by
+# CSS stops under --agent-walk; a state reached by a fired event is named with its line.
+use drift-fake
+expect "drift.html?good&fake" "WARN a field invites typing and cannot be typed in"
+expect "drift.html?good&fake" "0 failing check(s)"
+use drift-agent-css
+expect "--agent-walk with a CSS selector" "page.click is not a way an agent finds a control"
+use drift-scripted
+expect drift.scripted.walk.mjs "WARN the walk reaches a state by script, not as a person would"
+expect drift.scripted.walk.mjs "line 4 fires an event no one made"
 count=$((count + 1))
 # New words after a press are fine when focus moves to them, the button says its own
 # change, a status already there changes or an alert is shown; a label, a removed chip and
@@ -680,6 +694,11 @@ sed "s|\"receipts\": {|\"receipts\": {\"judges\": [\"$work/no-such-judge.md\"], 
 check_result "$work/result-nojudge.json"
 [ "$?" -eq 1 ] && grep -q "no-such-judge.md does not exist" "$out" || { echo "result-check: a missing judge report was not caught"; status=1; }
 grep -q "^Next: " "$outs/states.out" || { echo "measure: no Next line"; status=1; }
+# Two runs failing the same checks on the same page say there was no progress.
+DIR=noprogress run noprogress-1 "$base/bad.html" --widths 390
+DIR=noprogress run noprogress-2 "$base/bad.html" --widths 390
+grep -q "^Next: fix " "$outs/noprogress-1.out" || { echo "measure: the first failing run did not name a fix"; status=1; }
+grep -q "(no progress)" "$outs/noprogress-2.out" || { echo "measure: a second identical failing run did not say no progress"; status=1; }
 echo '{"cases": []}' >"$work/no-cases.json"; echo '{}' >"$work/no-picks.json"
 if node "$here/selection-eval.mjs" "$work/no-cases.json" "$work/no-picks.json" >"$out" 2>&1; then echo "selection-eval: an empty eval passed"; status=1; fi
 # Checked where a passing run left its record, which the example names as its receipt.
@@ -718,5 +737,5 @@ else
   echo "good.html failed:"; grep "^FAIL" "$out"; status=1
 fi
 
-[ "$status" -eq 0 ] && echo "selftest: bad.html, rules.html and form.html trip $count named lines, the scale, empty-page, stepped-state, walk-budget, dark, look, edge, ready, loading, picture, inventory, recording, steps-history, flags, config, media, pixels, failure-states, one-look, reach, summary, axe, trace, receipts and selection checks fire, good.html raises nothing"
+[ "$status" -eq 0 ] && echo "selftest: bad.html, rules.html and form.html trip $count named lines, the scale, empty-page, stepped-state, walk-budget, dark, look, edge, ready, loading, picture, inventory, recording, steps-history, flags, config, media, pixels, failure-states, one-look, fake-input, agent-walk, scripted-walk, reach, summary, axe, trace, receipts, no-progress and selection checks fire, good.html raises nothing"
 exit "$status"

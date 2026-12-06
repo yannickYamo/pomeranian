@@ -72,6 +72,12 @@ export default async function steps({ page, check, phone }) {
 - A last line, `Next:`, with the one next step: the first failing check to fix, the walk
   to add, or the review. Two runs failing the same checks say "no progress".
 - Pictures with `--shots` are the window; `--full-shots` takes whole pages.
+- A warning when the steps reach a state by script (a fired event, a write into the page,
+  a jump by address), with the line: no person can do that. A line that must says why
+  at its end, `// scripted: <reason>`.
+- With `--agent-walk`, the steps may find controls only by role and name (`getByRole`,
+  `getByLabel`); any other way stops the walk. It passing means an agent can use the
+  product (`references/beyond-the-screen.md`).
 
 ## Slow pages, pictures and redesigns
 
@@ -89,7 +95,9 @@ export default async function steps({ page, check, phone }) {
   and compares after every round on the same data (`--compare`). A missing figure or
   test hook fails. A missing label is checked: reworded on purpose is decided and
   listed; a status word or a unit dropped is put back and proposed to the owner with a
-  recommendation (SKILL.md, "Who decides what").
+  recommendation (SKILL.md, "Who decides what"). A live screen changes in steps, each
+  measured and compared, never all at once: most changes fail, and a step that fails is
+  undone alone.
 
 ## What it proves, and what it leaves to a person
 

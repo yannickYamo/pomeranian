@@ -24,6 +24,11 @@ What the best share: **one idea that makes a world** (a savings app is a jar fil
 restraint** (one ground, ink, accent and primary action); **craft in every detail**. A screen passes when a stranger
 could tell which product it is with the logo covered.
 
+With no reference from the owner, gather nine to twelve real shipped screens of the
+category before the look (`from-a-reference.md` for how to capture them), study three
+closely, and write in the brief what they share: that is the floor, and the world is
+what this product adds above it.
+
 ## 2. The world, in one sentence
 
 Before any screen, write it in the brief:
