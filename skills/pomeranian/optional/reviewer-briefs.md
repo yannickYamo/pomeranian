@@ -27,18 +27,22 @@ answered from a receipt: the measuring JSON, a steps assertion, a critic's outpu
 (`impeccable detect`, Taste's `inspect.mjs`) or a named picture at a named width. Every
 fail cites its receipt. A check no receipt answers is "not covered", never a pass. Ship
 means every blocking check passes. They come from the counted failure modes in `EVALS.md`.
+A check of taste (the art lens) advises and never blocks: a model's taste is near chance
+against a person's, so the owner judges it from the pictures.
 
 | ID | Passes when | Lens | Blocks |
 |---|---|---|---|
-| J-1 | The answer and the world's device carrying it are on the first screen at every width, and the world holds through the lower half | art | yes |
+| J-1 | The answer is on the first screen at every width, in the customer's units, and the world's device carries it and holds through the lower half | both | yes for the answer, advises on the world |
 | J-2 | Every state the pack lists is reached by the steps and is right; no press leaves focus on `<body>`, a stale panel or a dead control; on a sample build, no link leaves for an invented address (mail, phone, another site): it ends in the page, saying it is a sample | walk | yes |
 | J-3 | Every figure recomputes from its inputs and is said one way, and each state's words are true (a missed deadline says missed) | walk | yes |
 | J-4 | Every amount field passes the input-fuzz fragment and every name field the worst-case fragment; dates and addresses are walked by hand with a wrong, a pasted and an empty entry | walk | yes |
 | J-5 | Every verb of the request is delivered, or was an open decision before the build | walk | yes |
 | J-6 | No text touches a line, a mark or a neighbour; nothing passes the right edge; worst-case names at 320 never cut what the customer reads | both | yes |
 | J-7 | The brief's Screens line holds: the top job leads with no press, every control in the first view serves a listed job (`first-view.mjs`), the rest is folded with its reason; at the main width the job gets most of the screen (no empty half, no phone column) | both | yes |
-| J-8 | No cluster of tells (three of one family), nothing in the category's own look, and the world's volume fits the register | art | yes |
-| J-9 | On a public page or a new product's identity, one signature built with a named tool (Paper Shaders dither, grain or mesh; glass on controls; a transitions.dev or Motion transition; a 3D or scroll scene), noticed in the shots of its first and last frame set beside the bar's captures; on any other screen, no added effect unless the brief asked; only the delight plan's moments move, each once | art | yes |
+| J-8 | No cluster of tells (three of one family), nothing in the category's own look, and the world's volume fits the register | art | advises |
+| J-9 | On a public page or a new product's identity, one signature built with a named tool (Paper Shaders dither, grain or mesh; glass on controls; a transitions.dev or Motion transition; a 3D or scroll scene), noticed in the shots of its first and last frame set beside the bar's captures; on any other screen, no added effect unless the brief asked; only the delight plan's moments move, each once | art | advises |
+
+| J-10 | Each tenet in the brief holds on every walked screen, and each action keeps one label and one look (`measure.mjs`, one action, one look) | both | yes |
 
 Then minor findings, listed only.
 
@@ -59,7 +63,7 @@ from the pictures you were given, taking a new one only for a state you cannot t
 from them. Keep a friction log as you go: each moment that needs a fix or blocks, one
 line each; the nice touches in a sentence. Answer the walk checks (J-2 to J-7) and
 every law in `references/screens.md` section 17 by name, one line each. Then in one line: ship (every
-blocking check passes, the art judge's included), or not yet with at most three
+blocking check passes; the art findings go to the owner as advice), or not yet with at most three
 blockers, each a failed check marked critical (wrong, broken, misleading, or the
 outcome cannot be reached) or serious (hidden, missing, hard to read, generated). On a
 layout pass, judge only what the pass touched: a capability the screen never had is a

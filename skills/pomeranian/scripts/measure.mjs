@@ -71,6 +71,7 @@ import { compareInventories } from "./measure/inventory.mjs";
 import { withConfig } from "./measure/limits.mjs";
 import { parseArgs, USAGE } from "./measure/options.mjs";
 import { firstLine, print, push, summary, tally } from "./measure/report.mjs";
+import { oneLookPerAction } from "./measure/state.mjs";
 import { keepStepsCumulative } from "./measure/steps.mjs";
 
 // A recording must be one Playwright can replay; say so plainly instead of a parse error.
@@ -172,6 +173,7 @@ async function main() {
   }
   if (options.axe && !options.axeSource)
     push(report.widths[0].states["as loaded"].warn, "axe was asked for and not run", "axe-core is not installed in this project");
+  oneLookPerAction(report, run);
   if (before) compareInventories(report, before, run.inventory);
   if (steps && !run.unready) keepStepsCumulative(report, path.resolve(options.steps), run.walked);
   tally(report);

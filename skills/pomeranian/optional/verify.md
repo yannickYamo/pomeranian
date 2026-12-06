@@ -59,6 +59,8 @@ export default async function steps({ page, check, phone }) {
   three seconds late and offline, each in words, in its place, with a next step
   (`emptyAction: false` when empty is good news with nothing to do). Dates
   and addresses get a wrong, a pasted and an empty entry by hand. Each fragment's options are in its header.
+- **A change inside an existing product** walks the screens next to it as well: the
+  measure warns when one action looks two ways across the walk, which is drift.
 - **A state meant to show loading** is declared, `check("connecting", { loading: true })`;
   so is a live indicator that never clears, or every state waits the whole timeout.
 - Name it `<screen>.walk.mjs` beside the project's tests: a name with `.test.` or

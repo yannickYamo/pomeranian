@@ -21,8 +21,8 @@ says a direction is the category default, Pomeranian does not argue for it.
 ## 2. Intake and the context pack
 
 Minutes, and no question the files can answer.
-1. Read the project's `CLAUDE.md`, `DESIGN.md`, `PRODUCT.md`, its tokens and
-   `.pomeranian/rulings.md`.
+1. Read the project's `CLAUDE.md`, `DESIGN.md` (its Patterns first), `PRODUCT.md`, its
+   tokens and `.pomeranian/rulings.md`.
 2. Name the job and the surface (`screens.md` section 1).
 3. Write the context pack to `.pomeranian/context.md` (a scratch folder when the project
    keeps no such files), about one page; the brief from `assets/BRIEF.md` is cut from it,

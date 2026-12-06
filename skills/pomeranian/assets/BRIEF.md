@@ -11,6 +11,7 @@ from the project's evidence; no answer keeps the suggestion.
 - **Value shown by:** <the action that shows they got value, and the number watched; or the moment a customer would call the one it solved their problem>
 - **Claim:** <what a customer would say to a friend after using it: the outcome they leave with, and how it felt>
 - **Not for:** <the non-goals>
+- **Tenets:** <at most three choices this product makes whose opposite is also reasonable ("a figure is never behind a press"); the judges check the build against them>
 - **Job:** <see now | act | decide | analyse | work in | choose to start>: <what they came to do>; budget <presses and seconds from a cold start to the outcome>
 - **Screens:** <per screen: its jobs ranked by who and how often; what leads; what is folded away and why; what is cut and why (`references/screens.md`)>
 - **Register:** <worked in all day (quiet) | visited (the world may own the screen) | public page (the world is the argument)>

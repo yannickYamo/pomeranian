@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.11.0
+
+- **The product remembers its design.** Every run reads the project's `DESIGN.md` first, and each new screen writes its patterns there under "Patterns": where the primary action sits, how a list, a detail and an edit work, what an empty state says, each action's one label. The next feature starts from them.
+- **One action, one look.** The measure reads each action's look in every state it walks and warns when one action looks two ways at the same width, naming only what differs ("radius 8px → radius 2px, from profile to billing"). A selected tab or a pressed toggle is its state, not drift. A change inside an existing product walks the screens next to it, so drift shows at once.
+- **Tenets.** The brief may carry up to three choices whose opposite is also reasonable, and a new check, J-10, holds every walked screen to them.
+- **Taste advises.** The art checks (the world in J-1, J-8 and J-9) go to the owner as advice and never block a ship: a model's taste is near chance against a person's. Whether the answer is on the first screen still blocks.
+
 ## 2.10.1
 
 - **Failure states judged fairly.** A long list that becomes a short message keeps its place: the region only fails when it collapses (under half its height and under 48 px). An empty state that is good news ("No orders waiting") is let off the next step with `emptyAction: false`. A real figure such as "500 orders" is no longer read as the machine talking; "status 500" and "HTTP 502" still are. Only the forced requests' own failures are left out of the report, so any other console error in that time is still the page's.
