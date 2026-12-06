@@ -2,7 +2,7 @@
 
 Pomeranian is a product designer and art director for your coding agent. Ask your agent for a screen, and Pomeranian works out who it's for, what they came to do and what the first screen has to answer. Then it hands each part of the art to the design tool that does that part best, checks the result in a real browser, and has someone who didn't build it decide whether it ships.
 
-It's open source, works with any coding agent that reads skills, and can run as its own agent when another agent hands it the front end.
+It's open source and works with any coding agent that reads skills. It is the design and UX layer another agent plugs in for the front end: best practice to build with, a measure that proves every state in a real browser, and a result a caller can check against its receipts.
 
 [![CI](https://github.com/yannickYamo/pomeranian/actions/workflows/ci.yml/badge.svg)](https://github.com/yannickYamo/pomeranian/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -160,7 +160,7 @@ Coding agents build front ends in minutes, and they miss the moments people feel
 
 ## Contributing
 
-Issues and pull requests are welcome. [CONTRIBUTING](CONTRIBUTING.md) says where things are and which checks a change has to pass.
+Issues and pull requests are welcome. [CONTRIBUTING](CONTRIBUTING.md) says where things are and which checks a change has to pass. Since 3.0 Pomeranian is complete: fixes and sharper rules are welcome, new features are not, and the guide keeps its size.
 
 ## License
 

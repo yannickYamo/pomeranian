@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.0.0
+
+Pomeranian is complete: the design and UX layer an agent plugs in for the front end, with best practice to build with, a measure that proves every state in a real browser, and a result a caller can check against its receipts.
+
+- **Frozen at its size.** `structure.mjs` caps the whole guide at 25,000 words, beside the cap per reference: a new rule replaces one it makes unneeded. Fixes and sharper rules are welcome from here; new features are not.
+- **The README says the role** in one sentence, and how to contribute under the freeze.
+
 ## 2.13.0
 
 - **Users beyond the screen.** A new reference, `beyond-the-screen.md`, read only when a product has them: every primary action has a route in code with one name everywhere; a terminal says every state with exit codes and `--json`; an API error carries its fix; a retry never does the work twice; an agent at the screen finds every control by role and name. The customer card asks what else drives the product.
