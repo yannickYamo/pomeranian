@@ -48,5 +48,20 @@
   },
   "scroll-experience-page": {
     "directions": "scroll-craft"
+  },
+  "explainer-sketch": {
+    "imagery": "rough.js"
+  },
+  "playful-check-off": {
+    "motion": "sakuga-vfx"
+  },
+  "stir-the-colours": {
+    "signature": "WebGL fluid"
+  },
+  "scored-launch-film": {
+    "demo": "huashu-motion"
+  },
+  "pixel-game-page": {
+    "signature": "pixelfx"
   }
 }

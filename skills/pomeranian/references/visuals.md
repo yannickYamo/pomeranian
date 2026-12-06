@@ -29,7 +29,9 @@ screenshot or a figure, not an illustration.
 | A real place or product, captured | A gaussian splat in the page | Spark **(yes)**, with a poster still | Loud |
 | A story told by scrolling | Pinned scenes, scrubbed video | GSAP; `epic-design`; scroll-craft **(yes)** | Loud |
 | A film of the product, for a launch or a page | The built screens, moving, as a video file | HyperFrames **(yes)**, from `stageshow` screens | Loud |
+| A launch film with music, directed shot by shot | A scored film the owner steers by pointing at frames | huashu-motion **(yes)**, from the built page | Loud |
 | How a component is built | Anatomy or spec sheet | `dimensional-drawing` | Either |
+| How something works, shown as a sketch: an idea, not a finished thing | Hand-drawn diagram: rough boxes and arrows, hatched fills, real labels | rough.js, with rough-notation to circle or underline the words that matter | Quiet or loud |
 | A figure is the answer | The chart or the number itself, set large | `dataviz`, NumberFlow | Either |
 
 One family per page section, and one signature per page (`tools.md`, "Signature"). On a

@@ -20,6 +20,8 @@ by the owner where it matters. For the name of a motion effect, use `animation-v
 | Skeuomorphic, metal, bevel | Surfaces drawn as physical materials |
 | Brutalism | Raw type, hard borders, no softening |
 | Squircle | A corner with continuous curvature |
+| Hand-drawn, sketchy | Lines that wobble like a pen, fills hatched by hand (rough.js) |
+| Pixel art effects | Fire, sparks and pickups drawn on a coarse pixel grid (pixelfx) |
 
 ## Layout and navigation
 
@@ -53,6 +55,8 @@ by the owner where it matters. For the name of a motion effect, use `animation-v
 | Custom cursor | The pointer replaced |
 | Tilt card | A card rotating in 3D under the pointer |
 | Confetti | A burst on completion |
+| Fluid cursor, ink in water | Colour the pointer stirs, settling like dye (WebGL fluid) |
+| Sakuga reaction | A control that squashes and bursts like a key frame of hand-drawn animation (sakuga-vfx) |
 | Isometric line figure | A line drawing in isometric view that answers the pointer (`hairline-create`) |
 
 ## Heavy pieces: a 3D model, a scroll-scrubbed video, a frame sequence
@@ -123,6 +127,78 @@ floating island, a character, a city) is a film, and follows the film rules abov
   one still frame under reduced motion, and the ground alone where WebGL is missing.
 - **Depth comes from layers:** far stars that barely move, the body, a near haze, and a
   vignette. Dithered by one grey level, or a dark gradient bands.
+
+## Borrowed effects, wired with their context
+Each of these is someone else's tool. What Pomeranian adds is when it belongs, where it
+never goes, and the wiring that keeps the page's rules. The rows are in `tools.md`.
+
+**Hand-drawn diagram (rough.js).** It says "this is how it works, sketched for you". For an
+explainer or a docs page; never for figures someone reads. The drawing is the same on
+every load, its colours are the tokens, and every word is real text.
+
+```js
+import rough from "roughjs"; // roughjs@4.6.6
+const ink = getComputedStyle(document.documentElement).getPropertyValue("--text").trim();
+const rc = rough.svg(svg); // an <svg> with a viewBox, its <text> labels already in it
+svg.prepend(rc.rectangle(8, 8, 168, 56, { seed: 7, roughness: 1.2, stroke: ink, bowing: 1 }));
+svg.prepend(rc.line(176, 36, 240, 36, { seed: 8, stroke: ink }));
+```
+
+To mark one phrase in running text, `annotate(el, { type: "underline", color, animate:
+!matchMedia("(prefers-reduced-motion: reduce)").matches }).show()` from rough-notation:
+one mark per screen, on the words the page is about.
+
+**Sakuga reaction (sakuga-vfx).** It says "that counted". For the one moment a playful
+product celebrates: the day checked off, the level done. Never on a work screen or a
+form, never on money, health or an error, and one per screen. The control inside is a
+real button or input, so the label and the state are still the page's job.
+
+```html
+<script src="/sakuga-vfx/checkbox.js"></script>
+<style>:root { --sk-acc: var(--accent); --sk-ink: var(--text); }</style>
+<sakuga-checkbox>Day 12 done</sakuga-checkbox>
+```
+
+**Fluid cursor (WebGL fluid).** It says "touch it, it is alive". A public first screen whose
+world is ink, paint or play. It follows the atmosphere rules above: the words on their own
+scrim, paused when off screen or the tab is hidden, a pause control, and the ground alone
+under reduced motion. The library reads hex only, and its canvas takes the pointer, so the
+words layer lets the pointer through except on its links and buttons.
+
+```js
+import Fluid from "webgl-fluid-enhanced"; // webgl-fluid-enhanced@0.8.0
+const hex = (css) => {
+  const c = new OffscreenCanvas(1, 1).getContext("2d");
+  c.fillStyle = css;
+  c.fillRect(0, 0, 1, 1);
+  return "#" + [...c.getImageData(0, 0, 1, 1).data.slice(0, 3)].map((n) => n.toString(16).padStart(2, "0")).join("");
+};
+const token = (name) => hex(getComputedStyle(document.documentElement).getPropertyValue(name).trim());
+const fluid = new Fluid(stage);
+fluid.setConfig({ backgroundColor: token("--ground"), colorPalette: [token("--accent")], colorful: false,
+  brightness: 0.4, bloom: false, sunrays: false, densityDissipation: 2 });
+let seen = true, paused = false, pressed = false;
+const want = (pause) => { if (pause !== paused) paused = fluid.togglePause(); };
+const settle = () => want(!seen || document.hidden || pressed);
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  fluid.start();
+  new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; settle(); }).observe(stage);
+  document.addEventListener("visibilitychange", settle);
+}
+// The pause button sets `pressed` and calls settle(); on unmount, fluid.stop().
+```
+
+**Pixel art effects (pixelfx).** For a game, or a product whose world is pixel art; any other
+page reads as a game it is not. Copy the one effect it needs, pass the tokens as its
+palette ramp, scale the canvas with `image-rendering: pixelated`, and show the last frame
+under reduced motion, which the library does not do for you.
+
+**A directed film (huashu-motion, yes).** When the owner wants a launch film with music
+and wants to steer it by pointing at frames. Pomeranian briefs it: the built page's
+address for its `om grab`, the world sentence, the palette and the timing tokens, then
+the owner picks one of its three directions. It renders on this machine and posts
+nothing; the hand-over names the film file and the music's licence. The built screens
+filmed as they are stay with HyperFrames.
 
 ## Where the picture comes from
 In this order, and the hand-over says which:
