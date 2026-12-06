@@ -65,6 +65,12 @@ export function pageHelpers() {
  * @param {Function} probe self-contained apart from `h`
  * @param {unknown} [arg] anything JSON can carry
  */
+// The page under an --agent-walk wrapper, so a fragment can read it.
+export const REAL_PAGE = Symbol.for("pomeranian.page");
+
+/** The page itself, under an --agent-walk wrapper or not. */
+export const unwrapped = (page) => page?.[REAL_PAGE] ?? page;
+
 export function inPage(page, probe, arg) {
-  return page.evaluate(`(${probe})((${pageHelpers})(), ${JSON.stringify(arg ?? null)})`);
+  return (page[REAL_PAGE] ?? page).evaluate(`(${probe})((${pageHelpers})(), ${JSON.stringify(arg ?? null)})`);
 }

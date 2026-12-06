@@ -63,8 +63,16 @@ export function fakeInput({ h, add }) {
       add("warn", "a field invites typing and cannot be typed in", `${h.label(el)} is covered by ${h.label(hit)}`);
   }
   for (const el of document.querySelectorAll("body *")) {
-    if (getComputedStyle(el).cursor !== "text" || el.isContentEditable || el.matches(FIELD) || el.querySelector(FIELD)) continue;
-    if (el.closest(FIELD) || !h.visible(el)) continue;
+    const EDITABLE = "input:not([type=hidden]), select, textarea";
+    if (
+      getComputedStyle(el).cursor !== "text" ||
+      el.isContentEditable ||
+      el.matches(EDITABLE) ||
+      el.querySelector(EDITABLE) ||
+      el.shadowRoot
+    )
+      continue;
+    if (el.closest(EDITABLE) || !h.visible(el)) continue;
     add("warn", "a field invites typing and cannot be typed in", `${h.label(el)} shows a text cursor and is not editable`);
     break;
   }

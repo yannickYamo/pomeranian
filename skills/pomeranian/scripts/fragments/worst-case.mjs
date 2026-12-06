@@ -13,6 +13,7 @@
 //   reset    async (page) => {}, run before each name; by default the field is cleared
 //   read     async (page) => the text where the name is shown; it must hold the name whole
 
+import { unwrapped } from "../measure/probes/helpers.mjs";
 import { clearField, submitField } from "./field.mjs";
 
 const NAMES = {
@@ -22,7 +23,8 @@ const NAMES = {
   "one letter": "Q",
 };
 
-export default async function worstCase({ page, check, assert, width }, { field, submit, reset, read }) {
+export default async function worstCase({ page: walked, check, assert, width }, { field, submit, reset, read }) {
+  const page = unwrapped(walked);
   const input = page.locator(field).first();
   for (const [kind, value] of Object.entries(NAMES)) {
     await clearField(page, input, reset);

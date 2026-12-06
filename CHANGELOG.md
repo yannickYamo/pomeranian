@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.0.1
+
+- `--agent-walk` runs the shared fragments (failure states, first view, input fuzz, worst case): they read the page underneath, and only the steps file's own finding is held to role and name. Pressing by position (`page.mouse`) is held to it too.
+- A run that stops on its command (exit 2) writes its own record, so an older record never stands in for it.
+- "No progress" compares like with like: a run at other widths, in dark or with other options is a new measurement.
+- A judge report or a run record must be a file; a folder is not a receipt.
+- A password, date or time field is never warned as a text cursor on something not editable.
+- The judge keeps its reply short; the conductor saves it as the receipt.
+
 ## 3.0.0
 
 Pomeranian is complete: the design and UX layer an agent plugs in for the front end, with best practice to build with, a measure that proves every state in a real browser, and a result a caller can check against its receipts.

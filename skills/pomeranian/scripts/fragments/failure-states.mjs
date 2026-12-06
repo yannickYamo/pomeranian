@@ -29,7 +29,7 @@
 // error in that time is still the page's.
 
 import { forced } from "../measure/forced.mjs";
-import { inPage } from "../measure/probes/helpers.mjs";
+import { inPage, unwrapped } from "../measure/probes/helpers.mjs";
 
 const SLOW_MS = 3000;
 const FLOOR_PX = 48;
@@ -77,9 +77,10 @@ const ANSWERS = {
 const NAMES = { empty: "empty", error: "server error", offline: "offline" };
 
 export default async function failureStates(
-  { page, check, assert },
+  { page: walked, check, assert },
   { screen, requests, region = "main", empty = "[]", open = (p) => p.reload(), only = ALL, emptyAction = true },
 ) {
+  const page = unwrapped(walked);
   if (!requests) throw new Error("failure-states: say which requests carry the screen's data (requests)");
   const crashes = [];
   const crashed = (error) => crashes.push(String(error.message ?? error).split("\n")[0]);

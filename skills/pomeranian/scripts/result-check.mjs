@@ -55,7 +55,16 @@ function contradictions(result) {
 /** Claims the receipts do not back. */
 function unbacked(result, resultFile) {
   const found = [];
-  const locate = (file) => [path.resolve(file), path.resolve(path.dirname(resultFile), file)].find((at) => fs.existsSync(at));
+  const isFile = (at) => {
+    try {
+      return fs.statSync(at).isFile();
+    } catch {
+      return false;
+    }
+  };
+  // A file, never a folder: "" or "." would otherwise name the folder the check runs in.
+  const locate = (file) =>
+    typeof file === "string" && file.trim() ? [path.resolve(file), path.resolve(path.dirname(resultFile), file)].find(isFile) : undefined;
   const measure = result.receipts?.measure;
   if (measure) {
     const at = locate(measure);
@@ -70,7 +79,7 @@ function unbacked(result, resultFile) {
     else {
       if (record.exit !== result.measure_exit)
         found.push(`result says measure_exit ${result.measure_exit}, the run record says ${record.exit}`);
-      if (!record.states) found.push("the run record measured no state");
+      if (!record.states && record.exit !== 2) found.push("the run record measured no state");
     }
   } else if (result.measure_exit !== null && result.receipts) found.push("result says it was measured and names no run record");
   for (const report of result.receipts?.judges ?? []) if (!locate(report)) found.push(`receipts.judges ${report} does not exist`);

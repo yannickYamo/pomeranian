@@ -20,7 +20,7 @@
 //   expect   readings by entry, replacing a default below or adding an entry:
 //            { "12.345": [12345], "0,5": [0.5] }; "empty" means nothing saved
 
-import { inPage } from "../measure/probes/helpers.mjs";
+import { inPage, unwrapped } from "../measure/probes/helpers.mjs";
 import { clearField, submitField } from "./field.mjs";
 
 const REFUSED = "refused";
@@ -53,7 +53,11 @@ function refusal(h, { field, error }) {
   return { refused: el?.getAttribute("aria-invalid") === "true" || native || messages.length > 0, native, messages };
 }
 
-export default async function amountFuzz({ page, check, assert }, { field, read, submit, reset, error = "[role=alert]", expect = {} }) {
+export default async function amountFuzz(
+  { page: walked, check, assert },
+  { field, read, submit, reset, error = "[role=alert]", expect = {} },
+) {
+  const page = unwrapped(walked);
   const input = page.locator(field).first();
   const readValue =
     read ??
