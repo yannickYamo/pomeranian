@@ -25,23 +25,31 @@ The skill and the measure:
     npm run lint
     npm test
 
-`npm test` runs the self-test. It measures pages with planted faults and a clean page, and
-it checks the guides: word limits, section numbers that are cited, and repeated sentences.
+`npm test` runs two things. The unit tests (`scripts/test/`, Node's own test runner, a few
+seconds, no browser) cover the logic that needs no page: the flags, the limits, the
+inventory comparison, the report and the steps history. The self-test then measures pages
+with planted faults and a clean page, and checks the guides: word limits, section numbers
+that are cited, and repeated sentences. `npm run test:unit` runs the first part alone.
 
 The kit:
 
     cd kit
     npm ci
     npm run lint
+    npm test
     npm run build
 
-Then measure it in light and in dark, as [the kit's README](kit/README.md) shows. CI runs
+`npm test` runs the kit's unit tests (`kit/test/`): the draft, the settings rules, and the
+table's filter, sort and pages. Then measure it in light and in dark, as [the kit's README](kit/README.md) shows. CI runs
 all of this on every pull request.
 
 ## What a change needs
 
 - **A new or changed check in the measure** comes with a fixture that trips it and a line
   in `scripts/selftest.sh` that expects it. A clean page must still raise nothing.
+- **Logic that needs no page** (in the measure, or a block's rules in the kit) lives in a
+  module with no browser and no React in it, and comes with a unit test. A number the
+  measure judges by goes in `scripts/measure/limits.mjs`, not in the probe.
 - **A new rule in a guide** goes in the one reference that owns the subject. Other files
   point to it by file and section.
 - **A new kit part** is shown in every state and walked in `kit/kit.walk.mjs`, with a

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.6.0
+
+- **Unit tests.** The logic that needs no page is tested on its own with Node's test runner, in seconds and with no new dependency: the measure's flags, limits, inventory comparison, report and steps history (`skills/pomeranian/scripts/test/`), and the kit's draft, settings rules and table filter, sort and pages (`kit/test/`). `npm test` runs them in both, and so does CI.
+- **A project's own limits.** `measure.mjs --config <file.json>` sets the press budget, the shift limits, the prose budgets and the count of type sizes, all now in one module, `measure/limits.mjs`. A limit taken from a standard can be made stricter, never looser.
+- **Loading messages in more languages.** A loading line is recognised in French, Spanish, German, Portuguese, Italian, Dutch, Japanese, Chinese and Korean as well as English, and `--config` adds a project's own words.
+- **The kit's rules are plain modules.** The table's filter, sort and pages (`data-table/rows.ts`) and the settings form's checks and conflict rule (`settings-page/logic.ts`) have no React in them, so a copy can test and reuse them.
+- **The skill installed on its own.** The structure check reads only this skill when there is no repository around it, never the folders beside it.
+- **A modal on a slow machine.** The focus walk gives a modal's guard longer to hand focus back before it reads where focus went.
+- **One verdict.** The review skill names who gives the final word: the judge agent, where another agent can be started.
+
 ## 2.5.0
 
 - **A product on a stage.** A new kit scene, `scenes/product-stage`: the object in front of a word set as large as the stage, on a ground that changes with the item picked. Arrows, dots, arrow keys and a swipe change the item, the change is said, and nothing plays by itself.

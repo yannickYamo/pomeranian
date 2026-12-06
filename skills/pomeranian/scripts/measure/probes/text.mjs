@@ -91,7 +91,7 @@ export function contentCounts({ add, h, opts, targets, text }) {
     add("fail", "nothing rendered to measure", "no visible text, controls or pictures");
   add("info", "measured", `${targets.length} controls, ${text.seen.size} text elements, ${text.judged} judged for contrast`);
   if (text.unjudged) add("info", "text on a picture or gradient (check contrast by eye)", String(text.unjudged));
-  const budget = opts.decision ? 150 : 250;
+  const budget = opts.decision ? opts.limits.decisionWords : opts.limits.proseWords;
   add(text.words > budget ? "warn" : "info", `words of prose above the fold (budget ${budget})`, String(text.words));
 }
 
@@ -132,7 +132,7 @@ export function typeScaleLaw({ add, h, opts, targets, text }) {
     for (const size of off) add("warn", "type size off the project's scale", `${size}px on ${sizes.get(size)}`);
   }
   // A public page carries a display scale on purpose, so only a tool or an app is warned.
-  const many = !opts.scale && !opts.publicPage && used.length > 8;
+  const many = !opts.scale && !opts.publicPage && used.length > opts.limits.typeSizes;
   add(many ? "warn" : "info", "distinct type sizes on the page (a scale has few)", `${used.length}: ${used.join(", ")} px`);
 }
 

@@ -7,6 +7,7 @@ import { modalState, walkModal } from "./probes/focus.mjs";
 import { inPage } from "./probes/helpers.mjs";
 import { measureLaws } from "./probes/laws.mjs";
 import { outboundHosts } from "./probes/public-page.mjs";
+import { loadingPatterns } from "./limits.mjs";
 import { busyProbe, takeShift } from "./probes/speed.mjs";
 import { firstLine, push } from "./report.mjs";
 
@@ -34,7 +35,8 @@ async function axeFindings(page, source, result) {
 }
 
 async function measureState(page, options, phone) {
-  const result = await measureLaws(page, { decision: options.decision, phone, scale: options.scale, publicPage: options.page });
+  const { limits } = options;
+  const result = await measureLaws(page, { decision: options.decision, phone, scale: options.scale, publicPage: options.page, limits });
   const shift = await page.evaluate(takeShift);
   const { trapped, walk } = await inPage(page, modalState);
   if (walk && !trapped.length) trapped.push(...(await walkModal(page)));
@@ -46,8 +48,8 @@ async function measureState(page, options, phone) {
     if (invented.length) result.fail[SAMPLE_LINKS] = invented;
   }
   if (options.axeSource) await axeFindings(page, options.axeSource, result);
-  if (shift > 0.1) push(result.fail, "layout shift over 0.1 reaching this state", shift.toFixed(3));
-  else if (shift > 0.02) push(result.warn, "layout shift over 0.02 reaching this state", shift.toFixed(3));
+  if (shift > limits.shiftFail) push(result.fail, `layout shift over ${limits.shiftFail} reaching this state`, shift.toFixed(3));
+  else if (shift > limits.shiftWarn) push(result.warn, `layout shift over ${limits.shiftWarn} reaching this state`, shift.toFixed(3));
   else push(result.info, "layout shift reaching this state", shift.toFixed(3));
   return result;
 }
@@ -61,7 +63,7 @@ async function measureState(page, options, phone) {
 export async function settle(page, options, lingering) {
   const started = Date.now();
   for (;;) {
-    const busy = await inPage(page, busyProbe);
+    const busy = await inPage(page, busyProbe, loadingPatterns(options.limits));
     const fresh = busy.sure.filter((sign) => !lingering.has(sign));
     if (!fresh.length || Date.now() - started >= options.timeoutMs) {
       await finiteAnimationsDone(page);
@@ -128,7 +130,7 @@ async function saveShot(page, options, run, result, { width, state, midLoad }) {
 export async function recordState(page, options, run, { width, phone, state, loading = false, settled = null }) {
   const lingering = (run.lingering[width] ||= new Set());
   const waited = loading
-    ? { busy: await inPage(page, busyProbe), fresh: [], waited: 0 }
+    ? { busy: await inPage(page, busyProbe, loadingPatterns(options.limits)), fresh: [], waited: 0 }
     : (settled ?? (await settle(page, options, lingering)));
   const result = await measureState(page, options, phone);
   judgeLoading(result, waited, loading, lingering);

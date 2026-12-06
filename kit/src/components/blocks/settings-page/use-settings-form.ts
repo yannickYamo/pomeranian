@@ -2,21 +2,10 @@ import { type RefObject, useEffect, useRef, useState } from "react";
 
 import { pluralOf } from "../shared/format";
 import { keepDraft, readDraft } from "./draft";
-import { countChanges, looksLikeEmail, type SaveProblem, type SaveResult, type SaveSettings, type SectionId, type SettingsForm } from "./data";
+import { countChanges, type SaveProblem, type SaveResult, type SaveSettings, type SectionId, type SettingsForm } from "./data";
+import { type EmailField, type FieldErrors, FIELD_SECTION, findErrors, settle, without } from "./logic.ts";
 
-export type EmailField = "email" | "invoiceEmail";
-export type FieldErrors = Partial<Record<EmailField, string>>;
-
-const FIELD_SECTION: Record<EmailField, SectionId> = { email: "profile", invoiceEmail: "billing" };
-
-/** The address fields at fault, each with what is wrong with it. */
-function findErrors(form: SettingsForm): FieldErrors {
-  const found: FieldErrors = {};
-  for (const key of ["email", "invoiceEmail"] as const) {
-    if (!looksLikeEmail(form[key])) found[key] = form[key].trim() ? "An email address needs an @ and a domain." : "Enter an email address.";
-  }
-  return found;
-}
+export type { EmailField, FieldErrors };
 
 interface SettingsFormOptions {
   initial: SettingsForm;
@@ -92,17 +81,6 @@ function useBackOnline(waiting: boolean, retry: () => void) {
   }, [waiting]);
 }
 
-/**
- * One field of a conflict settled. Theirs becomes the saved copy either way, so it is never
- * asked twice; the form takes theirs only when chosen. `rest` is what is still at odds.
- */
-function settle(theirs: Partial<SettingsForm>, form: SettingsForm, saved: SettingsForm, key: keyof SettingsForm, keep: "mine" | "theirs") {
-  const base = { ...saved, [key]: theirs[key] } as SettingsForm;
-  const next = keep === "theirs" ? ({ ...form, [key]: theirs[key] } as SettingsForm) : form;
-  const rest: Partial<SettingsForm> = Object.fromEntries(Object.entries(theirs).filter(([other]) => other !== key));
-  return { base, next, rest };
-}
-
 interface ConflictOptions {
   problem: SaveProblem | null;
   form: SettingsForm;
@@ -147,8 +125,6 @@ function useConflict({ problem, form, saved, notice, panel, run, focusInBar, ...
   return { resolve, discard };
 }
 
-/** The errors left once the fields in `keys` were edited. */
-const without = (errors: FieldErrors, keys: string[]): FieldErrors => (keys.some((key) => key in errors) ? Object.fromEntries(Object.entries(errors).filter(([key]) => !keys.includes(key))) : errors);
 const savedSaid = (count: number) => `${count} ${pluralOf(count, "change", "changes")} saved.`;
 const FAILED: SaveResult = { ok: false, reason: "failed" };
 
