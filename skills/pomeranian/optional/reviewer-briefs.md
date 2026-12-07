@@ -29,14 +29,15 @@ fail cites its receipt. A check no receipt answers is "not covered", never a pas
 means every blocking check passes. They come from the counted failure modes in `EVALS.md`.
 The taste nuances (J-8, J-9) advise and never block: a model's taste is near chance
 against a person's, so the owner judges them from the pictures. Whether the brief's world
-is drawn is not a nuance: J-1 blocks when it is not the first screen's main picture or
-the main task does not run through it.
+is drawn is not a nuance: J-1 blocks when it is not drawn where the register puts it,
+when the main task does not run through it, or when the picture pushes the primary
+action below the fold.
 
 | ID | Passes when | Lens | Blocks |
 |---|---|---|---|
-| J-1 | The answer is on the first screen at every width, in the customer's units, and not covered; the brief's world is the first screen's main picture (roughly 35–55% of it), it carries the answer, and the main task runs through it (you pay on the drawn plate; you triage on the strip) | both | yes |
-| J-2 | Every state the pack lists is reached by the steps and is right; no press leaves focus on `<body>`, a stale panel or a dead control; on a sample build, no link leaves for an invented address (mail, phone, another site): it ends in the page, saying it is a sample | walk | yes |
-| J-3 | Every figure recomputes from its inputs and is said one way, and each state's words are true (a missed deadline says missed) | walk | yes |
+| J-1 | The answer and the primary action (the reply box, the approve button) are on the first screen at every width, in the customer's units, and not covered: a picture that pushes the primary action below the fold fails, and on a phone the task comes before or inside the picture. The brief's world carries the answer and the main task runs through it: on a public page or a visited screen it is the main picture (roughly 35–55% of the first screen; you pay on the drawn plate); on a screen worked in all day it is the working element itself (you triage on the strip) | both | yes |
+| J-2 | Every state the pack lists is reached by the steps and is right; every press shows its result where the person is looking (`seen()` after each press the walk makes); no press leaves focus on `<body>`, a stale panel or a dead control; on a sample build, no link leaves for an invented address (mail, phone, another site): it ends in the page, saying it is a sample | walk | yes |
+| J-3 | Every figure recomputes from its inputs and is said one way, and each state's words are true (a missed deadline says missed); the hardest item in the data (the late, struggling or over-budget one, or one someone else owns) is walked, and its actions follow the product's own advice for it | walk | yes |
 | J-4 | Every amount field passes the input-fuzz fragment and every name field the worst-case fragment; dates and addresses are walked by hand with a wrong, a pasted and an empty entry | walk | yes |
 | J-5 | Every verb of the request is delivered, or was an open decision before the build | walk | yes |
 | J-6 | No text touches a line, a mark or a neighbour; nothing passes the right edge; worst-case names at 320 never cut what the customer reads | both | yes |

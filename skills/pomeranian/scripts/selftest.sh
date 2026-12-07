@@ -195,6 +195,10 @@ spawn run label "$base/label.html" --widths 1280 --steps "$here/fixtures/label.w
 spawn run answer-covered "$base/answer.html" --widths 390 --steps "$here/fixtures/answer.walk.mjs"
 spawn run answer-low "$base/answer.html?low" --widths 390 --steps "$here/fixtures/answer.walk.mjs"
 spawn run answer-good "$base/answer.html?good" --widths 1280,390 --steps "$here/fixtures/answer.walk.mjs"
+# The result of a press: off above a phone's view after a row far down the list is pressed,
+# then kept in view.
+spawn run seen-off "$base/seen.html" --widths 390 --steps "$here/fixtures/seen.walk.mjs"
+spawn run seen-good "$base/seen.html?good" --widths 1280,390 --steps "$here/fixtures/seen.walk.mjs"
 # Refused before a browser starts.
 run width-abc "$base/good.html" --widths abc
 run unknown-flag "$base/good.html" --step "$here/fixtures/steps.mjs"
@@ -274,6 +278,13 @@ refuse "answer.html?low" "the answer is covered"
 use answer-good
 expect "answer.html?good" "0 failing check(s), 0 warning(s)"
 refuse "answer.html?good" "FAIL the answer"
+use seen-off
+expect "seen.html" "FAIL the result of the press is outside the view"
+expect "seen.html" "the view shows 0–844 px"
+refuse "seen.html" "the result of the press is covered"
+use seen-good
+expect "seen.html?good" "0 failing check(s), 0 warning(s)"
+refuse "seen.html?good" "FAIL the result"
 # --json prints the report as JSON, --decision tightens the word budget, --wait sets the settle.
 use flags
 node -e 'const r = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); process.exit(r.fail === 0 && r.widths.length === 1 ? 0 : 1)' "$out" ||
@@ -836,5 +847,5 @@ else
   echo "good.html failed:"; grep "^FAIL" "$out"; status=1
 fi
 
-[ "$status" -eq 0 ] && echo "selftest: bad.html, rules.html and form.html trip $count named lines, the scale, empty-page, stepped-state, walk-budget, dark, answer, look, edge, ready, loading, picture, inventory, recording, steps-history, flags, config, media, pixels, failure-states, one-look, fake-input, agent-walk, scripted-walk, reach, summary, axe, trace, receipts, result status, tool ledger, no-progress and selection checks fire, good.html raises nothing"
+[ "$status" -eq 0 ] && echo "selftest: bad.html, rules.html and form.html trip $count named lines, the scale, empty-page, stepped-state, walk-budget, dark, answer, seen, look, edge, ready, loading, picture, inventory, recording, steps-history, flags, config, media, pixels, failure-states, one-look, fake-input, agent-walk, scripted-walk, reach, summary, axe, trace, receipts, result status, tool ledger, no-progress and selection checks fire, good.html raises nothing"
 exit "$status"

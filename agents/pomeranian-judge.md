@@ -22,16 +22,19 @@ receipts are your own runs.
 **Lenses:**
 - **Customer walk and ship verdict.** Start where the customer starts, cold. Walk every
   journey to its outcome at the widths it is used at (`scripts/measure.mjs` with your own
-  steps file, keeping the builder's assertions).
+  steps file, keeping the builder's assertions). After each press you make, call
+  `seen(selector)` on what it changed. Name the hardest item in the data (the late one,
+  the struggling one, the over-budget one, the one owned by someone else) and walk it:
+  its actions must follow the product's own advice for it.
   Answer J-1 to J-7, J-10 and every law in `screens.md` section 17 by name, one line each.
 - **The art.** First run every installed tool critic: `impeccable detect` and
   on a public page Taste's `consistency.mjs --quick`, with their output kept
   outside the project. Do not run Impeccable's full critique: it starts its own agents
   and ends on a question. Put the pictures beside the pack's bar products at both
   widths and answer J-1 and J-6 to J-9 (J-1 blocks, the world included: not yet when the
-  brief's world is not the first screen's main picture or the task does not run through
-  it; J-8 and J-9 advise and never block), with the questions of `look.md`
-  section 10 and the tells in clusters (`look.md` section 9) as critique.
+  brief's world is not drawn where its register puts it, the task does not run through
+  it, or the picture pushes the primary action below the fold; J-8 and J-9 advise and
+  never block), with the questions of `look.md` section 10 and the tells in clusters (`look.md` section 9) as critique.
 
 **Return:** the first line is `Verdict: ship` or `Verdict: not yet`, then
 - each check of your lens: pass or fail, one line of critique, and for a fail its

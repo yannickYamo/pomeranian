@@ -1,7 +1,6 @@
 # Screens: how a screen serves its job
 
-A screen exists for one person doing one job. Numbers are defaults; keep them unless
-the project sets its own. Motion values are in `delight.md`.
+A screen exists for one person doing one job. Motion values are in `delight.md`.
 
 ## 1. The job decides the first screen
 Name the job first: what the person came to do. Whenever the data allows, the first
@@ -36,9 +35,8 @@ needs action, where each figure comes from. Checkout: the total always visible, 
 that says the amount. Settings: every change visibly saved or not, the risky action
 apart. A tool: the answer, what it assumed, how to change each assumption.
 
-A tool's register is dense, its world in the working element; a landing page's is loud: a rule right for one is
-wrong for the other. The job outranks every default in this guide: where one would hurt
-it, break it and say why in the brief.
+The job outranks every default in this guide: where one would hurt it, break it and say
+why in the brief.
 
 ## 2. Each screen, written down
 Four lines go in the brief before a screen is built:
@@ -57,7 +55,6 @@ what a step asks is a visible press, never a dropdown.
   comes from the card, never from the order features were built.
 - Per figure: value and unit; one short line; the why in a tooltip.
 - A fold keeps its state through a redraw, and its face is not repeated inside.
-- Meet the word budget by folding, never by deleting a figure.
 
 ## 4. Density by frequency
 How often a screen is opened sets how much it holds and how it speaks.
@@ -133,6 +130,9 @@ Built with the component, not after. A design with only its happy state is not d
   The walk forces them on each screen's data (`scripts/fragments/failure-states.mjs`).
 - **Stale**, **held** (an earlier moment, never rewritten by a control) and **stopped**
   (with how long ago) are states too.
+- **The hard case.** Name the hardest item in the data (the late one, the struggling one,
+  the one over budget, someone else's) and walk it: its actions follow the product's own
+  advice for it.
 - Long, short and missing content: wrap, truncate with the full text reachable, or an
   en dash (`break-ui`).
 
@@ -146,8 +146,10 @@ Built with the component, not after. A design with only its happy state is not d
 - A long job shows the real steps it is taking. Progress is never faked.
 - **Said, not only shown.** A change the eye would catch is announced or takes focus: a
   result, a save, a count after a filter (`role="status"`), an error (`role="alert"`).
-  The region is on the page before its words change. Loading is said once. In a steps walk,
-  `measure.mjs` fails a button press that changes the screen in silence.
+  The region is on the page before its words change. Loading is said once.
+- **Seen where the eye is.** Every press shows its result where the person is looking:
+  in place, or the view moves to it. A row that updates a summary scrolled out of
+  view changed nothing they saw; `seen()` in a steps walk fails it.
 - The words for each moment follow `customer.md` section 7. No internal names or codes.
 
 ## 10. Timing
@@ -167,7 +169,7 @@ Until the answer, a final-size skeleton or an optimistic update is the acknowled
 Never optimistic for money, sending or deleting. A slow table is profiled first; past a
 few hundred rows it is windowed. A filter past 400 ms keeps the old rows, marked stale.
 Fonts are self-hosted and sized so the swap does not move the text; images are sized in
-the markup, in a modern format, lazy below the fold. Motion durations: `delight.md`.
+the markup, in a modern format, lazy below the fold.
 
 ## 11. Figures
 - **The designed figure.** The number the screen exists for is its largest text, in
@@ -189,9 +191,9 @@ the markup, in a modern format, lazy below the fold. Motion durations: `delight.
   translation, and the layout mirrors for a right-to-left language.
 
 ## 12. The picture and charts
-- One picture of the thing, the world's (`look.md` section 2), leads the first screen,
-  stays through every step and carries the result on itself,
-  drawn as its people already read it: a calendar, a map, a receipt.
+- One picture of the thing, the world's (`look.md` section 2), stays through every step
+  and carries the result on itself, drawn as its people already read it: a calendar, a
+  map, a receipt.
 - One accent, for the next action and the quantity that costs. Never for selection.
 - Hairlines and one tone step for structure. No nested frames.
 - A chart gets its own panel, a minimum size, axis titles with units, and two inks
@@ -217,20 +219,19 @@ the markup, in a modern format, lazy below the fold. Motion durations: `delight.
 - A single-key shortcut can be turned off. What dragging does, a press can do too.
 
 ## 15. Widths and targets
-- **Widths** measured: 1280 and 390 by default (`measure.mjs`'s own default); add 320 for
-  worst-case names (J-6) and at `thorough`. A product used only at a desk: its main width
-  and one more.
+- **Widths** measured: 1280 and 390 by default; add 320 for worst-case names (J-6) and
+  at `thorough`. A product used only at a desk: its main width and one more.
 - **Targets:** 44 px on touch, 24 px at the least with a pointer; the hit area is larger
   than a small mark, and pressable rows have no dead gaps between them.
-- The answer leads, with the picture on the same screen. No sideways page scroll; a
-  drawing that cannot shrink scrolls in its own frame. Restack by container width.
+- The answer and the primary action lead at every width, with the picture on the same
+  screen. No sideways page scroll; a drawing that cannot shrink scrolls in its own frame.
+  Restack by container width.
 - A bar fixed to the bottom clears the phone's safe area
   (`env(safe-area-inset-bottom)`) and never covers the control that has focus. Zoom is
   never blocked.
 
 ## 16. Cognitive accessibility
 - No time limits, or limits the person can extend.
-- Nothing typed twice: what was entered is carried forward.
 - Help in one place, the same on every screen.
 - Sign-in allows pasting and password managers, with no puzzle.
 
@@ -255,7 +256,7 @@ over 0.02, transitions over 500 ms.
 **It does not catch:** Miller's chunking past about nine; a shift within half a second
 of a press; anything below the fold the steps never reach; the inside of a web
 component or frame; words shown by opacity or height that nothing announces; whether the answer leads, a figure wraps or the words are true.
-Check these by hand or with a project test. The full list is in `optional/verify.md`.
+Check these by hand; the full list is in `optional/verify.md`.
 
 **Judgment laws:**
 - **Jakob:** use the patterns people know from other products.

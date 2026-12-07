@@ -50,6 +50,9 @@ export default async function steps({ page, check, phone }) {
 - **Name the answer:** `await answer("#zone")` after a `check` fails that state when the
   element the customer came for is outside the first view at that width, or covered by
   anything painted over it (a stamp, a badge, a bar), even one the pointer passes through.
+- **See each press land:** `await seen("#summary")` after a press and its `check` fails
+  that state when what the press changed is outside the view where the walk left it, or
+  covered: a row far down a list that updates a summary scrolled off above it.
 - **Only grows.** A fix round may add assertions, never drop or loosen one, so a
   regression fails at once. Names are kept per width, and one that goes missing is
   warned; a step removed on purpose is retired by deleting its name from

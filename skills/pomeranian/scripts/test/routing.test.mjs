@@ -50,7 +50,20 @@ test("motion is routed when the Needs line names motion or a picture, not on a q
   assert.ok(["animate", "choreograph", "transitions-dev"].every((t) => names(pub).includes(t)));
   assert.match(pub.tools.find((t) => t.tool === "animate").why, /kiln glows/);
   assert.ok(!names(route(appBrief, tools)).some((t) => ["animate", "choreograph"].includes(t)));
-  assert.ok(names(route(appBrief.replace("Needs:** forms", "Needs:** forms, picture"), tools)).includes("choreograph"));
+});
+
+test("choreograph enters a public page or a visited screen, and on a screen worked in all day only swaps views", () => {
+  const chosen = (text) => route(text, tools).tools.find((t) => t.tool === "choreograph");
+  assert.match(chosen(publicBrief).why, /enter as one/);
+  assert.equal(chosen(appBrief.replace("Needs:** forms", "Needs:** forms, picture")), undefined);
+  for (const needs of ["picture, motion", "gestures"]) {
+    const app = chosen(appBrief.replace("Needs:** forms", `Needs:** forms, ${needs}`));
+    assert.match(app.why, /view swaps and sheets/);
+    assert.doesNotMatch(app.why, /enter as one/);
+  }
+  const visited = appBrief.replace(/^- \*\*Register:.*$/m, "- **Register:** visited");
+  assert.equal(route(visited, tools).surface, "visited");
+  assert.match(chosen(visited.replace("Needs:** forms", "Needs:** forms, picture")).why, /enter as one/);
 });
 
 test("a label without bold or a list marker reads the same", () => {

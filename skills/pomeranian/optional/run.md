@@ -40,8 +40,8 @@ Minutes, and no question the files can answer.
    - **Register:** worked in all day (no decoration; the world lives in the main working
      element), visited (the world may own the screen), or a public page (the world is
      the argument). Density follows.
-   - **The world in one sentence** and the picture that leads the first screen with the
-     task running through it (`look.md` section 2); **the
+   - **The world in one sentence** and the picture the task runs through, sized by the
+     register (`look.md` section 2); **the
      category's own look**, named so no direction lands on it; **the bar** (`look.md`
      section 1), at least one product art-level for the register.
    - **Delight plan** (`delight.md` section 2); **brand commitments** (empty means the
@@ -64,7 +64,7 @@ Minutes, and no question the files can answer.
   step, or Taste's deal on a public page), each on its unattended path when nobody can
   answer, written, not built; a second from the other tool when the owner
   asks or at `thorough` (`look.md` section 3). Choose by asking in order: is the world
-  drawn as the first screen's main picture, with the task running through it; is it outside the category's own look; does its decoration fit the
+  drawn where the register puts it, with the task running through it and the primary action in the first view; is it outside the category's own look; does its decoration fit the
   register; is it the world in the sentence, or a better one? The first question that
   separates them decides; on a tie, the lead tool for the surface in `tools.md`. Keep the
   others for the hand-over. When none fits, ask the closest tool for one more with what

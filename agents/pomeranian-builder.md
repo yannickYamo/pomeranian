@@ -25,9 +25,11 @@ The skill is in your agent's skills folder (for example `~/.claude/skills/pomera
 **Build:**
 1. **The order of `defaults.md` section 7.** Build the whole journey plain first, then
    section by section in the direction's system. Use real content from the first minute.
-   The world's picture is in the journey from the start: drawn large as the first screen's
-   main picture (roughly 35–55% of it), the main task running through it, never a strip
-   added at the end. Most of the build's time goes here.
+   The world's picture is in the journey from the start: on a public page or a
+   visited screen drawn large as the first screen's main picture (roughly 35–55% of it),
+   on a screen worked in all day as the working element itself; the main task runs
+   through it and its primary action stays in the first view at every width, never a
+   strip added at the end. Most of the build's time goes here.
 2. **Each part with the floor or the one tool the brief's Tools line names,** and every tool
    the conductor's routing (`scripts/route.mjs`) lists, each on its unattended path. Load the direction's own
    tool for its system on its unattended path, never skipped: on a public page Taste's

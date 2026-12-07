@@ -2,18 +2,21 @@
 // be seen on the first screen: wholly inside the first view at this width, and not covered
 // by anything painted over it (a stamp, a badge, a bar that stays put), even one the
 // pointer passes through. Runs inside the page; the scroll is put back afterwards.
+// With `here` (`await seen("#total")` after a press) the view is read where the walk left it,
+// never scrolled to the top: the result of a press is seen where the person is looking.
 
-export function answerSeen(h, selector) {
+export function answerSeen(h, arg) {
+  const { selector, here } = typeof arg === "string" ? { selector: arg, here: false } : arg;
   const el = document.querySelector(selector);
   if (!el) return { found: false };
   if (!h.visible(el)) return { found: true, hidden: `${h.name(el)} is not visible` };
   const back = [scrollX, scrollY];
-  window.scrollTo({ left: 0, top: 0, behavior: "instant" });
+  if (!here) window.scrollTo({ left: 0, top: 0, behavior: "instant" });
   const r = el.getBoundingClientRect();
   let outside = null;
   if (r.height > innerHeight) outside = `${h.name(el)} is taller than the window; name the figure or sentence itself`;
   else if (r.bottom > innerHeight + 1 || r.top < -1 || r.right > innerWidth + 1 || r.left < -1)
-    outside = `${h.name(el)} spans ${Math.round(r.top)}–${Math.round(r.bottom)} px; the first view ends at ${innerHeight} px`;
+    outside = `${h.name(el)} spans ${Math.round(r.top)}–${Math.round(r.bottom)} px; ${here ? `the view shows 0–${innerHeight}` : `the first view ends at ${innerHeight}`} px`;
 
   // Where the words are, when it has any (its line boxes, cut to its own box, so a clipped
   // inner part such as a rolling digit's column stays out), else its box: points at a

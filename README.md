@@ -35,7 +35,7 @@ You see the finished front end. Behind it:
 
 1. **The customer.** Six questions, asked once, each with a suggested answer. Press Enter and the suggestion stands. Who it's for, what hurts, what they came to do, how you will know they got value.
 2. **The screens.** Each screen's jobs are ranked by who comes and how often. That sets what leads, what is folded away and what is cut.
-3. **The look.** The product's world in one sentence, drawn as the first screen's main picture with the main task running through it, then one direction from the tool that fits the surface, run unattended when nobody is there to answer. A second direction is yours to ask for, and a release gets two.
+3. **The look.** The product's world in one sentence, drawn as the picture the main task runs through (on a screen worked in all day, the working element), with the primary action always in view, then one direction from the tool that fits the surface, run unattended when nobody is there to answer. A second direction is yours to ask for, and a release gets two.
 4. **Built from proven parts.** Blocks and controls from the kit, themed by your tokens, with one tool per job and a reason for each.
 5. **Measured in a browser.** The whole journey at desktop and phone width, every state once it has settled, and the presses and seconds to the outcome. A press that changes the screen without telling a screen reader fails. A button that looks one way here and another on the next screen is named. On a redesign, no figure, word or test hook may go missing.
 6. **Reviewed.** The design tools' own critics read the built screens and their polish is applied. Then a fresh reviewer gives the verdict: ship, or not yet with at most three blockers.

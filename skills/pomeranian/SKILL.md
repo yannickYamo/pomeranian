@@ -40,7 +40,8 @@ the final say. Pomeranian brings the questions, suggested answers and the practi
    meant to delight. Then `references/screens.md`: the job decides the first screen; per
    screen, jobs ranked, what leads, what is folded and what is cut.
 4. **The look.** `references/look.md`: the bar, the world in one sentence and the
-   picture that draws it large, with the main task running through it.
+   picture that draws it, with the main task running through it and its primary action
+   in the first view.
    From a link, screenshot or named style: `references/from-a-reference.md`. A named
    effect or trend: `references/effects-and-trends.md`. An illustration, scene or picture:
    `references/visuals.md`. Then fill the brief's Needs line: the tools are routed from it.
@@ -79,8 +80,8 @@ the job wins and the brief says why.
 5. Every problem shown carries what is wrong, by how much, and the press that fixes it.
 6. Never a blank start or a tour: their data, or a ready example.
 7. Acknowledge a press at once, answer or show progress soon after, keep the layout still.
-8. One world per product, drawn as the first screen's main picture, with the task running
-   through it; never the category's own look, never a template.
+8. One world per product, drawn as the picture the task runs through, never pushing the
+   primary action out of the first view; never the category's own look, never a template.
 9. Quiet is not plain: a screen used all day drops decoration, never its world, which
    lives in the main working element; a public page is louder.
 10. Delight removes friction first; motion answers the person and stops under reduced

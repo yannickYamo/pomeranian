@@ -26,8 +26,8 @@ and on a public page Taste's `start.mjs deal`, then `gate.mjs`. "Floor only" whi
 fitting tool is installed is a skipped tool. Once the brief is filled,
 `scripts/route.mjs <brief>` names the tools this context calls and why: run every routed,
 installed one, and record each in the result's `tools` ledger. The world-to-picture craft is yours: one idea
-from the subject, drawn large as the first screen's main picture with the task running
-through it, in committed colour and type; the tools polish it. With no stack in the
+from the subject, drawn as the picture the task runs through (on a work screen, the
+working element), never pushing the primary action out of the first view, in committed colour and type; the tools polish it. With no stack in the
 project, start from the kit (`kit/README.md`): React and Vite, the picture in real SVG,
 Motion for interaction, and Paper Shaders, GSAP or the kit's scenes where the world calls
 for them, within the rules on reduced motion, speed and access.

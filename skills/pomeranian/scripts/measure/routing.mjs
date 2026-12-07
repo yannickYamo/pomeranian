@@ -121,7 +121,15 @@ export const TABLE = [
   {
     tool: "choreograph",
     label: "choreograph",
-    when: (c) => (c.picture ? ["motion", "the world's picture and the first screen enter as one"] : null),
+    // A screen worked in all day has no entrance: only its view swaps and sheets move together.
+    when: (c) =>
+      c.surface === "app screen"
+        ? c.motion || c.gestures
+          ? ["motion", "view swaps and sheets move as one, never an entrance"]
+          : null
+        : c.picture
+          ? ["motion", "the world's picture and the first screen enter as one"]
+          : null,
   },
   { tool: "gestures", label: "gestures", when: (c) => (c.gestures ? ["motion", "a drag, swipe or sheet"] : null) },
   {

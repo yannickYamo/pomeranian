@@ -36,12 +36,12 @@ Before any screen, write it in the brief:
 > **This product is [a world]**, and its answer is drawn as **[the picture]**, where
 > people [do the main task].
 
-**The world is the picture.** It leads the first screen, roughly 35 to 55% of it at both
-widths, and the main task runs through it: people pay by tapping their plate on a drawn
-table; they triage on a film strip holding every ticket, coloured by lateness. A world
-shown as a column, a thin line per row or a tag beside the headline was written, not
-drawn. This craft is Pomeranian's own: one idea from the subject, drawn large, in
-committed colour and type; the tools then polish it.
+**The world is the picture.** On a public page or a visited screen it leads the first
+screen, roughly 35 to 55% of it at both widths, and the main task runs through it: people
+pay by tapping their plate on a drawn table. A world shown as a column, a thin line per
+row or a tag beside the headline was written, not drawn. This craft is Pomeranian's own:
+one idea from the subject, drawn large, in committed colour and type; the tools then
+polish it.
 
 Find it in the customer card, in this order: the object already in their hands (a jar of
 coins, a paper ticket, a key); the place where the moment happens (a track, a market
@@ -49,8 +49,11 @@ stall, a workshop bench); the craft or tradition of the field (a timetable, a le
 map, a type specimen); the feeling after success (calm, pride, relief), which sets the
 tempo and the temperature of the palette.
 
-A tool used all day keeps its world in the main working element: the queue is the
-strip, the ledger is the table people edit. Quiet drops ornament, never the world.
+A screen worked in all day keeps its world in the main working element instead: the
+queue is a film strip of tickets coloured by lateness, the ledger is the table people
+edit. Quiet drops ornament, never the world. On any surface the answer and the primary
+action (a queue's reply box) are on the first screen at every width, picture or not; on
+a phone the task comes before or inside the picture, never after a screenful of it.
 
 The world is the owner's to change and never theirs to supply: offer it as an open
 decision, already built. A personal site is the exception, drawn out of the person with
@@ -185,9 +188,9 @@ Run by someone who did not build it, after the build's checks pass:
 2. **Put it beside the bar**, captured the same way (`designlang` tokens, a screenshot,
    store pictures).
 3. **Ask four questions:** could this be another product with the logo covered? Is the
-   world the first screen's main picture, the task running through it? Would the
-   drawing pass as a designer's? What would the best designer in this category change
-   first? Each pass or fail, with the picture that proves it.
+   world drawn (the picture, or on a work screen the working element), the task and its
+   primary action in the first view? Would the drawing pass as a designer's? What would
+   the best designer in this category change first? Each pass or fail, with the picture that proves it.
 4. **Refine** through the tool that made the part (Impeccable `polish`, a Taste redraw of
    one slot, the motion skill), then look again. At most two rounds; a third means the
    direction was wrong, so take the next.

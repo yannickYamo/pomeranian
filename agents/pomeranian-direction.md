@@ -24,8 +24,8 @@ The skill is in your agent's skills folder (for example `~/.claude/skills/pomera
 3. Hold what it deals against the pack:
    - the world;
    - the register;
-   - the picture carrying the answer, leading the first screen with the task running
-     through it;
+   - the picture carrying the answer with the task running through it, sized by the
+     register, never pushing the primary action out of the first view;
    - staying out of the category's own look;
    - each verb of the request: one the direction or its stack cannot deliver is named
      as its risk, for the conductor to raise as an open decision before the build.
@@ -40,8 +40,9 @@ challenger its verdict marks "wins"; Taste's best of its three against the pack.
 - the first screen on a phone and on a desktop, in words;
 - the type pair, with sizes;
 - the palette as ground, ink, accent and support, with proportions;
-- the picture: what it draws, how large on the first screen, and how the task runs
-  through it;
+- the picture: what it draws, how large on the first screen (or the working element
+  it lives in, on a work screen), how the task runs through it, and where the primary
+  action sits at each width;
 - the signature motion;
 - the one honest risk.
 

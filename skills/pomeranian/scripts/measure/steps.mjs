@@ -1,4 +1,4 @@
-// The steps walk: the `check`, `assert`, `firstErrorFocused` and `answer` a steps file is given,
+// The steps walk: the `check`, `assert`, `firstErrorFocused`, `answer` and `seen` a steps file is given,
 // the presses and seconds of the walk to each state against its budget, and the history
 // that keeps steps files cumulative.
 
@@ -135,10 +135,23 @@ export async function walkSteps(steps, { page, options, run, width, phone, state
       if (seen.covered) push(fail, "the answer is covered by another element", seen.covered);
     }
   };
+  // The result of a press, on the state measured last: seen in the view as the walk left it,
+  // never scrolled to the top, and covered by nothing.
+  const seen = async (selector) => {
+    walked.assertions.add(`seen ${selector}`);
+    const at = await inPage(page, answerSeen, { selector: String(selector), here: true });
+    const fail = states[latest].fail;
+    if (!at.found) push(fail, "the result the steps name is not on the page", String(selector));
+    else if (at.hidden) push(fail, "the result of the press is hidden", at.hidden);
+    else {
+      if (at.outside) push(fail, "the result of the press is outside the view", at.outside);
+      if (at.covered) push(fail, "the result of the press is covered by another element", at.covered);
+    }
+  };
   const loaded = states["as loaded"];
   try {
     const by = options.agentWalk ? asAgent(page) : page;
-    await steps({ page: by, check, assert, firstErrorFocused, answer, width, phone });
+    await steps({ page: by, check, assert, firstErrorFocused, answer, seen, width, phone });
     if (Object.keys(states).length === 1) push(loaded.fail, "the steps file measured no state", "it never called check()");
   } catch (error) {
     push(loaded.fail, "the steps file stopped", firstLine(error));
