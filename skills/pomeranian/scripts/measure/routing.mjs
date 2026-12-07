@@ -2,9 +2,10 @@
 // result-check.mjs holds a run's tool ledger to. The table mirrors references/tools.md; a
 // unit test keeps every name in it present there.
 
-import { existsSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 /**
  * The brief's "- **Label:** value" lines, keyed by lower-case label, placeholders (<…>)
@@ -224,17 +225,59 @@ const isFile = (at) => {
   }
 };
 
-/** The tools this brief calls, each with its part, the reason, and whether it is installed. */
-export function route(text, dirs = toolDirs()) {
+/** The effect catalogue (assets/effects.json): what a user may name, its tool and practice. */
+export const EFFECTS = JSON.parse(
+  readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "../../assets/effects.json"), "utf8"),
+).effects;
+
+// The brief's lines where a look is named; the rest describe customers, whose words are not asks.
+const LOOK_LINES = ["direction", "delight moment", "world", "visuals", "tools"];
+const escape = (word) => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** The catalogue's effects named in these words, each once. */
+export function namedEffects(words) {
+  const text = String(words).toLowerCase();
+  return EFFECTS.filter((e) => e.words.some((w) => new RegExp(`(^|[^a-z0-9])${escape(w)}([^a-z0-9]|$)`).test(text)));
+}
+
+const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+/**
+ * The tools this brief calls, each with its part, the reason, and whether it is installed. `ask`
+ * is the user's own words: every effect they or the brief's look lines name is routed to its
+ * tool with its practice. A named picture effect joins the picture tool's row.
+ */
+export function route(text, dirs = toolDirs(), ask = "") {
   const context = contextOf(text);
+  const f = readBrief(text);
+  const asked = namedEffects([ask, ...LOOK_LINES.map((k) => f[k] ?? "")].join("\n"));
+  const pictures = asked.filter((e) => e.kind === "picture");
+  if (pictures.length) context.picture = true;
+  const has = (folder) => dirs.some((dir) => existsSync(dir) && isFile(path.join(dir, folder, "SKILL.md")));
   const tools = [];
   for (const row of TABLE) {
     const hit = row.when(context);
     if (!hit) continue;
-    const installed = row.anyTool || dirs.some((dir) => existsSync(dir) && isFile(path.join(dir, row.tool, "SKILL.md")));
-    tools.push({ tool: row.tool, label: row.label, part: hit[0], why: hit[1], installed, ...(row.anyTool && { anyTool: true }) });
+    let why = hit[1];
+    if (row.tool === "picture" && pictures.length)
+      why = pictures.map((e) => `asked for ${e.name}: ${e.tool}${e.also ? ` (or ${e.also})` : ""}; ${e.practice}`).join(" | ");
+    tools.push({
+      tool: row.tool,
+      label: row.label,
+      part: hit[0],
+      why,
+      installed: row.anyTool || has(row.tool),
+      ...(row.anyTool && { anyTool: true }),
+    });
   }
-  return { surface: context.surface, job: context.job, guessed: context.guessed, tools };
+  for (const e of asked.filter((x) => x.kind !== "picture")) {
+    const tool = e.skill ?? (e.tool === "floor" ? slug(e.name) : e.tool);
+    const why = `asked for ${e.name}: ${e.tool === "floor" ? "the floor" : e.tool}${e.also ? ` (or ${e.also})` : ""}; ${e.practice}; not ${e.not}`;
+    const routed = tools.find((t) => t.tool === tool);
+    if (routed) routed.why += ` | ${why}`;
+    else tools.push({ tool, label: e.tool === "floor" ? e.name : e.tool, part: "asked", why, installed: e.skill ? has(e.skill) : true });
+  }
+  return { surface: context.surface, job: context.job, guessed: context.guessed, asked: asked.map((e) => e.name), tools };
 }
 
 /** A ledger entry's name read as the table's: the folder name or the tools.md name, any case. */

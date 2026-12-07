@@ -47,8 +47,8 @@ the final say. Pomeranian brings the questions, suggested answers and the practi
    `references/visuals.md`. Then fill the brief's Needs line: the tools are routed from it.
 5. **The tools.** `references/tools.md`: the floor and the default stack first, then one
    tool per job, each with its reason in the brief. Once the brief's Job, Register, World
-   and Delight lines are filled, `scripts/route.mjs <brief>` names every tool the context
-   calls and why. With nobody to answer, each runs its unattended path, never skipped for
+   and Delight lines are filled, `scripts/route.mjs <brief> --ask "<the user's words>"` names every tool
+   the context or the user's named effects call, and why. With nobody to answer, each runs its unattended path, never skipped for
    time, and the result's `tools` ledger says what ran.
 6. **Delight.** `references/delight.md`: micro-interactions only where they are earned,
    and the motion values.

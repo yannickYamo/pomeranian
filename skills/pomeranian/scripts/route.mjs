@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // pomeranian: which design tools this brief calls, the part each serves and why.
 //
-//   node route.mjs <BRIEF.md> [--json]
+//   node route.mjs <BRIEF.md> [--ask "<the user's words>"] [--json]
+//   node route.mjs --effects [picture|surface|motion|type|pointer|layout|film]
 //
 // Reads the filled brief's Register, Job, World, Delight moment and Needs lines (labels with or
 // without bold), and prints every tool the context routes (references/tools.md),
@@ -11,16 +12,28 @@
 // "not installed", never an error. Every routed, installed tool runs on its unattended path,
 // and the result's `tools` ledger records it; result-check.mjs --brief holds the ledger to
 // this list. Without a filled Needs line the needs are guessed from the brief's words, said
-// in the output and as "guessed": true in --json. Exit 0, or 2 when the brief cannot be read.
+// in the output and as "guessed": true in --json. An effect the user's words (--ask) or the
+// brief's Direction, Delight moment, World, Visuals or Tools lines name (assets/effects.json:
+// glassmorphism, an exploded view, a scroll story...) routes its tool with its practice.
+// --effects lists the catalogue, by kind, to recommend from when nobody named one.
+// Exit 0, or 2 when the brief cannot be read.
 
 import { readFileSync } from "node:fs";
-import { route } from "./measure/routing.mjs";
+import { EFFECTS, route } from "./measure/routing.mjs";
 
-const USAGE = "usage: route.mjs <BRIEF.md> [--json]";
+const USAGE = 'usage: route.mjs <BRIEF.md> [--ask "<words>"] [--json] | route.mjs --effects [kind]';
 
 function main(argv) {
+  if (argv[0] === "--effects") {
+    const kind = argv[1];
+    for (const e of EFFECTS.filter((x) => !kind || x.kind === kind))
+      console.log(`${e.kind.padEnd(8)} ${e.name.padEnd(19)} ${e.tool}${e.also ? ` (or ${e.also})` : ""}: ${e.practice}. Not: ${e.not}`);
+    return 0;
+  }
   const json = argv.includes("--json");
-  const rest = argv.filter((arg) => arg !== "--json");
+  const at = argv.indexOf("--ask");
+  const ask = at >= 0 ? (argv[at + 1] ?? "") : "";
+  const rest = argv.filter((arg, i) => arg !== "--json" && (at < 0 || (i !== at && i !== at + 1)));
   if (rest.length !== 1 || rest[0].startsWith("-")) {
     console.error(USAGE);
     return 2;
@@ -32,7 +45,7 @@ function main(argv) {
     console.error(`route: ${rest[0]} cannot be read (${error.message})`);
     return 2;
   }
-  const routing = route(text);
+  const routing = route(text, undefined, ask);
   if (json) {
     console.log(JSON.stringify(routing, null, 2));
     return 0;
@@ -43,6 +56,7 @@ function main(argv) {
   const partWidth = Math.max(...routing.tools.map((t) => t.part.length), 4);
   for (const t of routing.tools)
     console.log(`  ${t.part.padEnd(partWidth)}  ${t.tool.padEnd(width)}  ${t.installed ? "" : "not installed: "}${t.why}`);
+  if (routing.asked.length) console.log(`  (asked for: ${routing.asked.join(", ")})`);
   if (routing.surface === "unknown") console.log("  (the brief's Register is not filled: read as an app screen)");
   if (routing.guessed) console.log("  (needs guessed from the brief's words; fill the Needs line)");
   return 0;

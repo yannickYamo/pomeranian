@@ -7,7 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { contradictions, toolLedger, toolProblems, toolSummary, unbacked } from "../measure/result-rules.mjs";
-import { route, TABLE } from "../measure/routing.mjs";
+import { EFFECTS, namedEffects, route, TABLE } from "../measure/routing.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const fixture = (name) => path.join(here, "../fixtures", name);
@@ -88,6 +88,48 @@ test("a brief that needs a picture routes a picture tool that any tool meets, wi
       (t) => t.tool === "hairline",
     ),
   );
+});
+
+test("every effect in the catalogue names a known tool, a kind, a practice, and words no other effect claims", () => {
+  const guide = ["tools.md", "effects-and-trends.md"].map((f) => readFileSync(path.join(here, "../../references", f), "utf8")).join("\n");
+  const kinds = ["picture", "surface", "motion", "type", "pointer", "layout", "film"];
+  const claimed = new Map();
+  for (const e of EFFECTS) {
+    assert.ok(kinds.includes(e.kind), `${e.name}: kind ${e.kind}`);
+    assert.ok(e.practice && e.not && e.words.length, `${e.name}: practice, not and words`);
+    if (e.tool !== "floor") assert.ok(guide.includes(e.tool), `${e.name}: ${e.tool} is not in tools.md or effects-and-trends.md`);
+    for (const w of e.words) {
+      assert.ok(!claimed.has(w), `"${w}" is claimed by ${claimed.get(w)} and ${e.name}`);
+      claimed.set(w, e.name);
+    }
+  }
+});
+
+test("an effect the user names routes its tool and practice; a picture effect joins the picture tool", () => {
+  const asked = route(appBrief, tools, "frosted glass on the nav, an exploded view of the parcel, a rolling number");
+  assert.deepEqual(asked.asked, ["exploded view", "glassmorphism", "rolling number"]);
+  const glass = asked.tools.find((t) => t.tool === "glassmorphism");
+  assert.equal(glass.part, "asked");
+  assert.match(glass.why, /look\.md section 7/);
+  assert.match(asked.tools.find((t) => t.tool === "picture").why, /asked for exploded view: kit's scenes/);
+  assert.equal(asked.tools.find((t) => t.tool === "NumberFlow").installed, true);
+  const scroll = route(appBrief, ["/no/such/folder"], "a scroll story").tools.find((t) => t.tool === "epic-design");
+  assert.equal(scroll.installed, false);
+  assert.match(scroll.why, /not a product screen/);
+});
+
+test("effects are read from the user's words and the brief's look lines, never from customer lines", () => {
+  const customer = appBrief.replace(/^- \*\*Job:/m, "- **Who and the moment before:** a baker who sells toast and drags crates\n- **Job:");
+  assert.deepEqual(route(customer, tools).asked, []);
+  const look = appBrief.replace(/^- \*\*Job:/m, "- **Direction:** a holographic badge on the plan\n- **Job:");
+  assert.deepEqual(route(look, tools).asked, ["holographic"]);
+  assert.deepEqual(
+    namedEffects("parallax, 3D and grain")
+      .map((e) => e.name)
+      .sort(),
+    ["3D model", "grain", "parallax"],
+  );
+  assert.deepEqual(namedEffects("a grainy photo; 3dprinted"), []);
 });
 
 test("a label without bold or a list marker reads the same", () => {

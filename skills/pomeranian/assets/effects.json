@@ -1,0 +1,405 @@
+{
+  "about": "Effects a user or a brief may name, each to the tool that makes it and the practice it follows. scripts/route.mjs routes every effect named in the brief or in --ask, and --effects [kind] lists them to recommend from. `tool` is named in references/tools.md or effects-and-trends.md; `skill` is its folder when it is a skill; `floor` means the project's own CSS and components, no tool. A picture effect joins the routed picture tool.",
+  "effects": [
+    {
+      "name": "isometric scene",
+      "kind": "picture",
+      "words": ["isometric", "isometry", "axonometric"],
+      "tool": "React Three Fiber",
+      "also": "hairline-create for line only; the kit's iso-line scene",
+      "practice": "one scene modelled in code at real measurements, one camera and one line weight for every picture on the page, the page's palette, a fine ground grid, light travelling the path that matters",
+      "not": "a few thick strokes; a different camera per picture"
+    },
+    {
+      "name": "exploded view",
+      "kind": "picture",
+      "words": ["exploded view", "exploded", "explosion", "layer stack", "teardown"],
+      "tool": "kit's scenes",
+      "also": "the kit's layer-stack scene; React Three Fiber for a modelled object",
+      "practice": "parts lift apart along one axis on scroll or a press and settle back, each part labelled in real text",
+      "not": "parts that fly in every direction"
+    },
+    {
+      "name": "stacked pages",
+      "kind": "picture",
+      "words": ["stacked pages", "superposition", "superposed", "layered screens", "page stack", "screens stacked"],
+      "tool": "kit's scenes",
+      "also": "layer-stack with the product's own screens from stageshow",
+      "practice": "the product's real screens as layers in depth, the one that answers the job in front and sharp",
+      "not": "invented screens"
+    },
+    {
+      "name": "diorama",
+      "kind": "picture",
+      "words": ["diorama", "miniature", "toy world", "tiny world", "little world"],
+      "tool": "kit's scenes",
+      "also": "the kit's diorama scene; React Three Fiber",
+      "practice": "a soft 3D model of the customer's place, warm light, the answer placed in it",
+      "not": "a game demo look on a work screen"
+    },
+    {
+      "name": "product stage",
+      "kind": "picture",
+      "words": ["product stage", "hero object", "product hero", "object hero"],
+      "tool": "kit's scenes",
+      "also": "the kit's product-stage scene",
+      "practice": "effects-and-trends.md, Stage compositions",
+      "not": "a product with no physical object"
+    },
+    {
+      "name": "particle figure",
+      "kind": "picture",
+      "words": ["particles", "particle", "point cloud"],
+      "tool": "React Three Fiber",
+      "practice": "a shape in points that gathers when it matters and scatters when it does not; a still for reduced motion",
+      "not": "particles behind text people read"
+    },
+    {
+      "name": "3D model",
+      "kind": "picture",
+      "words": ["3d model", "3d object", "configurator", "three.js", "threejs", "3d scene", "3d effect", "3d"],
+      "tool": "React Three Fiber",
+      "also": "free CC0 models (KayKit, Kenney, Poly Pizza) or modelled in code",
+      "practice": "effects-and-trends.md, Heavy pieces: a still first, loaded near the viewport, keyboard and reset, paused off screen",
+      "not": "decoration on a work screen"
+    },
+    {
+      "name": "captured place",
+      "kind": "picture",
+      "words": ["gaussian splat", "splat", "scanned", "captured place"],
+      "tool": "Spark",
+      "practice": "a real place captured with a phone, a poster still first",
+      "not": "anything a photo does as well"
+    },
+    {
+      "name": "painterly",
+      "kind": "picture",
+      "words": ["painterly", "painting", "paintings", "oil paint", "watercolour", "watercolor", "gouache"],
+      "tool": "design-taste-frontend",
+      "skill": "design-taste-frontend",
+      "also": "Paper Shaders for a paper or water ground",
+      "practice": "Taste's assets.mjs finds free museum paintings and credited images; one painting family per page, credited",
+      "not": "a filter over a photo"
+    },
+    {
+      "name": "hand-drawn",
+      "kind": "picture",
+      "words": ["hand-drawn", "hand drawn", "sketchy", "whiteboard", "doodle"],
+      "tool": "rough.js",
+      "practice": "a fixed seed, the tokens' colours, real text",
+      "not": "a chart people read figures from"
+    },
+    {
+      "name": "pixel art",
+      "kind": "picture",
+      "words": ["pixel art", "8-bit", "8 bit", "retro game", "pixelated"],
+      "tool": "pixelfx",
+      "practice": "a palette ramp from the tokens, a still for reduced motion",
+      "not": "a product whose world is not pixel art"
+    },
+    {
+      "name": "product demo",
+      "kind": "picture",
+      "words": ["product demo", "cursor demo", "product shot", "product tour", "animated demo"],
+      "tool": "stageshow",
+      "skill": "stageshow",
+      "practice": "the product's own built screens, a cursor that does the job",
+      "not": "invented UI"
+    },
+    {
+      "name": "atmosphere",
+      "kind": "surface",
+      "words": ["nebula", "galaxy", "aurora", "eclipse", "starfield", "star field", "black hole", "atmosphere", "sky background"],
+      "tool": "kit's scenes",
+      "also": "the kit's atmosphere scene",
+      "practice": "effects-and-trends.md, Atmospheres: slow, the project's palette, words on a scrim, paused unseen",
+      "not": "a work screen"
+    },
+    {
+      "name": "shader ground",
+      "kind": "surface",
+      "words": ["shader", "shaders", "webgl background", "animated background", "generative background"],
+      "tool": "Paper Shaders",
+      "practice": "one ground behind the first screen, a still for reduced motion",
+      "not": "behind work content"
+    },
+    {
+      "name": "dithering",
+      "kind": "surface",
+      "words": ["dither", "dithering", "dithered", "bayer"],
+      "tool": "Paper Shaders",
+      "practice": "a dithered picture or ground in the palette's two inks",
+      "not": "under small text"
+    },
+    {
+      "name": "halftone",
+      "kind": "surface",
+      "words": ["halftone", "half-tone", "dot screen"],
+      "tool": "Paper Shaders",
+      "practice": "a print-like picture in one ink",
+      "not": "under small text"
+    },
+    {
+      "name": "grain",
+      "kind": "surface",
+      "words": ["grain", "film grain", "noise texture"],
+      "tool": "Paper Shaders",
+      "practice": "fine and still over large flat colour; stops gradient banding",
+      "not": "animated grain behind reading"
+    },
+    {
+      "name": "smooth colour",
+      "kind": "surface",
+      "words": ["mesh gradient", "aurora gradient", "gradient blobs", "smooth colour", "smooth color", "colour field", "color field"],
+      "tool": "Paper Shaders",
+      "practice": "the palette's colours, slow, grain to stop banding",
+      "not": "a rainbow outside the palette"
+    },
+    {
+      "name": "glassmorphism",
+      "kind": "surface",
+      "words": ["glassmorphism", "glass morphism", "frosted glass", "glass panel", "glass card", "glass effect", "glassy"],
+      "tool": "floor",
+      "practice": "look.md section 7: only on controls and navigation over a picture; contrast measured over the busiest backdrop; a solid fallback",
+      "not": "cards of content"
+    },
+    {
+      "name": "liquid glass",
+      "kind": "surface",
+      "words": ["liquid glass"],
+      "tool": "liquid-glass-design",
+      "skill": "liquid-glass-design",
+      "practice": "the system component in a native Apple app; on the web, glassmorphism's rules",
+      "not": "content surfaces"
+    },
+    {
+      "name": "holographic",
+      "kind": "surface",
+      "words": ["holographic", "hologram", "holo", "iridescent", "foil", "prismatic"],
+      "tool": "floor",
+      "practice": "one card or badge: a conic gradient with a sheen that follows the pointer or tilt, still under reduced motion",
+      "not": "the whole page"
+    },
+    {
+      "name": "brutalism",
+      "kind": "surface",
+      "words": ["brutalist", "brutalism", "neo-brutalism", "neobrutalism"],
+      "tool": "Taste",
+      "skill": "design-taste-frontend",
+      "practice": "a direction, chosen by Taste or Impeccable: raw type, hard borders, the tokens kept",
+      "not": "a raw look that hides the answer"
+    },
+    {
+      "name": "skeuomorphic",
+      "kind": "surface",
+      "words": ["skeuomorphic", "skeuomorphism", "bevel", "brushed metal"],
+      "tool": "floor",
+      "practice": "one physical control, lit from one side",
+      "not": "every surface"
+    },
+    {
+      "name": "kinetic type",
+      "kind": "type",
+      "words": ["kinetic type", "kinetic typography", "moving type", "animated headline", "text animation", "split text"],
+      "tool": "GSAP",
+      "skill": "gsap-plugins",
+      "practice": "the words move as the message, once; readable at every frame; still under reduced motion",
+      "not": "body text"
+    },
+    {
+      "name": "text scramble",
+      "kind": "type",
+      "words": ["text scramble", "scramble", "typewriter", "decrypt effect"],
+      "tool": "GSAP",
+      "skill": "gsap-plugins",
+      "practice": "short labels only, the final text in the page for readers",
+      "not": "a sentence people must read"
+    },
+    {
+      "name": "variable type",
+      "kind": "type",
+      "words": ["variable font", "weight wave", "font animation"],
+      "tool": "floor",
+      "practice": "font-variation-settings on one word, once",
+      "not": "a loop"
+    },
+    {
+      "name": "rolling number",
+      "kind": "motion",
+      "words": ["odometer", "rolling number", "number roll", "counter animation", "animated number", "count up"],
+      "tool": "NumberFlow",
+      "practice": "a figure that changes in place rolls; tabular figures",
+      "not": "a static figure counting up on load"
+    },
+    {
+      "name": "micro-interactions",
+      "kind": "motion",
+      "words": [
+        "micro-interaction",
+        "micro-interactions",
+        "microinteraction",
+        "micro animation",
+        "micro-animation",
+        "dropdown animation",
+        "toast",
+        "shimmer",
+        "skeleton",
+        "sliding tabs",
+        "accordion",
+        "success check",
+        "like button"
+      ],
+      "tool": "transitions-dev",
+      "skill": "transitions-dev",
+      "practice": "its recipe per component, timed to the tokens",
+      "not": "an entrance on a work screen"
+    },
+    {
+      "name": "view transition",
+      "kind": "motion",
+      "words": ["page transition", "view transition", "route transition", "shared element"],
+      "tool": "choreograph",
+      "skill": "choreograph",
+      "practice": "what leaves, what stays, what arrives, as one motion",
+      "not": "a slow swap on a screen worked in all day"
+    },
+    {
+      "name": "entrance",
+      "kind": "motion",
+      "words": ["stagger", "staggered", "hero entrance", "reveal on scroll", "scroll reveal", "fade in on scroll"],
+      "tool": "choreograph",
+      "skill": "choreograph",
+      "practice": "one entrance, the answer first, never hiding content from print or a slow script",
+      "not": "a screen worked in all day"
+    },
+    {
+      "name": "scroll film",
+      "kind": "motion",
+      "words": [
+        "scroll film",
+        "scrollytelling",
+        "scroll story",
+        "scroll storytelling",
+        "cinematic scroll",
+        "scroll animation",
+        "scroll-driven",
+        "pinned section",
+        "sticky scroll"
+      ],
+      "tool": "epic-design",
+      "skill": "epic-design",
+      "also": "GSAP ScrollTrigger (gsap-scrolltrigger) for a scrubbed scene",
+      "practice": "effects-and-trends.md, Heavy pieces: scroll stays the user's, pinned for one screen at most",
+      "not": "a product screen"
+    },
+    {
+      "name": "parallax",
+      "kind": "motion",
+      "words": ["parallax", "depth on scroll"],
+      "tool": "epic-design",
+      "skill": "epic-design",
+      "practice": "two or three layers, small offsets, none under reduced motion",
+      "not": "text layers"
+    },
+    {
+      "name": "gestures",
+      "kind": "motion",
+      "words": ["drag", "swipe", "bottom sheet", "drawer", "fling", "pull to refresh"],
+      "tool": "gestures",
+      "skill": "gestures",
+      "practice": "tracks the finger 1:1, interruptible, a keyboard path",
+      "not": "a gesture as the only way"
+    },
+    {
+      "name": "magnetic button",
+      "kind": "pointer",
+      "words": ["magnetic button", "magnetic"],
+      "tool": "animate",
+      "skill": "animate",
+      "practice": "a few pixels toward the pointer, spring back, none on touch",
+      "not": "every button"
+    },
+    {
+      "name": "spotlight",
+      "kind": "pointer",
+      "words": ["spotlight", "pointer light", "cursor glow", "glow border"],
+      "tool": "floor",
+      "practice": "a radial gradient at the pointer on one group of cards, none on touch",
+      "not": "a work screen"
+    },
+    {
+      "name": "tilt card",
+      "kind": "pointer",
+      "words": ["tilt card", "card tilt", "3d hover", "hover tilt"],
+      "tool": "transitions-dev",
+      "skill": "transitions-dev",
+      "practice": "its card-tilt recipe, a few degrees, none under reduced motion",
+      "not": "cards people read"
+    },
+    {
+      "name": "confetti",
+      "kind": "pointer",
+      "words": ["confetti", "celebration", "burst"],
+      "tool": "animate",
+      "skill": "animate",
+      "practice": "once, on the one completion the delight plan names",
+      "not": "money, health or an error"
+    },
+    {
+      "name": "fluid cursor",
+      "kind": "pointer",
+      "words": ["fluid cursor", "ink in water", "fluid simulation", "liquid cursor"],
+      "tool": "WebGL fluid",
+      "practice": "a public page whose world is ink or liquid, paused unseen",
+      "not": "behind text people read"
+    },
+    {
+      "name": "sakuga",
+      "kind": "pointer",
+      "words": ["sakuga", "squash and stretch", "cartoon burst", "anime effect"],
+      "tool": "sakuga-vfx",
+      "practice": "the one confirm the delight plan names, at rest plain",
+      "not": "a screen used all day"
+    },
+    {
+      "name": "option wheel",
+      "kind": "pointer",
+      "words": ["option wheel", "picker wheel", "wheel picker", "spin wheel"],
+      "tool": "React Bits",
+      "practice": "one show-stopper choice of a few options, a plain list for keyboard and screen readers; needs the owner's yes (Commons Clause)",
+      "not": "a long list"
+    },
+    {
+      "name": "infinite canvas",
+      "kind": "layout",
+      "words": ["infinite canvas", "pan and zoom", "zoomable canvas"],
+      "tool": "floor",
+      "practice": "effects-and-trends.md, Layout and navigation: zoom to fit, a way home, keyboard panning, a list of the same items",
+      "not": "a page that only scrolls"
+    },
+    {
+      "name": "bento",
+      "kind": "layout",
+      "words": ["bento"],
+      "tool": "floor",
+      "practice": "tiles sized by importance, one leads",
+      "not": "equal tiles of filler"
+    },
+    {
+      "name": "logo marquee",
+      "kind": "layout",
+      "words": ["marquee", "logo wall", "logo carousel", "ticker"],
+      "tool": "floor",
+      "practice": "real customers only, paused on hover and under reduced motion",
+      "not": "invented logos"
+    },
+    {
+      "name": "product film",
+      "kind": "film",
+      "words": ["launch film", "product video", "explainer video", "promo video", "launch video"],
+      "tool": "HyperFrames",
+      "practice": "the built screens filmed as they are; Remotion if the project uses it",
+      "not": "a demo inside the page (stageshow)"
+    }
+  ]
+}

@@ -30,17 +30,15 @@ view transition, never a loop. An existing product keeps its effects.
 ## Pictures
 
 A picture tool makes the picture; hand-written SVG strokes read as clip-art. Any tool meets
-the routed `picture tool` row; the ledger names it (`{"tool": "hairline", "part": "picture"}`).
+the routed `picture tool` row; the ledger names it.
 
-| The picture | Reach for |
-|---|---|
-| A process, a device, a system in depth (isometric, line) | hairline (`hairline-create`), the kit's isometric scene |
-| A place or an object people pick | React Three Fiber with CC0 models (KayKit, Kenney), outlined or toon |
-| A ground, light, texture, atmosphere | Paper Shaders |
-| A real thing | Taste's `assets.mjs` (credited photos), the user's images |
-| The product itself | `stageshow` |
+**Effects by name.** `assets/effects.json` maps each effect a user may name (an exploded
+view, stacked pages, glassmorphism, a scroll story...) to its tool, its practice and when not. Named in the user's words
+(`route.mjs --ask`) or the brief's look lines, it is routed and run by that practice; an ask
+breaking a "not" is built, the reason told. Nobody named one: offer up to three from
+`route.mjs --effects <kind>` fitting the world and surface, the first as default.
 
-First the project's assets and the user's own design tools, as the user wants; else free tools.
+First the project's assets and the user's own design tools; else free tools.
 
 **The picture questions**, answered on desktop and phone screenshots in the receipt:
 
