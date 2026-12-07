@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: yannickYamo/pomeranian
-          ref: v3.0.2
+          ref: v3.0.3
           path: .pomeranian-skill
       - uses: actions/setup-node@v4
         with:

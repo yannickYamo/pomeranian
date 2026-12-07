@@ -4,12 +4,21 @@
 // the steps file and a hash of it, the exit code and the failing checks. A result that
 // says it was measured points to this file, and result-check.mjs compares the two, so a
 // "measured, 0 failing" is never only typed. A run that fails the same checks as the run
-// before it, on the same page and steps, says so: that is no progress, and the next
-// round changes the approach or stops.
+// before it, on the same page and steps, and no fewer times, says so: that is no
+// progress, and the next round changes the approach or stops.
 
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+
+// Every failing item, counted across widths and states: 30 contrast failures down to one
+// is progress even when the same check still fails.
+const offendingOf = (report) =>
+  report.widths.reduce(
+    (n, { states }) =>
+      n + Object.values(states).reduce((m, result) => m + Object.values(result.fail).reduce((k, items) => k + (items.length || 1), 0), 0),
+    0,
+  );
 
 const failingOf = (report) =>
   [...new Set(report.widths.flatMap(({ states }) => Object.values(states).flatMap((result) => Object.keys(result.fail))))].sort();
@@ -54,6 +63,7 @@ export function recordRun(report, options, exit) {
     fail: report.fail,
     warn: report.warn,
     failing: failingOf(report),
+    offending: offendingOf(report),
   };
   const previous = readPrevious(file);
   try {
@@ -68,7 +78,8 @@ export function recordRun(report, options, exit) {
     previous.steps?.sha256 === record.steps?.sha256 &&
     previous.how === record.how &&
     record.failing.length &&
-    previous.failing?.join("\n") === record.failing.join("\n");
+    previous.failing?.join("\n") === record.failing.join("\n") &&
+    !(record.offending < (previous.offending ?? record.offending));
   if (same) return `Next: the same checks failed as in the run before (no progress). Change the approach, or stop and report them.`;
   if (record.fail) return `Next: fix "${record.failing[0]}" first, then run the measure again.`;
   if (!options.steps) return "Next: walk the journey with --steps, so every state is measured, not only the first.";

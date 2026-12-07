@@ -724,6 +724,16 @@ check_result "$work/result-nojudge.json"
 sed "s|\"receipts\": {|\"receipts\": {\"judges\": [\".\"], |" "$work/result-backed.json" >"$work/result-folderjudge.json"
 check_result "$work/result-folderjudge.json"
 [ "$?" -eq 1 ] && grep -q "receipts.judges . does not exist" "$out" || { echo "result-check: a folder passed as a judge report"; status=1; }
+# Each valid result gets a status a caller can require: not yet is blocked, so requiring
+# verified exits 1; a journey the run record did not walk is named.
+check_result "$work/result-backed.json"
+grep -q "result: valid, blocked" "$out" || { echo "result-check: a not-yet result was not blocked"; status=1; }
+check_result "$work/result-backed.json" --require verified
+[ "$?" -eq 1 ] || { echo "result-check: --require verified let a blocked result pass"; status=1; }
+check_result "$work/result-backed.json" --journey "$here/fixtures/result-good.json"
+[ "$?" -eq 1 ] && grep -q "did not walk the journey" "$out" || { echo "result-check: a journey the measure did not walk was not caught"; status=1; }
+check_result "$work/result-backed.json" --require blocked
+[ "$?" -eq 2 ] || { echo "result-check: --require blocked was not a usage error"; status=1; }
 grep -q "^Next: " "$outs/states.out" || { echo "measure: no Next line"; status=1; }
 # Two runs failing the same checks on the same page say there was no progress.
 DIR=noprogress run noprogress-1 "$base/bad.html" --widths 390
@@ -740,8 +750,8 @@ echo '{"cases": []}' >"$work/no-cases.json"; echo '{}' >"$work/no-picks.json"
 if node "$here/selection-eval.mjs" "$work/no-cases.json" "$work/no-picks.json" >"$out" 2>&1; then echo "selection-eval: an empty eval passed"; status=1; fi
 # Checked where a passing run left its record, which the example names as its receipt.
 DIR=example run example "$base/good.html" --widths 1280
-echo "ship" >"$work/example/.pomeranian/judge-walk.md"
-(cd "$work/example" && check_result "$work/agent-result.json") || { echo "result-check: the example in agents/pomeranian.md is not valid"; cat "$out"; status=1; }
+echo "Verdict: ship" >"$work/example/.pomeranian/judge-walk.md"
+(cd "$work/example" && check_result "$work/agent-result.json" --require verified) || { echo "result-check: the example in agents/pomeranian.md is not verified"; cat "$out"; status=1; }
 # Called through a symlink (as /tmp is on some systems), it still checks.
 ln -s "$here" "$work/scripts-link"
 node "$work/scripts-link/result-check.mjs" "$here/fixtures/result-bad.json" >"$out" 2>&1
@@ -774,5 +784,5 @@ else
   echo "good.html failed:"; grep "^FAIL" "$out"; status=1
 fi
 
-[ "$status" -eq 0 ] && echo "selftest: bad.html, rules.html and form.html trip $count named lines, the scale, empty-page, stepped-state, walk-budget, dark, look, edge, ready, loading, picture, inventory, recording, steps-history, flags, config, media, pixels, failure-states, one-look, fake-input, agent-walk, scripted-walk, reach, summary, axe, trace, receipts, no-progress and selection checks fire, good.html raises nothing"
+[ "$status" -eq 0 ] && echo "selftest: bad.html, rules.html and form.html trip $count named lines, the scale, empty-page, stepped-state, walk-budget, dark, look, edge, ready, loading, picture, inventory, recording, steps-history, flags, config, media, pixels, failure-states, one-look, fake-input, agent-walk, scripted-walk, reach, summary, axe, trace, receipts, result status, no-progress and selection checks fire, good.html raises nothing"
 exit "$status"

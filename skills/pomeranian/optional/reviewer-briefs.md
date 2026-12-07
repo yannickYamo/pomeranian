@@ -102,7 +102,7 @@ given, taking a new one only for a state you cannot trust from them. The brief i
 another product? Is the world in the brief there in the first screen, and does its
 device carry the answer? Is the type pair chosen and set with care (display tracked,
 the figure designed), is there one ground, one ink and one accent, and does motion follow `references/delight.md` section 4? Would the drawing that
-carries the answer pass as a designer's? Then judge: is there one clear primary action per screen; does the eye
+carries the answer pass as a designer's? Then judge: is there one clear primary action per screen (or the different shape the brief says its job needs); does the eye
 land on the outcome first; at 1280 by 800, does the thing the user came for (the chart,
 the result, the form) get most of the screen, or is it cut off by headers and bars; does
 a headline or a figure wrap or orphan a word; is the spacing on one scale with groups set apart from their
