@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.1.0
+
+- **The world is the picture.** The brief's World line now names the picture, the job it does, and that it leads the first screen (roughly 35–55% of it) with the main task running through it: you pay by tapping your plate on the drawn table; you triage on the strip that holds every ticket. A world shown as a column, a thin line per row or a tag beside the headline no longer counts as drawn.
+- **Quiet is not plain.** A screen used all day drops decoration, never its world: the world lives in the main working element. Work tools take motion and pictures that serve the task, never decoration, instead of no effect at all.
+- **The world check blocks again.** J-1 says not yet when the brief's world is not the first screen's main picture or the task does not run through it. The taste nuances (J-8, J-9) still advise.
+- **A tell is fixed toward the world, never toward neutral.** Swapping a flagged face or ground for grey and a safe face is the next usual look, not a fix.
+- **Every tool runs, unattended.** With nobody to answer, Impeccable builds code-first and Taste deals and gates on a public page; "floor only" while a fitting tool is installed is a skipped tool. Taste serves public pages; app screens go to Impeccable. Pomeranian carries the world-to-picture craft itself and the tools polish it.
+- **A default stack, when the project has none.** The kit: React and Vite with its blocks, the picture as real SVG drawn from the data, Motion for interaction, and Paper Shaders, GSAP or the kit's scenes where the world calls for them. The kit's README says how to start a project from it, step by step.
+- **Ways to the goal before looks.** The brief gains three lines: two or three different ways to reach the customer's goal (they do it, assisted, recommended or delegated), the one chosen and why, and the moment meant to delight. The Job line adds explore, learn and create.
+- **Lighter `standard` runs.** One journey walk and one measure before the review; the time saved goes to the picture.
+- **The measure fails a hidden answer.** A steps file names the answer with `await answer("#zone")`; the state fails when that element is outside the first view at its width or covered by anything painted over it, even something the pointer passes through.
+- **Verified means the project as it is now.** The run record keeps a fingerprint of the project's files (dot-folders and `node_modules` left out), and `result-check` calls a result verified only when that fingerprint still holds, the measure walked a journey, and the judge's report came after the measure. `files_written` no longer decides freshness.
+
 ## 3.0.3
 
 - **The check, not the agent, says how far to trust a result.** `result-check` gives every valid result one status: verified (a clean measure and a fresh judge's ship, both after the last file was written), provisional (one of the two), unverified (neither) or blocked (not yet). `--require verified` makes anything less fail. A judge's report opens with its verdict, and a ship over a judge's not yet is refused.

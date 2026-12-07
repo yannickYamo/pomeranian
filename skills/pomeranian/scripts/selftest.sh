@@ -190,6 +190,11 @@ spawn run dark-dark "$base/dark.html" --widths 1280 --dark
 spawn run stepped-reload "$base/stepped.html" --widths 1280 --steps "$here/fixtures/reload.walk.mjs"
 spawn run flags "$base/stepped.html" --widths 1280 --decision --json --wait 0
 spawn run label "$base/label.html" --widths 1280 --steps "$here/fixtures/label.walk.mjs"
+# The answer the steps name: covered by a stamp the pointer passes through, below the phone's
+# first view, then seen.
+spawn run answer-covered "$base/answer.html" --widths 390 --steps "$here/fixtures/answer.walk.mjs"
+spawn run answer-low "$base/answer.html?low" --widths 390 --steps "$here/fixtures/answer.walk.mjs"
+spawn run answer-good "$base/answer.html?good" --widths 1280,390 --steps "$here/fixtures/answer.walk.mjs"
 # Refused before a browser starts.
 run width-abc "$base/good.html" --widths abc
 run unknown-flag "$base/good.html" --step "$here/fixtures/steps.mjs"
@@ -259,6 +264,16 @@ expect "dark.html --dark" "FAIL text contrast under WCAG AA"
 expect "dark.html --dark" "p#note"
 use label
 expect "label.html" "INFO the walk to this state: 1 press,"
+use answer-covered
+expect "answer.html" "FAIL the answer is covered by another element"
+expect "answer.html" "p#zone \"Harbour North\" under span \"COVERED\""
+refuse "answer.html" "the answer is outside the first view"
+use answer-low
+expect "answer.html?low" "FAIL the answer is outside the first view"
+refuse "answer.html?low" "the answer is covered"
+use answer-good
+expect "answer.html?good" "0 failing check(s), 0 warning(s)"
+refuse "answer.html?good" "FAIL the answer"
 # --json prints the report as JSON, --decision tightens the word budget, --wait sets the settle.
 use flags
 node -e 'const r = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); process.exit(r.fail === 0 && r.widths.length === 1 ? 0 : 1)' "$out" ||
@@ -748,10 +763,14 @@ DIR=noprogress run noprogress-4 "$base/bad.html" --steps "$work/no-such-steps.mj
 grep -q '"exit": 2' "$work/noprogress/.pomeranian/measure-last.json" || { echo "measure: a stopped run left the older record in place"; status=1; }
 echo '{"cases": []}' >"$work/no-cases.json"; echo '{}' >"$work/no-picks.json"
 if node "$here/selection-eval.mjs" "$work/no-cases.json" "$work/no-picks.json" >"$out" 2>&1; then echo "selection-eval: an empty eval passed"; status=1; fi
-# Checked where a passing run left its record, which the example names as its receipt.
-DIR=example run example "$base/good.html" --widths 1280
+# Checked where a passing walk left its record, which the example names as its receipt; then
+# a file changed in the project after the measure takes "verified" away.
+DIR=example run example "$base/answer.html?good" --widths 1280 --steps "$here/fixtures/answer.walk.mjs"
 echo "Verdict: ship" >"$work/example/.pomeranian/judge-walk.md"
 (cd "$work/example" && check_result "$work/agent-result.json" --require verified) || { echo "result-check: the example in agents/pomeranian.md is not verified"; cat "$out"; status=1; }
+echo "changed" >"$work/example/app.css"
+(cd "$work/example" && check_result "$work/agent-result.json" --require verified)
+[ "$?" -eq 1 ] && grep -q "files changed after the measure" "$out" || { echo "result-check: a file changed after the measure stayed verified"; cat "$out"; status=1; }
 # Called through a symlink (as /tmp is on some systems), it still checks.
 ln -s "$here" "$work/scripts-link"
 node "$work/scripts-link/result-check.mjs" "$here/fixtures/result-bad.json" >"$out" 2>&1
@@ -784,5 +803,5 @@ else
   echo "good.html failed:"; grep "^FAIL" "$out"; status=1
 fi
 
-[ "$status" -eq 0 ] && echo "selftest: bad.html, rules.html and form.html trip $count named lines, the scale, empty-page, stepped-state, walk-budget, dark, look, edge, ready, loading, picture, inventory, recording, steps-history, flags, config, media, pixels, failure-states, one-look, fake-input, agent-walk, scripted-walk, reach, summary, axe, trace, receipts, result status, no-progress and selection checks fire, good.html raises nothing"
+[ "$status" -eq 0 ] && echo "selftest: bad.html, rules.html and form.html trip $count named lines, the scale, empty-page, stepped-state, walk-budget, dark, answer, look, edge, ready, loading, picture, inventory, recording, steps-history, flags, config, media, pixels, failure-states, one-look, fake-input, agent-walk, scripted-walk, reach, summary, axe, trace, receipts, result status, no-progress and selection checks fire, good.html raises nothing"
 exit "$status"

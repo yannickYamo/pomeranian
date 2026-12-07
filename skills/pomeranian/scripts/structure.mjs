@@ -49,6 +49,10 @@ const theirPaths = new Set([
   "references/critique.md",
   "scripts/inspect.mjs",
   "scripts/lint.mjs",
+  "scripts/consistency.mjs",
+  "scripts/copy-lint.mjs",
+  "scripts/start.mjs",
+  "scripts/gate.mjs",
   "scripts/impeccable",
 ]);
 const theirFolders = new Set(["design-taste-frontend", "<design-taste-frontend>", "impeccable", "<impeccable>"]);

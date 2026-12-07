@@ -35,7 +35,7 @@ You see the finished front end. Behind it:
 
 1. **The customer.** Six questions, asked once, each with a suggested answer. Press Enter and the suggestion stands. Who it's for, what hurts, what they came to do, how you will know they got value.
 2. **The screens.** Each screen's jobs are ranked by who comes and how often. That sets what leads, what is folded away and what is cut.
-3. **The look.** The product's world in one sentence, then one direction from the tool that fits the surface. A second direction is yours to ask for, and a release gets two.
+3. **The look.** The product's world in one sentence, drawn as the first screen's main picture with the main task running through it, then one direction from the tool that fits the surface, run unattended when nobody is there to answer. A second direction is yours to ask for, and a release gets two.
 4. **Built from proven parts.** Blocks and controls from the kit, themed by your tokens, with one tool per job and a reason for each.
 5. **Measured in a browser.** The whole journey at desktop and phone width, every state once it has settled, and the presses and seconds to the outcome. A press that changes the screen without telling a screen reader fails. A button that looks one way here and another on the next screen is named. On a redesign, no figure, word or test hook may go missing.
 6. **Reviewed.** The design tools' own critics read the built screens and their polish is applied. Then a fresh reviewer gives the verdict: ship, or not yet with at most three blockers.
@@ -58,7 +58,7 @@ Pomeranian doesn't compete with the best design tools. It briefs them with your 
 | Motion | [Motion skills](https://github.com/emilkowalski/skills), [Motion](https://motion.dev), [GSAP](https://github.com/greensock/gsap-skills), transitions.dev | Only where motion answers the person |
 | A figure that changes | NumberFlow, or the kit's number ticker | A value updates in place |
 | A playful moment | sakuga-vfx for a control that bursts like hand-drawn animation; pixelfx for a pixel-art world | The one win a playful product celebrates, never a work screen |
-| A signature | Paper Shaders, React Three Fiber, GSAP scroll scenes, scroll-craft, WebGL fluid | Louder on a public page, quiet on a work screen |
+| A signature | Paper Shaders, React Three Fiber, GSAP scroll scenes, scroll-craft, WebGL fluid | A public page; on a work screen, only motion that serves the task |
 | An illustration | The kit's scenes, 3dicons, `dimensional-drawing`, rough.js for a diagram drawn by hand | A picture explains what words can't |
 | A product film | HyperFrames, rendered on your machine; huashu-motion for a film with music you steer frame by frame | You ask for a film |
 | Charts | Recharts with the dataviz rules | Any chart |
@@ -145,7 +145,7 @@ Pomeranian is one small agent with one job, so a writing tool or another agent c
  "cost": {"elapsed_ms": 0, "tokens": null, "agents_started": 0, "refs_loaded": []}}
 ```
 
-It follows `skills/pomeranian/assets/result.schema.json`. `scripts/result-check.mjs` checks one against its receipts: the measure writes a run record, so "measured, nothing failing" is never only typed. The check, not the agent, then says how far to trust it: verified only when a clean measure and a fresh judge both came after the last file was written. Hand in your own journey file and the check proves that is the one that was walked. An optional stop hook (`optional/ci.md`) can hold the agent to it. Answered decisions go into `.pomeranian/rulings.md`, and every later run honors them. It stops after two build and review rounds (three at `thorough`), at the time limit you give it, or when a round fixes nothing, and says why. It installs nothing from the network without your yes, and each helper agent gets only the tools its job needs. Ask for `quick` on a prototype, `layout` for a tidier pass, `standard` for a new screen (the default) or `thorough` before a release.
+It follows `skills/pomeranian/assets/result.schema.json`. `scripts/result-check.mjs` checks one against its receipts: the measure writes a run record, so "measured, nothing failing" is never only typed. The check, not the agent, then says how far to trust it: verified only when a clean measure walked a journey on the project exactly as it is now (a fingerprint of its files, taken by the measure, still holds) and a fresh judge's ship came after that measure. Hand in your own journey file and the check proves that is the one that was walked. An optional stop hook (`optional/ci.md`) can hold the agent to it. Answered decisions go into `.pomeranian/rulings.md`, and every later run honors them. It stops after two build and review rounds (three at `thorough`), at the time limit you give it, or when a round fixes nothing, and says why. It installs nothing from the network without your yes, and each helper agent gets only the tools its job needs. Ask for `quick` on a prototype, `layout` for a tidier pass, `standard` for a new screen (the default) or `thorough` before a release.
 
 ## What's shown so far
 

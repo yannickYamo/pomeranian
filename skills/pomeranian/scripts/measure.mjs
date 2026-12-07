@@ -13,14 +13,16 @@
 // INFO  a count worth reading.
 //
 // --steps  a module whose default export is `async ({ page, check, assert, firstErrorFocused,
-//          width, phone }) => {}`. Drive the page with Playwright and call
+//          answer, width, phone }) => {}`. Drive the page with Playwright and call
 //          `await check("name")` at each state to measure it there. Without it only the page
 //          as loaded is measured. A state that is meant to show loading is declared:
 //          `check("connecting", { loading: true })`. `assert(name, ok, detail)` fails the
 //          state measured last when `ok` is false; `await firstErrorFocused(scope?)` asserts,
 //          after a submit with an error, that focus is on the first invalid field of the
 //          form (`scope` is a selector; by default the form holding the focused or last
-//          pressed element). Shared walks live in scripts/fragments/. Steps are cumulative:
+//          pressed element). `await answer(selector)` fails the state measured last when
+//          the answer the customer came for is outside the first view or covered by
+//          another element, even one the pointer passes through. Shared walks live in scripts/fragments/. Steps are cumulative:
 //          the names of the checks and assertions each width walked are kept, per steps
 //          file, in .pomeranian/steps-history.json under the folder measure.mjs is run
 //          from, and one walked before and missing now is warned. To retire one on purpose,

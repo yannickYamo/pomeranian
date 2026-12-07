@@ -35,14 +35,18 @@ the final say. Pomeranian brings the questions, suggested answers and the practi
 2. **The customer.** `references/customer.md`: six questions, each with your suggested
    answer, asked once; no answer keeps the suggestion. Where the product
    takes money or asks for consent: section 11.
-3. **The screens.** `references/screens.md`: the job decides the first screen; per
+3. **The screens.** First two or three ways to the customer's goal (they do it, the
+   product assists, recommends or does it for them), one taken with why, and the moment
+   meant to delight. Then `references/screens.md`: the job decides the first screen; per
    screen, jobs ranked, what leads, what is folded and what is cut.
-4. **The look.** `references/look.md`: the bar, the world in one sentence, the register.
+4. **The look.** `references/look.md`: the bar, the world in one sentence and the
+   picture that draws it large, with the main task running through it.
    From a link, screenshot or named style: `references/from-a-reference.md`. A named
    effect or trend: `references/effects-and-trends.md`. An illustration, scene or picture:
    `references/visuals.md`.
-5. **The tools.** `references/tools.md`: the floor first, then one tool per job only where
-   the floor falls short, each with its reason in the brief.
+5. **The tools.** `references/tools.md`: the floor and the default stack first, then one
+   tool per job, each with its reason in the brief. With nobody to answer, each tool runs
+   its unattended path; it is never skipped.
 6. **Delight.** `references/delight.md`: micro-interactions only where they are earned,
    and the motion values.
 7. **The surface's own rules:** a public page `references/web-pages.md`; anything around a
@@ -73,9 +77,10 @@ the job wins and the brief says why.
 5. Every problem shown carries what is wrong, by how much, and the press that fixes it.
 6. Never a blank start or a tour: their data, or a ready example.
 7. Acknowledge a press at once, answer or show progress soon after, keep the layout still.
-8. One world per product, and its signature carries the answer; never the category's own
-   look, never a template.
-9. The register sets the volume: quiet on a screen used all day, louder on a public page.
+8. One world per product, drawn as the first screen's main picture, with the task running
+   through it; never the category's own look, never a template.
+9. Quiet is not plain: a screen used all day drops decoration, never its world, which
+   lives in the main working element; a public page is louder.
 10. Delight removes friction first; motion answers the person and stops under reduced
     motion.
 
@@ -94,8 +99,9 @@ steps unless asked.
 ## Proof tools
 
 - `scripts/measure.mjs` measures every state of a built page in a browser and fails on
-  what it can prove; `optional/verify.md` is its manual. Run it on every build. Where
-  node or a browser is missing, say in the hand-over that the build was not measured.
+  what it can prove; `optional/verify.md` is its manual. Run it on every build; at
+  `standard`, one journey walk and one measure before the review, and the time saved goes
+  to the picture. Where node or a browser is missing, say so in the hand-over.
 - `kit/` in the repository holds components proven in every state, light and dark.
 - `optional/` holds a heavier process for teams that want one: a staged run with an
   optional fleet of agents (`optional/run.md`) and briefs for fresh reviewers

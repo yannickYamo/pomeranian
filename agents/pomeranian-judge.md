@@ -23,13 +23,14 @@ receipts are your own runs.
 - **Customer walk and ship verdict.** Start where the customer starts, cold. Walk every
   journey to its outcome at the widths it is used at (`scripts/measure.mjs` with your own
   steps file, keeping the builder's assertions).
-  Answer J-2 to J-7, J-10 and every law in `screens.md` section 17 by name, one line each.
+  Answer J-1 to J-7, J-10 and every law in `screens.md` section 17 by name, one line each.
 - **The art.** First run every installed tool critic: `impeccable detect` and
-  Taste's `inspect.mjs` (`--app` for a screen people work in), with their output kept
+  on a public page Taste's `consistency.mjs --quick`, with their output kept
   outside the project. Do not run Impeccable's full critique: it starts its own agents
   and ends on a question. Put the pictures beside the pack's bar products at both
-  widths and answer J-1 and J-6 to J-9 (J-8 and J-9, and the world in J-1, advise:
-  they never block), with the five questions of `look.md`
+  widths and answer J-1 and J-6 to J-9 (J-1 blocks, the world included: not yet when the
+  brief's world is not the first screen's main picture or the task does not run through
+  it; J-8 and J-9 advise and never block), with the questions of `look.md`
   section 10 and the tells in clusters (`look.md` section 9) as critique.
 
 **Return:** the first line is `Verdict: ship` or `Verdict: not yet`, then

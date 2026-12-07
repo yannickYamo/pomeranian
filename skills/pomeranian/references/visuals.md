@@ -35,7 +35,7 @@ screenshot or a figure, not an illustration.
 | A figure is the answer | The chart or the number itself, set large | `dataviz`, NumberFlow | Either |
 
 One family per page section, and one signature per page (`tools.md`, "Signature"). On a
-screen used all day, a visual appears only when the brief asks for one.
+screen used all day, the visual is the working element drawn in the world, never one beside it.
 
 ## 3. Make it look crafted
 

@@ -25,13 +25,19 @@ The skill is in your agent's skills folder (for example `~/.claude/skills/pomera
 **Build:**
 1. **The order of `defaults.md` section 7.** Build the whole journey plain first, then
    section by section in the direction's system. Use real content from the first minute.
+   The world's picture is in the journey from the start: drawn large as the first screen's
+   main picture (roughly 35–55% of it), the main task running through it, never a strip
+   added at the end. Most of the build's time goes here.
 2. **Each part with the floor or the one tool the brief's Tools line names.** Load the direction's own
-   tool for its system (Taste's app or page run with its sheet, or Impeccable's build
-   from its direction contract, code-first: `"buildPath": "code"`, with no image comps
-   waiting on a person, and its finish review and documenter left to the conductor's
-   judges).
+   tool for its system on its unattended path, never skipped: on a public page Taste's
+   `start.mjs deal` sheet, checked by its `gate.mjs`; else Impeccable's build from its
+   direction contract, code-first: `"buildPath": "code"`, with no image comps waiting on
+   a person, and its finish review and documenter left to the conductor's judges).
+   With no stack in the project, start from the kit (`kit/README.md`, "Start a project"):
+   React and Vite, the picture in real SVG drawn from the data, Motion for interaction,
+   and Paper Shaders, GSAP or the kit's scenes where the world calls for them.
    Controls come from the floor, never hand-made: the project's own components; else
-   shadcn on Base UI (`npx shadcn@4.23.0 init`), themed through the bridge in
+   shadcn on Base UI (the kit's, or `npx shadcn@4.23.0 init` in a React project of its own), themed through the bridge in
    `assets/tokens.css` so they carry the world; plain HTML uses native elements on the
    same tokens. Only parts proven in the repository's `kit/` are the floor. Motion comes
    last, from the delight plan, with the motion skills. A missing tool is never
@@ -39,16 +45,20 @@ The skill is in your agent's skills folder (for example `~/.claude/skills/pomera
 3. **The pack's placement wins.** What leads each screen, what is folded and cut, every
    state and every figure stay as the pack says, whatever a tool's blueprint suggests.
    Write `.pomeranian/screens.md` as you build (`optional/run.md` section 7).
-4. **Run the direction tool's own checks once** (Taste's inspector and lint, or
-   `impeccable detect`). Then measure with `scripts/measure.mjs` at the widths in the pack,
-   with a steps file through every state and `--shots`, until it exits 0. The steps file
+4. **Run the direction tool's own checks once** (on a public page Taste's `gate.mjs` and
+   `consistency.mjs`, else `impeccable detect`); fix a tell toward the world, never toward
+   neutral. Then measure with `scripts/measure.mjs` at the widths in the pack,
+   with a steps file through every state and `--shots`, naming the answer on the first
+   screen with `answer(selector)`, until it exits 0. At `standard`, one walk and one
+   measure before the review. The steps file
    imports the standing fragments (`scripts/fragments/input-fuzz.mjs`,
    `scripts/fragments/worst-case.mjs`, and `scripts/fragments/first-view.mjs` on every
    screen) and only grows: a fix round adds assertions,
    never drops or loosens one.
 5. **Signature, when the Tools line names one:** the delight plan's moving moments with
    the motion skills, then the one signature effect the Tools line names (a public page or
-   a new product's identity; on a quiet screen only when the brief asks), shaped by
+   a new product's identity; on a screen used all day, only motion that serves the task,
+   never decoration), shaped by
    the five questions of `effects-and-trends.md`
    (React Bits in React; elsewhere the same effect in plain code with GSAP, Motion,
    anime.js or a small WebGL library), with a still for reduced motion and slow phones.

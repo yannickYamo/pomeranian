@@ -12,8 +12,8 @@ thin rules that a chosen direction may use on purpose); the chosen world wins.
    - `impeccable detect --json` on the running page at each width (`--viewport`), then
      `--scope layout` and `--scope type`; on the source as well, though a built app
      often shows nothing there.
-   - Taste `scripts/lint.mjs` and `scripts/inspect.mjs <url>` (`--app` for a screen
-     people work in).
+   - On a public page, Taste `scripts/copy-lint.mjs <file>` and
+     `scripts/consistency.mjs <page> --quick --widths 1440,390`.
    - With a steps file, `measure.mjs <url> --steps <file>` from the pomeranian skill.
    - For a redesign, `measure.mjs --inventory before.json` before the first change and
      `--compare before.json` after, so no figure, word or test hook is lost.
@@ -23,10 +23,10 @@ thin rules that a chosen direction may use on purpose); the chosen world wins.
    title, section heading and first column at each width.
 3. **type.** Impeccable `typeset`, its assessment apart from the scan (families, sizes,
    hierarchy, measure, figures).
-4. **critique.** Taste `references/critique.md` section 1, looks 4 (edges), 5 (space and
-   frame), 6 (type) and 13 (collisions); for a screen people work in, Taste's
-   `app-screens.md` section 4 (one left edge and one right edge, ragged rows, empty bands
-   inside a card).
+4. **critique.** On a public page, Taste `references/critique.md` section 1, looks 4
+   (edges), 5 (space and frame), 6 (type) and 13 (collisions); on a screen people work
+   in, the same by eye on the pictures: one left edge and one right edge, ragged rows,
+   empty bands inside a card.
 5. **polish.** Impeccable `polish` on what steps 2 to 4 found.
 6. **finish.** `make-interfaces-feel-better`, through its whole checklist.
 7. **motion.** `review-animations`, then `transitions-polish` to the project's timing

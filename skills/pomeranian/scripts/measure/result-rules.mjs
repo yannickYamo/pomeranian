@@ -6,6 +6,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { fingerprint } from "./record.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const schema = JSON.parse(fs.readFileSync(path.join(here, "../../assets/result.schema.json"), "utf8"));
@@ -99,28 +100,32 @@ export function unbacked(result, resultFile, journey) {
 
 /**
  * How far the receipts carry the result, for a caller that decides what to accept:
- * blocked (it says not yet), verified (measured clean and judged ship by a fresh judge,
- * both after the last file was written), provisional (one of the two), unverified (neither).
+ * blocked (it says not yet), verified (a clean measure that walked a journey, on the project
+ * as it is now, and a fresh judge's ship written after that measure), provisional (one of
+ * the two), unverified (neither). The project is as it was measured when its fingerprint
+ * (record.mjs) is the same now.
  */
 export function standing(result, resultFile) {
   if (result.verdict !== "ship") return { status: "blocked", why: result.blockers ?? [] };
   const locate = locator(resultFile);
-  const written = (result.files_written ?? []).map(locate).filter(Boolean);
-  const lastWrite = Math.max(0, ...written.map((at) => fs.statSync(at).mtimeMs));
   const why = [];
-  const at = locate(result.receipts?.measure);
-  const record = readJson(at);
+  const record = readJson(locate(result.receipts?.measure));
   let measured = false;
   if (!record) why.push(result.measure_exit === null ? "not measured" : "no run record backs the measure");
   else if (record.exit !== 0 || !record.states) why.push("the run record is not a clean measure");
-  else if ((Date.parse(record.at) || fs.statSync(at).mtimeMs) < lastWrite) why.push("files changed after the measure");
+  else if (!record.steps) why.push("the measure walked no journey (--steps)");
+  else if (!record.project?.fingerprint) why.push("the run record has no project fingerprint");
+  else if (fingerprint(record.project.folder) !== record.project.fingerprint) why.push("files changed after the measure");
   else measured = true;
   let judged = false;
+  // A file's time is kept coarser than the clock, so a report written just after the
+  // measure can read a few milliseconds before it: a second's slack.
+  const measuredAt = Date.parse(record?.at) - 1000;
   const reports = (result.receipts?.judges ?? []).map(locate).filter(Boolean);
   if (result.self_reviewed) why.push("self-reviewed: no fresh judge");
   else if (!reports.length) why.push("no judge report");
   else if (!reports.every((report) => verdictOf(report) === "ship")) why.push("a judge report does not open with Verdict: ship");
-  else if (reports.some((report) => fs.statSync(report).mtimeMs < lastWrite)) why.push("files changed after the judge");
+  else if (reports.some((report) => fs.statSync(report).mtimeMs < measuredAt)) why.push("a judge report is older than the measure");
   else judged = true;
   return { status: measured && judged ? "verified" : measured || judged ? "provisional" : "unverified", why };
 }

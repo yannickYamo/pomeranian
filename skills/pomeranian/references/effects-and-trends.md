@@ -1,7 +1,7 @@
 # Effects and trends: what the words mean
 
 Written in late 2026; trends date quickly. Use this to recognise an effect when the owner or a reference names
-it. The definitions are standard. A public page or a new product's identity ships one signature effect; a quiet screen adds one only when the brief asks (`tools.md`, "Signature");
+it. The definitions are standard. A public page or a new product's identity ships one signature effect; a screen used all day takes only motion that serves the task (`tools.md`, "Signature");
 which effect it is, is decided by the five questions at the end, for this subject, and
 by the owner where it matters. For the name of a motion effect, use `animation-vocabulary`.
 
@@ -237,7 +237,6 @@ Where the person is the product, the page may be an experience. The bar is in
 2. Is it the page's one signature move, or the fourth?
 3. Does it survive a phone, reduced motion and a slow processor?
 4. Would the page be clearer without it? Then it is the wrong effect: take the next
-   one that carries the world, at a lower volume, or none on a quiet screen. Asked for on
-   a quiet register, it is static or one moment that speeds the work, never a loop
+   one that carries the world, at a lower volume, or none on a screen used all day
    (`tools.md`, "Signature").
 5. Was it your first idea? Name your first three, discard them, and look at the fourth.

@@ -10,7 +10,9 @@
 // run in, else beside the result.
 //
 // A valid result then gets one status, for the caller to decide what it accepts:
-//   verified     measured clean and judged ship by a fresh judge, both after the last file written
+//   verified     measured clean along a journey (--steps) on the project as it is now (the run
+//                record's fingerprint of its files still holds), and judged ship by a fresh
+//                judge whose report was written after that measure
 //   provisional  one of the two
 //   unverified   neither
 //   blocked      the result says not yet

@@ -12,10 +12,13 @@ from the project's evidence; no answer keeps the suggestion.
 - **Claim:** <what a customer would say to a friend after using it: the outcome they leave with, and how it felt>
 - **Not for:** <the non-goals>
 - **Tenets:** <at most three choices this product makes whose opposite is also reasonable ("a figure is never behind a press"); the judges check the build against them>
-- **Job:** <see now | act | decide | analyse | work in | choose to start>: <what they came to do>; budget <presses and seconds from a cold start to the outcome>
+- **Job:** <see now | act | decide | analyse | work in | choose to start | explore | learn | create>: <what they came to do>; budget <presses and seconds from a cold start to the outcome>
+- **Ways to the goal:** <two or three meaningfully different ways to reach it, including what the product or its model does for them: they do it themselves, assisted, recommended, or delegated>
+- **Chosen way:** <the one taken, and why it beats the others for this customer>
+- **Delight moment:** <the one moment expected to delight, and what makes it>
 - **Screens:** <per screen: its jobs ranked by who and how often; what leads; what is folded away and why; what is cut and why (`references/screens.md`)>
-- **Register:** <worked in all day (quiet) | visited (the world may own the screen) | public page (the world is the argument)>
-- **World:** <This product is [a world], and its answer is drawn as [the device] (`references/look.md`)>
+- **Register:** <worked in all day (no decoration; the world lives in the main working element) | visited (the world may own the screen) | public page (the world is the argument)>
+- **World:** <This product is [a world], and its answer is drawn as [the picture], where people [do the main task]. The picture's job, and that it leads the first screen at roughly 35–55% of it with the main task running through it (`references/look.md` section 2)>
 - **Direction:** <the one taken, with type pair, palette, hero and motion signature; the others not taken, one line each>
 - **The bar:** <two or three products in this category, to put the pictures beside>
 - **Visuals:** <per visual: its one sentence, the family (`references/visuals.md`), and the real steps, names, figures and screen it carries; else "none">

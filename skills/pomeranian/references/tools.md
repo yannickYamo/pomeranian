@@ -3,11 +3,13 @@
 ## The selection rule
 
 1. Start from the job and the surface (the brief's Job, Screens, Register).
-2. The floor is the project's own components; else the kit: shadcn on Base UI
-   (`npx shadcn@4.23.0 init`) plus the proven blocks and micro-interactions listed in
-   `kit/README.md` when it is present, all themed through `assets/tokens.css`. For an app
-   screen, start from a proven block whose job matches before composing from controls.
-   Plain HTML takes native elements on the same tokens.
+2. The floor is the project's own components; else the kit: shadcn on Base UI plus the
+   proven blocks and micro-interactions in `kit/README.md`, themed through
+   `assets/tokens.css`. For an app screen, start from a proven block whose job matches.
+   **The default stack**, when the project has none, is the kit itself (its README says
+   how to start from it): React and Vite, the world's picture as real SVG drawn from the
+   data, Motion for interaction, and Paper Shaders, GSAP or the kit's scenes where the
+   world calls for them, within the rules on reduced motion, speed and access.
 3. Add a tool only for a job the floor and the model alone don't do well, and write the
    reason in the brief's Tools line ("figures: NumberFlow, the total changes in place").
 4. One tool per job, never two.
@@ -20,16 +22,13 @@ and others give parts, never a second look; a clashing part is redone in the wor
 winning tool's critic binds; the other's advises. The brief's placement beats any tool's
 layout.
 
-**Signature.** A public page, or a new product finding its identity, ships one effect at
-the register's volume as a pick of its own (the `signature` part). A screen used all day,
-an internal or operations tool, and a change inside an existing product add no effect
-unless the brief asks: there the signature is the designed key figure itself, built from
-type and the tokens. `effects-and-trends.md`'s five questions choose the effect, and the
-effect names the tool. Asked for on a quiet register, it is static (a dithered picture by
-Paper Shaders) or one moment that speeds the work (a figure that rolls in place by
-NumberFlow, a view transition by transitions-dev), and it never loops. Public page: a
-shader ground (Paper Shaders), 3D (React Three Fiber) or a scroll scene (GSAP, or
-`epic-design` with no WebGL).
+**Signature.** A public page, or a new product finding its identity, ships one effect as
+a pick of its own (the `signature` part). On a screen used all day, motion and pictures
+serve the task, never decoration: the drawn working element, a figure that rolls in place
+(NumberFlow), a view transition (transitions-dev), never a loop. A change inside an
+existing product keeps its effects. `effects-and-trends.md`'s five questions choose the
+effect, and the effect names the tool. Public page: a shader ground (Paper Shaders), 3D
+(React Three Fiber) or a scroll scene (GSAP, or `epic-design` with no WebGL).
 
 Each pick is a Tools line entry, keyed by the part names in
 `code` below (the keys of `assets/routing-cases.json`).
@@ -40,7 +39,7 @@ Each pick is a Tools line entry, keyed by the part names in
 |---|---|---|---|---|---|
 | **Direction** (`directions`: one pick, a second direction is the user's call, or a `thorough` run's; `system` is the winner's, except from a reference site, where designlang's extraction is the `system` pick) | | | | | |
 | Impeccable | Directions from the audience's world; live variants in place | An existing product or site; a screen people work in; a personal site (experience mode) | A change inside an existing look | Skill, a fetched binary, model calls | `PRODUCT.md`, surface brief |
-| Taste (`design-taste-frontend`) | Researched directions with section blueprints | A new public page, art- or image-led; a new app screen (`--app`) | Editing an existing site; internal tools | Skill; node | World sentence, job, the brief's order |
+| Taste (`design-taste-frontend`) | Researched directions with section blueprints | A new public page, art- or image-led (company websites only, since its 2.5) | Editing an existing site; app screens and internal tools (Impeccable) | Skill; node | World sentence, job, the brief's order |
 | designlang **(yes, unless installed)** | A site's tokens and `DESIGN.md`, extracted | The owner gave a reference site (`from-a-reference.md`) | No reference | `npm i -g -E designlang@13.4.1`, MIT; network, browser | The address |
 | awesome-design-md **(yes)** | Written design systems of well-known products, one `DESIGN.md` each | The owner named a product as the reference (`from-a-reference.md`) | No named product | Read one file from `VoltAgent/awesome-design-md` at commit `dd50aa8`, MIT; first, for orientation. designlang then captures the live page, and that capture is the `system` pick | The product named |
 | better-design systems | About a hundred finished systems as shadcn themes | A third direction, no brand | A brand exists; a company's look | `npx shadcn@4.23.0 add <registry url>`, network | The world to push toward |
@@ -86,7 +85,7 @@ Each pick is a Tools line entry, keyed by the part names in
 | Remotion **(yes)** | A product film in React | The project already uses Remotion | Any other film (HyperFrames) | `npm i -E remotion@4.0.548`, with its own skills, on this machine. Free for one person or a company of up to three; a larger company needs its paid licence | Stageshow screens |
 | **Polish and critique** (`polish`, `critique`; `pomeranian-review` runs them; a pick only when polish is the job) | | | | | |
 | Impeccable (`detect`, `polish`, `critique`) | Detector and critic; polish keeps the look | Its direction won (binds), else advises | | Model calls; `critique` only from the session | Running page, bar |
-| Taste (`inspect.mjs`, `lint.mjs`) | Inspector and critic | Its direction won (binds), else advises | | node | Running page, register |
+| Taste (`consistency.mjs`, `copy-lint.mjs`) | Checker and copy critic on a public page | Its direction won (binds), else advises | | node | Running page, register |
 | `make-interfaces-feel-better`, then `emil-design-eng` | The last 10%: alignment, radii, wrapping, hit areas | Every finish | | Skill | Built screens |
 | **Accessibility** (`accessibility`) | | | | | |
 | `accessibility`, `frontend-a11y`, chrome-devtools a11y tree | Reading order, announcements, focus flow | A complex widget | `measure.mjs` covers it | Skill, browser | The states |
@@ -103,13 +102,15 @@ score ignored), Limora, paid template libraries. An MCP loads only for its job.
 ## Briefing each tool
 
 Translate the brief into each tool's format; never paste it whole. The world sentence and
-the bar travel with every tool's brief. Answer its questions from the brief, or take its path for
-no one answering.
+the bar travel with every tool's brief. Answer its questions from the brief. **With nobody
+to answer, each tool runs its unattended path, never skipped:** Impeccable code-first
+(`"buildPath": "code"`), Taste's `start.mjs deal` and then `gate.mjs` on a public page.
+"Floor only" while a fitting tool is installed is a skipped tool.
 
 - **Impeccable.** Its `PRODUCT.md`, surface brief and direction modes, filled from the
   brief as its own docs say: product truth only, inferred lines marked.
-- **Taste.** Its draw, keep and redraw options, filled from the brief as its own docs say:
-  three dealt, one taken, the brand's palette and type kept when it fixes them.
+- **Taste.** Its deal, filled from the brief as its own docs say: one taken, the brand's
+  palette and type kept when it fixes them.
 - **Motion tools.** One line per delight-plan moment: what happens, why it moves, how long
   the user waits, the register. A signature moment may take its own curve; the rest move
   at `delight.md` section 5.

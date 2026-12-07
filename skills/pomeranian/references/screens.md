@@ -30,13 +30,13 @@ example. Steps lead only when a guess would mean nothing (a file they must bring
 choice with no sensible default); then the first screen asks that one thing as visible
 choices, with a start recommended. Budget the time to the first real answer.
 
-Each kind of page has its floor before any polish. Pricing: the price large, one plan
+Each kind of page has its floor. Pricing: the price large, one plan
 recommended, a button on each. Dashboard: this period's figures with their change, what
 needs action, where each figure comes from. Checkout: the total always visible, a button
 that says the amount. Settings: every change visibly saved or not, the risky action
 apart. A tool: the answer, what it assumed, how to change each assumption.
 
-A tool's register is quiet and dense, a landing page's loud: a rule right for one is
+A tool's register is dense, its world in the working element; a landing page's is loud: a rule right for one is
 wrong for the other. The job outranks every default in this guide: where one would hurt
 it, break it and say why in the brief.
 
@@ -98,8 +98,7 @@ deep. Past about 50 items, search leads and browsing follows.
   it" opening the full item in place. Then three key figures at most.
 - Items in the order they are acted on: not passing, actions, notes, then what passes,
   counted and folded. Nothing is softened to move it down.
-- **Every finding carries the number, the limit and the fix.** This holds for any
-  report a product gives.
+- **Every finding carries the number, the limit and the fix.**
 - What a headline counts is listed under it. A count with no rows is a bug.
 - Undecided is not failing: say the data cannot decide, and name the figure that would.
 - End on what to do next outside the product, in order, each step with its end figure.
@@ -152,7 +151,7 @@ Built with the component, not after. A design with only its happy state is not d
 - The words for each moment follow `customer.md` section 7. No internal names or codes.
 
 ## 10. Timing
-One set of figures, for every file:
+One set of figures:
 
 | Moment | Figure |
 |---|---|
@@ -171,7 +170,7 @@ Fonts are self-hosted and sized so the swap does not move the text; images are s
 the markup, in a modern format, lazy below the fold. Motion durations: `delight.md`.
 
 ## 11. Figures
-- **The designed figure.** The number the screen exists for is its largest element, in
+- **The designed figure.** The number the screen exists for is its largest text, in
   a face and size chosen for it. Nothing decorative outranks a figure.
 - **Never drop a figure or a unit.** Cut repetition by moving or merging, never by
   losing a status word, a unit or the label saying which value it is.
@@ -190,7 +189,8 @@ the markup, in a modern format, lazy below the fold. Motion durations: `delight.
   translation, and the layout mirrors for a right-to-left language.
 
 ## 12. The picture and charts
-- One picture of the thing stays through every step and carries the result on itself,
+- One picture of the thing, the world's (`look.md` section 2), leads the first screen,
+  stays through every step and carries the result on itself,
   drawn as its people already read it: a calendar, a map, a receipt.
 - One accent, for the next action and the quantity that costs. Never for selection.
 - Hairlines and one tone step for structure. No nested frames.

@@ -20,6 +20,16 @@ run record is its walk.
 best default, and carry on. Never use tools outside the front end: no deploys, no
 commits, no messages, nothing outside the project folder.
 
+**Full power, unattended.** The best installed tool for each part runs on its unattended
+path, never skipped for want of a person: Impeccable code-first (`"buildPath": "code"`),
+and on a public page Taste's `start.mjs deal`, then `gate.mjs`. "Floor only" while a
+fitting tool is installed is a skipped tool. The world-to-picture craft is yours: one idea
+from the subject, drawn large as the first screen's main picture with the task running
+through it, in committed colour and type; the tools polish it. With no stack in the
+project, start from the kit (`kit/README.md`): React and Vite, the picture in real SVG,
+Motion for interaction, and Paper Shaders, GSAP or the kit's scenes where the world calls
+for them, within the rules on reduced motion, speed and access.
+
 **Read only what the work needs:** `SKILL.md`, then the references its path names for
 this surface (`references/screens.md` for an app or a dashboard, `references/web-pages.md`
 for a public page, `references/ai-ux.md` around a model, `references/forms-and-tables.md`
@@ -35,7 +45,8 @@ self-reviewed. The look is never the step saved.
 **Effort**, if the caller names it: `quick` (a prototype: you give the verdict from your
 own screenshots), `layout` (a pass on an existing screen: nothing new, nothing the
 product says removed, a small set of settled pictures, one reviewer), `standard` (the
-default), `thorough` (a release: every review lens, and a second look at every
+default: one journey walk and one measure before the review, the time saved going to the
+picture), `thorough` (a release: every review lens, and a second look at every
 fix). `optional/run.md` section 1 maps each to its steps. When a
 request would cost far more than its effort level needs, do the smaller set that answers
 it and say what was left out.
@@ -81,9 +92,9 @@ failed twice): change the approach once, or hand over with `stopped_by: "no prog
    the claims (the measure's run record, each judge's report) and `cost` what the run took
    (tokens `null` when the harness does not say). Write the same block to
    `.pomeranian/result.json`; `node scripts/result-check.mjs <file>` checks it against its
-   receipts and gives it a status: verified (measured clean and judged ship by a fresh
-   judge, both after the last file written), provisional (one of the two), unverified or
-   blocked. The caller adds `--journey <file>` to require its walk and `--require verified`
+   receipts and gives it a status: verified (measured clean along a journey on the project
+   as it is now, by the run record's fingerprint of its files, and judged ship by a fresh
+   judge after that measure), provisional (one of the two), unverified or blocked. The caller adds `--journey <file>` to require its walk and `--require verified`
    to accept nothing less.
 
 An answered open decision is written to `.pomeranian/rulings.md` in the project; read it

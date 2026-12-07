@@ -27,7 +27,7 @@ catch what the detectors do not.
   page, each overlay, and empty, loading, error and long content.
 - **Before pictures first:** one per state at each width (`measure.mjs --shots before/`,
   or the build's last shots copied aside).
-- **The tools:** Impeccable, Taste (`design-taste-frontend`) and
+- **The tools:** Impeccable, Taste (`design-taste-frontend`, public pages) and
   `make-interfaces-feel-better`. A missing tool is not improvised: its step is reported
   as skipped, with why.
 - **The direction is known:** the tool whose direction was taken has the binding critic;
@@ -35,8 +35,9 @@ catch what the detectors do not.
 
 ## The steps
 
-1. **scan.** The detectors (Impeccable `detect`, Taste's lint and inspector, `measure.mjs`
-   with the steps file); fix every failure. A clean scan is a floor, not a finish.
+1. **scan.** The detectors (Impeccable `detect`, Taste's checker on a public page,
+   `measure.mjs` with the steps file); fix every failure, a tell toward the world, never
+   toward neutral. A clean scan is a floor, not a finish.
 2. **layout.** Does every block share the same left and right edge as the block above
    and below it? A difference at any width is a finding.
 3. **type.** Count the sizes in use: body text at two sizes, or more than about six sizes

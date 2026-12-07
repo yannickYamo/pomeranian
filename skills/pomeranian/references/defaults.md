@@ -23,9 +23,8 @@ makes a figure clearer ("peak" alone at the edge of a chart becomes "peak
 ## 2. Stack, when the project has none
 - The project's existing stack always wins. Never migrate a stack as part of a design
   task.
-- A new app or tool: TypeScript, React, Vite, Tailwind, shadcn/ui components on
-  whichever primitives its setup gives the project.
-- A public page with no state: plain HTML and CSS, one stylesheet, no framework.
+- A new app, tool or public page: the kit, the default stack in `tools.md` (TypeScript,
+  React, Vite, Tailwind, shadcn/ui on Base UI).
 - No network, no installs, or a deliverable that is a file (a prototype, a page to
   hand over): plain HTML, CSS and a little JavaScript, on `assets/tokens.css`, with the
   same states. Take it whenever installing would be the first problem to solve; the
@@ -34,8 +33,8 @@ makes a figure clearer ("peak" alone at the edge of a chart becomes "peak
   project, the public page rendered to static HTML at build time so it is indexed. A
   server-rendered framework only when pages depend on data at request time.
 - Two surfaces in one task get one brand and one tokens file, a brief each, and their
-  own rules: the page may carry a display face and a signature move, the flow stays
-  quiet, and both use the same colour, type family, radius and components.
+  own rules: the page may carry a display face and a signature move, the flow drops
+  decoration, and both use the same colour, type family, radius and components.
 - Components come from a library before they are hand-built: a dialog, a menu, a
   combobox, a drawer, a toast carry focus and keyboard behaviour that takes weeks to get
   right (`pick-ui-library`). Toasts: Sonner. Drawers and sheets: Base UI Drawer

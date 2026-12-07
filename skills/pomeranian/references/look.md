@@ -33,7 +33,15 @@ what this product adds above it.
 
 Before any screen, write it in the brief:
 
-> **This product is [a world]**, and its answer is drawn as **[the device]**.
+> **This product is [a world]**, and its answer is drawn as **[the picture]**, where
+> people [do the main task].
+
+**The world is the picture.** It leads the first screen, roughly 35 to 55% of it at both
+widths, and the main task runs through it: people pay by tapping their plate on a drawn
+table; they triage on a film strip holding every ticket, coloured by lateness. A world
+shown as a column, a thin line per row or a tag beside the headline was written, not
+drawn. This craft is Pomeranian's own: one idea from the subject, drawn large, in
+committed colour and type; the tools then polish it.
 
 Find it in the customer card, in this order: the object already in their hands (a jar of
 coins, a paper ticket, a key); the place where the moment happens (a track, a market
@@ -41,9 +49,8 @@ stall, a workshop bench); the craft or tradition of the field (a timetable, a le
 map, a type specimen); the feeling after success (calm, pride, relief), which sets the
 tempo and the temperature of the palette.
 
-A tool gets a quieter world: a material (a drafting table, an instrument panel, ruled
-paper, precise dark glass) shown through type, one signature figure, the colour of state
-and one drawn element, never on top of the data.
+A tool used all day keeps its world in the main working element: the queue is the
+strip, the ledger is the table people edit. Quiet drops ornament, never the world.
 
 The world is the owner's to change and never theirs to supply: offer it as an open
 decision, already built. A personal site is the exception, drawn out of the person with
@@ -104,11 +111,11 @@ brand file still winning on colour, face and voice; else directions dealt by the
 from the brief, one kept and written into `DESIGN.md`, the brand from then on.
 Never the first palette, face or layout that comes to mind.
 
-The register sets the world's volume:
+The register sets the decoration, never whether the world is drawn:
 
 | Register | The world shows in | Motion |
 |---|---|---|
-| **Worked in all day** (editor, inbox, dashboard) | A face set for density, one designed figure, the colour of state, one drawn element | The touch; an added effect only when the brief asks |
+| **Worked in all day** (editor, inbox, dashboard) | The main working element drawn in it, a face set for density, the colour of state | The touch, and motion that serves the task |
 | **Visited** (order, track, book) | Every screen: the ground, the device, the figure | The value and trust moments with character |
 | **Public page** (landing, pricing, portfolio) | The whole first screen: the world is the argument | One signature move, an entrance with room |
 
@@ -166,8 +173,8 @@ summary.
 | A selected state shown by a bar down the left edge | A fill, a weight or a colour |
 | A consumer or public first view with over three major regions or five visible actions | One main task; simplify the rest away |
 
-A ban moves the model to the next usual look: judge tells in clusters and replace what
-is taken away with the world's own idea. `scripts/measure.mjs` catches
+A tell is fixed toward the world, never toward neutral: grey and a safe face are the
+next usual look. Judge tells in clusters. `scripts/measure.mjs` catches
 the measurable ones; the rest is the loop.
 
 ## 10. The look loop
@@ -177,8 +184,8 @@ Run by someone who did not build it, after the build's checks pass:
    --shots`, `optional/verify.md`).
 2. **Put it beside the bar**, captured the same way (`designlang` tokens, a screenshot,
    store pictures).
-3. **Ask five questions:** could this be another product with the logo covered? Is the
-   world in the first screen, at the register's volume? Is the answer the hero? Would the
+3. **Ask four questions:** could this be another product with the logo covered? Is the
+   world the first screen's main picture, the task running through it? Would the
    drawing pass as a designer's? What would the best designer in this category change
    first? Each pass or fail, with the picture that proves it.
 4. **Refine** through the tool that made the part (Impeccable `polish`, a Taste redraw of

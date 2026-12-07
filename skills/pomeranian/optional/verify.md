@@ -28,7 +28,7 @@ The builder does steps 1, 3 and 7 to 10. Steps 2 and 4 to 6 are the reviewers' w
 9. **A public page:** the two detectors of what reads as generated, if installed, then
    Lighthouse through the chrome-devtools tools:
    ```
-   node <design-taste-frontend>/scripts/inspect.mjs <url>
+   node <design-taste-frontend>/scripts/consistency.mjs <page> --quick --widths 1440,390   # a public page
    <impeccable>/scripts/impeccable detect <url>
    ```
 10. **A reference was given:** the build beside it, differences listed
@@ -47,6 +47,9 @@ export default async function steps({ page, check, phone }) {
 - **End on the outcome with the brief's budget:** `check(name, { presses, seconds })`
   fails a state reached over budget; a see-now job ends `check("answer", { presses: 0 })`
   before any press.
+- **Name the answer:** `await answer("#zone")` after a `check` fails that state when the
+  element the customer came for is outside the first view at that width, or covered by
+  anything painted over it (a stamp, a badge, a bar), even one the pointer passes through.
 - **Only grows.** A fix round may add assertions, never drop or loosen one, so a
   regression fails at once. Names are kept per width, and one that goes missing is
   warned; a step removed on purpose is retired by deleting its name from
