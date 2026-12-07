@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.0.2
+
+- **A pass under `--agent-walk` is true whatever code the steps use.** Every real press is recorded with what it landed on: a press on something with no role or no name fails, and so does a click no person made. A locator's own methods, or the page reached through its context, no longer get round it.
+- **A state reached by script is seen in the page, not guessed from the steps file.** A click no person made, with no real press just before it, is named, in the steps file or in any helper it imports. A library that forwards a real press (a label to its field, a button to a file picker) still counts as the person's.
+- **One action, one look sees colour where it matters.** A main action that loses its colour on another screen (a blue Save turned grey) is named; a theme changing the hue is not.
+- The run record and the receipt rules have their own unit tests.
+
 ## 3.0.1
 
 - `--agent-walk` runs the shared fragments (failure states, first view, input fuzz, worst case): they read the page underneath, and only the steps file's own finding is held to role and name. Pressing by position (`page.mouse`) is held to it too.

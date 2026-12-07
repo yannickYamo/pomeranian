@@ -33,6 +33,8 @@
 <script>
   const query = new URLSearchParams(location.search);
   if (!query.has("good")) document.getElementById("save2").className = "ghost";
+  // &grey: the second Save keeps its shape and loses its colour.
+  if (query.has("grey")) Object.assign(document.getElementById("save2").style, { background: "#e5e7eb", color: "#111" });
   // &fake: the first field cannot be typed in, though it asks to be.
   if (query.has("fake")) Object.assign(document.getElementById("n"), { readOnly: true, value: "", placeholder: "Type your name" });
   const tabs = [...document.querySelectorAll("[role=tab]")];

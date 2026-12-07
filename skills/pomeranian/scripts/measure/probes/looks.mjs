@@ -6,6 +6,17 @@
 // out of the result by the measure.
 export function controlLooks({ h, out }) {
   const STATES = ["aria-pressed", "aria-selected", "aria-current", "aria-expanded", "aria-checked"];
+  // A coloured fill marks the main action and a grey one a quiet action: a theme may change
+  // the hue, never that.
+  const tone = (colour) => {
+    const n = (colour.match(/-?[\d.]+/g) ?? []).map(Number);
+    let chroma = 0;
+    if (colour.startsWith("oklch") || colour.startsWith("lch")) chroma = colour.startsWith("lch") ? n[1] / 150 : n[1] / 0.4;
+    else if (colour.startsWith("oklab") || colour.startsWith("lab"))
+      chroma = Math.hypot(n[1], n[2]) / (colour.startsWith("lab") ? 150 : 0.4);
+    else if (n.length >= 3) chroma = (Math.max(n[0], n[1], n[2]) - Math.min(n[0], n[1], n[2])) / 255;
+    return chroma > 0.12 ? "coloured" : "neutral";
+  };
   const looks = [];
   for (const el of document.querySelectorAll('button, [role="button"], a[href], input[type="submit"], input[type="button"]')) {
     if (looks.length >= 200) break;
@@ -22,7 +33,7 @@ export function controlLooks({ h, out }) {
     // shrink a button and it is still the same button.
     const radius = parseFloat(cs.borderTopLeftRadius) || 0;
     const corners = radius >= el.getBoundingClientRect().height / 2 ? "pill" : radius >= 4 ? "rounded corners" : "square corners";
-    const look = [ground ? "filled" : "no fill", border ? "a border" : "no border", corners].join("; ");
+    const look = [ground ? `filled, ${tone(cs.backgroundColor)}` : "no fill", border ? "a border" : "no border", corners].join("; ");
     looks.push({ key: `${label}|${state}`, label, look });
   }
   out.looks = looks;

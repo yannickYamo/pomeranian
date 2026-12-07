@@ -1,6 +1,6 @@
 {
   "name": "pomeranian",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "description": "Design skill and harness for coding agents: starts from the customer, picks the right design tool for each part, and measures every state of the built page in a browser.",
   "license": "MIT",
   "homepage": "https://github.com/yannickYamo/pomeranian",

@@ -146,11 +146,15 @@ spawn run states-long "$base/states.html?good&long" --widths 390 --steps "$here/
 spawn run states-calm "$base/states.html?good&calm" --widths 390 --steps "$here/fixtures/states.walk.mjs"
 spawn run states-stray "$base/states.html?good&stray" --widths 390 --steps "$here/fixtures/states.walk.mjs"
 spawn run drift "$base/drift.html" --widths 390 --steps "$here/fixtures/drift.walk.mjs"
+spawn run drift-grey "$base/drift.html?good&grey" --widths 390 --steps "$here/fixtures/drift.walk.mjs"
 spawn run drift-good "$base/drift.html?good" --widths 390 --steps "$here/fixtures/drift.walk.mjs"
 spawn run drift-fake "$base/drift.html?good&fake" --widths 390 --steps "$here/fixtures/drift.agent.walk.mjs" --agent-walk
 spawn run drift-agent-css "$base/drift.html?good" --widths 390 --steps "$here/fixtures/drift.walk.mjs" --agent-walk
 spawn run states-agent "$base/states.html?good" --widths 390 --steps "$here/fixtures/states.walk.mjs" --agent-walk
 spawn run drift-scripted "$base/drift.html?good" --widths 390 --steps "$here/fixtures/drift.scripted.walk.mjs"
+for how in text eval context; do spawn run "order-$how" "$base/order.html" --widths 390 --steps "$here/fixtures/order.$how.walk.mjs" --agent-walk; done
+spawn run order-good "$base/order.html?good" --widths 390 --steps "$here/fixtures/order.role.walk.mjs" --agent-walk
+spawn run order-eval-human "$base/order.html?good" --widths 390 --steps "$here/fixtures/order.eval.walk.mjs"
 spawn run announce "$base/announce.html" --widths 1280 --steps "$here/fixtures/announce.walk.mjs"
 spawn run media "$base/media.html" --widths 1280
 spawn run media-good "$base/media.html?good" --widths 1280,390
@@ -470,8 +474,11 @@ count=$((count + 1))
 # that changes look when selected is its state. Kept to one look, nothing is raised.
 use drift
 expect drift.html "WARN one action looks two ways across the walk (one action, one look)"
-expect drift.html "filled → no fill, no border → a border, rounded corners → square corners (\"as loaded\" → \"billing\")"
+expect drift.html "filled, coloured → no fill, no border → a border, rounded corners → square corners (\"as loaded\" → \"billing\")"
 refuse drift.html "\"profile\":"
+# The main action turned grey on the second screen: the same kind of button, but quiet.
+use drift-grey
+expect "drift.html?good&grey" "\"save\": filled, coloured → filled, neutral (\"as loaded\" → \"billing\")"
 use drift-good
 expect "drift.html?good" "0 failing check(s), 0 warning(s)"
 count=$((count + 1))
@@ -488,8 +495,22 @@ refuse "states.walk.mjs under --agent-walk" "--agent-walk:"
 refuse "states.walk.mjs under --agent-walk" "the steps file stopped"
 expect "states.walk.mjs under --agent-walk" "0 failing check(s)"
 use drift-scripted
-expect drift.scripted.walk.mjs "WARN the walk reaches a state by script, not as a person would"
-expect drift.scripted.walk.mjs "line 4 fires an event no one made"
+expect drift.scripted.walk.mjs "WARN the walk reached this state by a click no person made (a script's)"
+# --agent-walk is judged by what the page saw, whatever code the steps used: a press on a
+# div with no role fails, found by its text or through the page underneath; a click by
+# script fails; a real button found by role and name passes. Outside --agent-walk a click
+# by script is a warning.
+use order-good
+expect "order.html?good, by role" "0 failing check(s), 0 warning(s)"
+for how in text context; do
+  use "order-$how"
+  expect "order.html, by $how" "FAIL a press landed on something with no role or no name, which an agent cannot find"
+done
+use order-eval
+expect "order.html, by script" "FAIL the walk reached this state by a click no person made (a script's)"
+use order-eval-human
+expect "order.html?good, by script" "WARN the walk reached this state by a click no person made (a script's)"
+expect "order.html?good, by script" "0 failing check(s)"
 count=$((count + 1))
 # New words after a press are fine when focus moves to them, the button says its own
 # change, a status already there changes or an alert is shown; a label, a removed chip and
