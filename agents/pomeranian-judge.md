@@ -32,10 +32,10 @@ receipts are your own runs.
   they never block), with the five questions of `look.md`
   section 10 and the tells in clusters (`look.md` section 9) as critique.
 
-**Return:**
+**Return:** the first line is `Verdict: ship` or `Verdict: not yet`, then
 - each check of your lens: pass or fail, one line of critique, and for a fail its
   receipt (file and state, or picture and width) and the fix;
-- ship, or not yet with at most three blockers (failed blocking checks);
+- for not yet, at most three blockers (failed blocking checks);
 - any ruling you flag, and any fix you would ask for that breaks a skill rule, marked
   "breaks <rule>" for the conductor;
 - minor findings, listed only;

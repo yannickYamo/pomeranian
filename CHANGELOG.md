@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.0.3
+
+- **The check, not the agent, says how far to trust a result.** `result-check` gives every valid result one status: verified (a clean measure and a fresh judge's ship, both after the last file was written), provisional (one of the two), unverified (neither) or blocked (not yet). `--require verified` makes anything less fail. A judge's report opens with its verdict, and a ship over a judge's not yet is refused.
+- **A caller can hand in the journey that must pass.** `--journey <file>` proves the run record walked that exact file, so the build is never measured on an easier one.
+- **Fewer failures is progress.** Thirty contrast failures down to one no longer reads as "no progress" because the same check still fails.
+- **The job outranks the defaults.** The first-screen table adds Explore, Learn and Create: the walk that is the value, one idea tried by hand, the empty canvas with its tools ready. Where a default would hurt the job, the brief breaks it and says why, and the judge reads that.
+- **A model's work before its chat.** Around a model, the first question is what it can do before the screen opens (a forecast, a draft, a warning); a chat box is the fallback.
+
 ## 3.0.2
 
 - **A pass under `--agent-walk` is true whatever code the steps use.** Every real press is recorded with what it landed on: a press on something with no role or no name fails, and so does a click no person made. A locator's own methods, or the page reached through its context, no longer get round it.

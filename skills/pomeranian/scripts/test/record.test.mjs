@@ -40,6 +40,16 @@ test("a fix that changes what fails is progress", () => {
   assert.doesNotMatch(recordRun(report("a"), options(), 1), NO_PROGRESS);
 });
 
+test("fewer failing items under the same checks is progress", () => {
+  const many = {
+    ...report("contrast"),
+    widths: [{ width: 390, states: { "as loaded": { fail: { contrast: ["a", "b", "c"] }, warn: {}, info: {} } } }],
+  };
+  recordRun(many, options(), 1);
+  assert.doesNotMatch(recordRun(report("contrast"), options(), 1), NO_PROGRESS);
+  assert.match(recordRun(report("contrast"), options(), 1), NO_PROGRESS);
+});
+
 test("another width, dark or another page is a new measurement", () => {
   recordRun(report("a"), options(), 1);
   assert.doesNotMatch(recordRun(report("a"), options({ widths: [1280] }), 1), NO_PROGRESS);

@@ -13,6 +13,8 @@ would be guessing. Do one job: the front end you were asked for.
 
 **You get:** a request (one line is enough), the project folder, and anything the caller
 knows about the customer or the brand (a strategy file, `DESIGN.md`, a reference link).
+A journey file from the caller is the exam: never edit it, and measure it last, so the
+run record is its walk.
 
 **You never wait on a person.** Infer the customer, the job and the look, build on the
 best default, and carry on. Never use tools outside the front end: no deploys, no
@@ -79,7 +81,10 @@ failed twice): change the approach once, or hand over with `stopped_by: "no prog
    the claims (the measure's run record, each judge's report) and `cost` what the run took
    (tokens `null` when the harness does not say). Write the same block to
    `.pomeranian/result.json`; `node scripts/result-check.mjs <file>` checks it against its
-   receipts.
+   receipts and gives it a status: verified (measured clean and judged ship by a fresh
+   judge, both after the last file written), provisional (one of the two), unverified or
+   blocked. The caller adds `--journey <file>` to require its walk and `--require verified`
+   to accept nothing less.
 
 An answered open decision is written to `.pomeranian/rulings.md` in the project; read it
 first on every run and honour it.

@@ -1,8 +1,7 @@
 # Screens: how a screen serves its job
 
-A screen exists for one person doing one job. This file holds what leads, what folds,
-how a screen tells the truth, how it forgives, and how it is checked. Numbers are
-defaults; keep them unless the project sets its own. Motion values are in `delight.md`.
+A screen exists for one person doing one job. Numbers are defaults; keep them unless
+the project sets its own. Motion values are in `delight.md`.
 
 ## 1. The job decides the first screen
 Name the job first: what the person came to do. Whenever the data allows, the first
@@ -16,6 +15,9 @@ screen holds the answer they came for.
 | Analyse | A calculator, a budget check, a report | The answer on typical assumptions, the inputs beside it changing it live |
 | Work in | Editor, inbox, board, admin | The work itself, where they left it. No landing, no tour |
 | Choose to start | Landing, pricing, sign-up | What it is, for whom, with the product in view (`web-pages.md`) |
+| Explore | A map, a sky, a simulation, data to roam | Something already worth seeing, every move answered at once. The walk is the value: never cut it short |
+| Learn | A lesson, an explainer | One idea at a time, tried by hand before it is named |
+| Create | A canvas, a composer, a sketch | The empty canvas with its tools ready; examples one press away, never filling it |
 
 A product holds several jobs; each screen gets its own. Between "see now" and
 "analyse", show what is already known and start the walk from it.
@@ -34,10 +36,9 @@ needs action, where each figure comes from. Checkout: the total always visible, 
 that says the amount. Settings: every change visibly saved or not, the risky action
 apart. A tool: the answer, what it assumed, how to change each assumption.
 
-This file leads for any tool or app; `web-pages.md` for someone who has not chosen yet;
-`ai-ux.md` on top when a model does the work; `forms-and-tables.md` for a form, a table
-or a save that can fail. A tool's register is quiet and dense, a
-landing page's loud: a rule right for one is wrong for the other.
+A tool's register is quiet and dense, a landing page's loud: a rule right for one is
+wrong for the other. The job outranks every default in this guide: where one would hurt
+it, break it and say why in the brief.
 
 ## 2. Each screen, written down
 Four lines go in the brief before a screen is built:
@@ -163,23 +164,19 @@ One set of figures, for every file:
 | Largest contentful paint, throttled phone | 2.5 s |
 | Layout shift | 0.1 on load; 0.02 when an answer lands |
 
-They agree: 100 ms is felt on the person's device; 200 ms is the ceiling on a throttled
-phone; 400 ms is for the full answer, with a final-size skeleton or an optimistic
-update as the acknowledgement meanwhile. Never optimistic for money, sending or
-deleting. A slow table is profiled first; past a few hundred rows it is windowed. A
-filter past 400 ms keeps the old rows, marked stale. Fonts are self-hosted and sized so
-the swap does not move the text; images are sized in the markup, in a modern format, lazy
-below the fold. Motion durations: `delight.md`.
+Until the answer, a final-size skeleton or an optimistic update is the acknowledgement.
+Never optimistic for money, sending or deleting. A slow table is profiled first; past a
+few hundred rows it is windowed. A filter past 400 ms keeps the old rows, marked stale.
+Fonts are self-hosted and sized so the swap does not move the text; images are sized in
+the markup, in a modern format, lazy below the fold. Motion durations: `delight.md`.
 
 ## 11. Figures
 - **The designed figure.** The number the screen exists for is its largest element, in
   a face and size chosen for it. Nothing decorative outranks a figure.
 - **Never drop a figure or a unit.** Cut repetition by moving or merging, never by
   losing a status word, a unit or the label saying which value it is.
-- **Done is not disabled** (section 8).
 - **The same quantity reads the same everywhere.** Where two places could differ
   (rounded and exact, with and without a margin), each says which it is, or they match.
-  The commonest way a correct product looks wrong.
 - A changing figure says when it was true ("as of 09:40").
 - A typed figure is labelled the person's; a chosen one, chosen, with the reason. Typed
   is never treated as measured. Each result says whether it is read, interpolated or

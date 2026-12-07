@@ -62,6 +62,9 @@ action that now looks two ways.
 
 ## The ten that matter most
 
+Defaults, not laws: where the job (`references/screens.md` section 1) needs another way,
+the job wins and the brief says why.
+
 1. The answer the customer came for is on the first screen, in their units. The product
    decides what it can, says what it assumed, and lets one press change it.
 2. One primary action per screen, one accent, kept for what matters.

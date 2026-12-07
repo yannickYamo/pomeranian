@@ -2,6 +2,7 @@
 // fields that cannot be true together, and claims its receipts do not back. Kept apart
 // from the command so each rule is tested on its own.
 
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -44,29 +45,35 @@ export function contradictions(result) {
   return found;
 }
 
-/** Claims the receipts do not back. */
-export function unbacked(result, resultFile) {
+const isFile = (at) => {
+  try {
+    return fs.statSync(at).isFile();
+  } catch {
+    return false;
+  }
+};
+// A file, never a folder: "" or "." would otherwise name the folder the check runs in.
+// Read from the folder the check runs in, else beside the result.
+const locator = (resultFile) => (file) =>
+  typeof file === "string" && file.trim() ? [path.resolve(file), path.resolve(path.dirname(resultFile), file)].find(isFile) : undefined;
+const readJson = (at) => {
+  try {
+    return at && JSON.parse(fs.readFileSync(at, "utf8"));
+  } catch {
+    return null;
+  }
+};
+const sha256 = (at) => createHash("sha256").update(fs.readFileSync(at)).digest("hex");
+// The verdict a judge's report opens with: "Verdict: ship" or "Verdict: not yet".
+const verdictOf = (at) => /^[\s*#>_]*verdict\W*(ship|not yet)\b/im.exec(fs.readFileSync(at, "utf8"))?.[1].toLowerCase();
+
+/** Claims the receipts do not back. `journey`, when the caller names one, is the steps file the measure must have walked. */
+export function unbacked(result, resultFile, journey) {
   const found = [];
-  const isFile = (at) => {
-    try {
-      return fs.statSync(at).isFile();
-    } catch {
-      return false;
-    }
-  };
-  // A file, never a folder: "" or "." would otherwise name the folder the check runs in.
-  const locate = (file) =>
-    typeof file === "string" && file.trim() ? [path.resolve(file), path.resolve(path.dirname(resultFile), file)].find(isFile) : undefined;
+  const locate = locator(resultFile);
   const measure = result.receipts?.measure;
   if (measure) {
-    const at = locate(measure);
-    const record = (() => {
-      try {
-        return at && JSON.parse(fs.readFileSync(at, "utf8"));
-      } catch {
-        return null;
-      }
-    })();
+    const record = readJson(locate(measure));
     if (!record) found.push(`receipts.measure ${measure} cannot be read`);
     else {
       if (record.exit !== result.measure_exit)
@@ -74,8 +81,46 @@ export function unbacked(result, resultFile) {
       if (!record.states && record.exit !== 2) found.push("the run record measured no state");
     }
   } else if (result.measure_exit !== null && result.receipts) found.push("result says it was measured and names no run record");
-  for (const report of result.receipts?.judges ?? []) if (!locate(report)) found.push(`receipts.judges ${report} does not exist`);
+  for (const report of result.receipts?.judges ?? []) {
+    const at = locate(report);
+    if (!at) found.push(`receipts.judges ${report} does not exist`);
+    else if (result.verdict === "ship" && verdictOf(at) === "not yet")
+      found.push(`result says ship, the judge report ${report} says not yet`);
+  }
   if (result.verdict === "ship" && result.self_reviewed === false && result.receipts && !result.receipts.judges?.length)
     found.push("result says a fresh reviewer gave the verdict and names no judge report");
+  if (journey) {
+    const record = readJson(locate(result.receipts?.measure));
+    if (!isFile(journey)) found.push(`the journey ${journey} cannot be read`);
+    else if (record?.steps?.sha256 !== sha256(journey)) found.push(`the run record did not walk the journey ${journey}`);
+  }
   return found;
+}
+
+/**
+ * How far the receipts carry the result, for a caller that decides what to accept:
+ * blocked (it says not yet), verified (measured clean and judged ship by a fresh judge,
+ * both after the last file was written), provisional (one of the two), unverified (neither).
+ */
+export function standing(result, resultFile) {
+  if (result.verdict !== "ship") return { status: "blocked", why: result.blockers ?? [] };
+  const locate = locator(resultFile);
+  const written = (result.files_written ?? []).map(locate).filter(Boolean);
+  const lastWrite = Math.max(0, ...written.map((at) => fs.statSync(at).mtimeMs));
+  const why = [];
+  const at = locate(result.receipts?.measure);
+  const record = readJson(at);
+  let measured = false;
+  if (!record) why.push(result.measure_exit === null ? "not measured" : "no run record backs the measure");
+  else if (record.exit !== 0 || !record.states) why.push("the run record is not a clean measure");
+  else if ((Date.parse(record.at) || fs.statSync(at).mtimeMs) < lastWrite) why.push("files changed after the measure");
+  else measured = true;
+  let judged = false;
+  const reports = (result.receipts?.judges ?? []).map(locate).filter(Boolean);
+  if (result.self_reviewed) why.push("self-reviewed: no fresh judge");
+  else if (!reports.length) why.push("no judge report");
+  else if (!reports.every((report) => verdictOf(report) === "ship")) why.push("a judge report does not open with Verdict: ship");
+  else if (reports.some((report) => fs.statSync(report).mtimeMs < lastWrite)) why.push("files changed after the judge");
+  else judged = true;
+  return { status: measured && judged ? "verified" : measured || judged ? "provisional" : "unverified", why };
 }

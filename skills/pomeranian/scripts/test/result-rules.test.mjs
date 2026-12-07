@@ -1,11 +1,12 @@
 // What result-check refuses: a shape the schema does not allow, fields that cannot be true
 // together, and claims the receipts do not back.
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { mkdirSync, mkdtempSync, readFileSync, realpathSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
-import { contradictions, problems, schema, unbacked } from "../measure/result-rules.mjs";
+import { contradictions, problems, schema, standing, unbacked } from "../measure/result-rules.mjs";
 
 const good = JSON.parse(readFileSync(new URL("../fixtures/result-good.json", import.meta.url), "utf8"));
 const home = process.cwd();
@@ -90,4 +91,68 @@ test("a receipt is found beside the result too", () => {
   mkdirSync(path.join(elsewhere, ".pomeranian"));
   writeFileSync(path.join(elsewhere, ".pomeranian/measure-last.json"), JSON.stringify({ exit: 1, states: 2 }));
   assert.deepEqual(unbacked(backed(), path.join(elsewhere, "result.json")), []);
+});
+
+// The status a caller accepts or not: verified needs a clean measure and a fresh judge's
+// ship, both after the last file written; one of the two is provisional; neither, unverified.
+const shipped = (fields = {}) =>
+  backed({
+    verdict: "ship",
+    stopped_by: "ship",
+    blockers: [],
+    measure_exit: 0,
+    self_reviewed: false,
+    files_written: ["app.tsx"],
+    receipts: { measure: ".pomeranian/measure-last.json", judges: [".pomeranian/judge-walk.md"] },
+    ...fields,
+  });
+const later = (file, seconds) => utimesSync(file, new Date(Date.now() + seconds * 1000), new Date(Date.now() + seconds * 1000));
+
+test("a clean measure and a fresh judge's ship after the last write is verified", () => {
+  writeFileSync("app.tsx", "x");
+  later("app.tsx", -60);
+  runRecord({ exit: 0, at: new Date().toISOString() });
+  writeFileSync(".pomeranian/judge-walk.md", "Verdict: ship\n- all checks pass");
+  assert.deepEqual(standing(shipped(), resultFile), { status: "verified", why: [] });
+});
+
+test("a file written after the measure and the judge leaves the result unverified", () => {
+  writeFileSync("app.tsx", "x");
+  runRecord({ exit: 0, at: new Date(Date.now() - 60_000).toISOString() });
+  writeFileSync(".pomeranian/judge-walk.md", "Verdict: ship");
+  later(".pomeranian/judge-walk.md", -60);
+  later("app.tsx", 0);
+  const { status, why } = standing(shipped(), resultFile);
+  assert.equal(status, "unverified");
+  assert.match(why.join(), /after the measure/);
+  assert.match(why.join(), /after the judge/);
+});
+
+test("self-reviewed, an empty judge report or no measure is at most provisional", () => {
+  runRecord({ exit: 0, at: new Date().toISOString() });
+  writeFileSync(".pomeranian/judge-walk.md", "");
+  assert.equal(standing(shipped({ self_reviewed: true }), resultFile).status, "provisional");
+  assert.match(standing(shipped(), resultFile).why.join(), /does not open with Verdict: ship/);
+  writeFileSync(".pomeranian/judge-walk.md", "Verdict: ship");
+  const unmeasured = shipped({ measure_exit: null, not_verified: ["a native app"], receipts: { judges: [".pomeranian/judge-walk.md"] } });
+  assert.deepEqual(standing(unmeasured, resultFile), { status: "provisional", why: ["not measured"] });
+  assert.equal(standing(shipped({ receipts: undefined, self_reviewed: true }), resultFile).status, "unverified");
+});
+
+test("not yet is blocked, and a judge's not yet under a ship is refused", () => {
+  assert.equal(standing(good, resultFile).status, "blocked");
+  runRecord({ exit: 0 });
+  writeFileSync(".pomeranian/judge-walk.md", "**Verdict:** not yet\n1. contrast");
+  assert.match(unbacked(shipped(), resultFile).join(), /judge report .* says not yet/);
+});
+
+test("a journey the caller names must be the one the measure walked", () => {
+  writeFileSync("journey.walk.mjs", "export default async () => {};");
+  const sha = createHash("sha256").update(readFileSync("journey.walk.mjs")).digest("hex");
+  runRecord({ exit: 0, steps: { file: "elsewhere.walk.mjs", sha256: "0" } });
+  writeFileSync(".pomeranian/judge-walk.md", "Verdict: ship");
+  assert.match(unbacked(shipped(), resultFile, "journey.walk.mjs").join(), /did not walk the journey/);
+  runRecord({ exit: 0, steps: { file: "journey.walk.mjs", sha256: sha } });
+  assert.deepEqual(unbacked(shipped(), resultFile, "journey.walk.mjs"), []);
+  assert.match(unbacked(shipped(), resultFile, "missing.walk.mjs").join(), /cannot be read/);
 });

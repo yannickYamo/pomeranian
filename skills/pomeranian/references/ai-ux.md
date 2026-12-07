@@ -17,6 +17,9 @@ and its laws; they do not replace them. A name in brackets is who said it.
 - Select a part and prompt about it, or edit it directly; code last.
 - The agent builds from the product's own visible parts, so a person can take over in
   the normal interface; one press runs it across every row.
+- First ask what the model can do before the screen opens: a forecast, a draft, a sorted
+  list, a warning. The screen leads with that result, what it assumed, and the press
+  that changes it; a chat box is the fallback, not the start.
 - On the task done a hundred times a day, the model is invisible (a prefill, a small
   transform), not a chatbot.
 - An open request is followed by a few presses for the likely next steps.
