@@ -45,8 +45,10 @@ the final say. Pomeranian brings the questions, suggested answers and the practi
    effect or trend: `references/effects-and-trends.md`. An illustration, scene or picture:
    `references/visuals.md`.
 5. **The tools.** `references/tools.md`: the floor and the default stack first, then one
-   tool per job, each with its reason in the brief. With nobody to answer, each tool runs
-   its unattended path; it is never skipped.
+   tool per job, each with its reason in the brief. Once the brief's Job, Register, World
+   and Delight lines are filled, `scripts/route.mjs <brief>` names every tool the context
+   calls and why. With nobody to answer, each runs its unattended path, never skipped for
+   time, and the result's `tools` ledger says what ran.
 6. **Delight.** `references/delight.md`: micro-interactions only where they are earned,
    and the motion values.
 7. **The surface's own rules:** a public page `references/web-pages.md`; anything around a

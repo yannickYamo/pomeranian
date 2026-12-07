@@ -67,7 +67,32 @@
       "description": "Files that back the claims; result-check.mjs opens them.",
       "properties": {
         "measure": { "type": "string", "description": "The run record the measure wrote: .pomeranian/measure-last.json." },
-        "judges": { "type": "array", "items": { "type": "string" }, "description": "Each fresh reviewer's full report." }
+        "judges": { "type": "array", "items": { "type": "string" }, "description": "Each fresh reviewer's full report." },
+        "brief": { "type": "string", "description": "The filled brief: result-check.mjs routes it (route.mjs) and holds the tools ledger to that routing." }
+      }
+    },
+    "effort": {
+      "enum": ["quick", "layout", "standard", "thorough"],
+      "description": "The effort the caller named; standard when left out. At standard and thorough a routed tool is never skipped for time."
+    },
+    "tools": {
+      "type": "array",
+      "description": "The tool ledger: every tool route.mjs routed for the brief, and any other that ran.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tool", "part", "why", "ran"],
+        "properties": {
+          "tool": { "type": "string", "description": "Its folder name or its name in references/tools.md." },
+          "part": { "type": "string", "description": "The part it serves (directions, motion, polish, …)." },
+          "why": { "type": "string", "description": "The reason the context called it." },
+          "ran": { "type": "boolean" },
+          "skipped_why": {
+            "type": "string",
+            "description": "Required when ran is false: not installed; needs a person, none is present and no unattended path exists; or brief: the brief's own words for why the job needs otherwise."
+          },
+          "receipt": { "type": "string", "description": "A file the tool wrote: its detect output, its gate output, its report." }
+        }
       }
     },
     "cost": {

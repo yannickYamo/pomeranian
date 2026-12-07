@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // pomeranian: check an agent's JSON result against assets/result.schema.json and its receipts.
 //
-//   node result-check.mjs <result.json> [--journey <steps file>] [--require verified|provisional]
+//   node result-check.mjs <result.json> [--brief <BRIEF.md>] [--journey <steps file>] [--require verified|provisional]
 //
 // Exit 0 when it is valid, 1 with each problem named, 2 on a usage error. When the result
 // names its receipts, they are opened: the measure's run record must exist, have measured
@@ -19,21 +19,32 @@
 // --journey names the steps file the caller requires: the run record must have walked it.
 // --require makes a lower status exit 1.
 //
+// The tool ledger (`tools`): a tool that did not run says why, and at standard or thorough
+// effort time or budget is no reason. With a brief (--brief, else receipts.brief) the brief
+// is routed as route.mjs does, and every routed, installed tool must be in the ledger, run
+// or skipped for an accepted reason. The status line ends with the tools that ran.
+//
+// Every check appends one line to .pomeranian/runs.jsonl in the folder it is run in: the
+// status, the verdict, the tools that ran and why others did not, the rounds, the stop, the
+// cost, and the measure's failing checks; scripts/report.mjs reads them across runs.
+//
 // It reads the subset of JSON Schema the result schema uses (type, enum, required,
 // properties, additionalProperties, items, minimum, maximum, maxItems), with no dependency.
 
 import fs from "node:fs";
-import { contradictions, problems, schema, standing, unbacked } from "./measure/result-rules.mjs";
+import path from "node:path";
+import { contradictions, problems, schema, standing, toolLedger, toolProblems, toolSummary, unbacked } from "./measure/result-rules.mjs";
+import { route } from "./measure/routing.mjs";
 
 const RANK = { blocked: 0, unverified: 1, provisional: 2, verified: 3 };
-const USAGE = "usage: result-check.mjs <result.json> [--journey <steps file>] [--require verified|provisional]";
+const USAGE = "usage: result-check.mjs <result.json> [--brief <BRIEF.md>] [--journey <steps file>] [--require verified|provisional]";
 
 function parse(argv) {
   const options = {};
   const rest = [...argv];
   while (rest.length) {
     const arg = rest.shift();
-    if (arg === "--journey" || arg === "--require") {
+    if (arg === "--journey" || arg === "--require" || arg === "--brief") {
       const value = rest.shift();
       if (!value || value.startsWith("-")) return null;
       options[arg.slice(2)] = value;
@@ -42,6 +53,60 @@ function parse(argv) {
   }
   if (!options.file || (options.require && !(options.require in RANK && RANK[options.require] >= RANK.provisional))) return null;
   return options;
+}
+
+const readText = (at) => {
+  try {
+    return fs.readFileSync(at, "utf8");
+  } catch {
+    return undefined;
+  }
+};
+// The brief from --brief, else the result's receipts.brief, read from the folder it is run
+// in, else beside the result.
+const briefOf = (result, options) =>
+  options.brief
+    ? readText(options.brief)
+    : [result?.receipts?.brief]
+        .filter((b) => typeof b === "string" && b.trim())
+        .flatMap((b) => [b, path.resolve(path.dirname(options.file), b)])
+        .map(readText)
+        .find((t) => t !== undefined);
+
+// One line per check in .pomeranian/runs.jsonl, for report.mjs. A folder that cannot be
+// written is said once on stderr, never a failure of the check.
+function log(result, options, status, found, ledger) {
+  const failing = (() => {
+    const at = [
+      result.receipts?.measure,
+      result.receipts?.measure && path.resolve(path.dirname(options.file), result.receipts.measure),
+    ].find((p) => typeof p === "string" && readText(p) !== undefined);
+    try {
+      return at ? JSON.parse(readText(at)).failing : undefined;
+    } catch {
+      return undefined;
+    }
+  })();
+  const line = {
+    at: new Date().toISOString(),
+    result: path.resolve(options.file),
+    status,
+    ...(found.length ? { problems: found } : {}),
+    verdict: result.verdict,
+    measure_exit: result.measure_exit,
+    effort: result.effort ?? "standard",
+    tools: ledger,
+    rounds: result.rounds,
+    stopped_by: result.stopped_by,
+    ...(result.cost ? { cost: result.cost } : {}),
+    ...(Array.isArray(failing) ? { failing } : {}),
+  };
+  try {
+    fs.mkdirSync(".pomeranian", { recursive: true });
+    fs.appendFileSync(path.join(".pomeranian", "runs.jsonl"), `${JSON.stringify(line)}\n`);
+  } catch (error) {
+    console.error(`result-check: .pomeranian/runs.jsonl not written (${error.code ?? error.message})`);
+  }
 }
 
 function main(argv) {
@@ -57,15 +122,31 @@ function main(argv) {
     console.error(`result-check: ${options.file} is not readable JSON (${error.message})`);
     return 2;
   }
+  if (options.brief && readText(options.brief) === undefined) {
+    console.error(`result-check: the brief ${options.brief} cannot be read`);
+    return 2;
+  }
   const shaped = problems(result, schema);
-  const found = shaped.length ? shaped : [...contradictions(result), ...unbacked(result, options.file, options.journey)];
+  if (shaped.length && (result === null || typeof result !== "object" || Array.isArray(result))) {
+    console.log(`result: ${shaped.length} problem(s)`);
+    for (const line of shaped) console.log(`  ${line}`);
+    return 1;
+  }
+  const briefText = shaped.length ? undefined : briefOf(result, options);
+  const routing = briefText === undefined ? null : route(briefText);
+  const found = shaped.length
+    ? shaped
+    : [...contradictions(result), ...unbacked(result, options.file, options.journey), ...toolProblems(result, routing, briefText)];
+  const ledger = shaped.length ? [] : toolLedger(result, routing);
   if (found.length) {
     console.log(`result: ${found.length} problem(s)`);
     for (const line of found) console.log(`  ${line}`);
+    log(result, options, "invalid", found, ledger);
     return 1;
   }
   const { status, why } = standing(result, options.file);
-  console.log(`result: valid, ${status}${why.length ? ` (${why.join("; ")})` : ""}`);
+  console.log(`result: valid, ${status}${why.length ? ` (${why.join("; ")})` : ""}; ${toolSummary(ledger)}`);
+  log(result, options, status, [], ledger);
   return options.require && RANK[status] < RANK[options.require] ? 1 : 0;
 }
 

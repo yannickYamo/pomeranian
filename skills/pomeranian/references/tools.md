@@ -105,7 +105,10 @@ Translate the brief into each tool's format; never paste it whole. The world sen
 the bar travel with every tool's brief. Answer its questions from the brief. **With nobody
 to answer, each tool runs its unattended path, never skipped:** Impeccable code-first
 (`"buildPath": "code"`), Taste's `start.mjs deal` and then `gate.mjs` on a public page.
-"Floor only" while a fitting tool is installed is a skipped tool.
+"Floor only" while a fitting tool is installed is a skipped tool. `scripts/route.mjs`
+applies this table to a filled brief and prints each routed tool with its part and reason;
+the result's ledger marks each as run, or why not (not installed; a person needed and no
+unattended path; the brief's own words), and `result-check.mjs --brief` refuses the rest.
 
 - **Impeccable.** Its `PRODUCT.md`, surface brief and direction modes, filled from the
   brief as its own docs say: product truth only, inferred lines marked.

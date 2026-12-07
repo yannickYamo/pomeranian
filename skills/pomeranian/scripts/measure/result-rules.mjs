@@ -7,6 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { fingerprint } from "./record.mjs";
+import { sameTool, TABLE } from "./routing.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const schema = JSON.parse(fs.readFileSync(path.join(here, "../../assets/result.schema.json"), "utf8"));
@@ -43,6 +44,10 @@ export function contradictions(result) {
   if (result.measure_exit === null && !result.not_verified?.length)
     found.push("result was not measured, and not_verified does not say why");
   if (ship !== (result.stopped_by === "ship")) found.push(`result says ${result.verdict} but stopped by ${result.stopped_by}`);
+  (result.tools ?? []).forEach((entry, i) => {
+    if (!entry.ran && !entry.skipped_why?.trim())
+      found.push(`result.tools[${i}] (${entry.tool}) did not run and skipped_why does not say why`);
+  });
   return found;
 }
 
@@ -90,6 +95,9 @@ export function unbacked(result, resultFile, journey) {
   }
   if (result.verdict === "ship" && result.self_reviewed === false && result.receipts && !result.receipts.judges?.length)
     found.push("result says a fresh reviewer gave the verdict and names no judge report");
+  if (result.receipts?.brief && !locate(result.receipts.brief)) found.push(`receipts.brief ${result.receipts.brief} does not exist`);
+  for (const entry of result.tools ?? [])
+    if (entry.receipt !== undefined && !locate(entry.receipt)) found.push(`the receipt of ${entry.tool}, ${entry.receipt}, does not exist`);
   if (journey) {
     const record = readJson(locate(result.receipts?.measure));
     if (!isFile(journey)) found.push(`the journey ${journey} cannot be read`);
@@ -128,4 +136,84 @@ export function standing(result, resultFile) {
   else if (reports.some((report) => fs.statSync(report).mtimeMs < measuredAt)) why.push("a judge report is older than the measure");
   else judged = true;
   return { status: measured && judged ? "verified" : measured || judged ? "provisional" : "unverified", why };
+}
+
+// A routed tool skipped is accepted only for these, at standard and thorough effort: it is
+// not installed; it needs a person, none is present and it has no unattended path; or the
+// brief says why the job needs otherwise, quoted after "brief:". Time and budget are not.
+const ACCEPTED = /^\s*(not installed|needs a person|brief\s*:)/i;
+const LENIENT = new Set(["quick", "layout"]);
+const words = (text) =>
+  text
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+
+/** Why a skipped tool's reason is refused, or nothing. `briefText` checks a "brief:" quote and `row` "not installed". */
+function refused(entry, effort, briefText, routed) {
+  const why = entry.skipped_why?.trim() ?? "";
+  if (LENIENT.has(effort)) return null;
+  if (!ACCEPTED.test(why)) return `skipped_why "${why}" is not accepted at ${effort} effort`;
+  if (/^not installed/i.test(why) && routed?.installed) return "it is installed";
+  const quote = /^brief\s*:\s*(.*)$/is.exec(why)?.[1];
+  if (quote !== undefined && briefText !== undefined && !(words(quote) && words(briefText).includes(words(quote))))
+    return `the brief does not say "${quote}"`;
+  return null;
+}
+
+/**
+ * The tool ledger held to its rules: a skip needs an accepted reason, and with a brief's
+ * `routing` (routing.mjs) every routed, installed tool is in the ledger and ran or was
+ * skipped for an accepted reason.
+ */
+export function toolProblems(result, routing, briefText) {
+  const effort = result.effort ?? "standard";
+  const ledger = result.tools ?? [];
+  const found = [];
+  const seen = new Set();
+  for (const routed of routing?.tools ?? []) {
+    const entry = ledger.find((e) => sameTool(e.tool, routed));
+    if (entry) seen.add(entry);
+    if (!entry) {
+      if (routed.installed) found.push(`routed tool ${routed.tool} not run: ${routed.why} (not in the ledger)`);
+    } else if (!entry.ran && entry.skipped_why?.trim()) {
+      const why = refused(entry, effort, briefText, routed);
+      if (why) found.push(`routed tool ${routed.tool} not run: ${routed.why} (${why})`);
+    }
+  }
+  for (const entry of ledger) {
+    if (seen.has(entry) || entry.ran || !entry.skipped_why?.trim()) continue;
+    const why = refused(entry, effort, briefText);
+    if (why) found.push(`tool ${entry.tool} not run (${why})`);
+  }
+  return found;
+}
+
+/** Every tool the run should account for: the ledger, then routed tools it leaves out, as not run. */
+export function toolLedger(result, routing) {
+  // Named as the table names it, so report.mjs counts "Taste" and design-taste-frontend as one.
+  const named = (tool) => TABLE.find((row) => sameTool(tool, row))?.tool ?? tool;
+  const ledger = (result.tools ?? []).map(({ tool, part, ran, skipped_why }) => ({
+    tool: named(tool),
+    part,
+    ran,
+    ...(ran ? {} : { skipped_why }),
+  }));
+  for (const routed of routing?.tools ?? [])
+    if (!(result.tools ?? []).some((e) => sameTool(e.tool, routed)))
+      ledger.push({
+        tool: routed.tool,
+        part: routed.part,
+        ran: false,
+        skipped_why: routed.installed ? "not in the ledger" : "not installed",
+      });
+  return ledger;
+}
+
+/** "tools 5/6 ran (skipped: emil-design-eng — not installed)", or that no ledger was kept. */
+export function toolSummary(ledger) {
+  if (!ledger.length) return "no tool ledger";
+  const skipped = ledger.filter((e) => !e.ran);
+  const ran = `tools ${ledger.length - skipped.length}/${ledger.length} ran`;
+  return skipped.length ? `${ran} (skipped: ${skipped.map((e) => `${e.tool} — ${e.skipped_why}`).join("; ")})` : ran;
 }

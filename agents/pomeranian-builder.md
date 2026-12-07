@@ -28,7 +28,8 @@ The skill is in your agent's skills folder (for example `~/.claude/skills/pomera
    The world's picture is in the journey from the start: drawn large as the first screen's
    main picture (roughly 35–55% of it), the main task running through it, never a strip
    added at the end. Most of the build's time goes here.
-2. **Each part with the floor or the one tool the brief's Tools line names.** Load the direction's own
+2. **Each part with the floor or the one tool the brief's Tools line names,** and every tool
+   the conductor's routing (`scripts/route.mjs`) lists, each on its unattended path. Load the direction's own
    tool for its system on its unattended path, never skipped: on a public page Taste's
    `start.mjs deal` sheet, checked by its `gate.mjs`; else Impeccable's build from its
    direction contract, code-first: `"buildPath": "code"`, with no image comps waiting on
@@ -72,6 +73,6 @@ You never judge your own work as finished; the conductor's judges do.
 - the steps file;
 - the settled pictures;
 - the measuring JSON and its exit status;
-- which tool made which part;
+- which tool made which part: per routed tool, ran with its output file, or why not;
 - what you assumed;
 - what you could not verify.

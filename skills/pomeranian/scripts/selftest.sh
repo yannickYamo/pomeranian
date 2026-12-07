@@ -776,6 +776,35 @@ ln -s "$here" "$work/scripts-link"
 node "$work/scripts-link/result-check.mjs" "$here/fixtures/result-bad.json" >"$out" 2>&1
 [ "$?" -eq 1 ] || { echo "result-check: through a symlink, the bad result did not exit 1"; status=1; }
 
+# Tool routing and the ledger, against a fixture folder of installed tools so the machine's own
+# never count: Taste only on the public page, a missing tool "not installed"; a ledger that ran
+# every routed tool passes with its summary, one skipped for time or left out is named, and
+# every check left a line that report.mjs reads.
+tools_env="POMERANIAN_TOOLS_DIR=$here/fixtures/tools"
+env "$tools_env" node "$here/route.mjs" "$here/fixtures/brief-public.md" >"$out" 2>&1 || { echo "route: the public brief did not exit 0"; status=1; }
+expect "route public" "design-taste-frontend"
+expect "route public" "not installed: every finish, after make-interfaces-feel-better"
+env "$tools_env" node "$here/route.mjs" "$here/fixtures/brief-app.md" >"$out" 2>&1
+refuse "route app" "design-taste-frontend"
+expect "route app" "user-entered content: worst-case data"
+env "$tools_env" node "$here/route.mjs" "$here/fixtures/brief-app.md" --json \
+  | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+g.tools = r.tools.map((t) => ({ tool: t.tool, part: t.part, why: t.why, ran: t.installed, ...(t.installed ? {} : { skipped_why: "not installed" }) }));
+console.log(JSON.stringify(g, null, 1));' "$here/fixtures/result-good.json" >"$work/result-tools.json"
+env "$tools_env" node "$here/result-check.mjs" "$work/result-tools.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1 || { echo "result-check: a ledger that ran every routed tool did not pass"; cat "$out"; status=1; }
+expect "ledger" "tools 4/5 ran (skipped: emil-design-eng — not installed)"
+node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); g.tools[1] = { ...g.tools[1], ran: false, skipped_why: "for time" }; g.tools.splice(2, 1); console.log(JSON.stringify(g));' "$work/result-tools.json" >"$work/result-skipped.json"
+env "$tools_env" node "$here/result-check.mjs" "$work/result-skipped.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1
+[ "$?" -eq 1 ] || { echo "result-check: a routed tool skipped for time did not exit 1"; status=1; }
+expect "ledger skipped" "routed tool accessibility not run: a complex widget: a form (skipped_why \"for time\" is not accepted at standard effort)"
+expect "ledger skipped" "routed tool break-ui not run: user-entered content: worst-case data (not in the ledger)"
+env "$tools_env" node "$here/result-check.mjs" "$work/result-skipped.json" >"$out" 2>&1
+refuse "ledger without a brief" "not in the ledger"
+expect "ledger without a brief" "tool accessibility not run"
+node "$here/report.mjs" "$work/.pomeranian/runs.jsonl" >"$out" 2>&1 || { echo "report: the runs this selftest checked could not be read"; status=1; }
+expect "report" "accessibility                "
+expect "report" "for time ("
+
 # Tool selection: the owner's cases score the good picks clean; planted over-selection fails.
 select_eval() { node "$here/selection-eval.mjs" "$here/../assets/routing-cases.json" "$@" >"$out" 2>&1; }
 select_eval "$here/fixtures/picks-good.json" || { echo "selection-eval: the good picks did not exit 0"; status=1; }
@@ -803,5 +832,5 @@ else
   echo "good.html failed:"; grep "^FAIL" "$out"; status=1
 fi
 
-[ "$status" -eq 0 ] && echo "selftest: bad.html, rules.html and form.html trip $count named lines, the scale, empty-page, stepped-state, walk-budget, dark, answer, look, edge, ready, loading, picture, inventory, recording, steps-history, flags, config, media, pixels, failure-states, one-look, fake-input, agent-walk, scripted-walk, reach, summary, axe, trace, receipts, result status, no-progress and selection checks fire, good.html raises nothing"
+[ "$status" -eq 0 ] && echo "selftest: bad.html, rules.html and form.html trip $count named lines, the scale, empty-page, stepped-state, walk-budget, dark, answer, look, edge, ready, loading, picture, inventory, recording, steps-history, flags, config, media, pixels, failure-states, one-look, fake-input, agent-walk, scripted-walk, reach, summary, axe, trace, receipts, result status, tool ledger, no-progress and selection checks fire, good.html raises nothing"
 exit "$status"

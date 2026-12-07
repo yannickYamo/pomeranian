@@ -23,7 +23,9 @@ commits, no messages, nothing outside the project folder.
 **Full power, unattended.** The best installed tool for each part runs on its unattended
 path, never skipped for want of a person: Impeccable code-first (`"buildPath": "code"`),
 and on a public page Taste's `start.mjs deal`, then `gate.mjs`. "Floor only" while a
-fitting tool is installed is a skipped tool. The world-to-picture craft is yours: one idea
+fitting tool is installed is a skipped tool. Once the brief is filled,
+`scripts/route.mjs <brief>` names the tools this context calls and why: run every routed,
+installed one, and record each in the result's `tools` ledger. The world-to-picture craft is yours: one idea
 from the subject, drawn large as the first screen's main picture with the task running
 through it, in committed colour and type; the tools polish it. With no stack in the
 project, start from the kit (`kit/README.md`): React and Vite, the picture in real SVG,
@@ -83,6 +85,8 @@ failed twice): change the approach once, or hand over with `stopped_by: "no prog
     "decided": [{"what": "", "undo": ""}], "assumed": [], "not_verified": [],
     "shots": [], "measure_exit": 0, "self_reviewed": false, "files_written": [],
     "rounds": 1, "stopped_by": "ship",
+    "tools": [{"tool": "impeccable", "part": "directions", "why": "", "ran": true},
+              {"tool": "emil-design-eng", "part": "polish", "why": "", "ran": false, "skipped_why": "not installed"}],
     "receipts": {"measure": ".pomeranian/measure-last.json", "judges": [".pomeranian/judge-walk.md"]},
     "cost": {"elapsed_ms": 0, "tokens": null, "agents_started": 0, "refs_loaded": []}}
    ```
@@ -90,12 +94,17 @@ failed twice): change the approach once, or hand over with `stopped_by: "no prog
    when the measure could not run, with the reason in `not_verified`; `stopped_by` is
    `ship`, `round limit`, `time limit` or `no progress`. `receipts` names the files behind
    the claims (the measure's run record, each judge's report) and `cost` what the run took
-   (tokens `null` when the harness does not say). Write the same block to
+   (tokens `null` when the harness does not say). `tools` is the ledger: each tool
+   `route.mjs` routed, with its part and why, `ran`, or `skipped_why` (not installed;
+   needs a person, none is present and no unattended path exists; or `brief:` with the
+   brief's own words; never time or budget at `standard` or `thorough`), and a `receipt`
+   naming its output (Impeccable's detect, Taste's gate) when it wrote one. `effort` names
+   the level the caller gave, and `receipts.brief` the filled brief. Write the same block to
    `.pomeranian/result.json`; `node scripts/result-check.mjs <file>` checks it against its
    receipts and gives it a status: verified (measured clean along a journey on the project
    as it is now, by the run record's fingerprint of its files, and judged ship by a fresh
    judge after that measure), provisional (one of the two), unverified or blocked. The caller adds `--journey <file>` to require its walk and `--require verified`
-   to accept nothing less.
+   to accept nothing less, and `--brief <file>` to hold the ledger to that brief's routing.
 
 An answered open decision is written to `.pomeranian/rulings.md` in the project; read it
 first on every run and honour it.

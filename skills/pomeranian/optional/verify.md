@@ -81,6 +81,22 @@ export default async function steps({ page, check, phone }) {
   click by script fails. Write the steps by role and name (`getByRole`, `getByLabel`).
   It passing means an agent can use the product (`references/beyond-the-screen.md`).
 
+## Which tools ran, and why
+```
+node <this skill>/scripts/route.mjs BRIEF.md                         # the tools this brief calls, each with its reason
+node <this skill>/scripts/result-check.mjs result.json --brief BRIEF.md
+node <this skill>/scripts/report.mjs                                 # across runs
+```
+- The result's `tools` ledger names each routed tool as run, with its output as a receipt,
+  or why not. A routed, installed tool missing from it, or skipped for time at `standard`
+  or `thorough`, is a problem; a receipt that does not exist is one too.
+- Each check appends a line to `.pomeranian/runs.jsonl`: status, verdict, the tools that
+  ran and why others did not, rounds, the stop, cost and the measure's failing checks.
+  `report.mjs` turns them into each tool's run rate, the top skip reasons and the checks
+  that fail most, so a tool that keeps being skipped shows before it costs a release.
+- `POMERANIAN_TOOLS_DIR` points the routing at another folder of installed tools; a test
+  uses it so the machine's own never count.
+
 ## Slow pages, pictures and redesigns
 
 - **Say what "answered" looks like** (`--ready`) rather than raising the wait, which only
