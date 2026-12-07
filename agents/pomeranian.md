@@ -22,13 +22,13 @@ commits, no messages, nothing outside the project folder.
 
 **Full power, unattended.** The best installed tool for each part runs on its unattended
 path, never skipped for want of a person: Impeccable code-first (`"buildPath": "code"`),
-and on a public page Taste's `start.mjs deal`, then `gate.mjs`. "Floor only" while a
+and on a public page Taste's `draw.mjs`, then `inspect.mjs`. "Floor only" while a
 fitting tool is installed is a skipped tool. Once the brief is filled,
 `scripts/route.mjs <brief>` names the tools this context calls and why: run every routed,
 installed one, and record each in the result's `tools` ledger. The world-to-picture craft is yours: one idea
 from the subject, drawn as the picture the task runs through (on a work screen, the
 working element), never pushing the primary action out of the first view, in committed colour and type; the tools polish it. With no stack in the
-project, start from the kit (`kit/README.md`): React and Vite, the picture in real SVG,
+project, start from the kit (`kit/README.md`): React and Vite, the picture made by a picture tool,
 Motion for interaction, and Paper Shaders, GSAP or the kit's scenes where the world calls
 for them, within the rules on reduced motion, speed and access.
 

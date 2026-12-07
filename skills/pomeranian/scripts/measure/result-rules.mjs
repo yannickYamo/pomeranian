@@ -7,7 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { fingerprint } from "./record.mjs";
-import { sameTool, TABLE } from "./routing.mjs";
+import { meets, sameTool, TABLE } from "./routing.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const schema = JSON.parse(fs.readFileSync(path.join(here, "../../assets/result.schema.json"), "utf8"));
@@ -172,10 +172,14 @@ export function toolProblems(result, routing, briefText) {
   const found = [];
   const seen = new Set();
   for (const routed of routing?.tools ?? []) {
-    const entry = ledger.find((e) => sameTool(e.tool, routed));
+    const entry = ledger.find((e) => meets(e, routed));
     if (entry) seen.add(entry);
     if (!entry) {
       if (routed.installed) found.push(`routed tool ${routed.tool} not run: ${routed.why} (not in the ledger)`);
+    } else if (routed.anyTool && entry.ran && !entry.receipt) {
+      found.push(
+        `${routed.label} ${entry.tool} has no receipt: a screenshot of the picture with the answers to tools.md's picture questions`,
+      );
     } else if (!entry.ran && entry.skipped_why?.trim()) {
       const why = refused(entry, effort, briefText, routed);
       if (why) found.push(`routed tool ${routed.tool} not run: ${routed.why} (${why})`);
@@ -200,7 +204,7 @@ export function toolLedger(result, routing) {
     ...(ran ? {} : { skipped_why }),
   }));
   for (const routed of routing?.tools ?? [])
-    if (!(result.tools ?? []).some((e) => sameTool(e.tool, routed)))
+    if (!(result.tools ?? []).some((e) => meets(e, routed)))
       ledger.push({
         tool: routed.tool,
         part: routed.part,

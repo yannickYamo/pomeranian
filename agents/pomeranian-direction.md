@@ -15,7 +15,7 @@ The skill is in your agent's skills folder (for example `~/.claude/skills/pomera
 1. Brief the tool in its own format from the pack (`tools.md`, "Briefing each tool"):
    - **Impeccable:** `PRODUCT.md` in its schema, the surface brief with the feature
      order and the rut, `"buildPath": "code"`, then its world step and `concept-seed`.
-   - **Taste** (a public page only): `start.mjs deal` with the world sentence and the
+   - **Taste** (a public page only): `draw.mjs` with the world sentence and the
      pack's section order, then the chosen one in full.
    - **A reference:** capture it (`from-a-reference.md`).
 2. Let the tool deal. Answer its questions from the pack. Where nobody can answer, take

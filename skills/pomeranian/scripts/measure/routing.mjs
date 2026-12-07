@@ -105,7 +105,22 @@ export const TABLE = [
         ? null
         : c.existing
           ? ["critique", "a public page: its consistency and copy checks"]
-          : ["directions", "a new public page: start.mjs deal, then gate.mjs"],
+          : ["directions", "a new public page: draw.mjs deals the direction, then inspect.mjs"],
+  },
+  {
+    // Any picture tool the builder has meets this row: the ledger names the one it used.
+    tool: "picture",
+    label: "picture tool",
+    anyTool: true,
+    when: (c) =>
+      c.picture
+        ? [
+            "picture",
+            c.surface === "app screen" || c.surface === "unknown"
+              ? "the working element made by a picture tool, the data on top in real text"
+              : "the main picture made by a picture tool, never hand-drawn strokes; judged on a screenshot",
+          ]
+        : null,
   },
   {
     tool: "transitions-dev",
@@ -216,8 +231,8 @@ export function route(text, dirs = toolDirs()) {
   for (const row of TABLE) {
     const hit = row.when(context);
     if (!hit) continue;
-    const installed = dirs.some((dir) => existsSync(dir) && isFile(path.join(dir, row.tool, "SKILL.md")));
-    tools.push({ tool: row.tool, label: row.label, part: hit[0], why: hit[1], installed });
+    const installed = row.anyTool || dirs.some((dir) => existsSync(dir) && isFile(path.join(dir, row.tool, "SKILL.md")));
+    tools.push({ tool: row.tool, label: row.label, part: hit[0], why: hit[1], installed, ...(row.anyTool && { anyTool: true }) });
   }
   return { surface: context.surface, job: context.job, guessed: context.guessed, tools };
 }
@@ -227,3 +242,6 @@ export const sameTool = (name, row) => {
   const n = String(name).replace(/`/g, "").trim().toLowerCase();
   return n === row.tool || n === row.label.toLowerCase();
 };
+
+/** A ledger entry meets a routed row by its name, or, for a row any tool meets, by its part. */
+export const meets = (entry, row) => (row.anyTool ? entry.part === row.part || sameTool(entry.tool, row) : sameTool(entry.tool, row));

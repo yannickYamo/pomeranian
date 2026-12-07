@@ -69,6 +69,27 @@ test("choreograph enters a public page or a visited screen, and on a screen work
   assert.equal(chosen(unknown), undefined);
 });
 
+test("a brief that needs a picture routes a picture tool that any tool meets, with a receipt", () => {
+  const withPicture = appBrief.replace("Needs:** forms", "Needs:** forms, picture");
+  const routing = route(withPicture, tools);
+  const pic = routing.tools.find((t) => t.tool === "picture");
+  assert.equal(pic.part, "picture");
+  assert.equal(pic.installed, true);
+  assert.match(pic.why, /working element/);
+  assert.match(route(publicBrief, tools).tools.find((t) => t.tool === "picture").why, /never hand-drawn/);
+  assert.equal(names(route(appBrief, tools)).includes("picture"), false);
+  const others = ranAll(routing).filter((t) => t.tool !== "picture");
+  const run = (picture) => toolProblems({ ...good, tools: [...others, ...picture] }, routing, withPicture);
+  assert.deepEqual(run([entry("hairline", { part: "picture", receipt: "picture.md" })]), []);
+  assert.match(run([entry("hairline", { part: "picture" })]).join(), /picture tool hairline has no receipt/);
+  assert.match(run([]).join(), /routed tool picture not run/);
+  assert.ok(
+    toolLedger({ ...good, tools: [...others, entry("hairline", { part: "picture", receipt: "p" })] }, routing).some(
+      (t) => t.tool === "hairline",
+    ),
+  );
+});
+
 test("a label without bold or a list marker reads the same", () => {
   const loose = route(readFileSync(fixture("brief-loose.md"), "utf8"), tools);
   assert.equal(loose.surface, "visited");

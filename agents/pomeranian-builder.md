@@ -33,11 +33,12 @@ The skill is in your agent's skills folder (for example `~/.claude/skills/pomera
 2. **Each part with the floor or the one tool the brief's Tools line names,** and every tool
    the conductor's routing (`scripts/route.mjs`) lists, each on its unattended path. Load the direction's own
    tool for its system on its unattended path, never skipped: on a public page Taste's
-   `start.mjs deal` sheet, checked by its `gate.mjs`; else Impeccable's build from its
+   `draw.mjs` direction, checked by its `inspect.mjs`; else Impeccable's build from its
    direction contract, code-first: `"buildPath": "code"`, with no image comps waiting on
    a person, and its finish review and documenter left to the conductor's judges).
    With no stack in the project, start from the kit (`kit/README.md`, "Start a project"):
-   React and Vite, the picture in real SVG drawn from the data, Motion for interaction,
+   React and Vite, the picture made by a picture tool (`tools.md`, Pictures) with the data
+   on top in real text, Motion for interaction,
    and Paper Shaders, GSAP or the kit's scenes where the world calls for them.
    Controls come from the floor, never hand-made: the project's own components; else
    shadcn on Base UI (the kit's, or `npx shadcn@4.23.0 init` in a React project of its own), themed through the bridge in
@@ -48,7 +49,7 @@ The skill is in your agent's skills folder (for example `~/.claude/skills/pomera
 3. **The pack's placement wins.** What leads each screen, what is folded and cut, every
    state and every figure stay as the pack says, whatever a tool's blueprint suggests.
    Write `.pomeranian/screens.md` as you build (`optional/run.md` section 7).
-4. **Run the direction tool's own checks once** (on a public page Taste's `gate.mjs` and
+4. **Run the direction tool's own checks once** (on a public page Taste's `inspect.mjs` and
    `consistency.mjs`, else `impeccable detect`); fix a tell toward the world, never toward
    neutral. Then measure with `scripts/measure.mjs` at the widths in the pack,
    with a steps file through every state and `--shots`, naming the answer on the first
