@@ -3,14 +3,15 @@
 //
 //   node route.mjs <BRIEF.md> [--json]
 //
-// Reads the filled brief's Job, Register and what it says the work needs (a picture, motion,
-// forms, charts, a model), and prints every tool the context routes (references/tools.md),
+// Reads the filled brief's Register, Job, World, Delight moment and Needs lines (labels with or
+// without bold), and prints every tool the context routes (references/tools.md),
 // each with its part and the reason. A tool is installed when <dir>/<name>/SKILL.md exists in
 // $POMERANIAN_TOOLS_DIR (folders joined by the path delimiter), else in ~/.claude/skills,
 // ~/.codex/skills or a skills folder under ~/.claude/plugins; one that is not is listed as
 // "not installed", never an error. Every routed, installed tool runs on its unattended path,
 // and the result's `tools` ledger records it; result-check.mjs --brief holds the ledger to
-// this list. Exit 0, or 2 when the brief cannot be read.
+// this list. Without a filled Needs line the needs are guessed from the brief's words, said
+// in the output and as "guessed": true in --json. Exit 0, or 2 when the brief cannot be read.
 
 import { readFileSync } from "node:fs";
 import { route } from "./measure/routing.mjs";
@@ -43,6 +44,7 @@ function main(argv) {
   for (const t of routing.tools)
     console.log(`  ${t.part.padEnd(partWidth)}  ${t.tool.padEnd(width)}  ${t.installed ? "" : "not installed: "}${t.why}`);
   if (routing.surface === "unknown") console.log("  (the brief's Register is not filled: read as an app screen)");
+  if (routing.guessed) console.log("  (needs guessed from the brief's words; fill the Needs line)");
   return 0;
 }
 

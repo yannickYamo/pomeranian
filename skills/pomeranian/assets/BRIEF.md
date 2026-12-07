@@ -19,6 +19,7 @@ from the project's evidence; no answer keeps the suggestion.
 - **Screens:** <per screen: its jobs ranked by who and how often; what leads; what is folded away and why; what is cut and why (`references/screens.md`)>
 - **Register:** <worked in all day (no decoration; the world lives in the main working element) | visited (the world may own the screen) | public page (the world is the argument)>
 - **World:** <This product is [a world], and its answer is drawn as [the picture], where people [do the main task]. The picture's job, and that it leads the first screen at roughly 35–55% of it with the main task running through it (`references/look.md` section 2)>
+- **Needs:** <from: picture, motion, gestures, forms, charts, dialogs or tables, a model, a scroll story, a product demo, existing product; or none. The tools are routed from this line>
 - **Direction:** <the one taken, with type pair, palette, hero and motion signature; the others not taken, one line each>
 - **The bar:** <two or three products in this category, to put the pictures beside>
 - **Visuals:** <per visual: its one sentence, the family (`references/visuals.md`), and the real steps, names, figures and screen it carries; else "none">

@@ -787,6 +787,10 @@ expect "route public" "not installed: every finish, after make-interfaces-feel-b
 env "$tools_env" node "$here/route.mjs" "$here/fixtures/brief-app.md" >"$out" 2>&1
 refuse "route app" "design-taste-frontend"
 expect "route app" "user-entered content: worst-case data"
+refuse "route app" "around a model"
+env "$tools_env" node "$here/route.mjs" "$here/fixtures/brief-loose.md" >"$out" 2>&1
+expect "route loose" "route: visited, job see now"
+expect "route loose" "(needs guessed from the brief's words; fill the Needs line)"
 env "$tools_env" node "$here/route.mjs" "$here/fixtures/brief-app.md" --json \
   | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
 g.tools = r.tools.map((t) => ({ tool: t.tool, part: t.part, why: t.why, ran: t.installed, ...(t.installed ? {} : { skipped_why: "not installed" }) }));

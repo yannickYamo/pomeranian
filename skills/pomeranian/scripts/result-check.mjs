@@ -75,7 +75,7 @@ const briefOf = (result, options) =>
 
 // One line per check in .pomeranian/runs.jsonl, for report.mjs. A folder that cannot be
 // written is said once on stderr, never a failure of the check.
-function log(result, options, status, found, ledger) {
+function log(result, options, status, found, ledger, routing) {
   const failing = (() => {
     const at = [
       result.receipts?.measure,
@@ -95,6 +95,7 @@ function log(result, options, status, found, ledger) {
     verdict: result.verdict,
     measure_exit: result.measure_exit,
     effort: result.effort ?? "standard",
+    ...(routing ? { routing: routing.guessed ? "guessed" : "declared" } : {}),
     tools: ledger,
     rounds: result.rounds,
     stopped_by: result.stopped_by,
@@ -141,12 +142,12 @@ function main(argv) {
   if (found.length) {
     console.log(`result: ${found.length} problem(s)`);
     for (const line of found) console.log(`  ${line}`);
-    log(result, options, "invalid", found, ledger);
+    log(result, options, "invalid", found, ledger, routing);
     return 1;
   }
   const { status, why } = standing(result, options.file);
-  console.log(`result: valid, ${status}${why.length ? ` (${why.join("; ")})` : ""}; ${toolSummary(ledger)}`);
-  log(result, options, status, [], ledger);
+  console.log(`result: valid, ${status}${why.length ? ` (${why.join("; ")})` : ""}; ${toolSummary(ledger, routing?.guessed)}`);
+  log(result, options, status, [], ledger, routing);
   return options.require && RANK[status] < RANK[options.require] ? 1 : 0;
 }
 

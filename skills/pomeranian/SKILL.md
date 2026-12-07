@@ -43,7 +43,7 @@ the final say. Pomeranian brings the questions, suggested answers and the practi
    picture that draws it large, with the main task running through it.
    From a link, screenshot or named style: `references/from-a-reference.md`. A named
    effect or trend: `references/effects-and-trends.md`. An illustration, scene or picture:
-   `references/visuals.md`.
+   `references/visuals.md`. Then fill the brief's Needs line: the tools are routed from it.
 5. **The tools.** `references/tools.md`: the floor and the default stack first, then one
    tool per job, each with its reason in the brief. Once the brief's Job, Register, World
    and Delight lines are filled, `scripts/route.mjs <brief>` names every tool the context

@@ -45,12 +45,43 @@ test("a tool that is not installed is listed as such, never an error", () => {
   );
 });
 
-test("motion is routed when the brief has a delight moment or a picture, not on a quiet work screen", () => {
+test("motion is routed when the Needs line names motion or a picture, not on a quiet work screen", () => {
   const pub = route(publicBrief, tools);
   assert.ok(["animate", "choreograph", "transitions-dev"].every((t) => names(pub).includes(t)));
   assert.match(pub.tools.find((t) => t.tool === "animate").why, /kiln glows/);
   assert.ok(!names(route(appBrief, tools)).some((t) => ["animate", "choreograph"].includes(t)));
-  assert.ok(names(route(appBrief.replace("Visuals:** none", "Visuals:** the ticket strip"), tools)).includes("choreograph"));
+  assert.ok(names(route(appBrief.replace("Needs:** forms", "Needs:** forms, picture"), tools)).includes("choreograph"));
+});
+
+test("a label without bold or a list marker reads the same", () => {
+  const loose = route(readFileSync(fixture("brief-loose.md"), "utf8"), tools);
+  assert.equal(loose.surface, "visited");
+  assert.equal(loose.job, "see now");
+  assert.ok(names(loose).includes("animate"));
+  assert.equal(route("Register: public page\nJob: learn\nNeeds: none\n", tools).surface, "public page");
+});
+
+test("a work screen that mentions chat as a channel routes no model tools when Needs leaves the model out", () => {
+  const app = route(appBrief, tools);
+  assert.equal(app.guessed, false);
+  assert.ok(!names(app).includes("transitions-dev"));
+  assert.doesNotMatch(JSON.stringify(app), /model|streamed/);
+  const model = route(appBrief.replace("Needs:** forms", "Needs:** forms, a model"), tools);
+  assert.match(model.tools.find((t) => t.tool === "transitions-dev").why, /around a model/);
+});
+
+test("without a Needs line the needs are guessed, and said to be", () => {
+  const guessed = route(appBrief.replace(/^- \*\*Needs:.*$/m, ""), tools);
+  assert.equal(guessed.guessed, true);
+  assert.ok(names(guessed).includes("transitions-dev"));
+  const result = { ...good, tools: ranAll(guessed) };
+  assert.match(toolSummary(toolLedger(result, guessed), guessed.guessed), /^tools, guessed routing, \d+\/\d+ ran/);
+});
+
+test("Needs none routes only the tools every build calls", () => {
+  const none = (register) => names(route(`- **Register:** ${register}\n- **Delight moment:** a check settles\n- **Needs:** none\n`, tools));
+  assert.deepEqual(none("worked in all day"), ["impeccable", "make-interfaces-feel-better", "emil-design-eng"]);
+  assert.deepEqual(none("public page"), ["impeccable", "design-taste-frontend", "make-interfaces-feel-better", "emil-design-eng"]);
 });
 
 test("a form routes hostile content and accessibility", () => {

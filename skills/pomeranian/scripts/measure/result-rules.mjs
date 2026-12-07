@@ -210,10 +210,13 @@ export function toolLedger(result, routing) {
   return ledger;
 }
 
-/** "tools 5/6 ran (skipped: emil-design-eng — not installed)", or that no ledger was kept. */
-export function toolSummary(ledger) {
+/**
+ * "tools 5/6 ran (skipped: emil-design-eng — not installed)", or that no ledger was kept;
+ * "tools, guessed routing, …" when the brief had no Needs line to route by.
+ */
+export function toolSummary(ledger, guessed = false) {
   if (!ledger.length) return "no tool ledger";
   const skipped = ledger.filter((e) => !e.ran);
-  const ran = `tools ${ledger.length - skipped.length}/${ledger.length} ran`;
+  const ran = `tools${guessed ? ", guessed routing," : ""} ${ledger.length - skipped.length}/${ledger.length} ran`;
   return skipped.length ? `${ran} (skipped: ${skipped.map((e) => `${e.tool} — ${e.skipped_why}`).join("; ")})` : ran;
 }
