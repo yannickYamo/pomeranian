@@ -123,7 +123,7 @@ export const TABLE = [
     label: "choreograph",
     // A screen worked in all day has no entrance: only its view swaps and sheets move together.
     when: (c) =>
-      c.surface === "app screen"
+      c.surface === "app screen" || c.surface === "unknown"
         ? c.motion || c.gestures
           ? ["motion", "view swaps and sheets move as one, never an entrance"]
           : null
