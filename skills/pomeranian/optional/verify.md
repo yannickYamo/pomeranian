@@ -72,12 +72,11 @@ export default async function steps({ page, check, phone }) {
 - A last line, `Next:`, with the one next step: the first failing check to fix, the walk
   to add, or the review. Two runs failing the same checks say "no progress".
 - Pictures with `--shots` are the window; `--full-shots` takes whole pages.
-- A warning when the steps reach a state by script (a fired event, a write into the page,
-  a jump by address), with the line: no person can do that. A line that must says why
-  at its end, `// scripted: <reason>`.
-- With `--agent-walk`, the steps may find controls only by role and name (`getByRole`,
-  `getByLabel`); any other way stops the walk. It passing means an agent can use the
-  product (`references/beyond-the-screen.md`).
+- A warning when a state was reached by a click no person made (a script's), judged by
+  what the page saw, whatever code the steps used: no person can do that.
+- With `--agent-walk`, every press must land on a control with a role and a name, and a
+  click by script fails. Write the steps by role and name (`getByRole`, `getByLabel`).
+  It passing means an agent can use the product (`references/beyond-the-screen.md`).
 
 ## Slow pages, pictures and redesigns
 

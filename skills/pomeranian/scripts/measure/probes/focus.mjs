@@ -10,7 +10,10 @@ import { inPage } from "./helpers.mjs";
 // removed, hid or disabled it and focus fell to the page, a keyboard user starts over.
 // Presses are counted outside the page (`__pomeranianPress`), so a walk across several
 // pages keeps its count. A press is a pointer going down or Enter or Space, so a label
-// that forwards its click to its input counts once. Installed as an init script.
+// that forwards its click to its input counts once. Each press is sent out with what it
+// landed on (its role and name, so an --agent-walk can be held to them), and a click no
+// person made (a script's, with no real press just before it) is sent out too, whatever
+// code the steps file used to make it. Installed as an init script.
 export function pressTracker(h) {
   let last = null;
   let lastPressed = null;
@@ -26,15 +29,35 @@ export function pressTracker(h) {
     settleFocus();
     return lost.splice(0);
   };
+  const ROLES = `${h.CONTROL},[role=option],[role=menuitemcheckbox],[role=menuitemradio],[role=combobox],[role=slider],[role=treeitem],[role=gridcell],[role=searchbox],[role=textbox],[role=spinbutton]`;
+  let lastReal = 0;
   const press = (event) => {
     settleFocus();
     last = event.target?.closest?.(`${h.CONTROL},[role=option]`) ?? null;
     lastPressed = last ?? lastPressed;
-    window.__pomeranianPress?.();
+    const on = event.type === "keydown" ? document.activeElement : event.target;
+    const control = on?.closest?.(ROLES) ?? null;
+    window.__pomeranianPress?.({
+      role: Boolean(control),
+      name: Boolean(control && h.accessibleText(control)),
+      what: h.label(control ?? on),
+    });
   };
-  addEventListener("pointerdown", (event) => event.isTrusted && event.isPrimary && press(event), true);
-  const key = (event) => event.isTrusted && !event.repeat && (event.key === "Enter" || event.key === " ") && press(event);
+  const real = (event) => event.isTrusted && (lastReal = Date.now());
+  addEventListener("pointerdown", (event) => real(event) && event.isPrimary && press(event), true);
+  const key = (event) => real(event) && !event.repeat && (event.key === "Enter" || event.key === " ") && press(event);
   addEventListener("keydown", key, true);
+  addEventListener("input", real, true);
+  // A library that forwards a real press (a label to its field, a button to a file
+  // picker) clicks by script just after it: that is still the person's press.
+  addEventListener(
+    "click",
+    (event) => {
+      if (event.isTrusted || Date.now() - lastReal < 500 || event.target?.matches?.("input[type=file]")) return;
+      window.__pomeranianScripted?.(h.label(event.target));
+    },
+    true,
+  );
 }
 
 // How each tab stop looks where focus could show, and which one has focus.

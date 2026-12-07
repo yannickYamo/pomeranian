@@ -1,0 +1,70 @@
+// The run record and its one next step: "no progress" only when the same measurement
+// fails the same checks twice; a run that stops writes its own record.
+import assert from "node:assert/strict";
+import { mkdtempSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { afterEach, beforeEach, test } from "node:test";
+import { recordRun, recordStopped } from "../measure/record.mjs";
+
+const home = process.cwd();
+let folder;
+beforeEach(() => {
+  folder = realpathSync(mkdtempSync(path.join(tmpdir(), "pomeranian-record-")));
+  process.chdir(folder);
+});
+afterEach(() => process.chdir(home));
+
+const report = (...failing) => ({
+  fail: failing.length,
+  warn: 0,
+  widths: [{ width: 390, states: { "as loaded": { fail: Object.fromEntries(failing.map((name) => [name, ["x"]])), warn: {}, info: {} } } }],
+});
+const options = (extra = {}) => ({ url: "http://127.0.0.1/", widths: [390], steps: null, ...extra });
+const record = () => JSON.parse(readFileSync(path.join(folder, ".pomeranian", "measure-last.json"), "utf8"));
+const NO_PROGRESS = /no progress/;
+
+test("the first failing run names the first check to fix", () => {
+  assert.match(recordRun(report("text under 12 px"), options(), 1), /^Next: fix "text under 12 px" first/);
+  assert.equal(record().exit, 1);
+  assert.deepEqual(record().failing, ["text under 12 px"]);
+});
+
+test("the same measurement failing the same checks twice is no progress", () => {
+  recordRun(report("a", "b"), options(), 1);
+  assert.match(recordRun(report("b", "a"), options(), 1), NO_PROGRESS);
+});
+
+test("a fix that changes what fails is progress", () => {
+  recordRun(report("a", "b"), options(), 1);
+  assert.doesNotMatch(recordRun(report("a"), options(), 1), NO_PROGRESS);
+});
+
+test("another width, dark or another page is a new measurement", () => {
+  recordRun(report("a"), options(), 1);
+  assert.doesNotMatch(recordRun(report("a"), options({ widths: [1280] }), 1), NO_PROGRESS);
+  assert.doesNotMatch(recordRun(report("a"), options({ widths: [1280], dark: true }), 1), NO_PROGRESS);
+  assert.doesNotMatch(recordRun(report("a"), options({ widths: [1280], dark: true, url: "http://127.0.0.1/b" }), 1), NO_PROGRESS);
+});
+
+test("a changed steps file is a new measurement", () => {
+  const steps = path.join(folder, "walk.mjs");
+  writeFileSync(steps, "export default async () => {};");
+  recordRun(report("a"), options({ steps }), 1);
+  writeFileSync(steps, "export default async ({ check }) => check('x');");
+  assert.doesNotMatch(recordRun(report("a"), options({ steps }), 1), NO_PROGRESS);
+});
+
+test("a clean run leads to the walk, then to the review", () => {
+  assert.match(recordRun(report(), options(), 0), /--steps/);
+  const steps = path.join(folder, "walk.mjs");
+  writeFileSync(steps, "export default async () => {};");
+  assert.match(recordRun(report(), options({ steps }), 0), /pomeranian-review/);
+});
+
+test("a run that stops replaces the record, so an older one never stands in for it", () => {
+  recordRun(report(), options(), 0);
+  recordStopped("--steps: walk.mjs does not exist");
+  assert.equal(record().exit, 2);
+  assert.equal(record().states, 0);
+});

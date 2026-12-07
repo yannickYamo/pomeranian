@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<title>Order fixture</title>
+<style>
+  body { font: 16px/1.5 system-ui; margin: 24px; background: #fff; color: #111; max-width: 60ch; }
+  #go { display: inline-block; font: inherit; min-height: 44px; min-width: 44px; padding: 10px 16px; border-radius: 8px; border: 0; background: #1d4ed8; color: #fff; cursor: pointer; }
+  #go:active { transform: translateY(1px); }
+</style>
+</head>
+<body>
+<!-- As served, "Place order" is a div with no role: a person can click it, an agent finding
+     controls by role and name cannot. ?good makes it a button. -->
+<main>
+  <h1>Your basket</h1>
+  <p>Two coffees, €7.40.</p>
+  <div id="go">Place order</div>
+  <p id="said" role="status"></p>
+</main>
+<script>
+  if (location.search === "?good") document.getElementById("go").outerHTML = '<button id="go" type="button">Place order</button>';
+  document.getElementById("go").addEventListener("click", () => {
+    document.getElementById("said").textContent = "Order placed. It arrives at 9:46.";
+  });
+</script>
+</body>
+</html>

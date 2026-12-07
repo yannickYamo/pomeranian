@@ -87,8 +87,12 @@ async function openContext(browser, options, { viewport, phone, steps, pressed }
   });
   if (options.har) await context.routeFromHAR(options.har, { notFound: "fallback" });
   await context.addInitScript(watchLayoutShift);
-  await context.exposeBinding("__pomeranianPress", () => {
+  await context.exposeBinding("__pomeranianPress", (source, landed) => {
     pressed.count++;
+    if (landed) pressed.landed.push(landed);
+  });
+  await context.exposeBinding("__pomeranianScripted", (source, what) => {
+    pressed.scripted.push(String(what));
   });
   await context.addInitScript({ content: `(${pressTracker})((${pageHelpers})());` });
   await context.addInitScript({ content: announceScript(pageHelpers) });
@@ -170,7 +174,7 @@ export async function measureWidth(browser, width, options, steps, run) {
   const viewport = { width, height: phone ? 844 : 800 };
   const states = Object.create(null); // a state may be called anything, "constructor" included
   const loaded = (states["as loaded"] = { fail: {}, warn: {}, info: {} });
-  const pressed = { count: 0 };
+  const pressed = { count: 0, landed: [], scripted: [] };
   const context = await openContext(browser, options, { viewport, phone, steps, pressed });
   const page = await context.newPage();
   const consoleErrors = new Set();
