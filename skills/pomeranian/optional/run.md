@@ -200,7 +200,8 @@ The conductor rules on a judge's request marked "breaks <rule>" or on two judges
 opposite things, writes the ruling down, and sends the builder only ruled fixes, worst
 first. An agent that times out is recorded unknown, never a pass. `quick` and `layout`
 run no fleet. Without agents, the same parts run in one context and the hand-over says
-"self-reviewed"; builder and judge are never the same agent when a second can be started.
+"self-reviewed"; builder and judge are never one agent when a second can be started,
+as a new run of the agent's own command line if nothing else.
 
 The conductor never lets a tool decide what leads a screen or drop a figure, state or
 step; never accepts the category's own look; never paints over a tool's art while the

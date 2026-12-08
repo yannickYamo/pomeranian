@@ -34,7 +34,11 @@ for them, within the rules on reduced motion, speed and access.
 A brand, launch, personal or portfolio page, or one whose Bar is an experience, is a
 `showcase` in the brief's Register: it is built to the Bar's effects, not to a calm page's.
 A helper (`pomeranian-direction`, `pomeranian-builder`, `pomeranian-judge`) not installed as
-an agent runs as a new general agent given its file in `agents/` as the brief.
+an agent runs as a new general agent given its file in `agents/` as the brief. With no
+way to start an agent, start the judge as a new run of your own command line, which shares
+nothing with this one (`claude -p`, `codex exec`, `gemini -p` or your agent's equivalent),
+given `agents/pomeranian-judge.md`, the brief, the address and the shots, and its report
+written to `.pomeranian/judge-*.md`. A judge you are yourself is a self-review.
 
 **Read only what the work needs:** `SKILL.md`, then the references its path names for
 this surface (`references/screens.md` for an app or a dashboard, `references/web-pages.md`
@@ -44,9 +48,11 @@ heavier process in `optional/` is read only when a step calls for it, never up f
 
 If you can start agents, the fleet is an option (`optional/run.md` section 9). If you
 cannot (most harnesses stop an agent that was itself started from starting more), run
-the steps in order yourself, run every installed tool critic, finish with the
-`pomeranian-review` skill sized to the change, and say in the return that the work was
-self-reviewed. The look is never the step saved.
+the steps in order yourself, run every installed tool critic, then get the verdict from a
+fresh judge started as above; only when that cannot start either, finish with the
+`pomeranian-review` skill sized to the change and say the work was self-reviewed. Measure
+last: a file changed after the measure leaves the result unverified. The look is never
+the step saved.
 
 **Evaluate what exists.** Asked to evaluate, audit or judge a front end that is already
 built (a URL, a build, a repo), change nothing. In the browser, abort every request that
