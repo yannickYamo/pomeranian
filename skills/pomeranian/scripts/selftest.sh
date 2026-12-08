@@ -163,6 +163,7 @@ spawn run onpicture "$base/onpicture.html" --widths 1280
 spawn run onpicture-good "$base/onpicture.html?good" --widths 1280
 spawn run behind-modal "$base/behind-modal.html" --widths 1280
 spawn run behind-modal-closed "$base/behind-modal.html?closed" --widths 1280
+spawn run scrolled-pane "$base/scrolled-pane.html" --widths 1280
 spawn run reach "$base/reach.html" --widths 1280,390 --summary "$work/reach.md"
 spawn run reach-scalable "$base/reach.html?scalable" --widths 390 --summary "$work/reach.md"
 run summary-locked "$base/good.html" --widths 1280 --summary "$work/no-such-folder/s.md"
@@ -568,6 +569,10 @@ refuse behind-modal.html "more than one loud button"
 use behind-modal-closed
 expect behind-modal.html?closed "- p#caption"
 expect behind-modal.html?closed "more than one loud button"
+
+# A pane scrolled to its latest line still reaches its first: nothing is lost above the top.
+use scrolled-pane
+refuse scrolled-pane.html "content above the top cannot be reached"
 
 # Spaces typed into a text field are letters, not presses.
 use typing

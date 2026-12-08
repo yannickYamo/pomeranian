@@ -258,6 +258,9 @@ export function route(text, dirs = toolDirs(), ask = "") {
   const context = contextOf(text);
   const f = readBrief(text);
   const asked = namedEffects([ask, ...LOOK_LINES.map((k) => f[k] ?? "")].join("\n"));
+  // The person's own words are credited to them; the rest came from the brief's look lines.
+  const theirs = new Set(namedEffects(ask).map((e) => e.name));
+  const by = (e) => (theirs.has(e.name) ? "asked for" : "the brief names");
   const pictures = asked.filter((e) => e.kind === "picture");
   if (pictures.length) context.picture = true;
   const has = (folder) => dirs.some((dir) => existsSync(dir) && isFile(path.join(dir, folder, "SKILL.md")));
@@ -267,7 +270,7 @@ export function route(text, dirs = toolDirs(), ask = "") {
     if (!hit) continue;
     let why = hit[1];
     if (row.tool === "picture" && pictures.length)
-      why = pictures.map((e) => `asked for ${e.name}: ${e.tool}${e.also ? ` (or ${e.also})` : ""}; ${e.practice}`).join(" | ");
+      why = pictures.map((e) => `${by(e)} ${e.name}: ${e.tool}${e.also ? ` (or ${e.also})` : ""}; ${e.practice}`).join(" | ");
     tools.push({
       tool: row.tool,
       label: row.label,
@@ -279,12 +282,19 @@ export function route(text, dirs = toolDirs(), ask = "") {
   }
   for (const e of asked.filter((x) => x.kind !== "picture")) {
     const tool = e.skill ?? (e.tool === "floor" ? slug(e.name) : e.tool);
-    const why = `asked for ${e.name}: ${e.tool === "floor" ? "the floor" : e.tool}${e.also ? ` (or ${e.also})` : ""}; ${e.practice}; not ${e.not}`;
+    const why = `${by(e)} ${e.name}: ${e.tool === "floor" ? "the floor" : e.tool}${e.also ? ` (or ${e.also})` : ""}; ${e.practice}; not ${e.not}`;
     const routed = tools.find((t) => t.tool === tool);
     if (routed) routed.why += ` | ${why}`;
     else tools.push({ tool, label: e.tool === "floor" ? e.name : e.tool, part: "asked", why, installed: e.skill ? has(e.skill) : true });
   }
-  return { surface: context.surface, job: context.job, guessed: context.guessed, asked: asked.map((e) => e.name), tools };
+  return {
+    surface: context.surface,
+    job: context.job,
+    guessed: context.guessed,
+    asked: asked.filter((e) => theirs.has(e.name)).map((e) => e.name),
+    briefed: asked.filter((e) => !theirs.has(e.name)).map((e) => e.name),
+    tools,
+  };
 }
 
 /** A ledger entry's name read as the table's: the folder name or the tools.md name, any case. */

@@ -121,8 +121,14 @@ test("an effect the user names routes its tool and practice; a picture effect jo
 test("effects are read from the user's words and the brief's look lines, never from customer lines", () => {
   const customer = appBrief.replace(/^- \*\*Job:/m, "- **Who and the moment before:** a baker who sells toast and drags crates\n- **Job:");
   assert.deepEqual(route(customer, tools).asked, []);
+  assert.deepEqual(route(customer, tools).briefed, []);
   const look = appBrief.replace(/^- \*\*Job:/m, "- **Direction:** a holographic badge on the plan\n- **Job:");
-  assert.deepEqual(route(look, tools).asked, ["holographic"]);
+  // The brief's own words are routed but never credited to the person.
+  const fromBrief = route(look, tools);
+  assert.deepEqual(fromBrief.asked, []);
+  assert.deepEqual(fromBrief.briefed, ["holographic"]);
+  assert.match(fromBrief.tools.find((t) => t.why.includes("holographic")).why, /the brief names holographic/);
+  assert.deepEqual(route(look, tools, "make it holographic").asked, ["holographic"]);
   assert.deepEqual(
     namedEffects("parallax, 3D and grain")
       .map((e) => e.name)

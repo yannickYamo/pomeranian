@@ -57,6 +57,7 @@ function main(argv) {
   for (const t of routing.tools)
     console.log(`  ${t.part.padEnd(partWidth)}  ${t.tool.padEnd(width)}  ${t.installed ? "" : "not installed: "}${t.why}`);
   if (routing.asked.length) console.log(`  (asked for: ${routing.asked.join(", ")})`);
+  if (routing.briefed.length) console.log(`  (the brief names: ${routing.briefed.join(", ")})`);
   if (routing.surface === "unknown") console.log("  (the brief's Register is not filled: read as an app screen)");
   if (routing.guessed) console.log("  (needs guessed from the brief's words; fill the Needs line)");
   return 0;

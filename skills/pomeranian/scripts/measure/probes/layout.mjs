@@ -88,9 +88,10 @@ export function aboveTopLaw({ add, h, p }) {
     const fixed = getComputedStyle(el).position === "fixed";
     // A skip link is reached by the keyboard; a bar parked by a transform slides in.
     const skipLink = el.closest("a[href^='#'],button");
+    // So is text a scrolled pane holds above its own top: scrolling the pane back reaches it.
     let parked = false;
     for (let node = el; node && node !== document.body && !parked; node = node.parentElement) {
-      parked = getComputedStyle(node).transform !== "none";
+      parked = getComputedStyle(node).transform !== "none" || (node !== el && node.scrollTop > 0);
     }
     if (!fixed && !skipLink && !parked && el.getBoundingClientRect().bottom <= 0)
       add("fail", "content above the top cannot be reached", h.label(el));

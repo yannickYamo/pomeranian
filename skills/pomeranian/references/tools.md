@@ -17,7 +17,7 @@
 6. A third-party install, MCP, hook or paid account needs the owner's yes after a read of
    its source. Rows marked **(yes)** wait for it; meanwhile the next row runs.
 
-**Conflict.** One world owns the screen: the tool whose direction won writes the system,
+**Conflict.** The brief's World line binds over a tool's direction. One world owns the screen: the tool whose direction won writes the system,
 and others give parts, never a second look; a clashing part is redone in the world. The
 winning tool's critic binds; the other's advises. The brief's placement beats any tool's
 layout, and this guide's task rules beat a tool's house rules (no section entrances, no key
@@ -81,13 +81,13 @@ Each pick is a Tools line entry, keyed by the part names in
 | Motion skills (`animate`, `choreograph`, `gestures`) | One animation decided in order; several together; drag and sheets | A delight moment no recipe covers | A standard transition | Skill | The moment |
 | GSAP (`gsap-*` skills) | Timelines and scroll scrubbing | A sequence or scroll scene | One enter or hover | npm | The moment |
 | NumberFlow | A figure that rolls to its new value | A figure changes in place | Static figures | `npm i -E @number-flow/react@0.6.2` | The format |
-| sakuga-vfx | A control that reacts like hand-drawn animation, then rests plain | A playful product: the one confirm the delight plan names | A work screen; a form; money, health or an error; a second moment | `npx shadcn@4.23.0 add finktheartist/sakuga-vfx/<control>` (commit `58e1fae`), MIT, one file per control, calm under reduced motion | Its `--sk-*` colours set from the tokens; the moment |
+| sakuga-vfx | A control that reacts like hand-drawn animation, then rests plain | A playful product: the one confirm the delight plan names | A work screen; a form; money, health or errors; a second moment | `npx shadcn@4.23.0 add finktheartist/sakuga-vfx/<control>` (commit `58e1fae`), MIT, calm under reduced motion | Its `--sk-*` colours set from the tokens; the moment |
 | oil-motion **(yes)** | Frames from a video driven by scroll, pointer or drag | Footage to scrub | No footage; else GSAP on a `<canvas>` | Python, ffmpeg | The footage |
 | **Signature effects** (`signature`, `3d`) | | | | | |
 | Paper Shaders | Grounds and pictures: dither, halftone, grain, mesh | A public page's ground; a dithered picture on a quiet screen | Behind work content | `npm i -E @paper-design/shaders-react@0.0.82`, any stack | A still for reduced motion |
 | WebGL fluid (`webgl-fluid-enhanced`) | Colour that swirls like ink behind the pointer | A public page whose world is ink or liquid | Behind reading; a work screen | `npm i -E webgl-fluid-enhanced@0.8.0`, MIT, any stack; runs every frame until paused | The palette in hex; the atmosphere rules (`effects-and-trends.md`) |
 | `epic-design` | Scroll storytelling in 2.5D, no WebGL | A cinematic public page | A work screen | Skill | Scenes in the brief's order |
-| scroll-craft **(yes)** | A whole page where scroll is the timeline: scrubbed video, pinned acts | A public page whose brief is the scroll experience itself | A product screen; one scroll scene (GSAP); 2.5D effects in a normal page (`epic-design`) | Plugin (MIT), Chrome, ffmpeg; its generation is a paid service, off unless the owner says yes | Real brand photos and footage, or that yes |
+| scroll-craft **(yes)** | A whole page where scroll is the timeline: scrubbed video, pinned acts | A public page whose brief is the scroll experience itself | A product screen; one scroll scene (GSAP); 2.5D (`epic-design`) | Plugin (MIT), Chrome, ffmpeg; its paid generation off without the owner's yes | Real brand photos and footage, or that yes |
 | React Three Fiber with drei | Real 3D, compressed by glTF-Transform | A page built around one object | Decoration | npm, heavy | A model or a primitive |
 | Stable Fast 3D **(yes: the photo leaves the machine)** | One photo or sketch to a textured GLB | This product's own object in a diorama or hero; nothing procedural or CC0 fits | A clay object; a character | Hosted Space or local on CPU (`Stability-AI/stable-fast-3d`, commit `ff21fc4`); Stability Community License, ends above $1M revenue; the GLB is yours | `blender-web-3d-skill` to compress; a still |
 | Spark **(yes)** | A real place or product as a gaussian splat, mixed with three.js | A hero where the real thing, captured, is the point | Anything a photo does as well | `npm i -E @sparkjsdev/spark@2.4.0`, MIT; capture with a phone app | A compressed SPZ or SOG file; a poster still |
@@ -102,7 +102,7 @@ Each pick is a Tools line entry, keyed by the part names in
 | pixelfx | Pixel-art effects as small code: fire, sparks, pickups, transitions | A game, or a product whose world is pixel art | Any other product | `npm i github:patch-gg/pixelfx#5294518`, or copy one effect's file, MIT | A palette ramp from the tokens; a still for reduced motion (it has none) |
 | `stageshow` | The product's own UI as the hero; cursor demos | The product is the picture | A screenshot is enough | Skill | The built screens |
 | HyperFrames **(yes)** | A product film from plain HTML | A product film | A still; a demo inside the page (`stageshow`); a directed film with its own score (huashu-motion) | `npm i -E hyperframes@0.10.15`, Apache-2.0; Node 22, ffmpeg; its cloud parts need a second yes | Stageshow screens, the timing tokens |
-| huashu-motion **(yes)** | A launch film an agent directs, with a score, steered frame by frame | The owner wants a scored film | The built screens filmed as they are (HyperFrames); a demo inside the page (`stageshow`) | `npx skills add alchaincyf/huashu-motion` (v0.6.1, commit `69b9195`), MIT; Node 22, Chrome, ffmpeg; its character and music are not MIT | The page's address, world, palette, timing |
+| huashu-motion **(yes)** | A launch film an agent directs, with a score, steered frame by frame | The owner wants a scored film | The built screens filmed as they are (HyperFrames); a demo inside the page (`stageshow`) | `npx skills add alchaincyf/huashu-motion` (v0.6.1, commit `69b9195`), MIT; Node 22, Chrome, ffmpeg; character and music not MIT | The page's address, world, palette, timing |
 | Remotion **(yes)** | A product film in React | The project already uses Remotion | Any other film (HyperFrames) | `npm i -E remotion@4.0.548`; free up to three people, then paid | Stageshow screens |
 | **Polish and critique** (`polish`, `critique`; `pomeranian-review` runs them; a pick only when polish is the job) | | | | | |
 | Impeccable (`detect`, `polish`, `critique`) | Detector and critic; polish keeps the look | Its direction won (binds), else advises | | Model calls; `critique` only from the session; with a live canvas, `detect` reads the built files | Running page, bar |
@@ -125,7 +125,7 @@ score ignored), Limora, paid template libraries. An MCP loads only for its job.
 Translate the brief into each tool's format; never paste it whole. The world sentence and
 the bar travel with every tool's brief. Answer its questions from the brief. **With nobody
 to answer, each tool runs its unattended path, never skipped:** Impeccable code-first
-(`"buildPath": "code"`), Taste's `draw.mjs` (it deals three directions; with nobody to
+(`"buildPath": "code"`, its interview answered from the brief), Taste's `draw.mjs` (it deals three directions; with nobody to
 choose, take the first) and then `inspect.mjs` on a public page.
 "Floor only" while a fitting tool is installed is a skipped tool. `scripts/route.mjs`
 applies this table to a filled brief and prints each routed tool with its part and reason;

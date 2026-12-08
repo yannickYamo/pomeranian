@@ -45,7 +45,7 @@ export default async function steps({ page, check, phone }) {
 }
 ```
 - **End on the outcome with the brief's budget:** `check(name, { presses, seconds })`
-  fails a state reached over budget; a see-now job ends `check("answer", { presses: 0 })`
+  fails a state reached over budget, presses counted from the walk's start; a see-now job ends `check("answer", { presses: 0 })`
   before any press.
 - **Name the answer:** `await answer("#zone")` after a `check` fails that state when the
   element the customer came for is outside the first view at that width, or covered by
