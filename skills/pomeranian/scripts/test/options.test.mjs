@@ -59,6 +59,7 @@ const refused = [
   [["u", "--widths", "wide"], /--widths needs numbers/],
   [["u", "--widths", "1280,0"], /--widths needs numbers/],
   [["u", "--widths", "1366x"], /--widths needs numbers/],
+  [["u", "--widths", "1366x768,1366x900"], /names a width twice/],
   [["u", "--scale", "13,x"], /--scale needs numbers/],
   [["u", "--timeout", "0"], /--timeout needs a number of seconds from 1 to 3600/],
   [["u", "--timeout", "4000"], /--timeout needs a number of seconds/],

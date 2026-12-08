@@ -86,12 +86,13 @@ export async function film(page, loaded, options, width) {
   // A still screen paints nothing new: the frame before holds across the sheet.
   const cells = sample(before ? [{ at: 0, data: before }, ...frames] : frames, fps, ms);
   if (!cells.length) return push(loaded.warn, "film: no frame was painted while it moved", what);
-  const png = await sheet(page, cells, `${what} at ${width} px: a frame every ${Math.round(1000 / fps)} ms`);
+  const label = String(what).replace(/[&<>]/g, (c) => `&#${c.charCodeAt(0)};`);
+  const png = await sheet(page, cells, `${label} at ${width} px: a frame every ${Math.round(1000 / fps)} ms`);
   const dir = options.shots ?? path.join(".pomeranian", "film");
   mkdirSync(dir, { recursive: true });
   const file = path.join(dir, `film-${width}.png`);
   writeFileSync(file, png);
   loaded.info["film (read it frame by frame: overshoot, jitter, a flash, what moves first)"] = [
-    `${file}: ${cells.length} frames over ${ms} ms, ${frames.length} painted`,
+    `${file}: ${cells.length} frames over ${cells.at(-1).t} ms, ${frames.length} painted`,
   ];
 }

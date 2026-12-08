@@ -171,6 +171,7 @@ spawn run slow-paint "$base/slow-paint.html" --widths 390 --sweep
 spawn run slow-paint-ok "$base/slow-paint.html?ok" --widths 390 --sweep
 spawn run phone-nav "$base/phone-nav.html" --widths 1280,390
 spawn run phone-nav-ok "$base/phone-nav.html?ok" --widths 390
+spawn run phone-nav-tabs "$base/phone-nav.html?tabs" --widths 390
 spawn run film "$base/film.html" --widths 1280 --film "text=Open" --shots "$work/film"
 spawn run film-none "$base/film.html" --widths 1280 --film "#missing"
 spawn run scrolled-pane "$base/scrolled-pane.html" --widths 1280
@@ -602,8 +603,12 @@ use phone-nav
 expect phone-nav.html "FAIL the navigation is gone on the phone, with no menu to open it"
 use phone-nav-ok
 refuse "phone-nav.html?ok" "the navigation is gone"
+use phone-nav-tabs
+refuse "phone-nav.html?tabs" "the navigation is gone"
 use film
-expect film.html "film-1280.png: "
+expect film.html "film-1280.png: 15 frames over 1167 ms"
+# The movement itself was painted, not only the still before it.
+grep -qE "film-1280.png: .*, ([2-9]|[1-9][0-9]+) painted" "$out" || { echo "film: the movement was not painted"; status=1; }
 [ -s "$work/film/film-1280.png" ] || { echo "film: no contact sheet was written"; status=1; }
 use film-none
 expect "film.html #missing" "FAIL film: nothing to set moving"

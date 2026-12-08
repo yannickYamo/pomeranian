@@ -172,6 +172,16 @@ test("a project too large to fingerprint gives no fingerprint", () => {
   assert.match(fingerprint(folder), /^[0-9a-f]{64}$/);
 });
 
+test("a rebuild after the measure leaves the fingerprint alone; a source change does not", () => {
+  writeFileSync("page.html", "1");
+  const before = fingerprint(folder);
+  mkdirSync("dist", { recursive: true });
+  writeFileSync("dist/page.html", "2");
+  assert.equal(fingerprint(folder), before);
+  writeFileSync("page.html", "22");
+  assert.notEqual(fingerprint(folder), before);
+});
+
 test("self-reviewed, an empty judge report or no measure is at most provisional", () => {
   measuredNow();
   writeFileSync(".pomeranian/judge-walk.md", "");

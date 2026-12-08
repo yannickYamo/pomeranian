@@ -79,6 +79,7 @@ export function parseArgs(argv) {
     .map((s) => s.trim().split("x").map(Number));
   if (!sizes.every(([w, hgt]) => w > 0 && (hgt === undefined || hgt > 0)))
     throw new Error("--widths needs numbers, as in 1280,390 or 1366x768");
+  if (new Set(sizes.map(([w]) => w)).size < sizes.length) throw new Error("--widths names a width twice");
   for (const name of ["scale"]) {
     if (flags[name] !== undefined && !numbers(flags[name]).every((n) => n > 0)) throw new Error(`--${name} needs numbers, as in 1280,390`);
   }
@@ -118,7 +119,7 @@ export function parseArgs(argv) {
     axe: Boolean(flags.axe),
     config: flags.config ?? null,
     film: flags.film
-      ? { what: flags.film, fps: count(flags["film-fps"], 12, "--film-fps"), ms: count(flags["film-ms"], 1200, "--film-ms") }
+      ? { what: flags.film, fps: count(flags["film-fps"], 12, "--film-fps") || 12, ms: count(flags["film-ms"], 1200, "--film-ms") }
       : null,
     limits: LIMITS,
   };

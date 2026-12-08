@@ -129,7 +129,8 @@ export function untriedControls(h) {
 // On a phone, a site's navigation hidden away with nothing to open it: the visitor cannot
 // get anywhere. A nav counts as there when one of its links is on screen, or when a
 // control can open it: one in the nav or the page's header, one that names the nav in
-// aria-controls, or one named as a menu.
+// aria-controls, or one named as a menu. Another nav outside the footer with a link on
+// screen (a phone's tab bar standing in for the desktop links) is a way around too.
 export function phoneNavLaw({ add, h, opts }) {
   if (!opts.phone) return;
   const onScreen = (el) => {
@@ -137,10 +138,14 @@ export function phoneNavLaw({ add, h, opts }) {
     const r = el.getBoundingClientRect();
     return r.right > 0 && r.left < innerWidth;
   };
+  const navs = [...document.querySelectorAll("nav, [role=navigation]")].filter(
+    (nav) => !nav.parentElement?.closest("nav, [role=navigation]"),
+  );
+  const linksOf = (nav) => [...nav.querySelectorAll("a[href]")];
+  if (navs.some((nav) => !nav.closest("footer, [role=contentinfo]") && linksOf(nav).some(onScreen))) return;
   const openers = [...document.querySelectorAll("button, [role=button], summary, [aria-expanded], [aria-controls]")].filter(onScreen);
-  for (const nav of document.querySelectorAll("nav, [role=navigation]")) {
-    if (nav.parentElement?.closest("nav, [role=navigation]")) continue;
-    const links = [...nav.querySelectorAll("a[href]")];
+  for (const nav of navs) {
+    const links = linksOf(nav);
     if (links.length < 2 || links.some(onScreen)) continue;
     const header = nav.closest("header, [role=banner]");
     const ids = [nav, ...nav.querySelectorAll("[id]"), ...(nav.parentElement ? [nav.parentElement] : [])]

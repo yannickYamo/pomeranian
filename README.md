@@ -105,7 +105,8 @@ It works with any coding agent that reads skills, whatever the model behind it: 
 In Claude Code it also installs as a plugin, skills and agents together:
 
 ```
-/plugin install pomeranian --marketplace yannickYamo/pomeranian
+/plugin marketplace add yannickYamo/pomeranian
+/plugin install pomeranian@pomeranian
 ```
 
 The measure then needs `npm install` once, in the installed `skills/pomeranian` folder.

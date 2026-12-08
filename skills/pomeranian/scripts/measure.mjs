@@ -7,6 +7,7 @@
 //                          [--sample <hosts|none>]
 //                          [--inventory <file.json>] [--compare <before.json>] [--har <file.har>]
 //                          [--summary <file.md>] [--axe] [--config <file.json>]
+//                          [--film "<css selector>"|scroll] [--film-fps 12] [--film-ms 1200]
 //
 // FAIL  a measurable law is broken (exit code 1).
 // WARN  a craft rule looks broken; a person or a reviewer decides.
@@ -55,6 +56,9 @@
 // --axe    also run axe-core at every state, if the project measure.mjs is run from has
 //          it installed: serious and critical findings fail, the others warn. It is never
 //          installed here; without it the report says axe was not run.
+// --film   film one movement (a press on the selector, or one screen of scroll) as a
+//          contact sheet, a frame every 1000/--film-fps ms for --film-ms; then the steps
+//          start again from the address.
 //
 // Order within a width: the page as loaded, the keyboard pass, --press, then the steps.
 // Only what is on screen is compared for collisions, so a steps file scrolls to what

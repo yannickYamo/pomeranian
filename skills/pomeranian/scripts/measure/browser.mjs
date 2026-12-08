@@ -152,7 +152,8 @@ async function measureReady(page, options, steps, walk) {
   if (options.press) await timePress(page, options.press, loaded, options.limits.pressMs);
   if (options.film) {
     await film(page, loaded, options, width);
-    await page.reload({ waitUntil: "load", timeout: options.timeoutMs });
+    // The filmed press may have left the page: the steps start from the address, not a reload.
+    await page.goto(options.url, { waitUntil: "load", timeout: options.timeoutMs });
     await waitUntilReady(page, options, loaded);
   }
   loaded.untried = await inPage(page, untriedControls);

@@ -128,7 +128,8 @@ export function standing(result, resultFile) {
   if (!record) why.push(result.measure_exit === null ? "not measured" : "no run record backs the measure");
   else if (record.exit !== 0 || !record.states) why.push("the run record is not a clean measure");
   else if (!record.steps) why.push("the measure walked no journey (--steps)");
-  else if (!record.project?.fingerprint) why.push("the run record has no project fingerprint");
+  else if (!record.project?.fingerprint)
+    why.push("the run record has no project fingerprint (over 50,000 files or unreadable: measure from the project's own folder)");
   else if (fingerprint(record.project.folder) !== record.project.fingerprint) why.push("files changed after the measure");
   else measured = true;
   let judged = false;

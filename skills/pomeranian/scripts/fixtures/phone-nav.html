@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#ffffff" />
     <title>A phone with no way around: the site's links hidden on small screens</title>
     <!-- At phone widths the header's links are hidden and nothing opens them. ?ok adds a
-     Menu button that names the links in aria-controls. -->
+     Menu button that names the links in aria-controls; ?tabs adds a tab bar of its own. -->
     <style>
       body {
         margin: 0;
@@ -38,11 +38,15 @@
       main {
         padding: 0 24px;
       }
+      .tabs {
+        display: none;
+      }
       @media (max-width: 600px) {
-        nav {
+        header nav {
           display: none;
         }
-        .ok header button {
+        .ok header button,
+        .tabs-on .tabs {
           display: block;
         }
       }
@@ -58,8 +62,10 @@
       <h1>Your bike, fixed at your door</h1>
       <p>One visit a month, a fixed price, and the parts are on us.</p>
     </main>
+    <nav class="tabs" aria-label="Tabs"><a href="#plans">Plans</a><a href="#help">Help</a></nav>
     <script>
       if (location.search.includes("ok")) document.body.className = "ok";
+      if (location.search.includes("tabs")) document.body.className = "tabs-on";
     </script>
   </body>
 </html>

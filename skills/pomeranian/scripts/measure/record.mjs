@@ -12,17 +12,31 @@ import { createHash } from "node:crypto";
 import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
+const OUTPUT = new Set([
+  "node_modules",
+  "dist",
+  "build",
+  "out",
+  "target",
+  "coverage",
+  "test-results",
+  "playwright-report",
+  "venv",
+  "__pycache__",
+]);
+
 /**
  * A fingerprint of the files under `folder`: a hash of each file's path, size and time of
- * last change, sorted. node_modules, .git and every folder whose name starts with a dot are
- * left out, so the run record, the steps history and tools' caches never count. Over `cap`
- * files, or a folder that cannot be read, gives null: not fingerprinted.
+ * last change, sorted. Every folder whose name starts with a dot, dependencies and what tools
+ * write (builds, coverage, test reports) are left out, so a rebuild or the run record never
+ * counts; the sources do. Over `cap` files, or a folder that cannot be read, gives null:
+ * not fingerprinted.
  */
 export function fingerprint(folder, cap = 50_000) {
   const lines = [];
   const walk = (dir) => {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
-      if (entry.isDirectory() && (entry.name === "node_modules" || entry.name.startsWith("."))) continue;
+      if (entry.isDirectory() && (OUTPUT.has(entry.name) || entry.name.startsWith("."))) continue;
       const at = path.join(dir, entry.name);
       if (entry.isDirectory()) walk(at);
       else {

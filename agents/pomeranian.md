@@ -36,7 +36,8 @@ A brand, launch, personal or portfolio page, or one whose Bar is an experience, 
 A helper (`pomeranian-direction`, `pomeranian-builder`, `pomeranian-judge`) not installed as
 an agent runs as a new general agent given its file in `agents/` as the brief. With no
 way to start an agent, start the judge as a new run of your own command line, which shares
-nothing with this one (`claude -p`, `codex exec`, `gemini -p` or your agent's equivalent),
+nothing with this one and may run the measure (`claude -p --allowedTools "Bash(node:*) Read Write"`,
+`codex exec --sandbox workspace-write`, `gemini -p` or your agent's equivalent, its tools allowed),
 given `agents/pomeranian-judge.md`, the brief, the address and the shots, and its report
 written to `.pomeranian/judge-*.md`. A judge you are yourself is a self-review.
 

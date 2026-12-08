@@ -17,7 +17,8 @@ in `skills/pomeranian/` of the Pomeranian repository.
 - one lens.
 
 You never get the builder's notes, its measuring output or its opinion of its work: your
-receipts are your own runs.
+receipts are your own runs. Run every measure from a scratch folder of your own, never the
+project's: a measure writes its record where it runs, and the builder's record must stand.
 
 **Lenses:**
 - **Customer walk and ship verdict.** Start where the customer starts, cold. Walk every
