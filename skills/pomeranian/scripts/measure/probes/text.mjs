@@ -80,7 +80,8 @@ export function readElement(c, el) {
   const drawn = el.closest("svg"); // a drawing's text scales with the drawing
   if (!drawn && !text.sizes.has(size)) text.sizes.set(size, h.label(el));
   if (size < 12 && !drawn) add("warn", "text under 12 px", `${h.label(el)} at ${size}px`);
-  if (el.closest("[disabled],[aria-disabled=true]")) return;
+  // Disabled, or behind an open modal where the page is inert: its contrast is not judged.
+  if (el.closest("[disabled],[aria-disabled=true]") || h.behindModal(el)) return;
   const bg = p.ground(el);
   const needed = size >= 24 || (size >= 18.66 && parseInt(cs.fontWeight, 10) >= 700) ? 3 : 4.5;
   if (!bg || p.onPicture(el)) return pictured(c, el, cs, needed);

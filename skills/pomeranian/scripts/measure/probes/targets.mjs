@@ -95,7 +95,7 @@ export function firstScreenLaws({ add, h, p, targets }) {
   });
   add("info", "choices on the first screen (Hick)", String(firstScreen.length));
   const loud = firstScreen.filter((el) => {
-    if (!el.matches("button,a,[role=button],input[type=submit]")) return false;
+    if (!el.matches("button,a,[role=button],input[type=submit]") || h.behindModal(el)) return false;
     const fill = p.rgba(getComputedStyle(el).backgroundColor);
     if (fill[3] < 0.6) return false;
     const saturated = Math.max(fill[0], fill[1], fill[2]) - Math.min(fill[0], fill[1], fill[2]) > 60;

@@ -2,6 +2,15 @@
   "about": "Effects a user or a brief may name, each to the tool that makes it and the practice it follows. scripts/route.mjs routes every effect named in the brief or in --ask, and --effects [kind] lists them to recommend from. `tool` is named in references/tools.md or effects-and-trends.md; `skill` is its folder when it is a skill; `floor` means the project's own CSS and components, no tool. A picture effect joins the routed picture tool.",
   "effects": [
     {
+      "name": "illustration",
+      "kind": "picture",
+      "words": ["illustration", "illustrations", "illustrated", "real pictures", "not icons"],
+      "tool": "React Three Fiber",
+      "also": "the kit's scenes, hairline-create, Taste's assets.mjs; pick by the picture questions",
+      "practice": "one illustrated scene of the customer's world in one style, every picture on the page from it",
+      "not": "icons, clip-art or a few strokes"
+    },
+    {
       "name": "isometric scene",
       "kind": "picture",
       "words": ["isometric", "isometry", "axonometric"],
@@ -230,6 +239,16 @@
       "tool": "NumberFlow",
       "practice": "a figure that changes in place rolls; tabular figures",
       "not": "a static figure counting up on load"
+    },
+    {
+      "name": "alive",
+      "kind": "motion",
+      "words": ["feels alive", "feel alive", "come alive", "comes alive", "alive", "lively"],
+      "tool": "animate",
+      "skill": "animate",
+      "also": "choreograph for several parts",
+      "practice": "one signature motion in the picture that acts out the promise, micro-interactions where earned, paused off screen",
+      "not": "a page of entrances or a loop behind reading"
     },
     {
       "name": "micro-interactions",

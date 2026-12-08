@@ -34,8 +34,8 @@ on Base UI, Motion and every proven part, already themed. From the repo root, wi
 Then write `src/App.tsx` (it default-exports the app; `src/main.tsx` mounts it), set the
 `<title>` in `index.html`, and import parts by the `@/` alias (`@/components/ui/button`,
 `@/components/motion/number-ticker`, `@/components/blocks/data-table`, `@/components/scenes/…`).
-Draw the world's picture as SVG in a component of its own, computed from the data, and move
-it with `motion/react`. Put the journey in `<name>.walk.mjs` beside `package.json`, naming the
+Make the world's picture with a picture tool (`route.mjs --effects picture`) in a component
+of its own, the data on top in real text, and move it with `motion/react`. Put the journey in `<name>.walk.mjs` beside `package.json`, naming the
 answer with `answer("<selector>")`. `npm run lint`, `npm test` and `npm run build` work as in
 the kit; serve with `npx vite preview --host 127.0.0.1 --port <port> --strictPort` and
 measure with `measure.mjs <url> --steps <name>.walk.mjs --widths 1280,390`. Keep

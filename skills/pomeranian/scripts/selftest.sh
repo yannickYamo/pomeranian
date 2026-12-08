@@ -160,6 +160,8 @@ spawn run media "$base/media.html" --widths 1280
 spawn run media-good "$base/media.html?good" --widths 1280,390
 spawn run onpicture "$base/onpicture.html" --widths 1280
 spawn run onpicture-good "$base/onpicture.html?good" --widths 1280
+spawn run behind-modal "$base/behind-modal.html" --widths 1280
+spawn run behind-modal-closed "$base/behind-modal.html?closed" --widths 1280
 spawn run reach "$base/reach.html" --widths 1280,390 --summary "$work/reach.md"
 spawn run reach-scalable "$base/reach.html?scalable" --widths 390 --summary "$work/reach.md"
 run summary-locked "$base/good.html" --widths 1280 --summary "$work/no-such-folder/s.md"
@@ -557,6 +559,14 @@ refuse media.html "- video#far \"Film far\" has no poster"
 use media-good
 expect "media.html?good" "0 failing check(s)"
 refuse "media.html?good" "a video"
+
+# Behind an open modal the page is inert: its caption and its loud button are not judged.
+use behind-modal
+refuse behind-modal.html "p#caption"
+refuse behind-modal.html "more than one loud button"
+use behind-modal-closed
+expect behind-modal.html?closed "- p#caption"
+expect behind-modal.html?closed "more than one loud button"
 
 # Text on a picture is judged against the pixels behind it, not the page's colour.
 use onpicture

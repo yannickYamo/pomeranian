@@ -130,6 +130,7 @@ test("effects are read from the user's words and the brief's look lines, never f
     ["3D model", "grain", "parallax"],
   );
   assert.deepEqual(namedEffects("a grainy photo; 3dprinted"), []);
+  assert.deepEqual(namedEffects("it feels alive, with real illustrations, not icons").map((e) => e.name), ["illustration", "alive"]);
 });
 
 test("a label without bold or a list marker reads the same", () => {

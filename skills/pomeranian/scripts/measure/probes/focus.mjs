@@ -179,7 +179,11 @@ function settledModalFocus() {
   };
   const read = () => {
     const a = document.activeElement;
-    const inside = [...document.querySelectorAll("[data-pomeranian-modal]")].some((d) => d.contains(a));
+    // A native modal <dialog> makes the page inert; Tab past its last control goes to the
+    // browser's own controls, which the page reads as body: that is not an escape.
+    const native = !!document.querySelector("dialog[data-pomeranian-modal]:modal");
+    const inside =
+      [...document.querySelectorAll("[data-pomeranian-modal]")].some((d) => d.contains(a)) || (native && (!a || a === document.body));
     const text = (a?.textContent || "").trim().replace(/\s+/g, " ").slice(0, 30);
     return { inside, name: `${a ? a.tagName.toLowerCase() : "nothing"} "${text}"` };
   };

@@ -92,7 +92,10 @@ export const TABLE = [
     label: "Impeccable",
     when: (c) =>
       c.surface === "public page" && !c.existing
-        ? ["critique", "every build: detect and critique; Taste's direction binds on a new public page"]
+        ? [
+            "critique",
+            "every build: detect (the built files when a canvas runs), its critique by the art judge; Taste's direction binds on a new public page",
+          ]
         : [
             "directions",
             `${c.existing ? "an existing product or site" : `an ${c.surface === "visited" ? "app visited" : "app screen"}`}: builds code-first from its direction contract, then detect and polish`,
