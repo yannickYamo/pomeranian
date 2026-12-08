@@ -81,13 +81,13 @@ Each pick is a Tools line entry, keyed by the part names in
 | Motion skills (`animate`, `choreograph`, `gestures`) | One animation decided in order; several together; drag and sheets | A delight moment no recipe covers | A standard transition | Skill | The moment |
 | GSAP (`gsap-*` skills) | Timelines and scroll scrubbing | A sequence or scroll scene | One enter or hover | npm | The moment |
 | NumberFlow | A figure that rolls to its new value | A figure changes in place | Static figures | `npm i -E @number-flow/react@0.6.2` | The format |
-| sakuga-vfx | A control that reacts like hand-drawn animation, then rests plain | A playful product: the one confirm the delight plan names | A work screen; a form; money, health or errors; a second moment | `npx shadcn@4.23.0 add finktheartist/sakuga-vfx/<control>` (commit `58e1fae`), MIT, calm under reduced motion | Its `--sk-*` colours set from the tokens; the moment |
+| sakuga-vfx | A control that reacts like hand-drawn animation, then rests plain | A playful product: the one confirm the delight plan names | A work screen; a form; money, health or errors; a second moment | `npx shadcn@4.23.0 add finktheartist/sakuga-vfx/<control>` (commit `58e1fae`), MIT, calm under reduced motion | `--sk-*` colours from the tokens; the moment |
 | oil-motion **(yes)** | Frames from a video driven by scroll, pointer or drag | Footage to scrub | No footage; else GSAP on a `<canvas>` | Python, ffmpeg | The footage |
 | **Signature effects** (`signature`, `3d`) | | | | | |
 | Paper Shaders | Grounds and pictures: dither, halftone, grain, mesh | A public page's ground; a dithered picture on a quiet screen | Behind work content | `npm i -E @paper-design/shaders-react@0.0.82`, any stack | A still for reduced motion |
 | WebGL fluid (`webgl-fluid-enhanced`) | Colour that swirls like ink behind the pointer | A public page whose world is ink or liquid | Behind reading; a work screen | `npm i -E webgl-fluid-enhanced@0.8.0`, MIT, any stack; runs every frame until paused | The palette in hex; the atmosphere rules (`effects-and-trends.md`) |
 | `epic-design` | Scroll storytelling in 2.5D, no WebGL | A cinematic public page | A work screen | Skill | Scenes in the brief's order |
-| scroll-craft **(yes)** | A whole page where scroll is the timeline: scrubbed video, pinned acts | A public page whose brief is the scroll experience itself | A product screen; one scroll scene (GSAP); 2.5D (`epic-design`) | Plugin (MIT), Chrome, ffmpeg; its paid generation off without the owner's yes | Real brand photos and footage, or that yes |
+| scroll-craft **(yes)** | A whole page where scroll is the timeline: scrubbed video, pinned acts | A public page whose brief is the scroll experience itself | A product screen; one scroll scene (GSAP); 2.5D (`epic-design`) | Plugin (MIT), Chrome, ffmpeg; paid generation off without the owner's yes | Real brand photos and footage, or that yes |
 | React Three Fiber with drei | Real 3D, compressed by glTF-Transform | A page built around one object | Decoration | npm, heavy | A model or a primitive |
 | Stable Fast 3D **(yes: the photo leaves the machine)** | One photo or sketch to a textured GLB | This product's own object in a diorama or hero; nothing procedural or CC0 fits | A clay object; a character | Hosted Space or local on CPU (`Stability-AI/stable-fast-3d`, commit `ff21fc4`); Stability Community License, ends above $1M revenue; the GLB is yours | `blender-web-3d-skill` to compress; a still |
 | Spark **(yes)** | A real place or product as a gaussian splat, mixed with three.js | A hero where the real thing, captured, is the point | Anything a photo does as well | `npm i -E @sparkjsdev/spark@2.4.0`, MIT; capture with a phone app | A compressed SPZ or SOG file; a poster still |
@@ -126,7 +126,7 @@ Translate the brief into each tool's format; never paste it whole. The world sen
 the bar travel with every tool's brief. Answer its questions from the brief. **With nobody
 to answer, each tool runs its unattended path, never skipped:** Impeccable code-first
 (`"buildPath": "code"`, its interview answered from the brief), Taste's `draw.mjs` (it deals three directions; with nobody to
-choose, take the first) and then `inspect.mjs` on a public page.
+choose, take the first, written into the brief's Direction) and then `inspect.mjs` on a public page.
 "Floor only" while a fitting tool is installed is a skipped tool. `scripts/route.mjs`
 applies this table to a filled brief and prints each routed tool with its part and reason;
 the result's ledger marks each as run, or why not (not installed; a person needed and no

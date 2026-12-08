@@ -103,7 +103,7 @@ failed twice): change the approach once, or hand over with `stopped_by: "no prog
    `.pomeranian/result.json`; `node scripts/result-check.mjs <file>` checks it against its
    receipts and gives it a status: verified (measured clean along a journey on the project
    as it is now, by the run record's fingerprint of its files, and judged ship by a fresh
-   judge after that measure), provisional (one of the two), unverified or blocked. The caller adds `--journey <file>` to require its walk and `--require verified`
+   judge after that measure: so the final shots, then the measure, then the judges, listing only the last round's reports), provisional (one of the two), unverified or blocked. The caller adds `--journey <file>` to require its walk and `--require verified`
    to accept nothing less, and `--brief <file>` to hold the ledger to that brief's routing.
 
 An answered open decision is written to `.pomeranian/rulings.md` in the project; read it

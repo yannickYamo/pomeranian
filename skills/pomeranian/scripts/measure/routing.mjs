@@ -257,7 +257,13 @@ const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 export function route(text, dirs = toolDirs(), ask = "") {
   const context = contextOf(text);
   const f = readBrief(text);
-  const asked = namedEffects([ask, ...LOOK_LINES.map((k) => f[k] ?? "")].join("\n"));
+  // A direction the brief marks "not taken" is a rejected option, never an ask.
+  const taken = (line) =>
+    line
+      .split(/[;\n]/)
+      .filter((part) => !/\bnot taken\b/i.test(part))
+      .join("\n");
+  const asked = namedEffects([ask, ...LOOK_LINES.map((k) => taken(f[k] ?? ""))].join("\n"));
   // The person's own words are credited to them; the rest came from the brief's look lines.
   const theirs = new Set(namedEffects(ask).map((e) => e.name));
   const by = (e) => (theirs.has(e.name) ? "asked for" : "the brief names");

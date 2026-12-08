@@ -129,6 +129,11 @@ test("effects are read from the user's words and the brief's look lines, never f
   assert.deepEqual(fromBrief.briefed, ["holographic"]);
   assert.match(fromBrief.tools.find((t) => t.why.includes("holographic")).why, /the brief names holographic/);
   assert.deepEqual(route(look, tools, "make it holographic").asked, ["holographic"]);
+  const rejected = appBrief.replace(
+    /^- \*\*Job:/m,
+    "- **Direction:** a holographic badge on the plan; an exploded view (not taken)\n- **Job:",
+  );
+  assert.deepEqual(route(rejected, tools).briefed, ["holographic"]);
   assert.deepEqual(
     namedEffects("parallax, 3D and grain")
       .map((e) => e.name)
