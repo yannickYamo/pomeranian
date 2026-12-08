@@ -20,7 +20,7 @@
 **Conflict.** The brief's World line binds over a tool's direction. One world owns the screen: the tool whose direction won writes the system,
 and others give parts, never a second look; a clashing part is redone in the world. The
 winning tool's critic binds; the other's advises. The brief's placement beats any tool's
-layout, and this guide's task rules beat a tool's house rules (off a showcase, no section entrances; no key
+layout, and this guide's task rules and the user's reference beat a tool's house rules (off a showcase, no section entrances; no key
 message in an accordion, one picture style); a tool's counts advise.
 
 **Signature.** A public page or a new product ships one effect of its own (the `signature`

@@ -278,3 +278,11 @@ test("a detailed ask in plain words names every effect it describes", () => {
     ["3D model", "bent images", "generated art", "pinned scene", "self-drawing line", "smooth scroll", "text fill on scroll"],
   );
 });
+
+test("a reference the user gave is the direction: Taste only advises", () => {
+  const taste = (brief) => route(brief, tools).tools.find((t) => t.tool === "design-taste-frontend");
+  assert.equal(taste("Register: showcase\nJob: learn\nNeeds: none\nReference: none\n").part, "directions");
+  const ref = taste("Register: showcase\nJob: learn\nNeeds: none\nReference: the site the user sent\n");
+  assert.equal(ref.part, "critique");
+  assert.match(ref.why, /reference is the direction/);
+});

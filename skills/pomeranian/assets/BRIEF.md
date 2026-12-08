@@ -21,6 +21,7 @@ from the project's evidence; no answer keeps the suggestion.
 - **World:** <This product is [a world], and its answer is drawn as [the picture], where people [do the main task]. The picture's job. On a public page or a visited screen it leads the first screen at roughly 35–55% of it; on a screen worked in all day it is the main working element. Either way the main task runs through it and the answer and primary action stay in the first view (`references/look.md` section 2)>
 - **Needs:** <from: picture, motion, gestures, forms, charts, dialogs or tables, a model, a scroll story, a product demo, existing product; or none. The tools are routed from this line>
 - **Direction:** <the one taken, with type pair, palette, hero and motion signature; the others not taken, one line each>
+- **Reference:** <a site or picture the user gave to match, or none: it is then the direction>
 - **The bar:** <two or three products in this category, to put the pictures beside>
 - **Visuals:** <per visual: its one sentence, the family (`references/visuals.md`), and the real steps, names, figures and screen it carries; else "none">
 - **Copy:** <the file of words from the project's writing tool, if any: final wording, placed and never rewritten; a length that does not fit is an open decision. Else "written here, in the customer's words">

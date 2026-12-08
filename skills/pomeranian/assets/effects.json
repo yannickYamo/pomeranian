@@ -407,7 +407,7 @@
     {
       "name": "logo marquee",
       "kind": "layout",
-      "words": ["marquee", "logo wall", "logo carousel", "ticker"],
+      "words": ["marquee", "logo wall", "logo carousel"],
       "tool": "floor",
       "practice": "real customers only, paused on hover and under reduced motion",
       "not": "invented logos"

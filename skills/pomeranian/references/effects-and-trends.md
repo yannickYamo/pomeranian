@@ -68,7 +68,7 @@ A centrepiece that is heavy must not cost the page its first second.
 - Reduced motion, no WebGL and a slow phone all get the still, and lose nothing they
   need: every word and every action is in the page, never only in the scene.
 - Scroll stays the user's: the piece follows the scroll, it never takes it over or
-  pins the page for more than one screen.
+  pins the page for more than one screen (a showcase's acts excepted).
 - A 3D object that can be turned answers the keyboard and has a reset.
 
 ## Stage compositions: a first screen built around one thing
@@ -106,7 +106,7 @@ floating island, a character, a city) is a film, and follows the film rules abov
 | Torn sky, rift | A ragged line breathing open in clouds, another sky's light spilling through | A break from before, a way through |
 | Black hole | A disc of light bent round a dark circle: the far side lifted above it, one side brighter | Gravity, the irreversible |
 | Warp, star tunnel | Stars streaked from one vanishing point, faster towards the edge | Speed, departure |
-| Liquid chrome, silk | A height field from slow noise, lit as metal or as cloth with one soft highlight | Luxury, material, calm |
+| Liquid chrome, silk | Slow noise lit as metal or cloth, one soft highlight | Luxury, material, calm |
 | Dot terrain | A grid of points lifted by a travelling wave, fading with distance | Data, signal, the measurable |
 | Light sweep, horizon glow | One soft band of light on black, drifting; the quietest of these | Focus, a product about to appear |
 

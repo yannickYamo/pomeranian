@@ -74,7 +74,8 @@ export function contextOf(text) {
     showcase || /public page/.test(register) ? "public page" : /visited/.test(register) ? "visited" : register ? "app screen" : "unknown";
   const delight = f["delight moment"] ?? "";
   const needs = (f.needs ?? "").toLowerCase();
-  const context = { surface, showcase, job: (f.job ?? "").split(/[:;]/)[0].trim() || "unknown", delight, guessed: !needs };
+  const reference = Boolean(f.reference && !/^none\b/i.test(f.reference.trim()));
+  const context = { surface, showcase, reference, job: (f.job ?? "").split(/[:;]/)[0].trim() || "unknown", delight, guessed: !needs };
   if (needs) {
     for (const [signal, re] of Object.entries(NEEDS)) context[signal] = re.test(needs);
     if (showcase) Object.assign(context, { picture: true, motion: true, cinematic: true });
@@ -112,8 +113,13 @@ export const TABLE = [
     when: (c) =>
       c.surface !== "public page"
         ? null
-        : c.existing
-          ? ["critique", "a public page: its consistency and copy checks"]
+        : c.existing || c.reference
+          ? [
+              "critique",
+              c.reference
+                ? "a reference is the direction: its inspect and lint advise, no draw"
+                : "a public page: its consistency and copy checks",
+            ]
           : ["directions", "a new public page: draw.mjs deals the direction, then inspect.mjs"],
   },
   {
