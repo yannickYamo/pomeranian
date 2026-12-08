@@ -137,7 +137,7 @@
       "kind": "surface",
       "words": ["dither", "dithering", "dithered", "bayer"],
       "tool": "Paper Shaders",
-      "practice": "a dithered picture or ground in the palette's two inks",
+      "practice": "a dithered picture or ground in the palette's two inks; the picture under it made by a picture tool; remount the shader when its image changes",
       "not": "under small text"
     },
     {
@@ -145,7 +145,7 @@
       "kind": "surface",
       "words": ["halftone", "half-tone", "dot screen"],
       "tool": "Paper Shaders",
-      "practice": "a print-like picture in one ink",
+      "practice": "a print-like picture in one ink; the picture under it made by a picture tool; remount the shader when its image changes",
       "not": "under small text"
     },
     {
@@ -153,7 +153,7 @@
       "kind": "surface",
       "words": ["grain", "film grain", "noise texture"],
       "tool": "Paper Shaders",
-      "practice": "fine and still over large flat colour; stops gradient banding",
+      "practice": "fine and still over large flat colour; stops gradient banding; a finish over a picture a picture tool made, never the picture",
       "not": "animated grain behind reading"
     },
     {

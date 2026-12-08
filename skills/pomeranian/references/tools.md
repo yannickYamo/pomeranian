@@ -99,9 +99,9 @@ Each pick is a Tools line entry, keyed by the part names in
 | One icon set (Lucide, Phosphor, Tabler) | Icons in the text colour | One set per project | The project has one | npm | |
 | hairline | Interactive isometric line figures | A drawn device in line | Photographs fit better | `npm i -E @lucasmarkes/hairline@0.5.1` | The figure |
 | rough.js, rough-notation | Sketchy shapes, hatched fills, hand-drawn underlines | A whiteboard-sketch explainer; an idea shown as not final | A chart (`dataviz`); a work screen | `npm i -E roughjs@4.6.6 rough-notation@0.5.1`, MIT, about 9 kB and 3 kB | A fixed `seed`; colours from the tokens; real text |
-| pixelfx | Pixel-art effects as small code: fire, sparks, pickups, transitions | A game, or a product whose world is pixel art | Any other product | `npm i github:patch-gg/pixelfx#5294518`, or copy one effect's file, MIT | A palette ramp from the tokens; a still for reduced motion (it has none) |
+| pixelfx | Pixel-art effects: fire, sparks, pickups, transitions | A game, or a product whose world is pixel art | Any other product | `npm i github:patch-gg/pixelfx#5294518`, or copy one effect's file, MIT | A palette ramp from the tokens; a still for reduced motion (it has none) |
 | `stageshow` | The product's own UI as the hero; cursor demos | The product is the picture | A screenshot is enough | Skill | The built screens |
-| HyperFrames **(yes)** | A product film from plain HTML | A product film | A still; a demo inside the page (`stageshow`); a directed film with its own score (huashu-motion) | `npm i -E hyperframes@0.10.15`, Apache-2.0; Node 22, ffmpeg; its cloud parts need a second yes | Stageshow screens, the timing tokens |
+| HyperFrames **(yes)** | A product film from plain HTML | A product film | A still; a demo inside the page (`stageshow`); a scored film (huashu-motion) | `npm i -E hyperframes@0.10.15`, Apache-2.0; Node 22, ffmpeg; its cloud parts need a second yes | Stageshow screens, the timing tokens |
 | huashu-motion **(yes)** | A launch film an agent directs, with a score, steered frame by frame | The owner wants a scored film | The built screens filmed as they are (HyperFrames); a demo inside the page (`stageshow`) | `npx skills add alchaincyf/huashu-motion` (v0.6.1, commit `69b9195`), MIT; Node 22, Chrome, ffmpeg; character and music not MIT | The page's address, world, palette, timing |
 | Remotion **(yes)** | A product film in React | The project already uses Remotion | Any other film (HyperFrames) | `npm i -E remotion@4.0.548`; free up to three people, then paid | Stageshow screens |
 | **Polish and critique** (`polish`, `critique`; `pomeranian-review` runs them; a pick only when polish is the job) | | | | | |
@@ -125,8 +125,8 @@ score ignored), Limora, paid template libraries. An MCP loads only for its job.
 Translate the brief into each tool's format; never paste it whole. The world sentence and
 the bar travel with every tool's brief. Answer its questions from the brief. **With nobody
 to answer, each tool runs its unattended path, never skipped:** Impeccable code-first
-(`"buildPath": "code"`, its interview answered from the brief), Taste's `draw.mjs` (it deals three directions; with nobody to
-choose, take the first, written into the brief's Direction) and then `inspect.mjs` on a public page.
+(`"buildPath": "code"`, its interview answered from the brief), Taste's `draw.mjs` (it deals one direction, written into the brief's
+Direction; a Taste finding this guide's task rules overrule is named as overruled) and then `inspect.mjs` on a public page.
 "Floor only" while a fitting tool is installed is a skipped tool. `scripts/route.mjs`
 applies this table to a filled brief and prints each routed tool with its part and reason;
 the result's ledger marks each as run, or why not (not installed; a person needed and no
