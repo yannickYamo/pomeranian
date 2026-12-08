@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
 import { fingerprint } from "../measure/record.mjs";
-import { contradictions, problems, schema, standing, unbacked } from "../measure/result-rules.mjs";
+import { contradictions, problems, schema, standing, toolProblems, unbacked } from "../measure/result-rules.mjs";
 
 const good = JSON.parse(readFileSync(new URL("../fixtures/result-good.json", import.meta.url), "utf8"));
 const home = process.cwd();
@@ -199,4 +199,18 @@ test("a journey the caller names must be the one the measure walked", () => {
   runRecord({ exit: 0, steps: { file: "journey.walk.mjs", sha256: sha } });
   assert.deepEqual(unbacked(shipped(), resultFile, "journey.walk.mjs"), []);
   assert.match(unbacked(shipped(), resultFile, "missing.walk.mjs").join(), /cannot be read/);
+});
+
+test("an evaluation stops when judged and skips the tools that only make", () => {
+  const evaluation = { ...good, mode: "evaluate", verdict: "not yet", blockers: ["J-1: the thread gets 91 px"], stopped_by: "evaluated" };
+  assert.deepEqual(
+    contradictions(evaluation).filter((p) => /stopped|evaluat/.test(p)),
+    [],
+  );
+  assert.match(contradictions({ ...evaluation, stopped_by: "round limit" }).join(), /stopped by "evaluated"/);
+  assert.match(contradictions({ ...good, stopped_by: "evaluated" }).join(), /needs result.mode "evaluate"/);
+  const skip = { tool: "animate", part: "motion", ran: false, skipped_why: "evaluating: it makes motion, it has no critic" };
+  assert.deepEqual(toolProblems({ ...evaluation, tools: [skip] }), []);
+  assert.match(toolProblems({ ...good, tools: [skip] }).join(), /only when result.mode is evaluate/);
+  assert.equal(standing({ ...evaluation, verdict: "ship", blockers: [] }, "x.json").status, "evaluated");
 });

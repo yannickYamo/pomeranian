@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // pomeranian: measure a built page against the measurable laws.
 //
-//   node measure.mjs <url> [--widths 1280,390] [--steps <file.mjs>] [--scale 13,15,20,28]
+//   node measure.mjs <url> [--widths 1280,390 | 1366x768] [--steps <file.mjs>] [--scale 13,15,20,28]
 //                          [--decision] [--press "<css selector>"] [--json] [--max 6] [--wait 800]
 //                          [--ready "<css selector>"] [--timeout 30] [--shots <dir>] [--dark] [--page] [--sweep]
 //                          [--sample <hosts|none>]

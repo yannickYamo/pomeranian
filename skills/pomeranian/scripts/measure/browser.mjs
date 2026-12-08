@@ -173,7 +173,7 @@ async function reducedMotionPass(browser, options, viewport, loaded, consoleErro
 /** Measures one width: every state, then the reduced-motion pass and the page's errors. */
 export async function measureWidth(browser, width, options, steps, run) {
   const phone = width < 600;
-  const viewport = { width, height: phone ? 844 : 800 };
+  const viewport = { width, height: options.heights?.[width] ?? (phone ? 844 : 800) };
   const states = Object.create(null); // a state may be called anything, "constructor" included
   const loaded = (states["as loaded"] = { fail: {}, warn: {}, info: {} });
   const pressed = { count: 0, landed: [], scripted: [] };

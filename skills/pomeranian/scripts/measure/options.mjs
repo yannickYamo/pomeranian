@@ -69,7 +69,13 @@ export function readFlags(argv) {
 export function parseArgs(argv) {
   const { url, flags } = readFlags(argv);
   const numbers = (text) => String(text).split(",").map(Number);
-  for (const name of ["widths", "scale"]) {
+  // A width may name its height too, as in 1366x768: a laptop screen is shorter than the default 800.
+  const sizes = String(flags.widths ?? "1280,390")
+    .split(",")
+    .map((s) => s.trim().split("x").map(Number));
+  if (!sizes.every(([w, hgt]) => w > 0 && (hgt === undefined || hgt > 0)))
+    throw new Error("--widths needs numbers, as in 1280,390 or 1366x768");
+  for (const name of ["scale"]) {
     if (flags[name] !== undefined && !numbers(flags[name]).every((n) => n > 0)) throw new Error(`--${name} needs numbers, as in 1280,390`);
   }
   const timeout = Number(flags.timeout ?? DEFAULT_TIMEOUT_S);
@@ -82,7 +88,8 @@ export function parseArgs(argv) {
       .filter(Boolean);
   return {
     url,
-    widths: numbers(flags.widths ?? "1280,390"),
+    widths: sizes.map(([w]) => w),
+    heights: Object.fromEntries(sizes.filter(([, hgt]) => hgt).map(([w, hgt]) => [w, hgt])),
     scale: flags.scale ? numbers(flags.scale) : null,
     steps: flags.steps ?? null,
     press: flags.press ?? null,

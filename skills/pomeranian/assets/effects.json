@@ -455,14 +455,15 @@
       "name": "pinned scene",
       "kind": "motion",
       "words": [
-        "pinned",
         "pin the section",
         "scrubbed",
         "scroll scrub",
         "sticky scene",
         "scroll-triggered",
         "pinned sections",
-        "sticky sections"
+        "sticky sections",
+        "pinned scene",
+        "pinned scenes"
       ],
       "tool": "GSAP",
       "skill": "gsap-scrolltrigger",

@@ -43,7 +43,11 @@ export function contradictions(result) {
   if (ship && result.measure_exit) found.push("result says ship with a failing measure");
   if (result.measure_exit === null && !result.not_verified?.length)
     found.push("result was not measured, and not_verified does not say why");
-  if (ship !== (result.stopped_by === "ship")) found.push(`result says ${result.verdict} but stopped by ${result.stopped_by}`);
+  // An evaluation stops once judged, whatever the verdict; a build stops at ship or a limit.
+  if (result.mode === "evaluate") {
+    if (result.stopped_by !== "evaluated") found.push(`an evaluation is stopped by "evaluated", not ${result.stopped_by}`);
+  } else if (ship !== (result.stopped_by === "ship")) found.push(`result says ${result.verdict} but stopped by ${result.stopped_by}`);
+  if (result.stopped_by === "evaluated" && result.mode !== "evaluate") found.push('stopped by "evaluated" needs result.mode "evaluate"');
   (result.tools ?? []).forEach((entry, i) => {
     if (!entry.ran && !entry.skipped_why?.trim())
       found.push(`result.tools[${i}] (${entry.tool}) did not run and skipped_why does not say why`);
@@ -114,6 +118,8 @@ export function unbacked(result, resultFile, journey) {
  * (record.mjs) is the same now.
  */
 export function standing(result, resultFile) {
+  // An evaluation judges what exists: it is evaluated, its verdict beside it, never verified.
+  if (result.mode === "evaluate") return { status: "evaluated", why: result.blockers ?? [] };
   if (result.verdict !== "ship") return { status: "blocked", why: result.blockers ?? [] };
   const locate = locator(resultFile);
   const why = [];
@@ -140,7 +146,8 @@ export function standing(result, resultFile) {
 
 // A routed tool skipped is accepted only for these, at standard and thorough effort: it is
 // not installed; it needs a person, none is present and it has no unattended path; or the
-// brief says why the job needs otherwise, quoted after "brief:". Time and budget are not.
+// brief says why the job needs otherwise, quoted after "brief:"; or, in an evaluation, the
+// tool only makes and has no critic to run on what exists. Time and budget are not.
 const ACCEPTED = /^\s*(not installed|needs a person|brief\s*:)/i;
 const LENIENT = new Set(["quick", "layout"]);
 const words = (text) =>
@@ -150,9 +157,10 @@ const words = (text) =>
     .trim();
 
 /** Why a skipped tool's reason is refused, or nothing. `briefText` checks a "brief:" quote and `row` "not installed". */
-function refused(entry, effort, briefText, routed) {
+function refused(entry, effort, briefText, routed, mode) {
   const why = entry.skipped_why?.trim() ?? "";
   if (LENIENT.has(effort)) return null;
+  if (/^evaluating\b/i.test(why)) return mode === "evaluate" ? null : "evaluating is accepted only when result.mode is evaluate";
   if (!ACCEPTED.test(why)) return `skipped_why "${why}" is not accepted at ${effort} effort`;
   if (/^not installed/i.test(why) && routed?.installed) return "it is installed";
   const quote = /^brief\s*:\s*(.*)$/is.exec(why)?.[1];
@@ -181,13 +189,13 @@ export function toolProblems(result, routing, briefText) {
         `${routed.label} ${entry.tool} has no receipt: a screenshot of the picture with the answers to tools.md's picture questions`,
       );
     } else if (!entry.ran && entry.skipped_why?.trim()) {
-      const why = refused(entry, effort, briefText, routed);
+      const why = refused(entry, effort, briefText, routed, result.mode);
       if (why) found.push(`routed tool ${routed.tool} not run: ${routed.why} (${why})`);
     }
   }
   for (const entry of ledger) {
     if (seen.has(entry) || entry.ran || !entry.skipped_why?.trim()) continue;
-    const why = refused(entry, effort, briefText);
+    const why = refused(entry, effort, briefText, undefined, result.mode);
     if (why) found.push(`tool ${entry.tool} not run (${why})`);
   }
   return found;

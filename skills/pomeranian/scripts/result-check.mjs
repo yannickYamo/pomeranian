@@ -36,7 +36,7 @@ import path from "node:path";
 import { contradictions, problems, schema, standing, toolLedger, toolProblems, toolSummary, unbacked } from "./measure/result-rules.mjs";
 import { route } from "./measure/routing.mjs";
 
-const RANK = { blocked: 0, unverified: 1, provisional: 2, verified: 3 };
+const RANK = { blocked: 0, evaluated: 0, unverified: 1, provisional: 2, verified: 3 };
 const USAGE = "usage: result-check.mjs <result.json> [--brief <BRIEF.md>] [--journey <steps file>] [--require verified|provisional]";
 
 function parse(argv) {

@@ -58,8 +58,8 @@
     "files_written": { "type": "array", "items": { "type": "string" } },
     "rounds": { "type": "integer", "minimum": 1, "maximum": 3 },
     "stopped_by": {
-      "enum": ["ship", "round limit", "time limit", "no progress"],
-      "description": "no progress: two rounds in a row failed the same checks (the measure's Next line says so)."
+      "enum": ["ship", "round limit", "time limit", "no progress", "evaluated"],
+      "description": "no progress: two rounds in a row failed the same checks (the measure's Next line says so). evaluated: an evaluation of what exists, nothing changed."
     },
     "receipts": {
       "type": "object",
@@ -68,8 +68,15 @@
       "properties": {
         "measure": { "type": "string", "description": "The run record the measure wrote: .pomeranian/measure-last.json." },
         "judges": { "type": "array", "items": { "type": "string" }, "description": "Each fresh reviewer's full report." },
-        "brief": { "type": "string", "description": "The filled brief: result-check.mjs routes it (route.mjs) and holds the tools ledger to that routing." }
+        "brief": {
+          "type": "string",
+          "description": "The filled brief: result-check.mjs routes it (route.mjs) and holds the tools ledger to that routing."
+        }
       }
+    },
+    "mode": {
+      "enum": ["build", "evaluate"],
+      "description": "evaluate: what exists was judged and nothing changed; a tool that only makes is skipped as \"evaluating: ...\". build when left out."
     },
     "effort": {
       "enum": ["quick", "layout", "standard", "thorough"],
