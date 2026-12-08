@@ -169,7 +169,13 @@ The second request is read as a showcase: a page whose experience is the argumen
 
 `node skills/pomeranian/scripts/route.mjs --effects` lists every effect it knows by name, with its tool, its practice and when not to use it.
 
-**The outcome.** <!-- TO FILL: shots of the page built from the second request, and what the judge said -->
+**The outcome.** One build from the second request, with no other help:
+
+<p align="center"><img src="assets/example-showcase.jpg" alt="Four frames of a bike repair subscription page: a 3D city bike on a red cycle lane beside the headline, a delivery round drawn across a map of ten districts, a pinned section where the bike turns while the visit steps are read, and a strip of close-ups that bends as it scrolls" width="800"></p>
+
+The 3D bike turns with the pointer and the scroll. The mechanic's round draws itself across the map as you scroll. "How a visit works" stays pinned while the bike turns to each part being fixed. The close-ups ride a strip that bends with the scroll's speed and settles flat. The builder listed the reference's effects section by section and built 14 of the 16.
+
+The fresh judge still said not yet, and said why: the turning bike crosses the headline mid-scroll, the parallax is thinner than the reference's, and the page promises text messages while it only asks for an email. The next round starts from those three fixes, each with the tool that makes it, instead of from a feeling.
 
 ## Plugging it in
 
