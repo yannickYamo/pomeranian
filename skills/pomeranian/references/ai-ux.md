@@ -1,8 +1,8 @@
 # Interfaces around a model
 
 For any product where a model answers, generates or acts: chat, an agent, a generate
-button, an assistant inside a tool. These sit on top of `screens.md`
-and its laws; they do not replace them. A name in brackets is who said it.
+button, an assistant inside a tool. They add to `screens.md`
+and its laws. A name in brackets is who said it.
 
 ## Shape
 - Language and controls both. Anything can be changed by saying it (an automation is
@@ -34,11 +34,9 @@ and its laws; they do not replace them. A name in brackets is who said it.
   thing with versions, not inside a bubble.
 
 ## While it works
-- An agent shows its plan or to-do list, an active mark and short progress notes; the
-  raw steps (tool calls, files read, thinking) are one press away in their own pane,
-  never the default view.
-- The plan shows as it forms, so the user can correct the course before the work is
-  done.
+- An agent shows its plan as it forms, so the user can correct the course, then an
+  active mark and short progress notes; the raw steps (tool calls, files read, thinking)
+  are one press away in their own pane, never the default view.
 - Every check-in it asks for is a cost: an agent that needs babysitting has failed. It
   fixes its own errors before showing them.
 - When the product cannot do something, it asks one yes or no in place ("Add the
@@ -89,7 +87,6 @@ and its laws; they do not replace them. A name in brackets is who said it.
   press away, kept or undone as `screens.md` section 7 sets.
 - A large output is grouped by what it is for, not by file or by order of creation, and
   its size counts only what a person needs to read (generated and test files apart).
-- Feedback is asked for in place, in one press.
 
 ## Heard, and by keyboard
 - The conversation is a `role="log"`. While a reply streams it is marked busy and
@@ -104,6 +101,8 @@ and its laws; they do not replace them. A name in brackets is who said it.
   data. Prototype the error, the success, and the slow stream.
 - Test with real lengths: one word, a page, a table, code, a refusal. A layout that
   holds only for the demo answer is not finished (`break-ui`).
+- **Signs an answer served:** kept, copied, edited, asked again, stopped, undone, or
+  feedback in one press, in place; each tied to the run that made it. The hand-over names them; the owner's team evaluates on them.
 - Ready-made motion for these states is in `transitions-dev` (thinking states, streaming
   text, reasoning stream) and `transitions-ui-generation`; components in the better-design
   registry (`tools.md`). The kit has the prompt box, the thinking indicator, the streaming
