@@ -69,7 +69,7 @@
       "words": ["3d model", "3d object", "configurator", "three.js", "threejs", "3d scene", "3d effect", "3d"],
       "tool": "React Three Fiber",
       "also": "free CC0 models (KayKit, Kenney, Poly Pizza) or modelled in code",
-      "practice": "effects-and-trends.md, Heavy pieces: a still first, loaded near the viewport, keyboard and reset, paused off screen; with frameloop demand, invalidate after a removal; a texture on a material kept in useMemo, never a material array rebuilt each render; drei Html given a portal target",
+      "practice": "effects-and-trends.md, Heavy pieces: a still first, loaded near the viewport, keyboard and reset, paused off screen; with frameloop demand, invalidate after a removal; a texture on a material kept in useMemo, never a material array rebuilt each render; drei Html given a portal target; paper or any thin sheet with shadowSide DoubleSide; drei Text fed woff or ttf, its CDN glyph fallback off; measure with --wait long enough for the scene to settle",
       "not": "decoration on a work screen"
     },
     {
