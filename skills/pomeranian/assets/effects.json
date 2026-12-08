@@ -101,7 +101,7 @@
     {
       "name": "pixel art",
       "kind": "picture",
-      "words": ["pixel art", "8-bit", "8 bit", "retro game", "pixelated"],
+      "words": ["pixel art", "8-bit", "8 bit", "retro game"],
       "tool": "pixelfx",
       "practice": "a palette ramp from the tokens, a still for reduced motion",
       "not": "a product whose world is not pixel art"
@@ -184,7 +184,7 @@
     {
       "name": "holographic",
       "kind": "surface",
-      "words": ["holographic", "hologram", "holo", "iridescent", "foil", "prismatic"],
+      "words": ["holographic", "hologram", "holo", "foil", "prismatic"],
       "tool": "floor",
       "practice": "one card or badge: a conic gradient with a sheen that follows the pointer or tilt, still under reduced motion",
       "not": "the whole page"
@@ -540,6 +540,86 @@
       "also": "d3-contour over noise",
       "practice": "fine contour lines in the ground colour behind a chapter, drifting at most with scroll",
       "not": "behind small text or a table"
+    },
+    {
+      "name": "image effect",
+      "kind": "surface",
+      "words": [
+        "fluted glass",
+        "reeded glass",
+        "liquid lens",
+        "lens distortion",
+        "water ripple",
+        "ripple effect",
+        "liquid chrome",
+        "liquid metal",
+        "risograph",
+        "cmyk",
+        "crt",
+        "scanlines",
+        "ascii",
+        "pixelate",
+        "pixelated",
+        "mosaic",
+        "bokeh",
+        "chromatic aberration",
+        "glow effect"
+      ],
+      "tool": "Paper Shaders",
+      "also": "@react-three/postprocessing on a 3D scene: CRT, ASCII, pixelation, depth blur, glow",
+      "practice": "one effect over one picture a picture tool made, never the picture itself; tuned to the world's colours; text kept off the distorted part; a still of the result under reduced motion and before the effect loads",
+      "not": "behind text a person reads, or on a work screen's data"
+    },
+    {
+      "name": "extruded mark",
+      "kind": "picture",
+      "words": [
+        "extruded",
+        "extrude",
+        "3d logo",
+        "3d text",
+        "3d type",
+        "puffy",
+        "inflated",
+        "svg to 3d",
+        "holographic foil",
+        "iridescent",
+        "chrome logo",
+        "glass logo"
+      ],
+      "tool": "React Three Fiber",
+      "also": "three's SVGLoader with ExtrudeGeometry, or drei Text3D; MeshPhysicalMaterial (iridescence, clearcoat, transmission) lit by a drei Environment preset",
+      "practice": "the product's own mark or word, bevelled for rounded or puffy edges; one material that belongs to the world; turns to the pointer within a few degrees and rests facing front; the flat mark under reduced motion",
+      "not": "a mark the brand does not own"
+    },
+    {
+      "name": "3D physics",
+      "kind": "motion",
+      "words": [
+        "physics",
+        "gravity",
+        "falling objects",
+        "objects fall",
+        "bounce",
+        "collide",
+        "collision",
+        "lanyard",
+        "ragdoll",
+        "drag to throw"
+      ],
+      "tool": "React Three Fiber",
+      "also": "@react-three/rapier for rigid bodies; React Bits' Lanyard for a hanging badge (yes: Commons Clause)",
+      "practice": "starts when it comes into view, comes to rest within a few seconds and sleeps; draggable with a reset; off screen it stops stepping; under reduced motion the rest pose as a still",
+      "not": "anything a person must read or press while it moves"
+    },
+    {
+      "name": "camera path",
+      "kind": "motion",
+      "words": ["camera path", "camera move", "fly through", "flythrough", "camera on scroll", "orbit on scroll", "dolly"],
+      "tool": "gsap-scrolltrigger",
+      "also": "a three CatmullRomCurve3 the camera follows, scrubbed by scroll",
+      "practice": "scroll moves the camera along a drawn curve between a few framed stops, each stop a readable composition with its words; scrubbed, never on a timer; the stops as stills under reduced motion",
+      "not": "more than one act of the page; a path that hides the next action"
     }
   ]
 }
