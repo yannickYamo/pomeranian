@@ -100,6 +100,10 @@ function log(result, options, status, found, ledger, routing) {
     rounds: result.rounds,
     stopped_by: result.stopped_by,
     ...(result.cost ? { cost: result.cost } : {}),
+    // Which judge rows blocked: across runs, where the guidance is weakest.
+    ...(Array.isArray(result.blockers) && result.blockers.length
+      ? { blocked_by: [...new Set(result.blockers.flatMap((b) => String(b).match(/\bJ-\d+\b/g) ?? ["unlabelled"]))] }
+      : {}),
     ...(Array.isArray(failing) ? { failing } : {}),
   };
   try {

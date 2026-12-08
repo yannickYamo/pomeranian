@@ -253,7 +253,8 @@ test("the report counts runs, tool run rates, skip reasons and failing checks", 
   assert.match(out, /^emil-design-eng\s+0\/2\s+0%\s+not installed \(2\)$/m);
   assert.match(out, /^impeccable\s+2\/2\s+100%$/m);
   assert.match(out, /^failing checks \(3 run records\): contrast \(2\), tap target \(1\)$/m);
-  assert.match(out, /^cost: 10\.0 min, 1000 tokens in all$/m);
+  assert.match(out, /^cost: 10\.0 min, 1000 tokens in all; 1000 tokens per ship$/m);
+  assert.match(out, /^blocked by: J-11 \(2\), J-6 \(1\)$/m);
 });
 
 test("a showcase routes the scroll and 3D tools and a picture; a page that converts does not", () => {

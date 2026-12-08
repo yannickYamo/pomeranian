@@ -856,9 +856,12 @@ expect "ledger skipped" "routed tool break-ui not run: user-entered content: wor
 env "$tools_env" node "$here/result-check.mjs" "$work/result-skipped.json" >"$out" 2>&1
 refuse "ledger without a brief" "not in the ledger"
 expect "ledger without a brief" "tool accessibility not run"
+node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); Object.assign(g, { verdict: "not yet", stopped_by: "round limit", blockers: ["J-11 (art judge): the picture is clip-art", "J-6: text cut at 320"] }); console.log(JSON.stringify(g));' "$work/result-tools.json" >"$work/result-blocked.json"
+env "$tools_env" node "$here/result-check.mjs" "$work/result-blocked.json" >/dev/null 2>&1
 node "$here/report.mjs" "$work/.pomeranian/runs.jsonl" >"$out" 2>&1 || { echo "report: the runs this selftest checked could not be read"; status=1; }
 expect "report" "accessibility                "
 expect "report" "for time ("
+expect "report" "J-11 (1), J-6 (1)"
 
 # Tool selection: the owner's cases score the good picks clean; planted over-selection fails.
 select_eval() { node "$here/selection-eval.mjs" "$here/../assets/routing-cases.json" "$@" >"$out" 2>&1; }

@@ -39,6 +39,8 @@ function report(text) {
   const reasons = new Map();
   const failing = new Map();
   const problems = new Map();
+  const blocked = new Map();
+  let shipped = 0;
   let rounds = 0;
   let measured = 0;
   let elapsed = 0;
@@ -62,6 +64,8 @@ function report(text) {
       measured++;
       for (const check of run.failing) count(failing, check);
     }
+    for (const j of Array.isArray(run.blocked_by) ? run.blocked_by : []) count(blocked, j);
+    if (run.verdict === "ship") shipped++;
     for (const p of Array.isArray(run.problems) ? run.problems : []) count(problems, p.replace(/:.*$|\s\(.*$/, ""));
     elapsed += Number(run.cost?.elapsed_ms) || 0;
     tokens += Number(run.cost?.tokens) || 0;
@@ -70,7 +74,11 @@ function report(text) {
     `runs: ${runs.length}; ${top(statuses, 9)}${unreadable ? `; ${unreadable} unreadable lines` : ""}`,
     `verdicts: ${top(verdicts) || "none"}; stopped by: ${top(stops, 9) || "none"}; ${(rounds / runs.length).toFixed(1)} rounds on average`,
   ];
-  if (elapsed || tokens) lines.push(`cost: ${(elapsed / 60000).toFixed(1)} min${tokens ? `, ${tokens} tokens` : ""} in all`);
+  if (elapsed || tokens)
+    lines.push(
+      `cost: ${(elapsed / 60000).toFixed(1)} min${tokens ? `, ${tokens} tokens` : ""} in all${shipped && tokens ? `; ${Math.round(tokens / shipped)} tokens per ship` : ""}`,
+    );
+  if (blocked.size) lines.push(`blocked by: ${top(blocked, 5)}`);
   if (tools.size) {
     const width = Math.max(4, ...[...tools.keys()].map((k) => String(k).length));
     lines.push("", `${"tool".padEnd(width)}  ran    rate  top skip reasons`);
