@@ -17,7 +17,17 @@ export function cutBy(el, line) {
     const acrossX = hides(cs.overflowX) && (line.right > outer.right + 2 || line.left < outer.left - 2);
     const slack = 0.25 * line.height;
     const acrossY = hides(cs.overflowY) && (line.bottom > outer.bottom + slack || line.top < outer.top - slack);
-    if (acrossX || acrossY) return { node, ellipsis: acrossX && cs.textOverflow === "ellipsis", clamped: cs.webkitLineClamp !== "none" };
+    // Part of the line shows and part is cut inside the screen: never meant, unlike a slide
+    // hidden whole or a strip that moves past the screen's edge.
+    // The cut edge itself lies inside the screen.
+    const inside =
+      (line.right > outer.right + 2 && outer.right < innerWidth - 2) ||
+      (line.left < outer.left - 2 && outer.left > 2) ||
+      (line.bottom > outer.bottom + slack && outer.bottom < innerHeight - 2) ||
+      (line.top < outer.top - slack && outer.top > 2);
+    const partial = inside && line.left < outer.right && line.right > outer.left && line.top < outer.bottom && line.bottom > outer.top;
+    if (acrossX || acrossY)
+      return { node, partial, ellipsis: acrossX && cs.textOverflow === "ellipsis", clamped: cs.webkitLineClamp !== "none" };
     if (cs.position === "fixed") return null;
   }
   return null;
@@ -43,7 +53,8 @@ export function readRun(c, node, range) {
   if (cut) text.cutWarned.add(el);
   // A hidden-from-readers figure (a rolling digit column) is clipped on purpose; its words are read elsewhere.
   const effect = el.closest('[aria-hidden="true"]');
-  if (cut && !cut.ellipsis && !cut.clamped && !effect) add("warn", "text is cut off by its box", h.label(el));
+  if (cut && !cut.ellipsis && !cut.clamped && !effect)
+    add(cut.partial ? "fail" : "warn", cut.partial ? "text is cut off part way by its box" : "text is cut off by its box", h.label(el));
   else if (cut?.ellipsis && !cut.node.title && !cut.node.getAttribute("aria-label")) {
     add("info", "text shortened with an ellipsis and no way to read the rest", h.label(el));
   }

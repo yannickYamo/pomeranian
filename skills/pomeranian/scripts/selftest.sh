@@ -241,7 +241,7 @@ for want in \
   "more than one loud button" "transition on all properties" "transition longer than 500 ms" \
   "ease-in on an interface transition" "animates from scale(0)" "enters or leaves through scale(0)" \
   "no prefers-reduced-motion rule" "no :active style" "text under 12 px" "layout shift over 0." \
-  "text is cut off by its box" "text sits on other text" "WARN distinct type sizes on the page" "image without reserved size" \
+  "FAIL text is cut off part way by its box" "text sits on other text" "WARN distinct type sizes on the page" "image without reserved size" \
   "- .tiny" "- .cta (800 ms)" "- p.clip" "span.over \"Text laid over\" and span.under"; do
   expect bad.html "$want"; count=$((count + 1))
 done

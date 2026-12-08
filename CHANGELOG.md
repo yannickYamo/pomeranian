@@ -26,6 +26,7 @@
 - **Verified means the project as it is now.** The run record keeps a fingerprint of the project's files (dot-folders and `node_modules` left out), and `result-check` calls a result verified only when that fingerprint still holds, the measure walked a journey, and the judge's report came after the measure. `files_written` no longer decides freshness.
 - **The page as a visitor scrolls it.** `measure.mjs --sweep` (on with `--page`) scrolls top to end with real wheel input and fails text a picture is painted over at any stop, words unreadable on a moving canvas or video, and a largest paint over 4 s (warned over 2.5 s). Text off screen over a picture is read as on a picture.
 - **Loading timed on a slow phone.** At a phone width the sweep times the first load again with the CPU four times slower and a slow mobile network, the throttling lab speed tests use, and fails a largest paint over 4 s.
+- **Words cut part way inside a box fail.** A line partly shown and cut inside the screen (a long name in a dialog at 320 px) fails; a line hidden whole or cut by the screen's edge stays a warning.
 - **A phone with no way around.** The measure fails a site whose navigation is hidden on a phone with nothing to open it.
 - **Modern Web Guidance routed.** The browser makers' current practice for each pattern, searched before it is written and on an evaluation; its telemetry is turned off in `~/.mwgrc`.
 - **A capture's unknowns.** What a reference capture did not show is written as unknown, never guessed.
