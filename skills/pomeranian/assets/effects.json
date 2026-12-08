@@ -423,7 +423,19 @@
     {
       "name": "generated art",
       "kind": "picture",
-      "words": ["generated image", "generated images", "ai image", "ai art", "painted scene", "painted landscape", "generated art"],
+      "words": [
+        "generated image",
+        "generated images",
+        "ai image",
+        "ai art",
+        "painted scene",
+        "painted landscape",
+        "generated art",
+        "painted pictures",
+        "painted picture",
+        "painted art",
+        "painted illustrations"
+      ],
       "tool": "the caller's image tool",
       "also": "art made in code (a shader, a 3D scene) when there is none",
       "practice": "prompted from the world sentence and the Bar, one family of pictures across the page, product screens laid over them in real text, the source recorded",
@@ -442,7 +454,16 @@
     {
       "name": "pinned scene",
       "kind": "motion",
-      "words": ["pinned", "pin the section", "scrubbed", "scroll scrub", "sticky scene", "scroll-triggered"],
+      "words": [
+        "pinned",
+        "pin the section",
+        "scrubbed",
+        "scroll scrub",
+        "sticky scene",
+        "scroll-triggered",
+        "pinned sections",
+        "sticky sections"
+      ],
       "tool": "GSAP",
       "skill": "gsap-scrolltrigger",
       "practice": "one act pinned while its parts build with the scroll, then released; a still of the end state under reduced motion",
@@ -451,7 +472,18 @@
     {
       "name": "text fill on scroll",
       "kind": "type",
-      "words": ["text fill", "fill on scroll", "words light up", "highlight on scroll", "colour fill text", "color fill text"],
+      "words": [
+        "text fill",
+        "fill on scroll",
+        "words light up",
+        "highlight on scroll",
+        "colour fill text",
+        "color fill text",
+        "words that light up",
+        "light up as",
+        "lights up as",
+        "fill as you scroll"
+      ],
       "tool": "GSAP",
       "skill": "gsap-scrolltrigger",
       "practice": "a statement whose words fill with colour as it scrolls past, readable at rest",
@@ -460,7 +492,18 @@
     {
       "name": "self-drawing line",
       "kind": "type",
-      "words": ["signature draw", "autograph", "line draw", "draw on", "self-drawing", "handwriting animation", "stroke animation"],
+      "words": [
+        "signature draw",
+        "autograph",
+        "line draw",
+        "draw on",
+        "self-drawing",
+        "handwriting animation",
+        "stroke animation",
+        "draws itself",
+        "drawing line",
+        "line that draws"
+      ],
       "tool": "GSAP",
       "skill": "gsap-plugins",
       "also": "DrawSVG",
@@ -470,7 +513,19 @@
     {
       "name": "bent images",
       "kind": "layout",
-      "words": ["bent images", "curved carousel", "curved gallery", "3d bend", "bend effect", "cylinder gallery", "curved images"],
+      "words": [
+        "bent images",
+        "curved carousel",
+        "curved gallery",
+        "3d bend",
+        "bend effect",
+        "cylinder gallery",
+        "curved images",
+        "bent image",
+        "image strip",
+        "image strips",
+        "bent strip"
+      ],
       "tool": "React Three Fiber",
       "also": "CSS 3D transforms for a few cards",
       "practice": "images on a curved plane that bends with scroll velocity and settles flat, a plain row under reduced motion",

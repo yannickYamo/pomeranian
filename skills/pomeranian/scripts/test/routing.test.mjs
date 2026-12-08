@@ -267,3 +267,14 @@ test("a showcase routes the scroll and 3D tools and a picture; a page that conve
   const plain = route("Register: public page\nJob: sign up\nNeeds: none\n", tools).tools.map((t) => t.tool);
   assert.ok(!plain.includes("gsap-scrolltrigger") && !plain.includes("epic-design"));
 });
+
+test("a detailed ask in plain words names every effect it describes", () => {
+  const ask =
+    "make it feel like the site I sent: smooth scroll, pinned sections, a 3D street, bent image strips, a line that draws itself, words that light up as you scroll, painted pictures";
+  assert.deepEqual(
+    namedEffects(ask)
+      .map((e) => e.name)
+      .sort(),
+    ["3D model", "bent images", "generated art", "pinned scene", "self-drawing line", "smooth scroll", "text fill on scroll"],
+  );
+});
