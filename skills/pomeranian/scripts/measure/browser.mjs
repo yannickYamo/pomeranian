@@ -2,6 +2,7 @@
 // context (the page as loaded, the keyboard pass, --press, the steps, paste), then load it
 // once more with reduced motion on.
 
+import { film } from "./film.mjs";
 import { scrollSweep } from "./sweep.mjs";
 import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -149,6 +150,11 @@ async function measureReady(page, options, steps, walk) {
     await waitUntilReady(page, options, loaded);
   }
   if (options.press) await timePress(page, options.press, loaded, options.limits.pressMs);
+  if (options.film) {
+    await film(page, loaded, options, width);
+    await page.reload({ waitUntil: "load", timeout: options.timeoutMs });
+    await waitUntilReady(page, options, loaded);
+  }
   loaded.untried = await inPage(page, untriedControls);
   const latest = steps ? await walkSteps(steps, { page, options, ...walk }) : "as loaded";
   const blocked = await page.evaluate(pasteBlocked);

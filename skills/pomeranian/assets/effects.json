@@ -130,7 +130,8 @@
       "words": ["shader", "shaders", "webgl background", "animated background", "generative background"],
       "tool": "Paper Shaders",
       "practice": "one ground behind the first screen, a still for reduced motion",
-      "not": "behind work content"
+      "not": "behind work content",
+      "also": "OGL (public domain, a few kB) for one shader when three.js is too heavy"
     },
     {
       "name": "dithering",
@@ -362,7 +363,8 @@
       "tool": "animate",
       "skill": "animate",
       "practice": "once, on the one completion the delight plan names",
-      "not": "money, health or an error"
+      "not": "money, health or an error",
+      "also": "canvas-confetti (ISC), fired once from the pressed control"
     },
     {
       "name": "fluid cursor",
@@ -566,7 +568,7 @@
         "glow effect"
       ],
       "tool": "Paper Shaders",
-      "also": "@react-three/postprocessing on a 3D scene: CRT, ASCII, pixelation, depth blur, glow",
+      "also": "@react-three/postprocessing on a 3D scene: CRT, ASCII, pixelation, depth blur, glow; OGL (public domain, a few kB) for one shader when three.js is too heavy",
       "practice": "one effect over one picture a picture tool made, never the picture itself; tuned to the world's colours; text kept off the distorted part; a still of the result under reduced motion and before the effect loads",
       "not": "behind text a person reads, or on a work screen's data"
     },
@@ -620,6 +622,24 @@
       "also": "a three CatmullRomCurve3 the camera follows, scrubbed by scroll",
       "practice": "scroll moves the camera along a drawn curve between a few framed stops, each stop a readable composition with its words; scrubbed, never on a timer; the stops as stills under reduced motion",
       "not": "more than one act of the page; a path that hides the next action"
+    },
+    {
+      "name": "2D physics",
+      "kind": "motion",
+      "words": ["2d physics", "falling tags", "falling pills", "pile up", "stacking blocks", "matter.js", "matter-js", "drop and stack"],
+      "tool": "matter-js",
+      "also": "MIT; page elements as bodies, their DOM moved from the engine each frame",
+      "practice": "real elements with real text, dropped once when they come into view, at rest within a few seconds, then the engine stops; draggable with a reset; under reduced motion they sit in their rest pile",
+      "not": "controls a person must press; a work screen"
+    },
+    {
+      "name": "flat 3D illustration",
+      "kind": "picture",
+      "words": ["zdog", "flat 3d", "pseudo 3d", "pseudo-3d", "round 3d illustration", "3d icon set"],
+      "tool": "Zdog",
+      "also": "MIT, about 30 kB, SVG or canvas; React Three Fiber when lighting or materials matter",
+      "practice": "simple round shapes in the world's palette, drawn from the product's own objects; turns a little with the pointer or drag and rests; a still under reduced motion",
+      "not": "a detailed product model; photographic realism"
     }
   ]
 }

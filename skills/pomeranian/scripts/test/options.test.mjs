@@ -24,6 +24,8 @@ test("a value is taken after the flag or after an equals sign", () => {
   const laptop = parseArgs(["u", "--widths", "1366x768,390"]);
   assert.deepEqual(laptop.widths, [1366, 390]);
   assert.deepEqual(laptop.heights, { 1366: 768 });
+  assert.deepEqual(parseArgs(["u", "--film", "scroll"]).film, { what: "scroll", fps: 12, ms: 1200 });
+  assert.equal(parseArgs(["u"]).film, null);
   assert.equal(parseArgs(["u", "--ready=[data-ready=true]"]).ready, "[data-ready=true]");
 });
 

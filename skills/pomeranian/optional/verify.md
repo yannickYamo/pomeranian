@@ -26,7 +26,7 @@ The builder does steps 1, 3 and 7 to 10. Steps 2 and 4 to 6 are the reviewers' w
    focus in it. Close every overlay: focus returns to what opened it.
 6. **Hostile inputs:** the standing fragments in the steps, then `break-ui` beyond them.
 7. **Reduced motion on:** nothing moves, nothing loops, nothing waits.
-8. **Motion, if any changed:** `delight.md` section 9.
+8. **Motion, if any changed:** `delight.md` section 9, judged from `--film` sheets.
 9. **A public page:** the two detectors of what reads as generated, if installed, then
    Lighthouse through the chrome-devtools tools:
    ```

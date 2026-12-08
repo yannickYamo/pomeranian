@@ -167,10 +167,12 @@ started by a hover, a press or a scroll is checked by hand.
 
 ## 9. Before it ships
 
-- Play it at a fifth of its speed. Is the origin right? Does anything jump?
+- Read its film (`measure.mjs --film "<press>"`, or `scroll`), frame by frame: is the
+  origin right, does anything overshoot, jump or flash? A still cannot show it.
 - Interrupt it half-way. Does it turn round, or snap?
 - Use it twenty times. Is it still welcome?
 - Turn on reduced motion.
 - Throttle the processor four times: does it hold its frames?
+- Anything random takes a fixed seed, so every run and film draws the same frames.
 
 Then `review-animations` on the diff.

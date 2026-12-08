@@ -19,6 +19,9 @@ const VALUE_FLAGS = new Set([
   "sample",
   "summary",
   "config",
+  "film",
+  "film-fps",
+  "film-ms",
 ]);
 const SWITCHES = new Set(["decision", "json", "dark", "help", "page", "sweep", "axe", "full-shots", "agent-walk"]);
 const DEFAULT_TIMEOUT_S = 30;
@@ -26,6 +29,7 @@ const MAX_TIMEOUT_S = 3600;
 export const USAGE =
   'usage: node measure.mjs <url> [--widths 1280,390] [--steps <file.mjs>] [--scale 13,15,20] [--decision] [--press "<selector>"] [--dark] [--page] [--sweep] [--sample <hosts|none>] [--wait <ms>] [--max <n>] [--json]\n' +
   '                        [--ready "<selector>"] [--timeout <s>] [--shots <dir>] [--full-shots] [--agent-walk] [--inventory <file.json>] [--compare <before.json>] [--har <file.har>] [--summary <file.md>] [--axe] [--config <file.json>]\n' +
+  '                        [--film "<selector>"|scroll] [--film-fps 12] [--film-ms 1200]\n' +
   "See optional/verify.md for what it checks and how to write a steps file.";
 
 // The flags as written: `--name value`, `--name=value` or a switch; the first bare word is the url.
@@ -113,6 +117,9 @@ export function parseArgs(argv) {
     summary: flags.summary ?? null,
     axe: Boolean(flags.axe),
     config: flags.config ?? null,
+    film: flags.film
+      ? { what: flags.film, fps: count(flags["film-fps"], 12, "--film-fps"), ms: count(flags["film-ms"], 1200, "--film-ms") }
+      : null,
     limits: LIMITS,
   };
 }

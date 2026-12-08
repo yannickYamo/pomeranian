@@ -13,13 +13,9 @@ by the owner where it matters. For the name of a motion effect, use `animation-v
 | ASCII art | A picture or a video drawn in characters |
 | Halftone | Tone drawn with dots of varying size, from print |
 | Grain, noise | A fine random texture over flat colour; it also stops banding in a large gradient |
-| Mesh or aurora gradient | Soft blended blobs of colour |
 | Glass | A translucent blurred panel; only on controls and navigation (`look.md` section 7) |
 | Liquid glass | Apple's 2025 refracting material; in a native Apple app it is the system component (`liquid-glass-design`) |
 | Shader ground | A WebGL field behind the page (Paper Shaders in `tools.md`, or OGL) |
-| Skeuomorphic, metal, bevel | Surfaces drawn as physical materials |
-| Brutalism | Raw type, hard borders, no softening |
-| Squircle | A corner with continuous curvature |
 | Hand-drawn, sketchy | Lines that wobble like a pen, fills hatched by hand (rough.js) |
 | Pixel art effects | Fire, sparks and pickups drawn on a coarse pixel grid (pixelfx) |
 
@@ -33,13 +29,11 @@ by the owner where it matters. For the name of a motion effect, use `animation-v
 | Scroll film | Sections pinned and animated by the scroll (`epic-design`) |
 | Parallax | Layers moving at different rates |
 | Carousel | Items shown one at a time |
-| Dark page with one neon accent | Near-black ground, one glowing colour |
 
 ## Type and marks
 
 | Effect | What it is |
 |---|---|
-| Disco logo | A mark rebuilt from mirror tiles like a disco ball: a fashion of May 2026, copied within days and withdrawn by its originator |
 | Kinetic type | Words that move as the message |
 | Text scramble, typewriter | Characters cycling or typed out |
 | Weight wave | A variable font's weight rippling through a word |
