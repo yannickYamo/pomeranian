@@ -3,7 +3,9 @@
 // scrolls with real wheel input, half a screen at a time, and at each stop finds text with
 // a picture (an image, a canvas, a video, a drawing) in front of it. The picture is then
 // hidden for one screenshot: if the text's box changes, the picture is painted over the
-// words. It also reads when the largest paint landed, since a heavy scene can hold it.
+// words. It also reads when the largest paint landed, since a heavy scene can hold it: at a
+// phone width, on a fresh load slowed to a mid-range phone on a slow mobile network, the
+// throttling a lab speed test applies, since a fast machine hides a slow page.
 
 import { contrastOnPixels, decodePng, pictureWithoutInk } from "./pixels.mjs";
 import { push } from "./report.mjs";
@@ -114,7 +116,14 @@ async function largestPaint(page) {
         try {
           new PerformanceObserver((list) => {
             const entries = list.getEntries();
-            if (entries.length) last = entries[entries.length - 1].startTime;
+            if (entries.length) {
+              const entry = entries[entries.length - 1];
+              last = entry.startTime;
+              const el = entry.element;
+              window.__pomeranianLargest = el
+                ? `${el.tagName.toLowerCase()} "${(el.textContent || entry.url || "").trim().slice(0, 40)}"`
+                : "";
+            }
           }).observe({ type: "largest-contentful-paint", buffered: true });
         } catch {
           resolve(null);
@@ -124,19 +133,78 @@ async function largestPaint(page) {
   );
 }
 
+// A mid-range phone on slow 4G, as lab speed tests throttle it: 4x slower CPU, 562.5 ms
+// round trips, about 1.4 Mbit/s down and 0.7 up.
+const SLOW_PHONE = { cpu: 4, latency: 562.5, down: (1474.56 * 1024) / 8, up: (675 * 1024) / 8 };
+
+/** The largest paint of a fresh load of `url` at this phone viewport, throttled to SLOW_PHONE. */
+async function slowPhonePaint(page, options) {
+  const context = await page
+    .context()
+    .browser()
+    .newContext({ viewport: page.viewportSize(), isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
+  try {
+    if (options.har) await context.routeFromHAR(options.har, { notFound: "fallback" });
+    const fresh = await context.newPage();
+    // What the load cost: the bytes, and whether big text files came uncompressed (a local
+    // server rarely compresses, so its time reads slower than a real host's).
+    const load = { bytes: 0, plain: 0 };
+    fresh.on("response", async (response) => {
+      const size = Number(response.headers()["content-length"]) || 0;
+      load.bytes += size;
+      if (
+        size > 50000 &&
+        /javascript|css|html|json|svg/.test(response.headers()["content-type"] ?? "") &&
+        !response.headers()["content-encoding"]
+      )
+        load.plain += size;
+    });
+    const cdp = await context.newCDPSession(fresh);
+    await cdp.send("Network.enable");
+    await cdp.send("Network.emulateNetworkConditions", {
+      offline: false,
+      latency: SLOW_PHONE.latency,
+      downloadThroughput: SLOW_PHONE.down,
+      uploadThroughput: SLOW_PHONE.up,
+    });
+    await cdp.send("Emulation.setCPUThrottlingRate", { rate: SLOW_PHONE.cpu });
+    await fresh.goto(options.url, { waitUntil: "load", timeout: options.timeoutMs });
+    // Content fetched after load paints later: wait for the network to go quiet, up to 20 s.
+    await fresh.waitForLoadState("networkidle", { timeout: 20000 }).catch(() => {});
+    const at = await largestPaint(fresh);
+    if (at === null) return null;
+    const what = await fresh.evaluate(() => window.__pomeranianLargest ?? "");
+    const mb = (n) => (n < 1e5 ? `${Math.round(n / 1e3)} kB` : `${(n / 1e6).toFixed(1)} MB`);
+    return {
+      at,
+      about: [what, `${mb(load.bytes)} loaded`, load.plain && `${mb(load.plain)} of it uncompressed`].filter(Boolean).join(", "),
+    };
+  } catch {
+    return null;
+  } finally {
+    await context.close();
+  }
+}
+
+/** When the largest paint landed: at a phone width, on a fresh load slowed to SLOW_PHONE. */
+async function paintTiming(page, loaded, { limits, ...options }, phone) {
+  const read = phone ? await slowPhonePaint(page, options) : await largestPaint(page);
+  if (read === null) return;
+  const lcp = phone ? read.at : read;
+  const on = phone ? " on a slow phone" : "";
+  const seconds = `${(lcp / 1000).toFixed(1)} s${phone && read.about ? `: ${read.about}` : ""}`;
+  if (lcp > limits.paintFailMs) push(loaded.fail, `the largest paint landed late (over 4 s)${on}`, `${seconds}`);
+  else if (lcp > limits.paintWarnMs) push(loaded.warn, `the largest paint landed after 2.5 s${on}`, `${seconds}`);
+  else loaded.info[`largest paint${on}`] = [`${seconds}`];
+}
+
 /**
  * Scrolls the page from the top to the end and records, in the page-as-loaded state, text a
  * picture is painted over at any stop, and a late largest paint.
  */
-export async function scrollSweep(page, loaded, limits) {
-  const lcp = await largestPaint(page);
-  if (lcp !== null) {
-    const seconds = (lcp / 1000).toFixed(1);
-    if (lcp > limits.paintFailMs) push(loaded.fail, "the largest paint landed late (over 4 s)", `${seconds} s`);
-    else if (lcp > limits.paintWarnMs) push(loaded.warn, "the largest paint landed after 2.5 s", `${seconds} s`);
-    else loaded.info["largest paint"] = [`${seconds} s`];
-  }
+export async function scrollSweep(page, loaded, options) {
   const viewport = page.viewportSize();
+  await paintTiming(page, loaded, options, viewport.width < 600);
   await page.evaluate(() => window.scrollTo(0, 0));
   const seen = new Set();
   const height = await page.evaluate(() => document.documentElement.scrollHeight);

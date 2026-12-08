@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>A phone with no way around: the site's links hidden on small screens</title>
+    <!-- At phone widths the header's links are hidden and nothing opens them. ?ok adds a
+     Menu button that names the links in aria-controls. -->
+    <style>
+      body {
+        margin: 0;
+        font:
+          18px/1.5 Georgia,
+          serif;
+        color: #14181d;
+        background: #fff;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 24px;
+      }
+      nav a {
+        color: #14181d;
+        margin-left: 16px;
+        display: inline-block;
+        padding: 12px 4px;
+      }
+      header button {
+        display: none;
+        font: inherit;
+        min-height: 44px;
+        padding: 0 16px;
+        touch-action: manipulation;
+      }
+      main {
+        padding: 0 24px;
+      }
+      @media (max-width: 600px) {
+        nav {
+          display: none;
+        }
+        .ok header button {
+          display: block;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Spoke</strong>
+      <button type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" aria-label="Site"><a href="#plans">Plans</a><a href="#areas">Areas</a><a href="#help">Help</a></nav>
+    </header>
+    <main>
+      <h1>Your bike, fixed at your door</h1>
+      <p>One visit a month, a fixed price, and the parts are on us.</p>
+    </main>
+    <script>
+      if (location.search.includes("ok")) document.body.className = "ok";
+    </script>
+  </body>
+</html>

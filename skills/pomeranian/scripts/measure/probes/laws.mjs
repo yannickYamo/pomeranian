@@ -10,7 +10,7 @@ import { aboveTopLaw, anchorLaw, documentLaws, edgeLaws, pastEdge, sidewaysLaw }
 import { hoverWeightLaw, loopLaws, mediaLaws, resolveVars, sheetLaws, styleRuleLaws, transitionOf, walkRules } from "./motion.mjs";
 import { boxHelpers, colourHelpers, paintHelpers } from "./paint.mjs";
 import { accentLaw, faceLaws, gradientLaw, vividHue } from "./public-page.mjs";
-import { accessibleName, firstScreenLaws, hitArea, overlapLaw, targetLaws, touchLaw } from "./targets.mjs";
+import { accessibleName, firstScreenLaws, hitArea, overlapLaw, phoneNavLaw, targetLaws, touchLaw } from "./targets.mjs";
 import { contentCounts, cutBy, headingRows, pictured, readElement, readRun, textLaws, textOnTextLaw, typeScaleLaw } from "./text.mjs";
 
 // Called by the laws, never run on their own.
@@ -39,6 +39,7 @@ const LAWS = [
   loopLaws,
   mediaLaws,
   touchLaw,
+  phoneNavLaw,
   sheetLaws,
   hoverWeightLaw,
   faceLaws,

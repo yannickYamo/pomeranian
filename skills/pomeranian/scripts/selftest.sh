@@ -167,6 +167,10 @@ spawn run behind-modal-covered "$base/behind-modal.html?closed,covered" --widths
 spawn run behind-modal-clear "$base/behind-modal.html?closed,clear" --widths 1280
 spawn run sweep "$base/sweep.html" --widths 1280 --sweep
 spawn run sweep-ok "$base/sweep.html?ok" --widths 1280 --sweep
+spawn run slow-paint "$base/slow-paint.html" --widths 390 --sweep
+spawn run slow-paint-ok "$base/slow-paint.html?ok" --widths 390 --sweep
+spawn run phone-nav "$base/phone-nav.html" --widths 1280,390
+spawn run phone-nav-ok "$base/phone-nav.html?ok" --widths 390
 spawn run scrolled-pane "$base/scrolled-pane.html" --widths 1280
 spawn run reach "$base/reach.html" --widths 1280,390 --summary "$work/reach.md"
 spawn run reach-scalable "$base/reach.html?scalable" --widths 390 --summary "$work/reach.md"
@@ -588,6 +592,14 @@ expect sweep.html "FAIL text over a moving picture under WCAG AA while scrolling
 expect sweep.html "- p \"Pale words over a pale moving sky.\""
 use sweep-ok
 refuse "sweep.html?ok" "while scrolling"
+use slow-paint
+expect slow-paint.html "FAIL the largest paint landed late (over 4 s) on a slow phone"
+use slow-paint-ok
+refuse "slow-paint.html?ok" "the largest paint landed"
+use phone-nav
+expect phone-nav.html "FAIL the navigation is gone on the phone, with no menu to open it"
+use phone-nav-ok
+refuse "phone-nav.html?ok" "the navigation is gone"
 
 # A pane scrolled to its latest line still reaches its first: nothing is lost above the top.
 use scrolled-pane
@@ -847,7 +859,7 @@ env "$tools_env" node "$here/route.mjs" "$here/fixtures/brief-app.md" --json \
 g.tools = r.tools.map((t) => ({ tool: t.tool, part: t.part, why: t.why, ran: t.installed, ...(t.installed ? {} : { skipped_why: "not installed" }) }));
 console.log(JSON.stringify(g, null, 1));' "$here/fixtures/result-good.json" >"$work/result-tools.json"
 env "$tools_env" node "$here/result-check.mjs" "$work/result-tools.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1 || { echo "result-check: a ledger that ran every routed tool did not pass"; cat "$out"; status=1; }
-expect "ledger" "tools 4/5 ran (skipped: emil-design-eng — not installed)"
+expect "ledger" "tools 5/6 ran (skipped: emil-design-eng — not installed)"
 node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); g.tools[1] = { ...g.tools[1], ran: false, skipped_why: "for time" }; g.tools.splice(2, 1); console.log(JSON.stringify(g));' "$work/result-tools.json" >"$work/result-skipped.json"
 env "$tools_env" node "$here/result-check.mjs" "$work/result-skipped.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1
 [ "$?" -eq 1 ] || { echo "result-check: a routed tool skipped for time did not exit 1"; status=1; }

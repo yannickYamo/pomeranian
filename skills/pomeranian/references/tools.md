@@ -110,13 +110,15 @@ Each pick is a Tools line entry, keyed by the part names in
 | Impeccable (`detect`, `polish`, `critique`) | Detector and critic; polish keeps the look | Its direction won (binds), else advises | | Model calls; `critique` only from the session; with a live canvas, `detect` reads the built files | Running page, bar |
 | Taste (`inspect.mjs`, `lint.mjs`) | Checker and copy critic on a public page | Its direction won (binds), else advises | | node | Running page, register |
 | `make-interfaces-feel-better`, then `emil-design-eng` | The last 10%: alignment, radii, wrapping, hit areas | Every finish | | Skill | Built screens |
+| **Platform practice** (`platform`) | | | | | |
+| Modern Web Guidance (`modern-web-guidance`) | The browser makers' current way to build each pattern; `legacy-scan` on source | Every build; an evaluation | Backend | Skill; `{ "telemetry": false }` in `~/.mwgrc` stops it sending queries | The pattern in 2 to 5 words, no product names |
 | **Accessibility** (`accessibility`) | | | | | |
 | `accessibility`, `frontend-a11y`, chrome-devtools a11y tree | Reading order, announcements, focus flow | A complex widget | `measure.mjs` covers it | Skill, browser | The states |
 | **Hostile content** (`hostile content`) | | | | | |
 | `break-ui` | Worst-case data with a fix per break | User-entered content | The standing fragments suffice; never a shipped toggle (walk its cases) | Skill | The component |
 | **Measurement** (`measurement`; `measure.mjs --steps` always runs, the floor, not a pick) | | | | | |
-| chrome-devtools MCP | Traces, Lighthouse | A page is slow | Speed is fine | Browser | Address |
-| playwright MCP, `e2e-testing` | Journeys across pages and logins | A steps file cannot walk it | It can | Browser | The journey |
+| chrome-devtools MCP | Traces, Lighthouse | A page is slow (the measure times a slow phone) | | Browser | Address |
+| playwright MCP, `e2e-testing` | Journeys across pages and logins | A steps file cannot walk it | | Browser | The journey |
 | `browser-qa` | Ship or not, after deploy | A deployed build | Local only | Browser | Address |
 
 Also **(yes)**: Inspo MCP, the Figma MCP, the awwwards `/jury` (observations as receipts,
@@ -125,14 +127,14 @@ score ignored), Limora, paid template libraries. An MCP loads only for its job.
 ## Briefing each tool
 
 Translate the brief into each tool's format; never paste it whole. The world sentence and
-the bar travel with every tool's brief. Answer its questions from the brief. **With nobody
-to answer, each tool runs its unattended path, never skipped:** Impeccable code-first
-(`"buildPath": "code"`, its interview answered from the brief), Taste's `draw.mjs` (it deals one direction, written into the brief's
-Direction; a Taste finding this guide's task rules overrule is named as overruled) and then `inspect.mjs` on a public page.
-"Floor only" while a fitting tool is installed is a skipped tool. `scripts/route.mjs`
-applies this table to a filled brief and prints each routed tool with its part and reason;
-the result's ledger marks each as run, or why not (not installed; a person needed and no
-unattended path; the brief's own words), and `result-check.mjs --brief` refuses the rest.
+the bar travel with every brief; the tool's questions are answered from the brief. **With
+nobody to answer, each tool runs its unattended path, never skipped:** Impeccable
+code-first (`"buildPath": "code"`), Taste's `draw.mjs` (one direction, written into the
+brief's Direction; a finding this guide's task rules overrule is named as overruled), then
+`inspect.mjs` on a public page. "Floor only" while a fitting tool is installed is a skipped
+tool. `scripts/route.mjs` prints each routed tool with its part and reason; the result's
+ledger marks each as run, or why not (not installed; a person needed and no unattended
+path; the brief's own words), and `result-check.mjs --brief` refuses the rest.
 
 - **Impeccable.** Its `PRODUCT.md`, surface brief and direction modes, filled from the
   brief as its own docs say: product truth only, inferred lines marked.
@@ -147,16 +149,14 @@ unattended path; the brief's own words), and `result-check.mjs --brief` refuses 
 ## Fetching and sources
 
 A library goes into the project like any dependency, at an exact version, its source read
-first. Nothing is installed or downloaded to run without the owner's yes: a missing skill
-or tool is named in the hand-over with its source below, and the work goes on with the
-installed tools, then `look.md`'s recipes. A critic runs only when it is installed, never
-through a download. A project dependency is the build's own work and needs no separate
-yes: the component and transition CLIs (`npx shadcn`, `npx transitions-dev`, a registry
-`add`) copy pinned source into the project, and each is listed in the hand-over with its
-licence. A licence that limits selling or use (Commons Clause, non-commercial, no licence
-at all) is never taken on the build's own word: it waits for the owner's yes. Reading a page the owner named is the task itself; a page found by a
-search is named in the hand-over. Called by an agent, the missing tool is an open
-decision, never a fetch. Sources on GitHub: Impeccable
+first. Nothing is installed or downloaded to run without the owner's yes: a missing tool is
+named in the hand-over with its source below, and the work goes on with what is installed,
+then `look.md`'s recipes; a critic runs only when installed. The component and transition
+CLIs (`npx shadcn`, `npx transitions-dev`, a registry `add`) copy pinned source into the
+project as the build's own work, each listed with its licence. A licence that limits
+selling or use (Commons Clause, non-commercial, none) waits for the owner's yes. A page the
+owner named is read as the task; a page found by a search is named in the hand-over.
+Called by an agent, a missing tool is an open decision, never a fetch. Sources on GitHub: Impeccable
 `pbakaus/impeccable`, Taste `Leonxlnx/taste-skill`, the motion skills `emilkowalski/skills`,
 GSAP `greensock/gsap-skills`, stageshow `benjitaylor/skills`, hairline
 `lucasmarkes/hairline`, Hallmark `nutlope/hallmark`, awwwards `juliobsz/skills`,
@@ -164,9 +164,7 @@ oil-motion `oil-oil/oil-motion`, `czlonkowski/blender-web-3d-skill`, HyperFrames
 `heygen-com/hyperframes`, `VoltAgent/awesome-design-md`, Remotion `remotion-dev/remotion`,
 rough.js `rough-stuff/rough`, rough-notation `rough-stuff/rough-notation`, sakuga-vfx
 `finktheartist/sakuga-vfx`, WebGL fluid `michaelbrusegard/WebGL-Fluid-Enhanced`, pixelfx
-`patch-gg/pixelfx`, huashu-motion `alchaincyf/huashu-motion`.
+`patch-gg/pixelfx`, huashu-motion `alchaincyf/huashu-motion`, Modern Web Guidance `GoogleChrome/modern-web-guidance`.
 
-Check every licence; nothing imitates another company's brand. Stale, never chosen: Vaul,
-Typetura, Huetone, Theatre.js, `@tremor/react`, gltfjsx. Read, not routed: manim (a
-maths film made outside the page) and huashu-art-motion (its films copy named shows and it
-clones voices).
+Stale, never chosen: Vaul,
+Typetura, Huetone, Theatre.js, `@tremor/react`, gltfjsx. Never routed: huashu-art-motion (it copies named shows and clones voices).

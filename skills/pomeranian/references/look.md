@@ -14,7 +14,7 @@ restate them.
 
 Hold every screen against the best work in its category, never the average. Name two or
 three products to put the pictures beside, at least one art-level for the register:
-linear.app for a product people work in, tesser.sh for a developer tool's page,
+linear.app for a product people work in, vercel.com for a developer tool's page,
 getswan.com for a business product's page, the top store listings of the category for a
 phone app, arthurenard.me for an expressive personal site. Study their qualities; never
 copy their world, images or shaders.

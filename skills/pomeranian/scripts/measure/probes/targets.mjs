@@ -125,3 +125,43 @@ export function untriedControls(h) {
   const shown = (el) => el.getClientRects().length && h.shown(el, false);
   return [...document.querySelectorAll("button, [role=button], summary, [aria-expanded], input[type=submit]")].filter(shown).length;
 }
+
+// On a phone, a site's navigation hidden away with nothing to open it: the visitor cannot
+// get anywhere. A nav counts as there when one of its links is on screen, or when a
+// control can open it: one in the nav or the page's header, one that names the nav in
+// aria-controls, or one named as a menu.
+export function phoneNavLaw({ add, h, opts }) {
+  if (!opts.phone) return;
+  const onScreen = (el) => {
+    if (!h.visible(el)) return false;
+    const r = el.getBoundingClientRect();
+    return r.right > 0 && r.left < innerWidth;
+  };
+  const openers = [...document.querySelectorAll("button, [role=button], summary, [aria-expanded], [aria-controls]")].filter(onScreen);
+  for (const nav of document.querySelectorAll("nav, [role=navigation]")) {
+    if (nav.parentElement?.closest("nav, [role=navigation]")) continue;
+    const links = [...nav.querySelectorAll("a[href]")];
+    if (links.length < 2 || links.some(onScreen)) continue;
+    const header = nav.closest("header, [role=banner]");
+    const ids = [nav, ...nav.querySelectorAll("[id]"), ...(nav.parentElement ? [nav.parentElement] : [])]
+      .map((el) => el.id)
+      .filter(Boolean);
+    const opens = openers.some(
+      (el) =>
+        nav.contains(el) ||
+        header?.contains(el) ||
+        (el.getAttribute("aria-controls") || "").split(/\s+/).some((id) => ids.includes(id)) ||
+        /menu|navigation|\bnav\b/i.test(String(accessibleName(el))),
+    );
+    if (!opens)
+      add(
+        "fail",
+        "the navigation is gone on the phone, with no menu to open it",
+        nav.getAttribute("aria-label") ||
+          links
+            .slice(0, 3)
+            .map((a) => a.textContent.trim())
+            .join(", "),
+      );
+  }
+}

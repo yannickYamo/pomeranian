@@ -174,8 +174,14 @@ test("without a Needs line the needs are guessed, and said to be", () => {
 
 test("Needs none routes only the tools every build calls", () => {
   const none = (register) => names(route(`- **Register:** ${register}\n- **Delight moment:** a check settles\n- **Needs:** none\n`, tools));
-  assert.deepEqual(none("worked in all day"), ["impeccable", "make-interfaces-feel-better", "emil-design-eng"]);
-  assert.deepEqual(none("public page"), ["impeccable", "design-taste-frontend", "make-interfaces-feel-better", "emil-design-eng"]);
+  assert.deepEqual(none("worked in all day"), ["impeccable", "modern-web-guidance", "make-interfaces-feel-better", "emil-design-eng"]);
+  assert.deepEqual(none("public page"), [
+    "impeccable",
+    "design-taste-frontend",
+    "modern-web-guidance",
+    "make-interfaces-feel-better",
+    "emil-design-eng",
+  ]);
 });
 
 test("a form routes hostile content and accessibility", () => {
@@ -286,4 +292,10 @@ test("a reference the user gave is the direction: Taste only advises", () => {
   const ref = taste("Register: showcase\nJob: learn\nNeeds: none\nReference: the site the user sent\n");
   assert.equal(ref.part, "critique");
   assert.match(ref.why, /reference is the direction/);
+});
+
+test("the register is the line's value, not an aside in brackets", () => {
+  const r = route("Register: public page (a launch, but not a showcase)\nJob: sign up\nNeeds: none\n", tools);
+  assert.equal(r.surface, "public page");
+  assert.equal(r.showcase, false);
 });

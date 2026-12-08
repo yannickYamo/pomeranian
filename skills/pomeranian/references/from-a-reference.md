@@ -49,9 +49,9 @@ One component only: add `--selector "<css>"`. Phone and tablet as well: add
 The evidence in the folder is: `screenshots/` (the page and each component),
 `*-design-tokens.json` (colour, type, space, radii, shadows), `*-motion-tokens.json`
 (the durations and curves the page really runs) and `*-form-states.json`. The builder
-is given those. The folder also holds generated prose and prompts (`*-AGENT.md`,
-`*-DESIGN.md`, `prompts/`): those are somebody's description of the design, so they are
-not handed on.
+is given those, never the generated prose (`*-AGENT.md`, `*-DESIGN.md`, `prompts/`): a
+description, not the design. What the capture did not show (a hover, an error, a phone
+layout) is written as unknown, never guessed.
 
 Open the pictures before building. An image the owner sent is read directly, next to
 the page it is for.

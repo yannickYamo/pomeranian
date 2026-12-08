@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A slow first paint: the headline waits on a chain of requests</title>
+    <!-- The headline is shown only after eight requests in a row, as a page that fetches its
+     content in a waterfall does. On a fast machine that is instant; on a slow phone network each
+     round trip counts, and the largest paint lands late. ?ok shows the headline at once. -->
+    <style>
+      body {
+        margin: 0;
+        font:
+          18px/1.5 Georgia,
+          serif;
+        color: #14181d;
+        background: #fff;
+      }
+      main {
+        padding: 24px;
+      }
+      h1 {
+        font-size: 44px;
+        line-height: 1.1;
+        margin: 0 0 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>Loading</p>
+    </main>
+    <script>
+      const show = () => {
+        document.querySelector("main").innerHTML =
+          "<h1>Your bike, fixed at your door this week</h1><p>One visit, a fixed price, and the parts are on us.</p>";
+      };
+      if (location.search.includes("ok")) show();
+      else
+        (async () => {
+          for (let i = 0; i < 8; i++) await fetch(`slow-paint.html?step=${i}`, { cache: "no-store" });
+          show();
+        })();
+    </script>
+  </body>
+</html>

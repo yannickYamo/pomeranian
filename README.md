@@ -2,7 +2,7 @@
 
 Pomeranian is a product designer and art director for your coding agent. Ask your agent for a screen, and Pomeranian works out who it's for, what they came to do and what the first screen has to answer. Then it hands each part of the art to the design tool that does that part best, checks the result in a real browser, and has someone who didn't build it decide whether it ships.
 
-It's open source and works with any coding agent that reads skills. It is the design and UX layer another agent plugs in for the front end: best practice to build with, a measure that proves every state in a real browser, and a result a caller can check against its receipts.
+It's open source and works with any coding agent that reads skills. It is meant to be wired into your development system (the coding agent, the pipeline or the CI that builds your front end) as its design and UX layer. Your system does the making. Pomeranian tells it which tool, library and skill to use for each part, what best practice to follow, what to check, what to measure in a real browser and who judges the result, and it hands back a result your system can check against its receipts.
 
 [![CI](https://github.com/yannickYamo/pomeranian/actions/workflows/ci.yml/badge.svg)](https://github.com/yannickYamo/pomeranian/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -62,8 +62,9 @@ Pomeranian doesn't compete with the best design tools. It briefs them with your 
 | An illustration | The kit's scenes, 3dicons, `dimensional-drawing`, rough.js for a diagram drawn by hand | A picture explains what words can't |
 | A product film | HyperFrames, rendered on your machine; huashu-motion for a film with music you steer frame by frame | You ask for a film |
 | Charts | Recharts with the dataviz rules | Any chart |
+| How the browser does it now | [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance), the browser makers' current practice for each pattern | Before each dialog, menu, form or scroll effect is written |
 | The last 10% | make-interfaces-feel-better | Every finish |
-| Proof | `measure.mjs` in a real browser | Every build |
+| Proof | `measure.mjs` in a real browser, scrolled like a visitor, first load timed on a slow phone | Every build, and any front end you ask it to evaluate |
 
 Your components come first. A tool joins only for a job they don't do well, with the reason written down, and anything third-party waits for your yes. Every tool, with when to use it, when not to and what it costs, is in [`tools.md`](skills/pomeranian/references/tools.md).
 
@@ -113,6 +114,13 @@ To run the measure on every pull request, `skills/pomeranian/optional/ci.md` has
 
 It needs Node 20 or later and Chrome. There is no account. It never connects a service, adds a hook or uses a paid account without you.
 
+**Make your agent reach for it.** An installed skill is not always called on its own. Two lines in your project's `CLAUDE.md` (Claude Code) or `AGENTS.md` (other agents) make it the default for every front-end task:
+
+```markdown
+- Any change people will see (a screen, a page, a component, its motion): use the pomeranian skill before writing code.
+- To judge a front end that already exists, ask pomeranian to evaluate it: it reports and changes nothing.
+```
+
 ## Use it
 
 Talk to your agent the way you would talk to a designer:
@@ -125,7 +133,43 @@ Talk to your agent the way you would talk to a designer:
 
 > Our admin console is overwhelming. Make it calmer.
 
+> Evaluate our live site at https://example.com. Is it good enough to launch? Don't change anything.
+
 That's all. It decides the rest and tells you what it assumed.
+
+## Your words pick the tools
+
+Pomeranian reads the request to choose the tools, so the more precisely you describe what you want to see, the more of the right tools it calls, each with its best practice. A vague request gets a sound default. A precise one gets the effects you named, done the way the best teams do them.
+
+Two requests for the same bike-repair subscription site:
+
+> A landing page for our bike repair subscription.
+
+```
+route: public page; 10 tools routed
+  directions  design-taste-frontend   a new public page: deals the direction
+  picture     picture tool            the main picture made by a picture tool, never hand-drawn strokes
+  motion      animate, choreograph    the picture and the first screen enter as one
+  ...         accessibility, break-ui, polish
+```
+
+> Make it feel like the site I sent: smooth scroll, pinned sections, a 3D street, bent image strips, a line that draws itself, words that light up as you scroll, painted pictures.
+
+```
+route: showcase public page; 12 tools routed
+  picture     picture tool            3D model: React Three Fiber, modelled in code
+  signature   epic-design             smooth scroll: Lenis driving GSAP's ticker, native under reduced motion
+  signature   gsap-scrolltrigger      pinned scene: one act pinned while its parts build, then released
+  ...
+  (asked for: 3D model, generated art, smooth scroll, pinned scene,
+   text fill on scroll, self-drawing line, bent images)
+```
+
+The second request is read as a showcase: a page whose experience is the argument. So Pomeranian has the builder capture the site you sent by scrolling it, list its effects section by section, and build each one with its tool. A judge then fails the page if one of those effects is missing or done worse than in your reference. Painted or photographic pictures come from your agent's own image tool; without one, the art is made in code.
+
+`node skills/pomeranian/scripts/route.mjs --effects` lists every effect it knows by name, with its tool, its practice and when not to use it.
+
+**The outcome.** <!-- TO FILL: shots of the page built from the second request, and what the judge said -->
 
 ## Plugging it in
 
@@ -146,7 +190,7 @@ Pomeranian is one small agent with one job, so a writing tool or another agent c
  "cost": {"elapsed_ms": 0, "tokens": null, "agents_started": 0, "refs_loaded": []}}
 ```
 
-It follows `skills/pomeranian/assets/result.schema.json`. `scripts/result-check.mjs` checks one against its receipts: the measure writes a run record, so "measured, nothing failing" is never only typed. The check, not the agent, then says how far to trust it: verified only when a clean measure walked a journey on the project exactly as it is now (a fingerprint of its files, taken by the measure, still holds) and a fresh judge's ship came after that measure. Hand in your own journey file and the check proves that is the one that was walked. Every design tool your brief calls runs, never skipped for time, and the result says which ran and why; hand in the brief and the check proves none was left out, while `scripts/report.mjs` shows across runs which tools run and which checks fail most. An optional stop hook (`optional/ci.md`) can hold the agent to it. Answered decisions go into `.pomeranian/rulings.md`, and every later run honors them. It stops after two build and review rounds (three at `thorough`), at the time limit you give it, or when a round fixes nothing, and says why. It installs nothing from the network without your yes, and each helper agent gets only the tools its job needs. Ask for `quick` on a prototype, `layout` for a tidier pass, `standard` for a new screen (the default) or `thorough` before a release.
+It follows `skills/pomeranian/assets/result.schema.json`. `scripts/result-check.mjs` checks one against its receipts: the measure writes a run record, so "measured, nothing failing" is never only typed. The check, not the agent, then says how far to trust it: verified only when a clean measure walked a journey on the project exactly as it is now (a fingerprint of its files, taken by the measure, still holds) and a fresh judge's ship came after that measure. Hand in your own journey file and the check proves that is the one that was walked. Every design tool your brief calls runs, never skipped for time, and the result says which ran and why; hand in the brief and the check proves none was left out, while `scripts/report.mjs` shows across runs which tools run, which checks fail and which judge rows block most. An optional stop hook (`optional/ci.md`) can hold the agent to it. Answered decisions go into `.pomeranian/rulings.md`, and every later run honors them. It stops after two build and review rounds (three at `thorough`), at the time limit you give it, or when a round fixes nothing, and says why. It installs nothing from the network without your yes, and each helper agent gets only the tools its job needs. Ask for `quick` on a prototype, `layout` for a tidier pass, `standard` for a new screen (the default) or `thorough` before a release.
 
 ## What's shown so far
 

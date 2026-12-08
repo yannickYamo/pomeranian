@@ -142,7 +142,12 @@ async function measureReady(page, options, steps, walk) {
     if (missing.length) loaded.fail["keyboard focus is not visible"] = missing;
     if (covered.length) loaded.fail["keyboard focus lands under a bar that stays put (scroll-padding, or room for the bar)"] = covered;
   }
-  if (options.sweep) await scrollSweep(page, loaded, options.limits);
+  if (options.sweep) {
+    await scrollSweep(page, loaded, options);
+    // A smooth-scroll library ignores a jump back to the top: the journey starts from a fresh load.
+    await page.reload({ waitUntil: "load", timeout: options.timeoutMs });
+    await waitUntilReady(page, options, loaded);
+  }
   if (options.press) await timePress(page, options.press, loaded, options.limits.pressMs);
   loaded.untried = await inPage(page, untriedControls);
   const latest = steps ? await walkSteps(steps, { page, options, ...walk }) : "as loaded";

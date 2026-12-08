@@ -59,8 +59,8 @@ never delete one to make a run pass.
 
 ## Evaluate only
 
-Asked to evaluate what exists: steps 1 to 4 and 8, no file changed; each finding names
-the tool that would fix it.
+Evaluating what exists: steps 1 to 4 and 8, nothing changed or sent; each finding names
+its fixing tool; `"mode": "evaluate"`.
 
 ## The report
 

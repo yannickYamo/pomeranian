@@ -67,7 +67,8 @@ const GUESS = {
  */
 export function contextOf(text) {
   const f = readBrief(text);
-  const register = (f.register ?? "").toLowerCase();
+  // The register is the line's value; an aside in brackets ("not a showcase") is not it.
+  const register = (f.register ?? "").toLowerCase().replace(/\(.*$/, "");
   // A showcase is a public page whose experience is the argument: it calls the scroll and 3D tools.
   const showcase = /showcase/.test(register);
   const surface =
@@ -200,6 +201,17 @@ export const TABLE = [
     tool: "break-ui",
     label: "break-ui",
     when: (c) => (c.forms ? ["hostile content", "user-entered content: worst-case data, walked, never a shipped toggle"] : null),
+  },
+  {
+    // The browser makers' current platform practice: models learned older patterns.
+    tool: "modern-web-guidance",
+    label: "Modern Web Guidance",
+    when: (c) => [
+      "platform",
+      c.existing
+        ? "what exists: its search for each failed or hand-rolled pattern; legacy-scan on the source when there is one"
+        : "every build: its search before each pattern is written (dialog, menu, form, scroll, images), then checked against it",
+    ],
   },
   {
     tool: "make-interfaces-feel-better",
