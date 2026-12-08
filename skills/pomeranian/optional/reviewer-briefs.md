@@ -24,7 +24,7 @@ Every reviewer is told the same five things:
 ## The checks
 Judges answer these, not a score. Each is pass or fail with one line of critique,
 answered from a receipt: the measuring JSON, a steps assertion, a critic's output
-(`impeccable detect`, Taste's `consistency.mjs`) or a named picture at a named width. Every
+(`impeccable detect`, Taste's `inspect.mjs`) or a named picture at a named width. Every
 fail cites its receipt. A check no receipt answers is "not covered", never a pass. Ship
 means every blocking check passes. They come from the counted failure modes in `EVALS.md`.
 The taste nuances (J-8, J-9) advise and never block: a model's taste is near chance
@@ -112,7 +112,7 @@ a headline or a figure wrap or orphan a word; is the spacing on one scale with g
 insides; do things that look alike behave alike; are hover, focus, pressed, disabled,
 loading, empty and error states all there; does any text overflow, wrap badly or crowd
 a neighbour. Run every tool critic installed (`impeccable detect`, never the full critique, which ends on a question;
-Taste's `scripts/consistency.mjs` on a public page) and read what they found against the
+Taste's `scripts/inspect.mjs` on a public page) and read what they found against the
 pictures. Capture the bar products the brief names yourself (`measure.mjs <bar url> --shots`),
 never from memory, put the build's pictures beside them at both widths, and
 answer J-1 and J-6 to J-9 against them, not against the average. On a screen people

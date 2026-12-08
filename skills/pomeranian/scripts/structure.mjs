@@ -49,8 +49,6 @@ const theirPaths = new Set([
   "references/critique.md",
   "scripts/inspect.mjs",
   "scripts/lint.mjs",
-  "scripts/consistency.mjs",
-  "scripts/copy-lint.mjs",
   "scripts/draw.mjs",
   "scripts/assets.mjs",
   "scripts/impeccable",

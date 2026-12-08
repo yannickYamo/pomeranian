@@ -41,7 +41,9 @@ export function readRun(c, node, range) {
   }
   const cut = text.cutWarned.has(el) ? null : [...range.getClientRects()].map((line) => cutBy(el, line)).find(Boolean);
   if (cut) text.cutWarned.add(el);
-  if (cut && !cut.ellipsis && !cut.clamped) add("warn", "text is cut off by its box", h.label(el));
+  // A hidden-from-readers figure (a rolling digit column) is clipped on purpose; its words are read elsewhere.
+  const effect = el.closest('[aria-hidden="true"]');
+  if (cut && !cut.ellipsis && !cut.clamped && !effect) add("warn", "text is cut off by its box", h.label(el));
   else if (cut?.ellipsis && !cut.node.title && !cut.node.getAttribute("aria-label")) {
     add("info", "text shortened with an ellipsis and no way to read the rest", h.label(el));
   }

@@ -31,6 +31,8 @@ working element), never pushing the primary action out of the first view, in com
 project, start from the kit (`kit/README.md`): React and Vite, the picture made by a picture tool,
 Motion for interaction, and Paper Shaders, GSAP or the kit's scenes where the world calls
 for them, within the rules on reduced motion, speed and access.
+A helper (`pomeranian-direction`, `pomeranian-builder`, `pomeranian-judge`) not installed as
+an agent runs as a new general agent given its file in `agents/` as the brief.
 
 **Read only what the work needs:** `SKILL.md`, then the references its path names for
 this surface (`references/screens.md` for an app or a dashboard, `references/web-pages.md`

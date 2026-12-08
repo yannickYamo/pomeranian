@@ -41,8 +41,8 @@
       "name": "diorama",
       "kind": "picture",
       "words": ["diorama", "miniature", "toy world", "tiny world", "little world"],
-      "tool": "kit's scenes",
-      "also": "the kit's diorama scene; React Three Fiber",
+      "tool": "React Three Fiber",
+      "also": "the kit's diorama scene, for a process",
       "practice": "a soft 3D model of the customer's place, warm light, the answer placed in it",
       "not": "a game demo look on a work screen"
     },

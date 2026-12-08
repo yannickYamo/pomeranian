@@ -36,6 +36,8 @@
 <input id="email" type="email" autocomplete="email">
 <div class="row"><button class="primary" onclick="this.textContent='Saved'">Continue</button><button>Back</button></div>
 <p id="more">More detail lives here.</p>
+<!-- A rolling figure: its digit column is clipped on purpose, read by the sr-only text. -->
+<p><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">4 waiting</span><span aria-hidden="true" style="display:inline-block;height:1.5em;overflow:hidden;vertical-align:bottom"><span style="display:flex;flex-direction:column">4<br>5</span></span> waiting</p>
 <p><span class="figure">21.6 %</span><span class="note">of this month's plan used</span></p>
 <div class="pane" tabindex="0" role="region" aria-label="Steps">
   <div><p>First line of the pane.</p><p>Second line of the pane.</p><button>Change</button><p>Last line of the pane.</p><p>One more line so it scrolls.</p></div>

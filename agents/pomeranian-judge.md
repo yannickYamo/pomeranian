@@ -28,7 +28,7 @@ receipts are your own runs.
   its actions must follow the product's own advice for it.
   Answer J-1 to J-7, J-10 and every law in `screens.md` section 17 by name, one line each.
 - **The art.** First run every installed tool critic: `impeccable detect` and
-  on a public page Taste's `consistency.mjs --quick`, with their output kept
+  on a public page Taste's `inspect.mjs`, with their output kept
   outside the project. Do not run Impeccable's full critique: it starts its own agents
   and ends on a question. Put the pictures beside the pack's bar products at both
   widths and answer J-1, J-6 to J-9 and J-11 (J-1 and J-11 block, the world included: not yet when the

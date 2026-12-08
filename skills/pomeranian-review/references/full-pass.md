@@ -12,8 +12,8 @@ thin rules that a chosen direction may use on purpose); the chosen world wins.
    - `impeccable detect --json` on the running page at each width (`--viewport`), then
      `--scope layout` and `--scope type`; on the source as well, though a built app
      often shows nothing there.
-   - On a public page, Taste `scripts/copy-lint.mjs <file>` and
-     `scripts/consistency.mjs <page> --quick --widths 1440,390`.
+   - On a public page, Taste `scripts/lint.mjs <files>` and
+     `scripts/inspect.mjs <page> --widths 1440,390`.
    - With a steps file, `measure.mjs <url> --steps <file>` from the pomeranian skill.
    - For a redesign, `measure.mjs --inventory before.json` before the first change and
      `--compare before.json` after, so no figure, word or test hook is lost.

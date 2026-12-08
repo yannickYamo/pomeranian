@@ -49,8 +49,8 @@ The skill is in your agent's skills folder (for example `~/.claude/skills/pomera
 3. **The pack's placement wins.** What leads each screen, what is folded and cut, every
    state and every figure stay as the pack says, whatever a tool's blueprint suggests.
    Write `.pomeranian/screens.md` as you build (`optional/run.md` section 7).
-4. **Run the direction tool's own checks once** (on a public page Taste's `inspect.mjs` and
-   `consistency.mjs`, else `impeccable detect`); fix a tell toward the world, never toward
+4. **Run the direction tool's own checks once** (on a public page Taste's `lint.mjs` and
+   `inspect.mjs`, else `impeccable detect`); fix a tell toward the world, never toward
    neutral. Then measure with `scripts/measure.mjs` at the widths in the pack,
    with a steps file through every state and `--shots`, naming the answer on the first
    screen with `answer(selector)`, until it exits 0. At `standard`, one walk and one
