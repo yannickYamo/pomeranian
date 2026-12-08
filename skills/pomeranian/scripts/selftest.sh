@@ -140,6 +140,7 @@ spawn run bad-ready "$base/bad.html" --widths 1280,390 --ready "body"
 spawn run rules "$base/rules.html" --widths 390
 spawn run form "$base/form.html" --widths 390 --steps "$here/fixtures/form.walk.mjs"
 spawn run form-good "$base/form.html?good" --widths 390 --steps "$here/fixtures/form.walk.mjs"
+spawn run typing "$base/form.html?good" --widths 390 --steps "$here/fixtures/typing.walk.mjs"
 spawn run states "$base/states.html" --widths 390 --steps "$here/fixtures/states.walk.mjs"
 spawn run states-good "$base/states.html?good" --widths 390 --steps "$here/fixtures/states.walk.mjs"
 spawn run states-long "$base/states.html?good&long" --widths 390 --steps "$here/fixtures/states.walk.mjs"
@@ -568,6 +569,11 @@ use behind-modal-closed
 expect behind-modal.html?closed "- p#caption"
 expect behind-modal.html?closed "more than one loud button"
 
+# Spaces typed into a text field are letters, not presses.
+use typing
+expect "form.html typing" "the walk to this state: 1 press"
+refuse "form.html typing" "over budget"
+
 # Text on a picture is judged against the pixels behind it, not the page's colour.
 use onpicture
 expect onpicture.html "FAIL text on a picture under WCAG AA (read from the pixels behind it)"
@@ -822,7 +828,7 @@ node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"
 env "$tools_env" node "$here/result-check.mjs" "$work/result-skipped.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1
 [ "$?" -eq 1 ] || { echo "result-check: a routed tool skipped for time did not exit 1"; status=1; }
 expect "ledger skipped" "routed tool accessibility not run: a complex widget: a form (skipped_why \"for time\" is not accepted at standard effort)"
-expect "ledger skipped" "routed tool break-ui not run: user-entered content: worst-case data (not in the ledger)"
+expect "ledger skipped" "routed tool break-ui not run: user-entered content: worst-case data, walked, never a shipped toggle (not in the ledger)"
 env "$tools_env" node "$here/result-check.mjs" "$work/result-skipped.json" >"$out" 2>&1
 refuse "ledger without a brief" "not in the ledger"
 expect "ledger without a brief" "tool accessibility not run"

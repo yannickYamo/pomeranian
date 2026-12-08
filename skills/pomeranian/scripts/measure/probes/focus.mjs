@@ -45,7 +45,14 @@ export function pressTracker(h) {
   };
   const real = (event) => event.isTrusted && (lastReal = Date.now());
   addEventListener("pointerdown", (event) => real(event) && event.isPrimary && press(event), true);
-  const key = (event) => real(event) && !event.repeat && (event.key === "Enter" || event.key === " ") && press(event);
+  // Typing is not pressing: a space inside a text field is a letter, not a press.
+  const typing = (el) =>
+    el?.isContentEditable ||
+    el?.matches?.(
+      "textarea,input:not([type=checkbox],[type=radio],[type=button],[type=submit],[type=reset],[type=file],[type=range],[type=color])",
+    );
+  const key = (event) =>
+    real(event) && !event.repeat && (event.key === "Enter" || (event.key === " " && !typing(event.target))) && press(event);
   addEventListener("keydown", key, true);
   addEventListener("input", real, true);
   // A library that forwards a real press (a label to its field, a button to a file

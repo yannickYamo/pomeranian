@@ -111,7 +111,7 @@ Each pick is a Tools line entry, keyed by the part names in
 | **Accessibility** (`accessibility`) | | | | | |
 | `accessibility`, `frontend-a11y`, chrome-devtools a11y tree | Reading order, announcements, focus flow | A complex widget | `measure.mjs` covers it | Skill, browser | The states |
 | **Hostile content** (`hostile content`) | | | | | |
-| `break-ui` | Worst-case data with a fix per break | User-entered content | The standing fragments suffice | Skill | The component |
+| `break-ui` | Worst-case data with a fix per break | User-entered content | The standing fragments suffice; never a shipped toggle (walk its cases) | Skill | The component |
 | **Measurement** (`measurement`; `measure.mjs --steps` always runs, the floor, not a pick) | | | | | |
 | chrome-devtools MCP | Traces, Lighthouse | A page is slow | Speed is fine | Browser | Address |
 | playwright MCP, `e2e-testing` | Journeys across pages and logins | A steps file cannot walk it | It can | Browser | The journey |

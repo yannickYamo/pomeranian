@@ -44,8 +44,8 @@ action below the fold.
 | J-7 | The brief's Screens line holds: the top job leads with no press, every control in the first view serves a listed job (`first-view.mjs`), the rest is folded with its reason; at the main width the job gets most of the screen (no empty half, no phone column) | both | yes |
 | J-8 | No cluster of tells (three of one family), nothing in the category's own look, and the decoration fits the register | art | advises |
 | J-9 | On a public page or a new product's identity, one signature built with a named tool (Paper Shaders dither, grain or mesh; glass on controls; a transitions.dev or Motion transition; a 3D or scroll scene), noticed in the shots of its first and last frame set beside the bar's captures; on a screen used all day, only motion that serves the task, never decoration; only the delight plan's moments move, each once | art | advises |
-
 | J-10 | Each tenet in the brief holds on every walked screen, and each action keeps one label and one look (`measure.mjs`, one action, one look) | both | yes |
+| J-11 | Every picture answers yes to `tools.md`'s picture questions 1, 2 and 5 at both widths: a scene with depth and detail, never an icon or clip-art; one style across the page; it holds up beside the bar's captures. The fix for a no is a better technique (`route.mjs --effects picture`), never polish | art | yes |
 
 Then minor findings, listed only.
 

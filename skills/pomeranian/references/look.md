@@ -25,7 +25,8 @@ restraint** (one ground, ink, accent and primary action); **craft in every detai
 could tell which product it is with the logo covered.
 
 With no reference from the owner, gather nine to twelve real shipped screens of the
-category before the look (`from-a-reference.md` for how to capture them), study three
+category before the look (`from-a-reference.md` for how to capture them; unattended, the
+brief's Bar products captured by script, or, offline, named and marked unverified), study three
 closely, and write in the brief what they share: that is the floor, and the world is
 what this product adds above it.
 

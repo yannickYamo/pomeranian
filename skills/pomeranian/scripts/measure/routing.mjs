@@ -175,7 +175,11 @@ export const TABLE = [
       return what.length ? ["accessibility", `a complex widget: ${what.join(", ")}`] : null;
     },
   },
-  { tool: "break-ui", label: "break-ui", when: (c) => (c.forms ? ["hostile content", "user-entered content: worst-case data"] : null) },
+  {
+    tool: "break-ui",
+    label: "break-ui",
+    when: (c) => (c.forms ? ["hostile content", "user-entered content: worst-case data, walked, never a shipped toggle"] : null),
+  },
   {
     tool: "make-interfaces-feel-better",
     label: "make-interfaces-feel-better",

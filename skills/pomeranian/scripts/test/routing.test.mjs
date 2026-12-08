@@ -130,7 +130,10 @@ test("effects are read from the user's words and the brief's look lines, never f
     ["3D model", "grain", "parallax"],
   );
   assert.deepEqual(namedEffects("a grainy photo; 3dprinted"), []);
-  assert.deepEqual(namedEffects("it feels alive, with real illustrations, not icons").map((e) => e.name), ["illustration", "alive"]);
+  assert.deepEqual(
+    namedEffects("it feels alive, with real illustrations, not icons").map((e) => e.name),
+    ["illustration", "alive"],
+  );
 });
 
 test("a label without bold or a list marker reads the same", () => {
@@ -172,7 +175,7 @@ test("with a brief, a routed and installed tool left out of the ledger is named 
   const routing = route(appBrief, tools);
   const result = { ...good, tools: ranAll(routing).filter((t) => t.tool !== "break-ui") };
   assert.deepEqual(toolProblems(result, routing, appBrief), [
-    "routed tool break-ui not run: user-entered content: worst-case data (not in the ledger)",
+    "routed tool break-ui not run: user-entered content: worst-case data, walked, never a shipped toggle (not in the ledger)",
   ]);
   assert.deepEqual(toolProblems({ ...good, tools: ranAll(routing) }, routing, appBrief), []);
 });
