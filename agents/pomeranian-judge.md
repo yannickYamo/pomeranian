@@ -31,7 +31,7 @@ receipts are your own runs.
   on a public page Taste's `inspect.mjs`, with their output kept
   outside the project. Do not run Impeccable's full critique: it starts its own agents
   and ends on a question. Put the pictures beside the pack's bar products at both
-  widths and answer J-1, J-6 to J-9 and J-11 (J-1 and J-11 block, the world included: not yet when the
+  widths and answer J-1, J-6 to J-9, J-11 and on a showcase J-12 (J-1, J-11 and J-12 block, the world included: not yet when the
   brief's world is not drawn where its register puts it, the task does not run through
   it, or the picture pushes the primary action below the fold; J-8 and J-9 advise and
   never block), with the questions of `look.md` section 10 and the tells in clusters (`look.md` section 9) as critique.

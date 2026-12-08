@@ -68,12 +68,16 @@ const GUESS = {
 export function contextOf(text) {
   const f = readBrief(text);
   const register = (f.register ?? "").toLowerCase();
-  const surface = /public page/.test(register) ? "public page" : /visited/.test(register) ? "visited" : register ? "app screen" : "unknown";
+  // A showcase is a public page whose experience is the argument: it calls the scroll and 3D tools.
+  const showcase = /showcase/.test(register);
+  const surface =
+    showcase || /public page/.test(register) ? "public page" : /visited/.test(register) ? "visited" : register ? "app screen" : "unknown";
   const delight = f["delight moment"] ?? "";
   const needs = (f.needs ?? "").toLowerCase();
-  const context = { surface, job: (f.job ?? "").split(/[:;]/)[0].trim() || "unknown", delight, guessed: !needs };
+  const context = { surface, showcase, job: (f.job ?? "").split(/[:;]/)[0].trim() || "unknown", delight, guessed: !needs };
   if (needs) {
     for (const [signal, re] of Object.entries(NEEDS)) context[signal] = re.test(needs);
+    if (showcase) Object.assign(context, { picture: true, motion: true, cinematic: true });
     return context;
   }
   const all = Object.values(f).join(" ");
@@ -81,6 +85,7 @@ export function contextOf(text) {
   context.ai ||= /\bAI\b/.test(all);
   context.picture = Boolean(f.world) || Boolean(f.visuals && !/^none\b/i.test(f.visuals));
   context.motion ||= Boolean(delight);
+  if (showcase) Object.assign(context, { picture: true, motion: true, cinematic: true });
   return context;
 }
 
@@ -122,7 +127,7 @@ export const TABLE = [
             "picture",
             c.surface === "app screen" || c.surface === "unknown"
               ? "the working element made by a picture tool, the data on top in real text"
-              : "the main picture made by a picture tool, never hand-drawn strokes; judged on a screenshot",
+              : "the main picture made by a picture tool (a painting or photo by the caller's image tool), never hand-drawn strokes; judged on a screenshot",
           ]
         : null,
   },
@@ -154,7 +159,17 @@ export const TABLE = [
   {
     tool: "epic-design",
     label: "epic-design",
-    when: (c) => (c.surface === "public page" && c.cinematic ? ["signature", "a cinematic scroll page"] : null),
+    when: (c) =>
+      c.surface !== "public page" || !c.cinematic
+        ? null
+        : c.showcase
+          ? ["signature", "a showcase: effects.md from the Bar sites, smooth scroll, parallax layers, an entrance per act"]
+          : ["signature", "a cinematic scroll page"],
+  },
+  {
+    tool: "gsap-scrolltrigger",
+    label: "gsap-scrolltrigger",
+    when: (c) => (c.showcase ? ["signature", "a showcase: pinned and scrubbed scenes, text that fills as it scrolls"] : null),
   },
   {
     tool: "stageshow",
@@ -295,6 +310,7 @@ export function route(text, dirs = toolDirs(), ask = "") {
   }
   return {
     surface: context.surface,
+    showcase: context.showcase,
     job: context.job,
     guessed: context.guessed,
     asked: asked.filter((e) => theirs.has(e.name)).map((e) => e.name),

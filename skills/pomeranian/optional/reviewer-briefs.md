@@ -46,6 +46,7 @@ action below the fold.
 | J-9 | On a public page or a new product's identity, one signature built with a named tool (Paper Shaders dither, grain or mesh; glass on controls; a transitions.dev or Motion transition; a 3D or scroll scene), noticed in the shots of its first and last frame set beside the bar's captures; on a screen used all day, only motion that serves the task, never decoration; only the delight plan's moments move, each once | art | advises |
 | J-10 | Each tenet in the brief holds on every walked screen, and each action keeps one label and one look (`measure.mjs`, one action, one look) | both | yes |
 | J-11 | Every picture answers yes to `tools.md`'s picture questions 1, 2 and 5 at both widths: a scene with depth and detail, never an icon or clip-art; one style across the page; it holds up beside the bar's captures. The fix for a no is a better technique (`route.mjs --effects picture`), never polish; after the second round the result says the picture is not yet, never passed | art | yes |
+| J-12 | On a showcase, the page carries every effect family `.pomeranian/effects.md` lists from the Bar sites (smooth scroll, pinned scenes, parallax, 3D, entrances, display type), each done as well as there, watched while scrolling at both widths; a family missing or done worse fails. A calm, tidy page is not a showcase | art | yes |
 
 Then minor findings, listed only.
 

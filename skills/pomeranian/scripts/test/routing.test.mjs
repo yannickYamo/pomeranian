@@ -255,3 +255,15 @@ test("the report counts runs, tool run rates, skip reasons and failing checks", 
   assert.match(out, /^failing checks \(3 run records\): contrast \(2\), tap target \(1\)$/m);
   assert.match(out, /^cost: 10\.0 min, 1000 tokens in all$/m);
 });
+
+test("a showcase routes the scroll and 3D tools and a picture; a page that converts does not", () => {
+  const show = route("Register: showcase\nJob: learn who he is\nNeeds: none\n", tools);
+  assert.equal(show.surface, "public page");
+  assert.equal(show.showcase, true);
+  const names = show.tools.map((t) => t.tool);
+  for (const t of ["epic-design", "gsap-scrolltrigger", "picture", "design-taste-frontend"])
+    assert.ok(names.includes(t), `${t} not routed`);
+  assert.match(show.tools.find((t) => t.tool === "epic-design").why, /effects\.md/);
+  const plain = route("Register: public page\nJob: sign up\nNeeds: none\n", tools).tools.map((t) => t.tool);
+  assert.ok(!plain.includes("gsap-scrolltrigger") && !plain.includes("epic-design"));
+});

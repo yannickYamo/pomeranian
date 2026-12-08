@@ -133,11 +133,16 @@ purpose, never by accident:
   not carry meaning.
 - Hover makes a thing clearer (a tone step). It never dims it, moves the layout, hides
   what is needed, or chases the pointer.
-- Scrolling is already the motion. No scroll-jacking, no pinned build-ups, no fade-in
-  of every section on scroll, no auto-rotating carousel, no pointer-following button.
-  An animation stays only if it carries the message of its own card or figure.
-  A scroll film is a decision of the art direction (`epic-design`,
-  `gsap-scrolltrigger`), made once for a page that is one, never a default.
+- On a page that converts, scrolling is already the motion: no scroll-jacking, no pinned
+  build-ups, no fade-in of every section, no auto-rotating carousel, no pointer-following
+  button; an animation stays only if it carries its own card's message.
+- **A showcase** (the brief's Register) is the opposite: the experience is the argument.
+  Expected, each from `.pomeranian/effects.md`: smooth scroll, pinned and scrubbed scenes,
+  parallax layers, an entrance per act, display type, a 3D or bent-image signature
+  (`epic-design`, `gsap-scrolltrigger`, React Three Fiber). Write `effects.md` first: each
+  Bar site's effects section by section, each routed (`route.mjs --ask`) and marked built
+  or why not. Kept: reduced motion stills every scene, the action reachable at every
+  point, the largest paint under 2.5 s.
 - A submenu's safe zone on the diagonal: `screens.md` section 14.
 - Icons: one or two telling details, a metaphor and not a product, no text inside.
   A logo reads at a glance at its smallest real size (the avatar).

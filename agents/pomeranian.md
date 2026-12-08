@@ -31,6 +31,8 @@ working element), never pushing the primary action out of the first view, in com
 project, start from the kit (`kit/README.md`): React and Vite, the picture made by a picture tool,
 Motion for interaction, and Paper Shaders, GSAP or the kit's scenes where the world calls
 for them, within the rules on reduced motion, speed and access.
+A brand, launch, personal or portfolio page, or one whose Bar is an experience, is a
+`showcase` in the brief's Register: it is built to the Bar's effects, not to a calm page's.
 A helper (`pomeranian-direction`, `pomeranian-builder`, `pomeranian-judge`) not installed as
 an agent runs as a new general agent given its file in `agents/` as the brief.
 

@@ -20,7 +20,7 @@
 **Conflict.** The brief's World line binds over a tool's direction. One world owns the screen: the tool whose direction won writes the system,
 and others give parts, never a second look; a clashing part is redone in the world. The
 winning tool's critic binds; the other's advises. The brief's placement beats any tool's
-layout, and this guide's task rules beat a tool's house rules (no section entrances, no key
+layout, and this guide's task rules beat a tool's house rules (off a showcase, no section entrances; no key
 message in an accordion, one picture style); a tool's counts advise.
 
 **Signature.** A public page or a new product ships one effect of its own (the `signature`
@@ -31,7 +31,9 @@ view transition, never a loop. An existing product keeps its effects.
 ## Pictures
 
 A picture tool makes the picture; hand-written SVG strokes read as clip-art. Any tool meets
-the routed `picture tool` row; the ledger names it.
+the routed `picture tool` row; the ledger names it. A painted or photographic picture comes
+from the caller's image tool (its agent's own generator) when it has one; without one, art
+made in code (a shader, a 3D scene) or licensed art, the gap told.
 
 **Effects by name.** `assets/effects.json` maps each effect a user may name (an exploded
 view, stacked pages, glassmorphism, a scroll story...) to its tool, its practice and when not. Named in the user's words
@@ -79,7 +81,7 @@ Each pick is a Tools line entry, keyed by the part names in
 | **Motion** (`motion`, `figures`, `frame animation`; values and library in `delight.md`) | | | | | |
 | transitions-dev, then transitions-polish | Ready CSS transitions for components and thinking states | Component motion; a quiet screen's view transition | Motion the plan doesn't name | `npx transitions-dev@0.3.0 add`, free ones need no account | Timing tokens |
 | Motion skills (`animate`, `choreograph`, `gestures`) | One animation decided in order; several together; drag and sheets | A delight moment no recipe covers | A standard transition | Skill | The moment |
-| GSAP (`gsap-*` skills) | Timelines and scroll scrubbing | A sequence or scroll scene | One enter or hover | npm | The moment |
+| GSAP (`gsap-*` skills; `gsap-scrolltrigger` for scroll) | Timelines and scroll scrubbing | A sequence or scroll scene; a showcase | One enter or hover | npm | The moment |
 | NumberFlow | A figure that rolls to its new value | A figure changes in place | Static figures | `npm i -E @number-flow/react@0.6.2` | The format |
 | sakuga-vfx | A control that reacts like hand-drawn animation, then rests plain | A playful product: the one confirm the delight plan names | A work screen; a form; money, health or errors; a second moment | `npx shadcn@4.23.0 add finktheartist/sakuga-vfx/<control>` (commit `58e1fae`), MIT, calm under reduced motion | `--sk-*` colours from the tokens; the moment |
 | oil-motion **(yes)** | Frames from a video driven by scroll, pointer or drag | Footage to scrub | No footage; else GSAP on a `<canvas>` | Python, ffmpeg | The footage |

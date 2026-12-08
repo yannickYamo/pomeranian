@@ -36,7 +36,8 @@ Take the most exact source there is, in this order: the reference's own code whe
 can be read (its stylesheet and tokens give exact values in seconds); pictures the owner
 already supplied; then a capture. The capture sees only the first screen of an app: for
 screens behind steps, drive the reference with a short Playwright script and screenshot
-each state.
+each state. A page that moves is scrolled with real wheel input, a frame each third of a
+screen; its effects, section by section, go into `.pomeranian/effects.md`.
 
 A live page:
 ```

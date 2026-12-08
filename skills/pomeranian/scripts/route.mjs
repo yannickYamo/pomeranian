@@ -51,7 +51,9 @@ function main(argv) {
     return 0;
   }
   const missing = routing.tools.filter((t) => !t.installed).length;
-  console.log(`route: ${routing.surface}, job ${routing.job}; ${routing.tools.length} tools routed, ${missing} not installed`);
+  console.log(
+    `route: ${routing.showcase ? "showcase " : ""}${routing.surface}, job ${routing.job}; ${routing.tools.length} tools routed, ${missing} not installed`,
+  );
   const width = Math.max(...routing.tools.map((t) => t.tool.length), 4);
   const partWidth = Math.max(...routing.tools.map((t) => t.part.length), 4);
   for (const t of routing.tools)

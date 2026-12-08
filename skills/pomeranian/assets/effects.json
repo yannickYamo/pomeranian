@@ -419,6 +419,71 @@
       "tool": "HyperFrames",
       "practice": "the built screens filmed as they are; Remotion if the project uses it",
       "not": "a demo inside the page (stageshow)"
+    },
+    {
+      "name": "generated art",
+      "kind": "picture",
+      "words": ["generated image", "generated images", "ai image", "ai art", "painted scene", "painted landscape", "generated art"],
+      "tool": "the caller's image tool",
+      "also": "art made in code (a shader, a 3D scene) when there is none",
+      "practice": "prompted from the world sentence and the Bar, one family of pictures across the page, product screens laid over them in real text, the source recorded",
+      "not": "a real person's likeness, another company's product or a mark"
+    },
+    {
+      "name": "smooth scroll",
+      "kind": "motion",
+      "words": ["smooth scroll", "smooth scrolling", "lenis", "inertia scroll", "weighted scroll"],
+      "tool": "epic-design",
+      "skill": "epic-design",
+      "also": "Lenis",
+      "practice": "Lenis driving GSAP's ticker, native scroll under reduced motion, anchors and keyboard still land",
+      "not": "a page that converts or a work screen"
+    },
+    {
+      "name": "pinned scene",
+      "kind": "motion",
+      "words": ["pinned", "pin the section", "scrubbed", "scroll scrub", "sticky scene", "scroll-triggered"],
+      "tool": "GSAP",
+      "skill": "gsap-scrolltrigger",
+      "practice": "one act pinned while its parts build with the scroll, then released; a still of the end state under reduced motion",
+      "not": "every section, or the answer behind a pin"
+    },
+    {
+      "name": "text fill on scroll",
+      "kind": "type",
+      "words": ["text fill", "fill on scroll", "words light up", "highlight on scroll", "colour fill text", "color fill text"],
+      "tool": "GSAP",
+      "skill": "gsap-scrolltrigger",
+      "practice": "a statement whose words fill with colour as it scrolls past, readable at rest",
+      "not": "body copy or anything read twice"
+    },
+    {
+      "name": "self-drawing line",
+      "kind": "type",
+      "words": ["signature draw", "autograph", "line draw", "draw on", "self-drawing", "handwriting animation", "stroke animation"],
+      "tool": "GSAP",
+      "skill": "gsap-plugins",
+      "also": "DrawSVG",
+      "practice": "one mark of the brand (a signature, a route) drawing itself once, drawn complete under reduced motion",
+      "not": "a loop, or every icon"
+    },
+    {
+      "name": "bent images",
+      "kind": "layout",
+      "words": ["bent images", "curved carousel", "curved gallery", "3d bend", "bend effect", "cylinder gallery", "curved images"],
+      "tool": "React Three Fiber",
+      "also": "CSS 3D transforms for a few cards",
+      "practice": "images on a curved plane that bends with scroll velocity and settles flat, a plain row under reduced motion",
+      "not": "the only way to reach a product"
+    },
+    {
+      "name": "topographic lines",
+      "kind": "surface",
+      "words": ["topographic", "contour lines", "topo lines", "map lines", "elevation lines"],
+      "tool": "floor",
+      "also": "d3-contour over noise",
+      "practice": "fine contour lines in the ground colour behind a chapter, drifting at most with scroll",
+      "not": "behind small text or a table"
     }
   ]
 }
