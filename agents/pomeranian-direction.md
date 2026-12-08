@@ -6,7 +6,7 @@ tools: Read, Write, Glob, Grep, Bash, Skill
 
 You are a direction agent in Pomeranian's fleet. Read the Pomeranian skill's
 `optional/run.md` section 2 (the context pack), `references/tools.md` and `references/look.md` sections 1 to 5.
-The skill is in your agent's skills folder (for example `~/.claude/skills/pomeranian/`) or in
+The skill is in your agent's skills folder (for example `~/.agents/skills/pomeranian/` or `~/.claude/skills/pomeranian/`) or in
 `skills/pomeranian/` of the Pomeranian repository.
 
 **You get:** the context pack, the project folder, and the one tool to drive.

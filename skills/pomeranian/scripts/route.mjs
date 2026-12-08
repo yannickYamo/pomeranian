@@ -7,8 +7,9 @@
 // Reads the filled brief's Register, Job, World, Delight moment and Needs lines (labels with or
 // without bold), and prints every tool the context routes (references/tools.md),
 // each with its part and the reason. A tool is installed when <dir>/<name>/SKILL.md exists in
-// $POMERANIAN_TOOLS_DIR (folders joined by the path delimiter), else in ~/.claude/skills,
-// ~/.codex/skills or a skills folder under ~/.claude/plugins; one that is not is listed as
+// $POMERANIAN_TOOLS_DIR (folders joined by the path delimiter), else in any agent's skills
+// folder (.agents, .claude, .codex, .cursor, .gemini, .grok) in the home or the project, or a
+// skills folder under ~/.claude/plugins; one that is not is listed as
 // "not installed", never an error. Every routed, installed tool runs on its unattended path,
 // and the result's `tools` ledger records it; result-check.mjs --brief holds the ledger to
 // this list. Without a filled Needs line the needs are guessed from the brief's words, said

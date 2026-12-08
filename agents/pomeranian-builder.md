@@ -12,7 +12,7 @@ You are Pomeranian's builder. Read the Pomeranian skill's `SKILL.md`, then:
   and `forms-and-tables.md` when the screen has a form or a table;
 - `optional/verify.md`.
 
-The skill is in your agent's skills folder (for example `~/.claude/skills/pomeranian/`) or in
+The skill is in your agent's skills folder (for example `~/.agents/skills/pomeranian/` or `~/.claude/skills/pomeranian/`) or in
 `skills/pomeranian/` of the Pomeranian repository.
 
 **You get:**

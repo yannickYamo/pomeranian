@@ -21,7 +21,7 @@ says a direction is the category default, Pomeranian does not argue for it.
 ## 2. Intake and the context pack
 
 Minutes, and no question the files can answer.
-1. Read the project's `CLAUDE.md`, `DESIGN.md` (its Patterns first), `PRODUCT.md`, its
+1. Read the project's agent file, `DESIGN.md` (its Patterns first), `PRODUCT.md`, its
    tokens and `.pomeranian/rulings.md`.
 2. Name the job and the surface (`screens.md` section 1).
 3. Write the context pack to `.pomeranian/context.md` (a scratch folder when the project
@@ -142,8 +142,8 @@ was not, and the findings.
   owner agrees).
 - Anything the owner finds after a reviewer said "ship" is a reviewer's miss: propose one
   yes-or-no line for `DESIGN.md` under "Reviewer checks", which every reviewer is given.
-- General rules go into this skill's references; one product's rules into its
-  `CLAUDE.md` or `DESIGN.md`. A rule that can be measured also goes into
+- General rules go into this skill's references, one product's into its agent file or
+  `DESIGN.md`. A measurable rule also goes into
   `scripts/measure.mjs`, with a fixture that proves it fires.
 
 ## 7. The run record

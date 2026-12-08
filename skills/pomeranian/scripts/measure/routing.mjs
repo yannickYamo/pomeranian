@@ -250,9 +250,11 @@ function pluginSkillDirs(root, depth = 7) {
 export function toolDirs(env = process.env) {
   if (env.POMERANIAN_TOOLS_DIR) return env.POMERANIAN_TOOLS_DIR.split(path.delimiter).filter(Boolean);
   const home = os.homedir();
+  // Any agent's skills folder, the shared .agents one first, in the home and in the project.
+  const agents = [".agents", ".claude", ".codex", ".cursor", ".gemini", ".grok"];
   return [
-    path.join(home, ".claude", "skills"),
-    path.join(home, ".codex", "skills"),
+    ...agents.map((dir) => path.join(home, dir, "skills")),
+    ...agents.map((dir) => path.join(process.cwd(), dir, "skills")),
     ...pluginSkillDirs(path.join(home, ".claude", "plugins")),
   ];
 }

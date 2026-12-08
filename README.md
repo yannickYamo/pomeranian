@@ -100,7 +100,7 @@ git clone https://github.com/yannickYamo/pomeranian
 cd pomeranian/skills/pomeranian && npm install
 ```
 
-Put `skills/pomeranian` and `skills/pomeranian-review` where your agent looks for skills: `~/.claude/skills/` for Claude Code, `~/.codex/skills/` for Codex. To run it as its own agent, copy the four files in `agents/` where your agent looks for agents (`~/.claude/agents/` for Claude Code): `pomeranian.md` is the one you call, and the other three are its helpers.
+It works with any coding agent that reads skills, whatever the model behind it: Claude Code, Codex, Cursor, Gemini CLI, Grok and others. Put `skills/pomeranian` and `skills/pomeranian-review` where your agent looks for skills: `~/.agents/skills/` (shared by most agents), `~/.claude/skills/` for Claude Code, `~/.codex/skills/` for Codex. To run it as its own agent, copy the four files in `agents/` where your agent looks for agents (`~/.claude/agents/` for Claude Code); an agent with another format takes each file's text as the agent's instructions. `pomeranian.md` is the one you call, and the other three are its helpers. Its checks are plain Node scripts and every judge reads pictures, so no step depends on one model.
 
 In Claude Code it also installs as a plugin, skills and agents together:
 

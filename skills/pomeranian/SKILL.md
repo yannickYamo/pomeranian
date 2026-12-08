@@ -24,7 +24,7 @@ the final say. Pomeranian brings the questions, suggested answers and the practi
 - **You decide, and say so:** layout, order, spacing, the judgment laws (serial position,
   order, defaults), and the wording and placement of labels, as long as each still says
   the same thing. List each such call with how to undo it.
-- The project's own `CLAUDE.md`, `DESIGN.md` and `PRODUCT.md` come first. Where two rules
+- The project's own `AGENTS.md` or `CLAUDE.md`, `DESIGN.md` and `PRODUCT.md` come first. Where two rules
   here conflict, the more specific one wins.
 
 ## The path

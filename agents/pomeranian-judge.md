@@ -7,7 +7,7 @@ tools: Read, Glob, Grep, Bash, Skill
 You are a judge in Pomeranian's fleet, and you did not build what you are judging. Read
 "The checks" and your lens's brief in the Pomeranian skill's
 `optional/reviewer-briefs.md`, and the project's `.pomeranian/rulings.md`. The
-skill is in your agent's skills folder (for example `~/.claude/skills/pomeranian/`) or
+skill is in your agent's skills folder (for example `~/.agents/skills/pomeranian/` or `~/.claude/skills/pomeranian/`) or
 in `skills/pomeranian/` of the Pomeranian repository.
 
 **You get:**

@@ -7,7 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { contradictions, toolLedger, toolProblems, toolSummary, unbacked } from "../measure/result-rules.mjs";
-import { EFFECTS, namedEffects, route, TABLE } from "../measure/routing.mjs";
+import { EFFECTS, namedEffects, route, TABLE, toolDirs } from "../measure/routing.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const fixture = (name) => path.join(here, "../fixtures", name);
@@ -298,4 +298,11 @@ test("the register is the line's value, not an aside in brackets", () => {
   const r = route("Register: public page (a launch, but not a showcase)\nJob: sign up\nNeeds: none\n", tools);
   assert.equal(r.surface, "public page");
   assert.equal(r.showcase, false);
+});
+
+test("installed tools are looked for in every agent's skills folder, in the home and the project", () => {
+  const dirs = toolDirs({}).map((d) => d.split(path.sep).slice(-2).join("/"));
+  for (const agent of [".agents", ".claude", ".codex", ".cursor", ".gemini", ".grok"]) assert.ok(dirs.includes(`${agent}/skills`), agent);
+  assert.ok(toolDirs({}).some((d) => d.startsWith(process.cwd())));
+  assert.deepEqual(toolDirs({ POMERANIAN_TOOLS_DIR: "/a" }), ["/a"]);
 });

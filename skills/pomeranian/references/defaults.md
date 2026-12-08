@@ -1,7 +1,7 @@
 # Decided defaults: start here, not from a brainstorm
 
 Everything on this page is already decided, so a new front end starts building instead
-of discussing. The project's own files win where they speak (`CLAUDE.md`, `DESIGN.md`,
+of discussing. The project's own files win where they speak (the agent file, `DESIGN.md`,
 `PRODUCT.md`). Brand (palette, typeface, icon set, reference) is the project's and is
 never set here. A default is changed for a reason that is written down, never silently.
 
@@ -45,7 +45,7 @@ makes a figure clearer ("peak" alone at the edge of a chart becomes "peak
 ## 3. Tokens are the record
 - Values live in one tokens file (start from `assets/tokens.css`), in three layers:
   primitive (the raw scale), semantic (what a value is for), component (only where a
-  component needs its own). Rules live in the project's `CLAUDE.md` or `DESIGN.md`.
+  component needs its own). Rules live in the agent file or `DESIGN.md`.
 - A value that is missing is added as a token, or the owner is asked. Never a close
   neighbour typed in place.
 - Colour: the slots and how the palette is derived are in `look.md` section 7.
