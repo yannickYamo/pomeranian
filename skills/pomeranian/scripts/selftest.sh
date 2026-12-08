@@ -792,6 +792,10 @@ sed 's/"verdict": "not yet"/"verdict": "ship"/' "$here/fixtures/result-good.json
 check_result "$work/result-contradiction.json"
 [ "$?" -eq 1 ] || { echo "result-check: ship with blockers open did not exit 1"; status=1; }
 expect "result contradiction" "result says ship with blockers open"
+# An evaluation is its own status, never verified.
+sed -e 's/"stopped_by": "round limit"/"stopped_by": "evaluated", "mode": "evaluate"/' "$here/fixtures/result-good.json" >"$work/result-evaluated.json"
+check_result "$work/result-evaluated.json" || { echo "result-check: a valid evaluation did not exit 0"; status=1; }
+expect "result evaluated" "result: valid, evaluated"
 # Not measured is allowed only with the reason given.
 sed -e 's/"measure_exit": 1/"measure_exit": null/' -e 's/"not_verified": \[[^]]*\]/"not_verified": []/' "$here/fixtures/result-good.json" >"$work/result-unmeasured.json"
 check_result "$work/result-unmeasured.json"
