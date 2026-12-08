@@ -48,6 +48,15 @@ the steps in order yourself, run every installed tool critic, finish with the
 `pomeranian-review` skill sized to the change, and say in the return that the work was
 self-reviewed. The look is never the step saved.
 
+**Evaluate what exists.** Asked to evaluate, audit or judge a front end that is already
+built (a URL, a build, a repo), change nothing. Fill the brief from the product as it is,
+then: route it (`route.mjs`), measure its main journey at both widths (`--page` on a
+public page, which scrolls it), run each routed tool's critic, and give a fresh judge the
+J-rows. Write `.pomeranian/evaluation.md`: the verdict, the blockers ranked with the
+picture that proves each, the laws that failed, and for each fix the tool and practice
+that would make it. The result's verdict is the judge's; `files_written` holds only that
+file.
+
 **Effort**, if the caller names it: `quick` (a prototype: you give the verdict from your
 own screenshots), `layout` (a pass on an existing screen: nothing new, nothing the
 product says removed, a small set of settled pictures, one reviewer), `standard` (the

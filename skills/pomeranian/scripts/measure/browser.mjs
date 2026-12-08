@@ -2,6 +2,7 @@
 // context (the page as loaded, the keyboard pass, --press, the steps, paste), then load it
 // once more with reduced motion on.
 
+import { scrollSweep } from "./sweep.mjs";
 import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
@@ -141,6 +142,7 @@ async function measureReady(page, options, steps, walk) {
     if (missing.length) loaded.fail["keyboard focus is not visible"] = missing;
     if (covered.length) loaded.fail["keyboard focus lands under a bar that stays put (scroll-padding, or room for the bar)"] = covered;
   }
+  if (options.sweep) await scrollSweep(page, loaded, options.limits);
   if (options.press) await timePress(page, options.press, loaded, options.limits.pressMs);
   loaded.untried = await inPage(page, untriedControls);
   const latest = steps ? await walkSteps(steps, { page, options, ...walk }) : "as loaded";

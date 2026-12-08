@@ -165,6 +165,8 @@ spawn run behind-modal "$base/behind-modal.html" --widths 1280
 spawn run behind-modal-closed "$base/behind-modal.html?closed" --widths 1280
 spawn run behind-modal-covered "$base/behind-modal.html?closed,covered" --widths 1280
 spawn run behind-modal-clear "$base/behind-modal.html?closed,clear" --widths 1280
+spawn run sweep "$base/sweep.html" --widths 1280 --sweep
+spawn run sweep-ok "$base/sweep.html?ok" --widths 1280 --sweep
 spawn run scrolled-pane "$base/scrolled-pane.html" --widths 1280
 spawn run reach "$base/reach.html" --widths 1280,390 --summary "$work/reach.md"
 spawn run reach-scalable "$base/reach.html?scalable" --widths 390 --summary "$work/reach.md"
@@ -576,6 +578,16 @@ use behind-modal-covered
 refuse "behind-modal.html?closed,covered" "p#caption"
 use behind-modal-clear
 expect "behind-modal.html?closed,clear" "- p#caption"
+
+# Scrolled top to end: a picture over the words and pale words on a pale canvas, found
+# only further down; set clear, nothing is raised.
+use sweep
+expect sweep.html "FAIL a picture is painted over text while scrolling"
+expect sweep.html "- p \"These words sit under a picture"
+expect sweep.html "FAIL text over a moving picture under WCAG AA while scrolling"
+expect sweep.html "- p \"Pale words over a pale moving sky.\""
+use sweep-ok
+refuse "sweep.html?ok" "while scrolling"
 
 # A pane scrolled to its latest line still reaches its first: nothing is lost above the top.
 use scrolled-pane

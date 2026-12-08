@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A sweep: a picture that crosses the words further down</title>
+    <!-- Below the first screen a picture is laid over a paragraph, as a pinned or parallax
+     piece can be mid-scroll. Only scrolling there shows it. ?ok sets it under the words. Further down, pale words over a pale canvas: ?ok paints it dark. -->
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      body {
+        margin: 0;
+        font:
+          18px/1.5 Georgia,
+          serif;
+        color: #14181d;
+        background: #fff;
+      }
+      main {
+        max-width: 44rem;
+        margin: 0 auto;
+        padding: 24px;
+      }
+      .gap {
+        height: 1400px;
+      }
+      .scene {
+        position: relative;
+      }
+      .scene img {
+        position: absolute;
+        left: 0;
+        top: -10px;
+        width: 70%;
+        height: 120px;
+        z-index: 2;
+      }
+      .ok .scene img {
+        top: 140px;
+      }
+      .stage {
+        position: relative;
+        height: 160px;
+      }
+      .stage canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .stage p {
+        position: relative;
+        margin: 0;
+        padding: 60px 16px;
+        color: #fff;
+      }
+      :focus-visible {
+        outline: 3px solid #111;
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>A long page</h1>
+      <p>The first screen has nothing in the way.</p>
+      <div class="gap"></div>
+      <div class="scene">
+        <img alt="" width="400" height="120" id="crop" />
+        <p id="crossed">These words sit under a picture that crosses them while the page scrolls.</p>
+      </div>
+      <div class="gap"></div>
+      <div class="stage">
+        <canvas id="sky" width="640" height="160"></canvas>
+        <p id="faint">Pale words over a pale moving sky.</p>
+      </div>
+      <div class="gap"></div>
+    </main>
+    <script>
+      if (location.search.includes("ok")) document.body.classList.add("ok");
+      const svg = "<svg xmlns='http://www.w3.org/2000/svg' width='400' height='120'><rect width='400' height='120' fill='#c0392b'/></svg>";
+      const sky = document.getElementById("sky").getContext("2d");
+      sky.fillStyle = location.search.includes("ok") ? "#14181d" : "#eef3f9";
+      sky.fillRect(0, 0, 640, 160);
+      document.getElementById("crop").src = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+    </script>
+  </body>
+</html>

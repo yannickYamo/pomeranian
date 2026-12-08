@@ -3,7 +3,7 @@
 //
 //   node measure.mjs <url> [--widths 1280,390] [--steps <file.mjs>] [--scale 13,15,20,28]
 //                          [--decision] [--press "<css selector>"] [--json] [--max 6] [--wait 800]
-//                          [--ready "<css selector>"] [--timeout 30] [--shots <dir>] [--dark] [--page]
+//                          [--ready "<css selector>"] [--timeout 30] [--shots <dir>] [--dark] [--page] [--sweep]
 //                          [--sample <hosts|none>]
 //                          [--inventory <file.json>] [--compare <before.json>] [--har <file.har>]
 //                          [--summary <file.md>] [--axe] [--config <file.json>]
@@ -41,7 +41,9 @@
 //          every state, written to a file; compared with an earlier file, it reports what
 //          went missing, so a redesign proves it lost nothing. Compare on the same data.
 // --page   the page is a public page (landing, marketing, pricing, portfolio): a display
-//          type scale and a slow entrance are its choice, a system face is not.
+//          type scale and a slow entrance are its choice, a system face is not. Implies --sweep.
+// --sweep  scroll the page top to end with real wheel input: fail text a picture (image,
+//          canvas, video, drawing) is painted over at any stop, and a largest paint over 4 s.
 // --sample <hosts|none>  a sample or demo build: a link to any other host fails unless named
 //          here (a licence, the docs), since an invented address sends the person nowhere.
 // --har    replay a recorded answer (Playwright's routeFromHAR) so a slow scenario is

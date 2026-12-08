@@ -14,7 +14,8 @@ thin rules that a chosen direction may use on purpose); the chosen world wins.
      often shows nothing there.
    - On a public page, Taste `scripts/lint.mjs <files>` and
      `scripts/inspect.mjs <page> --widths 1440,390`.
-   - With a steps file, `measure.mjs <url> --steps <file>` from the pomeranian skill.
+   - With a steps file, `measure.mjs <url> --steps <file>` from the pomeranian skill;
+     on a public page with `--page`, which scrolls it top to end.
    - For a redesign, `measure.mjs --inventory before.json` before the first change and
      `--compare before.json` after, so no figure, word or test hook is lost.
 2. **layout.** Impeccable `layout`, its assessment run apart from the scan's findings

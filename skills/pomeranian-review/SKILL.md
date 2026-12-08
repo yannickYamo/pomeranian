@@ -14,11 +14,10 @@ compatibility: Any agent that reads skills. Used with the pomeranian skill, whic
   `references/full-pass.md` first: each tool's commands, the record and the card.
 
 Run no step the change does not need. **It is not done until every step it needs has
-run.** Keeping a record of the steps is optional.
+run.**
 
 A build that passes its measurements can still look unfinished: lines that miss their
-edge, body text at two sizes, a title 32 px left of the content under it. The critics
-catch what the detectors do not.
+edge, body text at two sizes. The critics catch what the detectors do not.
 
 ## Before anything
 
@@ -47,8 +46,8 @@ catch what the detectors do not.
 5. **polish.** Impeccable `polish` on what steps 2 to 4 found. It keeps the chosen look;
    it does not redesign.
 6. **finish.** `make-interfaces-feel-better`: optical alignment, concentric radii, text
-   wrapping (`balance` on headings, `pretty` on body), tabular numbers, hit areas 44 px
-   on touch (24 px with a pointer), consistent shadows and borders.
+   wrapping (`balance`, `pretty`), tabular numbers, hit areas 44 px on touch (24 px
+   with a pointer), consistent shadows and borders.
 7. **motion**, only when motion changed: `review-animations`, then `transitions-polish`.
 8. **verdict.** Someone who did not polish it, and beside it one walk of the top job as
    the customer. Where the agent can start another agent, that reader is `pomeranian-judge`,
@@ -57,6 +56,11 @@ catch what the detectors do not.
 Measure after each step, not each edit; a polish that breaks a state is undone. When the
 owner's word reverses an assertion in the steps file, change that assertion and say so;
 never delete one to make a run pass.
+
+## Evaluate only
+
+Asked to evaluate what exists: steps 1 to 4 and 8, no file changed; each finding names
+the tool that would fix it.
 
 ## The report
 

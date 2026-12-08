@@ -14,6 +14,9 @@ export const LIMITS = Object.freeze({
   shiftFail: 0.1,
   /** Layout shift reaching a state that is worth a look. */
   shiftWarn: 0.02,
+  /** The largest paint after load (Core Web Vitals LCP): good under, failing over. Stricter only. */
+  paintWarnMs: 2500,
+  paintFailMs: 4000,
   /** Words of prose above the fold before it is a wall of text; on a --decision screen. */
   proseWords: 250,
   decisionWords: 150,
@@ -32,7 +35,7 @@ export const LIMITS = Object.freeze({
   loadingLines: Object.freeze(["読み込み中", "ロード中", "更新中", "加载中", "正在加载", "載入中", "로딩 중", "불러오는 중"]),
 });
 
-const STRICTER_ONLY = new Set(["pressMs", "shiftFail"]);
+const STRICTER_ONLY = new Set(["pressMs", "shiftFail", "paintWarnMs", "paintFailMs"]);
 const LISTS = new Set(["loadingWords", "loadingLines"]);
 
 /**

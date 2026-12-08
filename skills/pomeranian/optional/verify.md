@@ -18,6 +18,8 @@ The builder does steps 1, 3 and 7 to 10. Steps 2 and 4 to 6 are the reviewers' w
    ```
    node <this skill>/scripts/measure.mjs <url> --steps <screen.walk.mjs> --scale <the project's type sizes>
    ```
+   A public page adds `--page`: it also scrolls top to end, failing a picture over words
+   or words unreadable on a moving scene at any stop, and a largest paint over 4 s.
 4. **Read the copy** as the user: the outcome said once, in one vocabulary; every count
    has its rows; one quantity reads the same everywhere.
 5. **Press every button** that claims to lead somewhere: it lands on the exact box, with

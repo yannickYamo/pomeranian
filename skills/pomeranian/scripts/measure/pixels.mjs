@@ -103,7 +103,7 @@ export function contrastOnPixels(image, lines, ink) {
 }
 
 /** Hides the marked text's ink for one screenshot, then puts the page back as it was. */
-async function pictureWithoutInk(page) {
+export async function pictureWithoutInk(page) {
   const style = await page.addStyleTag({
     content: "[data-pomeranian-ink]{color:transparent!important;-webkit-text-fill-color:transparent!important;transition:none!important}",
   });
