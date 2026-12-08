@@ -171,6 +171,7 @@ spawn run slow-paint "$base/slow-paint.html" --widths 390 --sweep
 spawn run slow-paint-ok "$base/slow-paint.html?ok" --widths 390 --sweep
 spawn run phone-nav "$base/phone-nav.html" --widths 1280,390
 spawn run phone-nav-ok "$base/phone-nav.html?ok" --widths 390
+spawn run spring-open "$base/spring-open.html" --widths 1280 --steps "$here/fixtures/spring-open.walk.mjs"
 spawn run film "$base/film.html" --widths 1280 --film "text=Open" --shots "$work/film"
 spawn run film-none "$base/film.html" --widths 1280 --film "#missing"
 spawn run scrolled-pane "$base/scrolled-pane.html" --widths 1280
@@ -602,6 +603,8 @@ use phone-nav
 expect phone-nav.html "FAIL the navigation is gone on the phone, with no menu to open it"
 use phone-nav-ok
 refuse "phone-nav.html?ok" "the navigation is gone"
+use spring-open
+refuse spring-open.html "cut off part way"
 use film
 expect film.html "film-1280.png: "
 [ -s "$work/film/film-1280.png" ] || { echo "film: no contact sheet was written"; status=1; }

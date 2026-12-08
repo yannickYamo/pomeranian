@@ -76,15 +76,36 @@ export async function settle(page, options, lingering) {
 }
 
 /** Waits, up to 1.5 s, for entrances and exits to end, so a fade is never judged half-way.
- * Animations that loop forever are a scene's signature and are not waited on. */
+ * Animations that loop forever are a scene's signature and are not waited on. A spring
+ * run by a script (Motion, GSAP) is no Web Animation, so the sizes of the boxes that clip
+ * must also hold still between two reads; positions are left out, so a marquee or a
+ * parallax never holds the wait. */
 async function finiteAnimationsDone(page, capMs = 1500) {
   const running = () =>
     document.getAnimations().filter((a) => {
       const end = a.effect?.getComputedTiming().endTime;
       return a.playState === "running" && Number.isFinite(end);
     }).length;
+  const sizes = () => {
+    const out = [];
+    for (const el of document.querySelectorAll("body *")) {
+      const cs = getComputedStyle(el);
+      if (cs.overflowX === "visible" && cs.overflowY === "visible") continue;
+      const r = el.getBoundingClientRect();
+      out.push(Math.round(r.width), Math.round(r.height));
+      if (out.length > 1600) break;
+    }
+    return out.join(",");
+  };
   const until = Date.now() + capMs;
   while (Date.now() < until && (await page.evaluate(running).catch(() => 0))) await page.waitForTimeout(100);
+  let last = await page.evaluate(sizes).catch(() => "");
+  while (Date.now() < until) {
+    await page.waitForTimeout(100);
+    const now = await page.evaluate(sizes).catch(() => "");
+    if (now === last) return;
+    last = now;
+  }
 }
 
 // What the loading signs say about a state: declared loading, still loading after the

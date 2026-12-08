@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A row that springs open</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 0; padding: 24px; color: #111; background: #fff; }
+  #row { overflow: hidden; height: 0; }
+  pre { margin: 0; padding: 8px; border: 1px solid #888; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Steps</h1>
+  <button id="open" type="button" style="min-height:44px">Show the plan</button>
+  <div id="row"><pre>1. Find where a task row is drawn
+2. Add the due date beside its title
+3. Run the tests again</pre></div>
+</main>
+<script>
+  // Opened by a script-driven spring, as Motion or GSAP do: not a CSS or Web Animation.
+  const row = document.getElementById("row");
+  const full = row.scrollHeight;
+  let start;
+  const step = (now) => {
+    start ??= now;
+    const t = Math.min(1, (now - start) / 1300);
+    row.style.height = `${full * (1 - Math.pow(1 - t, 3))}px`;
+    if (t < 1) requestAnimationFrame(step);
+  };
+  document.getElementById("open").addEventListener("click", () => {
+    start = performance.now();
+    requestAnimationFrame(step);
+  });
+</script>
+</body>
+</html>
