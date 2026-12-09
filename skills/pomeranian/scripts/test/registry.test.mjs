@@ -1,39 +1,22 @@
 // The tool registry (assets/tools.json): every entry complete and shown, and the routing-accuracy eval.
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
-import { EFFECTS, FIELDS, REGISTRY, registryTool, ROLES, route, TABLE, toolCard } from "../measure/routing.mjs";
+import { EFFECTS, REGISTRY, REGISTRY_FILE, registryTool, route, TABLE, toolCard } from "../measure/routing.mjs";
+import { registryProblems } from "../measure/registry.mjs";
 import { toolProblems } from "../measure/result-rules.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const PROOFS = ["skill", "packages", "mcp", "command", "source", "files"];
-const STAGES = ["direction", "system", "build", "picture", "motion", "film", "review"];
-const SIGNALS = [
-  "always",
-  "public page",
-  "app screen",
-  "visited",
-  "existing",
-  "new public page",
-  "picture",
-  "motion",
-  "gestures",
-  "forms",
-  "chart",
-  "widget",
-  "ai",
-  "cinematic",
-  "demo",
-  "delight",
-  "figures",
-  "phone",
-  "showcase",
-  "reference",
-  "first run",
-];
+// A skills folder where every registry skill is installed: routing judged apart from this machine.
+const dir = mkdtempSync(path.join(tmpdir(), "pomeranian-skills-"));
+for (const t of REGISTRY.filter((x) => x.kind === "skill")) {
+  mkdirSync(path.join(dir, t.id), { recursive: true });
+  writeFileSync(path.join(dir, t.id, "SKILL.md"), `---\nname: ${t.id}\n---\n`);
+}
+
 // A name in the guide's table or the effects catalogue: the tool names in it, markdown and asides removed.
 const toolNames = (cell) =>
   cell
@@ -44,45 +27,46 @@ const toolNames = (cell) =>
     .map((x) => x.trim())
     .filter(Boolean);
 
-test("every registry entry has its fields, a known proof, and a card that shows every field", () => {
-  const ids = new Set();
+test("the registry keeps its own rules: fields, vocabularies, a route to every tool, a maker for every artifact", () => {
+  assert.deepEqual(registryProblems(REGISTRY_FILE), []);
+});
+
+test("every card shows each field, branch and companion, and each tool is found by its id and label", () => {
   for (const t of REGISTRY) {
-    assert.ok(!ids.has(t.id), `${t.id} twice`);
-    ids.add(t.id);
-    for (const k of Object.keys(t)) assert.ok(FIELDS.includes(k), `${t.id}: unknown field ${k}`);
-    for (const k of ["id", "label", "role", "part", "stage", "kind", "not", "practice", "install", "ux"])
-      assert.ok(String(t[k] ?? "").trim(), `${t.id}: ${k}`);
-    assert.ok(ROLES.includes(t.role), `${t.id}: role ${t.role}`);
-    assert.ok(STAGES.includes(t.stage), `${t.id}: stage ${t.stage}`);
-    assert.ok(existsSync(path.join(here, "../../references", t.ux)), `${t.id}: references/${t.ux} does not exist`);
-    for (const w of [...t.when, ...(t.commands ?? []).flatMap((m) => m.when)])
-      assert.ok(SIGNALS.includes(w), `${t.id}: unknown signal ${w}`);
-    for (const m of t.commands ?? []) {
-      assert.ok(ROLES.includes(m.role) && STAGES.includes(m.stage) && m.practice, `${t.id} ${m.name}: role, stage, practice`);
-      assert.ok(toolCard(t).includes(`command ${m.name}`), `${t.id}: card lacks command ${m.name}`);
-    }
-    assert.ok(Array.isArray(t.when), `${t.id}: when`);
-    assert.ok(Object.keys(t.proof).length && Object.keys(t.proof).every((k) => PROOFS.includes(k)), `${t.id}: proof`);
     const card = toolCard(t);
     for (const k of ["label", "part", "stage", "kind", "not", "practice", "install"])
       assert.ok(card.includes(t[k]), `${t.id}: card lacks ${k}`);
-    for (const s of t.skills ?? []) assert.ok(card.includes(s), `${t.id}: card lacks skill ${s}`);
+    for (const x of [...(t.commands ?? []), ...(t.sections ?? [])]) assert.ok(card.includes(x.name), `${t.id}: card lacks ${x.name}`);
+    for (const id of t.with ?? []) assert.ok(card.includes(id), `${t.id}: card lacks ${id}`);
     assert.equal(registryTool(t.id), t);
     assert.equal(registryTool(t.label), t);
   }
 });
 
+test("the validator catches a tool with no route, an unknown principle and an artifact nobody makes", () => {
+  const orphan = {
+    ...REGISTRY.find((t) => t.id === "zdog"),
+    id: "orphan",
+    label: "Orphan",
+    aliases: [],
+    when: [],
+    serves: ["nope"],
+    takes: ["film"],
+  };
+  const file = { ...REGISTRY_FILE, tools: [...REGISTRY.filter((t) => !t.gives.includes("film")), orphan] };
+  const found = registryProblems(file).join("\n");
+  assert.match(found, /orphan: no route to it/);
+  assert.match(found, /orphan: unknown principle nope/);
+  assert.match(found, /orphan: takes film, which nothing makes/);
+});
+
 test("routing accuracy: each labelled brief routes its parts and offers the right options", () => {
-  const dir = mkdtempSync(path.join(tmpdir(), "pomeranian-skills-"));
-  for (const t of REGISTRY.filter((x) => x.kind === "skill")) {
-    mkdirSync(path.join(dir, t.id), { recursive: true });
-    writeFileSync(path.join(dir, t.id, "SKILL.md"), `---\nname: ${t.id}\n---\n`);
-  }
   const { cases } = JSON.parse(readFileSync(path.join(here, "../fixtures/routing-eval.json"), "utf8"));
   let right = 0;
   const misses = [];
   for (const c of cases) {
-    const all = route(c.brief, [dir]).tools;
+    const routing = route(c.brief, [dir]);
+    const all = routing.tools;
     const rows = all.filter((t) => t.options);
     const byPart = Object.fromEntries(rows.map((r) => [r.part, r.options]));
     const named = new Set(all.map((t) => t.tool));
@@ -96,6 +80,7 @@ test("routing accuracy: each labelled brief routes its parts and offers the righ
       ...Object.entries(c.excludes ?? {}).flatMap(([p, ids]) =>
         ids.filter((id) => byPart[p]?.includes(id)).map((id) => `${p} offers ${id}`),
       ),
+      ...routing.principles.filter((p) => !p.servedBy.length).map((p) => `no tool serves ${p.id}`),
       ...(c.rows ?? []).filter((t) => !named.has(t)).map((t) => `no row ${t}`),
       ...(c.absentRows ?? []).filter((t) => named.has(t)).map((t) => `unwanted row ${t}`),
       ...Object.entries(c.commands ?? {}).flatMap(([t, cs]) => cs.filter((m) => !commandsOf(t).includes(m)).map((m) => `${t} lacks ${m}`)),
@@ -170,4 +155,26 @@ test("closed loopholes: a floor picture on a public page, a short brief quote, a
   );
   assert.match(run({ tool: "picture", ran: false, skipped_why: "brief: a" }).join(), /at least four/);
   assert.match(run({ tool: "picture", ran: false, skipped_why: "for time" }, "quick").join(), /not accepted at quick/);
+});
+
+test("every tool is reached by some brief: as a row, an option, a companion or a branch of a routed tool's tree", () => {
+  const registers = ["showcase", "public page", "visited", "worked in all day"];
+  const needs = ["picture", "motion", "gestures", "forms", "charts", "dialogs or tables", "live figures", "a model", "a scroll story"];
+  const more = ["a product demo", "existing product", "a film", "first run"];
+  const reached = new Set();
+  for (const register of registers)
+    for (const need of [...needs, ...more, needs.join(", ")])
+      for (const reference of ["none", "https://example.com (match its look)"]) {
+        const brief = `- **Register:** ${register}\n- **Job:** see it\n- **Delight moment:** it lands\n- **Needs:** ${need}\n- **Reference:** ${reference}\n`;
+        for (const row of route(brief, [dir]).tools) for (const id of [row.tool, ...(row.options ?? [])]) reached.add(id);
+      }
+  // Down each reached tool's tree: the tools always used with it and those its sections name.
+  for (const id of reached) {
+    const t = registryTool(id);
+    for (const next of [...(t?.with ?? []), ...(t?.sections ?? []).map((x) => x.tool)]) if (next) reached.add(next);
+  }
+  assert.deepEqual(
+    REGISTRY.map((t) => t.id).filter((id) => !reached.has(id)),
+    [],
+  );
 });

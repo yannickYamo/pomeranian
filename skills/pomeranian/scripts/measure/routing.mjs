@@ -47,6 +47,7 @@ const NEEDS = {
   existing: /\bexisting( product)?\b/,
   figures: /\b(live )?figures?\b/,
   firstRun: /\b(first run|onboarding)\b/,
+  film: /\b(a )?(film|video)\b/,
 };
 
 // The words a brief without a Needs line is read for: a guess from its vocabulary.
@@ -60,6 +61,7 @@ const GUESS = {
   ai: /\b(LLM|language model|chat\w*|assistant|copilot|prompts?|streamed|streaming)\b/i,
   cinematic: /\b(cinematic|scroll(?:ytelling| story| scenes?)|parallax)\b/i,
   demo: /\b(demo|product (?:shot|tour|is the picture))\b/i,
+  film: /\b(film|video|launch reel)\b/i,
 };
 
 /**
@@ -277,10 +279,14 @@ export const EFFECTS = JSON.parse(
   readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "../../assets/effects.json"), "utf8"),
 ).effects;
 
-/** The registry of libraries, connected tools and command-line tools (assets/tools.json). */
-export const REGISTRY = JSON.parse(
+/** The registry (assets/tools.json): its tools, the signals, UX principles and artifacts they are defined by. */
+export const REGISTRY_FILE = JSON.parse(
   readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "../../assets/tools.json"), "utf8"),
-).tools;
+);
+export const REGISTRY = REGISTRY_FILE.tools;
+export const PRINCIPLES = REGISTRY_FILE.principles;
+export const ARTIFACTS = REGISTRY_FILE.artifacts;
+export const SIGNALS = REGISTRY_FILE.signals.map((x) => x.id);
 
 const norm = (name) =>
   String(name)
@@ -308,9 +314,7 @@ export function installedSkill(tool, dirs = toolDirs()) {
 }
 
 /** Installed tools deliberately not conducted, each with why (assets/tools.json). */
-export const EXCLUDED = JSON.parse(
-  readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "../../assets/tools.json"), "utf8"),
-).excluded;
+export const EXCLUDED = REGISTRY_FILE.excluded;
 
 // Every field a registry entry may have; the card shows each, so none is declared and unread.
 export const FIELDS = [
@@ -322,16 +326,21 @@ export const FIELDS = [
   "stage",
   "kind",
   "when",
+  "serves",
+  "takes",
+  "gives",
+  "with",
   "not",
   "practice",
   "install",
   "proof",
-  "skills",
   "commands",
+  "sections",
   "ux",
   "aliases",
   "drawn",
 ];
+export const STAGES = ["direction", "system", "build", "picture", "motion", "film", "review"];
 export const ROLES = ["guide", "maker", "check", "refine"];
 
 /** Whether a brief signal in a registry `when` holds in this context. */
@@ -342,8 +351,11 @@ export function signal(w, c) {
     return c.surface === w || (w === "app screen" && c.surface === "unknown");
   if (w === "delight") return Boolean(c.delight);
   if (w === "first run") return Boolean(c.firstRun);
+  if (w === "phone") return c.surface === "public page" || c.surface === "visited";
   return Boolean(c[w]);
 }
+
+const conditionOf = (x) => (x.when ? `when ${x.when.join(", ")}` : `if ${x.if}`);
 
 /** One registry entry as the conductor reads it before using the tool. */
 export function toolCard(t) {
@@ -356,8 +368,13 @@ export function toolCard(t) {
     `  practice: ${t.practice}`,
     `  not: ${t.not}`,
     `  install: ${t.install}`,
-    ...(t.skills?.length ? [`  load with it: ${t.skills.join(", ")}`] : []),
-    ...(t.commands ?? []).map((m) => `  command ${m.name} (${m.role}, ${m.stage}; when ${m.when.join(", ")}): ${m.practice}`),
+    `  serves: ${t.serves.map((id) => PRINCIPLES.find((p) => p.id === id)?.name ?? id).join("; ")}`,
+    `  takes ${t.takes.join(", ")}; gives ${t.gives.join(", ")}`,
+    ...(t.with?.length ? [`  always with: ${t.with.join(", ")}`] : []),
+    ...(t.commands ?? []).map((m) => `  command ${m.name} (${m.role}, ${m.stage}; ${conditionOf(m)}): ${m.practice}`),
+    ...(t.sections ?? []).map(
+      (x) => `  section ${x.name} (${x.kind}${x.tool ? ` → ${x.tool}` : ""}; ${conditionOf(x)}): ${x.action}${x.at ? ` [${x.at}]` : ""}`,
+    ),
     ...(t.aliases?.length ? [`  also named: ${t.aliases.join(", ")}`] : []),
     `  shown by: ${proof}; the ledger entry names it with why it beats the floor and its receipt`,
   ].join("\n");
@@ -369,12 +386,13 @@ const CHOICES = [
   { part: "type", parts: ["type"], need: (c) => c.newPublic },
   { part: "components", parts: ["components"], need: (c) => c.forms || c.widget || c.gestures },
   { part: "motion library", parts: ["motion library"], need: (c) => c.showcase || (c.motion && c.delight && c.surface !== "app screen") },
-  { part: "scroll", parts: ["scroll", "motion library"], ids: ["gsap", "lenis"], need: (c) => c.cinematic || c.showcase },
+  { part: "scroll", parts: ["scroll"], ids: ["gsap", "lenis", "scroll-craft", "oil-motion"], need: (c) => c.cinematic || c.showcase },
   { part: "ground", parts: ["ground"], need: (c) => c.showcase },
-  { part: "signature piece", parts: ["signature piece"], need: (c) => c.showcase },
+  { part: "signature piece", parts: ["signature piece"], need: (c) => c.showcase || (c.delight && c.motion && c.surface !== "app screen") },
   { part: "chart library", parts: ["chart library"], need: (c) => c.chart },
   { part: "figures", parts: ["figures"], need: (c) => c.figures },
   { part: "reference", parts: ["reference"], need: (c) => c.reference },
+  { part: "film", parts: ["film"], need: (c) => c.film },
 ];
 
 /** The registry options for a part in this context: the entry's signals met, drawn ones off a public page. */
@@ -412,11 +430,95 @@ function ownRows(tools, context, has) {
   for (const t of REGISTRY) {
     // A tool the code table routes is decided there alone.
     if (covered.has(t.id) || TABLE.some((r) => r.tool === t.id) || !t.when.some((w) => signal(w, context))) continue;
-    if (t.role === "maker" && CHOICES.some((ch) => ch.parts.includes(t.part) || ch.ids?.includes(t.id))) continue;
+    if (t.role === "maker" && CHOICES.some((ch) => (ch.ids ? ch.ids.includes(t.id) : ch.parts.includes(t.part)))) continue;
     if (t.kind === "skill" && !has(t.id)) continue;
     rows.push({ tool: t.id, label: t.label, part: t.part, why: t.practice.split(/(?<=\.)\s/)[0], installed: true, card: t });
   }
   return rows;
+}
+
+/**
+ * A row with its registry card, for an orchestrator reading --json; a skill with commands
+ * (Impeccable, Taste) with the commands this context calls; and its tree.
+ */
+function withCard(row, context) {
+  const card = registryTool(row.tool);
+  if (!card) return;
+  row.card = card;
+  const commands = (card.commands ?? [])
+    .filter((m) => (m.when ?? []).some((w) => signal(w, context)) && !(m.unless ?? []).some((w) => signal(w, context)))
+    .map((m) => m.name);
+  if (commands.length) Object.assign(row, { commands, why: `${row.why}; commands: ${commands.join(", ")}` });
+  Object.assign(row, tree(card, context));
+}
+
+/**
+ * A routed tool's tree in this context: the sections and conditional commands its card offers
+ * now (by signal), those on a condition the agent judges, and the tools always used with it.
+ */
+function tree(card, context) {
+  if (!card) return {};
+  const now = (card.sections ?? []).filter((x) => x.when?.some((w) => signal(w, context)));
+  const onIf = [...(card.sections ?? []), ...(card.commands ?? [])].filter((x) => x.if);
+  return {
+    ...(now.length && { sections: now.map((x) => x.name) }),
+    ...(onIf.length && { onCondition: onIf.map((x) => `${x.name}${x.tool ? ` (${x.tool})` : ""} if ${x.if}`) }),
+    ...(card.with?.length && { with: card.with }),
+  };
+}
+
+/** The UX principles this context calls, each with the routed tools that carry it out; each row gets the ones it serves. */
+function principlesOf(tools, context) {
+  const principles = PRINCIPLES.filter((p) => p.when.some((w) => signal(w, context))).map((p) => ({
+    ...p,
+    servedBy: tools.filter((t) => nodeOf(t).some((n) => n.serves.includes(p.id))).map((t) => t.tool),
+  }));
+  for (const t of tools) {
+    const serves = [...new Set(nodeOf(t).flatMap((n) => n.serves))].filter((id) => principles.some((p) => p.id === id));
+    if (serves.length) t.serves = serves;
+  }
+  return principles;
+}
+
+// The registry entries a routed row stands for: its card, or a part's options.
+const nodeOf = (row) => (row.card ? [row.card] : (row.cards ?? []));
+
+/**
+ * The living graph of a routing: each routed row a node with what it takes and gives, an edge
+ * where one node gives what another takes (or the brief, the builder or measure.mjs does), and per
+ * stage the steps: guides and makers together, then checks, then each refiner in turn. Defined here, run by
+ * whoever conducts: the conductor or a pipeline.
+ */
+export function graph(tools) {
+  const nodes = tools
+    .filter((t) => nodeOf(t).length)
+    .map((t) => {
+      const cards = nodeOf(t);
+      return {
+        id: t.tool,
+        stage: cards[0].stage,
+        role: cards[0].role,
+        takes: [...new Set(cards.flatMap((c) => c.takes))],
+        gives: [...new Set(cards.flatMap((c) => c.gives))],
+        ...(t.with && { with: t.with }),
+      };
+    });
+  const external = ARTIFACTS.filter((a) => a.from);
+  const edges = [];
+  for (const to of nodes)
+    for (const artifact of to.takes) {
+      const from = nodes.filter((n) => n !== to && n.gives.includes(artifact) && STAGES.indexOf(n.stage) <= STAGES.indexOf(to.stage));
+      if (from.length) for (const f of from) edges.push({ from: f.id, to: to.id, artifact });
+      else edges.push({ from: external.find((a) => a.id === artifact)?.from ?? "the builder", to: to.id, artifact });
+    }
+  // Within a stage: guides and makers together, then the checks together, then each refiner
+  // in turn, in registry order (each refines what the one before left).
+  const at = (stage, roles) => nodes.filter((n) => n.stage === stage && roles.includes(n.role)).map((n) => n.id);
+  const layers = STAGES.map((stage) => ({
+    stage,
+    steps: [at(stage, ["guide", "maker"]), at(stage, ["check"]), ...at(stage, ["refine"]).map((id) => [id])].filter((x) => x.length),
+  })).filter((l) => l.steps.length);
+  return { nodes, edges, layers };
 }
 
 /**
@@ -459,17 +561,7 @@ export function route(text, dirs = toolDirs(), ask = "") {
       ...(row.anyTool && { anyTool: true }),
     });
   }
-  // A skill with commands (Impeccable, Taste) is routed with the commands this context calls,
-  // and every routed row carries its registry card for an orchestrator reading --json.
-  for (const row of tools) {
-    const card = registryTool(row.tool);
-    if (!card) continue;
-    row.card = card;
-    const commands = (card.commands ?? [])
-      .filter((m) => m.when.some((w) => signal(w, context)) && !(m.unless ?? []).some((w) => signal(w, context)))
-      .map((m) => m.name);
-    if (commands.length) Object.assign(row, { commands, why: `${row.why}; commands: ${commands.join(", ")}` });
-  }
+  for (const row of tools) withCard(row, context);
   for (const choice of CHOICES) {
     if (!choice.need(context)) continue;
     const opts = options(choice, context, has);
@@ -477,7 +569,7 @@ export function route(text, dirs = toolDirs(), ask = "") {
     const ids = opts.map((t) => t.id);
     const why = `one of: ${opts.map((t) => `${t.id} (${t.practice.split(/(?<=\.)\s/)[0]} Not: ${t.not})`).join(" | ")}; or floor: why a few lines do it (route.mjs --tool <id> for each card)`;
     const row = tools.find((t) => t.part === choice.part);
-    if (row) Object.assign(row, { options: [...new Set([...(row.options ?? []), ...ids])], why: `${row.why} | ${why}` });
+    if (row) Object.assign(row, { options: [...new Set([...(row.options ?? []), ...ids])], cards: opts, why: `${row.why} | ${why}` });
     else
       tools.push({
         tool: choice.part,
@@ -490,7 +582,7 @@ export function route(text, dirs = toolDirs(), ask = "") {
         cards: opts,
       });
   }
-  tools.push(...ownRows(tools, context, has));
+  tools.push(...ownRows(tools, context, has).map((row) => ({ ...row, ...tree(row.card, context) })));
   for (const e of asked.filter((x) => x.kind !== "picture")) {
     const tool = e.skill ?? (e.tool === "floor" ? slug(e.name) : e.tool);
     const why = `${by(e)} ${e.name}: ${e.tool === "floor" ? "the floor" : e.tool}${e.also ? ` (or ${e.also})` : ""}; ${e.practice}; not ${e.not}`;
@@ -498,8 +590,11 @@ export function route(text, dirs = toolDirs(), ask = "") {
     if (routed) routed.why += ` | ${why}`;
     else tools.push({ tool, label: e.tool === "floor" ? e.name : e.tool, part: "asked", why, installed: e.skill ? has(e.skill) : true });
   }
+  const principles = principlesOf(tools, context);
   return {
     read: readingList(context, asked.length > 0),
+    principles,
+    graph: graph(tools),
     surface: context.surface,
     showcase: context.showcase,
     job: context.job,

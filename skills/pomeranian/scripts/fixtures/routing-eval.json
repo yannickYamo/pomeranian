@@ -101,6 +101,24 @@
       "includes": {
         "figures": ["numberflow"]
       }
+    },
+    {
+      "id": "launch page with a film",
+      "brief": "- **Register:** public page\n- **Job:** decide: watch the product work, then join\n- **Needs:** picture, a film\n",
+      "parts": ["picture", "film"],
+      "includes": {
+        "film": ["remotion", "hyperframes", "huashu-motion"]
+      },
+      "rows": ["chrome-devtools", "icons"]
+    },
+    {
+      "id": "visited screen with a delight moment",
+      "brief": "- **Register:** visited\n- **Job:** act: log a run\n- **Delight moment:** the streak fills when the run is saved\n- **Needs:** motion, forms\n",
+      "parts": ["signature piece", "motion library", "components"],
+      "includes": {
+        "signature piece": ["canvas-confetti", "matter-js"]
+      },
+      "rows": ["animate", "mobile-native"]
     }
   ]
 }

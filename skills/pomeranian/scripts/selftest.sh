@@ -897,7 +897,7 @@ g.receipts = { review: process.argv[2] };
 Object.assign(g, { measure_exit: null, not_verified: ["the ledger alone is checked here"] });
 console.log(JSON.stringify(g, null, 1));' "$here/fixtures/result-good.json" "$work/.pomeranian/runs/ledger.jsonl" >"$work/result-tools.json"
 env "$tools_env" node "$here/result-check.mjs" "$work/result-tools.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1 || { echo "result-check: a ledger that ran every routed tool did not pass"; cat "$out"; status=1; }
-expect "ledger" "tools 7/8 ran (skipped: emil-design-eng — not installed)"
+expect "ledger" "tools 8/9 ran (skipped: emil-design-eng — not installed)"
 node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); const c = g.tools.find((t) => t.part === "components"); Object.assign(c, { tool: "Zdog", receipt: "gone.png" }); g.tools[0].receipt = "gone.txt"; console.log(JSON.stringify(g));' "$work/result-tools.json" >"$work/result-pick.json"
 env "$tools_env" node "$here/result-check.mjs" "$work/result-pick.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1
 [ "$?" -eq 1 ] || { echo "result-check: a pick outside its part's options and a missing receipt did not exit 1"; status=1; }

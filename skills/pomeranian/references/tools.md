@@ -34,8 +34,8 @@ A picture tool makes the picture; shapes drawn in code read as clip-art, never a
 page's hero. A painted, photographic or rendered picture comes from an image or 3D generator
 (connectors searched first), a CC0 model or scan, or a credited photo.
 
-**The registry.** `assets/tools.json`: every library, connected tool and command, each
-card (`route.mjs --tool <id>`) with when, practice and proof.
+**The registry.** `assets/tools.json`: every tool, each card (`route.mjs --tool <id>`) with
+when, the principles it serves, takes and gives, tree and proof; `--table` lists all.
 
 **Effects by name.** `assets/effects.json` maps each effect a user may name (an exploded
 view, a scroll story...) to its tool, its practice and when not. Named in the user's words

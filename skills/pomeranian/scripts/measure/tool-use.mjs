@@ -148,7 +148,12 @@ export function claimed(result, resultFile, installed) {
     if (installed(name)) need.push({ skill: name, why: "the ledger" });
     else if (entry) {
       need.push({ skill: entry.id, why: `the ledger, ${entry.part}`, proof: entry.proof });
-      for (const k of entry.skills ?? []) if (installed(k)) need.push({ skill: k, why: `how ${entry.label} is used` });
+      // The tools always used with it: a skill loaded, any other tool shown by its proof.
+      for (const k of entry.with ?? []) {
+        const mate = registryTool(k);
+        if (installed(k)) need.push({ skill: k, why: `always with ${entry.label}` });
+        else if (mate && mate.kind !== "skill") need.push({ skill: mate.id, why: `always with ${entry.label}`, proof: mate.proof });
+      }
     } else need.push({ skill: name, why: "the ledger: neither an installed skill nor in assets/tools.json", unknown: true });
   }
   const review = result.receipts?.review;

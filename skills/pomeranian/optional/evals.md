@@ -9,6 +9,7 @@ One question per stage, answered from a file Pomeranian already writes:
 | Stage | Question | Receipt | Checked by |
 |---|---|---|---|
 | Routing | The tools the job needs, and none extra? | the result's `tools` ledger | `scripts/selection-eval.mjs` on labelled cases; `test/registry.test.mjs` on the labelled briefs of `fixtures/routing-eval.json` |
+| Registry | Every tool reachable, its inputs made, its principles anchored? | `assets/tools.json` | `test/registry.test.mjs`: the registry's rules (`measure/registry.mjs`), a brief per register and need that reaches every tool |
 | Wiring | Every tool the record claims really used? | `.pomeranian/tool-use.json`, from the transcripts | the run gate at each stop; `scripts/tool-use.mjs --result` |
 | Direction | The direction the owner would have picked? | `BRIEF.md`'s Direction line | the owner's pick, as a label |
 | Build | Every state within the measurable laws? | `.pomeranian/measure-last.json` | its exit code: deterministic, no model |

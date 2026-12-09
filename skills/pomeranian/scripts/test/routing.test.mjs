@@ -49,7 +49,7 @@ test("a tool that is not installed is listed as such, never an error", () => {
   assert.equal(emil.installed, false);
   assert.equal(
     route(appBrief, ["/no/such/folder"])
-      .tools.filter((t) => !t.options)
+      .tools.filter((t) => !t.options && (!t.card || t.card.kind === "skill"))
       .every((t) => !t.installed),
     true,
   );
@@ -190,6 +190,7 @@ test("Needs none routes only the tools every build calls", () => {
     "modern-web-guidance",
     "make-interfaces-feel-better",
     "emil-design-eng",
+    "icons",
   ]);
   assert.deepEqual(none("public page"), [
     "impeccable",
@@ -198,6 +199,8 @@ test("Needs none routes only the tools every build calls", () => {
     "make-interfaces-feel-better",
     "emil-design-eng",
     "type",
+    "icons",
+    "chrome-devtools",
   ]);
 });
 

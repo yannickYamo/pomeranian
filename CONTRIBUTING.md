@@ -10,6 +10,7 @@ Issues and pull requests are welcome. A change is ready when the checks below pa
 | `skills/pomeranian/references/` | The guides, one per subject, read when the work calls for one |
 | `skills/pomeranian/optional/` | The larger run, the reviewer briefs, how to verify and the CI job |
 | `skills/pomeranian/scripts/` | `measure.mjs` and its probes, the self-test and its fixture pages |
+| `skills/pomeranian/assets/tools.json` | The tool registry: each tool's role, stage, triggers, principles, inputs and outputs, tree and proof |
 | `skills/pomeranian-review/` | The review skill, for a screen that already exists |
 | `agents/` | Pomeranian as its own agent, with its helpers |
 | `kit/` | The React parts every build starts from, and the page that shows each one |
@@ -56,6 +57,16 @@ all of this on every pull request.
   is welcome; a new feature is not.
 - **A new kit part** is shown in every state and walked in `kit/kit.walk.mjs`, with a
   `check()` per state.
+- **A new tool** (a skill, library, connected tool or command) joins the registry
+  (`assets/tools.json`) through `scripts/tool-intake.mjs <entry.json>`, which checks it by
+  the tests' own rules and `--add`s it. An entry gives its role, stage and part; the brief
+  signals that call it (`when`), or the tool it belongs with (`with`, or a section's `tool`);
+  the UX principles it carries out (`serves`, from the registry's `principles`, each anchored
+  in its reference); the artifacts it takes and gives; what proves its use; and its tree:
+  `commands` it runs and `sections` for each part of it, by signal or by an `if` the agent
+  judges. `--unclassified` lists installed skills the registry does not know yet; one that
+  is not a design tool is recorded with `--exclude <id> "<why>"`. The tests fail when a tool
+  has no route to it, an artifact it takes has no maker, or a principle has no tool.
 - **A user-facing change** gets a line in `CHANGELOG.md`.
 - Functions stay at 80 lines or fewer. Dependencies are pinned to exact versions.
 

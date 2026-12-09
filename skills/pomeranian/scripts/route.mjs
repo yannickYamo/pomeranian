@@ -3,6 +3,7 @@
 //
 //   node route.mjs <BRIEF.md> [--ask "<the user's words>"] [--json]
 //   node route.mjs --effects [picture|surface|motion|type|pointer|layout|film]
+//   node route.mjs --table      every registry tool: stage, role, when, action, principles, takes and gives, tree
 //
 // Reads the filled brief's Register, Job, World, Delight moment and Needs lines (labels with or
 // without bold), and prints every tool the context routes (references/tools.md),
@@ -17,16 +18,32 @@
 // brief's Direction, Delight moment, World, Visuals or Tools lines name (assets/effects.json:
 // glassmorphism, an exploded view, a scroll story...) routes its tool with its practice.
 // --tool prints a registry tool's card (or every card of a part): when, not, practice, install,
-// the skills loaded with it, and what shows it was used. --effects lists the catalogue, by kind, to recommend from when nobody named one. `read` names
+// the tools always used with it, its tree, and what shows it was used. With a brief it also prints each
+// row's sections, the UX principles the context calls (and any no routed tool serves), and the
+// graph's steps per stage; --json adds the edges, what each tool takes and gives. --effects lists the catalogue, by kind, to recommend from when nobody named one. `read` names
 // the references this context sends the run to. In Claude Code the plugin's stop hook
 // (scripts/run-gate.mjs, wired in hooks/hooks.json) holds an agent that routed a brief here until result-check.mjs
 // --brief passes on its result.
 // Exit 0, or 2 when the brief cannot be read.
 
 import { readFileSync } from "node:fs";
-import { EFFECTS, REGISTRY, route, toolCard } from "./measure/routing.mjs";
+import { EFFECTS, PRINCIPLES, REGISTRY, route, STAGES, toolCard } from "./measure/routing.mjs";
 
-const USAGE = 'usage: route.mjs <BRIEF.md> [--ask "<words>"] [--json] | route.mjs --effects [kind] | route.mjs --tool <id|part>';
+const USAGE =
+  'usage: route.mjs <BRIEF.md> [--ask "<words>"] [--json] | route.mjs --effects [kind] | route.mjs --tool <id|part> | route.mjs --table';
+
+/** The registry as one markdown table, by stage: what each tool is called for, does and carries out. */
+function table() {
+  const cell = (x) => String(x).replace(/\|/g, "/");
+  const branch = (t) => [...(t.commands ?? []), ...(t.sections ?? [])].map((x) => x.name).join(", ");
+  const parents = (t) => REGISTRY.filter((p) => p.with?.includes(t.id) || p.sections?.some((x) => x.tool === t.id)).map((p) => p.id);
+  const name = (id) => PRINCIPLES.find((p) => p.id === id)?.name.split(":")[0] ?? id;
+  console.log("| Stage | Role | Tool | Called when | Action | Serves | Takes → gives | Tree |\n|---|---|---|---|---|---|---|---|");
+  for (const t of [...REGISTRY].sort((a, b) => STAGES.indexOf(a.stage) - STAGES.indexOf(b.stage)))
+    console.log(
+      `| ${[t.stage, t.role, t.id, t.when.join(", ") || `through ${parents(t).join(", ")}`, t.practice.split(/(?<=\.)\s/)[0], t.serves.map(name).join("; "), `${t.takes.join(", ")} → ${t.gives.join(", ")}`, branch(t)].map(cell).join(" | ")} |`,
+    );
+}
 
 function main(argv) {
   if (argv[0] === "--tool") {
@@ -36,6 +53,10 @@ function main(argv) {
       return 2;
     }
     console.log(cards.map(toolCard).join("\n"));
+    return 0;
+  }
+  if (argv[0] === "--table") {
+    table();
     return 0;
   }
   if (argv[0] === "--effects") {
@@ -72,6 +93,15 @@ function main(argv) {
   const partWidth = Math.max(...routing.tools.map((t) => t.part.length), 4);
   for (const t of routing.tools)
     console.log(`  ${t.part.padEnd(partWidth)}  ${t.tool.padEnd(width)}  ${t.installed ? "" : "not installed: "}${t.why}`);
+  for (const t of routing.tools.filter((x) => x.sections || x.with))
+    console.log(
+      `  ${t.tool}: ${[t.sections && `sections ${t.sections.join(", ")}`, t.with && `with ${t.with.join(", ")}`].filter(Boolean).join("; ")}`,
+    );
+  const unserved = routing.principles.filter((p) => !p.servedBy.length).map((p) => p.id);
+  console.log(
+    `  principles: ${routing.principles.map((p) => p.id).join(", ")}${unserved.length ? ` (no tool serves: ${unserved.join(", ")})` : ""}`,
+  );
+  for (const l of routing.graph.layers) console.log(`  ${l.stage}: ${l.steps.map((x) => x.join(" + ")).join(" → ")}`);
   console.log(`  read: ${routing.read.map((r) => `references/${r}`).join(", ")}`);
   if (routing.asked.length) console.log(`  (asked for: ${routing.asked.join(", ")})`);
   if (routing.briefed.length) console.log(`  (the brief names: ${routing.briefed.join(", ")})`);

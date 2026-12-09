@@ -19,7 +19,7 @@ from the project's evidence; no answer keeps the suggestion.
 - **Screens:** <per screen: its jobs ranked by who and how often; what leads; what is folded away and why; what is cut and why (`references/screens.md`)>
 - **Register:** <worked in all day (no decoration; the world lives in the main working element) | visited (the world may own the screen) | public page (the world is the argument) | showcase (a brand, launch or portfolio page: the experience is the argument)>
 - **World:** <This product is [a world], and its answer is drawn as [the picture], where people [do the main task]. The picture's job. On a public page or a visited screen it leads the first screen at roughly 35–55% of it; on a screen worked in all day it is the main working element. Either way the main task runs through it and the answer and primary action stay in the first view (`references/look.md` section 2)>
-- **Needs:** <from: picture, motion, gestures, forms, charts, dialogs or tables, a model, a scroll story, a product demo, existing product; or none. The tools are routed from this line>
+- **Needs:** <from: picture, motion, gestures, forms, charts, dialogs or tables, a model, a scroll story, a product demo, a film, existing product; or none. The tools are routed from this line>
 - **Direction:** <the one taken, with type pair, palette, hero and motion plan (per act: trigger, what moves, at rest, its still); the others not taken, one line each>
 - **Reference:** <a site or picture the user gave to match, or none: it is then the direction>
 - **The bar:** <two or three products in this category, to put the pictures beside>
