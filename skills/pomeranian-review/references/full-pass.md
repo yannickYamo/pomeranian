@@ -23,7 +23,9 @@ thin rules that a chosen direction may use on purpose); the chosen world wins.
    - On a public page, Taste `scripts/lint.mjs <files>` and
      `scripts/inspect.mjs <page> --widths 1440,390`.
    - With a steps file, `measure.mjs <url> --steps <file>` from the pomeranian skill;
-     on a public page with `--page`, which scrolls it top to end.
+     on a public page with `--page`, which scrolls it top to end. Every critic reads the
+     shots of that sweep, each section revealed; a capture taken without scrolling shows
+     the scroll-revealed sections empty and is not a picture of the page.
    - For a redesign, `measure.mjs --inventory before.json` before the first change and
      `--compare before.json` after, so no figure, word or test hook is lost.
 2. **layout.** Impeccable `layout`, its assessment run apart from the scan's findings
@@ -41,7 +43,9 @@ thin rules that a chosen direction may use on purpose); the chosen world wins.
    frame, both cropped and zoomed: tonal ramp, inks, noise, edges, where the accent falls; a miss is retuned with
    `scripts/tune.mjs`, never by hand. Every finding so far (scan, layout, type, critique,
    break-ui, `review-animations`) joins one repair list, the customer's worst moment first.
-5. **polish.** Impeccable `polish` fixes the repair list, in its order.
+5. **polish.** On a new public page, Impeccable `bolder` first, so the critique's safe
+   choices are pushed before they are polished. Then Impeccable `polish` fixes the repair
+   list, in its order.
 6. **finish.** `make-interfaces-feel-better`, its whole checklist, never undoing a choice
    of the direction contract.
 7. **motion.** `transitions-polish` to the project's timing tokens.

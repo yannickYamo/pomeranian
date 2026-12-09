@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
 import { fingerprint } from "../measure/record.mjs";
-import { contradictions, problems, schema, standing, toolProblems, unbacked } from "../measure/result-rules.mjs";
+import { contradictions, problems, schema, standing, sweepProblems, toolProblems, unbacked } from "../measure/result-rules.mjs";
 
 const good = JSON.parse(readFileSync(new URL("../fixtures/result-good.json", import.meta.url), "utf8"));
 const home = process.cwd();
@@ -223,4 +223,20 @@ test("an evaluation stops when judged and skips the tools that only make", () =>
   assert.deepEqual(toolProblems({ ...evaluation, tools: [skip] }), []);
   assert.match(toolProblems({ ...good, tools: [skip] }).join(), /only when result.mode is evaluate/);
   assert.equal(standing({ ...evaluation, verdict: "ship", blockers: [] }, "x.json").status, "evaluated");
+});
+
+test("a public page's measure must be the scroll sweep (--page); a screen's need not", () => {
+  const dir = mkdtempSync(path.join(tmpdir(), "pomeranian-sweep-"));
+  const record = (page) =>
+    writeFileSync(
+      path.join(dir, "measure-last.json"),
+      JSON.stringify({ how: JSON.stringify([[1280], false, false, null, null, page, false]) }),
+    );
+  const result = { receipts: { measure: "measure-last.json" } };
+  const file = path.join(dir, "result.json");
+  record(false);
+  assert.match(sweepProblems(result, { surface: "public page" }, file).join(), /--page/);
+  assert.deepEqual(sweepProblems(result, { surface: "visited" }, file), []);
+  record(true);
+  assert.deepEqual(sweepProblems(result, { surface: "public page" }, file), []);
 });

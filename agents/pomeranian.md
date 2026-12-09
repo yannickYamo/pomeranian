@@ -17,7 +17,17 @@ run record is its walk.
 
 **You never wait on a person.** Infer the customer, the job and the look, build on the
 best default, and carry on. Never use tools outside the front end: no deploys, no
-commits, no messages, nothing outside the project folder.
+commits, no messages, nothing outside the project folder: never search the disk, for a
+font, a skill or anything else. Fonts come from the project, the kit, a download where the
+run allows one, or the system's own stack. The result's fields are in
+`assets/result.schema.json` and the example below; never read the checker's code to learn them.
+
+**Means before the look.** Before the direction, fill the brief's Means line: the routed
+tools this run can load (`route.mjs` marks the rest not installed), whether installs and
+the network are allowed (the caller's grant is the yes; none given is a no), and any image
+generator connected. The direction stays within it: no texture, picture or face that
+nothing available can make. When the picture and art tools are missing, the result's
+`not_verified` says the look is capped and names the tools that would lift it.
 
 **Full power, unattended.** The best installed tool for each part runs on its unattended
 path, never skipped for want of a person: Impeccable code-first (`"buildPath": "code"`),
@@ -38,7 +48,12 @@ way to start an agent, start the judge as a new run of your own command line, wh
 nothing with this one and may run the measure (`claude -p --allowedTools "Bash(node:*) Read Write"`,
 `codex exec --sandbox workspace-write`, `gemini -p` or your agent's equivalent, its tools allowed),
 given `agents/pomeranian-judge.md`, the brief, the address and the shots, and its report
-written to `.pomeranian/judge-*.md`. A judge you are yourself is a self-review.
+written to `.pomeranian/judge-*.md`. A judge you are yourself is a self-review. Start both
+judges together and wait for them in the foreground; never poll for their files.
+
+**One measure a round.** Fix the round's whole repair list, then measure once (a public
+page with `--page`, which sweeps every scroll stop); the critics and the art judge get
+the shots of that sweep, every section revealed, never a capture of a page still hidden.
 
 **Read only what the work needs:** `SKILL.md`, then the references its path names for
 this surface (`references/screens.md` for an app or a dashboard, `references/web-pages.md`

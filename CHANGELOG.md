@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.1.3
+
+- **What to give it.** The README says what an unattended caller hands Pomeranian: every routed tool it can load, installs and network for design tools (the run cannot ask, so the request gives the yes), an image generator if connected, the bar, and the same for every arm of a comparison.
+- **Means before the look.** The brief's Means line says what the run can use; the direction stays within it, and a run without its picture and art tools says in its result that the look is capped and which tools would lift it. A technique the Means line rules out is advice for the picture check, never a blocker.
+- **The routing looks in the agent's own home.** With `CLAUDE_CONFIG_DIR` set, skills and plugins are found there and in the project, never in the user's home. A run never searches the disk; fonts come from the project, the kit, an allowed download or the system stack.
+- **The specialists' guides are read.** Each section the routing applies to a skill that ran is proven by a read of one of its files (Taste's type, layout and imagery on a public page). Taste's scenes guide is routed with a picture, and Impeccable `bolder` runs after the critique on a new public page.
+- **The review sees the whole page.** A public page's measure must be the `--page` sweep, and every critic reads its shots with each section revealed. A composition fault below the first screen that the build can fix (a dead band, an element floating alone, an empty half) blocks like a collision, and so does a failing Taste inspect line left unfixed.
+- **No dead ends.** A state that ends a journey (sold out, finished, empty) offers what to do next; the walk judge blocks on one that offers nothing.
+- **Less checking, same independence.** One measure a round after the whole repair list; the art judge judges the final sweep's shots and its own films with no walk of its own; both judges start together and are waited for, never polled. The walk judge keeps its own walk.
+- **The build keeps to its brief.** The signature moment is filmed before the review; the brief's type, palette and picture are built as written or the brief is changed with why; a changed token goes into `DESIGN.md` in the same step.
+- **Bookkeeping.** Dot-files such as `.gitignore` no longer change the project's fingerprint, and the tool proof is checked by what it proves, not by file times.
+
 ## 3.1.2
 
 - **The stop hook and `tune.mjs` run from any path.** Each decided whether it was started as a command by comparing its URL with the path as a string, which missed a symlinked folder (macOS `/tmp` and `/var`), a space in the path and Windows: the script then did nothing and exited 0, and the stop hook let every stop through unchecked. Both now compare real paths (`scripts/measure/main.mjs`), and the self-test starts them through a symlinked folder with a space.

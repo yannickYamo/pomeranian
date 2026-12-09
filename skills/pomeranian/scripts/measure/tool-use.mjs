@@ -4,7 +4,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { lastSteps } from "./review-card.mjs";
-import { registryTool } from "./routing.mjs";
+import { registryTool, route, sameTool } from "./routing.mjs";
 
 const SCRIPTS = [
   "route.mjs",
@@ -160,6 +160,42 @@ const STEP_SKILL = {
  * What a result's ledger and review trace say ran, each with the proof it needs: an installed
  * skill its load, a registry tool (assets/tools.json) its proof, any other name to be named right.
  */
+// A section file's name as the evidence records it: "references/type.md" is "type".
+const stem = (file) => path.basename(file.trim(), ".md");
+
+/**
+ * The sections the routing applies now to each installed skill that ran, from the brief beside
+ * the result: each is proven by a read of any one of its files ("design-taste-frontend type").
+ * A section that hands to another tool is that tool's to prove.
+ */
+function sectionClaims(result, resultFile, installed) {
+  const brief = path.join(path.dirname(resultFile), "brief.md");
+  if (!existsSync(brief)) return [];
+  const ran = (result.tools ?? []).filter((t) => t.ran);
+  return route(readFileSync(brief, "utf8")).tools.flatMap((row) => {
+    const card = registryTool(row.tool);
+    if (!card || !installed(card.id) || !ran.some((t) => sameTool(t.tool, { tool: card.id, label: card.label }))) return [];
+    return (row.sections ?? []).flatMap((name) => {
+      const section = card.sections?.find((x) => name.startsWith(x.name));
+      const files =
+        section && !section.tool
+          ? String(section.at ?? "")
+              .split(",")
+              .filter((f) => f.trim().endsWith(".md"))
+          : [];
+      return files.length
+        ? [
+            {
+              skill: `${card.id} ${stem(files[0])}`,
+              why: `routed section ${section.name}`,
+              anyOf: files.map((f) => `${card.id} ${stem(f)}`),
+            },
+          ]
+        : [];
+    });
+  });
+}
+
 export function claimed(result, resultFile, installed) {
   const need = [];
   for (const t of result.tools ?? []) {
@@ -196,7 +232,7 @@ export function claimed(result, resultFile, installed) {
       for (const s of skills) if (installed(s.split(" ")[0])) need.push({ skill: s, why: `review step ${step}` });
     }
   }
-  return need;
+  return [...need, ...sectionClaims(result, resultFile, installed)];
 }
 
 const SOURCE = /\.(m?[jt]sx?|css|html|vue|svelte|astro)$/;
@@ -263,7 +299,8 @@ export function proven(proof, ev) {
 /** The claims nothing in the session or the project made true. `ev` is the evidence, or the set of skills loaded. */
 export function unrun(need, ev) {
   const e = ev instanceof Set ? { skills: ev } : ev;
-  return need.filter((n) => (n.unknown ? true : n.proof ? !proven(n.proof, e) : !e.skills.has(n.skill)));
+  const met = (n) => (n.anyOf ? n.anyOf.some((s) => e.skills.has(s)) : n.proof ? proven(n.proof, e) : e.skills.has(n.skill));
+  return need.filter((n) => n.unknown || !met(n));
 }
 
 export function readLines(file) {

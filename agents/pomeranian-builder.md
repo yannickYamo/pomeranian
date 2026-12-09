@@ -71,10 +71,15 @@ The skill is in your agent's skills folder (for example `~/.agents/skills/pomera
    (React Bits in React; elsewhere the same effect in plain code with GSAP, Motion,
    anime.js or a small WebGL library), with a still for reduced motion and slow phones.
    Film each row once (`--film` on its press, `scroll` or `pointer`) and read the sheet
-   against its row: trigger, timing, rest. A sweep that warns of dropped frames is cut to
-   the row's budget before review.
+   against its row: trigger, timing, rest. The signature moment is filmed first: a sheet
+   where it does not visibly move is fixed before the review, never left for the judges. A
+   sweep that warns of dropped frames is cut to the row's budget before review.
 7. **Polish:** Impeccable polish or `make-interfaces-feel-better`, then the "before it
    ships" checks in `delight.md` section 9.
+
+The brief's type, palette and picture are built as written, with what its Means line
+allows; to change one, change the brief and say why. A token you change goes into
+`DESIGN.md` in the same step, so the identity file and the page never disagree.
 
 You never judge your own work as finished; the conductor's judges do.
 

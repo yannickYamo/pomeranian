@@ -17,7 +17,7 @@ from the project's evidence; no answer keeps the suggestion.
 - **Ways to the goal:** <two or three meaningfully different ways to reach it, including what the product or its model does for them: they do it themselves, assisted, recommended, or delegated>
 - **Chosen way:** <the one taken, and why it beats the others for this customer>
 - **Delight moment:** <the one moment expected to delight, and what makes it>
-- **Moments:** <moment → what they should feel (its states: pending, success, failure, empty, loading); the delight marked peak; semicolons between>
+- **Moments:** <moment → what they should feel (its states: pending, success, failure, empty, loading); the delight marked peak; semicolons between. A moment that ends the journey (sold out, finished, empty) names what they can do next>
 - **Screens:** <per screen: its jobs ranked by who and how often; what leads; what is folded away and why; what is cut and why (`references/screens.md`)>
 - **Register:** <worked in all day (no decoration; the world lives in the main working element) | visited (the world may own the screen) | public page (the world is the argument) | showcase (a brand, launch or portfolio page: the experience is the argument)>
 - **World:** <This product is [a world], and its answer is drawn as [the picture], where people [do the main task]. The picture's job. On a public page or a visited screen it leads the first screen at roughly 35–55% of it; on a screen worked in all day it is the main working element. Either way the main task runs through it and the answer and primary action stay in the first view (`references/look.md` section 2)>
@@ -27,6 +27,7 @@ from the project's evidence; no answer keeps the suggestion.
 - **The bar:** <two or three products in this category, to put the pictures beside>
 - **Visuals:** <per visual: its one sentence, the family (`references/visuals.md`), and the real steps, names, figures and screen it carries; else "none">
 - **Copy:** <the file of words from the project's writing tool, if any: final wording, placed and never rewritten; a length that does not fit is an open decision. Else "written here, in the customer's words">
+- **Means:** <what this run can use: the routed tools it can load, installs and network allowed or not (a caller's grant is the yes), an image generator or none. The direction stays within it>
 - **Tools:** <per part, the floor or one tool, each with its reason (`references/tools.md`)>
 - **Widths:** <the defaults in `references/screens.md` section 15, unless stated>
 - **Assumed:** <each assumption, one line, with the press or file that would change it>

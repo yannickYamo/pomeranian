@@ -103,3 +103,16 @@ test("a tool call whose result is an error proves nothing", () => {
   assert.ok(skillsUsed([call("a"), result("a", false)]).has("animate"));
   assert.ok(!skillsUsed([call("b"), result("b", true)]).has("animate"));
 });
+
+test("a section the routing applies to a skill that ran is a claim, proven by a read of any one of its files", () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), "pomeranian-sections-"));
+  mkdirSync(path.join(dir, ".pomeranian"));
+  writeFileSync(path.join(dir, ".pomeranian/brief.md"), "- **Register:** public page\n- **Needs:** picture\n");
+  const file = path.join(dir, ".pomeranian/result.json");
+  const need = claimed({ tools: [{ tool: "design-taste-frontend", ran: true }] }, file, () => true);
+  const layout = need.find((n) => n.skill === "design-taste-frontend layout");
+  assert.ok(layout && need.some((n) => n.skill === "design-taste-frontend imagery"));
+  assert.ok(unrun([layout], new Set()).length === 1);
+  assert.deepEqual(unrun([layout], new Set(["design-taste-frontend layout"])), []);
+  assert.ok(!claimed({ tools: [{ tool: "design-taste-frontend", ran: false }] }, file, () => true).some((n) => n.anyOf));
+});
