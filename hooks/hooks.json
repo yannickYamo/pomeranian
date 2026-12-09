@@ -1,0 +1,7 @@
+{
+  "description": "Pomeranian's run gate: an agent that routed a brief and measured its build is not done until its result passes result-check.mjs --brief.",
+  "hooks": {
+    "Stop": [{ "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/skills/pomeranian/scripts/run-gate.mjs\"", "timeout": 10 }] }],
+    "SubagentStop": [{ "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/skills/pomeranian/scripts/run-gate.mjs\"", "timeout": 10 }] }]
+  }
+}

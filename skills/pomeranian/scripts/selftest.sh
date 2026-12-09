@@ -885,9 +885,14 @@ expect "route loose" "(needs guessed from the brief's words; fill the Needs line
 env "$tools_env" node "$here/route.mjs" "$here/fixtures/brief-app.md" --json \
   | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
 g.tools = r.tools.map((t) => ({ tool: t.tool, part: t.part, why: t.why, ran: t.installed, ...(t.installed ? {} : { skipped_why: "not installed" }) }));
+g.cost = { ...g.cost, refs_loaded: r.read.map((ref) => `references/${ref}`) };
 console.log(JSON.stringify(g, null, 1));' "$here/fixtures/result-good.json" >"$work/result-tools.json"
 env "$tools_env" node "$here/result-check.mjs" "$work/result-tools.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1 || { echo "result-check: a ledger that ran every routed tool did not pass"; cat "$out"; status=1; }
 expect "ledger" "tools 5/6 ran (skipped: emil-design-eng — not installed)"
+node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); g.cost.refs_loaded = g.cost.refs_loaded.filter((r) => !r.endsWith("screens.md")); console.log(JSON.stringify(g));' "$work/result-tools.json" >"$work/result-unread.json"
+env "$tools_env" node "$here/result-check.mjs" "$work/result-unread.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1
+[ "$?" -eq 1 ] || { echo "result-check: a reference the brief's path names, not read, did not exit 1"; status=1; }
+expect "refs unread" "references/screens.md not read"
 node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); g.tools[1] = { ...g.tools[1], ran: false, skipped_why: "for time" }; g.tools.splice(2, 1); console.log(JSON.stringify(g));' "$work/result-tools.json" >"$work/result-skipped.json"
 env "$tools_env" node "$here/result-check.mjs" "$work/result-skipped.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1
 [ "$?" -eq 1 ] || { echo "result-check: a routed tool skipped for time did not exit 1"; status=1; }

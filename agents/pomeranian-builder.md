@@ -31,7 +31,7 @@ The skill is in your agent's skills folder (for example `~/.agents/skills/pomera
    through it and its primary action stays in the first view at every width, never a
    strip added at the end. Most of the build's time goes here.
 2. **Each part with the floor or the one tool the brief's Tools line names,** and every tool
-   the conductor's routing (`scripts/route.mjs`) lists, each on its unattended path. Load the direction's own
+   the routing the conductor hands you lists (it runs `scripts/route.mjs`, you do not), each on its unattended path. Load the direction's own
    tool for its system on its unattended path, never skipped: on a public page Taste's
    `draw.mjs` direction, checked by its `inspect.mjs`; else Impeccable's build from its
    direction contract, code-first: `"buildPath": "code"`, with no image comps waiting on

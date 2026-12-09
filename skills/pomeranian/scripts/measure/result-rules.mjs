@@ -202,6 +202,14 @@ export function toolProblems(result, routing, briefText) {
   return found;
 }
 
+/** With a brief, each reference its context sends the run to is in `cost.refs_loaded`. */
+export function refProblems(result, routing) {
+  const loaded = (result.cost?.refs_loaded ?? []).map(String);
+  return (routing?.read ?? [])
+    .filter((ref) => !loaded.some((name) => name.endsWith(ref)))
+    .map((ref) => `references/${ref} not read (this brief's path sends the run to it; cost.refs_loaded lists what was read)`);
+}
+
 /** Every tool the run should account for: the ledger, then routed tools it leaves out, as not run. */
 export function toolLedger(result, routing) {
   // Named as the table names it, so report.mjs counts "Taste" and design-taste-frontend as one.

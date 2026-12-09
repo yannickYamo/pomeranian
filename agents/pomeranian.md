@@ -124,7 +124,8 @@ failed twice): change the approach once, or hand over with `stopped_by: "no prog
    when the measure could not run, with the reason in `not_verified`; `stopped_by` is
    `ship`, `round limit`, `time limit` or `no progress`. `receipts` names the files behind
    the claims (the measure's run record, each judge's report) and `cost` what the run took
-   (tokens `null` when the harness does not say). `tools` is the ledger: each tool
+   (tokens `null` when the harness does not say), with `refs_loaded` held to `route.mjs`'s
+   `read` list. `tools` is the ledger: each tool
    `route.mjs` routed, with its part and why, `ran`, or `skipped_why` (not installed;
    needs a person, none is present and no unattended path exists; or `brief:` with the
    brief's own words; never time or budget at `standard` or `thorough`), and a `receipt`
@@ -135,6 +136,7 @@ failed twice): change the approach once, or hand over with `stopped_by: "no prog
    as it is now, by the run record's fingerprint of its files, and judged ship by a fresh
    judge after that measure: so the final shots, then the measure, then the judges, listing only the last round's reports), provisional (one of the two), unverified or blocked. The caller adds `--journey <file>` to require its walk and `--require verified`
    to accept nothing less, and `--brief <file>` to hold the ledger to that brief's routing.
+   In Claude Code the plugin's stop hook holds the run until it says valid.
 
 An answered open decision is written to `.pomeranian/rulings.md` in the project; read it
 first on every run and honour it.

@@ -1,0 +1,36 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { commands, held } from "../run-gate.mjs";
+
+let id = 0;
+// One shell command and its output, as two transcript lines.
+const ran = (command, output = "") => {
+  const key = `t${++id}`;
+  return [
+    JSON.stringify({ message: { content: [{ type: "tool_use", id: key, name: "Bash", input: { command } }] } }),
+    JSON.stringify({ message: { content: [{ type: "tool_result", tool_use_id: key, content: [{ type: "text", text: output }] }] } }),
+  ];
+};
+const route = ran("node scripts/route.mjs BRIEF.md");
+const measure = ran("node scripts/measure.mjs http://127.0.0.1:5173 --steps app.walk.mjs");
+const check = (output) => ran("node scripts/result-check.mjs .pomeranian/result.json --brief BRIEF.md", output);
+
+test("a run that routed and measured is held until its result checks valid with the brief", () => {
+  assert.match(held(commands([...route, ...measure])), /routed BRIEF.md and measured its build/);
+  assert.match(
+    held(commands([...route, ...measure, ...check("result: 2 problem(s)\n  routed tool animate not run")])),
+    /routed tool animate not run/,
+  );
+  assert.equal(held(commands([...route, ...measure, ...check("result: valid, unverified; tools 9/9 ran")])), null);
+});
+
+test("a check before the last measure, or without the brief, does not count", () => {
+  assert.ok(held(commands([...route, ...measure, ...check("result: valid, verified"), ...measure])));
+  assert.ok(held(commands([...route, ...measure, ...ran("node scripts/result-check.mjs r.json", "result: valid, verified")])));
+});
+
+test("listing effects, routing without a build, or no routing at all is never held", () => {
+  assert.equal(held(commands([...ran("node scripts/route.mjs --effects motion"), ...measure])), null);
+  assert.equal(held(commands(route)), null);
+  assert.equal(held(commands([...measure, "not json"])), null);
+});

@@ -16,7 +16,10 @@
 // in the output and as "guessed": true in --json. An effect the user's words (--ask) or the
 // brief's Direction, Delight moment, World, Visuals or Tools lines name (assets/effects.json:
 // glassmorphism, an exploded view, a scroll story...) routes its tool with its practice.
-// --effects lists the catalogue, by kind, to recommend from when nobody named one.
+// --effects lists the catalogue, by kind, to recommend from when nobody named one. `read` names
+// the references this context sends the run to. In Claude Code the plugin's stop hook
+// (scripts/run-gate.mjs, wired in hooks/hooks.json) holds an agent that routed a brief here until result-check.mjs
+// --brief passes on its result.
 // Exit 0, or 2 when the brief cannot be read.
 
 import { readFileSync } from "node:fs";
@@ -59,10 +62,12 @@ function main(argv) {
   const partWidth = Math.max(...routing.tools.map((t) => t.part.length), 4);
   for (const t of routing.tools)
     console.log(`  ${t.part.padEnd(partWidth)}  ${t.tool.padEnd(width)}  ${t.installed ? "" : "not installed: "}${t.why}`);
+  console.log(`  read: ${routing.read.map((r) => `references/${r}`).join(", ")}`);
   if (routing.asked.length) console.log(`  (asked for: ${routing.asked.join(", ")})`);
   if (routing.briefed.length) console.log(`  (the brief names: ${routing.briefed.join(", ")})`);
   if (routing.surface === "unknown") console.log("  (the brief's Register is not filled: read as an app screen)");
   if (routing.guessed) console.log("  (needs guessed from the brief's words; fill the Needs line)");
+  console.log(`a run on this brief ends with: node scripts/result-check.mjs .pomeranian/result.json --brief ${rest[0]}`);
   return 0;
 }
 

@@ -329,6 +329,7 @@ export function route(text, dirs = toolDirs(), ask = "") {
     else tools.push({ tool, label: e.tool === "floor" ? e.name : e.tool, part: "asked", why, installed: e.skill ? has(e.skill) : true });
   }
   return {
+    read: readingList(context, asked.length > 0),
     surface: context.surface,
     showcase: context.showcase,
     job: context.job,
@@ -337,6 +338,25 @@ export function route(text, dirs = toolDirs(), ask = "") {
     briefed: asked.filter((e) => !theirs.has(e.name)).map((e) => e.name),
     tools,
   };
+}
+
+/** The references SKILL.md's path sends this context to; result-check holds `cost.refs_loaded` to them. */
+function readingList(c, effects) {
+  return [
+    "customer.md",
+    "screens.md",
+    "look.md",
+    "tools.md",
+    [c.delight, "delight.md"],
+    [c.surface === "public page", "web-pages.md"],
+    [c.reference, "from-a-reference.md"],
+    [c.picture, "visuals.md"],
+    [effects, "effects-and-trends.md"],
+    [c.ai, "ai-ux.md"],
+    [c.forms || c.widget, "forms-and-tables.md"],
+  ]
+    .filter((r) => typeof r === "string" || r[0])
+    .map((r) => (typeof r === "string" ? r : r[1]));
 }
 
 /** A ledger entry's name read as the table's: the folder name or the tools.md name, any case. */

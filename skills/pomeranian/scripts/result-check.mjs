@@ -33,7 +33,17 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { contradictions, problems, schema, standing, toolLedger, toolProblems, toolSummary, unbacked } from "./measure/result-rules.mjs";
+import {
+  contradictions,
+  problems,
+  refProblems,
+  schema,
+  standing,
+  toolLedger,
+  toolProblems,
+  toolSummary,
+  unbacked,
+} from "./measure/result-rules.mjs";
 import { route } from "./measure/routing.mjs";
 
 const RANK = { blocked: 0, evaluated: 0, unverified: 1, provisional: 2, verified: 3 };
@@ -141,7 +151,12 @@ function main(argv) {
   const routing = briefText === undefined ? null : route(briefText);
   const found = shaped.length
     ? shaped
-    : [...contradictions(result), ...unbacked(result, options.file, options.journey), ...toolProblems(result, routing, briefText)];
+    : [
+        ...contradictions(result),
+        ...unbacked(result, options.file, options.journey),
+        ...toolProblems(result, routing, briefText),
+        ...refProblems(result, routing),
+      ];
   const ledger = shaped.length ? [] : toolLedger(result, routing);
   if (found.length) {
     console.log(`result: ${found.length} problem(s)`);
