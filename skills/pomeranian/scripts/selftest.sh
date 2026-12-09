@@ -889,6 +889,12 @@ refuse "route app" "around a model"
 env "$tools_env" node "$here/route.mjs" "$here/fixtures/brief-loose.md" >"$out" 2>&1
 expect "route loose" "route: visited, job see now"
 expect "route loose" "(needs guessed from the brief's words; fill the Needs line)"
+# Started through a symlinked folder whose name has a space, a script still runs its main code
+# (a URL compared as a string missed this, and the script silently did nothing).
+mkdir -p "$work/linked dir/gate/.pomeranian" && ln -sfn "$here" "$work/linked dir/scripts" && : >"$work/linked dir/gate/t.jsonl"
+node "$work/linked dir/scripts/tune.mjs" 2>&1 | grep -q "^usage: tune.mjs" || { echo "tune.mjs did nothing when started through a symlinked path with a space"; status=1; }
+printf '{"transcript_path":"%s","cwd":"%s"}' "$work/linked dir/gate/t.jsonl" "$work/linked dir/gate" | node "$work/linked dir/scripts/run-gate.mjs" >/dev/null 2>&1
+[ -f "$work/linked dir/gate/.pomeranian/tool-use.json" ] || { echo "run-gate.mjs did nothing when started through a symlinked path with a space"; status=1; }
 node "$here/tune.mjs" "$base/tune.html" --dial cell=4,16 --clip 0,0,200,150 --width 600 --height 400 --wait 200 --out "$work/tune.png" >"$out" 2>&1
 expect "tune" "tune: 2 combinations in $work/tune.png"
 [ -s "$work/tune.png" ] || { echo "tune: no sheet was written"; status=1; }
