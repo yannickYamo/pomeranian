@@ -30,10 +30,10 @@ view transition, never a loop. An existing product keeps its effects.
 
 ## Pictures
 
-A picture tool makes the picture; hand-written SVG strokes read as clip-art. Any tool meets
-the routed `picture tool` row; the ledger names it. A painted or photographic picture comes
-from the caller's image tool (its agent's own generator) when it has one; without one, art
-made in code (a shader, a 3D scene) or licensed art, the gap told.
+A picture tool makes the picture; shapes drawn in code (SVG strokes, Zdog, CSS) read as
+clip-art, never a public page's hero. The ledger names the tool. A painted, photographic or
+rendered picture comes from an image or 3D generator (search the session's tools and
+connectors first), a real CC0 model or scan, or a credited photo.
 
 **Effects by name.** `assets/effects.json` maps each effect a user may name (an exploded
 view, stacked pages, glassmorphism, a scroll story...) to its tool, its practice and when not. Named in the user's words

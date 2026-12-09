@@ -60,7 +60,8 @@ The skill is in your agent's skills folder (for example `~/.agents/skills/pomera
    screen) and only grows: a fix round adds assertions,
    never drops or loosens one.
 5. **The picture, to its spec:** made by the spec's tool, never a hand-rolled stand-in
-   while the tool exists, with each dial read from the address (`?cell=3&inks=2`) during
+   while the tool exists (before writing "no generator", search your tools and connectors
+   for image, 3D and illustration generators), with each dial read from the address (`?cell=3&inks=2`) during
    the build. Tune the dials with `scripts/tune.mjs` (two or three values a dial, the
    reference crop first) and keep the closest; its sheet is the picture's receipt.
 6. **Motion, row by row from the direction's motion plan:** the delight plan's moving

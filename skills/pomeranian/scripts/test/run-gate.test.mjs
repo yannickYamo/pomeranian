@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { commands, held } from "../run-gate.mjs";
+import { commands, held, skillsUsed } from "../run-gate.mjs";
 
 let id = 0;
 // One shell command and its output, as two transcript lines.
@@ -45,4 +45,23 @@ test("writing a brief starts a run as routing one does", () => {
     message: { content: [{ type: "tool_use", id: "j", name: "Write", input: { file_path: "/p/.pomeranian/judge-walk.md" } }] },
   });
   assert.equal(held(commands([judge, ...measure])), null);
+});
+
+test("a valid result is held while a skill it says ran was never loaded", () => {
+  const used = skillsUsed([
+    JSON.stringify({ message: { content: [{ type: "tool_use", id: "s", name: "Skill", input: { skill: "impeccable" } }] } }),
+    JSON.stringify({
+      message: { content: [{ type: "tool_use", id: "r", name: "Read", input: { file_path: "/h/.claude/skills/animate/SKILL.md" } }] },
+    }),
+  ]);
+  assert.deepEqual([...used], ["impeccable", "animate"]);
+  const runs = commands([...route, ...measure, ...check("result: valid, provisional")]);
+  assert.match(
+    held(runs, used, () => ["impeccable", "design-taste-frontend"]),
+    /design-taste-frontend ran, and no agent in this session invoked it/,
+  );
+  assert.equal(
+    held(runs, used, () => ["impeccable", "animate"]),
+    null,
+  );
 });
