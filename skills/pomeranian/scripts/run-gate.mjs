@@ -17,6 +17,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { projectOf } from "./measure/evidence.mjs";
 import { installedSkill, toolDirs } from "./measure/routing.mjs";
 import {
   claimed,
@@ -138,10 +139,6 @@ export const resultFile = (command, cwd) => argPath(command, /result-check\.mjs\
 const briefFile = (command, cwd) => argPath(command, /--brief\s+("[^"]+"|'[^']+'|\S+)/, cwd);
 
 /** The check run again on the files the agent's own check named; its full answer. */
-const projectOf = (result) => {
-  const at = result.lastIndexOf(`${path.sep}.pomeranian${path.sep}`);
-  return at > 0 ? result.slice(0, at) : path.dirname(result);
-};
 
 function rerun(command, cwd) {
   const result = resultFile(command, cwd);

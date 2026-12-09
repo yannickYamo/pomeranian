@@ -123,12 +123,13 @@ async function waitUntilReady(page, options, loaded) {
   return true;
 }
 
-async function timePress(page, selector, loaded, limit) {
+async function timePress(page, selector, loaded, { pressMs: limit, pressWarnMs: warn }) {
   const ms = await page.evaluate(pressToChange, selector);
   const key = `press "${selector}" to first change`;
   if (ms === -1) push(loaded.fail, key, "selector not found");
   else if (!Number.isFinite(ms)) push(loaded.fail, key, "nothing changed within 3 s");
   else if (ms > limit) push(loaded.fail, key, `${Math.round(ms)} ms (Doherty: ${limit} ms)`);
+  else if (ms > warn) push(loaded.warn, key, `${Math.round(ms)} ms (INP is good under ${warn} ms)`);
   else push(loaded.info, key, `${Math.round(ms)} ms`);
 }
 
@@ -149,7 +150,7 @@ async function measureReady(page, options, steps, walk) {
     await page.reload({ waitUntil: "load", timeout: options.timeoutMs });
     await waitUntilReady(page, options, loaded);
   }
-  if (options.press) await timePress(page, options.press, loaded, options.limits.pressMs);
+  if (options.press) await timePress(page, options.press, loaded, options.limits);
   if (options.film) {
     await film(page, loaded, options, width);
     // The filmed press may have left the page: the steps start from the address, not a reload.

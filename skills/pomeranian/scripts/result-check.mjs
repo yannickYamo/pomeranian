@@ -45,6 +45,7 @@ import {
   toolSummary,
   unbacked,
 } from "./measure/result-rules.mjs";
+import { evidenceProblems } from "./measure/evidence.mjs";
 import { route } from "./measure/routing.mjs";
 
 const RANK = { blocked: 0, evaluated: 0, unverified: 1, provisional: 2, verified: 3 };
@@ -158,6 +159,7 @@ function main(argv) {
         ...toolProblems(result, routing, briefText, options.file),
         ...refProblems(result, routing),
         ...reviewProblems(result, routing, options.file),
+        ...evidenceProblems(result, routing?.context.moments, options.file),
       ];
   const ledger = shaped.length ? [] : toolLedger(result, routing);
   if (found.length) {

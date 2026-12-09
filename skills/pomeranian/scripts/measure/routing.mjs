@@ -6,6 +6,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { momentsServed, withMoments } from "./moments.mjs";
 
 /**
  * The brief's "- **Label:** value" lines, keyed by lower-case label, placeholders (<…>)
@@ -479,8 +480,11 @@ function tree(card, context, has, seen = new Set([card?.id])) {
     seen.add(id);
     reaches.push(id, ...(tree(registryTool(id), context, has, seen).reaches ?? []));
   }
+  const served = momentsServed([...card.when, ...now.flatMap((x) => x.when)], context.moments ?? []);
   return {
-    ...(now.length && { sections: now.map((x) => x.name) }),
+    // A section that needs a fine pointer ships behind (hover: hover) and (pointer: fine), with a focus equivalent.
+    ...(now.length && { sections: now.map((x) => (x.input ? `${x.name} (${x.input} only)` : x.name)) }),
+    ...(served.length && { moments: served }),
     ...(onIf.length && { onCondition: onIf.map((x) => ({ name: x.name, if: x.if, ...(x.tool && { tool: x.tool }) })) }),
     ...(card.with?.length && { with: card.with }),
     ...(reaches.length && { reaches }),
@@ -563,12 +567,15 @@ export function graph(tools) {
       if (from.length) for (const f of from) edges.push({ from: f.id, to: to.id, artifact });
       else edges.push({ from: external.find((a) => a.id === artifact)?.from ?? "the builder", to: to.id, artifact });
     }
-  // As read: a part's options are one entry, "part: one of a | b", since one of them runs.
+  // As read: a part's options are one entry, "part: the floor, else one of a | b", since one at most runs.
   const asRead = (ids) => [
     ...new Set(
       ids.map((id) => {
         const part = nodes.find((n) => n.id === id).optionOf;
-        return part ? `${part}: one of ${ids.filter((x) => nodes.find((n) => n.id === x).optionOf === part).join(" | ")}` : id;
+        // The floor (the platform, a few lines of CSS) comes first; a tool only where it clearly beats it.
+        return part
+          ? `${part}: the floor, else one of ${ids.filter((x) => nodes.find((n) => n.id === x).optionOf === part).join(" | ")}`
+          : id;
       }),
     ),
   ];
@@ -599,6 +606,7 @@ export function route(text, dirs = toolDirs(), ask = "") {
   context.newPublic = context.surface === "public page" && !context.existing;
   // A public page or a visited app is opened on a phone browser.
   context.phone = context.surface === "public page" || context.surface === "visited";
+  withMoments(context, f.moments);
   const tools = [];
   for (const row of TABLE) {
     const hit = row.when(context);

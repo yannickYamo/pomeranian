@@ -89,6 +89,26 @@
     {
       "id": "delight",
       "means": "a Delight moment line"
+    },
+    {
+      "id": "pending",
+      "means": "a moment waits on a save or an answer (a form implies it)"
+    },
+    {
+      "id": "success",
+      "means": "a moment confirms what was done (a form implies it)"
+    },
+    {
+      "id": "failure",
+      "means": "a moment fails and keeps the work (a form or a model implies it)"
+    },
+    {
+      "id": "empty",
+      "means": "a moment with nothing yet (a list or a first run implies it)"
+    },
+    {
+      "id": "loading",
+      "means": "a moment waits for data (a list, a chart, live figures or a model imply it)"
     }
   ],
   "principles": [
@@ -97,28 +117,41 @@
       "name": "The customer's job and pain point decide the screen",
       "ref": "customer.md",
       "anchor": "Six questions, asked once",
-      "when": ["always"]
+      "when": [
+        "always"
+      ]
     },
     {
       "id": "first-screen",
       "name": "The answer and the primary action on the first screen",
       "ref": "screens.md",
       "anchor": "The job decides the first screen",
-      "when": ["always"]
+      "when": [
+        "always"
+      ]
     },
     {
       "id": "world",
       "name": "A world and a signature for each product, never the category's look",
       "ref": "look.md",
       "anchor": "The world, in one sentence",
-      "when": ["always"]
+      "when": [
+        "always"
+      ]
     },
     {
       "id": "doherty",
       "name": "Doherty threshold: a response under 400 ms, past that progress with elapsed time",
       "ref": "screens.md",
       "anchor": "Doherty",
-      "when": ["forms", "widget", "chart", "figures", "ai", "gestures"],
+      "when": [
+        "forms",
+        "widget",
+        "chart",
+        "figures",
+        "ai",
+        "gestures"
+      ],
       "checkedBy": "measure.mjs --press: over 400 ms to the first change fails"
     },
     {
@@ -126,7 +159,12 @@
       "name": "Fitts: targets big and near their effect (24 px, 44 px by touch)",
       "ref": "screens.md",
       "anchor": "Fitts",
-      "when": ["forms", "widget", "gestures", "phone"],
+      "when": [
+        "forms",
+        "widget",
+        "gestures",
+        "phone"
+      ],
       "checkedBy": "measure.mjs: pointer targets under 24 px fail"
     },
     {
@@ -134,7 +172,11 @@
       "name": "Hick and choice overload: few choices, one recommended",
       "ref": "screens.md",
       "anchor": "Hick",
-      "when": ["forms", "widget", "public page"],
+      "when": [
+        "forms",
+        "widget",
+        "public page"
+      ],
       "checkedBy": "measure.mjs counts the choices at each decision"
     },
     {
@@ -142,77 +184,112 @@
       "name": "Jakob: the patterns people know from other products",
       "ref": "screens.md",
       "anchor": "Jakob",
-      "when": ["forms", "widget", "app screen", "visited"]
+      "when": [
+        "forms",
+        "widget",
+        "app screen",
+        "visited"
+      ]
     },
     {
       "id": "gestalt",
       "name": "Gestalt: space carries structure; what looks alike behaves alike",
       "ref": "screens.md",
       "anchor": "Gestalt",
-      "when": ["always"]
+      "when": [
+        "always"
+      ]
     },
     {
       "id": "progressive-disclosure",
       "name": "Progressive disclosure by frequency",
       "ref": "screens.md",
       "anchor": "Progressive disclosure",
-      "when": ["app screen", "widget"]
+      "when": [
+        "app screen",
+        "widget"
+      ]
     },
     {
       "id": "tesler",
       "name": "Tesler: the product absorbs the complexity that cannot be removed",
       "ref": "screens.md",
       "anchor": "Tesler",
-      "when": ["ai", "forms", "existing"]
+      "when": [
+        "ai",
+        "forms",
+        "existing"
+      ]
     },
     {
       "id": "postel",
       "name": "Postel: accept loosely, show back strictly",
       "ref": "screens.md",
       "anchor": "Postel",
-      "when": ["forms"]
+      "when": [
+        "forms"
+      ]
     },
     {
       "id": "peak-end",
       "name": "Peak-end: polish the first real answer and the completion most",
       "ref": "screens.md",
       "anchor": "Peak-end",
-      "when": ["delight", "first run"]
+      "when": [
+        "delight",
+        "first run"
+      ]
     },
     {
       "id": "goal-gradient",
       "name": "Goal-gradient: a real route that fills, never manufactured tension",
       "ref": "screens.md",
       "anchor": "Goal-gradient",
-      "when": ["first run", "figures"]
+      "when": [
+        "first run",
+        "figures"
+      ]
     },
     {
       "id": "recognition",
       "name": "Recognition over recall: show what was chosen or seen before",
       "ref": "screens.md",
       "anchor": "Recognition over recall",
-      "when": ["app screen", "existing", "visited"]
+      "when": [
+        "app screen",
+        "existing",
+        "visited"
+      ]
     },
     {
       "id": "jnd",
       "name": "Just-noticeable difference: type steps of 1.2 or more",
       "ref": "screens.md",
       "anchor": "Just-noticeable difference",
-      "when": ["always"]
+      "when": [
+        "always"
+      ]
     },
     {
       "id": "aesthetic-usability",
       "name": "Aesthetic-usability: beauty buys patience, never a pass for a broken flow",
       "ref": "screens.md",
       "anchor": "Aesthetic-usability",
-      "when": ["public page", "picture", "showcase"]
+      "when": [
+        "public page",
+        "picture",
+        "showcase"
+      ]
     },
     {
       "id": "von-restorff",
       "name": "Von Restorff: one loud action",
       "ref": "screens.md",
       "anchor": "Von Restorff",
-      "when": ["public page", "forms"],
+      "when": [
+        "public page",
+        "forms"
+      ],
       "checkedBy": "measure.mjs warns on more than one loud action"
     },
     {
@@ -220,7 +297,9 @@
       "name": "WCAG 2.2 AA: names, focus, contrast, keyboard",
       "ref": "screens.md",
       "anchor": "keyboard reach",
-      "when": ["always"],
+      "when": [
+        "always"
+      ],
       "checkedBy": "measure.mjs: contrast, keyboard reach, focus and spoken names fail"
     },
     {
@@ -228,7 +307,11 @@
       "name": "Reduced motion honoured",
       "ref": "delight.md",
       "anchor": "Reduced motion",
-      "when": ["motion", "gestures", "cinematic"],
+      "when": [
+        "motion",
+        "gestures",
+        "cinematic"
+      ],
       "checkedBy": "measure.mjs: movement under reduced motion fails"
     },
     {
@@ -236,42 +319,60 @@
       "name": "Motion only where earned, at the values of the scale",
       "ref": "delight.md",
       "anchor": "Micro-interactions, only where earned",
-      "when": ["motion", "delight", "gestures"]
+      "when": [
+        "motion",
+        "delight",
+        "gestures"
+      ]
     },
     {
       "id": "picture-by-tools",
       "name": "Pictures made by picture tools, crafted from the product, never decoration",
       "ref": "visuals.md",
       "anchor": "Detail comes from the product",
-      "when": ["picture", "demo", "film"]
+      "when": [
+        "picture",
+        "demo",
+        "film"
+      ]
     },
     {
       "id": "trust",
       "name": "Trust moments: detail where a mistake costs",
       "ref": "customer.md",
       "anchor": "Trust moments",
-      "when": ["ai", "forms"]
+      "when": [
+        "ai",
+        "forms"
+      ]
     },
     {
       "id": "hostile-content",
       "name": "A failed save keeps the work; worst-case content survives",
       "ref": "forms-and-tables.md",
       "anchor": "When a save cannot save",
-      "when": ["forms", "widget"]
+      "when": [
+        "forms",
+        "widget"
+      ]
     },
     {
       "id": "reference-held",
       "name": "A reference goes to the builder whole, captured and compared by picture",
       "ref": "from-a-reference.md",
       "anchor": "Capture, never describe",
-      "when": ["reference"]
+      "when": [
+        "reference"
+      ]
     },
     {
       "id": "ai-shape",
       "name": "Around a model: shape, while it works, trust",
       "ref": "ai-ux.md",
       "anchor": "While it works",
-      "when": ["ai"]
+      "when": [
+        "ai"
+      ]
     }
   ],
   "artifacts": [
@@ -374,10 +475,20 @@
       "stage": "picture",
       "part": "picture",
       "kind": "mcp",
-      "when": ["picture"],
-      "serves": ["picture-by-tools", "world"],
-      "takes": ["picture-spec", "tokens"],
-      "gives": ["picture"],
+      "when": [
+        "picture"
+      ],
+      "serves": [
+        "picture-by-tools",
+        "world"
+      ],
+      "takes": [
+        "picture-spec",
+        "tokens"
+      ],
+      "gives": [
+        "picture"
+      ],
       "practice": "Search the session's tools and connectors first (Figma generate_image, any generate_image or text_to_image tool). One prompt per picture from the picture spec: subject, the world's light and lens, the palette's hex values, the crop per width, no text in the image. Generate three or four, pick against the bar, save to public/ with prompt and source noted; treat it after (Paper Shaders dither, halftone, grain) only when the world asks.",
       "not": "the product's own UI is the picture (stageshow); a chart",
       "install": "a connected tool; none here: say so and take the next option",
@@ -385,7 +496,10 @@
         "mcp": "^mcp__.*__(generate_image|text_to_image|create_image|image_generation)$"
       },
       "ux": "visuals.md",
-      "aliases": ["the caller's image tool", "image tool"]
+      "aliases": [
+        "the caller's image tool",
+        "image tool"
+      ]
     },
     {
       "id": "figma-vector-illustration",
@@ -394,10 +508,20 @@
       "stage": "picture",
       "part": "picture",
       "kind": "mcp",
-      "when": ["picture"],
-      "serves": ["picture-by-tools", "world"],
-      "takes": ["picture-spec", "tokens"],
-      "gives": ["picture"],
+      "when": [
+        "picture"
+      ],
+      "serves": [
+        "picture-by-tools",
+        "world"
+      ],
+      "takes": [
+        "picture-spec",
+        "tokens"
+      ],
+      "gives": [
+        "picture"
+      ],
       "practice": "An illustration family the world names (flat, editorial, isometric): one prompt per picture with the palette's hex values and one shared style line, exported as SVG; every picture on the page from the same style line.",
       "not": "a photographic or rendered world",
       "install": "the Figma connector",
@@ -413,15 +537,28 @@
       "stage": "picture",
       "part": "picture",
       "kind": "npm",
-      "when": ["picture", "showcase"],
-      "serves": ["picture-by-tools", "world"],
-      "takes": ["picture-spec", "model"],
-      "gives": ["scene"],
+      "when": [
+        "picture",
+        "showcase"
+      ],
+      "serves": [
+        "picture-by-tools",
+        "world"
+      ],
+      "takes": [
+        "picture-spec",
+        "model"
+      ],
+      "gives": [
+        "scene"
+      ],
       "practice": "A page built around one object: a real model (CC0 from Kenney, Poly Haven or 3dicons, or the product's own GLB), compressed with gltf-transform (meshopt or draco, textures to webp), one key light and an environment map, toon or physical material by the world, the pointer turning it a few degrees; a still frame under reduced motion and when the canvas fails.",
       "not": "decoration; a work screen",
       "install": "npm i @react-three/fiber @react-three/drei three",
       "proof": {
-        "packages": ["@react-three/fiber"]
+        "packages": [
+          "@react-three/fiber"
+        ]
       },
       "ux": "visuals.md",
       "sections": [
@@ -447,7 +584,11 @@
           "tool": "r3f-postprocessing"
         }
       ],
-      "aliases": ["React Three Fiber", "r3f", "drei"]
+      "aliases": [
+        "React Three Fiber",
+        "r3f",
+        "drei"
+      ]
     },
     {
       "id": "gltf-transform",
@@ -457,9 +598,16 @@
       "part": "picture",
       "kind": "cli",
       "when": [],
-      "serves": ["picture-by-tools", "world"],
-      "takes": ["model"],
-      "gives": ["model"],
+      "serves": [
+        "picture-by-tools",
+        "world"
+      ],
+      "takes": [
+        "model"
+      ],
+      "gives": [
+        "model"
+      ],
       "practice": "Every model before it ships: npx @gltf-transform/cli optimize in.glb out.glb --compress meshopt --texture-compress webp; under 2 MB for a hero.",
       "not": "no 3D model",
       "install": "npx @gltf-transform/cli",
@@ -467,7 +615,10 @@
         "command": "gltf-transform"
       },
       "ux": "visuals.md",
-      "aliases": ["glTF-Transform", "gltf-transform"]
+      "aliases": [
+        "glTF-Transform",
+        "gltf-transform"
+      ]
     },
     {
       "id": "spark",
@@ -476,15 +627,26 @@
       "stage": "picture",
       "part": "picture",
       "kind": "npm",
-      "when": ["showcase"],
-      "serves": ["picture-by-tools", "world"],
-      "takes": ["picture-spec"],
-      "gives": ["scene"],
+      "when": [
+        "showcase"
+      ],
+      "serves": [
+        "picture-by-tools",
+        "world"
+      ],
+      "takes": [
+        "picture-spec"
+      ],
+      "gives": [
+        "scene"
+      ],
       "practice": "A captured real place or product as a splat inside three.js; a poster frame while it loads.",
       "not": "anything a photo does",
       "install": "npm i @sparkjsdev/spark",
       "proof": {
-        "packages": ["@sparkjsdev/spark"]
+        "packages": [
+          "@sparkjsdev/spark"
+        ]
       },
       "ux": "visuals.md"
     },
@@ -495,10 +657,20 @@
       "stage": "picture",
       "part": "picture",
       "kind": "asset",
-      "when": ["picture"],
-      "serves": ["picture-by-tools", "world"],
-      "takes": ["picture-spec", "tokens"],
-      "gives": ["picture"],
+      "when": [
+        "picture"
+      ],
+      "serves": [
+        "picture-by-tools",
+        "world"
+      ],
+      "takes": [
+        "picture-spec",
+        "tokens"
+      ],
+      "gives": [
+        "picture"
+      ],
       "practice": "One CC0 rendered object when there is no time to model; the same angle and light across the page.",
       "not": "a scene with its own light",
       "install": "download from 3dicons.co (CC0)",
@@ -515,10 +687,20 @@
       "stage": "picture",
       "part": "picture",
       "kind": "kit",
-      "when": ["picture"],
-      "serves": ["picture-by-tools", "world"],
-      "takes": ["picture-spec", "tokens"],
-      "gives": ["picture"],
+      "when": [
+        "picture"
+      ],
+      "serves": [
+        "picture-by-tools",
+        "world"
+      ],
+      "takes": [
+        "picture-spec",
+        "tokens"
+      ],
+      "gives": [
+        "picture"
+      ],
       "practice": "Isometric line scene, exploded layer stack, soft 3D diorama, product stage or scroll film from kit/src/scenes, fed the product's own objects.",
       "not": "a photographic world",
       "install": "the kit (kit/README.md)",
@@ -526,7 +708,11 @@
         "source": "scenes/"
       },
       "ux": "visuals.md",
-      "aliases": ["kit's scenes", "the kit's scenes", "kit scenes"]
+      "aliases": [
+        "kit's scenes",
+        "the kit's scenes",
+        "kit scenes"
+      ]
     },
     {
       "id": "hairline",
@@ -535,16 +721,30 @@
       "stage": "picture",
       "part": "picture",
       "kind": "npm",
-      "when": ["picture"],
-      "serves": ["picture-by-tools", "world"],
-      "takes": ["picture-spec", "tokens"],
-      "gives": ["picture"],
-      "with": ["hairline-create"],
+      "when": [
+        "picture"
+      ],
+      "serves": [
+        "picture-by-tools",
+        "world"
+      ],
+      "takes": [
+        "picture-spec",
+        "tokens"
+      ],
+      "gives": [
+        "picture"
+      ],
+      "with": [
+        "hairline-create"
+      ],
       "practice": "An interactive isometric line figure as the drawn device (the hairline-create skill draws it); it answers the pointer and rests still.",
       "not": "photographs fit better",
       "install": "npm i -E @lucasmarkes/hairline@0.5.1",
       "proof": {
-        "packages": ["@lucasmarkes/hairline"]
+        "packages": [
+          "@lucasmarkes/hairline"
+        ]
       },
       "ux": "visuals.md",
       "sections": [
@@ -564,11 +764,23 @@
       "stage": "picture",
       "part": "picture",
       "kind": "cli",
-      "when": ["picture"],
-      "serves": ["picture-by-tools", "world"],
-      "takes": ["picture-spec", "tokens"],
-      "gives": ["model"],
-      "with": ["gltf-transform"],
+      "when": [
+        "picture"
+      ],
+      "serves": [
+        "picture-by-tools",
+        "world"
+      ],
+      "takes": [
+        "picture-spec",
+        "tokens"
+      ],
+      "gives": [
+        "model"
+      ],
+      "with": [
+        "gltf-transform"
+      ],
       "practice": "One photo or sketch of the product's own object to a textured GLB, then gltf-transform.",
       "not": "anything procedural or CC0 fits; the photo may not leave the machine",
       "install": "the owner's yes: the photo leaves the machine",
@@ -585,15 +797,27 @@
       "part": "picture",
       "kind": "npm",
       "drawn": true,
-      "when": ["picture"],
-      "serves": ["picture-by-tools", "world"],
-      "takes": ["picture-spec", "tokens"],
-      "gives": ["picture"],
+      "when": [
+        "picture"
+      ],
+      "serves": [
+        "picture-by-tools",
+        "world"
+      ],
+      "takes": [
+        "picture-spec",
+        "tokens"
+      ],
+      "gives": [
+        "picture"
+      ],
       "practice": "Flat round 3D for a small playful device or icon, only when asked by name.",
       "not": "a public page's hero (drawn in code); any picture meant to look rendered",
       "install": "npm i zdog",
       "proof": {
-        "packages": ["zdog"]
+        "packages": [
+          "zdog"
+        ]
       },
       "ux": "effects-and-trends.md"
     },
@@ -605,18 +829,34 @@
       "part": "picture",
       "kind": "npm",
       "drawn": true,
-      "when": ["picture"],
-      "serves": ["picture-by-tools", "world"],
-      "takes": ["picture-spec", "tokens"],
-      "gives": ["picture"],
+      "when": [
+        "picture"
+      ],
+      "serves": [
+        "picture-by-tools",
+        "world"
+      ],
+      "takes": [
+        "picture-spec",
+        "tokens"
+      ],
+      "gives": [
+        "picture"
+      ],
       "practice": "Sketchy shapes and hand-drawn underlines for a whiteboard explainer or an idea shown as not final.",
       "not": "a chart; a public page's hero",
       "install": "npm i roughjs rough-notation",
       "proof": {
-        "packages": ["roughjs", "rough-notation"]
+        "packages": [
+          "roughjs",
+          "rough-notation"
+        ]
       },
       "ux": "effects-and-trends.md",
-      "aliases": ["rough.js", "rough-notation"]
+      "aliases": [
+        "rough.js",
+        "rough-notation"
+      ]
     },
     {
       "id": "pixelfx",
@@ -625,15 +865,26 @@
       "stage": "picture",
       "part": "signature piece",
       "kind": "npm",
-      "when": ["delight"],
-      "serves": ["world"],
-      "takes": ["picture-spec", "tokens"],
-      "gives": ["picture"],
+      "when": [
+        "delight"
+      ],
+      "serves": [
+        "world"
+      ],
+      "takes": [
+        "picture-spec",
+        "tokens"
+      ],
+      "gives": [
+        "picture"
+      ],
       "practice": "Pixel-art fire, sparks, pickups and transitions for a game or a pixel world.",
       "not": "any product whose world is not pixel art",
       "install": "npm i github:patch-gg/pixelfx",
       "proof": {
-        "packages": ["pixelfx"]
+        "packages": [
+          "pixelfx"
+        ]
       },
       "ux": "effects-and-trends.md"
     },
@@ -644,15 +895,29 @@
       "stage": "picture",
       "part": "ground",
       "kind": "npm",
-      "when": ["showcase", "picture"],
-      "serves": ["picture-by-tools", "world"],
-      "takes": ["tokens", "picture"],
-      "gives": ["scene"],
+      "when": [
+        "showcase",
+        "picture"
+      ],
+      "serves": [
+        "picture-by-tools",
+        "world"
+      ],
+      "takes": [
+        "tokens",
+        "picture"
+      ],
+      "gives": [
+        "scene"
+      ],
       "practice": "A ground or a treatment over a picture: dither, halftone, grain gradient, fluted glass, water, metal. Dials read from the address and tuned beside the reference crop with scripts/tune.mjs; paused off screen and under reduced motion.",
       "not": "behind work content or long reading",
       "install": "npm i @paper-design/shaders-react",
       "proof": {
-        "packages": ["@paper-design/shaders-react", "@paper-design/shaders"]
+        "packages": [
+          "@paper-design/shaders-react",
+          "@paper-design/shaders"
+        ]
       },
       "ux": "effects-and-trends.md"
     },
@@ -663,18 +928,33 @@
       "stage": "picture",
       "part": "ground",
       "kind": "npm",
-      "when": ["showcase"],
-      "serves": ["picture-by-tools", "world"],
-      "takes": ["tokens", "direction"],
-      "gives": ["scene"],
+      "when": [
+        "showcase"
+      ],
+      "serves": [
+        "picture-by-tools",
+        "world"
+      ],
+      "takes": [
+        "tokens",
+        "direction"
+      ],
+      "gives": [
+        "scene"
+      ],
       "practice": "Ink that swirls behind the pointer, for a world of ink or liquid only; low resolution, paused off screen.",
       "not": "behind reading; a work screen",
       "install": "npm i webgl-fluid-enhanced",
       "proof": {
-        "packages": ["webgl-fluid-enhanced"]
+        "packages": [
+          "webgl-fluid-enhanced"
+        ]
       },
       "ux": "effects-and-trends.md",
-      "aliases": ["WebGL fluid", "webgl-fluid-enhanced"]
+      "aliases": [
+        "WebGL fluid",
+        "webgl-fluid-enhanced"
+      ]
     },
     {
       "id": "ogl",
@@ -683,15 +963,27 @@
       "stage": "picture",
       "part": "ground",
       "kind": "npm",
-      "when": ["showcase"],
-      "serves": ["picture-by-tools", "world"],
-      "takes": ["tokens", "direction"],
-      "gives": ["scene"],
+      "when": [
+        "showcase"
+      ],
+      "serves": [
+        "picture-by-tools",
+        "world"
+      ],
+      "takes": [
+        "tokens",
+        "direction"
+      ],
+      "gives": [
+        "scene"
+      ],
       "practice": "One small custom shader with no three.js weight.",
       "not": "three.js is already on the page",
       "install": "npm i ogl",
       "proof": {
-        "packages": ["ogl"]
+        "packages": [
+          "ogl"
+        ]
       },
       "ux": "effects-and-trends.md"
     },
@@ -702,15 +994,27 @@
       "stage": "motion",
       "part": "signature piece",
       "kind": "npm",
-      "when": ["delight"],
-      "serves": ["peak-end"],
-      "takes": ["direction", "tokens", "components"],
-      "gives": ["motion"],
+      "when": [
+        "delight"
+      ],
+      "serves": [
+        "peak-end"
+      ],
+      "takes": [
+        "direction",
+        "tokens",
+        "components"
+      ],
+      "gives": [
+        "motion"
+      ],
       "practice": "2D physics for one toy-like moment the brief asks for; bodies settle and stop.",
       "not": "a work screen",
       "install": "npm i matter-js",
       "proof": {
-        "packages": ["matter-js"]
+        "packages": [
+          "matter-js"
+        ]
       },
       "ux": "delight.md"
     },
@@ -721,15 +1025,28 @@
       "stage": "motion",
       "part": "signature piece",
       "kind": "npm",
-      "when": ["delight", "first run"],
-      "serves": ["peak-end"],
-      "takes": ["direction", "tokens", "components"],
-      "gives": ["motion"],
+      "when": [
+        "delight",
+        "first run"
+      ],
+      "serves": [
+        "peak-end"
+      ],
+      "takes": [
+        "direction",
+        "tokens",
+        "components"
+      ],
+      "gives": [
+        "motion"
+      ],
       "practice": "One burst on the peak moment (a first booking, a goal met), in the palette's colours, never on repeat.",
       "not": "more than one burst; a work screen's routine action",
       "install": "npm i canvas-confetti",
       "proof": {
-        "packages": ["canvas-confetti"]
+        "packages": [
+          "canvas-confetti"
+        ]
       },
       "ux": "delight.md"
     },
@@ -740,16 +1057,34 @@
       "stage": "motion",
       "part": "motion library",
       "kind": "npm",
-      "when": ["motion", "gestures", "delight"],
-      "serves": ["motion-earned", "reduced-motion"],
-      "takes": ["direction", "tokens", "components"],
-      "gives": ["motion"],
-      "with": ["animate"],
+      "when": [
+        "motion",
+        "gestures",
+        "delight"
+      ],
+      "serves": [
+        "motion-earned",
+        "reduced-motion"
+      ],
+      "takes": [
+        "direction",
+        "tokens",
+        "components"
+      ],
+      "gives": [
+        "motion"
+      ],
+      "with": [
+        "animate"
+      ],
       "practice": "React state-driven motion: springs for presses and layout (layout, layoutId, AnimatePresence), interruptible, values from delight.md; the animate and choreograph skills decide each one.",
       "not": "a recipe transitions-dev already has in CSS",
       "install": "npm i motion",
       "proof": {
-        "packages": ["motion", "framer-motion"]
+        "packages": [
+          "motion",
+          "framer-motion"
+        ]
       },
       "ux": "delight.md",
       "sections": [
@@ -757,19 +1092,26 @@
           "name": "presses and springs",
           "kind": "component",
           "action": "Springs for presses and toggles.",
-          "when": ["motion"]
+          "when": [
+            "motion"
+          ]
         },
         {
           "name": "layout and presence",
           "kind": "component",
           "action": "layout, layoutId, AnimatePresence for view swaps.",
-          "when": ["widget", "motion"]
+          "when": [
+            "widget",
+            "motion"
+          ]
         },
         {
           "name": "drag",
           "kind": "component",
           "action": "Drag with momentum and constraints.",
-          "when": ["gestures"]
+          "when": [
+            "gestures"
+          ]
         }
       ]
     },
@@ -780,16 +1122,35 @@
       "stage": "motion",
       "part": "motion library",
       "kind": "npm",
-      "when": ["cinematic", "showcase", "motion"],
-      "serves": ["motion-earned", "reduced-motion"],
-      "takes": ["direction", "tokens", "components"],
-      "gives": ["motion"],
-      "with": ["gsap-core", "gsap-timeline", "gsap-plugins"],
+      "when": [
+        "cinematic",
+        "showcase",
+        "motion"
+      ],
+      "serves": [
+        "motion-earned",
+        "reduced-motion"
+      ],
+      "takes": [
+        "direction",
+        "tokens",
+        "components"
+      ],
+      "gives": [
+        "motion"
+      ],
+      "with": [
+        "gsap-core",
+        "gsap-timeline",
+        "gsap-plugins"
+      ],
       "practice": "Timelines and scroll scenes: ScrollTrigger pin and scrub with Lenis smooth scroll, SplitText for type that fills, gsap.matchMedia for reduced motion; the gsap-* skills for each.",
       "not": "one enter or hover",
       "install": "npm i gsap lenis",
       "proof": {
-        "packages": ["gsap"]
+        "packages": [
+          "gsap"
+        ]
       },
       "ux": "delight.md",
       "sections": [
@@ -804,7 +1165,9 @@
           "name": "scroll",
           "kind": "skill",
           "action": "Pinned and scrubbed scenes.",
-          "when": ["cinematic"],
+          "when": [
+            "cinematic"
+          ],
           "tool": "gsap-scrolltrigger"
         },
         {
@@ -825,7 +1188,10 @@
           "name": "frame budget",
           "kind": "skill",
           "action": "Transforms only, batching, no layout thrash.",
-          "when": ["showcase", "cinematic"],
+          "when": [
+            "showcase",
+            "cinematic"
+          ],
           "tool": "gsap-performance",
           "stage": "review"
         }
@@ -838,15 +1204,28 @@
       "stage": "motion",
       "part": "motion library",
       "kind": "npm",
-      "when": ["motion", "delight"],
-      "serves": ["motion-earned"],
-      "takes": ["direction", "tokens", "components"],
-      "gives": ["motion"],
+      "when": [
+        "motion",
+        "delight"
+      ],
+      "serves": [
+        "motion-earned"
+      ],
+      "takes": [
+        "direction",
+        "tokens",
+        "components"
+      ],
+      "gives": [
+        "motion"
+      ],
       "practice": "Plain HTML or SVG motion: line drawing (createDrawable), grid staggers from a point, morphs between paths, a timeline of small parts; v4 API (animate, stagger, createTimeline), reduced motion respected.",
       "not": "a React state change Motion owns; a scroll scene GSAP owns",
       "install": "npm i animejs",
       "proof": {
-        "packages": ["animejs"]
+        "packages": [
+          "animejs"
+        ]
       },
       "ux": "delight.md",
       "sections": [
@@ -854,13 +1233,17 @@
           "name": "line drawing",
           "kind": "component",
           "action": "createDrawable on the world's strokes.",
-          "when": ["picture"]
+          "when": [
+            "picture"
+          ]
         },
         {
           "name": "grid staggers",
           "kind": "component",
           "action": "Staggers from a point.",
-          "when": ["delight"]
+          "when": [
+            "delight"
+          ]
         }
       ]
     },
@@ -871,16 +1254,32 @@
       "stage": "motion",
       "part": "scroll",
       "kind": "npm",
-      "when": ["cinematic", "showcase"],
-      "serves": ["motion-earned"],
-      "takes": ["direction", "tokens", "components"],
-      "gives": ["motion"],
-      "with": ["gsap-scrolltrigger"],
+      "when": [
+        "cinematic",
+        "showcase"
+      ],
+      "serves": [
+        "motion-earned"
+      ],
+      "takes": [
+        "direction",
+        "tokens",
+        "components"
+      ],
+      "gives": [
+        "motion"
+      ],
+      "with": [
+        "gsap-scrolltrigger"
+      ],
       "practice": "Smooth scroll for a scroll story, driving ScrollTrigger (lenis.on('scroll', ScrollTrigger.update)); off under reduced motion.",
       "not": "a work screen; a page with in-page scrolling panes",
       "install": "npm i lenis",
       "proof": {
-        "packages": ["lenis", "@studio-freight/lenis"]
+        "packages": [
+          "lenis",
+          "@studio-freight/lenis"
+        ]
       },
       "ux": "web-pages.md"
     },
@@ -891,15 +1290,31 @@
       "stage": "motion",
       "part": "figures",
       "kind": "npm",
-      "when": ["chart", "figures"],
-      "serves": ["doherty", "goal-gradient", "peak-end"],
-      "takes": ["tokens", "components"],
-      "gives": ["motion"],
+      "when": [
+        "chart",
+        "figures",
+        "success"
+      ],
+      "serves": [
+        "doherty",
+        "goal-gradient",
+        "peak-end"
+      ],
+      "takes": [
+        "tokens",
+        "components"
+      ],
+      "gives": [
+        "motion"
+      ],
       "practice": "A figure that changes in place (a price, a count, a total) rolls to its new value with tabular digits and the locale's format.",
       "not": "static figures",
       "install": "npm i -E @number-flow/react@0.6.2",
       "proof": {
-        "packages": ["@number-flow/react", "number-flow"]
+        "packages": [
+          "@number-flow/react",
+          "number-flow"
+        ]
       },
       "ux": "screens.md"
     },
@@ -910,10 +1325,22 @@
       "stage": "system",
       "part": "components",
       "kind": "cli",
-      "when": ["forms", "widget", "gestures"],
-      "serves": ["jakob", "fitts", "accessible"],
-      "takes": ["tokens"],
-      "gives": ["components"],
+      "when": [
+        "forms",
+        "widget",
+        "gestures"
+      ],
+      "serves": [
+        "jakob",
+        "fitts",
+        "accessible"
+      ],
+      "takes": [
+        "tokens"
+      ],
+      "gives": [
+        "components"
+      ],
       "practice": "The floor's accessible controls on the system's tokens: npx shadcn@4.23.0 add <component>, restyled to the world, every state built.",
       "not": "the project has its own component library",
       "install": "npx shadcn@4.23.0",
@@ -928,13 +1355,18 @@
           "name": "controls",
           "kind": "component",
           "action": "Every control the job needs, every state.",
-          "when": ["forms", "widget"]
+          "when": [
+            "forms",
+            "widget"
+          ]
         },
         {
           "name": "chart wrapper",
           "kind": "component",
           "action": "Recharts through shadcn's chart.",
-          "when": ["chart"]
+          "when": [
+            "chart"
+          ]
         },
         {
           "name": "toasts",
@@ -958,7 +1390,11 @@
           "tool": "pick-ui-library"
         }
       ],
-      "aliases": ["the floor", "floor components", "shadcn/ui"]
+      "aliases": [
+        "the floor",
+        "floor components",
+        "shadcn/ui"
+      ]
     },
     {
       "id": "base-ui",
@@ -967,15 +1403,30 @@
       "stage": "system",
       "part": "components",
       "kind": "npm",
-      "when": ["gestures", "widget", "forms"],
-      "serves": ["jakob", "fitts", "accessible"],
-      "takes": ["tokens"],
-      "gives": ["components"],
+      "when": [
+        "gestures",
+        "widget",
+        "forms"
+      ],
+      "serves": [
+        "jakob",
+        "fitts",
+        "accessible"
+      ],
+      "takes": [
+        "tokens"
+      ],
+      "gives": [
+        "components"
+      ],
       "practice": "Swipe drawer, combobox, one-time code and menus in React, unstyled, on the system's tokens.",
       "not": "plain HTML: native dialog and popover",
       "install": "npm i @base-ui/react",
       "proof": {
-        "packages": ["@base-ui/react", "@base-ui-components/react"]
+        "packages": [
+          "@base-ui/react",
+          "@base-ui-components/react"
+        ]
       },
       "ux": "forms-and-tables.md"
     },
@@ -986,10 +1437,22 @@
       "stage": "build",
       "part": "signature piece",
       "kind": "cli",
-      "when": ["showcase", "delight"],
-      "serves": ["peak-end", "world"],
-      "takes": ["direction", "tokens"],
-      "gives": ["motion", "scene"],
+      "when": [
+        "showcase",
+        "delight"
+      ],
+      "serves": [
+        "peak-end",
+        "world"
+      ],
+      "takes": [
+        "direction",
+        "tokens"
+      ],
+      "gives": [
+        "motion",
+        "scene"
+      ],
       "practice": "Animated pieces only, never layout or controls: one text animation, animated background, cursor or card effect the direction calls for (its Lanyard for a hanging badge), added by its shadcn registry, restyled to the world's type and palette, still under reduced motion; Commons Clause licence told.",
       "not": "a second piece; not React; a work screen",
       "install": "npx shadcn@4.23.0 add https://reactbits.dev/r/<piece>",
@@ -1002,22 +1465,33 @@
           "name": "text animations",
           "kind": "component",
           "action": "One headline or figure animation (split, blur, scramble, count).",
-          "when": ["showcase", "delight"]
+          "when": [
+            "showcase",
+            "delight"
+          ]
         },
         {
           "name": "backgrounds",
           "kind": "component",
           "action": "One animated ground behind the first screen.",
-          "when": ["showcase"]
+          "when": [
+            "showcase"
+          ]
         },
         {
           "name": "cursors and pointer",
           "kind": "component",
           "action": "A cursor or pointer effect tied to the world.",
-          "when": ["showcase"]
+          "when": [
+            "showcase"
+          ],
+          "input": "fine pointer"
         }
       ],
-      "aliases": ["React Bits", "reactbits"]
+      "aliases": [
+        "React Bits",
+        "reactbits"
+      ]
     },
     {
       "id": "better-design",
@@ -1026,10 +1500,22 @@
       "stage": "build",
       "part": "signature piece",
       "kind": "cli",
-      "when": ["delight", "ai"],
-      "serves": ["peak-end", "ai-shape"],
-      "takes": ["direction", "tokens"],
-      "gives": ["motion", "scene"],
+      "when": [
+        "delight",
+        "ai"
+      ],
+      "serves": [
+        "peak-end",
+        "ai-shape"
+      ],
+      "takes": [
+        "direction",
+        "tokens"
+      ],
+      "gives": [
+        "motion",
+        "scene"
+      ],
       "practice": "A micro-interaction with character or a model-interface block, through the kit's gate (kit/README.md).",
       "not": "the floor already has it",
       "install": "npx shadcn@4.23.0 add https://better-design.com/registry/<item>",
@@ -1045,18 +1531,33 @@
       "stage": "build",
       "part": "chart library",
       "kind": "npm",
-      "when": ["chart"],
-      "serves": ["first-screen", "accessible"],
-      "takes": ["direction", "tokens"],
-      "gives": ["chart"],
+      "when": [
+        "chart"
+      ],
+      "serves": [
+        "first-screen",
+        "accessible"
+      ],
+      "takes": [
+        "direction",
+        "tokens"
+      ],
+      "gives": [
+        "chart"
+      ],
       "practice": "Charts by the dataviz skill's form heuristic and palette, units on the axis, a table fallback; through shadcn's chart wrapper.",
       "not": "one figure",
       "install": "npx shadcn@4.23.0 add chart",
       "proof": {
-        "packages": ["recharts"]
+        "packages": [
+          "recharts"
+        ]
       },
       "ux": "screens.md",
-      "aliases": ["Recharts", "dataviz with Recharts"]
+      "aliases": [
+        "Recharts",
+        "dataviz with Recharts"
+      ]
     },
     {
       "id": "fonts",
@@ -1065,10 +1566,20 @@
       "stage": "system",
       "part": "type",
       "kind": "asset",
-      "when": ["new public page"],
-      "serves": ["jnd", "world"],
-      "takes": ["direction"],
-      "gives": ["fonts", "tokens"],
+      "when": [
+        "new public page"
+      ],
+      "serves": [
+        "jnd",
+        "world"
+      ],
+      "takes": [
+        "direction"
+      ],
+      "gives": [
+        "fonts",
+        "tokens"
+      ],
       "practice": "The direction's pair, self-hosted as woff2 with font-display swap and the licence read; one fluid scale from Utopia (clamp) on a public page.",
       "not": "the brand fixes the face",
       "install": "download the woff2 files",
@@ -1081,7 +1592,9 @@
           "name": "pairing",
           "kind": "reference",
           "action": "The pair by Taste's type rules.",
-          "when": ["new public page"],
+          "when": [
+            "new public page"
+          ],
           "at": "references/type.md",
           "tool": "design-taste-frontend"
         },
@@ -1089,11 +1602,17 @@
           "name": "fluid scale",
           "kind": "skill",
           "action": "One clamp() scale.",
-          "when": ["public page"],
+          "when": [
+            "public page"
+          ],
           "tool": "utopia"
         }
       ],
-      "aliases": ["Google Fonts", "Fontshare", "Velvetyne"]
+      "aliases": [
+        "Google Fonts",
+        "Fontshare",
+        "Velvetyne"
+      ]
     },
     {
       "id": "designlang",
@@ -1102,10 +1621,19 @@
       "stage": "direction",
       "part": "reference",
       "kind": "cli",
-      "when": ["reference"],
-      "serves": ["reference-held"],
-      "takes": ["reference"],
-      "gives": ["direction", "tokens"],
+      "when": [
+        "reference"
+      ],
+      "serves": [
+        "reference-held"
+      ],
+      "takes": [
+        "reference"
+      ],
+      "gives": [
+        "direction",
+        "tokens"
+      ],
       "practice": "designlang <url> -o <dir>: the reference site's tokens, type, Tailwind and shadcn theme, read before any choice (from-a-reference.md).",
       "not": "no reference site",
       "install": "npm i -g designlang",
@@ -1130,15 +1658,28 @@
       "stage": "film",
       "part": "film",
       "kind": "npm",
-      "when": ["film"],
-      "serves": ["picture-by-tools", "world"],
-      "takes": ["direction", "picture", "build"],
-      "gives": ["film"],
+      "when": [
+        "film"
+      ],
+      "serves": [
+        "picture-by-tools",
+        "world"
+      ],
+      "takes": [
+        "direction",
+        "picture",
+        "build"
+      ],
+      "gives": [
+        "film"
+      ],
       "practice": "A product film from plain HTML scenes.",
       "not": "a still; a scored film",
       "install": "npm i -E hyperframes@0.10.15",
       "proof": {
-        "packages": ["hyperframes"]
+        "packages": [
+          "hyperframes"
+        ]
       },
       "ux": "beyond-the-screen.md"
     },
@@ -1149,16 +1690,31 @@
       "stage": "film",
       "part": "film",
       "kind": "npm",
-      "when": ["film"],
-      "serves": ["picture-by-tools", "world"],
-      "takes": ["direction", "picture", "build"],
-      "gives": ["film"],
-      "with": ["remotion-best-practices"],
+      "when": [
+        "film"
+      ],
+      "serves": [
+        "picture-by-tools",
+        "world"
+      ],
+      "takes": [
+        "direction",
+        "picture",
+        "build"
+      ],
+      "gives": [
+        "film"
+      ],
+      "with": [
+        "remotion-best-practices"
+      ],
       "practice": "A product film in React by the remotion-best-practices skill, or the remotion connector's create_video.",
       "not": "the project does not already use Remotion (HyperFrames)",
       "install": "npm i remotion",
       "proof": {
-        "packages": ["remotion"],
+        "packages": [
+          "remotion"
+        ],
         "mcp": "remotion__create_video"
       },
       "ux": "beyond-the-screen.md"
@@ -1170,18 +1726,37 @@
       "stage": "system",
       "part": "icons",
       "kind": "npm",
-      "when": ["always"],
-      "serves": ["recognition", "fitts"],
-      "takes": ["direction"],
-      "gives": ["components"],
+      "when": [
+        "always"
+      ],
+      "serves": [
+        "recognition",
+        "fitts"
+      ],
+      "takes": [
+        "direction"
+      ],
+      "gives": [
+        "components"
+      ],
       "practice": "One icon set per project (Lucide, Phosphor or the system's), in the text colour at the type's size, every icon labelled or paired with words.",
       "not": "the project has one",
       "install": "npm i lucide-react",
       "proof": {
-        "packages": ["lucide-react", "lucide", "@phosphor-icons/react", "@tabler/icons-react"]
+        "packages": [
+          "lucide-react",
+          "lucide",
+          "@phosphor-icons/react",
+          "@tabler/icons-react"
+        ]
       },
       "ux": "look.md",
-      "aliases": ["Lucide", "Phosphor", "Tabler", "One icon set"]
+      "aliases": [
+        "Lucide",
+        "Phosphor",
+        "Tabler",
+        "One icon set"
+      ]
     },
     {
       "id": "chrome-devtools",
@@ -1190,10 +1765,20 @@
       "stage": "review",
       "part": "accessibility",
       "kind": "mcp",
-      "when": ["public page"],
-      "serves": ["accessible", "doherty"],
-      "takes": ["build", "screens"],
-      "gives": ["findings"],
+      "when": [
+        "public page"
+      ],
+      "serves": [
+        "accessible",
+        "doherty"
+      ],
+      "takes": [
+        "build",
+        "screens"
+      ],
+      "gives": [
+        "findings"
+      ],
       "practice": "The accessibility tree, performance trace and Lighthouse on the served build, headless.",
       "not": "measure.mjs covers it",
       "install": "the chrome-devtools connector",
@@ -1206,20 +1791,27 @@
           "name": "Lighthouse",
           "kind": "command",
           "action": "Performance, accessibility and best-practice scores of the served build.",
-          "when": ["public page"]
+          "when": [
+            "public page"
+          ]
         },
         {
           "name": "accessibility tree",
           "kind": "skill",
           "action": "Focus order, names and contrast.",
-          "when": ["widget"],
+          "when": [
+            "widget"
+          ],
           "tool": "a11y-debugging"
         },
         {
           "name": "largest paint",
           "kind": "skill",
           "action": "LCP found and fixed at its cause.",
-          "when": ["picture", "showcase"],
+          "when": [
+            "picture",
+            "showcase"
+          ],
           "tool": "debug-optimize-lcp"
         },
         {
@@ -1230,7 +1822,10 @@
           "tool": "playwright"
         }
       ],
-      "aliases": ["chrome-devtools MCP", "chrome-devtools a11y tree"]
+      "aliases": [
+        "chrome-devtools MCP",
+        "chrome-devtools a11y tree"
+      ]
     },
     {
       "id": "hairline-create",
@@ -1239,10 +1834,20 @@
       "stage": "picture",
       "part": "picture",
       "kind": "skill",
-      "when": ["picture"],
-      "serves": ["picture-by-tools", "world"],
-      "takes": ["picture-spec", "tokens"],
-      "gives": ["picture"],
+      "when": [
+        "picture"
+      ],
+      "serves": [
+        "picture-by-tools",
+        "world"
+      ],
+      "takes": [
+        "picture-spec",
+        "tokens"
+      ],
+      "gives": [
+        "picture"
+      ],
       "practice": "Draws one isometric line figure of the product's own object that answers the pointer, on the hairline engine; hairline-adopt turns an existing SVG into one.",
       "not": "photographs or renders fit the world better",
       "install": "the hairline-create skill",
@@ -1258,10 +1863,20 @@
       "stage": "picture",
       "part": "picture",
       "kind": "skill",
-      "when": ["picture"],
-      "serves": ["picture-by-tools", "world"],
-      "takes": ["picture-spec", "tokens"],
-      "gives": ["picture"],
+      "when": [
+        "picture"
+      ],
+      "serves": [
+        "picture-by-tools",
+        "world"
+      ],
+      "takes": [
+        "picture-spec",
+        "tokens"
+      ],
+      "gives": [
+        "picture"
+      ],
       "with": [],
       "practice": "An anatomy or spec sheet of the product or component, monochrome with dimensions; dimensional-drawing-motion turns it into a short film.",
       "not": "a marketing hero; a mood picture",
@@ -1275,7 +1890,9 @@
           "name": "film",
           "kind": "skill",
           "action": "The sheet turned into a short film.",
-          "when": ["film"],
+          "when": [
+            "film"
+          ],
           "tool": "dimensional-drawing-motion"
         }
       ]
@@ -1287,10 +1904,20 @@
       "stage": "review",
       "part": "phone",
       "kind": "skill",
-      "when": ["phone"],
-      "serves": ["fitts", "jakob"],
-      "takes": ["build", "screens"],
-      "gives": ["findings"],
+      "when": [
+        "phone"
+      ],
+      "serves": [
+        "fitts",
+        "jakob"
+      ],
+      "takes": [
+        "build",
+        "screens"
+      ],
+      "gives": [
+        "findings"
+      ],
       "practice": "Phone width feels installed: no sticky hover, no tap flash, dvh not 100vh, 16 px inputs, safe areas, touch-action on gestures; walked at 390 px.",
       "not": "a native app (animate-expo)",
       "install": "the mobile-native skill",
@@ -1306,10 +1933,20 @@
       "stage": "motion",
       "part": "frame budget",
       "kind": "skill",
-      "when": ["showcase", "cinematic"],
-      "serves": ["doherty"],
-      "takes": ["build", "screens"],
-      "gives": ["findings"],
+      "when": [
+        "showcase",
+        "cinematic"
+      ],
+      "serves": [
+        "doherty"
+      ],
+      "takes": [
+        "build",
+        "screens"
+      ],
+      "gives": [
+        "findings"
+      ],
       "practice": "Composite-only properties, the canvas paused off screen, a dropped-frame trace of the scroll scene and the pointer; fix the cause, never lower the effect first.",
       "not": "a page with only CSS transitions",
       "install": "the animation-performance skill",
@@ -1325,7 +1962,9 @@
       "stage": "direction",
       "part": "system",
       "kind": "skill",
-      "when": ["always"],
+      "when": [
+        "always"
+      ],
       "serves": [
         "job-first",
         "first-screen",
@@ -1338,8 +1977,14 @@
         "von-restorff",
         "trust"
       ],
-      "takes": ["brief"],
-      "gives": ["direction", "picture-spec", "tokens"],
+      "takes": [
+        "brief"
+      ],
+      "gives": [
+        "direction",
+        "picture-spec",
+        "tokens"
+      ],
       "practice": "Its commands are the build and check practice for any screen: shape before code on an app screen, clarify the words, harden forms, adapt to the phone, then critique, layout, typeset, audit and polish in the review; delight, bolder or overdrive for the signature. One Skill call per command, the command as args.",
       "not": "a native app (its native references only)",
       "install": "the impeccable skill",
@@ -1352,91 +1997,123 @@
           "name": "shape",
           "role": "guide",
           "stage": "direction",
-          "when": ["app screen", "existing"],
+          "when": [
+            "app screen",
+            "existing"
+          ],
           "practice": "Plan the screens' UX before code: jobs, states, hierarchy."
         },
         {
           "name": "clarify",
           "role": "guide",
           "stage": "build",
-          "when": ["always"],
+          "when": [
+            "always"
+          ],
           "practice": "Every label, empty state and error written for the moment it is read."
         },
         {
           "name": "harden",
           "role": "guide",
           "stage": "build",
-          "when": ["forms", "widget", "ai"],
+          "when": [
+            "forms",
+            "widget",
+            "ai"
+          ],
           "practice": "Errors, edge cases, long and missing content, i18n, before the review."
         },
         {
           "name": "adapt",
           "role": "guide",
           "stage": "build",
-          "when": ["phone"],
+          "when": [
+            "phone"
+          ],
           "practice": "The phone composition decided, not shrunk: targets, order, what moves below."
         },
         {
           "name": "onboard",
           "role": "guide",
           "stage": "build",
-          "when": ["first run"],
+          "when": [
+            "first run"
+          ],
           "practice": "First run, empty states and the first success."
         },
         {
           "name": "delight",
           "role": "maker",
           "stage": "build",
-          "when": ["delight"],
+          "when": [
+            "delight"
+          ],
           "practice": "The delight plan's moment, earned and once."
         },
         {
           "name": "overdrive",
           "role": "maker",
           "stage": "build",
-          "when": ["showcase"],
+          "when": [
+            "showcase"
+          ],
           "practice": "The signature pushed past the convention, held to the frame budget."
         },
         {
           "name": "layout",
           "role": "check",
           "stage": "review",
-          "when": ["always"],
+          "when": [
+            "always"
+          ],
           "practice": "Reading order, grouping, rhythm and edges, apart from the scan."
         },
         {
           "name": "typeset",
           "role": "check",
           "stage": "review",
-          "when": ["always"],
+          "when": [
+            "always"
+          ],
           "practice": "Families, sizes, hierarchy, measure and figures."
         },
         {
           "name": "critique",
           "role": "check",
           "stage": "review",
-          "when": ["always"],
+          "when": [
+            "always"
+          ],
           "practice": "Two assessments as sub-agents, questions answered from the brief, priorities to polish."
         },
         {
           "name": "audit",
           "role": "check",
           "stage": "review",
-          "when": ["forms", "widget", "showcase"],
+          "when": [
+            "forms",
+            "widget",
+            "showcase"
+          ],
           "practice": "Accessibility, performance and responsive checks with severities."
         },
         {
           "name": "optimize",
           "role": "refine",
           "stage": "review",
-          "when": ["showcase", "cinematic"],
+          "when": [
+            "showcase",
+            "cinematic"
+          ],
           "practice": "Load and frame cost found and fixed at the cause."
         },
         {
           "name": "polish",
           "role": "refine",
           "stage": "review",
-          "when": ["always"],
+          "when": [
+            "always"
+          ],
           "practice": "What layout, typeset and critique found, fixed, the look kept."
         },
         {
@@ -1520,7 +2197,10 @@
           }
         }
       ],
-      "aliases": ["Impeccable", "impeccable detect"]
+      "aliases": [
+        "Impeccable",
+        "impeccable detect"
+      ]
     },
     {
       "id": "design-taste-frontend",
@@ -1529,10 +2209,24 @@
       "stage": "direction",
       "part": "system",
       "kind": "skill",
-      "when": ["always"],
-      "serves": ["world", "aesthetic-usability", "jnd", "first-screen", "picture-by-tools"],
-      "takes": ["brief"],
-      "gives": ["direction", "picture-spec", "tokens"],
+      "when": [
+        "always"
+      ],
+      "serves": [
+        "world",
+        "aesthetic-usability",
+        "jnd",
+        "first-screen",
+        "picture-by-tools"
+      ],
+      "takes": [
+        "brief"
+      ],
+      "gives": [
+        "direction",
+        "picture-spec",
+        "tokens"
+      ],
       "practice": "On a public page its art direction and house rules: its direction dealt from the researched library, its section blueprints, its copy arithmetic, real pictures of the subject's world with credits, its scroll scenes, then its gate and its critique. On an app screen, its app run advises.",
       "not": "an app screen people work in (its app run only when asked)",
       "install": "the design-taste-frontend skill",
@@ -1545,18 +2239,26 @@
           "name": "draw",
           "role": "guide",
           "stage": "direction",
-          "when": ["new public page"],
+          "when": [
+            "new public page"
+          ],
           "practice": "scripts/draw.mjs deals the direction; its sheet binds type, palette, composition.",
           "proof": {
             "command": "draw\\.mjs"
           },
-          "unless": ["reference", "existing"]
+          "unless": [
+            "reference",
+            "existing"
+          ]
         },
         {
           "name": "app",
           "role": "guide",
           "stage": "build",
-          "when": ["app screen", "visited"],
+          "when": [
+            "app screen",
+            "visited"
+          ],
           "practice": "Its app run for screens people work in: references/app-screens.md, its rules, tokens and checks, advising beside Impeccable.",
           "proof": {
             "skill": "design-taste-frontend app-screens"
@@ -1566,7 +2268,10 @@
           "name": "assets",
           "role": "maker",
           "stage": "picture",
-          "when": ["picture", "public page"],
+          "when": [
+            "picture",
+            "public page"
+          ],
           "practice": "scripts/assets.mjs finds real pictures of the subject's world in open collections, --get with the credit.",
           "proof": {
             "command": "assets\\.mjs"
@@ -1576,7 +2281,9 @@
           "name": "scenes",
           "role": "maker",
           "stage": "motion",
-          "when": ["cinematic"],
+          "when": [
+            "cinematic"
+          ],
           "practice": "Its scroll scenes library, checked by scripts/scenes.mjs at 0 to 100% of each hold, desktop and phone.",
           "proof": {
             "command": "scenes\\.mjs"
@@ -1586,7 +2293,9 @@
           "name": "inspect",
           "role": "check",
           "stage": "review",
-          "when": ["public page"],
+          "when": [
+            "public page"
+          ],
           "practice": "scripts/lint.mjs and inspect.mjs: the house rules and the gate.",
           "proof": {
             "command": "inspect\\.mjs"
@@ -1596,7 +2305,9 @@
           "name": "critique",
           "role": "check",
           "stage": "review",
-          "when": ["public page"],
+          "when": [
+            "public page"
+          ],
           "practice": "references/critique.md: the fourteen looks on the screenshots, scored, fixed first by weight.",
           "proof": {
             "skill": "design-taste-frontend critique"
@@ -1608,49 +2319,63 @@
           "name": "type",
           "kind": "reference",
           "action": "The type pair and scale by its rules.",
-          "when": ["always"],
+          "when": [
+            "always"
+          ],
           "at": "references/type.md"
         },
         {
           "name": "colour",
           "kind": "reference",
           "action": "The palette by its rules.",
-          "when": ["always"],
+          "when": [
+            "always"
+          ],
           "at": "references/colour.md"
         },
         {
           "name": "layout",
           "kind": "reference",
           "action": "Composition and section blueprints.",
-          "when": ["public page"],
+          "when": [
+            "public page"
+          ],
           "at": "references/layout.md"
         },
         {
           "name": "imagery",
           "kind": "reference",
           "action": "Which picture, how it is made and cropped.",
-          "when": ["picture"],
+          "when": [
+            "picture"
+          ],
           "at": "references/imagery.md"
         },
         {
           "name": "motion",
           "kind": "reference",
           "action": "Motion in its house style.",
-          "when": ["motion"],
+          "when": [
+            "motion"
+          ],
           "at": "references/motion.md"
         },
         {
           "name": "copy",
           "kind": "reference",
           "action": "Words in its house style.",
-          "when": ["public page"],
+          "when": [
+            "public page"
+          ],
           "at": "references/copy.md"
         },
         {
           "name": "tells",
           "kind": "reference",
           "action": "What reads as made by a machine, removed.",
-          "when": ["always"],
+          "when": [
+            "always"
+          ],
           "at": "references/tells.md"
         },
         {
@@ -1675,7 +2400,11 @@
           "tool": "hallmark"
         }
       ],
-      "aliases": ["Taste", "design-taste-frontend", "Taste's assets.mjs"]
+      "aliases": [
+        "Taste",
+        "design-taste-frontend",
+        "Taste's assets.mjs"
+      ]
     },
     {
       "id": "modern-web-guidance",
@@ -1684,10 +2413,21 @@
       "stage": "build",
       "part": "platform",
       "kind": "skill",
-      "when": ["always"],
-      "serves": ["doherty", "accessible", "jakob"],
-      "takes": ["direction", "tokens"],
-      "gives": ["components"],
+      "when": [
+        "always"
+      ],
+      "serves": [
+        "doherty",
+        "accessible",
+        "jakob"
+      ],
+      "takes": [
+        "direction",
+        "tokens"
+      ],
+      "gives": [
+        "components"
+      ],
       "practice": "Its search before each pattern is written (dialog, menu, form, scroll, images, view transitions), then the code checked against it; legacy-scan on an existing source.",
       "not": "backend or tooling work",
       "install": "the modern-web-guidance skill",
@@ -1711,7 +2451,9 @@
           "tool": "senior-frontend"
         }
       ],
-      "aliases": ["Modern Web Guidance"]
+      "aliases": [
+        "Modern Web Guidance"
+      ]
     },
     {
       "id": "make-interfaces-feel-better",
@@ -1720,10 +2462,21 @@
       "stage": "review",
       "part": "polish",
       "kind": "skill",
-      "when": ["always"],
-      "serves": ["gestalt", "fitts", "jnd"],
-      "takes": ["build", "findings"],
-      "gives": ["build"],
+      "when": [
+        "always"
+      ],
+      "serves": [
+        "gestalt",
+        "fitts",
+        "jnd"
+      ],
+      "takes": [
+        "build",
+        "findings"
+      ],
+      "gives": [
+        "build"
+      ],
       "practice": "The last 10%: optical alignment, concentric radii, balanced wrapping, tabular figures, hit areas, consistent shadows and borders.",
       "not": "before the build works",
       "install": "the make-interfaces-feel-better skill",
@@ -1739,10 +2492,20 @@
       "stage": "review",
       "part": "polish",
       "kind": "skill",
-      "when": ["always"],
-      "serves": ["fitts", "motion-earned"],
-      "takes": ["build", "findings"],
-      "gives": ["build"],
+      "when": [
+        "always"
+      ],
+      "serves": [
+        "fitts",
+        "motion-earned"
+      ],
+      "takes": [
+        "build",
+        "findings"
+      ],
+      "gives": [
+        "build"
+      ],
       "practice": "Interaction details after make-interfaces-feel-better: press and hover states, popover origin, tooltip timing, clip-path reveals.",
       "not": "a static document",
       "install": "the emil-design-eng skill",
@@ -1758,10 +2521,24 @@
       "stage": "build",
       "part": "accessibility",
       "kind": "skill",
-      "when": ["forms", "widget", "gestures", "ai"],
-      "serves": ["accessible", "fitts"],
-      "takes": ["direction", "tokens"],
-      "gives": ["components"],
+      "when": [
+        "forms",
+        "widget",
+        "gestures",
+        "ai",
+        "failure"
+      ],
+      "serves": [
+        "accessible",
+        "fitts"
+      ],
+      "takes": [
+        "direction",
+        "tokens"
+      ],
+      "gives": [
+        "components"
+      ],
       "practice": "WCAG 2.2 AA for each complex widget: roles, names, focus order and return, announcements, contrast, targets.",
       "not": "what measure.mjs already covers",
       "install": "the accessibility skill",
@@ -1777,10 +2554,19 @@
       "stage": "build",
       "part": "accessibility",
       "kind": "skill",
-      "when": ["widget"],
-      "serves": ["accessible"],
-      "takes": ["direction", "tokens"],
-      "gives": ["components"],
+      "when": [
+        "widget"
+      ],
+      "serves": [
+        "accessible"
+      ],
+      "takes": [
+        "direction",
+        "tokens"
+      ],
+      "gives": [
+        "components"
+      ],
       "practice": "React patterns for accessible modals, menus, comboboxes and forms: labels, focus traps and return, keyboard maps.",
       "not": "plain HTML (accessibility covers it)",
       "install": "the frontend-a11y skill",
@@ -1796,10 +2582,22 @@
       "stage": "review",
       "part": "hostile content",
       "kind": "skill",
-      "when": ["forms", "widget"],
-      "serves": ["hostile-content", "postel"],
-      "takes": ["build", "screens"],
-      "gives": ["findings"],
+      "when": [
+        "forms",
+        "widget",
+        "failure"
+      ],
+      "serves": [
+        "hostile-content",
+        "postel"
+      ],
+      "takes": [
+        "build",
+        "screens"
+      ],
+      "gives": [
+        "findings"
+      ],
       "practice": "Worst-case data walked through the screens (long names, zero, huge counts, non-Latin), each break fixed; never a shipped toggle.",
       "not": "a page with no user content",
       "install": "the break-ui skill",
@@ -1815,10 +2613,23 @@
       "stage": "motion",
       "part": "motion",
       "kind": "skill",
-      "when": ["motion", "ai"],
-      "serves": ["doherty", "motion-earned", "ai-shape"],
-      "takes": ["direction", "tokens", "components"],
-      "gives": ["motion"],
+      "when": [
+        "motion",
+        "ai"
+      ],
+      "serves": [
+        "doherty",
+        "motion-earned",
+        "ai-shape"
+      ],
+      "takes": [
+        "direction",
+        "tokens",
+        "components"
+      ],
+      "gives": [
+        "motion"
+      ],
       "practice": "Ready CSS transitions for component and view changes and model thinking states, before any library.",
       "not": "a scroll scene or a physical gesture",
       "install": "the transitions-dev skill",
@@ -1831,71 +2642,96 @@
           "name": "menus and dropdowns",
           "kind": "component",
           "action": "Menu, dropdown, tooltip, plus-to-menu morph.",
-          "when": ["widget"],
+          "when": [
+            "widget"
+          ],
           "at": "05-menu-dropdown.md, 17-tooltip.md, 20-plus-menu-morph.md"
         },
         {
           "name": "dialogs and panels",
           "kind": "component",
           "action": "Modal, panel reveal, accordion, banner stack.",
-          "when": ["widget"],
+          "when": [
+            "widget"
+          ],
           "at": "06-modal.md, 07-panel-reveal.md, 21-accordion.md, 32-banner-stacking.md"
         },
         {
           "name": "tabs and views",
           "kind": "component",
           "action": "Sliding tabs, page side by side, card resize.",
-          "when": ["widget", "motion"],
+          "when": [
+            "widget",
+            "motion"
+          ],
           "at": "16-tabs-sliding.md, 08-page-side-by-side.md, 01-card-resize.md"
         },
         {
           "name": "form feedback",
           "kind": "component",
           "action": "Success check, error shake, input clear, checkbox, toggle, toast.",
-          "when": ["forms"],
+          "when": [
+            "success",
+            "failure"
+          ],
           "at": "10-success-check.md, 12-error-state-shake.md, 13-input-clear-dissolve.md, 25-checkbox-check.md, 27-toggle.md, 22-toast.md"
         },
         {
           "name": "changing figures",
           "kind": "component",
           "action": "Number pop-in, subtle change, spinning counter, donut.",
-          "when": ["figures", "chart"],
+          "when": [
+            "figures",
+            "chart"
+          ],
           "at": "02-number-pop-in.md, 36-number-subtle-change.md, 26-spinning-counter.md, 35-donut-chart.md"
         },
         {
           "name": "loading",
           "kind": "component",
           "action": "Skeleton reveal, shimmer text, matrix loader.",
-          "when": ["chart", "widget", "ai"],
+          "when": [
+            "loading",
+            "pending"
+          ],
           "at": "14-skeleton-reveal.md, 15-shimmer-text.md, 31-matrix-loader.md"
         },
         {
           "name": "a model at work",
           "kind": "component",
           "action": "Thinking states, reasoning stream, streaming text.",
-          "when": ["ai"],
+          "when": [
+            "ai"
+          ],
           "at": "28-thinking-states.md, 29-reasoning-stream.md, 30-streaming-text.md"
         },
         {
           "name": "text and icons",
           "kind": "component",
           "action": "Text reveal, swap, morph; icon swap.",
-          "when": ["delight"],
+          "when": [
+            "delight"
+          ],
           "at": "18-texts-reveal.md, 33-text-morph.md, 34-text-swap-soft.md, 04-text-states-swap.md, 09-icon-swap.md"
         },
         {
           "name": "lists",
           "kind": "component",
           "action": "Reorder, avatar group, notification badge.",
-          "when": ["widget"],
+          "when": [
+            "widget"
+          ],
           "at": "37-to-do-reorder.md, 11-avatar-group-hover.md, 03-notification-badge.md"
         },
         {
           "name": "hover and press",
           "kind": "component",
           "action": "Card tilt, like, learn-more, magnetic slider.",
-          "when": ["delight"],
-          "at": "19-card-tilt.md, 23-like-button.md, 24-learn-more-hover.md, 38-magnetic-slider.md"
+          "when": [
+            "delight"
+          ],
+          "at": "19-card-tilt.md, 23-like-button.md, 24-learn-more-hover.md, 38-magnetic-slider.md",
+          "input": "fine pointer"
         }
       ]
     },
@@ -1906,10 +2742,19 @@
       "stage": "review",
       "part": "motion",
       "kind": "skill",
-      "when": ["motion"],
-      "serves": ["motion-earned"],
-      "takes": ["motion", "findings"],
-      "gives": ["motion"],
+      "when": [
+        "motion"
+      ],
+      "serves": [
+        "motion-earned"
+      ],
+      "takes": [
+        "motion",
+        "findings"
+      ],
+      "gives": [
+        "motion"
+      ],
       "practice": "Timing and easing tuned to the project's motion tokens after review-animations.",
       "not": "no motion changed",
       "install": "the transitions-polish skill",
@@ -1925,10 +2770,22 @@
       "stage": "motion",
       "part": "motion",
       "kind": "skill",
-      "when": ["ai"],
-      "serves": ["doherty", "ai-shape", "tesler"],
-      "takes": ["direction", "tokens", "components"],
-      "gives": ["motion"],
+      "when": [
+        "ai"
+      ],
+      "serves": [
+        "doherty",
+        "ai-shape",
+        "tesler"
+      ],
+      "takes": [
+        "direction",
+        "tokens",
+        "components"
+      ],
+      "gives": [
+        "motion"
+      ],
       "practice": "The reveal while a model generates the UI: skeleton to streamed parts.",
       "not": "no model output",
       "install": "the transitions-ui-generation skill",
@@ -1944,10 +2801,22 @@
       "stage": "motion",
       "part": "motion",
       "kind": "skill",
-      "when": ["motion"],
-      "serves": ["motion-earned", "reduced-motion"],
-      "takes": ["direction", "tokens", "components"],
-      "gives": ["motion"],
+      "when": [
+        "motion",
+        "delight"
+      ],
+      "serves": [
+        "motion-earned",
+        "reduced-motion"
+      ],
+      "takes": [
+        "direction",
+        "tokens",
+        "components"
+      ],
+      "gives": [
+        "motion"
+      ],
       "practice": "Each animation decided in order: whether, purpose, tool, properties, curve and duration, interruption, exit.",
       "not": "nothing moves",
       "install": "the animate skill",
@@ -1955,7 +2824,9 @@
         "skill": "animate"
       },
       "ux": "delight.md",
-      "aliases": ["Motion skills"]
+      "aliases": [
+        "Motion skills"
+      ]
     },
     {
       "id": "choreograph",
@@ -1964,10 +2835,22 @@
       "stage": "motion",
       "part": "motion",
       "kind": "skill",
-      "when": ["motion", "gestures"],
-      "serves": ["motion-earned", "gestalt"],
-      "takes": ["direction", "tokens", "components"],
-      "gives": ["motion"],
+      "when": [
+        "motion",
+        "gestures"
+      ],
+      "serves": [
+        "motion-earned",
+        "gestalt"
+      ],
+      "takes": [
+        "direction",
+        "tokens",
+        "components"
+      ],
+      "gives": [
+        "motion"
+      ],
       "practice": "Several parts moving as one: order, overlap, what stays still; view swaps and entrances.",
       "not": "one element moving",
       "install": "the choreograph skill",
@@ -1983,10 +2866,21 @@
       "stage": "motion",
       "part": "motion",
       "kind": "skill",
-      "when": ["gestures"],
-      "serves": ["fitts", "motion-earned"],
-      "takes": ["direction", "tokens", "components"],
-      "gives": ["motion"],
+      "when": [
+        "gestures"
+      ],
+      "serves": [
+        "fitts",
+        "motion-earned"
+      ],
+      "takes": [
+        "direction",
+        "tokens",
+        "components"
+      ],
+      "gives": [
+        "motion"
+      ],
       "practice": "Drag, swipe and sheets that track the finger 1:1 and stay interruptible.",
       "not": "no direct manipulation",
       "install": "the gestures skill",
@@ -2002,10 +2896,21 @@
       "stage": "motion",
       "part": "motion",
       "kind": "skill",
-      "when": ["gestures"],
-      "serves": ["fitts", "motion-earned"],
-      "takes": ["direction", "tokens", "components"],
-      "gives": ["motion"],
+      "when": [
+        "gestures"
+      ],
+      "serves": [
+        "fitts",
+        "motion-earned"
+      ],
+      "takes": [
+        "direction",
+        "tokens",
+        "components"
+      ],
+      "gives": [
+        "motion"
+      ],
       "practice": "Springs, momentum and materials of Apple-style gesture UI translated for the web.",
       "not": "a page with no gestures",
       "install": "the apple-design skill",
@@ -2021,10 +2926,20 @@
       "stage": "review",
       "part": "motion",
       "kind": "skill",
-      "when": ["motion"],
-      "serves": ["motion-earned", "reduced-motion"],
-      "takes": ["build", "screens"],
-      "gives": ["findings"],
+      "when": [
+        "motion"
+      ],
+      "serves": [
+        "motion-earned",
+        "reduced-motion"
+      ],
+      "takes": [
+        "build",
+        "screens"
+      ],
+      "gives": [
+        "findings"
+      ],
       "practice": "Each motion row critiqued against its purpose and values; the review's motion step.",
       "not": "no motion changed",
       "install": "the review-animations skill",
@@ -2040,10 +2955,19 @@
       "stage": "review",
       "part": "motion",
       "kind": "skill",
-      "when": ["existing+motion"],
-      "serves": ["motion-earned"],
-      "takes": ["project", "build"],
-      "gives": ["findings"],
+      "when": [
+        "existing+motion"
+      ],
+      "serves": [
+        "motion-earned"
+      ],
+      "takes": [
+        "project",
+        "build"
+      ],
+      "gives": [
+        "findings"
+      ],
       "practice": "An existing codebase's motion audited: what to fix, remove or add.",
       "not": "a new build (review-animations)",
       "install": "the improve-animations skill",
@@ -2068,10 +2992,18 @@
       "stage": "direction",
       "part": "motion",
       "kind": "skill",
-      "when": ["existing+motion"],
-      "serves": ["motion-earned"],
-      "takes": ["project"],
-      "gives": ["direction"],
+      "when": [
+        "existing+motion"
+      ],
+      "serves": [
+        "motion-earned"
+      ],
+      "takes": [
+        "project"
+      ],
+      "gives": [
+        "direction"
+      ],
       "practice": "Where an existing product should move and where it must not, with exact values.",
       "not": "a new build with a delight plan",
       "install": "the find-animation-opportunities skill",
@@ -2088,9 +3020,17 @@
       "part": "motion",
       "kind": "skill",
       "when": [],
-      "serves": ["motion-earned", "reduced-motion"],
-      "takes": ["build", "findings"],
-      "gives": ["build"],
+      "serves": [
+        "motion-earned",
+        "reduced-motion"
+      ],
+      "takes": [
+        "build",
+        "findings"
+      ],
+      "gives": [
+        "build"
+      ],
       "practice": "Too much motion cut back to what serves the task.",
       "not": "motion already earned",
       "install": "the remove-animations skill",
@@ -2106,10 +3046,22 @@
       "stage": "motion",
       "part": "signature piece",
       "kind": "skill",
-      "when": ["cinematic", "showcase"],
-      "serves": ["world", "aesthetic-usability"],
-      "takes": ["direction", "tokens", "components"],
-      "gives": ["motion"],
+      "when": [
+        "cinematic",
+        "showcase"
+      ],
+      "serves": [
+        "world",
+        "aesthetic-usability"
+      ],
+      "takes": [
+        "direction",
+        "tokens",
+        "components"
+      ],
+      "gives": [
+        "motion"
+      ],
       "practice": "2.5D scroll storytelling: parallax layers, pinned acts, text that flies in, clip reveals, no WebGL.",
       "not": "a work screen",
       "install": "the epic-design skill",
@@ -2125,10 +3077,21 @@
       "stage": "motion",
       "part": "scroll",
       "kind": "skill",
-      "when": ["cinematic", "showcase"],
-      "serves": ["motion-earned"],
-      "takes": ["direction", "tokens", "components"],
-      "gives": ["motion"],
+      "when": [
+        "cinematic",
+        "showcase"
+      ],
+      "serves": [
+        "motion-earned"
+      ],
+      "takes": [
+        "direction",
+        "tokens",
+        "components"
+      ],
+      "gives": [
+        "motion"
+      ],
       "practice": "Pinned and scrubbed scenes, text that fills as it scrolls, cleaned up on unmount.",
       "not": "one enter or hover",
       "install": "the gsap-scrolltrigger skill",
@@ -2136,7 +3099,9 @@
         "skill": "gsap-scrolltrigger"
       },
       "ux": "web-pages.md",
-      "aliases": ["GSAP ScrollTrigger"]
+      "aliases": [
+        "GSAP ScrollTrigger"
+      ]
     },
     {
       "id": "gsap-core",
@@ -2146,9 +3111,17 @@
       "part": "motion library",
       "kind": "skill",
       "when": [],
-      "serves": ["motion-earned"],
-      "takes": ["direction", "tokens", "components"],
-      "gives": ["motion"],
+      "serves": [
+        "motion-earned"
+      ],
+      "takes": [
+        "direction",
+        "tokens",
+        "components"
+      ],
+      "gives": [
+        "motion"
+      ],
       "practice": "Tweens, easing, stagger and gsap.matchMedia for reduced motion; loaded with GSAP.",
       "not": "GSAP not picked",
       "install": "the gsap-core skill",
@@ -2165,9 +3138,17 @@
       "part": "motion library",
       "kind": "skill",
       "when": [],
-      "serves": ["motion-earned"],
-      "takes": ["direction", "tokens", "components"],
-      "gives": ["motion"],
+      "serves": [
+        "motion-earned"
+      ],
+      "takes": [
+        "direction",
+        "tokens",
+        "components"
+      ],
+      "gives": [
+        "motion"
+      ],
       "practice": "Sequencing with labels and position parameters; loaded with GSAP.",
       "not": "GSAP not picked",
       "install": "the gsap-timeline skill",
@@ -2184,9 +3165,17 @@
       "part": "motion library",
       "kind": "skill",
       "when": [],
-      "serves": ["motion-earned"],
-      "takes": ["direction", "tokens", "components"],
-      "gives": ["motion"],
+      "serves": [
+        "motion-earned"
+      ],
+      "takes": [
+        "direction",
+        "tokens",
+        "components"
+      ],
+      "gives": [
+        "motion"
+      ],
       "practice": "Flip, SplitText, DrawSVG, MorphSVG and the rest; loaded with GSAP.",
       "not": "GSAP not picked",
       "install": "the gsap-plugins skill",
@@ -2194,7 +3183,10 @@
         "skill": "gsap-plugins"
       },
       "ux": "effects-and-trends.md",
-      "aliases": ["DrawSVG", "SplitText"]
+      "aliases": [
+        "DrawSVG",
+        "SplitText"
+      ]
     },
     {
       "id": "gsap-react",
@@ -2204,9 +3196,17 @@
       "part": "motion library",
       "kind": "skill",
       "when": [],
-      "serves": ["motion-earned"],
-      "takes": ["direction", "tokens", "components"],
-      "gives": ["motion"],
+      "serves": [
+        "motion-earned"
+      ],
+      "takes": [
+        "direction",
+        "tokens",
+        "components"
+      ],
+      "gives": [
+        "motion"
+      ],
       "practice": "useGSAP, context and cleanup in React; loaded with GSAP in React.",
       "not": "not React",
       "install": "the gsap-react skill",
@@ -2223,9 +3223,16 @@
       "part": "frame budget",
       "kind": "skill",
       "when": [],
-      "serves": ["doherty"],
-      "takes": ["build", "screens"],
-      "gives": ["findings"],
+      "serves": [
+        "doherty"
+      ],
+      "takes": [
+        "build",
+        "screens"
+      ],
+      "gives": [
+        "findings"
+      ],
       "practice": "Transforms only, batching, no layout thrash in GSAP scenes.",
       "not": "GSAP not picked",
       "install": "the gsap-performance skill",
@@ -2242,9 +3249,17 @@
       "part": "motion library",
       "kind": "skill",
       "when": [],
-      "serves": ["motion-earned"],
-      "takes": ["direction", "tokens", "components"],
-      "gives": ["motion"],
+      "serves": [
+        "motion-earned"
+      ],
+      "takes": [
+        "direction",
+        "tokens",
+        "components"
+      ],
+      "gives": [
+        "motion"
+      ],
       "practice": "clamp, mapRange, wrap and the rest of gsap.utils.",
       "not": "GSAP not picked",
       "install": "the gsap-utils skill",
@@ -2261,9 +3276,17 @@
       "part": "motion library",
       "kind": "skill",
       "when": [],
-      "serves": ["motion-earned"],
-      "takes": ["direction", "tokens", "components"],
-      "gives": ["motion"],
+      "serves": [
+        "motion-earned"
+      ],
+      "takes": [
+        "direction",
+        "tokens",
+        "components"
+      ],
+      "gives": [
+        "motion"
+      ],
       "practice": "GSAP in Vue and Svelte.",
       "not": "React or plain HTML",
       "install": "the gsap-frameworks skill",
@@ -2279,10 +3302,20 @@
       "stage": "picture",
       "part": "picture",
       "kind": "skill",
-      "when": ["demo"],
-      "serves": ["picture-by-tools", "world"],
-      "takes": ["components", "tokens"],
-      "gives": ["picture"],
+      "when": [
+        "demo"
+      ],
+      "serves": [
+        "picture-by-tools",
+        "world"
+      ],
+      "takes": [
+        "components",
+        "tokens"
+      ],
+      "gives": [
+        "picture"
+      ],
       "practice": "The product's own UI as the picture: faux screens, cursor demos, product shots.",
       "not": "a screenshot is enough",
       "install": "the stageshow skill",
@@ -2298,10 +3331,19 @@
       "stage": "film",
       "part": "film",
       "kind": "skill",
-      "when": ["film"],
-      "serves": ["picture-by-tools", "world"],
-      "takes": ["picture"],
-      "gives": ["film"],
+      "when": [
+        "film"
+      ],
+      "serves": [
+        "picture-by-tools",
+        "world"
+      ],
+      "takes": [
+        "picture"
+      ],
+      "gives": [
+        "film"
+      ],
       "practice": "A dimensional drawing turned into a short film.",
       "not": "no drawing",
       "install": "the dimensional-drawing-motion skill",
@@ -2318,9 +3360,17 @@
       "part": "picture",
       "kind": "skill",
       "when": [],
-      "serves": ["picture-by-tools", "world"],
-      "takes": ["picture-spec", "tokens"],
-      "gives": ["picture"],
+      "serves": [
+        "picture-by-tools",
+        "world"
+      ],
+      "takes": [
+        "picture-spec",
+        "tokens"
+      ],
+      "gives": [
+        "picture"
+      ],
       "practice": "An existing SVG line figure made interactive on the hairline engine.",
       "not": "no figure to adopt",
       "install": "the hairline-adopt skill",
@@ -2337,10 +3387,20 @@
       "part": "chart library",
       "kind": "skill",
       "builtin": true,
-      "when": ["chart"],
-      "serves": ["first-screen", "gestalt"],
-      "takes": ["direction", "tokens"],
-      "gives": ["chart"],
+      "when": [
+        "chart"
+      ],
+      "serves": [
+        "first-screen",
+        "gestalt"
+      ],
+      "takes": [
+        "direction",
+        "tokens"
+      ],
+      "gives": [
+        "chart"
+      ],
       "practice": "The form heuristic, palette formula, mark specs and interaction rules for any chart.",
       "not": "one figure",
       "install": "built into Claude; a skills folder elsewhere",
@@ -2357,9 +3417,15 @@
       "part": "components",
       "kind": "skill",
       "when": [],
-      "serves": ["jakob"],
-      "takes": ["tokens"],
-      "gives": ["components"],
+      "serves": [
+        "jakob"
+      ],
+      "takes": [
+        "tokens"
+      ],
+      "gives": [
+        "components"
+      ],
       "practice": "The library for each component job from a curated list, when the floor has none.",
       "not": "the floor has it",
       "install": "the pick-ui-library skill",
@@ -2375,10 +3441,20 @@
       "stage": "system",
       "part": "components",
       "kind": "skill",
-      "when": ["forms", "widget"],
-      "serves": ["gestalt", "jakob"],
-      "takes": ["tokens"],
-      "gives": ["components"],
+      "when": [
+        "forms",
+        "widget"
+      ],
+      "serves": [
+        "gestalt",
+        "jakob"
+      ],
+      "takes": [
+        "tokens"
+      ],
+      "gives": [
+        "components"
+      ],
       "practice": "shadcn components and Tailwind styled to the system's tokens.",
       "not": "no shadcn",
       "install": "the ui-styling skill",
@@ -2395,9 +3471,17 @@
       "part": "components",
       "kind": "skill",
       "when": [],
-      "serves": ["doherty", "trust"],
-      "takes": ["direction", "tokens"],
-      "gives": ["components"],
+      "serves": [
+        "doherty",
+        "trust"
+      ],
+      "takes": [
+        "direction",
+        "tokens"
+      ],
+      "gives": [
+        "components"
+      ],
       "practice": "Toasts with Sonner: the right toast call, promise toasts, theming.",
       "not": "no toast",
       "install": "the ask-sonner skill",
@@ -2413,10 +3497,20 @@
       "stage": "build",
       "part": "signature piece",
       "kind": "skill",
-      "when": ["showcase"],
-      "serves": ["world"],
-      "takes": ["direction", "tokens"],
-      "gives": ["motion", "scene"],
+      "when": [
+        "showcase"
+      ],
+      "serves": [
+        "world"
+      ],
+      "takes": [
+        "direction",
+        "tokens"
+      ],
+      "gives": [
+        "motion",
+        "scene"
+      ],
       "practice": "Glass material for a named glass effect.",
       "not": "glass not asked for",
       "install": "the liquid-glass-design skill",
@@ -2433,9 +3527,18 @@
       "part": "film",
       "kind": "skill",
       "when": [],
-      "serves": ["picture-by-tools", "world"],
-      "takes": ["direction", "picture", "build"],
-      "gives": ["film"],
+      "serves": [
+        "picture-by-tools",
+        "world"
+      ],
+      "takes": [
+        "direction",
+        "picture",
+        "build"
+      ],
+      "gives": [
+        "film"
+      ],
       "practice": "Remotion compositions, timing and sequencing; loaded with Remotion.",
       "not": "no Remotion",
       "install": "the remotion-best-practices skill",
@@ -2452,9 +3555,17 @@
       "part": "verify",
       "kind": "skill",
       "when": [],
-      "serves": ["accessible", "doherty"],
-      "takes": ["build", "screens"],
-      "gives": ["findings"],
+      "serves": [
+        "accessible",
+        "doherty"
+      ],
+      "takes": [
+        "build",
+        "screens"
+      ],
+      "gives": [
+        "findings"
+      ],
       "practice": "A deployed build's smoke, vitals, flows and axe verdict.",
       "not": "not deployed",
       "install": "the browser-qa skill",
@@ -2471,9 +3582,16 @@
       "part": "verify",
       "kind": "skill",
       "when": [],
-      "serves": ["hostile-content"],
-      "takes": ["build", "screens"],
-      "gives": ["findings"],
+      "serves": [
+        "hostile-content"
+      ],
+      "takes": [
+        "build",
+        "screens"
+      ],
+      "gives": [
+        "findings"
+      ],
       "practice": "Playwright end-to-end tests for the journeys, when the project keeps tests.",
       "not": "the steps file covers it",
       "install": "the e2e-testing skill",
@@ -2490,9 +3608,16 @@
       "part": "code",
       "kind": "skill",
       "when": [],
-      "serves": ["doherty"],
-      "takes": ["direction", "tokens"],
-      "gives": ["components"],
+      "serves": [
+        "doherty"
+      ],
+      "takes": [
+        "direction",
+        "tokens"
+      ],
+      "gives": [
+        "components"
+      ],
       "practice": "React and Next patterns for state and render performance.",
       "not": "plain HTML",
       "install": "the frontend-patterns skill",
@@ -2509,9 +3634,16 @@
       "part": "code",
       "kind": "skill",
       "when": [],
-      "serves": ["doherty"],
-      "takes": ["direction", "tokens"],
-      "gives": ["components"],
+      "serves": [
+        "doherty"
+      ],
+      "takes": [
+        "direction",
+        "tokens"
+      ],
+      "gives": [
+        "components"
+      ],
       "practice": "React, Next and TypeScript build practice and bundle checks.",
       "not": "plain HTML",
       "install": "the senior-frontend skill",
@@ -2527,10 +3659,19 @@
       "stage": "system",
       "part": "system",
       "kind": "skill",
-      "when": ["existing"],
-      "serves": ["recognition", "gestalt"],
-      "takes": ["project"],
-      "gives": ["tokens"],
+      "when": [
+        "existing"
+      ],
+      "serves": [
+        "recognition",
+        "gestalt"
+      ],
+      "takes": [
+        "project"
+      ],
+      "gives": [
+        "tokens"
+      ],
       "practice": "Three-layer tokens and component specs for an existing product's system.",
       "not": "a new direction",
       "install": "the design-system skill",
@@ -2547,9 +3688,17 @@
       "part": "system",
       "kind": "skill",
       "when": [],
-      "serves": ["jakob", "world"],
-      "takes": ["brief"],
-      "gives": ["direction", "picture-spec"],
+      "serves": [
+        "jakob",
+        "world"
+      ],
+      "takes": [
+        "brief"
+      ],
+      "gives": [
+        "direction",
+        "picture-spec"
+      ],
       "practice": "A second opinion on patterns and palettes, asked by name.",
       "not": "the direction is dealt",
       "install": "the ui-ux-pro-max skill",
@@ -2565,10 +3714,18 @@
       "stage": "system",
       "part": "type",
       "kind": "practice",
-      "when": ["public page"],
-      "serves": ["jnd"],
-      "takes": ["direction"],
-      "gives": ["tokens"],
+      "when": [
+        "public page"
+      ],
+      "serves": [
+        "jnd"
+      ],
+      "takes": [
+        "direction"
+      ],
+      "gives": [
+        "tokens"
+      ],
       "practice": "One fluid clamp() scale from two widths for type and space, as Utopia's --step-n and --space tokens.",
       "not": "a work screen",
       "install": "none (utopia.fyi)",
@@ -2584,10 +3741,19 @@
       "stage": "direction",
       "part": "reference",
       "kind": "cli",
-      "when": ["reference"],
-      "serves": ["reference-held"],
-      "takes": ["reference"],
-      "gives": ["direction", "tokens"],
+      "when": [
+        "reference"
+      ],
+      "serves": [
+        "reference-held"
+      ],
+      "takes": [
+        "reference"
+      ],
+      "gives": [
+        "direction",
+        "tokens"
+      ],
       "practice": "The written DESIGN.md of a named product as the reference.",
       "not": "no product named as the reference",
       "install": "the owner's yes",
@@ -2604,9 +3770,16 @@
       "part": "system",
       "kind": "cli",
       "when": [],
-      "serves": ["world"],
-      "takes": ["direction"],
-      "gives": ["tokens", "components"],
+      "serves": [
+        "world"
+      ],
+      "takes": [
+        "direction"
+      ],
+      "gives": [
+        "tokens",
+        "components"
+      ],
       "practice": "A finished system as a shadcn theme for a third direction.",
       "not": "a brand exists",
       "install": "npx shadcn@4.23.0 add <registry url>",
@@ -2623,9 +3796,16 @@
       "part": "system",
       "kind": "skill",
       "when": [],
-      "serves": ["jakob"],
-      "takes": ["direction"],
-      "gives": ["tokens", "components"],
+      "serves": [
+        "jakob"
+      ],
+      "takes": [
+        "direction"
+      ],
+      "gives": [
+        "tokens",
+        "components"
+      ],
       "practice": "Templates to pick from, with sloplint before and after.",
       "not": "the person did not ask to pick a template",
       "install": "the owner's yes",
@@ -2642,10 +3822,20 @@
       "stage": "motion",
       "part": "signature piece",
       "kind": "skill",
-      "when": ["delight"],
-      "serves": ["peak-end"],
-      "takes": ["direction", "tokens", "components"],
-      "gives": ["motion"],
+      "when": [
+        "delight"
+      ],
+      "serves": [
+        "peak-end"
+      ],
+      "takes": [
+        "direction",
+        "tokens",
+        "components"
+      ],
+      "gives": [
+        "motion"
+      ],
       "practice": "A control that reacts like hand-drawn animation, then rests plain: the one confirm the delight plan names.",
       "not": "a work screen",
       "install": "the owner's yes",
@@ -2661,10 +3851,19 @@
       "stage": "picture",
       "part": "scroll",
       "kind": "cli",
-      "when": ["cinematic"],
-      "serves": ["world"],
-      "takes": ["picture-spec", "tokens"],
-      "gives": ["picture"],
+      "when": [
+        "cinematic"
+      ],
+      "serves": [
+        "world"
+      ],
+      "takes": [
+        "picture-spec",
+        "tokens"
+      ],
+      "gives": [
+        "picture"
+      ],
       "practice": "Frames from a video driven by scroll, pointer or drag.",
       "not": "no footage",
       "install": "the owner's yes; Python, ffmpeg",
@@ -2680,10 +3879,20 @@
       "stage": "motion",
       "part": "scroll",
       "kind": "skill",
-      "when": ["cinematic"],
-      "serves": ["world"],
-      "takes": ["direction", "tokens", "components"],
-      "gives": ["motion"],
+      "when": [
+        "cinematic"
+      ],
+      "serves": [
+        "world"
+      ],
+      "takes": [
+        "direction",
+        "tokens",
+        "components"
+      ],
+      "gives": [
+        "motion"
+      ],
       "practice": "A whole page where scroll is the timeline: scrubbed video, pinned acts.",
       "not": "a product screen",
       "install": "the owner's yes",
@@ -2699,11 +3908,23 @@
       "stage": "picture",
       "part": "picture",
       "kind": "skill",
-      "when": ["showcase"],
-      "serves": ["picture-by-tools", "world"],
-      "takes": ["picture-spec", "tokens"],
-      "gives": ["model"],
-      "with": ["gltf-transform"],
+      "when": [
+        "showcase"
+      ],
+      "serves": [
+        "picture-by-tools",
+        "world"
+      ],
+      "takes": [
+        "picture-spec",
+        "tokens"
+      ],
+      "gives": [
+        "model"
+      ],
+      "with": [
+        "gltf-transform"
+      ],
       "practice": "Headless Blender to GLB to three.js for an object that must be modelled.",
       "not": "a primitive or CC0 model will do",
       "install": "the owner's yes; Blender",
@@ -2720,10 +3941,21 @@
       "stage": "film",
       "part": "film",
       "kind": "skill",
-      "when": ["film"],
-      "serves": ["picture-by-tools", "world"],
-      "takes": ["direction", "picture", "build"],
-      "gives": ["film"],
+      "when": [
+        "film"
+      ],
+      "serves": [
+        "picture-by-tools",
+        "world"
+      ],
+      "takes": [
+        "direction",
+        "picture",
+        "build"
+      ],
+      "gives": [
+        "film"
+      ],
       "practice": "A launch film an agent directs, with a score, steered frame by frame.",
       "not": "the built screens filmed as they are",
       "install": "the owner's yes",
@@ -2739,11 +3971,23 @@
       "stage": "picture",
       "part": "picture",
       "kind": "asset",
-      "when": ["picture"],
-      "serves": ["picture-by-tools", "world"],
-      "takes": ["picture-spec", "tokens"],
-      "gives": ["model"],
-      "with": ["gltf-transform"],
+      "when": [
+        "picture"
+      ],
+      "serves": [
+        "picture-by-tools",
+        "world"
+      ],
+      "takes": [
+        "picture-spec",
+        "tokens"
+      ],
+      "gives": [
+        "model"
+      ],
+      "with": [
+        "gltf-transform"
+      ],
       "practice": "A real modelled object under CC0 or an open licence, credited, compressed with gltf-transform, lit by the world's one key light.",
       "not": "the product has its own model",
       "install": "download, licence read",
@@ -2751,7 +3995,12 @@
         "files": "\\.(glb|gltf)$"
       },
       "ux": "visuals.md",
-      "aliases": ["free CC0 models", "Kenney", "KayKit", "Poly Pizza"]
+      "aliases": [
+        "free CC0 models",
+        "Kenney",
+        "KayKit",
+        "Poly Pizza"
+      ]
     },
     {
       "id": "r3f-postprocessing",
@@ -2760,15 +4009,28 @@
       "stage": "picture",
       "part": "ground",
       "kind": "npm",
-      "when": ["showcase"],
-      "serves": ["picture-by-tools", "world"],
-      "takes": ["tokens", "direction"],
-      "gives": ["scene"],
+      "when": [
+        "showcase"
+      ],
+      "serves": [
+        "picture-by-tools",
+        "world"
+      ],
+      "takes": [
+        "tokens",
+        "direction"
+      ],
+      "gives": [
+        "scene"
+      ],
       "practice": "CRT, ASCII, pixelation, depth blur, glow or a Bayer dither over a live render.",
       "not": "no 3D scene",
       "install": "npm i @react-three/postprocessing",
       "proof": {
-        "packages": ["@react-three/postprocessing", "postprocessing"]
+        "packages": [
+          "@react-three/postprocessing",
+          "postprocessing"
+        ]
       },
       "ux": "effects-and-trends.md"
     },
@@ -2780,14 +4042,24 @@
       "part": "signature piece",
       "kind": "npm",
       "when": [],
-      "serves": ["peak-end"],
-      "takes": ["direction", "tokens", "components"],
-      "gives": ["motion"],
+      "serves": [
+        "peak-end"
+      ],
+      "takes": [
+        "direction",
+        "tokens",
+        "components"
+      ],
+      "gives": [
+        "motion"
+      ],
       "practice": "Rigid bodies in a 3D scene.",
       "not": "no 3D scene",
       "install": "npm i @react-three/rapier",
       "proof": {
-        "packages": ["@react-three/rapier"]
+        "packages": [
+          "@react-three/rapier"
+        ]
       },
       "ux": "effects-and-trends.md"
     },
@@ -2798,15 +4070,27 @@
       "stage": "picture",
       "part": "ground",
       "kind": "npm",
-      "when": ["showcase"],
-      "serves": ["picture-by-tools", "world"],
-      "takes": ["tokens", "direction"],
-      "gives": ["scene"],
+      "when": [
+        "showcase"
+      ],
+      "serves": [
+        "picture-by-tools",
+        "world"
+      ],
+      "takes": [
+        "tokens",
+        "direction"
+      ],
+      "gives": [
+        "scene"
+      ],
       "practice": "Contour lines over noise for a topographic ground.",
       "not": "a chart",
       "install": "npm i d3-contour",
       "proof": {
-        "packages": ["d3-contour"]
+        "packages": [
+          "d3-contour"
+        ]
       },
       "ux": "effects-and-trends.md"
     },
@@ -2818,9 +4102,16 @@
       "part": "components",
       "kind": "cli",
       "when": [],
-      "serves": ["jakob"],
-      "takes": ["direction", "tokens"],
-      "gives": ["components"],
+      "serves": [
+        "jakob"
+      ],
+      "takes": [
+        "direction",
+        "tokens"
+      ],
+      "gives": [
+        "components"
+      ],
       "practice": "A finished marketing or app block from shadcndesign.com, restyled to the system.",
       "not": "the floor has the block",
       "install": "npx shadcn@4.23.0 add <block url>",
@@ -2837,9 +4128,16 @@
       "part": "verify",
       "kind": "mcp",
       "when": [],
-      "serves": ["hostile-content"],
-      "takes": ["build", "screens"],
-      "gives": ["findings"],
+      "serves": [
+        "hostile-content"
+      ],
+      "takes": [
+        "build",
+        "screens"
+      ],
+      "gives": [
+        "findings"
+      ],
       "practice": "Headless browser checks beyond the steps file.",
       "not": "measure.mjs covers it",
       "install": "the playwright connector",
@@ -2871,10 +4169,20 @@
       "stage": "direction",
       "part": "system",
       "kind": "skill",
-      "when": ["showcase"],
-      "serves": ["world", "aesthetic-usability"],
-      "takes": ["brief"],
-      "gives": ["direction", "picture-spec"],
+      "when": [
+        "showcase"
+      ],
+      "serves": [
+        "world",
+        "aesthetic-usability"
+      ],
+      "takes": [
+        "brief"
+      ],
+      "gives": [
+        "direction",
+        "picture-spec"
+      ],
       "practice": "Commit to one bold aesthetic before code: an unexpected type pair, a dominant palette with a sharp accent, motion in one orchestrated entrance, composition that breaks the grid on purpose; read beside Taste's sheet on a showcase.",
       "not": "a work screen; it never overrides the dealt direction",
       "install": "the frontend-design plugin",
@@ -2890,10 +4198,19 @@
       "stage": "review",
       "part": "accessibility",
       "kind": "skill",
-      "when": ["widget"],
-      "serves": ["accessible"],
-      "takes": ["build", "screens"],
-      "gives": ["findings"],
+      "when": [
+        "widget"
+      ],
+      "serves": [
+        "accessible"
+      ],
+      "takes": [
+        "build",
+        "screens"
+      ],
+      "gives": [
+        "findings"
+      ],
       "practice": "The accessibility tree, focus order and contrast audited in Chrome DevTools against web.dev guidance.",
       "not": "measure.mjs already covers it",
       "install": "the chrome-devtools plugin",
@@ -2909,10 +4226,21 @@
       "stage": "review",
       "part": "frame budget",
       "kind": "skill",
-      "when": ["showcase", "picture"],
-      "serves": ["doherty", "first-screen"],
-      "takes": ["build", "screens"],
-      "gives": ["findings"],
+      "when": [
+        "showcase",
+        "picture"
+      ],
+      "serves": [
+        "doherty",
+        "first-screen"
+      ],
+      "takes": [
+        "build",
+        "screens"
+      ],
+      "gives": [
+        "findings"
+      ],
       "practice": "The largest paint found and fixed at its cause: preload, priority, size, render-blocking resources.",
       "not": "the first paint is already under budget",
       "install": "the chrome-devtools plugin",

@@ -11,7 +11,7 @@ const REFS = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../refe
 export const PROOFS = ["skill", "packages", "mcp", "command", "source", "files"];
 const REQUIRED = ["id", "label", "role", "stage", "part", "kind", "practice", "not", "install", "ux", "proof"];
 const KINDS = ["command", "skill", "reference", "component", "script", "asset"];
-const BRANCH = ["name", "kind", "role", "stage", "when", "unless", "if", "practice", "action", "at", "tool", "proof"];
+const BRANCH = ["name", "kind", "role", "stage", "when", "unless", "if", "practice", "action", "at", "tool", "proof", "input"];
 
 /** Problems with one entry against the registry's vocabularies (`file` is the whole registry). */
 function entryProblems(t, file, ids) {

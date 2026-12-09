@@ -39,11 +39,12 @@ thin rules that a chosen direction may use on purpose); the chosen world wins.
    in, the same by eye on the pictures: one left edge and one right edge, ragged rows,
    empty bands inside a card. With a reference, the main picture's finish beside its
    frame, both cropped and zoomed: tonal ramp, inks, noise, edges, where the accent falls; a miss is retuned with
-   `scripts/tune.mjs`, never by hand.
-5. **polish.** Impeccable `polish` on what steps 2 to 4 found.
-6. **finish.** `make-interfaces-feel-better`, through its whole checklist.
-7. **motion.** `review-animations`, then `transitions-polish` to the project's timing
-   tokens.
+   `scripts/tune.mjs`, never by hand. Every finding so far (scan, layout, type, critique,
+   break-ui, `review-animations`) joins one repair list, the customer's worst moment first.
+5. **polish.** Impeccable `polish` fixes the repair list, in its order.
+6. **finish.** `make-interfaces-feel-better`, its whole checklist, never undoing a choice
+   of the direction contract.
+7. **motion.** `transitions-polish` to the project's timing tokens.
 8. **verdict.** Impeccable's `impeccable-finish-reviewer` agent with the direction
    contract when Impeccable gave the direction; otherwise Impeccable `critique`, its
    closing question answered from the brief. A reviewer without a browser gets the

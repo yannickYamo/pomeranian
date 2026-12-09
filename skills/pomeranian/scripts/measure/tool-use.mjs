@@ -158,8 +158,9 @@ export function claimed(result, resultFile, installed) {
       const id = card?.id ?? name;
       need.push({ skill: `${id} ${cmd}`, why: `the ledger, ${id}'s command`, ...(def?.proof && { proof: def.proof }) });
     }
-    if (installed(name)) need.push({ skill: name, why: "the ledger" });
-    else if (entry) need.push({ skill: entry.id, why: `the ledger, ${entry.part}`, proof: entry.proof });
+    const why = `the ledger${t.moment ? `, for "${t.moment}"` : ""}`;
+    if (installed(name)) need.push({ skill: name, why });
+    else if (entry) need.push({ skill: entry.id, why: `${why}, ${entry.part}`, proof: entry.proof });
     if (entry) {
       // The tools always used with it: a skill loaded, any other tool shown by its proof.
       for (const k of entry.with ?? []) {
