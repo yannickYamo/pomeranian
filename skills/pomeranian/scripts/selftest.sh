@@ -882,17 +882,30 @@ refuse "route app" "around a model"
 env "$tools_env" node "$here/route.mjs" "$here/fixtures/brief-loose.md" >"$out" 2>&1
 expect "route loose" "route: visited, job see now"
 expect "route loose" "(needs guessed from the brief's words; fill the Needs line)"
+for step in scan layout type critique polish finish verdict; do
+  node "$here/trace.mjs" add "$work" ledger review_step "{\"step\":\"$step\",\"tool\":\"t\",\"findings\":1,\"fixed\":1}"
+done
 env "$tools_env" node "$here/route.mjs" "$here/fixtures/brief-app.md" --json \
   | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
 g.tools = r.tools.map((t) => ({ tool: t.tool, part: t.part, why: t.why, ran: t.installed, ...(t.installed ? {} : { skipped_why: "not installed" }) }));
 g.cost = { ...g.cost, refs_loaded: r.read.map((ref) => `references/${ref}`) };
-console.log(JSON.stringify(g, null, 1));' "$here/fixtures/result-good.json" >"$work/result-tools.json"
+g.receipts = { review: process.argv[2] };
+Object.assign(g, { measure_exit: null, not_verified: ["the ledger alone is checked here"] });
+console.log(JSON.stringify(g, null, 1));' "$here/fixtures/result-good.json" "$work/.pomeranian/runs/ledger.jsonl" >"$work/result-tools.json"
 env "$tools_env" node "$here/result-check.mjs" "$work/result-tools.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1 || { echo "result-check: a ledger that ran every routed tool did not pass"; cat "$out"; status=1; }
 expect "ledger" "tools 5/6 ran (skipped: emil-design-eng — not installed)"
 node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); g.cost.refs_loaded = g.cost.refs_loaded.filter((r) => !r.endsWith("screens.md")); console.log(JSON.stringify(g));' "$work/result-tools.json" >"$work/result-unread.json"
 env "$tools_env" node "$here/result-check.mjs" "$work/result-unread.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1
 [ "$?" -eq 1 ] || { echo "result-check: a reference the brief's path names, not read, did not exit 1"; status=1; }
 expect "refs unread" "references/screens.md not read"
+node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); delete g.receipts.review; console.log(JSON.stringify(g));' "$work/result-tools.json" >"$work/result-unreviewed.json"
+env "$tools_env" node "$here/result-check.mjs" "$work/result-unreviewed.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1
+[ "$?" -eq 1 ] || { echo "result-check: a build with a brief and no review did not exit 1"; status=1; }
+expect "no review" "the end-of-build review never ran"
+node "$here/trace.mjs" add "$work" half review_step '{"step":"scan","tool":"t","findings":0,"fixed":0}'
+node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); g.receipts.review = process.argv[2]; console.log(JSON.stringify(g));' "$work/result-tools.json" "$work/.pomeranian/runs/half.jsonl" >"$work/result-halfreview.json"
+env "$tools_env" node "$here/result-check.mjs" "$work/result-halfreview.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1
+expect "half review" "review: critique: never ran"
 node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); g.tools[1] = { ...g.tools[1], ran: false, skipped_why: "for time" }; g.tools.splice(2, 1); console.log(JSON.stringify(g));' "$work/result-tools.json" >"$work/result-skipped.json"
 env "$tools_env" node "$here/result-check.mjs" "$work/result-skipped.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1
 [ "$?" -eq 1 ] || { echo "result-check: a routed tool skipped for time did not exit 1"; status=1; }

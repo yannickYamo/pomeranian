@@ -68,6 +68,10 @@
       "properties": {
         "measure": { "type": "string", "description": "The run record the measure wrote: .pomeranian/measure-last.json." },
         "judges": { "type": "array", "items": { "type": "string" }, "description": "Each fresh reviewer's full report." },
+        "review": {
+          "type": "string",
+          "description": "The end-of-build review's trace (.pomeranian/runs/<run>.jsonl, written by trace.mjs): with a brief, result-check.mjs holds its card complete."
+        },
         "brief": {
           "type": "string",
           "description": "The filled brief: result-check.mjs routes it (route.mjs) and holds the tools ledger to that routing."

@@ -64,9 +64,9 @@ its fixing tool; `"mode": "evaluate"`.
 
 ## The report
 
-Each step: ran with everything fixed, ran with findings left to the owner (named), or
-skipped (with why). Then the before and after pictures of the screens that changed, side
-by side. A review with a needed step not run is not reported as done. The laws of
+Each step is logged with `trace.mjs` (`references/full-pass.md`); a build from a brief
+names that trace in `receipts.review`. Report its card, then the before and after
+pictures of the screens that changed, side by side. A needed step not run is not done. The laws of
 verifying are in the pomeranian skill's `optional/verify.md`.
 
 ## What this review does not decide

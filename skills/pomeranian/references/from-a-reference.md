@@ -5,13 +5,11 @@ style ("dithering here, motion there"), a feeling, or "this component from that 
 here, that one there". The job is to rebuild what is good in it, in this project's own
 brand, and better.
 
-What the owner does: gives the reference, and corrects the result once. Nothing in
-between waits for them. The questions allowed are the same as any intake
-(`customer.md` section 1), not more.
+The owner gives the reference and corrects the result once; nothing between waits for
+them, and no question beyond the intake's (`customer.md` section 1).
 
 The one idea: **the reference goes to the builder whole.** A description of a design
-loses the design. The rules in this skill are how the result is checked after it is
-built; they are never what the builder is handed in place of the reference.
+loses the design; this skill's rules check the result, never replace the reference.
 
 ## 1. Take what is given, at the highest fidelity on offer
 
@@ -39,7 +37,8 @@ screens behind steps, drive the reference with a short Playwright script and scr
 each state. A page that moves is scrolled with real wheel input, a frame each third of a
 screen; a video is cut into frames (`ffmpeg -i ref.mp4 -vf fps=1 f/%03d.png`). Its effects,
 section by section, go into `.pomeranian/effects.md`, composition first: the picture's
-crop and scale, the headline against it, the ground.
+crop and scale, the headline against it, the ground, how little shares the first
+screen: a product answer as one line and its action, the full control below.
 
 A live page:
 ```

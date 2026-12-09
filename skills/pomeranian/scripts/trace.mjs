@@ -18,23 +18,11 @@
 // found fixed; ~ ran, some left to the owner (named); ? skipped, with why, the owner's to
 // judge; ✗ never ran.
 
-import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync } from "node:fs";
 import path from "node:path";
+import { lastSteps, REVIEW_STEPS, reviewCard } from "./measure/review-card.mjs";
 
 const EVENTS = new Set(["review_step"]);
-// The end-of-build review (skills/pomeranian-review): required steps in order, then optional.
-const REVIEW = [
-  ["scan", "the tools' detectors and measure"],
-  ["layout", "structure critique: reading order, grouping, rhythm, edges"],
-  ["type", "type critique: sizes, hierarchy, families, figures"],
-  ["critique", "the second tool's critique, on the pictures"],
-  ["polish", "polish applied"],
-  ["finish", "finishing details: alignment, radii, wrapping, numerals, hit areas"],
-  ["verdict", "a fresh verdict from someone who did not polish it"],
-];
-const REVIEW_OPTIONAL = [["motion", "motion review, when motion changed"]];
-const REVIEW_STEPS = new Set([...REVIEW, ...REVIEW_OPTIONAL].map(([id]) => id));
-const COMPONENT = new Set(["scan", "finish", "verdict"]);
 const STATUSES = new Set(["completed", "failed", "partial", "stale", "unknown"]);
 const USAGE =
   "usage: node trace.mjs add <projectDir> <runId> review_step '<json>'\n       node trace.mjs card <projectDir> <runId> [screen|component]";
@@ -78,57 +66,12 @@ function add(projectDir, runId, event, json = "{}") {
   appendFileSync(file, `${JSON.stringify(line)}\n`);
 }
 
-// The last record of each review step in a run; unreadable lines are skipped.
-function lastSteps(projectDir, runId) {
-  const file = runFile(projectDir, runId);
-  if (!existsSync(file)) throw new Refused(`no trace for run "${runId}"`);
-  const last = new Map();
-  for (const text of readFileSync(file, "utf8").split("\n")) {
-    if (!text.trim()) continue;
-    try {
-      const { event, data, status } = JSON.parse(text);
-      if (event === "review_step") last.set(data.step, { ...data, status });
-    } catch {
-      // a line that is not JSON is skipped
-    }
-  }
-  return last;
-}
-
 function card(projectDir, runId, scope = "screen") {
   if (scope !== "screen" && scope !== "component") throw new Refused(`a review's scope is screen or component, not "${scope}"`);
   if (!projectDir || !runId) throw new Refused(USAGE);
-  const last = lastSteps(projectDir, runId);
-  let open = 0;
-  let skipped = 0;
-  const line = ([id, what], required) => {
-    const step = last.get(id);
-    if (!step) {
-      if (!required) return null;
-      open++;
-      return `✗ ${id}: never ran (${what})`;
-    }
-    // Only a completed step counts: one that failed or timed out is never a pass.
-    if (step.status !== "completed") {
-      open++;
-      return `✗ ${id} (${step.tool}): ${step.status}, not completed`;
-    }
-    if (step.skipped && id === "verdict") {
-      open++;
-      return `✗ ${id} (${step.tool}): skipped, ${step.skipped}; a review needs its verdict`;
-    }
-    if (step.skipped) {
-      skipped++;
-      return `? ${id} (${step.tool}): skipped, ${step.skipped}; the owner's to judge`;
-    }
-    const head = `${id} (${step.tool}): ${step.findings} found, ${step.fixed} fixed`;
-    const left = Array.isArray(step.left) && step.left.length ? `; left to the owner: ${step.left.join("; ")}` : "";
-    return left ? `~ ${head}${left}` : `✓ ${head}`;
-  };
-  const lines = [
-    ...REVIEW.map((s) => line(s, scope === "screen" || COMPONENT.has(s[0]))),
-    ...REVIEW_OPTIONAL.map((s) => line(s, false)),
-  ].filter(Boolean);
+  const file = runFile(projectDir, runId);
+  if (!existsSync(file)) throw new Refused(`no trace for run "${runId}"`);
+  const { lines, open, skipped } = reviewCard(lastSteps(file), scope);
   console.log(`pomeranian review, run ${runId} (${scope})`);
   for (const text of lines) console.log(`  ${text}`);
   const done = skipped ? `review done, ${skipped} step(s) skipped: the owner's to judge` : "review done";

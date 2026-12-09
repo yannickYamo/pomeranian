@@ -145,7 +145,7 @@
       "kind": "surface",
       "words": ["dither", "dithering", "dithered", "bayer"],
       "tool": "Paper Shaders",
-      "practice": "a dithered picture or ground in the palette's two inks; the picture under it made by a picture tool; remount the shader when its image changes",
+      "practice": "a dithered picture or ground: one strong key light and a full tonal ramp across the form, cells small enough to hold its detail, two inks with any accent only on the lit planes, the shadows clean, not speckled; the picture under it made by a picture tool; remount the shader when its image changes",
       "not": "under small text",
       "also": "over a live 3D render, an ordered (Bayer) dither pass in the scene's own shader or post-processing: Paper Shaders dithers images and grounds only"
     },

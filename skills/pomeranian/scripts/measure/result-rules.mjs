@@ -2,6 +2,7 @@
 // fields that cannot be true together, and claims its receipts do not back. Kept apart
 // from the command so each rule is tested on its own.
 
+import { lastSteps, reviewCard } from "./review-card.mjs";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -200,6 +201,17 @@ export function toolProblems(result, routing, briefText) {
     if (why) found.push(`tool ${entry.tool} not run (${why})`);
   }
   return found;
+}
+
+/** With a brief, the end-of-build review ran: its trace's card has every required step done. */
+export function reviewProblems(result, routing, resultFile) {
+  if (!routing) return [];
+  const trace = result.receipts?.review;
+  if (!trace) return ["the end-of-build review never ran (skills/pomeranian-review; receipts.review names its trace)"];
+  const at = locator(resultFile)(trace);
+  if (!at) return [`receipts.review ${trace} does not exist`];
+  const { lines, open } = reviewCard(lastSteps(at));
+  return open ? lines.filter((l) => l.startsWith("✗")).map((l) => `review: ${l.slice(2)}`) : [];
 }
 
 /** With a brief, each reference its context sends the run to is in `cost.refs_loaded`. */

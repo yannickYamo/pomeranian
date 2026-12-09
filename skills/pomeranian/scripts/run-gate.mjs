@@ -58,7 +58,8 @@ export function held(runs) {
   return [
     `Pomeranian: this run routed or wrote ${brief} and measured its build, and its result has not passed the check.`,
     "Write .pomeranian/result.json (agents/pomeranian.md, the result block): every routed tool in `tools`, ran with its receipt",
-    "or skipped with why; `cost.refs_loaded` lists the references read; a judge's report under receipts.judges.",
+    "or skipped with why; `cost.refs_loaded` lists the references read; receipts.review names the review's trace",
+    "(skills/pomeranian-review, every step) and receipts.judges a fresh judge's report.",
     `Then run: node <pomeranian>/skills/pomeranian/scripts/result-check.mjs .pomeranian/result.json --brief ${brief}`,
     "and fix what it names, the build or the record, until it says valid. Not yet is a valid result: say it truthfully.",
     ...(last ? ["Its last answer:", last] : []),

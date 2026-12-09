@@ -37,6 +37,7 @@ import {
   contradictions,
   problems,
   refProblems,
+  reviewProblems,
   schema,
   standing,
   toolLedger,
@@ -156,6 +157,7 @@ function main(argv) {
         ...unbacked(result, options.file, options.journey),
         ...toolProblems(result, routing, briefText),
         ...refProblems(result, routing),
+        ...reviewProblems(result, routing, options.file),
       ];
   const ledger = shaped.length ? [] : toolLedger(result, routing);
   if (found.length) {

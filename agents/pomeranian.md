@@ -49,9 +49,9 @@ heavier process in `optional/` is read only when a step calls for it, never up f
 
 If you can start agents, the fleet is an option (`optional/run.md` section 9). If you
 cannot (most harnesses stop an agent that was itself started from starting more), run
-the steps in order yourself, run every installed tool critic, then get the verdict from a
-fresh judge started as above; only when that cannot start either, finish with the
-`pomeranian-review` skill sized to the change and say the work was self-reviewed. Measure
+the steps in order yourself. Either way the build ends with the `pomeranian-review`
+full pass (its trace in `receipts.review`), then a fresh judge's verdict; when none can
+start, say it was self-reviewed. Measure
 last: a file changed after the measure leaves the result unverified. The look is never
 the step saved.
 
@@ -117,19 +117,17 @@ failed twice): change the approach once, or hand over with `stopped_by: "no prog
     "rounds": 1, "stopped_by": "ship",
     "tools": [{"tool": "impeccable", "part": "directions", "why": "", "ran": true},
               {"tool": "emil-design-eng", "part": "polish", "why": "", "ran": false, "skipped_why": "not installed"}],
-    "receipts": {"measure": ".pomeranian/measure-last.json", "judges": [".pomeranian/judge-walk.md"]},
+    "receipts": {"measure": ".pomeranian/measure-last.json", "judges": [".pomeranian/judge-walk.md"], "review": ".pomeranian/runs/<run>.jsonl"},
     "cost": {"elapsed_ms": 0, "tokens": null, "agents_started": 0, "refs_loaded": []}}
    ```
    `self_reviewed` is true when no fresh reviewer gave the verdict; `measure_exit` is `null`
-   when the measure could not run, with the reason in `not_verified`; `stopped_by` is
-   `ship`, `round limit`, `time limit` or `no progress`. `receipts` names the files behind
-   the claims (the measure's run record, each judge's report) and `cost` what the run took
-   (tokens `null` when the harness does not say), with `refs_loaded` held to `route.mjs`'s
-   `read` list. `tools` is the ledger: each tool
+   when the measure could not run, with the reason in `not_verified`. `receipts` names the files behind
+   the claims (the measure's run record, each judge's report) and `cost` what the run took,
+   with `refs_loaded` held to `route.mjs`'s `read` list. `tools` is the ledger: each tool
    `route.mjs` routed, with its part and why, `ran`, or `skipped_why` (not installed;
    needs a person, none is present and no unattended path exists; or `brief:` with the
    brief's own words; never time or budget at `standard` or `thorough`), and a `receipt`
-   naming its output (Impeccable's detect, Taste's gate) when it wrote one. `effort` names
+   naming its output when it wrote one. `effort` names
    the level the caller gave, and `receipts.brief` the filled brief. Write the same block to
    `.pomeranian/result.json`; `node scripts/result-check.mjs <file>` checks it against its
    receipts and gives it a status: verified (measured clean along a journey on the project
