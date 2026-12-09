@@ -11,7 +11,9 @@ thin rules that a chosen direction may use on purpose); the chosen world wins.
 1. **scan.**
    - `impeccable detect --json` on the running page at each width (`--viewport`), then
      `--scope layout` and `--scope type`; on the source as well, though a built app
-     often shows nothing there.
+     often shows nothing there. A page that never goes idle (a live canvas, polling)
+     times it out: scan its still state (the address that pauses the canvas and the
+     fetches, which the build gives it), never skip the URL scan.
    - On a public page, Taste `scripts/lint.mjs <files>` and
      `scripts/inspect.mjs <page> --widths 1440,390`.
    - With a steps file, `measure.mjs <url> --steps <file>` from the pomeranian skill;
