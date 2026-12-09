@@ -14,15 +14,13 @@
 
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import { registryProblems, routeSample } from "./measure/registry.mjs";
-import { REGISTRY, REGISTRY_FILE, registryTool, toolCard, toolDirs } from "./measure/routing.mjs";
+import { REGISTRY, REGISTRY_FILE, REGISTRY_PATH, registryTool, toolCard, toolDirs } from "./measure/routing.mjs";
 
-const FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), "../assets/tools.json");
 const OWN = new Set(["pomeranian", "pomeranian-review"]);
 const USAGE = 'usage: tool-intake.mjs --unclassified | <entry.json> [--add] | --exclude <id> "<why>"';
 
-const save = (file) => writeFileSync(FILE, `${JSON.stringify(file, null, 2)}\n`);
+const save = (file) => writeFileSync(REGISTRY_PATH, `${JSON.stringify(file, null, 2)}\n`);
 
 // A skill's own one-line description, from its SKILL.md front matter.
 const describe = (dir, name) =>

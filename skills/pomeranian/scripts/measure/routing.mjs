@@ -283,9 +283,8 @@ export const EFFECTS = JSON.parse(
 ).effects;
 
 /** The registry (assets/tools.json): its tools, the signals, UX principles and artifacts they are defined by. */
-export const REGISTRY_FILE = JSON.parse(
-  readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "../../assets/tools.json"), "utf8"),
-);
+export const REGISTRY_PATH = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../assets/tools.json");
+export const REGISTRY_FILE = JSON.parse(readFileSync(REGISTRY_PATH, "utf8"));
 export const REGISTRY = REGISTRY_FILE.tools;
 export const PRINCIPLES = REGISTRY_FILE.principles;
 export const ARTIFACTS = REGISTRY_FILE.artifacts;
@@ -356,7 +355,7 @@ export function signal(w, c) {
     return c.surface === w || (w === "app screen" && c.surface === "unknown");
   if (w === "delight") return Boolean(c.delight);
   if (w === "first run") return Boolean(c.firstRun);
-  if (w === "phone") return c.surface === "public page" || c.surface === "visited";
+  if (w === "phone") return Boolean(c.phone);
   return Boolean(c[w]);
 }
 
@@ -672,10 +671,7 @@ function readingList(c, effects) {
 }
 
 /** A ledger entry's name read as the table's: the folder name or the tools.md name, any case. */
-export const sameTool = (name, row) => {
-  const n = String(name).replace(/`/g, "").trim().toLowerCase();
-  return n === row.tool || n === row.label.toLowerCase();
-};
+export const sameTool = (name, row) => [row.tool, row.label].map(norm).includes(norm(name));
 
 /** A ledger entry meets a routed row by its name, or, for a row any tool meets, by its part. */
 export const meets = (entry, row) =>
