@@ -15,6 +15,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { launch, loadPlaywright } from "./measure/browser.mjs";
+import { isMain } from "./measure/main.mjs";
 
 const USAGE =
   "usage: tune.mjs <url> --dial <name>=<v1>,<v2> [--dial ...] --clip x,y,w,h [--ref <image> [--ref-clip x,y,w,h]] [--width 1280] [--height 800] [--wait 3000] [--out <png>]";
@@ -120,4 +121,4 @@ async function main(argv) {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) process.exitCode = await main(process.argv.slice(2));
+if (isMain(import.meta.url)) process.exitCode = await main(process.argv.slice(2));

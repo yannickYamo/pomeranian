@@ -18,6 +18,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { projectOf } from "./measure/evidence.mjs";
+import { isMain } from "./measure/main.mjs";
 import { installedSkill, toolDirs } from "./measure/routing.mjs";
 import {
   claimed,
@@ -230,4 +231,4 @@ function main() {
   console.log(JSON.stringify({ decision: "block", reason }));
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main();
+if (isMain(import.meta.url)) main();

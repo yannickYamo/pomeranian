@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.1.2
+
+- **The stop hook and `tune.mjs` run from any path.** Each decided whether it was started as a command by comparing its URL with the path as a string, which missed a symlinked folder (macOS `/tmp` and `/var`), a space in the path and Windows: the script then did nothing and exited 0, and the stop hook let every stop through unchecked. Both now compare real paths (`scripts/measure/main.mjs`), and the self-test starts them through a symlinked folder with a space.
+
 ## 3.1.1
 
 - **Evidence is what ran, not what was written.** The measure's record keeps each check the steps ran, the widths it ran at and where its state failed; a maker's `checked_by` must name one that ran and passed. A check named in a comment or never reached no longer counts.
