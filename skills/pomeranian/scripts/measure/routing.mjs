@@ -582,20 +582,23 @@ export function graph(tools) {
   return { nodes, edges, layers: layers.map((l) => ({ ...l, steps: l.steps.map(asRead) })) };
 }
 
+/** A look line without its parts marked "not taken": a rejected direction is never an ask. */
+const taken = (line) =>
+  line
+    .split(/[;\n]/)
+    .filter((part) => !/\bnot taken\b/i.test(part))
+    .join("\n");
+
 /**
  * The tools this brief calls, each with its part, the reason, and whether it is installed. `ask`
  * is the user's own words: every effect they or the brief's look lines name is routed to its
- * tool with its practice. A named picture effect joins the picture tool's row.
+ * tool with its practice. A named picture effect joins the picture tool's row. The brief's
+ * Asked line holds the same words, so a later check routes the same asks without --ask.
  */
-export function route(text, dirs = toolDirs(), ask = "") {
+export function route(text, dirs = toolDirs(), words = "") {
   const context = contextOf(text);
   const f = readBrief(text);
-  // A direction the brief marks "not taken" is a rejected option, never an ask.
-  const taken = (line) =>
-    line
-      .split(/[;\n]/)
-      .filter((part) => !/\bnot taken\b/i.test(part))
-      .join("\n");
+  const ask = [words, f.asked].filter(Boolean).join("\n");
   const asked = namedEffects([ask, ...LOOK_LINES.map((k) => taken(f[k] ?? ""))].join("\n"));
   // The person's own words are credited to them; the rest came from the brief's look lines.
   const theirs = new Set(namedEffects(ask).map((e) => e.name));

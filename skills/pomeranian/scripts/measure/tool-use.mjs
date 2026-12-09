@@ -18,17 +18,31 @@ const SCRIPTS = [
   "draw.mjs",
 ];
 
-function* toolUses(lines) {
-  for (const line of lines) {
-    if (!line.includes('"tool_use"')) continue;
-    let entry;
-    try {
-      entry = JSON.parse(line);
-    } catch {
-      continue;
-    }
-    for (const part of entry.message?.content ?? []) if (part?.type === "tool_use") yield part;
+const parsed = (line) => {
+  try {
+    return JSON.parse(line);
+  } catch {
+    return null;
   }
+};
+
+/** The ids of tool calls whose result came back as an error: a failed call proves nothing. */
+const failedCalls = (entries) =>
+  new Set(
+    entries.flatMap((entry) =>
+      (entry.message?.content ?? []).filter((part) => part?.type === "tool_result" && part.is_error).map((part) => part.tool_use_id),
+    ),
+  );
+
+/** The tool calls of a transcript that did not fail. */
+function* toolUses(lines) {
+  const entries = [...lines]
+    .filter((line) => line.includes('"tool_'))
+    .map(parsed)
+    .filter(Boolean);
+  const failed = failedCalls(entries);
+  for (const entry of entries)
+    for (const part of entry.message?.content ?? []) if (part?.type === "tool_use" && !failed.has(part.id)) yield part;
 }
 
 /**

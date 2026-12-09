@@ -118,6 +118,21 @@ export function unbacked(result, resultFile, journey) {
  * the two), unverified (neither). The project is as it was measured when its fingerprint
  * (record.mjs) is the same now.
  */
+/**
+ * Why the tools the result says ran are not proven: the run gate's tool-use.json beside the
+ * result must be newer than it, prove every claim, and not record a stop released unproven.
+ */
+function toolProofGaps(result, resultFile) {
+  if (!(result.tools ?? []).some((t) => t.ran)) return [];
+  const file = path.join(path.dirname(resultFile), "tool-use.json");
+  const record = readJson(file);
+  if (!record?.proof) return ["tool use not proven (no tool-use.json from the run gate)"];
+  if (fs.statSync(file).mtimeMs < fs.statSync(resultFile).mtimeMs - 1000) return ["tool-use.json is older than the result"];
+  if (record.released_unproven) return ["the run gate released the stop unproven"];
+  const unproven = record.proof.filter((p) => !p.proven).map((p) => p.skill);
+  return unproven.length ? [`tool use unproven: ${unproven.join(", ")}`] : [];
+}
+
 export function standing(result, resultFile) {
   // An evaluation judges what exists: it is evaluated, its verdict beside it, never verified.
   if (result.mode === "evaluate") return { status: "evaluated", why: result.blockers ?? [] };
@@ -143,7 +158,11 @@ export function standing(result, resultFile) {
   else if (!reports.every((report) => verdictOf(report) === "ship")) why.push("a judge report does not open with Verdict: ship");
   else if (reports.some((report) => fs.statSync(report).mtimeMs < measuredAt)) why.push("a judge report is older than the measure");
   else judged = true;
-  return { status: measured && judged ? "verified" : measured || judged ? "provisional" : "unverified", why };
+  // Unproven tool use keeps a run below verified: the agent may stop, the result says so.
+  const gaps = toolProofGaps(result, resultFile);
+  why.push(...gaps);
+  const status = measured && judged ? (gaps.length ? "provisional" : "verified") : measured || judged ? "provisional" : "unverified";
+  return { status, why };
 }
 
 // A routed tool skipped is accepted only for these, at standard and thorough effort: it is

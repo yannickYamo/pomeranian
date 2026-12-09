@@ -113,7 +113,7 @@ The measure then needs `npm install` once, in the installed `skills/pomeranian` 
 
 To run the measure on every pull request, `skills/pomeranian/optional/ci.md` has the job: it fails the build on a broken law and writes the failing checks to the build's summary.
 
-It needs Node 20 or later and Chrome. There is no account. It never connects a service, adds a hook or uses a paid account without you.
+It needs Node 22 or later and Chrome. There is no account. It never connects a service, adds a hook or uses a paid account without you.
 
 **Make your agent reach for it.** An installed skill is not always called on its own. Two lines in your project's `CLAUDE.md` (Claude Code) or `AGENTS.md` (other agents) make it the default for every front-end task:
 

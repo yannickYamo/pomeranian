@@ -2,9 +2,10 @@
 
 Filled in at intake, from the project's files first. Every line that was not given is
 marked "assumed"; a line that does not apply to this task is left out. The builder and every reviewer get this page.
-The first six lines are the customer card (`references/customer.md`), each suggested
+The Asked line is the user's own words; the six lines after it are the customer card (`references/customer.md`), each suggested
 from the project's evidence; no answer keeps the suggestion.
 
+- **Asked:** <the user's request, word for word, never summarised: the result is checked against it>
 - **Who and the moment before:** <the customer it is built for; where they come from, device, time they have; what they already use>
 - **What hurts:** <the last time it happened, in a customer's words>
 - **Pull, worry and habit:** <the promise that draws them; what makes them hesitate; what they do today instead>
@@ -21,7 +22,7 @@ from the project's evidence; no answer keeps the suggestion.
 - **Register:** <worked in all day (no decoration; the world lives in the main working element) | visited (the world may own the screen) | public page (the world is the argument) | showcase (a brand, launch or portfolio page: the experience is the argument)>
 - **World:** <This product is [a world], and its answer is drawn as [the picture], where people [do the main task]. The picture's job. On a public page or a visited screen it leads the first screen at roughly 35–55% of it; on a screen worked in all day it is the main working element. Either way the main task runs through it and the answer and primary action stay in the first view (`references/look.md` section 2)>
 - **Needs:** <from: picture, motion, gestures, forms, charts, dialogs or tables, a model, a scroll story, a product demo, a film, live figures, first run, existing product; or none. Routes the tools>
-- **Direction:** <the one taken, with type pair, palette, hero and motion plan (per act: trigger, what moves, at rest, its still); the others not taken, one line each>
+- **Direction:** <the one taken, with type pair, palette, hero and motion plan (per act: trigger, what moves, at rest, its still); never looks like: the three clichés of this category it must not resemble, which the judges check; the others not taken, one line each>
 - **Reference:** <a site or picture the user gave to match, or none: it is then the direction>
 - **The bar:** <two or three products in this category, to put the pictures beside>
 - **Visuals:** <per visual: its one sentence, the family (`references/visuals.md`), and the real steps, names, figures and screen it carries; else "none">

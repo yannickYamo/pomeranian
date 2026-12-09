@@ -17,7 +17,7 @@ Issues and pull requests are welcome. A change is ready when the checks below pa
 
 ## Checks
 
-They need Node 20 or later and Chrome.
+They need Node 22 or later and Chrome.
 
 The skill and the measure:
 

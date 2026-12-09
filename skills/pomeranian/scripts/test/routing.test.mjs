@@ -329,3 +329,12 @@ test("installed tools are looked for in every agent's skills folder, in the home
   assert.ok(toolDirs({}).some((d) => d.startsWith(process.cwd())));
   assert.deepEqual(toolDirs({ POMERANIAN_TOOLS_DIR: "/a" }), ["/a"]);
 });
+
+test("the brief's Asked line routes the user's named effects without --ask, so the check replays them", () => {
+  const brief = "- **Asked:** a page with a dithered hero\n- **Register:** public page\n- **Needs:** picture\n";
+  assert.deepEqual(
+    route(brief).asked,
+    route("- **Register:** public page\n- **Needs:** picture\n", undefined, "a page with a dithered hero").asked,
+  );
+  assert.ok(route(brief).asked.length > 0);
+});

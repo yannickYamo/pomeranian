@@ -96,3 +96,10 @@ test("a registry tool is shown by its proof: a package imported, a connected too
   assert.deepEqual(unrun(need, all), []);
   assert.equal(proven({ packages: ["gsap"] }, { source: "// gsap is great" }), false);
 });
+
+test("a tool call whose result is an error proves nothing", () => {
+  const call = (id) => JSON.stringify({ message: { content: [{ type: "tool_use", id, name: "Skill", input: { skill: "animate" } }] } });
+  const result = (id, is_error) => JSON.stringify({ message: { content: [{ type: "tool_result", tool_use_id: id, is_error }] } });
+  assert.ok(skillsUsed([call("a"), result("a", false)]).has("animate"));
+  assert.ok(!skillsUsed([call("b"), result("b", true)]).has("animate"));
+});
