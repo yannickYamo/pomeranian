@@ -16,7 +16,7 @@ const measure = ran("node scripts/measure.mjs http://127.0.0.1:5173 --steps app.
 const check = (output) => ran("node scripts/result-check.mjs .pomeranian/result.json --brief BRIEF.md", output);
 
 test("a run that routed and measured is held until its result checks valid with the brief", () => {
-  assert.match(held(commands([...route, ...measure])), /routed BRIEF.md and measured its build/);
+  assert.match(held(commands([...route, ...measure])), /routed or wrote BRIEF.md and measured its build/);
   assert.match(
     held(commands([...route, ...measure, ...check("result: 2 problem(s)\n  routed tool animate not run")])),
     /routed tool animate not run/,
@@ -33,4 +33,16 @@ test("listing effects, routing without a build, or no routing at all is never he
   assert.equal(held(commands([...ran("node scripts/route.mjs --effects motion"), ...measure])), null);
   assert.equal(held(commands(route)), null);
   assert.equal(held(commands([...measure, "not json"])), null);
+});
+
+test("writing a brief starts a run as routing one does", () => {
+  const wrote = JSON.stringify({
+    message: { content: [{ type: "tool_use", id: "w", name: "Write", input: { file_path: "/p/.pomeranian/brief.md" } }] },
+  });
+  assert.match(held(commands([wrote, ...measure])), /wrote \/p\/.pomeranian\/brief.md/);
+  assert.equal(held(commands([wrote, ...measure, ...check("result: valid, provisional")])), null);
+  const judge = JSON.stringify({
+    message: { content: [{ type: "tool_use", id: "j", name: "Write", input: { file_path: "/p/.pomeranian/judge-walk.md" } }] },
+  });
+  assert.equal(held(commands([judge, ...measure])), null);
 });
