@@ -521,7 +521,11 @@ const COMMAND_IO = {
 function graphNodes(tools) {
   const node = (id, c, extra = {}) => ({ id, stage: c.stage, role: c.role, takes: c.takes, gives: c.gives, ...extra });
   return tools.flatMap((t) => {
-    if (!t.card) return (t.cards ?? []).map((c) => node(c.id, c, { optionOf: t.part }));
+    // A part is one choice: its options sit together, at the earliest stage among them.
+    if (!t.card) {
+      const stage = STAGES[Math.min(...(t.cards ?? []).map((c) => STAGES.indexOf(c.stage)))];
+      return (t.cards ?? []).map((c) => node(c.id, c, { optionOf: t.part, stage }));
+    }
     const moved = (t.commands ?? []).map((name) => t.card.commands.find((m) => m.name === name)).filter((m) => m.stage !== t.card.stage);
     const groups = Object.groupBy(moved, (m) => `${m.stage} ${m.role}`);
     return [
@@ -559,7 +563,16 @@ export function graph(tools) {
       if (from.length) for (const f of from) edges.push({ from: f.id, to: to.id, artifact });
       else edges.push({ from: external.find((a) => a.id === artifact)?.from ?? "the builder", to: to.id, artifact });
     }
-  return { nodes, edges, layers };
+  // As read: a part's options are one entry, "part: one of a | b", since one of them runs.
+  const asRead = (ids) => [
+    ...new Set(
+      ids.map((id) => {
+        const part = nodes.find((n) => n.id === id).optionOf;
+        return part ? `${part}: one of ${ids.filter((x) => nodes.find((n) => n.id === x).optionOf === part).join(" | ")}` : id;
+      }),
+    ),
+  ];
+  return { nodes, edges, layers: layers.map((l) => ({ ...l, steps: l.steps.map(asRead) })) };
 }
 
 /**

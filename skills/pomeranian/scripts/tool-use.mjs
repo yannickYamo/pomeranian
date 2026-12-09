@@ -39,6 +39,7 @@ if (flag === "--json") {
     );
     console.log(`  skills: ${list(a.skills)}`);
     console.log(`  SKILL.md read: ${a.read.join(", ") || "none"}`);
+    console.log(`  parts used (commands, section files): ${a.parts.join(", ") || "none"}`);
     console.log(`  agents: ${list(a.agents)}`);
     console.log(`  scripts: ${list(a.scripts)}`);
   }

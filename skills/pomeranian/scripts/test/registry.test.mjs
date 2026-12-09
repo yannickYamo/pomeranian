@@ -162,3 +162,14 @@ test("a tool always used with another is claimed with it, whether the first is a
   assert.ok(needs("gsap", () => true).includes("gsap-core"));
   assert.ok(!needs("gsap", () => true).includes("gsap-react"));
 });
+
+test("a section file read is recorded as that part of its skill, at the skill's root or in its references", async () => {
+  const { skillsUsed } = await import("../run-gate.mjs");
+  const read = (file_path) => JSON.stringify({ message: { content: [{ type: "tool_use", id: "r", name: "Read", input: { file_path } }] } });
+  const used = skillsUsed([
+    read("/h/.claude/skills/transitions-dev/10-success-check.md"),
+    read("/h/.claude/skills/impeccable/reference/polish.md"),
+  ]);
+  assert.ok(used.has("transitions-dev 10-success-check") && used.has("impeccable polish"));
+  assert.ok(!skillsUsed([read("/h/.claude/skills/animate/SKILL.md")]).has("animate SKILL"));
+});

@@ -33,7 +33,8 @@ function* toolUses(lines) {
 
 /**
  * The skills loaded, each as its name and, with a command, "name command": the Skill tool
- * (its args' first word is the command), a SKILL.md read, or a skill's reference/<command>.md read.
+ * (its args' first word is the command), a SKILL.md read, or a section file read (in its references
+ * folder or at its root) as "name file".
  */
 export function skillsUsed(lines) {
   const used = new Set();
@@ -49,8 +50,9 @@ export function skillsUsed(lines) {
     const file = part.name === "Read" ? String(part.input?.file_path ?? "") : "";
     const skill = file.match(/\/([^/]+)\/SKILL\.md$/);
     if (skill) used.add(skill[1]);
-    const ref = file.match(/\/skills\/([^/]+)\/references?\/([\w-]+)\.md$/);
-    if (ref) used.add(ref[1]).add(`${ref[1]} ${ref[2]}`);
+    // A section file read, in its references folder or at the skill's root (transitions-dev's families).
+    const ref = file.match(/\/skills\/([^/]+)\/(?:references?\/)?([\w-]+)\.md$/);
+    if (ref && ref[2] !== "SKILL") used.add(ref[1]).add(`${ref[1]} ${ref[2]}`);
   }
   return used;
 }
@@ -116,7 +118,18 @@ export function toolUse(lines) {
     tokens.cache_read += m.usage.cache_read_input_tokens ?? 0;
     tokens.cache_write += m.usage.cache_creation_input_tokens ?? 0;
   }
-  return { calls, skills, read: [...skillsUsed(lines)].filter((s) => !s.includes(" ")), agents, scripts, tokens, models: [...models] };
+  const used = [...skillsUsed(lines)];
+  return {
+    calls,
+    skills,
+    read: used.filter((s) => !s.includes(" ")),
+    // Each part of a skill used: a command it ran or a section file it read ("transitions-dev 10-success-check").
+    parts: used.filter((s) => s.includes(" ")),
+    agents,
+    scripts,
+    tokens,
+    models: [...models],
+  };
 }
 
 // The skill each review step is done by (skills/pomeranian-review/references/full-pass.md).
