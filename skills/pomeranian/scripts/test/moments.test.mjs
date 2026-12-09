@@ -32,7 +32,7 @@ test("routing names the moments a tool serves and keeps a fine-pointer section b
   const row = route(brief).tools.find((t) => t.tool === "transitions-dev");
   assert.deepEqual(row.moments, ["saves the run", "streak fills"]);
   assert.ok(row.sections.includes("loading") && row.sections.includes("form feedback"));
-  assert.ok(row.sections.includes("hover and press (fine pointer only)"));
+  assert.ok(row.sections.includes("press feedback") && row.sections.includes("pointer decoration (fine pointer only)"));
 });
 
 // A project with a built component and a measured steps file, and a ledger whose maker points at them.
@@ -41,8 +41,10 @@ function project() {
   mkdirSync(path.join(root, ".pomeranian"));
   mkdirSync(path.join(root, "src"));
   writeFileSync(path.join(root, "src", "Streak.jsx"), '<div className="streak-fill" />');
-  writeFileSync(path.join(root, "run.walk.mjs"), 'await check("streak filled", { presses: 1 });');
-  writeFileSync(path.join(root, ".pomeranian", "measure-last.json"), JSON.stringify({ steps: { file: "run.walk.mjs" } }));
+  // The steps file names a check the browser never reached; only the record's walked checks count.
+  writeFileSync(path.join(root, "run.walk.mjs"), 'await check("streak filled"); // await check("never walked");');
+  const walked = { "streak filled": { ran: [390, 1280], failed: [] }, "save failed": { ran: [390], failed: [390] } };
+  writeFileSync(path.join(root, ".pomeranian", "measure-last.json"), JSON.stringify({ steps: { file: "run.walk.mjs" }, walked }));
   return path.join(root, ".pomeranian", "result.json");
 }
 const ledger = (fields) => ({
@@ -68,6 +70,7 @@ test("a maker's evidence holds when its moment, its place in the code and its wa
     evidenceProblems(ledger({ where: { file: "src/Streak.jsx", selector: "confetti" } }), moments, file).join(),
     /does not contain "confetti"/,
   );
-  assert.match(evidenceProblems(ledger({ checked_by: "never walked" }), moments, file).join(), /not a check in the measured steps file/);
+  assert.match(evidenceProblems(ledger({ checked_by: "never walked" }), moments, file).join(), /not a check the last measure ran/);
+  assert.match(evidenceProblems(ledger({ checked_by: "save failed" }), moments, file).join(), /failed at 390 px/);
   assert.deepEqual(evidenceProblems(ledger({ moment: undefined }), [], file), []);
 });

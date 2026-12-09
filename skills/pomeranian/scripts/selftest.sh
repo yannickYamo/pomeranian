@@ -858,7 +858,14 @@ if node "$here/selection-eval.mjs" "$work/no-cases.json" "$work/no-picks.json" >
 # a file changed in the project after the measure takes "verified" away.
 DIR=example run example "$base/answer.html?good" --widths 1280 --steps "$here/fixtures/answer.walk.mjs"
 echo "Verdict: ship" >"$work/example/.pomeranian/judge-walk.md"
+# The run gate's proof beside the result: every claim proven, so the example can be verified;
+# a stop released unproven keeps it provisional.
+proof='"proof": [{"skill": "impeccable", "proven": true}]'
+echo "{$proof}" >"$work/tool-use.json"
 (cd "$work/example" && check_result "$work/agent-result.json" --require verified) || { echo "result-check: the example in agents/pomeranian.md is not verified"; cat "$out"; status=1; }
+echo "{\"released_unproven\": \"two holds\", $proof}" >"$work/tool-use.json"
+(cd "$work/example" && check_result "$work/agent-result.json" --require verified) && { echo "result-check: a run released unproven was verified"; status=1; }
+echo "{$proof}" >"$work/tool-use.json"
 echo "changed" >"$work/example/app.css"
 (cd "$work/example" && check_result "$work/agent-result.json" --require verified)
 [ "$?" -eq 1 ] && grep -q "files changed after the measure" "$out" || { echo "result-check: a file changed after the measure stayed verified"; cat "$out"; status=1; }

@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.1.1
+
+- **Evidence is what ran, not what was written.** The measure's record keeps each check the steps ran, the widths it ran at and where its state failed; a maker's `checked_by` must name one that ran and passed. A check named in a comment or never reached no longer counts.
+- **A failed tool call proves nothing.** A call whose result came back as an error (a failed image request, a command that broke, a file that could not be read) is left out of the tool-use record.
+- **Verified needs the tool proof.** A result is verified only when the run gate's `tool-use.json` beside it is newer, proves every claim and did not release the stop unproven; otherwise it stays provisional with the reason. The agent may stop; the result says the truth.
+- **The user's words are kept.** The brief's Asked line holds the request word for word; the routing reads it, so the result check requires the same named effects `--ask` did.
+- **Touch and pointer apart.** Press feedback (a like, a learn-more) is used on every device; card tilt and the magnetic slider are pointer decoration, behind `(hover: hover) and (pointer: fine)`. Physics (matter-js) is offered only where there is something to drag or throw.
+- **What it must never look like.** The Direction line names the three clichés of the category the build must not resemble, and the judges check them.
+- **The wiring smoke** passes only when the result checks against the brief and the run gate proved every claimed tool.
+- **Node 22 or later**, the version the tests run on.
+
 ## 3.1.0
 
 - **A run is held until its record checks.** Installed as a Claude Code plugin, Pomeranian adds a stop hook: an agent that routed or wrote a brief and measured its build cannot finish until `result-check.mjs --brief` says its result is valid. Every routed tool is in the ledger, run with its receipt or skipped with why. A truthful not yet passes, and after two holds the stop goes through so no agent is trapped.

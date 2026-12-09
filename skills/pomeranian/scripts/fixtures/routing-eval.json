@@ -116,7 +116,10 @@
       "brief": "- **Register:** visited\n- **Job:** act: log a run\n- **Delight moment:** the streak fills when the run is saved\n- **Needs:** motion, forms\n",
       "parts": ["signature piece", "motion library", "components"],
       "includes": {
-        "signature piece": ["canvas-confetti", "matter-js"]
+        "signature piece": ["canvas-confetti"]
+      },
+      "excludes": {
+        "signature piece": ["matter-js"]
       },
       "rows": ["animate", "mobile-native"]
     }

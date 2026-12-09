@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 // pomeranian: the wiring smoke eval. One small brief, built headless with the plugin loaded,
-// passes when the transcripts show the routed design tools loaded as skills (not their
-// scripts alone) and the run gate wrote its record. Run it on every change to the wiring,
+// passes when the transcripts show the review's tools loaded as skills (not their scripts
+// alone), the result checks against the brief, and the run gate proved every tool it claims. Run it on every change to the wiring,
 // before any full build; it costs a few dollars on a small model, capped by --budget.
 //
 // Usage: wiring-smoke.mjs [--model sonnet] [--budget 5] [--dir <scratch>]
 
 import { spawnSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
-import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -86,13 +86,35 @@ if (!existsSync(main)) {
 const files = sessionFiles(main);
 const used = skillsUsed(files.flatMap(readLines));
 const missing = REQUIRED.filter((s) => !used.has(s));
-const record = existsSync(path.join(dir, ".pomeranian/tool-use.json"));
+
+/** Why the run's own record fails: its result does not check, or the gate did not prove its tools. */
+function recordProblems() {
+  const result = path.join(dir, ".pomeranian/result.json");
+  if (!existsSync(result)) return ["no .pomeranian/result.json"];
+  const brief = path.join(dir, ".pomeranian/brief.md");
+  const checked = spawnSync(
+    "node",
+    [path.join(path.dirname(fileURLToPath(import.meta.url)), "result-check.mjs"), result, "--brief", brief],
+    {
+      cwd: dir,
+      encoding: "utf8",
+    },
+  );
+  const found = checked.status === 0 ? [] : [`result-check: ${checked.stdout.trim().split("\n").slice(0, 4).join("; ")}`];
+  const gate = path.join(dir, ".pomeranian/tool-use.json");
+  const proof = existsSync(gate) ? JSON.parse(readFileSync(gate, "utf8")) : null;
+  if (!proof?.proof) found.push("the run gate wrote no proof in .pomeranian/tool-use.json (is the plugin's hook loaded?)");
+  else if (proof.released_unproven) found.push("the run gate released the stop unproven");
+  else found.push(...proof.proof.filter((p) => !p.proven).map((p) => `unproven: ${p.skill}`));
+  return found;
+}
+const problems = recordProblems();
 const agents = files.map((f) => toolUse(readLines(f)));
 const tokens = agents.reduce((n, a) => n + a.tokens.input + a.tokens.cache_read + a.tokens.cache_write + a.tokens.output, 0);
 console.log(
-  `smoke: ${missing.length || !record ? "FAIL" : "pass"}  cost $${cost ?? "?"}, ${Math.round(tokens / 1000)}k tokens, ${files.length} transcripts`,
+  `smoke: ${missing.length || problems.length ? "FAIL" : "pass"}  cost $${cost ?? "?"}, ${Math.round(tokens / 1000)}k tokens, ${files.length} transcripts`,
 );
 console.log(`  loaded: ${[...used].sort().join(", ")}`);
 if (missing.length) console.log(`  never loaded: ${missing.join(", ")}`);
-if (!record) console.log("  the run gate wrote no .pomeranian/tool-use.json (is the plugin's hook loaded?)");
-process.exit(missing.length || !record ? 1 : 0);
+for (const p of problems) console.log(`  ${p}`);
+process.exit(missing.length || problems.length ? 1 : 0);

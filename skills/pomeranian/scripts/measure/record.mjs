@@ -63,6 +63,18 @@ const offendingOf = (report) =>
     0,
   );
 
+/** Each check the steps ran: the widths it ran at, and those where its state failed. */
+function walkedOf(report, walked = {}) {
+  const out = {};
+  for (const { width, states } of report.widths)
+    for (const name of walked[width]?.checks ?? []) {
+      const check = (out[name] ||= { ran: [], failed: [] });
+      check.ran.push(width);
+      if (Object.keys(states[name]?.fail ?? {}).length) check.failed.push(width);
+    }
+  return out;
+}
+
 const failingOf = (report) =>
   [...new Set(report.widths.flatMap(({ states }) => Object.values(states).flatMap((result) => Object.keys(result.fail))))].sort();
 
@@ -92,7 +104,7 @@ export function recordStopped(reason) {
 }
 
 /** Writes the run record and returns the line that says what to do next. */
-export function recordRun(report, options, exit) {
+export function recordRun(report, options, exit, walked) {
   const file = recordFile();
   const steps = options.steps ? path.resolve(options.steps) : null;
   const record = {
@@ -105,6 +117,7 @@ export function recordRun(report, options, exit) {
     states: report.widths.reduce((n, { states }) => n + Object.keys(states).length, 0),
     fail: report.fail,
     warn: report.warn,
+    walked: walkedOf(report, walked),
     failing: failingOf(report),
     offending: offendingOf(report),
     project: { folder: process.cwd(), fingerprint: fingerprint(process.cwd()) },

@@ -193,7 +193,7 @@ async function main() {
   run.report = report;
   writeFiles(options, run);
   const exit = report.fail ? 1 : 0;
-  const next = recordRun(report, options, exit);
+  const next = recordRun(report, options, exit, run.walked);
   if (options.json) console.log(JSON.stringify({ ...report, next }, null, 2));
   else {
     print(report, options.maxShown);

@@ -90,3 +90,10 @@ test("the record fingerprints the project it was run from, and its own writes le
   writeFileSync(path.join(folder, "app.tsx"), "changed");
   assert.notEqual(fingerprint(folder), project.fingerprint);
 });
+
+test("the record keeps each check the steps ran, and the widths where its state failed", () => {
+  const ran = report();
+  ran.widths[0].states["run saved"] = { fail: { "text under 12 px": ["x"] }, warn: {}, info: {} };
+  recordRun(ran, options(), 1, { 390: { checks: new Set(["as loaded", "run saved"]) } });
+  assert.deepEqual(record().walked, { "as loaded": { ran: [390], failed: [] }, "run saved": { ran: [390], failed: [390] } });
+});
