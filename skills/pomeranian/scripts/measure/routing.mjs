@@ -45,6 +45,7 @@ const NEEDS = {
   cinematic: /\bscroll story\b/,
   demo: /\b(product )?demo\b/,
   existing: /\bexisting( product)?\b/,
+  figures: /\b(live )?figures?\b/,
 };
 
 // The words a brief without a Needs line is read for: a guess from its vocabulary.
@@ -275,6 +276,78 @@ export const EFFECTS = JSON.parse(
   readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "../../assets/effects.json"), "utf8"),
 ).effects;
 
+/** The registry of libraries, connected tools and command-line tools (assets/tools.json). */
+export const REGISTRY = JSON.parse(
+  readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "../../assets/tools.json"), "utf8"),
+).tools;
+
+const norm = (name) =>
+  String(name)
+    .replace(/`/g, "")
+    .toLowerCase()
+    .replace(/\(.*$/, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+
+/** The registry entry a ledger name means: its id, its label, or the label's first name. */
+export function registryTool(name) {
+  const n = norm(name);
+  if (!n) return null;
+  return (
+    REGISTRY.find((t) => norm(t.id) === n || norm(t.label) === n) ??
+    REGISTRY.find((t) => norm(t.label).split(" with ")[0] === n || norm(t.label).split(", ")[0] === n || n.startsWith(`${norm(t.id)} `)) ??
+    null
+  );
+}
+
+// Every field a registry entry may have; the card shows each, so none is declared and unread.
+export const FIELDS = ["id", "label", "part", "stage", "kind", "when", "not", "practice", "install", "proof", "skills", "drawn"];
+
+/** One registry entry as the conductor reads it before using the tool. */
+export function toolCard(t) {
+  const proof = Object.entries(t.proof)
+    .map(([k, v]) => `${k} ${Array.isArray(v) ? v.join(" or ") : v}`)
+    .join("; ");
+  return [
+    `${t.id}: ${t.label} (${t.kind}${t.drawn ? ", drawn in code: never a public page's hero" : ""})`,
+    `  part: ${t.part}; stage in the chain: ${t.stage}; called when: ${t.when.join(", ") || "asked for by name"}`,
+    `  practice: ${t.practice}`,
+    `  not: ${t.not}`,
+    `  install: ${t.install}`,
+    ...(t.skills?.length ? [`  load with it: ${t.skills.join(", ")}`] : []),
+    `  shown by: ${proof}; the ledger entry names it with why it beats the floor and its receipt`,
+  ].join("\n");
+}
+
+// The parts a context needs filled from the registry: the row is met by one of its options.
+const CHOICES = [
+  { part: "picture", parts: ["picture"], need: (c) => c.picture },
+  { part: "type", parts: ["type"], need: (c) => c.newPublic },
+  { part: "components", parts: ["components"], need: (c) => c.forms || c.widget || c.gestures },
+  { part: "motion library", parts: ["motion library"], need: (c) => c.showcase || (c.motion && c.delight && c.surface !== "app screen") },
+  { part: "scroll", parts: ["scroll", "motion library"], ids: ["gsap", "lenis"], need: (c) => c.cinematic || c.showcase },
+  { part: "ground", parts: ["ground"], need: (c) => c.showcase },
+  { part: "signature piece", parts: ["signature piece"], need: (c) => c.showcase },
+  { part: "chart library", parts: ["chart library"], need: (c) => c.chart },
+  { part: "figures", parts: ["figures"], need: (c) => c.figures },
+  { part: "reference", parts: ["reference"], need: (c) => c.reference },
+  { part: "phone", parts: ["phone"], need: (c) => c.phone },
+  { part: "frame budget", parts: ["frame budget"], need: (c) => c.showcase || c.cinematic },
+];
+
+/** The registry options for a part in this context: the entry's signals met, drawn ones off a public page. */
+function options(choice, c, has) {
+  const signals = (t) =>
+    !t.when.length ? false : t.when.some((w) => (w === "new public page" ? c.newPublic : w === "delight" ? Boolean(c.delight) : c[w]));
+  return REGISTRY.filter(
+    (t) =>
+      (choice.ids ? choice.ids.includes(t.id) : choice.parts.includes(t.part)) &&
+      signals(t) &&
+      !(t.drawn && c.surface === "public page") &&
+      (t.kind !== "skill" || has(t.id)),
+  );
+}
+
 // The brief's lines where a look is named; the rest describe customers, whose words are not asks.
 const LOOK_LINES = ["direction", "delight moment", "world", "visuals", "tools"];
 const escape = (word) => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -308,6 +381,9 @@ export function route(text, dirs = toolDirs(), ask = "") {
   const pictures = asked.filter((e) => e.kind === "picture");
   if (pictures.length) context.picture = true;
   const has = (folder) => dirs.some((dir) => existsSync(dir) && isFile(path.join(dir, folder, "SKILL.md")));
+  context.newPublic = context.surface === "public page" && !context.existing;
+  // A public page or a visited app is opened on a phone browser.
+  context.phone = context.surface === "public page" || context.surface === "visited";
   const tools = [];
   for (const row of TABLE) {
     const hit = row.when(context);
@@ -323,6 +399,16 @@ export function route(text, dirs = toolDirs(), ask = "") {
       installed: row.anyTool || has(row.tool),
       ...(row.anyTool && { anyTool: true }),
     });
+  }
+  for (const choice of CHOICES) {
+    if (!choice.need(context)) continue;
+    const opts = options(choice, context, has);
+    if (!opts.length) continue;
+    const ids = opts.map((t) => t.id);
+    const why = `one of: ${opts.map((t) => `${t.id} (${t.practice.split(/(?<=\.)\s/)[0]} Not: ${t.not})`).join(" | ")}; or floor: why a few lines do it (route.mjs --tool <id> for each card)`;
+    const row = tools.find((t) => t.part === choice.part);
+    if (row) Object.assign(row, { options: [...new Set([...(row.options ?? []), ...ids])], why: `${row.why} | ${why}` });
+    else tools.push({ tool: choice.part, label: choice.part, part: choice.part, why, installed: true, anyTool: true, options: ids });
   }
   for (const e of asked.filter((x) => x.kind !== "picture")) {
     const tool = e.skill ?? (e.tool === "floor" ? slug(e.name) : e.tool);
@@ -369,4 +455,7 @@ export const sameTool = (name, row) => {
 };
 
 /** A ledger entry meets a routed row by its name, or, for a row any tool meets, by its part. */
-export const meets = (entry, row) => (row.anyTool ? entry.part === row.part || sameTool(entry.tool, row) : sameTool(entry.tool, row));
+export const meets = (entry, row) =>
+  row.anyTool
+    ? entry.part === row.part || sameTool(entry.tool, row) || Boolean(row.options?.includes(registryTool(entry.tool)?.id))
+    : sameTool(entry.tool, row);

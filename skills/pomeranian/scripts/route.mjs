@@ -16,18 +16,28 @@
 // in the output and as "guessed": true in --json. An effect the user's words (--ask) or the
 // brief's Direction, Delight moment, World, Visuals or Tools lines name (assets/effects.json:
 // glassmorphism, an exploded view, a scroll story...) routes its tool with its practice.
-// --effects lists the catalogue, by kind, to recommend from when nobody named one. `read` names
+// --tool prints a registry tool's card (or every card of a part): when, not, practice, install,
+// the skills loaded with it, and what shows it was used. --effects lists the catalogue, by kind, to recommend from when nobody named one. `read` names
 // the references this context sends the run to. In Claude Code the plugin's stop hook
 // (scripts/run-gate.mjs, wired in hooks/hooks.json) holds an agent that routed a brief here until result-check.mjs
 // --brief passes on its result.
 // Exit 0, or 2 when the brief cannot be read.
 
 import { readFileSync } from "node:fs";
-import { EFFECTS, route } from "./measure/routing.mjs";
+import { EFFECTS, REGISTRY, route, toolCard } from "./measure/routing.mjs";
 
-const USAGE = 'usage: route.mjs <BRIEF.md> [--ask "<words>"] [--json] | route.mjs --effects [kind]';
+const USAGE = 'usage: route.mjs <BRIEF.md> [--ask "<words>"] [--json] | route.mjs --effects [kind] | route.mjs --tool <id|part>';
 
 function main(argv) {
+  if (argv[0] === "--tool") {
+    const cards = REGISTRY.filter((t) => !argv[1] || t.id === argv[1] || t.part === argv[1]);
+    if (!cards.length) {
+      console.error(`route: no tool or part ${argv[1]} in assets/tools.json`);
+      return 2;
+    }
+    console.log(cards.map(toolCard).join("\n"));
+    return 0;
+  }
   if (argv[0] === "--effects") {
     const kind = argv[1];
     for (const e of EFFECTS.filter((x) => !kind || x.kind === kind))

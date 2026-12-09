@@ -155,7 +155,7 @@ function main(argv) {
     : [
         ...contradictions(result),
         ...unbacked(result, options.file, options.journey),
-        ...toolProblems(result, routing, briefText),
+        ...toolProblems(result, routing, briefText, options.file),
         ...refProblems(result, routing),
         ...reviewProblems(result, routing, options.file),
       ];

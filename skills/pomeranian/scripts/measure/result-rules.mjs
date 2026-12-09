@@ -8,7 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { fingerprint } from "./record.mjs";
-import { meets, sameTool, TABLE } from "./routing.mjs";
+import { meets, registryTool, sameTool, TABLE } from "./routing.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const schema = JSON.parse(fs.readFileSync(path.join(here, "../../assets/result.schema.json"), "utf8"));
@@ -151,6 +151,8 @@ export function standing(result, resultFile) {
 // brief says why the job needs otherwise, quoted after "brief:"; or, in an evaluation, the
 // tool only makes and has no critic to run on what exists. Time and budget are not.
 const ACCEPTED = /^\s*(not installed|needs a person|brief\s*:)/i;
+// A part chosen from the registry may be met by the floor, its reason after "floor:" (a few lines of CSS do it).
+const FLOOR = /^\s*floor\s*:\s*\S/i;
 const LENIENT = new Set(["quick", "layout"]);
 const words = (text) =>
   text
@@ -161,6 +163,7 @@ const words = (text) =>
 /** Why a skipped tool's reason is refused, or nothing. `briefText` checks a "brief:" quote and `row` "not installed". */
 function refused(entry, effort, briefText, routed, mode) {
   const why = entry.skipped_why?.trim() ?? "";
+  if (routed?.options && FLOOR.test(why)) return null;
   if (LENIENT.has(effort)) return null;
   if (/^evaluating\b/i.test(why)) return mode === "evaluate" ? null : "evaluating is accepted only when result.mode is evaluate";
   if (!ACCEPTED.test(why)) return `skipped_why "${why}" is not accepted at ${effort} effort`;
@@ -171,26 +174,39 @@ function refused(entry, effort, briefText, routed, mode) {
   return null;
 }
 
+// What each routed row's receipt is: the file that shows the tool's work.
+const RECEIPT = (row) =>
+  row.part === "picture"
+    ? "a screenshot of the picture with the answers to tools.md's picture questions"
+    : row.options
+      ? "the before and after pictures of what it changed"
+      : "the file it wrote (its report, its detect or gate output)";
+
 /**
  * The tool ledger held to its rules: a skip needs an accepted reason, and with a brief's
- * `routing` (routing.mjs) every routed, installed tool is in the ledger and ran or was
- * skipped for an accepted reason.
+ * `routing` (routing.mjs) every routed, installed tool is in the ledger and ran with its
+ * receipt (a file beside the result, when `resultFile` is given) or was skipped for an
+ * accepted reason. A part chosen from the registry is met by one of its options, or by the
+ * floor with its reason.
  */
-export function toolProblems(result, routing, briefText) {
+export function toolProblems(result, routing, briefText, resultFile) {
   const effort = result.effort ?? "standard";
   const ledger = result.tools ?? [];
   const found = [];
   const seen = new Set();
+  const locate = resultFile ? locator(resultFile) : null;
   for (const routed of routing?.tools ?? []) {
     const entry = ledger.find((e) => meets(e, routed));
     if (entry) seen.add(entry);
     if (!entry) {
       if (routed.installed) found.push(`routed tool ${routed.tool} not run: ${routed.why} (not in the ledger)`);
-    } else if (routed.anyTool && entry.ran && !entry.receipt) {
-      found.push(
-        `${routed.label} ${entry.tool} has no receipt: a screenshot of the picture with the answers to tools.md's picture questions`,
-      );
-    } else if (!entry.ran && entry.skipped_why?.trim()) {
+    } else if (entry.ran) {
+      const pick = registryTool(entry.tool);
+      if (routed.options && pick && !routed.options.includes(pick.id))
+        found.push(`${routed.label}: ${entry.tool} is not one of its options here (${routed.options.join(", ")})`);
+      if (!entry.receipt?.trim()) found.push(`${routed.label} ${entry.tool} has no receipt: ${RECEIPT(routed)}`);
+      else if (locate && !locate(entry.receipt)) found.push(`${routed.label} ${entry.tool}: receipt ${entry.receipt} does not exist`);
+    } else if (entry.skipped_why?.trim()) {
       const why = refused(entry, effort, briefText, routed, result.mode);
       if (why) found.push(`routed tool ${routed.tool} not run: ${routed.why} (${why})`);
     }

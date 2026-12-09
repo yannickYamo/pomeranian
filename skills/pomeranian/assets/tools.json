@@ -1,0 +1,659 @@
+{
+  "about": "Every library, connected tool and command-line tool Pomeranian conducts (skills are routed by scripts/measure/routing.mjs's TABLE). Each entry: part (the routed row it can fill), stage (where it lives in the chain: direction, system, build, picture, motion, film, review), when (brief signals, any of), not, practice, install, and proof (what in the transcripts or the project shows it was used: packages imported, an mcp tool called, a command run, source text or files). skills: the skills that teach its use, loaded with it. drawn: shapes drawn in code, never a public page's hero.",
+  "tools": [
+    {
+      "id": "image-generator",
+      "label": "image generator (connected)",
+      "part": "picture",
+      "stage": "picture",
+      "kind": "mcp",
+      "when": [
+        "picture"
+      ],
+      "not": "the product's own UI is the picture (stageshow); a chart",
+      "practice": "Search the session's tools and connectors first (Figma generate_image, any generate_image or text_to_image tool). One prompt per picture from the picture spec: subject, the world's light and lens, the palette's hex values, the crop per width, no text in the image. Generate three or four, pick against the bar, save to public/ with prompt and source noted; treat it after (Paper Shaders dither, halftone, grain) only when the world asks.",
+      "install": "a connected tool; none here: say so and take the next option",
+      "proof": {
+        "mcp": "generate_image|text_to_image|image_generat|create_image"
+      }
+    },
+    {
+      "id": "figma-vector-illustration",
+      "label": "Figma vector illustration (connected)",
+      "part": "picture",
+      "stage": "picture",
+      "kind": "mcp",
+      "when": [
+        "picture"
+      ],
+      "not": "a photographic or rendered world",
+      "practice": "An illustration family the world names (flat, editorial, isometric): one prompt per picture with the palette's hex values and one shared style line, exported as SVG; every picture on the page from the same style line.",
+      "install": "the Figma connector",
+      "proof": {
+        "mcp": "generate_vector_illustration"
+      }
+    },
+    {
+      "id": "react-three-fiber",
+      "label": "React Three Fiber with drei",
+      "part": "picture",
+      "stage": "picture",
+      "kind": "npm",
+      "when": [
+        "picture",
+        "showcase"
+      ],
+      "not": "decoration; a work screen",
+      "practice": "A page built around one object: a real model (CC0 from Kenney, Poly Haven or 3dicons, or the product's own GLB), compressed with gltf-transform (meshopt or draco, textures to webp), one key light and an environment map, toon or physical material by the world, the pointer turning it a few degrees; a still frame under reduced motion and when the canvas fails.",
+      "install": "npm i @react-three/fiber @react-three/drei three",
+      "proof": {
+        "packages": [
+          "@react-three/fiber"
+        ]
+      }
+    },
+    {
+      "id": "gltf-transform",
+      "label": "glTF-Transform",
+      "part": "picture",
+      "stage": "picture",
+      "kind": "cli",
+      "when": [],
+      "not": "no 3D model",
+      "practice": "Every model before it ships: npx @gltf-transform/cli optimize in.glb out.glb --compress meshopt --texture-compress webp; under 2 MB for a hero.",
+      "install": "npx @gltf-transform/cli",
+      "proof": {
+        "command": "gltf-transform"
+      }
+    },
+    {
+      "id": "spark",
+      "label": "Spark (gaussian splats)",
+      "part": "picture",
+      "stage": "picture",
+      "kind": "npm",
+      "when": [
+        "showcase"
+      ],
+      "not": "anything a photo does",
+      "practice": "A captured real place or product as a splat inside three.js; a poster frame while it loads.",
+      "install": "npm i @sparkjsdev/spark",
+      "proof": {
+        "packages": [
+          "@sparkjsdev/spark"
+        ]
+      }
+    },
+    {
+      "id": "3dicons",
+      "label": "3dicons",
+      "part": "picture",
+      "stage": "picture",
+      "kind": "asset",
+      "when": [
+        "picture"
+      ],
+      "not": "a scene with its own light",
+      "practice": "One CC0 rendered object when there is no time to model; the same angle and light across the page.",
+      "install": "download from 3dicons.co (CC0)",
+      "proof": {
+        "command": "3dicons",
+        "files": "3dicons"
+      }
+    },
+    {
+      "id": "kit-scenes",
+      "label": "the kit's scenes",
+      "part": "picture",
+      "stage": "picture",
+      "kind": "kit",
+      "when": [
+        "picture"
+      ],
+      "not": "a photographic world",
+      "practice": "Isometric line scene, exploded layer stack, soft 3D diorama, product stage or scroll film from kit/src/scenes, fed the product's own objects.",
+      "install": "the kit (kit/README.md)",
+      "proof": {
+        "source": "scenes/"
+      }
+    },
+    {
+      "id": "hairline",
+      "label": "hairline",
+      "part": "picture",
+      "stage": "picture",
+      "kind": "npm",
+      "when": [
+        "picture"
+      ],
+      "not": "photographs fit better",
+      "practice": "An interactive isometric line figure as the drawn device (the hairline-create skill draws it); it answers the pointer and rests still.",
+      "install": "npm i -E @lucasmarkes/hairline@0.5.1",
+      "proof": {
+        "packages": [
+          "@lucasmarkes/hairline"
+        ]
+      },
+      "skills": [
+        "hairline-create"
+      ]
+    },
+    {
+      "id": "stable-fast-3d",
+      "label": "Stable Fast 3D",
+      "part": "picture",
+      "stage": "picture",
+      "kind": "cli",
+      "when": [],
+      "not": "anything procedural or CC0 fits; the photo may not leave the machine",
+      "practice": "One photo or sketch of the product's own object to a textured GLB, then gltf-transform.",
+      "install": "the owner's yes: the photo leaves the machine",
+      "proof": {
+        "command": "stable-fast-3d|sf3d"
+      }
+    },
+    {
+      "id": "zdog",
+      "label": "Zdog",
+      "part": "picture",
+      "stage": "picture",
+      "kind": "npm",
+      "drawn": true,
+      "when": [],
+      "not": "a public page's hero (drawn in code); any picture meant to look rendered",
+      "practice": "Flat round 3D for a small playful device or icon, only when asked by name.",
+      "install": "npm i zdog",
+      "proof": {
+        "packages": [
+          "zdog"
+        ]
+      }
+    },
+    {
+      "id": "roughjs",
+      "label": "rough.js, rough-notation",
+      "part": "picture",
+      "stage": "picture",
+      "kind": "npm",
+      "drawn": true,
+      "when": [],
+      "not": "a chart; a public page's hero",
+      "practice": "Sketchy shapes and hand-drawn underlines for a whiteboard explainer or an idea shown as not final.",
+      "install": "npm i roughjs rough-notation",
+      "proof": {
+        "packages": [
+          "roughjs",
+          "rough-notation"
+        ]
+      }
+    },
+    {
+      "id": "pixelfx",
+      "label": "pixelfx",
+      "part": "picture",
+      "stage": "picture",
+      "kind": "npm",
+      "when": [],
+      "not": "any product whose world is not pixel art",
+      "practice": "Pixel-art fire, sparks, pickups and transitions for a game or a pixel world.",
+      "install": "npm i github:patch-gg/pixelfx",
+      "proof": {
+        "packages": [
+          "pixelfx"
+        ]
+      }
+    },
+    {
+      "id": "paper-shaders",
+      "label": "Paper Shaders",
+      "part": "ground",
+      "stage": "picture",
+      "kind": "npm",
+      "when": [
+        "showcase",
+        "picture"
+      ],
+      "not": "behind work content or long reading",
+      "practice": "A ground or a treatment over a picture: dither, halftone, grain gradient, fluted glass, water, metal. Dials read from the address and tuned beside the reference crop with scripts/tune.mjs; paused off screen and under reduced motion.",
+      "install": "npm i @paper-design/shaders-react",
+      "proof": {
+        "packages": [
+          "@paper-design/shaders-react",
+          "@paper-design/shaders"
+        ]
+      }
+    },
+    {
+      "id": "webgl-fluid",
+      "label": "WebGL fluid",
+      "part": "ground",
+      "stage": "picture",
+      "kind": "npm",
+      "when": [],
+      "not": "behind reading; a work screen",
+      "practice": "Ink that swirls behind the pointer, for a world of ink or liquid only; low resolution, paused off screen.",
+      "install": "npm i webgl-fluid-enhanced",
+      "proof": {
+        "packages": [
+          "webgl-fluid-enhanced"
+        ]
+      }
+    },
+    {
+      "id": "ogl",
+      "label": "OGL",
+      "part": "ground",
+      "stage": "picture",
+      "kind": "npm",
+      "when": [],
+      "not": "three.js is already on the page",
+      "practice": "One small custom shader with no three.js weight.",
+      "install": "npm i ogl",
+      "proof": {
+        "packages": [
+          "ogl"
+        ]
+      }
+    },
+    {
+      "id": "matter-js",
+      "label": "matter-js",
+      "part": "signature",
+      "stage": "motion",
+      "kind": "npm",
+      "when": [],
+      "not": "a work screen",
+      "practice": "2D physics for one toy-like moment the brief asks for; bodies settle and stop.",
+      "install": "npm i matter-js",
+      "proof": {
+        "packages": [
+          "matter-js"
+        ]
+      }
+    },
+    {
+      "id": "canvas-confetti",
+      "label": "canvas-confetti",
+      "part": "signature",
+      "stage": "motion",
+      "kind": "npm",
+      "when": [],
+      "not": "more than one burst; a work screen's routine action",
+      "practice": "One burst on the peak moment (a first booking, a goal met), in the palette's colours, never on repeat.",
+      "install": "npm i canvas-confetti",
+      "proof": {
+        "packages": [
+          "canvas-confetti"
+        ]
+      }
+    },
+    {
+      "id": "motion",
+      "label": "Motion",
+      "part": "motion library",
+      "stage": "motion",
+      "kind": "npm",
+      "when": [
+        "motion",
+        "gestures",
+        "delight"
+      ],
+      "not": "a recipe transitions-dev already has in CSS",
+      "practice": "React state-driven motion: springs for presses and layout (layout, layoutId, AnimatePresence), interruptible, values from delight.md; the animate and choreograph skills decide each one.",
+      "install": "npm i motion",
+      "proof": {
+        "packages": [
+          "motion",
+          "framer-motion"
+        ]
+      },
+      "skills": [
+        "animate"
+      ]
+    },
+    {
+      "id": "gsap",
+      "label": "GSAP",
+      "part": "motion library",
+      "stage": "motion",
+      "kind": "npm",
+      "when": [
+        "cinematic",
+        "showcase",
+        "motion"
+      ],
+      "not": "one enter or hover",
+      "practice": "Timelines and scroll scenes: ScrollTrigger pin and scrub with Lenis smooth scroll, SplitText for type that fills, gsap.matchMedia for reduced motion; the gsap-* skills for each.",
+      "install": "npm i gsap lenis",
+      "proof": {
+        "packages": [
+          "gsap"
+        ]
+      },
+      "skills": [
+        "gsap-core"
+      ]
+    },
+    {
+      "id": "animejs",
+      "label": "anime.js",
+      "part": "motion library",
+      "stage": "motion",
+      "kind": "npm",
+      "when": [
+        "motion",
+        "delight"
+      ],
+      "not": "a React state change Motion owns; a scroll scene GSAP owns",
+      "practice": "Plain HTML or SVG motion: line drawing (createDrawable), grid staggers from a point, morphs between paths, a timeline of small parts; v4 API (animate, stagger, createTimeline), reduced motion respected.",
+      "install": "npm i animejs",
+      "proof": {
+        "packages": [
+          "animejs"
+        ]
+      }
+    },
+    {
+      "id": "lenis",
+      "label": "Lenis",
+      "part": "scroll",
+      "stage": "motion",
+      "kind": "npm",
+      "when": [
+        "cinematic",
+        "showcase"
+      ],
+      "not": "a work screen; a page with in-page scrolling panes",
+      "practice": "Smooth scroll for a scroll story, driving ScrollTrigger (lenis.on('scroll', ScrollTrigger.update)); off under reduced motion.",
+      "install": "npm i lenis",
+      "proof": {
+        "packages": [
+          "lenis",
+          "@studio-freight/lenis"
+        ]
+      },
+      "skills": [
+        "gsap-scrolltrigger"
+      ]
+    },
+    {
+      "id": "numberflow",
+      "label": "NumberFlow",
+      "part": "figures",
+      "stage": "motion",
+      "kind": "npm",
+      "when": [
+        "chart",
+        "figures"
+      ],
+      "not": "static figures",
+      "practice": "A figure that changes in place (a price, a count, a total) rolls to its new value with tabular digits and the locale's format.",
+      "install": "npm i -E @number-flow/react@0.6.2",
+      "proof": {
+        "packages": [
+          "@number-flow/react",
+          "number-flow"
+        ]
+      }
+    },
+    {
+      "id": "shadcn",
+      "label": "shadcn (the floor)",
+      "part": "components",
+      "stage": "system",
+      "kind": "cli",
+      "when": [
+        "forms",
+        "widget",
+        "gestures"
+      ],
+      "not": "the project has its own component library",
+      "practice": "The floor's accessible controls on the system's tokens: npx shadcn@4.23.0 add <component>, restyled to the world, every state built.",
+      "install": "npx shadcn@4.23.0",
+      "proof": {
+        "command": "shadcn(@[\\w.]+)? +(add|init)",
+        "mcp": "shadcn__",
+        "files": "components/ui/"
+      }
+    },
+    {
+      "id": "base-ui",
+      "label": "Base UI",
+      "part": "components",
+      "stage": "system",
+      "kind": "npm",
+      "when": [
+        "gestures",
+        "widget",
+        "forms"
+      ],
+      "not": "plain HTML: native dialog and popover",
+      "practice": "Swipe drawer, combobox, one-time code and menus in React, unstyled, on the system's tokens.",
+      "install": "npm i @base-ui/react",
+      "proof": {
+        "packages": [
+          "@base-ui/react",
+          "@base-ui-components/react"
+        ]
+      }
+    },
+    {
+      "id": "react-bits",
+      "label": "React Bits",
+      "part": "signature piece",
+      "stage": "build",
+      "kind": "cli",
+      "when": [
+        "showcase",
+        "delight"
+      ],
+      "not": "a second piece; not React; a work screen",
+      "practice": "One show-stopper piece (text effect, background, cursor, card) the direction calls for, added by its shadcn registry, restyled to the world; Commons Clause licence told.",
+      "install": "npx shadcn@4.23.0 add https://reactbits.dev/r/<piece>",
+      "proof": {
+        "command": "reactbits|react-bits"
+      }
+    },
+    {
+      "id": "better-design",
+      "label": "better-design registry",
+      "part": "signature piece",
+      "stage": "build",
+      "kind": "cli",
+      "when": [
+        "delight",
+        "ai"
+      ],
+      "not": "the floor already has it",
+      "practice": "A micro-interaction with character or a model-interface block, through the kit's gate (kit/README.md).",
+      "install": "npx shadcn@4.23.0 add https://better-design.com/registry/<item>",
+      "proof": {
+        "command": "better-design\\.com/registry"
+      }
+    },
+    {
+      "id": "recharts",
+      "label": "Recharts (with dataviz)",
+      "part": "chart library",
+      "stage": "build",
+      "kind": "npm",
+      "when": [
+        "chart"
+      ],
+      "not": "one figure",
+      "practice": "Charts by the dataviz skill's form heuristic and palette, units on the axis, a table fallback; through shadcn's chart wrapper.",
+      "install": "npx shadcn@4.23.0 add chart",
+      "proof": {
+        "packages": [
+          "recharts"
+        ]
+      }
+    },
+    {
+      "id": "fonts",
+      "label": "Google Fonts, Fontshare, Velvetyne",
+      "part": "type",
+      "stage": "system",
+      "kind": "asset",
+      "when": [
+        "new public page"
+      ],
+      "not": "the brand fixes the face",
+      "practice": "The direction's pair, self-hosted as woff2 with font-display swap and the licence read; one fluid scale from Utopia (clamp) on a public page.",
+      "install": "download the woff2 files",
+      "proof": {
+        "files": "\\.woff2$"
+      }
+    },
+    {
+      "id": "designlang",
+      "label": "designlang",
+      "part": "reference",
+      "stage": "direction",
+      "kind": "cli",
+      "when": [
+        "reference"
+      ],
+      "not": "no reference site",
+      "practice": "designlang <url> -o <dir>: the reference site's tokens, type, Tailwind and shadcn theme, read before any choice (from-a-reference.md).",
+      "install": "npm i -g designlang",
+      "proof": {
+        "command": "designlang "
+      }
+    },
+    {
+      "id": "hyperframes",
+      "label": "HyperFrames",
+      "part": "film",
+      "stage": "film",
+      "kind": "npm",
+      "when": [],
+      "not": "a still; a scored film",
+      "practice": "A product film from plain HTML scenes.",
+      "install": "npm i -E hyperframes@0.10.15",
+      "proof": {
+        "packages": [
+          "hyperframes"
+        ]
+      }
+    },
+    {
+      "id": "remotion",
+      "label": "Remotion",
+      "part": "film",
+      "stage": "film",
+      "kind": "npm",
+      "when": [],
+      "not": "the project does not already use Remotion (HyperFrames)",
+      "practice": "A product film in React by the remotion-best-practices skill, or the remotion connector's create_video.",
+      "install": "npm i remotion",
+      "proof": {
+        "packages": [
+          "remotion"
+        ],
+        "mcp": "remotion__create_video"
+      },
+      "skills": [
+        "remotion-best-practices"
+      ]
+    },
+    {
+      "id": "icons",
+      "label": "one icon set (Lucide, Phosphor, Tabler)",
+      "part": "icons",
+      "stage": "system",
+      "kind": "npm",
+      "when": [],
+      "not": "the project has one",
+      "practice": "One set per project, in the text colour, at the type's size.",
+      "install": "npm i lucide-react",
+      "proof": {
+        "packages": [
+          "lucide-react",
+          "lucide",
+          "@phosphor-icons/react",
+          "@tabler/icons-react"
+        ]
+      }
+    },
+    {
+      "id": "chrome-devtools",
+      "label": "chrome-devtools (connected)",
+      "part": "accessibility",
+      "stage": "review",
+      "kind": "mcp",
+      "when": [],
+      "not": "measure.mjs covers it",
+      "practice": "The accessibility tree, performance trace and Lighthouse on the served build, headless.",
+      "install": "the chrome-devtools connector",
+      "proof": {
+        "mcp": "chrome-devtools"
+      }
+    },
+    {
+      "id": "hairline-create",
+      "label": "hairline-create",
+      "part": "picture",
+      "stage": "picture",
+      "kind": "skill",
+      "when": [
+        "picture"
+      ],
+      "not": "photographs or renders fit the world better",
+      "practice": "Draws one isometric line figure of the product's own object that answers the pointer, on the hairline engine; hairline-adopt turns an existing SVG into one.",
+      "install": "the hairline-create skill",
+      "proof": {
+        "skill": "hairline-create"
+      }
+    },
+    {
+      "id": "dimensional-drawing",
+      "label": "dimensional-drawing",
+      "part": "picture",
+      "stage": "picture",
+      "kind": "skill",
+      "when": [
+        "picture"
+      ],
+      "not": "a marketing hero; a mood picture",
+      "practice": "An anatomy or spec sheet of the product or component, monochrome with dimensions; dimensional-drawing-motion turns it into a short film.",
+      "install": "the dimensional-drawing skill",
+      "proof": {
+        "skill": "dimensional-drawing"
+      }
+    },
+    {
+      "id": "mobile-native",
+      "label": "mobile-native",
+      "part": "phone",
+      "stage": "review",
+      "kind": "skill",
+      "when": [
+        "phone"
+      ],
+      "not": "a native app (animate-expo)",
+      "practice": "Phone width feels installed: no sticky hover, no tap flash, dvh not 100vh, 16 px inputs, safe areas, touch-action on gestures; walked at 390 px.",
+      "install": "the mobile-native skill",
+      "proof": {
+        "skill": "mobile-native"
+      }
+    },
+    {
+      "id": "animation-performance",
+      "label": "animation-performance",
+      "part": "frame budget",
+      "stage": "motion",
+      "kind": "skill",
+      "when": [
+        "showcase",
+        "cinematic"
+      ],
+      "not": "a page with only CSS transitions",
+      "practice": "Composite-only properties, the canvas paused off screen, a dropped-frame trace of the scroll scene and the pointer; fix the cause, never lower the effect first.",
+      "install": "the animation-performance skill",
+      "proof": {
+        "skill": "animation-performance"
+      }
+    }
+  ]
+}

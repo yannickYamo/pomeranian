@@ -885,18 +885,26 @@ expect "route loose" "(needs guessed from the brief's words; fill the Needs line
 node "$here/tune.mjs" "$base/tune.html" --dial cell=4,16 --clip 0,0,200,150 --width 600 --height 400 --wait 200 --out "$work/tune.png" >"$out" 2>&1
 expect "tune" "tune: 2 combinations in $work/tune.png"
 [ -s "$work/tune.png" ] || { echo "tune: no sheet was written"; status=1; }
+echo "the tool's report" >"$work/receipt.txt"
 for step in scan layout type critique polish finish verdict; do
   node "$here/trace.mjs" add "$work" ledger review_step "{\"step\":\"$step\",\"tool\":\"t\",\"findings\":1,\"fixed\":1}"
 done
 env "$tools_env" node "$here/route.mjs" "$here/fixtures/brief-app.md" --json \
   | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
-g.tools = r.tools.map((t) => ({ tool: t.tool, part: t.part, why: t.why, ran: t.installed, ...(t.installed ? {} : { skipped_why: "not installed" }) }));
+g.tools = r.tools.map((t) => ({ tool: t.options ? t.options[0] : t.tool, part: t.part, why: t.why, ran: t.installed, ...(t.installed ? { receipt: "receipt.txt" } : { skipped_why: "not installed" }) }));
 g.cost = { ...g.cost, refs_loaded: r.read.map((ref) => `references/${ref}`) };
 g.receipts = { review: process.argv[2] };
 Object.assign(g, { measure_exit: null, not_verified: ["the ledger alone is checked here"] });
 console.log(JSON.stringify(g, null, 1));' "$here/fixtures/result-good.json" "$work/.pomeranian/runs/ledger.jsonl" >"$work/result-tools.json"
 env "$tools_env" node "$here/result-check.mjs" "$work/result-tools.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1 || { echo "result-check: a ledger that ran every routed tool did not pass"; cat "$out"; status=1; }
-expect "ledger" "tools 5/6 ran (skipped: emil-design-eng — not installed)"
+expect "ledger" "tools 6/7 ran (skipped: emil-design-eng — not installed)"
+node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); const c = g.tools.find((t) => t.part === "components"); Object.assign(c, { tool: "Zdog", receipt: "gone.png" }); g.tools[0].receipt = "gone.txt"; console.log(JSON.stringify(g));' "$work/result-tools.json" >"$work/result-pick.json"
+env "$tools_env" node "$here/result-check.mjs" "$work/result-pick.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1
+[ "$?" -eq 1 ] || { echo "result-check: a pick outside its part's options and a missing receipt did not exit 1"; status=1; }
+expect "pick" "components: Zdog is not one of its options here (shadcn, base-ui)"
+expect "pick" "receipt gone.txt does not exist"
+node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); const c = g.tools.find((t) => t.part === "components"); Object.assign(c, { ran: false, skipped_why: "floor: native inputs with the tokens do it" }); delete c.receipt; console.log(JSON.stringify(g));' "$work/result-tools.json" >"$work/result-floor.json"
+env "$tools_env" node "$here/result-check.mjs" "$work/result-floor.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1 || { echo "result-check: a part met by the floor with its reason did not pass"; cat "$out"; status=1; }
 node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); g.cost.refs_loaded = g.cost.refs_loaded.filter((r) => !r.endsWith("screens.md")); console.log(JSON.stringify(g));' "$work/result-tools.json" >"$work/result-unread.json"
 env "$tools_env" node "$here/result-check.mjs" "$work/result-unread.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1
 [ "$?" -eq 1 ] || { echo "result-check: a reference the brief's path names, not read, did not exit 1"; status=1; }

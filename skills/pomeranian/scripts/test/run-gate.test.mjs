@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { commands, held, skillsUsed } from "../run-gate.mjs";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { commands, held, resultFile, skillsUsed } from "../run-gate.mjs";
 
 let id = 0;
 // One shell command and its output, as two transcript lines.
@@ -70,4 +73,13 @@ test("a valid result is held while a skill it says ran was never loaded", () => 
     ]),
     null,
   );
+});
+
+test("the result a check read is found from the folder the command entered, its variables expanded", () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), "gate-"));
+  mkdirSync(path.join(dir, ".pomeranian"));
+  writeFileSync(path.join(dir, ".pomeranian/result.json"), "{}");
+  const cmd = `cd /elsewhere && P=${dir}; cd $P && node result-check.mjs .pomeranian/result.json --brief b.md`;
+  assert.equal(resultFile(cmd, "/nowhere"), path.join(dir, ".pomeranian/result.json"));
+  assert.equal(resultFile("node result-check.mjs .pomeranian/result.json", dir), path.join(dir, ".pomeranian/result.json"));
 });

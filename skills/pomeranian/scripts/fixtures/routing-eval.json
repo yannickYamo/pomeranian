@@ -1,0 +1,50 @@
+{
+  "about": "Labelled briefs for the routing-accuracy eval (test/registry.test.mjs): the parts each brief must route from the registry, the options a part must offer, and those it must never offer.",
+  "cases": [
+    {
+      "id": "showcase",
+      "brief": "- **Register:** showcase\n- **Job:** reserve a seat\n- **Needs:** picture, motion, scroll story\n- **Delight moment:** the poster lights up\n",
+      "parts": ["picture", "type", "motion library", "scroll", "ground", "signature piece", "phone", "frame budget"],
+      "includes": {
+        "picture": ["image-generator", "react-three-fiber", "hairline-create"],
+        "scroll": ["gsap", "lenis"],
+        "ground": ["paper-shaders"],
+        "signature piece": ["react-bits"]
+      },
+      "excludes": { "picture": ["zdog", "roughjs"] }
+    },
+    {
+      "id": "work screen with forms and a chart",
+      "brief": "- **Register:** worked in all day\n- **Job:** settle the week's invoices\n- **Needs:** forms, chart\n",
+      "parts": ["components", "chart library"],
+      "absent": ["picture", "type", "phone", "motion library", "ground"],
+      "includes": { "components": ["shadcn", "base-ui"], "chart library": ["recharts"] }
+    },
+    {
+      "id": "public page from a reference",
+      "brief": "- **Register:** public page\n- **Job:** book a table\n- **Reference:** https://example.com\n- **Needs:** picture\n",
+      "parts": ["picture", "type", "reference", "phone"],
+      "includes": { "reference": ["designlang"] }
+    },
+    {
+      "id": "visited app with a sheet",
+      "brief": "- **Register:** visited, a few times a month\n- **Job:** check a delivery\n- **Needs:** gestures\n",
+      "parts": ["components", "phone"],
+      "absent": ["type", "ground"],
+      "includes": { "components": ["base-ui"], "phone": ["mobile-native"] }
+    },
+    {
+      "id": "public page with live figures",
+      "brief": "- **Register:** public page\n- **Job:** see what a plan costs\n- **Needs:** figures\n",
+      "parts": ["type", "figures", "phone"],
+      "absent": ["picture", "ground"],
+      "includes": { "figures": ["numberflow"] }
+    },
+    {
+      "id": "existing site",
+      "brief": "- **Register:** public page\n- **Job:** renew a membership\n- **Needs:** existing product, forms\n",
+      "parts": ["components", "phone"],
+      "absent": ["type"]
+    }
+  ]
+}

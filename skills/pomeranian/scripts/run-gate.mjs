@@ -16,7 +16,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { toolDirs } from "./measure/routing.mjs";
-import { claimed, readLines, sessionFiles, skillsUsed, toolUse, unrun } from "./measure/tool-use.mjs";
+import { claimed, projectEvidence, readLines, sessionEvidence, sessionFiles, skillsUsed, toolUse, unrun } from "./measure/tool-use.mjs";
 
 export { skillsUsed };
 
@@ -65,14 +65,18 @@ export function held(runs, used = null, claims = () => []) {
   const checks = runs.slice(measuredAt + 1).filter((r) => /\bresult-check\.mjs\b/.test(r.command) && /--brief\b/.test(r.command));
   const passed = checks.findLast((r) => /^result: valid\b/m.test(r.output));
   if (passed) {
-    const missing = used ? unrun(claims(passed.command), used) : [];
+    const need = used ? claims(passed.command) : [];
+    const ev = used instanceof Set ? { skills: used } : used;
+    const missing = used ? unrun(need, { ...ev, ...need.project }) : [];
     if (!missing.length) return null;
     return [
-      "Pomeranian: the record says these ran, and no agent in this session loaded them:",
-      ...missing.map((m) => `- ${m.skill} (${m.why})`),
-      'Run each now on the build: call the Skill tool with the skill and its command as args (skill "impeccable",',
-      'args "layout"; then "typeset", "critique", "polish"), follow what it loads, fix what it finds, and log the step.',
-      'Its scripts, a line naming it, or "skipped" do not count: an installed tool\'s step is run, not skipped.',
+      "Pomeranian: the record says these ran, and nothing in this session or the build shows it:",
+      ...missing.map((m) => `- ${m.skill} (${m.why}${m.proof ? `; shown by ${proofText(m.proof)}` : ""})`),
+      'Do each now on the build. A skill: call the Skill tool with it and its command as args (skill "impeccable",',
+      'args "layout"; then "typeset", "critique", "polish"), follow what it loads, fix what it finds, log the step.',
+      "A library, connected tool or command: use it in the build by its card (route.mjs --tool <id>): import it, call it, run it.",
+      "A name the registry does not know: record it by its id in assets/tools.json or its skill folder. Scripts, a line naming",
+      'a tool, or "skipped" for an installed tool do not count. A tool not really used comes out of the ledger, its part told truly.',
       `Then check the result again with --brief ${brief}.`,
     ].join("\n");
   }
@@ -88,12 +92,32 @@ export function held(runs, used = null, claims = () => []) {
   ].join("\n");
 }
 
-/** The result file a result-check command read. */
-function resultFile(command, cwd = process.cwd()) {
-  const home = (p) => p.replace(/^~(?=\/|$)/, os.homedir());
-  const at = command.match(/result-check\.mjs\s+("[^"]+"|'[^']+'|[^\s-]\S*)/)?.[1]?.replace(/^["']|["']$/g, "");
-  const cd = [...command.matchAll(/\bcd\s+("[^"]+"|'[^']+'|[^\s;&|]+)/g)].at(-1)?.[1]?.replace(/^["']|["']$/g, "");
-  return at ? path.resolve(home(cd ?? cwd), home(at)) : null;
+const proofText = (p) =>
+  [
+    p.packages && `${p.packages.join(" or ")} imported in the build`,
+    p.mcp && `a call to the ${p.mcp} tool`,
+    p.command && `a command matching ${p.command}`,
+    p.source && `"${p.source}" in the source`,
+    p.files && `a file matching ${p.files}`,
+  ]
+    .filter(Boolean)
+    .join(", or ");
+
+/** The result file a result-check command read: its path tried from each folder the command enters, then the session's. */
+export function resultFile(command, cwd = process.cwd()) {
+  const vars = Object.fromEntries(
+    [...command.matchAll(/(?:^|[\s;&(])([A-Za-z_]\w*)=("[^"]*"|'[^']*'|[^\s;&|]+)/g)].map((m) => [m[1], m[2]]),
+  );
+  const expand = (p) =>
+    p
+      .replace(/^["']|["']$/g, "")
+      .replace(/\$\{?(\w+)\}?/g, (all, v) => (vars[v] ?? all).replace(/^["']|["']$/g, ""))
+      .replace(/^~(?=\/|$)/, os.homedir());
+  const at = command.match(/result-check\.mjs\s+("[^"]+"|'[^']+'|[^\s-]\S*)/)?.[1];
+  if (!at) return null;
+  const dirs = [...command.matchAll(/\bcd\s+("[^"]+"|'[^']+'|[^\s;&|]+)/g)].map((m) => expand(m[1])).reverse();
+  const tries = [...dirs, cwd].map((d) => path.resolve(d, expand(at)));
+  return tries.find((f) => existsSync(f)) ?? tries[0];
 }
 
 /** The skills the checked result claims ran, each with what claimed it. */
@@ -106,7 +130,9 @@ function claimsOf(command, cwd) {
     return [];
   }
   const dirs = toolDirs();
-  return claimed(result, file, (tool) => dirs.some((d) => existsSync(path.join(d, tool, "SKILL.md"))));
+  const need = claimed(result, file, (tool) => dirs.some((d) => existsSync(path.join(d, tool, "SKILL.md"))));
+  need.project = projectEvidence(path.dirname(path.dirname(file)));
+  return need;
 }
 
 /** Writes what the session's agents did, from their transcripts, beside the project's record. */
@@ -133,7 +159,7 @@ function main() {
   const lines = readLines(file);
   const files = sessionFiles(file);
   record(files, input.cwd);
-  const used = skillsUsed(files.flatMap((f) => (f === file ? lines : readLines(f))));
+  const used = sessionEvidence(files.flatMap((f) => (f === file ? lines : readLines(f))));
   const reason = held(commands(lines), used, (command) => claimsOf(command, input.cwd));
   if (!reason) return;
   const tally = path.join(

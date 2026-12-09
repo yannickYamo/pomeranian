@@ -18,7 +18,13 @@ const good = JSON.parse(readFileSync(fixture("result-good.json"), "utf8"));
 const names = (routing) => routing.tools.map((t) => t.tool);
 const entry = (tool, fields = {}) => ({ tool, part: "p", why: "w", ran: true, ...fields });
 // Every routed tool in the ledger, run: the clean case each test breaks one way.
-const ranAll = (routing) => routing.tools.map((t) => entry(t.tool, t.installed ? {} : { ran: false, skipped_why: "not installed" }));
+// A part chosen from the registry is met by its first option; every run has its receipt.
+const ranAll = (routing) =>
+  routing.tools.map((t) =>
+    t.installed
+      ? entry(t.options ? t.options[0] : t.tool, { part: t.part, receipt: "r.txt" })
+      : entry(t.tool, { ran: false, skipped_why: "not installed" }),
+  );
 
 test("every tool in the routing table is named in references/tools.md", () => {
   const guide = readFileSync(path.join(here, "../../references/tools.md"), "utf8");
@@ -40,7 +46,9 @@ test("a tool that is not installed is listed as such, never an error", () => {
   const emil = route(appBrief, tools).tools.find((t) => t.tool === "emil-design-eng");
   assert.equal(emil.installed, false);
   assert.equal(
-    route(appBrief, ["/no/such/folder"]).tools.every((t) => !t.installed),
+    route(appBrief, ["/no/such/folder"])
+      .tools.filter((t) => !t.options)
+      .every((t) => !t.installed),
     true,
   );
 });
@@ -78,7 +86,7 @@ test("a brief that needs a picture routes a picture tool that any tool meets, wi
   assert.match(pic.why, /working element/);
   assert.match(route(publicBrief, tools).tools.find((t) => t.tool === "picture").why, /never hand-drawn/);
   assert.equal(names(route(appBrief, tools)).includes("picture"), false);
-  const others = ranAll(routing).filter((t) => t.tool !== "picture");
+  const others = ranAll(routing).filter((t) => t.part !== "picture");
   const run = (picture) => toolProblems({ ...good, tools: [...others, ...picture] }, routing, withPicture);
   assert.deepEqual(run([entry("hairline", { part: "picture", receipt: "picture.md" })]), []);
   assert.match(run([entry("hairline", { part: "picture" })]).join(), /picture tool hairline has no receipt/);
@@ -181,6 +189,7 @@ test("Needs none routes only the tools every build calls", () => {
     "modern-web-guidance",
     "make-interfaces-feel-better",
     "emil-design-eng",
+    "type",
   ]);
 });
 

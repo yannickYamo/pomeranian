@@ -4,6 +4,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { lastSteps } from "./review-card.mjs";
+import { registryTool } from "./routing.mjs";
 
 const SCRIPTS = [
   "route.mjs",
@@ -128,10 +129,22 @@ const STEP_SKILL = {
   motion: ["review-animations"],
 };
 
-/** The skills a result's ledger and review trace say ran, held to what is installed. */
+/**
+ * What a result's ledger and review trace say ran, each with the proof it needs: an installed
+ * skill its load, a registry tool (assets/tools.json) its proof, any other name to be named right.
+ */
 export function claimed(result, resultFile, installed) {
   const need = [];
-  for (const t of result.tools ?? []) if (t.ran && installed(String(t.tool))) need.push({ skill: String(t.tool), why: "the ledger" });
+  for (const t of result.tools ?? []) {
+    if (!t.ran) continue;
+    const name = String(t.tool);
+    const entry = registryTool(name);
+    if (installed(name)) need.push({ skill: name, why: "the ledger" });
+    else if (entry) {
+      need.push({ skill: entry.id, why: `the ledger, ${entry.part}`, proof: entry.proof });
+      for (const k of entry.skills ?? []) if (installed(k)) need.push({ skill: k, why: `how ${entry.label} is used` });
+    } else need.push({ skill: name, why: "the ledger: neither an installed skill nor in assets/tools.json", unknown: true });
+  }
   const review = result.receipts?.review;
   if (review) {
     const trace = path.resolve(path.dirname(resultFile), "..", review);
@@ -146,9 +159,63 @@ export function claimed(result, resultFile, installed) {
   return need;
 }
 
-/** The claims no agent in the session made true. */
-export function unrun(need, used) {
-  return need.filter((n) => !used.has(n.skill));
+const SOURCE = /\.(m?[jt]sx?|css|html|vue|svelte|astro)$/;
+const SKIP = new Set(["node_modules", "dist", "build", ".git", ".pomeranian", ".next", ".vite"]);
+
+/** A project's files, source text and declared packages: where a library's use shows. */
+export function projectEvidence(root) {
+  const files = [];
+  let source = "";
+  const walk = (dir, depth) => {
+    let entries;
+    try {
+      entries = readdirSync(dir, { withFileTypes: true });
+    } catch {
+      return;
+    }
+    for (const e of entries) {
+      if (SKIP.has(e.name)) continue;
+      const at = path.join(dir, e.name);
+      if (e.isDirectory()) {
+        if (depth < 8) walk(at, depth + 1);
+      } else {
+        files.push(path.relative(root, at));
+        if (SOURCE.test(e.name) && source.length < 4_000_000) source += `\n${readFileSync(at, "utf8")}`;
+      }
+    }
+  };
+  walk(root, 0);
+  return { files, source };
+}
+
+/** The session's evidence: skills loaded, tools called by name, shell commands run. */
+export function sessionEvidence(lines) {
+  const tools = new Set();
+  let commands = "";
+  for (const part of toolUses(lines)) {
+    tools.add(part.name);
+    if (part.name === "Bash") commands += `\n${part.input?.command ?? ""}`;
+  }
+  return { skills: skillsUsed(lines), tools: [...tools], commands };
+}
+
+/** Whether the evidence shows a proof: any of its packages imported, tools called, commands, source or files. */
+export function proven(proof, ev) {
+  const imported = (pkg) => new RegExp(`["'\`/]${pkg.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(["'\`/@]|$)`, "m").test(ev.source ?? "");
+  return Boolean(
+    (proof.skill && ev.skills?.has(proof.skill)) ||
+    proof.packages?.some(imported) ||
+    (proof.mcp && ev.tools?.some((t) => t.startsWith("mcp__") && new RegExp(proof.mcp, "i").test(t))) ||
+    (proof.command && new RegExp(proof.command, "i").test(ev.commands ?? "")) ||
+    (proof.source && (ev.source ?? "").includes(proof.source)) ||
+    (proof.files && ev.files?.some((f) => new RegExp(proof.files, "i").test(f))),
+  );
+}
+
+/** The claims nothing in the session or the project made true. `ev` is the evidence, or the set of skills loaded. */
+export function unrun(need, ev) {
+  const e = ev instanceof Set ? { skills: ev } : ev;
+  return need.filter((n) => (n.unknown ? true : n.proof ? !proven(n.proof, e) : !e.skills.has(n.skill)));
 }
 
 export function readLines(file) {

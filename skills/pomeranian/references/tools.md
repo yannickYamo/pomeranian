@@ -30,18 +30,20 @@ view transition, never a loop. An existing product keeps its effects.
 
 ## Pictures
 
-A picture tool makes the picture; shapes drawn in code (SVG strokes, Zdog, CSS) read as
-clip-art, never a public page's hero. The ledger names the tool. A painted, photographic or
-rendered picture comes from an image or 3D generator (search the session's tools and
-connectors first), a real CC0 model or scan, or a credited photo.
+A picture tool makes the picture; shapes drawn in code read as clip-art, never a public
+page's hero. A painted, photographic or rendered picture comes from an image or 3D generator
+(connectors searched first), a CC0 model or scan, or a credited photo.
+
+**The registry.** `assets/tools.json`: every library, connected tool and command, each
+card (`route.mjs --tool <id>`) with when, practice and proof.
 
 **Effects by name.** `assets/effects.json` maps each effect a user may name (an exploded
-view, stacked pages, glassmorphism, a scroll story...) to its tool, its practice and when not. Named in the user's words
+view, a scroll story...) to its tool, its practice and when not. Named in the user's words
 (`route.mjs --ask`) or the brief's look lines, it is routed and run by that practice; an ask
 breaking a "not" is built, the reason told. Nobody named one: offer up to three from
 `route.mjs --effects <kind>` fitting the world and surface, the first as default.
 
-First the project's assets and the user's own design tools; else free tools.
+First the project's assets and the user's tools; else free tools.
 
 **The picture questions**, answered on desktop and phone screenshots in the receipt:
 

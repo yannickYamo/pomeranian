@@ -3,7 +3,7 @@ import { mkdtempSync, writeFileSync, mkdirSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { claimed, skillsUsed, toolUse, unrun } from "../measure/tool-use.mjs";
+import { claimed, proven, skillsUsed, toolUse, unrun } from "../measure/tool-use.mjs";
 
 const use = (name, input, id = "m") =>
   JSON.stringify({
@@ -53,10 +53,46 @@ test("a review step needs its skill loaded, skipped or not, while the skill is i
   const need = claimed(result, path.join(dir, ".pomeranian/result.json"), (t) => t !== "nope");
   assert.deepEqual(
     need.map((n) => n.skill),
-    ["animate", "impeccable layout", "impeccable critique", "design-taste-frontend", "make-interfaces-feel-better", "impeccable polish"],
+    [
+      "animate",
+      "nope",
+      "impeccable layout",
+      "impeccable critique",
+      "design-taste-frontend",
+      "make-interfaces-feel-better",
+      "impeccable polish",
+    ],
   );
   assert.deepEqual(
     unrun(need, new Set(["animate", "impeccable", "impeccable layout"])).map((n) => n.skill),
-    ["impeccable critique", "design-taste-frontend", "make-interfaces-feel-better", "impeccable polish"],
+    ["nope", "impeccable critique", "design-taste-frontend", "make-interfaces-feel-better", "impeccable polish"],
   );
+});
+
+test("a registry tool is shown by its proof: a package imported, a connected tool called, a command run", () => {
+  const need = claimed(
+    {
+      tools: [
+        { tool: "GSAP", ran: true },
+        { tool: "image-generator", ran: true },
+        { tool: "shadcn", ran: true },
+      ],
+    },
+    "/x/.pomeranian/result.json",
+    () => false,
+  );
+  assert.deepEqual(
+    need.map((n) => n.skill),
+    ["gsap", "image-generator", "shadcn"],
+  );
+  const none = { skills: new Set(), tools: [], commands: "", source: "", files: [] };
+  assert.equal(unrun(need, none).length, 3);
+  const all = {
+    ...none,
+    source: 'import { gsap } from "gsap";',
+    tools: ["mcp__claude_ai_Figma__generate_image"],
+    commands: "npx shadcn@4.23.0 add button",
+  };
+  assert.deepEqual(unrun(need, all), []);
+  assert.equal(proven({ packages: ["gsap"] }, { source: "// gsap is great" }), false);
 });
