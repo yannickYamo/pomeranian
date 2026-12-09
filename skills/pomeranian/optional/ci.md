@@ -15,7 +15,9 @@ Nothing here is needed to use the skill, and none of it is set up without the ow
 ## On GitHub
 A sketch to adapt: the build command, the port and the steps file are the project's own,
 `ref` names the release to measure with, and the last step is repeated per screen
-and with `--dark`.
+and with `--dark`. A long walk goes faster as a job matrix (per screen, light and dark),
+the runs side by side, never in one runner: a walk shares no CPU with another, so its
+timings stay true.
 
 ```yaml
 name: design
@@ -30,7 +32,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: yannickYamo/pomeranian
-          ref: v3.0.3
+          ref: v3.1.0
           path: .pomeranian-skill
       - uses: actions/setup-node@v4
         with:

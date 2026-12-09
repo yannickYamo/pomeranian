@@ -16,7 +16,9 @@ export interface RevealProps {
   animate?: boolean;
 }
 
-/** A region that opens to its full height, as a disclosure does. */
+/** A region that opens to its full height, as a disclosure does. It never shrinks: in a
+ * fixed-height column that scrolls, a box that clips would otherwise be squeezed to fit and
+ * cut its last rows instead of letting the column scroll to them. */
 export function Reveal({ open, children, id, className, animate = true }: RevealProps) {
   const reduceMotion = useReducedMotion() || !animate;
   return (
@@ -29,7 +31,7 @@ export function Reveal({ open, children, id, className, animate = true }: Reveal
           animate={{ height: "auto", opacity: 1 }}
           exit={reduceMotion ? { height: 0, transition: INSTANT } : { height: 0, opacity: 0 }}
           transition={reduceMotion ? INSTANT : { height: SPRING_DEFAULT, opacity: BASE }}
-          className="overflow-hidden"
+          className="shrink-0 overflow-hidden"
         >
           <div className={cn(className)}>{children}</div>
         </motion.div>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A scrolled pane: its earlier lines are above its own top, not lost</title>
+<!-- A thread pane scrolled to its latest message holds its first lines above its top edge.
+     Scrolling the pane back reaches them, so they are not content that cannot be reached. -->
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; font: 16px/1.5 Georgia, serif; color: #14181d; background: #f4f1ea; }
+  main { max-width: 44rem; margin: 0 auto; padding: 24px; }
+  #thread { height: 240px; overflow-y: auto; border: 1px solid #555; padding: 0 16px; }
+  :focus-visible { outline: 3px solid #111; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Thread</h1>
+  <section id="thread" tabindex="0" aria-label="Thread"></section>
+</main>
+<script>
+  const thread = document.getElementById("thread");
+  for (let i = 1; i <= 30; i++) {
+    const p = document.createElement("p");
+    p.textContent = `Message ${i} in the thread`;
+    thread.append(p);
+  }
+  thread.scrollTop = thread.scrollHeight;
+</script>
+</body>
+</html>

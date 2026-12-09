@@ -1,15 +1,58 @@
 // What a measure run proved, kept where a caller can check it, and the one next step.
 //
 // Every run writes .pomeranian/measure-last.json in the folder it is run from: the address,
-// the steps file and a hash of it, the exit code and the failing checks. A result that
+// the steps file and a hash of it, the exit code, the failing checks and a fingerprint of
+// the project's files, so a later change to them is seen. A result that
 // says it was measured points to this file, and result-check.mjs compares the two, so a
 // "measured, 0 failing" is never only typed. A run that fails the same checks as the run
 // before it, on the same page and steps, and no fewer times, says so: that is no
 // progress, and the next round changes the approach or stops.
 
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+
+const OUTPUT = new Set([
+  "node_modules",
+  "dist",
+  "build",
+  "out",
+  "target",
+  "coverage",
+  "test-results",
+  "playwright-report",
+  "venv",
+  "__pycache__",
+]);
+
+/**
+ * A fingerprint of the files under `folder`: a hash of each file's path, size and time of
+ * last change, sorted. Every folder whose name starts with a dot, dependencies and what tools
+ * write (builds, coverage, test reports) are left out, so a rebuild or the run record never
+ * counts; the sources do. Over `cap` files, or a folder that cannot be read, gives null:
+ * not fingerprinted.
+ */
+export function fingerprint(folder, cap = 50_000) {
+  const lines = [];
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      if (entry.isDirectory() && (OUTPUT.has(entry.name) || entry.name.startsWith("."))) continue;
+      const at = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(at);
+      else {
+        const stat = lstatSync(at);
+        lines.push(`${path.relative(folder, at).split(path.sep).join("/")}\t${stat.size}\t${stat.mtimeMs}`);
+        if (lines.length > cap) throw new RangeError("too many files");
+      }
+    }
+  };
+  try {
+    walk(folder);
+  } catch {
+    return null;
+  }
+  return createHash("sha256").update(lines.sort().join("\n")).digest("hex");
+}
 
 // Every failing item, counted across widths and states: 30 contrast failures down to one
 // is progress even when the same check still fails.
@@ -64,6 +107,7 @@ export function recordRun(report, options, exit) {
     warn: report.warn,
     failing: failingOf(report),
     offending: offendingOf(report),
+    project: { folder: process.cwd(), fingerprint: fingerprint(process.cwd()) },
   };
   const previous = readPrevious(file);
   try {

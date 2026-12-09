@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f1ea" />
+    <title>Behind a modal: the page under an open dialog is inert</title>
+    <!-- With the dialog open, the faint caption on the picture and the page's two loud buttons sit
+     behind it, where no one reads or presses them: neither is judged. ?closed leaves the
+     dialog shut, so both are; ?covered lays a bar over the caption, so it is not. -->
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      body {
+        margin: 0;
+        font:
+          16px/1.5 Georgia,
+          serif;
+        color: #14181d;
+        background: #f4f1ea;
+      }
+      main {
+        max-width: 44rem;
+        margin: 0 auto;
+        padding: 24px;
+        display: grid;
+        gap: 16px;
+      }
+      .hero {
+        position: relative;
+        height: 150px;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .hero > img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .hero > p {
+        position: relative;
+        margin: 0;
+        padding: 16px;
+        font-size: 20px;
+        color: #fff;
+      }
+      .loud {
+        min-height: 44px;
+        padding: 10px 18px;
+        border: 0;
+        border-radius: 8px;
+        background: #c8102e;
+        color: #fff;
+        font: inherit;
+      }
+      .loud:active {
+        transform: scale(0.98);
+      }
+      dialog {
+        border: 1px solid #555;
+        border-radius: 8px;
+        padding: 24px;
+      }
+      :focus-visible,
+      .loud:focus {
+        outline: 3px solid #111;
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>A plan</h1>
+      <div class="hero">
+        <img alt="" width="640" height="150" id="pale" />
+        <p id="caption">Words over a pale morning sky</p>
+      </div>
+      <button class="loud" type="button" id="start">Start my free month</button>
+      <button class="loud" type="button" id="call" style="background: #1a4fd6">Book a call</button>
+    </main>
+    <dialog id="dlg" aria-labelledby="dt">
+      <h2 id="dt">Your details</h2>
+      <button class="loud" type="button" id="submit">Start my free month</button>
+    </dialog>
+    <script>
+      const svg = "<svg xmlns='http://www.w3.org/2000/svg' width='640' height='150'><rect width='640' height='150' fill='#eef3f9'/></svg>";
+      document.getElementById("pale").src = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+      if (location.search.includes("covered")) {
+        // A bar laid over the caption: what is under it is not read, so its contrast is not judged.
+        const r = document.querySelector(".hero > p").getBoundingClientRect();
+        const bar = document.createElement("div");
+        bar.textContent = "Shortcuts";
+        Object.assign(bar.style, {
+          position: "absolute",
+          left: `${r.left + scrollX - 8}px`,
+          top: `${r.top + scrollY - 8}px`,
+          width: `${r.width + 16}px`,
+          height: `${r.height + 16}px`,
+          background: "#14181d",
+          color: "#fff",
+          padding: "16px",
+          boxSizing: "border-box",
+        });
+        document.body.append(bar);
+      } else if (location.search.includes("clear")) {
+        // A clear layer over the caption (a card's stretched link) hides nothing: it is still judged.
+        const r = document.querySelector(".hero").getBoundingClientRect();
+        const link = document.createElement("a");
+        link.href = "#start";
+        link.setAttribute("aria-label", "Open the plan");
+        Object.assign(link.style, {
+          position: "absolute",
+          left: `${r.left + scrollX}px`,
+          top: `${r.top + scrollY}px`,
+          width: `${r.width}px`,
+          height: `${r.height}px`,
+        });
+        document.body.append(link);
+      } else if (!location.search.includes("closed")) {
+        const dlg = document.getElementById("dlg");
+        dlg.showModal();
+        // A second loud button inside the dialog is the one primary there; the page's is behind it.
+        dlg.querySelector("#submit").focus();
+      }
+    </script>
+  </body>
+</html>

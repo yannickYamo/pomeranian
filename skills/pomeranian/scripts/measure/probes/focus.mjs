@@ -45,7 +45,14 @@ export function pressTracker(h) {
   };
   const real = (event) => event.isTrusted && (lastReal = Date.now());
   addEventListener("pointerdown", (event) => real(event) && event.isPrimary && press(event), true);
-  const key = (event) => real(event) && !event.repeat && (event.key === "Enter" || event.key === " ") && press(event);
+  // Typing is not pressing: a space inside a text field is a letter, not a press.
+  const typing = (el) =>
+    el?.isContentEditable ||
+    el?.matches?.(
+      "textarea,input:not([type=checkbox],[type=radio],[type=button],[type=submit],[type=reset],[type=file],[type=range],[type=color])",
+    );
+  const key = (event) =>
+    real(event) && !event.repeat && (event.key === "Enter" || (event.key === " " && !typing(event.target))) && press(event);
   addEventListener("keydown", key, true);
   addEventListener("input", real, true);
   // A library that forwards a real press (a label to its field, a button to a file
@@ -179,7 +186,11 @@ function settledModalFocus() {
   };
   const read = () => {
     const a = document.activeElement;
-    const inside = [...document.querySelectorAll("[data-pomeranian-modal]")].some((d) => d.contains(a));
+    // A native modal <dialog> makes the page inert; Tab past its last control goes to the
+    // browser's own controls, which the page reads as body: that is not an escape.
+    const native = !!document.querySelector("dialog[data-pomeranian-modal]:modal");
+    const inside =
+      [...document.querySelectorAll("[data-pomeranian-modal]")].some((d) => d.contains(a)) || (native && (!a || a === document.body));
     const text = (a?.textContent || "").trim().replace(/\s+/g, " ").slice(0, 30);
     return { inside, name: `${a ? a.tagName.toLowerCase() : "nothing"} "${text}"` };
   };

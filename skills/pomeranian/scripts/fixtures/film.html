@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>A panel that overshoots as it opens</title>
+    <!-- Pressing Open grows the panel past its size and back over 600 ms: a still at the end
+     shows nothing wrong; the film shows the overshoot. -->
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      body {
+        margin: 0;
+        font:
+          18px/1.5 system-ui,
+          sans-serif;
+        color: #14181d;
+        background: #fff;
+        padding: 24px;
+      }
+      button {
+        min-height: 44px;
+        padding: 0 20px;
+        font: inherit;
+        touch-action: manipulation;
+      }
+      button:active {
+        transform: scale(0.98);
+      }
+      .panel {
+        margin-top: 24px;
+        width: 280px;
+        height: 160px;
+        background: #1f4fd6;
+        color: #fff;
+        padding: 16px;
+        border-radius: 12px;
+        transform-origin: top left;
+        display: none;
+      }
+      .open .panel {
+        display: block;
+        animation: pop 600ms linear;
+      }
+      @keyframes pop {
+        0% {
+          transform: scale(0.4);
+        }
+        50% {
+          transform: scale(1.35);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .open .panel {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Today's orders</h1>
+      <button type="button" onclick="document.body.classList.add('open')">Open</button>
+      <div class="panel">Order 14: two loaves, ready at nine.</div>
+    </main>
+  </body>
+</html>

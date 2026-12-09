@@ -6,7 +6,8 @@ import { mkdirSync, mkdtempSync, readFileSync, realpathSync, utimesSync, writeFi
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
-import { contradictions, problems, schema, standing, unbacked } from "../measure/result-rules.mjs";
+import { fingerprint } from "../measure/record.mjs";
+import { contradictions, problems, schema, standing, toolProblems, unbacked } from "../measure/result-rules.mjs";
 
 const good = JSON.parse(readFileSync(new URL("../fixtures/result-good.json", import.meta.url), "utf8"));
 const home = process.cwd();
@@ -93,8 +94,9 @@ test("a receipt is found beside the result too", () => {
   assert.deepEqual(unbacked(backed(), path.join(elsewhere, "result.json")), []);
 });
 
-// The status a caller accepts or not: verified needs a clean measure and a fresh judge's
-// ship, both after the last file written; one of the two is provisional; neither, unverified.
+// The status a caller accepts or not: verified needs a clean measure that walked a journey,
+// on the project as it is now, and a fresh judge's ship written after it; one of the two is
+// provisional; neither, unverified.
 const shipped = (fields = {}) =>
   backed({
     verdict: "ship",
@@ -107,29 +109,81 @@ const shipped = (fields = {}) =>
     ...fields,
   });
 const later = (file, seconds) => utimesSync(file, new Date(Date.now() + seconds * 1000), new Date(Date.now() + seconds * 1000));
+// A clean run record of the project as it is now, with a walk.
+const measuredNow = (fields = {}) =>
+  runRecord({
+    exit: 0,
+    at: new Date().toISOString(),
+    steps: { file: "walk.mjs", sha256: "0" },
+    project: { folder, fingerprint: fingerprint(folder) },
+    ...fields,
+  });
 
-test("a clean measure and a fresh judge's ship after the last write is verified", () => {
+test("a clean measure along a journey and a fresh judge's ship after it is verified", () => {
   writeFileSync("app.tsx", "x");
-  later("app.tsx", -60);
-  runRecord({ exit: 0, at: new Date().toISOString() });
+  measuredNow();
   writeFileSync(".pomeranian/judge-walk.md", "Verdict: ship\n- all checks pass");
   assert.deepEqual(standing(shipped(), resultFile), { status: "verified", why: [] });
 });
 
-test("a file written after the measure and the judge leaves the result unverified", () => {
+test("a file changed after the measure leaves it unmeasured, whatever files_written says", () => {
   writeFileSync("app.tsx", "x");
-  runRecord({ exit: 0, at: new Date(Date.now() - 60_000).toISOString() });
+  measuredNow();
+  writeFileSync(".pomeranian/judge-walk.md", "Verdict: ship");
+  writeFileSync("other.css", "y");
+  const { status, why } = standing(shipped({ files_written: [] }), resultFile);
+  assert.equal(status, "provisional");
+  assert.match(why.join(), /files changed after the measure/);
+});
+
+test("the run record, tools' caches and node_modules do not count as the project", () => {
+  writeFileSync("app.tsx", "x");
+  measuredNow();
+  mkdirSync(".cache");
+  writeFileSync(".cache/x", "1");
+  mkdirSync("node_modules");
+  writeFileSync("node_modules/y", "1");
+  writeFileSync(".pomeranian/result.json", "{}");
+  writeFileSync(".pomeranian/judge-walk.md", "Verdict: ship");
+  assert.equal(standing(shipped(), resultFile).status, "verified");
+});
+
+test("a measure with no walk, or no fingerprint, is not a verified measure", () => {
+  writeFileSync(".pomeranian/judge-walk.md", "Verdict: ship");
+  measuredNow({ steps: null });
+  assert.match(standing(shipped(), resultFile).why.join(), /walked no journey/);
+  measuredNow({ project: { folder, fingerprint: null } });
+  assert.match(standing(shipped(), resultFile).why.join(), /no project fingerprint/);
+});
+
+test("a judge report older than the measure does not count", () => {
   writeFileSync(".pomeranian/judge-walk.md", "Verdict: ship");
   later(".pomeranian/judge-walk.md", -60);
-  later("app.tsx", 0);
+  measuredNow();
   const { status, why } = standing(shipped(), resultFile);
-  assert.equal(status, "unverified");
-  assert.match(why.join(), /after the measure/);
-  assert.match(why.join(), /after the judge/);
+  assert.equal(status, "provisional");
+  assert.match(why.join(), /older than the measure/);
+});
+
+test("a project too large to fingerprint gives no fingerprint", () => {
+  writeFileSync("a", "1");
+  writeFileSync("b", "1");
+  assert.equal(fingerprint(folder, 1), null);
+  assert.match(fingerprint(folder), /^[0-9a-f]{64}$/);
+});
+
+test("a rebuild after the measure leaves the fingerprint alone; a source change does not", () => {
+  writeFileSync("page.html", "1");
+  const before = fingerprint(folder);
+  mkdirSync("dist", { recursive: true });
+  writeFileSync("dist/page.html", "2");
+  assert.equal(fingerprint(folder), before);
+  writeFileSync("page.html", "22");
+  assert.notEqual(fingerprint(folder), before);
 });
 
 test("self-reviewed, an empty judge report or no measure is at most provisional", () => {
-  runRecord({ exit: 0, at: new Date().toISOString() });
+  measuredNow();
   writeFileSync(".pomeranian/judge-walk.md", "");
   assert.equal(standing(shipped({ self_reviewed: true }), resultFile).status, "provisional");
   assert.match(standing(shipped(), resultFile).why.join(), /does not open with Verdict: ship/);
@@ -155,4 +209,18 @@ test("a journey the caller names must be the one the measure walked", () => {
   runRecord({ exit: 0, steps: { file: "journey.walk.mjs", sha256: sha } });
   assert.deepEqual(unbacked(shipped(), resultFile, "journey.walk.mjs"), []);
   assert.match(unbacked(shipped(), resultFile, "missing.walk.mjs").join(), /cannot be read/);
+});
+
+test("an evaluation stops when judged and skips the tools that only make", () => {
+  const evaluation = { ...good, mode: "evaluate", verdict: "not yet", blockers: ["J-1: the thread gets 91 px"], stopped_by: "evaluated" };
+  assert.deepEqual(
+    contradictions(evaluation).filter((p) => /stopped|evaluat/.test(p)),
+    [],
+  );
+  assert.match(contradictions({ ...evaluation, stopped_by: "round limit" }).join(), /stopped by "evaluated"/);
+  assert.match(contradictions({ ...good, stopped_by: "evaluated" }).join(), /needs result.mode "evaluate"/);
+  const skip = { tool: "animate", part: "motion", ran: false, skipped_why: "evaluating: it makes motion, it has no critic" };
+  assert.deepEqual(toolProblems({ ...evaluation, tools: [skip] }), []);
+  assert.match(toolProblems({ ...good, tools: [skip] }).join(), /only when result.mode is evaluate/);
+  assert.equal(standing({ ...evaluation, verdict: "ship", blockers: [] }, "x.json").status, "evaluated");
 });

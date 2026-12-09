@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync, realpathSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
-import { recordRun, recordStopped } from "../measure/record.mjs";
+import { fingerprint, recordRun, recordStopped } from "../measure/record.mjs";
 
 const home = process.cwd();
 let folder;
@@ -77,4 +77,16 @@ test("a run that stops replaces the record, so an older one never stands in for 
   recordStopped("--steps: walk.mjs does not exist");
   assert.equal(record().exit, 2);
   assert.equal(record().states, 0);
+});
+
+test("the record fingerprints the project it was run from, and its own writes leave that alone", () => {
+  writeFileSync(path.join(folder, "app.tsx"), "x");
+  recordRun(report(), options(), 0);
+  const { project } = record();
+  assert.equal(project.folder, folder);
+  assert.equal(project.fingerprint, fingerprint(folder));
+  recordRun(report(), options(), 0);
+  assert.equal(record().project.fingerprint, project.fingerprint);
+  writeFileSync(path.join(folder, "app.tsx"), "changed");
+  assert.notEqual(fingerprint(folder), project.fingerprint);
 });

@@ -19,13 +19,17 @@ const VALUE_FLAGS = new Set([
   "sample",
   "summary",
   "config",
+  "film",
+  "film-fps",
+  "film-ms",
 ]);
-const SWITCHES = new Set(["decision", "json", "dark", "help", "page", "axe", "full-shots", "agent-walk"]);
+const SWITCHES = new Set(["decision", "json", "dark", "help", "page", "sweep", "axe", "full-shots", "agent-walk"]);
 const DEFAULT_TIMEOUT_S = 30;
 const MAX_TIMEOUT_S = 3600;
 export const USAGE =
-  'usage: node measure.mjs <url> [--widths 1280,390] [--steps <file.mjs>] [--scale 13,15,20] [--decision] [--press "<selector>"] [--dark] [--page] [--sample <hosts|none>] [--wait <ms>] [--max <n>] [--json]\n' +
+  'usage: node measure.mjs <url> [--widths 1280,390] [--steps <file.mjs>] [--scale 13,15,20] [--decision] [--press "<selector>"] [--dark] [--page] [--sweep] [--sample <hosts|none>] [--wait <ms>] [--max <n>] [--json]\n' +
   '                        [--ready "<selector>"] [--timeout <s>] [--shots <dir>] [--full-shots] [--agent-walk] [--inventory <file.json>] [--compare <before.json>] [--har <file.har>] [--summary <file.md>] [--axe] [--config <file.json>]\n' +
+  '                        [--film "<selector>"|scroll|pointer] [--film-fps 12] [--film-ms 1200]\n' +
   "See optional/verify.md for what it checks and how to write a steps file.";
 
 // The flags as written: `--name value`, `--name=value` or a switch; the first bare word is the url.
@@ -69,7 +73,14 @@ export function readFlags(argv) {
 export function parseArgs(argv) {
   const { url, flags } = readFlags(argv);
   const numbers = (text) => String(text).split(",").map(Number);
-  for (const name of ["widths", "scale"]) {
+  // A width may name its height too, as in 1366x768: a laptop screen is shorter than the default 800.
+  const sizes = String(flags.widths ?? "1280,390")
+    .split(",")
+    .map((s) => s.trim().split("x").map(Number));
+  if (!sizes.every(([w, hgt]) => w > 0 && (hgt === undefined || hgt > 0)))
+    throw new Error("--widths needs numbers, as in 1280,390 or 1366x768");
+  if (new Set(sizes.map(([w]) => w)).size < sizes.length) throw new Error("--widths names a width twice");
+  for (const name of ["scale"]) {
     if (flags[name] !== undefined && !numbers(flags[name]).every((n) => n > 0)) throw new Error(`--${name} needs numbers, as in 1280,390`);
   }
   const timeout = Number(flags.timeout ?? DEFAULT_TIMEOUT_S);
@@ -82,13 +93,15 @@ export function parseArgs(argv) {
       .filter(Boolean);
   return {
     url,
-    widths: numbers(flags.widths ?? "1280,390"),
+    widths: sizes.map(([w]) => w),
+    heights: Object.fromEntries(sizes.filter(([, hgt]) => hgt).map(([w, hgt]) => [w, hgt])),
     scale: flags.scale ? numbers(flags.scale) : null,
     steps: flags.steps ?? null,
     press: flags.press ?? null,
     decision: Boolean(flags.decision),
     dark: Boolean(flags.dark),
     page: Boolean(flags.page),
+    sweep: Boolean(flags.sweep || flags.page),
     help: Boolean(flags.help),
     json: Boolean(flags.json),
     maxShown: count(flags.max, 6, "--max"),
@@ -105,6 +118,9 @@ export function parseArgs(argv) {
     summary: flags.summary ?? null,
     axe: Boolean(flags.axe),
     config: flags.config ?? null,
+    film: flags.film
+      ? { what: flags.film, fps: count(flags["film-fps"], 12, "--film-fps") || 12, ms: count(flags["film-ms"], 1200, "--film-ms") }
+      : null,
     limits: LIMITS,
   };
 }

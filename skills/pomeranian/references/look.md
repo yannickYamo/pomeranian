@@ -14,7 +14,7 @@ restate them.
 
 Hold every screen against the best work in its category, never the average. Name two or
 three products to put the pictures beside, at least one art-level for the register:
-linear.app for a product people work in, tesser.sh for a developer tool's page,
+linear.app for a product people work in, vercel.com for a developer tool's page,
 getswan.com for a business product's page, the top store listings of the category for a
 phone app, arthurenard.me for an expressive personal site. Study their qualities; never
 copy their world, images or shaders.
@@ -25,7 +25,8 @@ restraint** (one ground, ink, accent and primary action); **craft in every detai
 could tell which product it is with the logo covered.
 
 With no reference from the owner, gather nine to twelve real shipped screens of the
-category before the look (`from-a-reference.md` for how to capture them), study three
+category before the look (`from-a-reference.md` for how to capture them; unattended, the
+brief's Bar products captured by script, or, offline, named and marked unverified), study three
 closely, and write in the brief what they share: that is the floor, and the world is
 what this product adds above it.
 
@@ -33,7 +34,15 @@ what this product adds above it.
 
 Before any screen, write it in the brief:
 
-> **This product is [a world]**, and its answer is drawn as **[the device]**.
+> **This product is [a world]**, and its answer is drawn as **[the picture]**, where
+> people [do the main task].
+
+**The world is the picture.** On a public page or a visited screen it leads the first
+screen, roughly 35 to 55% of it at both widths, and the main task runs through it: people
+pay by tapping their plate on a drawn table. A world shown as a column, a thin line per
+row or a tag beside the headline was written, not drawn. This craft is Pomeranian's own:
+one idea from the subject, drawn large, in committed colour and type; the tools then
+polish it.
 
 Find it in the customer card, in this order: the object already in their hands (a jar of
 coins, a paper ticket, a key); the place where the moment happens (a track, a market
@@ -41,9 +50,11 @@ stall, a workshop bench); the craft or tradition of the field (a timetable, a le
 map, a type specimen); the feeling after success (calm, pride, relief), which sets the
 tempo and the temperature of the palette.
 
-A tool gets a quieter world: a material (a drafting table, an instrument panel, ruled
-paper, precise dark glass) shown through type, one signature figure, the colour of state
-and one drawn element, never on top of the data.
+A screen worked in all day keeps its world in the main working element instead: the
+queue is a film strip of tickets coloured by lateness, the ledger is the table people
+edit. Quiet drops ornament, never the world. On any surface the answer and the primary
+action (a queue's reply box) are on the first screen at every width, picture or not; on
+a phone the task comes before or inside the picture, never after a screenful of it.
 
 The world is the owner's to change and never theirs to supply: offer it as an open
 decision, already built. A personal site is the exception, drawn out of the person with
@@ -104,11 +115,11 @@ brand file still winning on colour, face and voice; else directions dealt by the
 from the brief, one kept and written into `DESIGN.md`, the brand from then on.
 Never the first palette, face or layout that comes to mind.
 
-The register sets the world's volume:
+The register sets the decoration, never whether the world is drawn:
 
 | Register | The world shows in | Motion |
 |---|---|---|
-| **Worked in all day** (editor, inbox, dashboard) | A face set for density, one designed figure, the colour of state, one drawn element | The touch; an added effect only when the brief asks |
+| **Worked in all day** (editor, inbox, dashboard) | The main working element drawn in it, a face set for density, the colour of state | The touch, and motion that serves the task |
 | **Visited** (order, track, book) | Every screen: the ground, the device, the figure | The value and trust moments with character |
 | **Public page** (landing, pricing, portfolio) | The whole first screen: the world is the argument | One signature move, an entrance with room |
 
@@ -166,8 +177,8 @@ summary.
 | A selected state shown by a bar down the left edge | A fill, a weight or a colour |
 | A consumer or public first view with over three major regions or five visible actions | One main task; simplify the rest away |
 
-A ban moves the model to the next usual look: judge tells in clusters and replace what
-is taken away with the world's own idea. `scripts/measure.mjs` catches
+A tell is fixed toward the world, never toward neutral: grey and a safe face are the
+next usual look. Judge tells in clusters. `scripts/measure.mjs` catches
 the measurable ones; the rest is the loop.
 
 ## 10. The look loop
@@ -177,10 +188,10 @@ Run by someone who did not build it, after the build's checks pass:
    --shots`, `optional/verify.md`).
 2. **Put it beside the bar**, captured the same way (`designlang` tokens, a screenshot,
    store pictures).
-3. **Ask five questions:** could this be another product with the logo covered? Is the
-   world in the first screen, at the register's volume? Is the answer the hero? Would the
-   drawing pass as a designer's? What would the best designer in this category change
-   first? Each pass or fail, with the picture that proves it.
+3. **Ask four questions:** could this be another product with the logo covered? Is the
+   world drawn (the picture, or on a work screen the working element), the task and its
+   primary action in the first view? Would the drawing pass as a designer's? What would
+   the best designer in this category change first? Each pass or fail, with the picture that proves it.
 4. **Refine** through the tool that made the part (Impeccable `polish`, a Taste redraw of
    one slot, the motion skill), then look again. At most two rounds; a third means the
    direction was wrong, so take the next.

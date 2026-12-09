@@ -18,17 +18,19 @@ The builder does steps 1, 3 and 7 to 10. Steps 2 and 4 to 6 are the reviewers' w
    ```
    node <this skill>/scripts/measure.mjs <url> --steps <screen.walk.mjs> --scale <the project's type sizes>
    ```
+   A public page adds `--page`: it also scrolls top to end, failing a picture over words
+   or words unreadable on a moving scene at any stop, and a largest paint over 4 s.
 4. **Read the copy** as the user: the outcome said once, in one vocabulary; every count
    has its rows; one quantity reads the same everywhere.
 5. **Press every button** that claims to lead somewhere: it lands on the exact box, with
    focus in it. Close every overlay: focus returns to what opened it.
 6. **Hostile inputs:** the standing fragments in the steps, then `break-ui` beyond them.
 7. **Reduced motion on:** nothing moves, nothing loops, nothing waits.
-8. **Motion, if any changed:** `delight.md` section 9.
+8. **Motion, if any changed:** `delight.md` section 9, judged from `--film` sheets.
 9. **A public page:** the two detectors of what reads as generated, if installed, then
    Lighthouse through the chrome-devtools tools:
    ```
-   node <design-taste-frontend>/scripts/inspect.mjs <url>
+   node <design-taste-frontend>/scripts/inspect.mjs <page> --widths 1440,390   # a public page
    <impeccable>/scripts/impeccable detect <url>
    ```
 10. **A reference was given:** the build beside it, differences listed
@@ -45,8 +47,14 @@ export default async function steps({ page, check, phone }) {
 }
 ```
 - **End on the outcome with the brief's budget:** `check(name, { presses, seconds })`
-  fails a state reached over budget; a see-now job ends `check("answer", { presses: 0 })`
+  fails a state reached over budget, presses counted from the walk's start; a see-now job ends `check("answer", { presses: 0 })`
   before any press.
+- **Name the answer:** `await answer("#zone")` after a `check` fails that state when the
+  element the customer came for is outside the first view at that width, or covered by
+  anything painted over it (a stamp, a badge, a bar), even one the pointer passes through.
+- **See each press land:** `await seen("#summary")` after a press and its `check` fails
+  that state when what the press changed is outside the view where the walk left it, or
+  covered: a row far down a list that updates a summary scrolled off above it.
 - **Only grows.** A fix round may add assertions, never drop or loosen one, so a
   regression fails at once. Names are kept per width, and one that goes missing is
   warned; a step removed on purpose is retired by deleting its name from
@@ -77,6 +85,22 @@ export default async function steps({ page, check, phone }) {
 - With `--agent-walk`, every press must land on a control with a role and a name, and a
   click by script fails. Write the steps by role and name (`getByRole`, `getByLabel`).
   It passing means an agent can use the product (`references/beyond-the-screen.md`).
+
+## Which tools ran, and why
+```
+node <this skill>/scripts/route.mjs BRIEF.md                         # the tools this brief calls, each with its reason
+node <this skill>/scripts/result-check.mjs result.json --brief BRIEF.md
+node <this skill>/scripts/report.mjs                                 # across runs
+```
+- The result's `tools` ledger names each routed tool as run, with its output as a receipt,
+  or why not. A routed, installed tool missing from it, or skipped for time at `standard`
+  or `thorough`, is a problem; a receipt that does not exist is one too.
+- Each check appends a line to `.pomeranian/runs.jsonl`: status, verdict, the tools that
+  ran and why others did not, rounds, the stop, cost and the measure's failing checks.
+  `report.mjs` turns them into each tool's run rate, the top skip reasons and the checks
+  that fail most, so a tool that keeps being skipped shows before it costs a release.
+- `POMERANIAN_TOOLS_DIR` points the routing at another folder of installed tools; a test
+  uses it so the machine's own never count.
 
 ## Slow pages, pictures and redesigns
 

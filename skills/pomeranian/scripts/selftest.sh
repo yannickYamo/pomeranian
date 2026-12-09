@@ -140,6 +140,7 @@ spawn run bad-ready "$base/bad.html" --widths 1280,390 --ready "body"
 spawn run rules "$base/rules.html" --widths 390
 spawn run form "$base/form.html" --widths 390 --steps "$here/fixtures/form.walk.mjs"
 spawn run form-good "$base/form.html?good" --widths 390 --steps "$here/fixtures/form.walk.mjs"
+spawn run typing "$base/form.html?good" --widths 390 --steps "$here/fixtures/typing.walk.mjs"
 spawn run states "$base/states.html" --widths 390 --steps "$here/fixtures/states.walk.mjs"
 spawn run states-good "$base/states.html?good" --widths 390 --steps "$here/fixtures/states.walk.mjs"
 spawn run states-long "$base/states.html?good&long" --widths 390 --steps "$here/fixtures/states.walk.mjs"
@@ -160,6 +161,23 @@ spawn run media "$base/media.html" --widths 1280
 spawn run media-good "$base/media.html?good" --widths 1280,390
 spawn run onpicture "$base/onpicture.html" --widths 1280
 spawn run onpicture-good "$base/onpicture.html?good" --widths 1280
+spawn run behind-modal "$base/behind-modal.html" --widths 1280
+spawn run behind-modal-closed "$base/behind-modal.html?closed" --widths 1280
+spawn run behind-modal-covered "$base/behind-modal.html?closed,covered" --widths 1280
+spawn run behind-modal-clear "$base/behind-modal.html?closed,clear" --widths 1280
+spawn run sweep "$base/sweep.html" --widths 1280 --sweep
+spawn run sweep-ok "$base/sweep.html?ok" --widths 1280 --sweep
+spawn run jank "$base/jank.html" --widths 1280 --sweep
+spawn run jank-ok "$base/jank.html?ok" --widths 1280 --sweep
+spawn run film-pointer "$base/film.html" --widths 1280 --film pointer --shots "$work/film-pointer"
+spawn run slow-paint "$base/slow-paint.html" --widths 390 --sweep
+spawn run slow-paint-ok "$base/slow-paint.html?ok" --widths 390 --sweep
+spawn run phone-nav "$base/phone-nav.html" --widths 1280,390
+spawn run phone-nav-ok "$base/phone-nav.html?ok" --widths 390
+spawn run phone-nav-tabs "$base/phone-nav.html?tabs" --widths 390
+spawn run film "$base/film.html" --widths 1280 --film "text=Open" --shots "$work/film"
+spawn run film-none "$base/film.html" --widths 1280 --film "#missing"
+spawn run scrolled-pane "$base/scrolled-pane.html" --widths 1280
 spawn run reach "$base/reach.html" --widths 1280,390 --summary "$work/reach.md"
 spawn run reach-scalable "$base/reach.html?scalable" --widths 390 --summary "$work/reach.md"
 run summary-locked "$base/good.html" --widths 1280 --summary "$work/no-such-folder/s.md"
@@ -190,6 +208,15 @@ spawn run dark-dark "$base/dark.html" --widths 1280 --dark
 spawn run stepped-reload "$base/stepped.html" --widths 1280 --steps "$here/fixtures/reload.walk.mjs"
 spawn run flags "$base/stepped.html" --widths 1280 --decision --json --wait 0
 spawn run label "$base/label.html" --widths 1280 --steps "$here/fixtures/label.walk.mjs"
+# The answer the steps name: covered by a stamp the pointer passes through, below the phone's
+# first view, then seen.
+spawn run answer-covered "$base/answer.html" --widths 390 --steps "$here/fixtures/answer.walk.mjs"
+spawn run answer-low "$base/answer.html?low" --widths 390 --steps "$here/fixtures/answer.walk.mjs"
+spawn run answer-good "$base/answer.html?good" --widths 1280,390 --steps "$here/fixtures/answer.walk.mjs"
+# The result of a press: off above a phone's view after a row far down the list is pressed,
+# then kept in view.
+spawn run seen-off "$base/seen.html" --widths 390 --steps "$here/fixtures/seen.walk.mjs"
+spawn run seen-good "$base/seen.html?good" --widths 1280,390 --steps "$here/fixtures/seen.walk.mjs"
 # Refused before a browser starts.
 run width-abc "$base/good.html" --widths abc
 run unknown-flag "$base/good.html" --step "$here/fixtures/steps.mjs"
@@ -220,7 +247,7 @@ for want in \
   "more than one loud button" "transition on all properties" "transition longer than 500 ms" \
   "ease-in on an interface transition" "animates from scale(0)" "enters or leaves through scale(0)" \
   "no prefers-reduced-motion rule" "no :active style" "text under 12 px" "layout shift over 0." \
-  "text is cut off by its box" "text sits on other text" "WARN distinct type sizes on the page" "image without reserved size" \
+  "FAIL text is cut off part way by its box" "text sits on other text" "WARN distinct type sizes on the page" "image without reserved size" \
   "- .tiny" "- .cta (800 ms)" "- p.clip" "span.over \"Text laid over\" and span.under"; do
   expect bad.html "$want"; count=$((count + 1))
 done
@@ -259,6 +286,23 @@ expect "dark.html --dark" "FAIL text contrast under WCAG AA"
 expect "dark.html --dark" "p#note"
 use label
 expect "label.html" "INFO the walk to this state: 1 press,"
+use answer-covered
+expect "answer.html" "FAIL the answer is covered by another element"
+expect "answer.html" "p#zone \"Harbour North\" under span \"COVERED\""
+refuse "answer.html" "the answer is outside the first view"
+use answer-low
+expect "answer.html?low" "FAIL the answer is outside the first view"
+refuse "answer.html?low" "the answer is covered"
+use answer-good
+expect "answer.html?good" "0 failing check(s), 0 warning(s)"
+refuse "answer.html?good" "FAIL the answer"
+use seen-off
+expect "seen.html" "FAIL the result of the press is outside the view"
+expect "seen.html" "the view shows 0–844 px"
+refuse "seen.html" "the result of the press is covered"
+use seen-good
+expect "seen.html?good" "0 failing check(s), 0 warning(s)"
+refuse "seen.html?good" "FAIL the result"
 # --json prints the report as JSON, --decision tightens the word budget, --wait sets the settle.
 use flags
 node -e 'const r = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); process.exit(r.fail === 0 && r.widths.length === 1 ? 0 : 1)' "$out" ||
@@ -532,6 +576,64 @@ use media-good
 expect "media.html?good" "0 failing check(s)"
 refuse "media.html?good" "a video"
 
+# Behind an open modal the page is inert: its caption and its loud button are not judged.
+use behind-modal
+refuse behind-modal.html "p#caption"
+refuse behind-modal.html "more than one loud button"
+use behind-modal-closed
+expect behind-modal.html?closed "- p#caption"
+expect behind-modal.html?closed "more than one loud button"
+
+use behind-modal-covered
+refuse "behind-modal.html?closed,covered" "p#caption"
+use behind-modal-clear
+expect "behind-modal.html?closed,clear" "- p#caption"
+
+# Scrolled top to end: a picture over the words and pale words on a pale canvas, found
+# only further down; set clear, nothing is raised.
+use sweep
+expect sweep.html "FAIL a picture is painted over text while scrolling"
+expect sweep.html "- p \"These words sit under a picture"
+expect sweep.html "FAIL text over a moving picture under WCAG AA while scrolling"
+expect sweep.html "- p \"Pale words over a pale moving sky.\""
+use jank
+expect jank.html "WARN frames dropped while scrolling"
+expect jank.html "WARN frames dropped while the pointer moves"
+use jank-ok
+refuse "jank.html?ok" "frames dropped"
+expect "jank.html?ok" "frames while scrolling"
+use film-pointer
+expect "film.html pointer" "film-1280.png: 15 frames over 1167 ms"
+use sweep-ok
+refuse "sweep.html?ok" "painted over text while scrolling"
+refuse "sweep.html?ok" "under WCAG AA while scrolling"
+use slow-paint
+expect slow-paint.html "FAIL the largest paint landed late (over 4 s) on a slow phone"
+use slow-paint-ok
+refuse "slow-paint.html?ok" "the largest paint landed"
+use phone-nav
+expect phone-nav.html "FAIL the navigation is gone on the phone, with no menu to open it"
+use phone-nav-ok
+refuse "phone-nav.html?ok" "the navigation is gone"
+use phone-nav-tabs
+refuse "phone-nav.html?tabs" "the navigation is gone"
+use film
+expect film.html "film-1280.png: 15 frames over 1167 ms"
+# The movement itself was painted, not only the still before it.
+grep -qE "film-1280.png: .*, ([2-9]|[1-9][0-9]+) painted" "$out" || { echo "film: the movement was not painted"; status=1; }
+[ -s "$work/film/film-1280.png" ] || { echo "film: no contact sheet was written"; status=1; }
+use film-none
+expect "film.html #missing" "FAIL film: nothing to set moving"
+
+# A pane scrolled to its latest line still reaches its first: nothing is lost above the top.
+use scrolled-pane
+refuse scrolled-pane.html "content above the top cannot be reached"
+
+# Spaces typed into a text field are letters, not presses.
+use typing
+expect "form.html typing" "the walk to this state: 1 press"
+refuse "form.html typing" "over budget"
+
 # Text on a picture is judged against the pixels behind it, not the page's colour.
 use onpicture
 expect onpicture.html "FAIL text on a picture under WCAG AA (read from the pixels behind it)"
@@ -702,6 +804,10 @@ sed 's/"verdict": "not yet"/"verdict": "ship"/' "$here/fixtures/result-good.json
 check_result "$work/result-contradiction.json"
 [ "$?" -eq 1 ] || { echo "result-check: ship with blockers open did not exit 1"; status=1; }
 expect "result contradiction" "result says ship with blockers open"
+# An evaluation is its own status, never verified.
+sed -e 's/"stopped_by": "round limit"/"stopped_by": "evaluated", "mode": "evaluate"/' "$here/fixtures/result-good.json" >"$work/result-evaluated.json"
+check_result "$work/result-evaluated.json" || { echo "result-check: a valid evaluation did not exit 0"; status=1; }
+expect "result evaluated" "result: valid, evaluated"
 # Not measured is allowed only with the reason given.
 sed -e 's/"measure_exit": 1/"measure_exit": null/' -e 's/"not_verified": \[[^]]*\]/"not_verified": []/' "$here/fixtures/result-good.json" >"$work/result-unmeasured.json"
 check_result "$work/result-unmeasured.json"
@@ -748,14 +854,83 @@ DIR=noprogress run noprogress-4 "$base/bad.html" --steps "$work/no-such-steps.mj
 grep -q '"exit": 2' "$work/noprogress/.pomeranian/measure-last.json" || { echo "measure: a stopped run left the older record in place"; status=1; }
 echo '{"cases": []}' >"$work/no-cases.json"; echo '{}' >"$work/no-picks.json"
 if node "$here/selection-eval.mjs" "$work/no-cases.json" "$work/no-picks.json" >"$out" 2>&1; then echo "selection-eval: an empty eval passed"; status=1; fi
-# Checked where a passing run left its record, which the example names as its receipt.
-DIR=example run example "$base/good.html" --widths 1280
+# Checked where a passing walk left its record, which the example names as its receipt; then
+# a file changed in the project after the measure takes "verified" away.
+DIR=example run example "$base/answer.html?good" --widths 1280 --steps "$here/fixtures/answer.walk.mjs"
 echo "Verdict: ship" >"$work/example/.pomeranian/judge-walk.md"
 (cd "$work/example" && check_result "$work/agent-result.json" --require verified) || { echo "result-check: the example in agents/pomeranian.md is not verified"; cat "$out"; status=1; }
+echo "changed" >"$work/example/app.css"
+(cd "$work/example" && check_result "$work/agent-result.json" --require verified)
+[ "$?" -eq 1 ] && grep -q "files changed after the measure" "$out" || { echo "result-check: a file changed after the measure stayed verified"; cat "$out"; status=1; }
 # Called through a symlink (as /tmp is on some systems), it still checks.
 ln -s "$here" "$work/scripts-link"
 node "$work/scripts-link/result-check.mjs" "$here/fixtures/result-bad.json" >"$out" 2>&1
 [ "$?" -eq 1 ] || { echo "result-check: through a symlink, the bad result did not exit 1"; status=1; }
+
+# Tool routing and the ledger, against a fixture folder of installed tools so the machine's own
+# never count: Taste directs the public page and its app run advises the app screen, a missing tool "not installed"; a ledger that ran
+# every routed tool passes with its summary, one skipped for time or left out is named, and
+# every check left a line that report.mjs reads.
+tools_env="POMERANIAN_TOOLS_DIR=$here/fixtures/tools"
+env "$tools_env" node "$here/route.mjs" "$here/fixtures/brief-public.md" >"$out" 2>&1 || { echo "route: the public brief did not exit 0"; status=1; }
+expect "route public" "design-taste-frontend"
+expect "route public" "not installed: every finish, after make-interfaces-feel-better"
+env "$tools_env" node "$here/route.mjs" "$here/fixtures/brief-app.md" >"$out" 2>&1
+expect "route app" "its app run (references/app-screens.md) advises beside Impeccable"
+expect "route app" "user-entered content: worst-case data"
+refuse "route app" "around a model"
+env "$tools_env" node "$here/route.mjs" "$here/fixtures/brief-loose.md" >"$out" 2>&1
+expect "route loose" "route: visited, job see now"
+expect "route loose" "(needs guessed from the brief's words; fill the Needs line)"
+node "$here/tune.mjs" "$base/tune.html" --dial cell=4,16 --clip 0,0,200,150 --width 600 --height 400 --wait 200 --out "$work/tune.png" >"$out" 2>&1
+expect "tune" "tune: 2 combinations in $work/tune.png"
+[ -s "$work/tune.png" ] || { echo "tune: no sheet was written"; status=1; }
+echo "the tool's report" >"$work/receipt.txt"
+for step in scan layout type critique polish finish verdict; do
+  node "$here/trace.mjs" add "$work" ledger review_step "{\"step\":\"$step\",\"tool\":\"t\",\"findings\":1,\"fixed\":1}"
+done
+env "$tools_env" node "$here/route.mjs" "$here/fixtures/brief-app.md" --json \
+  | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+g.tools = r.tools.map((t) => ({ tool: t.options ? t.options[0] : t.tool, part: t.part, why: t.why, ran: t.installed, ...(t.installed ? { receipt: "receipt.txt", ...(t.commands && { commands: t.commands }) } : { skipped_why: "not installed" }) }));
+g.cost = { ...g.cost, refs_loaded: r.read.map((ref) => `references/${ref}`) };
+g.receipts = { review: process.argv[2] };
+Object.assign(g, { measure_exit: null, not_verified: ["the ledger alone is checked here"] });
+console.log(JSON.stringify(g, null, 1));' "$here/fixtures/result-good.json" "$work/.pomeranian/runs/ledger.jsonl" >"$work/result-tools.json"
+env "$tools_env" node "$here/result-check.mjs" "$work/result-tools.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1 || { echo "result-check: a ledger that ran every routed tool did not pass"; cat "$out"; status=1; }
+expect "ledger" "tools 8/9 ran (skipped: emil-design-eng — not installed)"
+node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); const c = g.tools.find((t) => t.part === "components"); Object.assign(c, { tool: "Zdog", receipt: "gone.png" }); g.tools[0].receipt = "gone.txt"; console.log(JSON.stringify(g));' "$work/result-tools.json" >"$work/result-pick.json"
+env "$tools_env" node "$here/result-check.mjs" "$work/result-pick.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1
+[ "$?" -eq 1 ] || { echo "result-check: a pick outside its part's options and a missing receipt did not exit 1"; status=1; }
+expect "pick" "components: Zdog is not one of its options here (shadcn, base-ui)"
+expect "pick" "receipt gone.txt does not exist"
+node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); const c = g.tools.find((t) => t.part === "components"); Object.assign(c, { ran: false, skipped_why: "floor: native inputs with the tokens do it" }); delete c.receipt; console.log(JSON.stringify(g));' "$work/result-tools.json" >"$work/result-floor.json"
+env "$tools_env" node "$here/result-check.mjs" "$work/result-floor.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1 || { echo "result-check: a part met by the floor with its reason did not pass"; cat "$out"; status=1; }
+node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); g.cost.refs_loaded = g.cost.refs_loaded.filter((r) => !r.endsWith("screens.md")); console.log(JSON.stringify(g));' "$work/result-tools.json" >"$work/result-unread.json"
+env "$tools_env" node "$here/result-check.mjs" "$work/result-unread.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1
+[ "$?" -eq 1 ] || { echo "result-check: a reference the brief's path names, not read, did not exit 1"; status=1; }
+expect "refs unread" "references/screens.md not read"
+node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); delete g.receipts.review; console.log(JSON.stringify(g));' "$work/result-tools.json" >"$work/result-unreviewed.json"
+env "$tools_env" node "$here/result-check.mjs" "$work/result-unreviewed.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1
+[ "$?" -eq 1 ] || { echo "result-check: a build with a brief and no review did not exit 1"; status=1; }
+expect "no review" "the end-of-build review never ran"
+node "$here/trace.mjs" add "$work" half review_step '{"step":"scan","tool":"t","findings":0,"fixed":0}'
+node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); g.receipts.review = process.argv[2]; console.log(JSON.stringify(g));' "$work/result-tools.json" "$work/.pomeranian/runs/half.jsonl" >"$work/result-halfreview.json"
+env "$tools_env" node "$here/result-check.mjs" "$work/result-halfreview.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1
+expect "half review" "review: critique: never ran"
+node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); const a = g.tools.findIndex((t) => t.tool === "accessibility"); g.tools[a] = { ...g.tools[a], ran: false, skipped_why: "for time" }; g.tools.splice(g.tools.findIndex((t) => t.tool === "break-ui"), 1); console.log(JSON.stringify(g));' "$work/result-tools.json" >"$work/result-skipped.json"
+env "$tools_env" node "$here/result-check.mjs" "$work/result-skipped.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1
+[ "$?" -eq 1 ] || { echo "result-check: a routed tool skipped for time did not exit 1"; status=1; }
+expect "ledger skipped" "routed tool accessibility not run: a complex widget: a form (skipped_why \"for time\" is not accepted at standard effort)"
+expect "ledger skipped" "routed tool break-ui not run: user-entered content: worst-case data, walked, never a shipped toggle (not in the ledger)"
+env "$tools_env" node "$here/result-check.mjs" "$work/result-skipped.json" >"$out" 2>&1
+refuse "ledger without a brief" "not in the ledger"
+expect "ledger without a brief" "tool accessibility not run"
+node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); Object.assign(g, { verdict: "not yet", stopped_by: "round limit", blockers: ["J-11 (art judge): the picture is clip-art", "J-6: text cut at 320"] }); console.log(JSON.stringify(g));' "$work/result-tools.json" >"$work/result-blocked.json"
+env "$tools_env" node "$here/result-check.mjs" "$work/result-blocked.json" >/dev/null 2>&1
+node "$here/report.mjs" "$work/.pomeranian/runs.jsonl" >"$out" 2>&1 || { echo "report: the runs this selftest checked could not be read"; status=1; }
+expect "report" "accessibility                "
+expect "report" "for time ("
+expect "report" "J-11 (1), J-6 (1)"
 
 # Tool selection: the owner's cases score the good picks clean; planted over-selection fails.
 select_eval() { node "$here/selection-eval.mjs" "$here/../assets/routing-cases.json" "$@" >"$out" 2>&1; }
@@ -784,5 +959,5 @@ else
   echo "good.html failed:"; grep "^FAIL" "$out"; status=1
 fi
 
-[ "$status" -eq 0 ] && echo "selftest: bad.html, rules.html and form.html trip $count named lines, the scale, empty-page, stepped-state, walk-budget, dark, look, edge, ready, loading, picture, inventory, recording, steps-history, flags, config, media, pixels, failure-states, one-look, fake-input, agent-walk, scripted-walk, reach, summary, axe, trace, receipts, result status, no-progress and selection checks fire, good.html raises nothing"
+[ "$status" -eq 0 ] && echo "selftest: bad.html, rules.html and form.html trip $count named lines, the scale, empty-page, stepped-state, walk-budget, dark, answer, seen, look, edge, ready, loading, picture, inventory, recording, steps-history, flags, config, media, pixels, failure-states, one-look, fake-input, agent-walk, scripted-walk, reach, summary, axe, trace, receipts, result status, tool ledger, no-progress and selection checks fire, good.html raises nothing"
 exit "$status"

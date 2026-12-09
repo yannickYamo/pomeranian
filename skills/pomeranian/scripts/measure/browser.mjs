@@ -2,6 +2,8 @@
 // context (the page as loaded, the keyboard pass, --press, the steps, paste), then load it
 // once more with reduced motion on.
 
+import { film } from "./film.mjs";
+import { scrollSweep } from "./sweep.mjs";
 import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
@@ -121,12 +123,13 @@ async function waitUntilReady(page, options, loaded) {
   return true;
 }
 
-async function timePress(page, selector, loaded, limit) {
+async function timePress(page, selector, loaded, { pressMs: limit, pressWarnMs: warn }) {
   const ms = await page.evaluate(pressToChange, selector);
   const key = `press "${selector}" to first change`;
   if (ms === -1) push(loaded.fail, key, "selector not found");
   else if (!Number.isFinite(ms)) push(loaded.fail, key, "nothing changed within 3 s");
   else if (ms > limit) push(loaded.fail, key, `${Math.round(ms)} ms (Doherty: ${limit} ms)`);
+  else if (ms > warn) push(loaded.warn, key, `${Math.round(ms)} ms (INP is good under ${warn} ms)`);
   else push(loaded.info, key, `${Math.round(ms)} ms`);
 }
 
@@ -141,7 +144,19 @@ async function measureReady(page, options, steps, walk) {
     if (missing.length) loaded.fail["keyboard focus is not visible"] = missing;
     if (covered.length) loaded.fail["keyboard focus lands under a bar that stays put (scroll-padding, or room for the bar)"] = covered;
   }
-  if (options.press) await timePress(page, options.press, loaded, options.limits.pressMs);
+  if (options.sweep) {
+    await scrollSweep(page, loaded, options);
+    // A smooth-scroll library ignores a jump back to the top: the journey starts from a fresh load.
+    await page.reload({ waitUntil: "load", timeout: options.timeoutMs });
+    await waitUntilReady(page, options, loaded);
+  }
+  if (options.press) await timePress(page, options.press, loaded, options.limits);
+  if (options.film) {
+    await film(page, loaded, options, width);
+    // The filmed press may have left the page: the steps start from the address, not a reload.
+    await page.goto(options.url, { waitUntil: "load", timeout: options.timeoutMs });
+    await waitUntilReady(page, options, loaded);
+  }
   loaded.untried = await inPage(page, untriedControls);
   const latest = steps ? await walkSteps(steps, { page, options, ...walk }) : "as loaded";
   const blocked = await page.evaluate(pasteBlocked);
@@ -171,7 +186,7 @@ async function reducedMotionPass(browser, options, viewport, loaded, consoleErro
 /** Measures one width: every state, then the reduced-motion pass and the page's errors. */
 export async function measureWidth(browser, width, options, steps, run) {
   const phone = width < 600;
-  const viewport = { width, height: phone ? 844 : 800 };
+  const viewport = { width, height: options.heights?.[width] ?? (phone ? 844 : 800) };
   const states = Object.create(null); // a state may be called anything, "constructor" included
   const loaded = (states["as loaded"] = { fail: {}, warn: {}, info: {} });
   const pressed = { count: 0, landed: [], scripted: [] };

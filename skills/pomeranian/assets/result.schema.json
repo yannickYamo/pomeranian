@@ -21,9 +21,20 @@
     "stopped_by"
   ],
   "properties": {
-    "verdict": { "enum": ["ship", "not yet"] },
-    "address": { "type": "string", "description": "Where the build runs or lives: a URL or a path." },
-    "blockers": { "type": "array", "maxItems": 3, "items": { "type": "string" } },
+    "verdict": {
+      "enum": ["ship", "not yet"]
+    },
+    "address": {
+      "type": "string",
+      "description": "Where the build runs or lives: a URL or a path."
+    },
+    "blockers": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "string"
+      }
+    },
     "open_decisions": {
       "type": "array",
       "items": {
@@ -31,9 +42,15 @@
         "additionalProperties": false,
         "required": ["question", "default", "undo"],
         "properties": {
-          "question": { "type": "string" },
-          "default": { "type": "string" },
-          "undo": { "type": "string" }
+          "question": {
+            "type": "string"
+          },
+          "default": {
+            "type": "string"
+          },
+          "undo": {
+            "type": "string"
+          }
         }
       }
     },
@@ -43,31 +60,158 @@
         "type": "object",
         "additionalProperties": false,
         "required": ["what", "undo"],
-        "properties": { "what": { "type": "string" }, "undo": { "type": "string" } }
+        "properties": {
+          "what": {
+            "type": "string"
+          },
+          "undo": {
+            "type": "string"
+          }
+        }
       }
     },
-    "assumed": { "type": "array", "items": { "type": "string" } },
-    "not_verified": { "type": "array", "items": { "type": "string" } },
-    "shots": { "type": "array", "items": { "type": "string" } },
+    "assumed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "not_verified": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "measure_exit": {
       "type": ["integer", "null"],
       "minimum": 0,
       "description": "The measure script's exit code; null when it could not run, and then not_verified says why."
     },
-    "self_reviewed": { "type": "boolean", "description": "True when no fresh reviewer gave the verdict." },
-    "files_written": { "type": "array", "items": { "type": "string" } },
-    "rounds": { "type": "integer", "minimum": 1, "maximum": 3 },
+    "self_reviewed": {
+      "type": "boolean",
+      "description": "True when no fresh reviewer gave the verdict."
+    },
+    "files_written": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rounds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
     "stopped_by": {
-      "enum": ["ship", "round limit", "time limit", "no progress"],
-      "description": "no progress: two rounds in a row failed the same checks (the measure's Next line says so)."
+      "enum": ["ship", "round limit", "time limit", "no progress", "evaluated"],
+      "description": "no progress: two rounds in a row failed the same checks (the measure's Next line says so). evaluated: an evaluation of what exists, nothing changed."
     },
     "receipts": {
       "type": "object",
       "additionalProperties": false,
       "description": "Files that back the claims; result-check.mjs opens them.",
       "properties": {
-        "measure": { "type": "string", "description": "The run record the measure wrote: .pomeranian/measure-last.json." },
-        "judges": { "type": "array", "items": { "type": "string" }, "description": "Each fresh reviewer's full report." }
+        "measure": {
+          "type": "string",
+          "description": "The run record the measure wrote: .pomeranian/measure-last.json."
+        },
+        "judges": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Each fresh reviewer's full report."
+        },
+        "review": {
+          "type": "string",
+          "description": "The end-of-build review's trace (.pomeranian/runs/<run>.jsonl, written by trace.mjs): with a brief, result-check.mjs holds its card complete."
+        },
+        "brief": {
+          "type": "string",
+          "description": "The filled brief: result-check.mjs routes it (route.mjs) and holds the tools ledger to that routing."
+        }
+      }
+    },
+    "mode": {
+      "enum": ["build", "evaluate"],
+      "description": "evaluate: what exists was judged and nothing changed; a tool that only makes is skipped as \"evaluating: ...\". build when left out."
+    },
+    "effort": {
+      "enum": ["quick", "layout", "standard", "thorough"],
+      "description": "The effort the caller named; standard when left out. At standard and thorough a routed tool is never skipped for time."
+    },
+    "tools": {
+      "type": "array",
+      "description": "The tool ledger: every tool route.mjs routed for the brief, and any other that ran.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tool", "part", "why", "ran"],
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "Its folder name, its name in references/tools.md, or its id in assets/tools.json."
+          },
+          "part": {
+            "type": "string",
+            "description": "The part it serves (directions, motion, polish, …)."
+          },
+          "why": {
+            "type": "string",
+            "description": "The reason the context called it."
+          },
+          "ran": {
+            "type": "boolean"
+          },
+          "skipped_why": {
+            "type": "string",
+            "description": "Required when ran is false: not installed; needs a person, none is present and no unattended path exists; brief: the brief's own words for why the job needs otherwise; or, for a part chosen from the registry, floor: why a few lines do it."
+          },
+          "commands": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "For a tool with commands (Impeccable, Taste): the commands run, each proven by the run gate."
+          },
+          "skipped_commands": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Routed commands not run, each with an accepted reason."
+          },
+          "receipt": {
+            "type": "string",
+            "description": "A file beside the result that shows the tool's work: its report or detect output; for a registry pick, the before and after pictures of what it changed; for the picture, its screenshot with the picture questions answered."
+          },
+          "moment": {
+            "type": "string",
+            "description": "With a Moments line in the brief, for a maker that ran: the brief's moment it serves."
+          },
+          "where": {
+            "type": "object",
+            "description": "Where it is built: a file of the project and a selector or name found in it.",
+            "properties": {
+              "file": {
+                "type": "string"
+              },
+              "selector": {
+                "type": "string"
+              }
+            }
+          },
+          "checked_by": {
+            "type": "string",
+            "description": "The check in the measured steps file that reaches the moment's state in the browser."
+          }
+        }
       }
     },
     "cost": {
@@ -75,10 +219,25 @@
       "additionalProperties": false,
       "description": "What the run took, for a caller that budgets time and tokens.",
       "properties": {
-        "elapsed_ms": { "type": ["integer", "null"], "minimum": 0 },
-        "tokens": { "type": ["integer", "null"], "minimum": 0, "description": "null when the harness does not report them." },
-        "agents_started": { "type": "integer", "minimum": 0 },
-        "refs_loaded": { "type": "array", "items": { "type": "string" } }
+        "elapsed_ms": {
+          "type": ["integer", "null"],
+          "minimum": 0
+        },
+        "tokens": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "null when the harness does not report them."
+        },
+        "agents_started": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "refs_loaded": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       }
     }
   }

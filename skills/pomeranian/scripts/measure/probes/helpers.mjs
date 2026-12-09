@@ -15,6 +15,26 @@ export function pageHelpers() {
   const onScreen = (r) => r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
   // A box from its edges, with its size.
   const box = (left, top, right, bottom) => ({ left, top, right, bottom, width: right - left, height: bottom - top });
+  // Behind an open modal dialog: the page under it is inert, so no one reads or presses it.
+  // Text another element lies over (a popover, a sticky bar) is not read where it is: the
+  // element on top is judged instead.
+  const covered = (el) => {
+    const r = el.getBoundingClientRect();
+    const x = r.left + r.width / 2;
+    const y = r.top + r.height / 2;
+    if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) return false;
+    const top = document.elementFromPoint(x, y);
+    if (!top || el.contains(top) || top.contains(el)) return false;
+    // Only a solid cover hides it: a clear layer (a card's stretched link) leaves it in view.
+    const fill = (getComputedStyle(top).backgroundColor.match(/[\d.]+/g) ?? []).map(Number);
+    return fill.length >= 3 && (fill.length < 4 || fill[3] >= 0.9);
+  };
+  const behindModal = (el) => {
+    const open = [...document.querySelectorAll('dialog[open],[aria-modal="true"]')].filter(
+      (d) => visible(d) && (d.tagName !== "DIALOG" || d.matches(":modal") || d.getAttribute("aria-modal") === "true"),
+    );
+    return open.length > 0 && !open.some((d) => d.contains(el));
+  };
 
   // What a person reads on an element, collapsed to one short line.
   const text = (el, max = 32) => (el.getAttribute("aria-label") || el.textContent || "").replace(/\s+/g, " ").trim().slice(0, max);
@@ -56,7 +76,23 @@ export function pageHelpers() {
   const TARGETS = `${CONTROL.replace("input,", "input:not([type=hidden]),")},[tabindex]:not([tabindex="-1"])`;
   const FOCUSABLE = 'a[href],button,input:not([type=hidden]),select,textarea,summary,[tabindex]:not([tabindex="-1"])';
 
-  return { shown, sized, visible, onScreen, box, text, accessibleText, tag, name, label, CONTROL, TARGETS, FOCUSABLE };
+  return {
+    shown,
+    sized,
+    visible,
+    onScreen,
+    box,
+    behindModal,
+    covered,
+    text,
+    accessibleText,
+    tag,
+    name,
+    label,
+    CONTROL,
+    TARGETS,
+    FOCUSABLE,
+  };
 }
 
 /**

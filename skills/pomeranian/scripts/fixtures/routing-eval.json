@@ -1,0 +1,124 @@
+{
+  "about": "Labelled briefs for the routing-accuracy eval (test/registry.test.mjs): the parts each must route from the registry with the options it must or must not offer, the tool rows it must or must not route, and the commands Impeccable and Taste must or must not be given.",
+  "cases": [
+    {
+      "id": "showcase landing",
+      "brief": "- **Job:** choose to start: understand the product and join the waitlist; budget 1 press\n- **Delight moment:** the lamp turns on as you scroll and the room fills with light\n- **Register:** showcase\n- **Needs:** picture, motion, a scroll story\n- **Reference:** none\n",
+      "parts": ["picture", "type", "motion library", "scroll", "ground", "signature piece"],
+      "rows": [
+        "impeccable",
+        "design-taste-frontend",
+        "epic-design",
+        "gsap-scrolltrigger",
+        "mobile-native",
+        "animation-performance",
+        "frontend-design",
+        "review-animations"
+      ],
+      "includes": {
+        "picture": ["image-generator", "react-three-fiber", "hairline-create", "cc0-models"],
+        "scroll": ["gsap", "lenis"],
+        "ground": ["paper-shaders"],
+        "signature piece": ["react-bits"]
+      },
+      "excludes": {
+        "picture": ["zdog", "roughjs"]
+      },
+      "commands": {
+        "impeccable": ["clarify", "delight", "overdrive", "critique", "polish"],
+        "design-taste-frontend": ["draw", "assets", "scenes", "critique"]
+      }
+    },
+    {
+      "id": "dashboard with forms, tables, charts and figures",
+      "brief": "- **Job:** analyse: spot overdue invoices and act on them; budget 3 presses\n- **Delight moment:** the overdue total counts down as you clear rows\n- **Register:** worked in all day\n- **Needs:** forms, charts, dialogs or tables, live figures\n- **Reference:** none\n",
+      "parts": ["components", "chart library", "figures"],
+      "rows": ["impeccable", "design-taste-frontend", "dataviz", "accessibility", "break-ui", "frontend-a11y", "a11y-debugging"],
+      "absentRows": ["mobile-native", "epic-design", "frontend-design"],
+      "absent": ["picture", "type", "ground"],
+      "includes": {
+        "components": ["shadcn", "base-ui"],
+        "chart library": ["recharts"],
+        "figures": ["numberflow"]
+      },
+      "commands": {
+        "impeccable": ["shape", "clarify", "harden", "audit", "critique", "polish"],
+        "design-taste-frontend": ["app"]
+      }
+    },
+    {
+      "id": "visited phone app with sheets",
+      "brief": "- **Job:** act: tick off and add items; budget 2 presses\n- **Delight moment:** swiping an item away and the list closing the gap\n- **Register:** visited\n- **Needs:** picture, motion, gestures, forms\n- **Reference:** none\n",
+      "parts": ["picture", "components"],
+      "rows": ["gestures", "apple-design", "mobile-native", "accessibility", "break-ui"],
+      "includes": {
+        "components": ["base-ui"]
+      },
+      "commands": {
+        "impeccable": ["adapt", "harden"],
+        "design-taste-frontend": ["app"]
+      }
+    },
+    {
+      "id": "redesign of an existing site",
+      "brief": "- **Job:** decide: pick a plan; budget 2 presses\n- **Register:** public page\n- **Needs:** existing product, motion, forms\n- **Reference:** none\n",
+      "parts": ["components"],
+      "rows": ["improve-animations", "find-animation-opportunities", "design-system", "mobile-native"],
+      "absentRows": ["remove-animations"],
+      "absent": ["type"],
+      "commands": {
+        "impeccable": ["shape", "harden"]
+      },
+      "notCommands": {
+        "design-taste-frontend": ["draw"]
+      }
+    },
+    {
+      "id": "public page from a reference",
+      "brief": "- **Job:** learn: find the getting started guide; budget 1 press\n- **Register:** public page\n- **Needs:** picture, motion\n- **Reference:** https://linear.app (match its look)\n",
+      "parts": ["picture", "type"],
+      "rows": ["designlang", "mobile-native"],
+      "notCommands": {
+        "design-taste-frontend": ["draw"]
+      }
+    },
+    {
+      "id": "AI product screen",
+      "brief": "- **Job:** create: turn notes into a spec; budget 2 presses\n- **Delight moment:** the spec streams in section by section\n- **Register:** app screen\n- **Needs:** a model, forms, motion\n- **Reference:** none\n",
+      "parts": ["components"],
+      "rows": ["transitions-ui-generation", "transitions-dev", "accessibility"],
+      "absentRows": ["mobile-native"],
+      "commands": {
+        "impeccable": ["harden"]
+      }
+    },
+    {
+      "id": "public page with live figures",
+      "brief": "- **Register:** public page\n- **Job:** see what a plan costs\n- **Needs:** figures\n",
+      "parts": ["type", "figures"],
+      "rows": ["mobile-native"],
+      "absent": ["picture", "ground"],
+      "includes": {
+        "figures": ["numberflow"]
+      }
+    },
+    {
+      "id": "launch page with a film",
+      "brief": "- **Register:** public page\n- **Job:** decide: watch the product work, then join\n- **Needs:** picture, a film\n",
+      "parts": ["picture", "film"],
+      "includes": {
+        "film": ["remotion", "hyperframes", "huashu-motion"]
+      },
+      "rows": ["chrome-devtools", "icons"]
+    },
+    {
+      "id": "visited screen with a delight moment",
+      "brief": "- **Register:** visited\n- **Job:** act: log a run\n- **Delight moment:** the streak fills when the run is saved\n- **Needs:** motion, forms\n",
+      "parts": ["signature piece", "motion library", "components"],
+      "includes": {
+        "signature piece": ["canvas-confetti", "matter-js"]
+      },
+      "rows": ["animate", "mobile-native"]
+    }
+  ]
+}

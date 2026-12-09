@@ -110,8 +110,7 @@ export function boxHelpers(h, rgba) {
     }
     return null;
   };
-  const inside = (inner, outer) =>
-    inner.left >= outer.left - 1 && inner.right <= outer.right + 1 && inner.top >= outer.top - 1 && inner.bottom <= outer.bottom + 1;
+  const inside = (a, b) => a.left >= b.left - 1 && a.right <= b.right + 1 && a.top >= b.top - 1 && a.bottom <= b.bottom + 1;
   const within = (el, hit) => Boolean(hit) && (hit === el || el.contains(hit));
   // Of two elements crossing at (x, y), the one painted in front there, then the other.
   const frontOf = (a, b, x, y) => {
@@ -123,7 +122,6 @@ export function boxHelpers(h, rgba) {
     const el = node.parentElement;
     return Boolean(node.textContent.trim() && el && !el.closest("script,style,noscript,template") && h.visible(el) && !srOnly(el));
   };
-
   // A picture, canvas or film painted under the middle of an element's box, before anything
   // filled: its colour is not the one its ancestors set.
   const PICTURE = "img,canvas,video,picture,svg image";
@@ -144,10 +142,11 @@ export function boxHelpers(h, rgba) {
   const onPicture = (el) => {
     const r = el.getBoundingClientRect();
     const [x, y] = [r.left + r.width / 2, r.top + r.height / 2];
-    if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) return false;
+    // Off screen nothing can be hit: a picture whose box holds the text's centre counts.
+    const holds = (pic, q = pic.getBoundingClientRect()) => !pic.contains(el) && x >= q.left && x <= q.right && y >= q.top && y <= q.bottom;
+    if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) return [...document.querySelectorAll(PICTURE)].some((pic) => holds(pic));
     everythingHit();
     const stack = document.elementsFromPoint(x, y);
-    // Below the element and what is inside it.
     for (const node of stack.slice(stack.findLastIndex((at) => el.contains(at)) + 1)) {
       if (node.matches(PICTURE)) return true;
       const cs = getComputedStyle(node);

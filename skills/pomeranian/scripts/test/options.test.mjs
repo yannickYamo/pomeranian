@@ -21,6 +21,11 @@ test("an address alone takes every default", () => {
 test("a value is taken after the flag or after an equals sign", () => {
   assert.deepEqual(parseArgs(["u", "--widths", "390"]).widths, [390]);
   assert.deepEqual(parseArgs(["u", "--widths=1440,768"]).widths, [1440, 768]);
+  const laptop = parseArgs(["u", "--widths", "1366x768,390"]);
+  assert.deepEqual(laptop.widths, [1366, 390]);
+  assert.deepEqual(laptop.heights, { 1366: 768 });
+  assert.deepEqual(parseArgs(["u", "--film", "scroll"]).film, { what: "scroll", fps: 12, ms: 1200 });
+  assert.equal(parseArgs(["u"]).film, null);
   assert.equal(parseArgs(["u", "--ready=[data-ready=true]"]).ready, "[data-ready=true]");
 });
 
@@ -53,6 +58,8 @@ const refused = [
   [["u", "-steps", "walk.mjs"], /unexpected argument -steps/],
   [["u", "--widths", "wide"], /--widths needs numbers/],
   [["u", "--widths", "1280,0"], /--widths needs numbers/],
+  [["u", "--widths", "1366x"], /--widths needs numbers/],
+  [["u", "--widths", "1366x768,1366x900"], /names a width twice/],
   [["u", "--scale", "13,x"], /--scale needs numbers/],
   [["u", "--timeout", "0"], /--timeout needs a number of seconds from 1 to 3600/],
   [["u", "--timeout", "4000"], /--timeout needs a number of seconds/],

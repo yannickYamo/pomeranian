@@ -1,7 +1,7 @@
 # Decided defaults: start here, not from a brainstorm
 
 Everything on this page is already decided, so a new front end starts building instead
-of discussing. The project's own files win where they speak (`CLAUDE.md`, `DESIGN.md`,
+of discussing. The project's own files win where they speak (the agent file, `DESIGN.md`,
 `PRODUCT.md`). Brand (palette, typeface, icon set, reference) is the project's and is
 never set here. A default is changed for a reason that is written down, never silently.
 
@@ -23,9 +23,8 @@ makes a figure clearer ("peak" alone at the edge of a chart becomes "peak
 ## 2. Stack, when the project has none
 - The project's existing stack always wins. Never migrate a stack as part of a design
   task.
-- A new app or tool: TypeScript, React, Vite, Tailwind, shadcn/ui components on
-  whichever primitives its setup gives the project.
-- A public page with no state: plain HTML and CSS, one stylesheet, no framework.
+- A new app, tool or public page: the kit, the default stack in `tools.md` (TypeScript,
+  React, Vite, Tailwind, shadcn/ui on Base UI).
 - No network, no installs, or a deliverable that is a file (a prototype, a page to
   hand over): plain HTML, CSS and a little JavaScript, on `assets/tokens.css`, with the
   same states. Take it whenever installing would be the first problem to solve; the
@@ -34,8 +33,8 @@ makes a figure clearer ("peak" alone at the edge of a chart becomes "peak
   project, the public page rendered to static HTML at build time so it is indexed. A
   server-rendered framework only when pages depend on data at request time.
 - Two surfaces in one task get one brand and one tokens file, a brief each, and their
-  own rules: the page may carry a display face and a signature move, the flow stays
-  quiet, and both use the same colour, type family, radius and components.
+  own rules: the page may carry a display face and a signature move, the flow drops
+  decoration, and both use the same colour, type family, radius and components.
 - Components come from a library before they are hand-built: a dialog, a menu, a
   combobox, a drawer, a toast carry focus and keyboard behaviour that takes weeks to get
   right (`pick-ui-library`). Toasts: Sonner. Drawers and sheets: Base UI Drawer
@@ -46,7 +45,7 @@ makes a figure clearer ("peak" alone at the edge of a chart becomes "peak
 ## 3. Tokens are the record
 - Values live in one tokens file (start from `assets/tokens.css`), in three layers:
   primitive (the raw scale), semantic (what a value is for), component (only where a
-  component needs its own). Rules live in the project's `CLAUDE.md` or `DESIGN.md`.
+  component needs its own). Rules live in the agent file or `DESIGN.md`.
 - A value that is missing is added as a token, or the owner is asked. Never a close
   neighbour typed in place.
 - Colour: the slots and how the palette is derived are in `look.md` section 7.

@@ -1,26 +1,32 @@
 #!/usr/bin/env node
 // pomeranian: measure a built page against the measurable laws.
 //
-//   node measure.mjs <url> [--widths 1280,390] [--steps <file.mjs>] [--scale 13,15,20,28]
+//   node measure.mjs <url> [--widths 1280,390 | 1366x768] [--steps <file.mjs>] [--scale 13,15,20,28]
 //                          [--decision] [--press "<css selector>"] [--json] [--max 6] [--wait 800]
-//                          [--ready "<css selector>"] [--timeout 30] [--shots <dir>] [--dark] [--page]
+//                          [--ready "<css selector>"] [--timeout 30] [--shots <dir>] [--dark] [--page] [--sweep]
 //                          [--sample <hosts|none>]
 //                          [--inventory <file.json>] [--compare <before.json>] [--har <file.har>]
 //                          [--summary <file.md>] [--axe] [--config <file.json>]
+//                          [--film "<css selector>"|scroll|pointer] [--film-fps 12] [--film-ms 1200]
 //
 // FAIL  a measurable law is broken (exit code 1).
 // WARN  a craft rule looks broken; a person or a reviewer decides.
 // INFO  a count worth reading.
 //
 // --steps  a module whose default export is `async ({ page, check, assert, firstErrorFocused,
-//          width, phone }) => {}`. Drive the page with Playwright and call
+//          answer, seen, width, phone }) => {}`. Drive the page with Playwright and call
 //          `await check("name")` at each state to measure it there. Without it only the page
 //          as loaded is measured. A state that is meant to show loading is declared:
 //          `check("connecting", { loading: true })`. `assert(name, ok, detail)` fails the
 //          state measured last when `ok` is false; `await firstErrorFocused(scope?)` asserts,
 //          after a submit with an error, that focus is on the first invalid field of the
 //          form (`scope` is a selector; by default the form holding the focused or last
-//          pressed element). Shared walks live in scripts/fragments/. Steps are cumulative:
+//          pressed element). `await answer(selector)` fails the state measured last when
+//          the answer the customer came for is outside the first view or covered by
+//          another element, even one the pointer passes through. `await seen(selector)`,
+//          after a press, fails that state when its result is outside the view as the walk
+//          left it (never scrolled to the top) or covered. Shared walks live in
+//          scripts/fragments/. Steps are cumulative:
 //          the names of the checks and assertions each width walked are kept, per steps
 //          file, in .pomeranian/steps-history.json under the folder measure.mjs is run
 //          from, and one walked before and missing now is warned. To retire one on purpose,
@@ -36,7 +42,10 @@
 //          every state, written to a file; compared with an earlier file, it reports what
 //          went missing, so a redesign proves it lost nothing. Compare on the same data.
 // --page   the page is a public page (landing, marketing, pricing, portfolio): a display
-//          type scale and a slow entrance are its choice, a system face is not.
+//          type scale and a slow entrance are its choice, a system face is not. Implies --sweep.
+// --sweep  scroll the page top to end with real wheel input: fail text a picture (image,
+//          canvas, video, drawing) is painted over at any stop, and a largest paint over 4 s;
+//          warn when frames drop while it scrolls or while the pointer crosses the screen.
 // --sample <hosts|none>  a sample or demo build: a link to any other host fails unless named
 //          here (a licence, the docs), since an invented address sends the person nowhere.
 // --har    replay a recorded answer (Playwright's routeFromHAR) so a slow scenario is
@@ -48,6 +57,9 @@
 // --axe    also run axe-core at every state, if the project measure.mjs is run from has
 //          it installed: serious and critical findings fail, the others warn. It is never
 //          installed here; without it the report says axe was not run.
+// --film   film one movement (a press on the selector, one screen of scroll, or the
+//          pointer crossing the screen and back) as a contact sheet, a frame every
+//          1000/--film-fps ms for --film-ms; then the steps start again from the address.
 //
 // Order within a width: the page as loaded, the keyboard pass, --press, then the steps.
 // Only what is on screen is compared for collisions, so a steps file scrolls to what

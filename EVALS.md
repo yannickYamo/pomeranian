@@ -74,13 +74,7 @@ Each comparison asks two questions, in this order: which serves you better (what
 
 ## The real eval, after about 20 real runs
 
-Once the owner has labelled about 20 real runs:
-
-1. **Error analysis first.** Read every run, write down the most upstream failure of each, and group them into modes, as in the failure-mode table above.
-2. **A golden set of real failures.** Each mode gets cases from those runs: a fixture, a steps assertion, or a selection case with the owner's label. Significant bugs already become regression fixtures in the self-test.
-3. **Held-out labels.** Checks and selection are scored on labels they were not written or tuned on, reported as the true-positive rate (the owner failed it and the check failed it) and the true-negative rate (the owner passed it and the check passed it), never raw agreement.
-
-Model judges of taste are close to random against a person's eye, so the owner's eye stays the final judge of the look. Model judges are kept for what a receipt can answer: a state reached, a figure recomputed, a line crossed.
+Once the owner has labelled about 20 real runs, the method in [optional/evals.md](skills/pomeranian/optional/evals.md) runs on them: error analysis first, a golden set of real failures, and checks and selection scored on held-out labels as true-positive and true-negative rates. Model judges of taste are close to random against a person's eye, so the owner's eye stays the final judge of the look.
 
 ## Time and tokens
 

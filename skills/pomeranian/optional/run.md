@@ -15,13 +15,13 @@ says a direction is the category default, Pomeranian does not argue for it.
 | A prototype | `quick` | 2 to 4; the builder gives the verdict from its own pictures and says so |
 | One component or one state | `quick` | 2 in a sentence, 4, and the hostile-content lens |
 | A layout pass on an existing screen (spacing, order, overlap; nothing new) | `layout` | 2 in a few lines with the inventory before the first change; 4 at the main width (pictures) and the second width as loaded, compared with the inventory on the same data; one reviewer for craft and the ship verdict together; 5, 6. About 15 minutes |
-| A new screen, a redesign, a new page or product | `standard` | All, with two judges (the customer walk with the ship verdict; the art against the bar) |
+| A new screen, a redesign, a new page or product | `standard` | All, with one journey walk and one measure before the review (the time saved goes to the world's picture), then two judges (the customer walk with the ship verdict; the art against the bar) |
 | A release the owner names as one | `thorough` | All, every lens, and a second look at every fix |
 
 ## 2. Intake and the context pack
 
 Minutes, and no question the files can answer.
-1. Read the project's `CLAUDE.md`, `DESIGN.md` (its Patterns first), `PRODUCT.md`, its
+1. Read the project's agent file, `DESIGN.md` (its Patterns first), `PRODUCT.md`, its
    tokens and `.pomeranian/rulings.md`.
 2. Name the job and the surface (`screens.md` section 1).
 3. Write the context pack to `.pomeranian/context.md` (a scratch folder when the project
@@ -37,9 +37,11 @@ Minutes, and no question the files can answer.
      delivers it. One it cannot deliver is an open decision before the build.
    - **States**, empty, loading, error and done included.
    - **AI in the product** (`ai-ux.md`), when a model is involved.
-   - **Register:** worked in all day (quiet), visited (the world may own the screen), or
-     a public page (the world is the argument). Density follows.
-   - **The world in one sentence** and its device (`look.md` section 2); **the
+   - **Register:** worked in all day (no decoration; the world lives in the main working
+     element), visited (the world may own the screen), or a public page (the world is
+     the argument). Density follows.
+   - **The world in one sentence** and the picture the task runs through, sized by the
+     register (`look.md` section 2); **the
      category's own look**, named so no direction lands on it; **the bar** (`look.md`
      section 1), at least one product art-level for the register.
    - **Delight plan** (`delight.md` section 2); **brand commitments** (empty means the
@@ -50,20 +52,23 @@ Minutes, and no question the files can answer.
 
 ## 3. Shape and look
 
-- **Shape**, for a new screen or page: two or three in a few lines each. What leads, what
-  follows, and the presses and seconds to the outcome. For a booking calendar: the next
-  free slot first; the day's timeline first; the list of rooms first. Take the one that
-  reaches the outcome fastest, with one line on why. The owner sees the shapes only if
-  they asked to explore.
+- **Ways and shape**, for a new screen or page: first two or three ways to the goal that
+  differ in who does the work (they do it, the product assists, recommends, or does it for
+  them), one taken with why, and the moment meant to delight (the brief's three lines).
+  Then two or three shapes in a few lines each: what leads, what follows, and the presses
+  and seconds to the outcome. For a booking calendar: the next free slot first; the day's
+  timeline first; the list of rooms first. Take the one that reaches the outcome fastest,
+  with one line on why. The owner sees them only if they asked to explore.
 - **Look**, when it is not set: from a reference, `from-a-reference.md` replaces the rest
   of this section. Otherwise one direction from the tool that fits the surface (Impeccable's world
-  step, Taste's draw), written, not built; a second from the other tool when the owner
-  asks or at `thorough` (`look.md` section 3). Choose by asking in order: does the device
-  carry the answer; is it outside the category's own look; does its volume fit the
+  step, or Taste's deal on a public page), each on its unattended path when nobody can
+  answer, written, not built; a second from the other tool when the owner
+  asks or at `thorough` (`look.md` section 3). Choose by asking in order: is the world
+  drawn where the register puts it, with the task running through it and the primary action in the first view; is it outside the category's own look; does its decoration fit the
   register; is it the world in the sentence, or a better one? The first question that
   separates them decides; on a tie, the lead tool for the surface in `tools.md`. Keep the
   others for the hand-over. When none fits, ask the closest tool for one more with what
-  was missing named (a Taste `--redraw`, an Impeccable `--reroll` on factual grounds).
+  was missing named (another Taste deal, an Impeccable `--reroll` on factual grounds).
 - **Exploring**, when the owner asked or gave only a feeling: rough variants as working
   pages, then perfect only the chosen one. Variants of one element are tried with
   `impeccable live` when installed; whole-page variants share one address with a switch
@@ -78,8 +83,8 @@ No component is built before the world, the direction, the shape and the tokens 
   first minute: a layout proven on placeholder text is not proven.
 - Each part with the floor or the one tool the brief's Tools line names (`tools.md`).
   States are built with the component; motion comes last, from the delight plan.
-- Measure what ships with a steps file that walks every state and ends on the outcome
-  with the brief's budget (`verify.md`). Every FAIL is fixed. Every WARN is fixed or
+- Measure what ships with a steps file that walks every state, names the answer
+  (`answer()`), and ends on the outcome with the brief's budget (`verify.md`). Every FAIL is fixed. Every WARN is fixed or
   answered in a line, except text over text or cut-off text on a page customers see
   first: that is fixed. "Done" is the script's exit status 0, never a report of it.
 - The same run takes the pictures, each once its state has settled. Every state the
@@ -137,8 +142,8 @@ was not, and the findings.
   owner agrees).
 - Anything the owner finds after a reviewer said "ship" is a reviewer's miss: propose one
   yes-or-no line for `DESIGN.md` under "Reviewer checks", which every reviewer is given.
-- General rules go into this skill's references; one product's rules into its
-  `CLAUDE.md` or `DESIGN.md`. A rule that can be measured also goes into
+- General rules go into this skill's references, one product's into its agent file or
+  `DESIGN.md`. A measurable rule also goes into
   `scripts/measure.mjs`, with a fixture that proves it fires.
 
 ## 7. The run record
@@ -167,7 +172,8 @@ Time and tokens are part of the product. Each step is boxed:
 - **Slow data is answered once:** start from scenarios that already answered, a fixture
   or a recording (`verify.md`), and tell the script what "answered" looks like instead
   of raising the wait.
-- **Measure** one width while building; the full walk before the review and after fixes.
+- **Measure** one width while building; the full walk once before the review (at
+  `standard`, that one walk and one measure) and once after fixes.
   Pictures are the window by default, the cheapest for a model to read; `--full-shots`
   only where the lower half is judged.
 - **No progress stops a round.** When the measure's `Next:` line says the same checks
@@ -194,7 +200,8 @@ The conductor rules on a judge's request marked "breaks <rule>" or on two judges
 opposite things, writes the ruling down, and sends the builder only ruled fixes, worst
 first. An agent that times out is recorded unknown, never a pass. `quick` and `layout`
 run no fleet. Without agents, the same parts run in one context and the hand-over says
-"self-reviewed"; builder and judge are never the same agent when a second can be started.
+"self-reviewed"; builder and judge are never one agent when a second can be started,
+as a new run of the agent's own command line if nothing else.
 
 The conductor never lets a tool decide what leads a screen or drop a figure, state or
 step; never accepts the category's own look; never paints over a tool's art while the

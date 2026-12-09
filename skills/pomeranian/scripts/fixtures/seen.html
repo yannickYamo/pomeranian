@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<title>Seen fixture</title>
+<style>
+  body { font: 16px/1.5 system-ui; margin: 0 24px 24px; background: #fff; color: #111; max-width: 60ch; }
+  #summary { margin: 0; padding: 12px 0; font-size: 22px; font-weight: 700; background: #fff; }
+  /* Put right, the summary stays in view while the list scrolls under it. */
+  .good #summary { position: sticky; top: 0; border-bottom: 1px solid #555; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { height: 96px; }
+  button { font: inherit; min-height: 44px; padding: 8px 16px; border: 1px solid #555; border-radius: 8px;
+           background: #fff; color: #111; cursor: pointer; }
+  button:active { transform: scale(0.97); }
+</style>
+</head>
+<body>
+<script>document.body.className = location.search.includes("good") ? "good" : "";</script>
+<h1>Crossings this week</h1>
+<p id="summary" role="status">Pick a crossing</p>
+<ul>
+  <li><button type="button">Monday 06:10</button></li>
+  <li><button type="button">Monday 18:40</button></li>
+  <li><button type="button">Tuesday 07:05</button></li>
+  <li><button type="button">Tuesday 19:30</button></li>
+  <li><button type="button">Wednesday 07:50</button></li>
+  <li><button type="button">Wednesday 20:15</button></li>
+  <li><button type="button">Thursday 08:40</button></li>
+  <li><button type="button">Thursday 21:00</button></li>
+  <li><button type="button">Friday 09:25</button></li>
+  <li><button type="button" id="late">Friday 21:45</button></li>
+  <li><button type="button">Saturday 10:10</button></li>
+  <li><button type="button">Saturday 22:30</button></li>
+</ul>
+<script>
+  for (const b of document.querySelectorAll("li button"))
+    b.addEventListener("click", () => { document.getElementById("summary").textContent = `Chosen: ${b.textContent}, 40 minutes`; });
+</script>
+</body>
+</html>

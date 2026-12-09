@@ -35,6 +35,10 @@ jobs:
       - run: npm test
   kit:
     runs-on: ubuntu-latest
+    # Light and dark are measured side by side: each walk takes most of the job's time.
+    strategy:
+      matrix:
+        scheme: [light, dark]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -75,9 +79,6 @@ jobs:
       - if: steps.browsers.outputs.cache-hit == 'true'
         working-directory: skills/pomeranian
         run: npx playwright-core install-deps chromium
-      - name: Measure the kit (light)
+      - name: Measure the kit (${{ matrix.scheme }})
         working-directory: skills/pomeranian
-        run: node scripts/measure.mjs http://127.0.0.1:4173/ --steps ../../kit/kit.walk.mjs --widths 1280,390
-      - name: Measure the kit (dark)
-        working-directory: skills/pomeranian
-        run: node scripts/measure.mjs http://127.0.0.1:4173/ --steps ../../kit/kit.walk.mjs --widths 1280,390 --dark
+        run: node scripts/measure.mjs http://127.0.0.1:4173/ --steps ../../kit/kit.walk.mjs --widths 1280,390 ${{ matrix.scheme == 'dark' && '--dark' || '' }}

@@ -95,7 +95,7 @@ export function firstScreenLaws({ add, h, p, targets }) {
   });
   add("info", "choices on the first screen (Hick)", String(firstScreen.length));
   const loud = firstScreen.filter((el) => {
-    if (!el.matches("button,a,[role=button],input[type=submit]")) return false;
+    if (!el.matches("button,a,[role=button],input[type=submit]") || h.behindModal(el)) return false;
     const fill = p.rgba(getComputedStyle(el).backgroundColor);
     if (fill[3] < 0.6) return false;
     const saturated = Math.max(fill[0], fill[1], fill[2]) - Math.min(fill[0], fill[1], fill[2]) > 60;
@@ -124,4 +124,49 @@ export function touchLaw({ add, h, opts, targets }) {
 export function untriedControls(h) {
   const shown = (el) => el.getClientRects().length && h.shown(el, false);
   return [...document.querySelectorAll("button, [role=button], summary, [aria-expanded], input[type=submit]")].filter(shown).length;
+}
+
+// On a phone, a site's navigation hidden away with nothing to open it: the visitor cannot
+// get anywhere. A nav counts as there when one of its links is on screen, or when a
+// control can open it: one in the nav or the page's header, one that names the nav in
+// aria-controls, or one named as a menu. Another nav outside the footer with a link on
+// screen (a phone's tab bar standing in for the desktop links) is a way around too.
+export function phoneNavLaw({ add, h, opts }) {
+  if (!opts.phone) return;
+  const onScreen = (el) => {
+    if (!h.visible(el)) return false;
+    const r = el.getBoundingClientRect();
+    return r.right > 0 && r.left < innerWidth;
+  };
+  const navs = [...document.querySelectorAll("nav, [role=navigation]")].filter(
+    (nav) => !nav.parentElement?.closest("nav, [role=navigation]"),
+  );
+  const linksOf = (nav) => [...nav.querySelectorAll("a[href]")];
+  if (navs.some((nav) => !nav.closest("footer, [role=contentinfo]") && linksOf(nav).some(onScreen))) return;
+  const openers = [...document.querySelectorAll("button, [role=button], summary, [aria-expanded], [aria-controls]")].filter(onScreen);
+  for (const nav of navs) {
+    const links = linksOf(nav);
+    if (links.length < 2 || links.some(onScreen)) continue;
+    const header = nav.closest("header, [role=banner]");
+    const ids = [nav, ...nav.querySelectorAll("[id]"), ...(nav.parentElement ? [nav.parentElement] : [])]
+      .map((el) => el.id)
+      .filter(Boolean);
+    const opens = openers.some(
+      (el) =>
+        nav.contains(el) ||
+        header?.contains(el) ||
+        (el.getAttribute("aria-controls") || "").split(/\s+/).some((id) => ids.includes(id)) ||
+        /menu|navigation|\bnav\b/i.test(String(accessibleName(el))),
+    );
+    if (!opens)
+      add(
+        "fail",
+        "the navigation is gone on the phone, with no menu to open it",
+        nav.getAttribute("aria-label") ||
+          links
+            .slice(0, 3)
+            .map((a) => a.textContent.trim())
+            .join(", "),
+      );
+  }
 }

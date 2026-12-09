@@ -1,7 +1,7 @@
 # Effects and trends: what the words mean
 
 Written in late 2026; trends date quickly. Use this to recognise an effect when the owner or a reference names
-it. The definitions are standard. A public page or a new product's identity ships one signature effect; a quiet screen adds one only when the brief asks (`tools.md`, "Signature");
+it. The definitions are standard. A public page or a new product's identity ships one signature effect; a screen used all day takes only motion that serves the task (`tools.md`, "Signature");
 which effect it is, is decided by the five questions at the end, for this subject, and
 by the owner where it matters. For the name of a motion effect, use `animation-vocabulary`.
 
@@ -13,13 +13,9 @@ by the owner where it matters. For the name of a motion effect, use `animation-v
 | ASCII art | A picture or a video drawn in characters |
 | Halftone | Tone drawn with dots of varying size, from print |
 | Grain, noise | A fine random texture over flat colour; it also stops banding in a large gradient |
-| Mesh or aurora gradient | Soft blended blobs of colour |
 | Glass | A translucent blurred panel; only on controls and navigation (`look.md` section 7) |
 | Liquid glass | Apple's 2025 refracting material; in a native Apple app it is the system component (`liquid-glass-design`) |
 | Shader ground | A WebGL field behind the page (Paper Shaders in `tools.md`, or OGL) |
-| Skeuomorphic, metal, bevel | Surfaces drawn as physical materials |
-| Brutalism | Raw type, hard borders, no softening |
-| Squircle | A corner with continuous curvature |
 | Hand-drawn, sketchy | Lines that wobble like a pen, fills hatched by hand (rough.js) |
 | Pixel art effects | Fire, sparks and pickups drawn on a coarse pixel grid (pixelfx) |
 
@@ -33,13 +29,11 @@ by the owner where it matters. For the name of a motion effect, use `animation-v
 | Scroll film | Sections pinned and animated by the scroll (`epic-design`) |
 | Parallax | Layers moving at different rates |
 | Carousel | Items shown one at a time |
-| Dark page with one neon accent | Near-black ground, one glowing colour |
 
 ## Type and marks
 
 | Effect | What it is |
 |---|---|
-| Disco logo | A mark rebuilt from mirror tiles like a disco ball: a fashion of May 2026, copied within days and withdrawn by its originator |
 | Kinetic type | Words that move as the message |
 | Text scramble, typewriter | Characters cycling or typed out |
 | Weight wave | A variable font's weight rippling through a word |
@@ -68,7 +62,7 @@ A centrepiece that is heavy must not cost the page its first second.
 - Reduced motion, no WebGL and a slow phone all get the still, and lose nothing they
   need: every word and every action is in the page, never only in the scene.
 - Scroll stays the user's: the piece follows the scroll, it never takes it over or
-  pins the page for more than one screen.
+  pins the page for more than one screen (a showcase's acts excepted).
 - A 3D object that can be turned answers the keyboard and has a reset.
 
 ## Stage compositions: a first screen built around one thing
@@ -93,22 +87,20 @@ effect: it needs a picture or footage of this product, and it is only as good as
   muted and inline, has no poster, or still plays under reduced motion.
 
 ## Atmospheres: a living sky behind the first screen
-The background that makes a page feel like a place: a galaxy, a sky torn open, an eclipse.
-Light, gas and fluid are drawn live by one fragment shader: no file to load, the
-project's own colours, and it leans with the pointer. A thing with objects in it (a
+Light, gas and fluid drawn live by one fragment shader, in the project's colours. A thing with objects in it (a
 floating island, a character, a city) is a film, and follows the film rules above.
 
 | Atmosphere | How it is drawn | It says |
 |---|---|---|
-| Nebula | Noise fed back into its own position twice, so the gas folds; dust lanes dim the stars behind | Vast, unhurried, unknown |
+| Nebula | Noise fed back into itself, so the gas folds; dust lanes | Vast, unhurried, unknown |
 | Spiral galaxy | Two arms on a logarithmic spiral in a tilted disc, knots of light along them, a hot core | Scale, a centre everything turns on |
 | Eclipse, corona | A dark disc; flames from noise read around the circle and thinned with distance; a thin bright ring | An arrival, one moment |
 | Planet horizon | A huge circle below the screen: a thin bright line of air, a wide haze, lights on the night side | Overview, reach, calm |
 | Aurora | Curtains hung from wavering lines, fading upwards, streaked along their length | Quiet wonder, the north, signal |
-| Torn sky, rift | A ragged line that breathes open in a clouded sky; another sky through it, its light spilling on the clouds | A break from before, a way through |
+| Torn sky, rift | A ragged line breathing open in clouds, another sky's light spilling through | A break from before, a way through |
 | Black hole | A disc of light bent round a dark circle: the far side lifted above it, one side brighter | Gravity, the irreversible |
 | Warp, star tunnel | Stars streaked from one vanishing point, faster towards the edge | Speed, departure |
-| Liquid chrome, silk | A height field from slow noise, lit as metal or as cloth with one soft highlight | Luxury, material, calm |
+| Liquid chrome, silk | Slow noise lit as metal or cloth, one soft highlight | Luxury, material, calm |
 | Dot terrain | A grid of points lifted by a travelling wave, fading with distance | Data, signal, the measurable |
 | Light sweep, horizon glow | One soft band of light on black, drifting; the quietest of these | Focus, a product about to appear |
 
@@ -117,11 +109,9 @@ floating island, a character, a city) is a film, and follows the film rules abov
   a starting point, never the brand. The others are built the same way, from its hook.
 - **Chosen by what it says**, from the brief's world, never because it is impressive. One
   per page, behind the first screen or one chapter; a page of them is a screensaver.
-- **Slow.** A sky moves at the edge of notice: a nebula takes a minute to change shape.
-  Fast motion behind words is a distraction, and it is what makes these look cheap.
-- **The words win.** They sit on a scrim of the ground colour, and the brightest part of
-  the picture is composed away from them. The measure reads their contrast from the
-  pixels behind them, so a project's brighter palette fails where it really fails.
+- **Slow.** A sky moves at the edge of notice; fast motion behind words looks cheap.
+- **The words win.** They sit on a scrim of the ground colour, the brightest part
+  composed away from them.
 - **It costs nothing when unseen.** Drawn only on screen and with the tab in front, at 1.5
   canvas pixels per pixel at most, smaller when frames run late. It has a pause control,
   one still frame under reduced motion, and the ground alone where WebGL is missing.
@@ -206,16 +196,14 @@ In this order, and the hand-over says which:
    anything is made.
 2. **Drawn or modelled for this product:** an SVG drawing, primitives in React Three
    Fiber, a CC0 object (3dicons), a model from a photo (`tools.md`).
-3. **Generated (yes):** an image or video model the owner already uses. The prompt leaves
-   the machine and may cost money, so it waits for the owner; called by an agent it is an
-   open decision, and the composition ships with a drawn stand-in. Never a real person's
-   likeness, another company's product or a mark. The source and the licence are recorded
-   beside each file.
+3. **Generated:** by the caller's own image tool (its agent's generator) when it has one,
+   prompted from the world sentence and the Bar. Never a real person's likeness, another
+   company's product or a mark; the source and licence recorded beside each file.
 - A sequence is exported at the size it is shown, as compressed stills: 40 to 80 frames
   carry one screen of scrolling.
 
-## The expressive register: a personal or portfolio site
-Where the person is the product, the page may be an experience. The bar is in
+## The expressive register: a showcase
+A brand, launch, personal or portfolio page is an experience (`web-pages.md` 6b). The bar is in
 `look.md` section 1; reach it from this person's world, never by copying it.
 - **The world comes from the person.** Ask one or two questions, never a form: a book, a
   film, an era or an obsession they love. The tools cannot invent this; brief them with it.
@@ -226,18 +214,15 @@ Where the person is the product, the page may be an experience. The bar is in
   Shaders at an exact version, or OGL) with a scene per chapter and a grain overlay.
 - **A still, sober version** of the same page, linked openly; reduced motion, no WebGL
   and a slow phone get it, with every word and action. The heavy-piece rules above hold.
-- **Archive images, not generated ones:** Wikimedia Commons, Library of Congress,
-  Rijksmuseum, Wellcome Collection, Biodiversity Heritage Library. Public domain or CC only, the source
-  recorded for each, a mono caption with the source under each, and a colophon listing
-  the faces and the image licences.
+- **Images:** the caller's image tool, or archives (Wikimedia Commons, Rijksmuseum,
+  Library of Congress), public domain or CC, the source recorded and captioned.
 - Each move still passes the five questions below.
 
 ## How to decide, in one pass
 1. Does the subject call for it? A dithered photograph on a bakery's page does not.
-2. Is it the page's one signature move, or the fourth?
+2. Is it the page's one signature move, or the fourth? (On a showcase, is it in `effects.md`?)
 3. Does it survive a phone, reduced motion and a slow processor?
 4. Would the page be clearer without it? Then it is the wrong effect: take the next
-   one that carries the world, at a lower volume, or none on a quiet screen. Asked for on
-   a quiet register, it is static or one moment that speeds the work, never a loop
+   one that carries the world, at a lower volume, or none on a screen used all day
    (`tools.md`, "Signature").
 5. Was it your first idea? Name your first three, discard them, and look at the fourth.

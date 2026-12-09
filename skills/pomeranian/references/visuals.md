@@ -18,7 +18,7 @@ screenshot or a figure, not an illustration.
 |---|---|---|---|
 | A process or pipeline, step by step | Isometric line scene: objects on a grid, connectors, the active step lit | `kit/src/components/scenes/iso-line` | Loud; quiet: `still` only |
 | Where the product sits among other tools, or what sits under a feature | Exploded layer stack: real interface on tilted planes, labels on leader lines | `kit/src/components/scenes/layer-stack` | Loud; quiet: `still` only |
-| A warm story for a consumer product | Soft 3D diorama: rounded objects on a board, soft light, floating labels | `kit/src/components/scenes/diorama` | Loud |
+| A warm story for a consumer product | Soft 3D diorama: rounded objects on a board, soft light, floating labels | React Three Fiber, modelled new; `scenes/diorama` for a process | Loud |
 | One object that answers the pointer | Interactive line figure | hairline (`hairline-create`) | Quiet or loud |
 | The product itself is the picture | The product's own UI as the hero, cursor demos | `stageshow` | Either |
 | A ground or a picture with texture | Dither, halftone, grain, mesh | Paper Shaders | Loud; static when quiet |
@@ -35,7 +35,7 @@ screenshot or a figure, not an illustration.
 | A figure is the answer | The chart or the number itself, set large | `dataviz`, NumberFlow | Either |
 
 One family per page section, and one signature per page (`tools.md`, "Signature"). On a
-screen used all day, a visual appears only when the brief asks for one.
+screen used all day, the visual is the working element drawn in the world, never one beside it.
 
 ## 3. Make it look crafted
 

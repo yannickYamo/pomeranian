@@ -20,7 +20,8 @@ export function controlLooks({ h, out }) {
   const looks = [];
   for (const el of document.querySelectorAll('button, [role="button"], a[href], input[type="submit"], input[type="button"]')) {
     if (looks.length >= 200) break;
-    if (el.disabled || !h.visible(el) || el.matches(":hover, :focus-visible, :active")) continue;
+    if (el.disabled || el.getAttribute("aria-disabled") === "true" || !h.visible(el) || el.matches(":hover, :focus-visible, :active"))
+      continue;
     const label = h.accessibleText(el).replace(/\s+/g, " ").trim().toLowerCase();
     if (!label || label.length > 40) continue;
     const cs = getComputedStyle(el);

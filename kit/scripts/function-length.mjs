@@ -1,4 +1,4 @@
-// Fails when any function in src/**/*.{ts,tsx} or kit.walk.mjs is over 80 lines, counted as
+// Fails when any function in src/**/*.{ts,tsx} or a *.walk.mjs beside package.json is over 80 lines, counted as
 // ESLint's max-lines-per-function counts them with skipBlankLines and skipComments.
 // Parses with the parser Vite already ships, so the check adds no dependency.
 import { readFileSync, readdirSync } from "node:fs";
@@ -56,7 +56,9 @@ function check(file) {
   return failures;
 }
 
-const files = [...walkDir(join(root, "src")), join(root, "kit.walk.mjs")];
+// The kit's own walk, or the journey of a project started from the kit.
+const walks = readdirSync(root).filter((name) => name.endsWith(".walk.mjs"));
+const files = [...walkDir(join(root, "src")), ...walks.map((name) => join(root, name))];
 const failures = files.flatMap(check);
 for (const failure of failures) console.error(failure);
 if (failures.length) process.exit(1);
