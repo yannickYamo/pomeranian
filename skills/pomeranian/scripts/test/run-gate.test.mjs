@@ -57,11 +57,17 @@ test("a valid result is held while a skill it says ran was never loaded", () => 
   assert.deepEqual([...used], ["impeccable", "animate"]);
   const runs = commands([...route, ...measure, ...check("result: valid, provisional")]);
   assert.match(
-    held(runs, used, () => ["impeccable", "design-taste-frontend"]),
-    /design-taste-frontend ran, and no agent in this session invoked it/,
+    held(runs, used, () => [
+      { skill: "impeccable", why: "the ledger" },
+      { skill: "design-taste-frontend", why: "the ledger" },
+    ]),
+    /- design-taste-frontend \(the ledger\)/,
   );
   assert.equal(
-    held(runs, used, () => ["impeccable", "animate"]),
+    held(runs, used, () => [
+      { skill: "impeccable", why: "the ledger" },
+      { skill: "animate", why: "the ledger" },
+    ]),
     null,
   );
 });

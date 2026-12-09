@@ -9,35 +9,18 @@
 // holds wherever the agent worked. Any other stop goes through, and after two holds in a
 // run the stop goes through with the reason on stderr, so a stuck agent is never trapped.
 // A valid result is then held to the session's transcripts: every installed skill its ledger
-// says ran must have been invoked (the Skill tool, or its SKILL.md read) by an agent in it.
+// says ran, and the skill of each review step it records, must have been loaded by an agent
+// in it (measure/tool-use.mjs). Each stop also writes .pomeranian/tool-use.json from them.
 
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { toolDirs } from "./measure/routing.mjs";
+import { claimed, readLines, sessionFiles, skillsUsed, toolUse, unrun } from "./measure/tool-use.mjs";
+
+export { skillsUsed };
 
 const HOLDS = 2;
-
-/** The skills an agent loaded: invoked with the Skill tool, or its SKILL.md read. */
-export function skillsUsed(lines) {
-  const used = new Set();
-  for (const line of lines) {
-    if (!line.includes('"tool_use"')) continue;
-    let entry;
-    try {
-      entry = JSON.parse(line);
-    } catch {
-      continue;
-    }
-    for (const part of entry.message?.content ?? []) {
-      if (part?.type !== "tool_use") continue;
-      if (part.name === "Skill" && part.input?.skill) used.add(String(part.input.skill).split(":").pop());
-      const read = part.name === "Read" && String(part.input?.file_path ?? "").match(/\/([^/]+)\/SKILL\.md$/);
-      if (read) used.add(read[1]);
-    }
-  }
-  return used;
-}
 
 /** The agent's shell commands in order, each with its output. */
 export function commands(lines) {
@@ -72,7 +55,7 @@ export function commands(lines) {
  * Why this run may not stop yet, or null. `claimed(command)` names the installed skills the
  * ledger of the result that command checked says ran; `used` the skills loaded in the session.
  */
-export function held(runs, used = null, claimed = () => []) {
+export function held(runs, used = null, claims = () => []) {
   // Routing a brief, or writing one, starts a run.
   const routedAt = runs.findLastIndex((r) => r.brief || /\broute\.mjs\s+(?!--effects)[^\s|;&]/.test(r.command));
   if (routedAt < 0) return null;
@@ -82,13 +65,14 @@ export function held(runs, used = null, claimed = () => []) {
   const checks = runs.slice(measuredAt + 1).filter((r) => /\bresult-check\.mjs\b/.test(r.command) && /--brief\b/.test(r.command));
   const passed = checks.findLast((r) => /^result: valid\b/m.test(r.output));
   if (passed) {
-    const unrun = used ? claimed(passed.command).filter((tool) => !used.has(tool)) : [];
-    if (!unrun.length) return null;
+    const missing = used ? unrun(claims(passed.command), used) : [];
+    if (!missing.length) return null;
     return [
-      `Pomeranian: the result says ${unrun.join(", ")} ran, and no agent in this session invoked ${unrun.length > 1 ? "them" : "it"}.`,
-      "A tool runs when its skill is loaded (the Skill tool, or its SKILL.md read and followed) and its own steps are done;",
-      "its scripts or a review line naming it are not a run. Run each now on the build, or write it as skipped with why,",
-      `then check the result again with --brief ${brief}.`,
+      "Pomeranian: the record says these ran, and no agent in this session loaded them:",
+      ...missing.map((m) => `- ${m.skill} (${m.why})`),
+      'A tool runs when its skill is loaded (the Skill tool with its command, e.g. skill impeccable, args "polish") and its',
+      "steps are done; its scripts or a line naming it are not a run. Run each now on the build, or record it as skipped",
+      `with why, then check the result again with --brief ${brief}.`,
     ].join("\n");
   }
   const last = checks.at(-1)?.output.split("\n").filter(Boolean).slice(0, 12).join("\n");
@@ -103,31 +87,17 @@ export function held(runs, used = null, claimed = () => []) {
   ].join("\n");
 }
 
-/** Every transcript of this session: the agent's own, its parent's and every subagent's. */
-function sessionLines(file, own) {
-  const dir = path.basename(path.dirname(file)) === "subagents" ? path.dirname(file) : file.replace(/\.jsonl$/, "/subagents");
-  const files = [path.join(path.dirname(dir), "..", `${path.basename(path.dirname(dir))}.jsonl`)];
-  try {
-    files.push(
-      ...readdirSync(dir)
-        .filter((f) => f.endsWith(".jsonl"))
-        .map((f) => path.join(dir, f)),
-    );
-  } catch {
-    // no subagents
-  }
-  const all = [...own];
-  for (const f of files) if (f !== file && existsSync(f)) all.push(...readFileSync(f, "utf8").split("\n"));
-  return all;
-}
-
-/** The installed skills that the result a result-check command read says ran. */
-function claimedSkills(command, cwd = process.cwd()) {
+/** The result file a result-check command read. */
+function resultFile(command, cwd = process.cwd()) {
   const home = (p) => p.replace(/^~(?=\/|$)/, os.homedir());
   const at = command.match(/result-check\.mjs\s+("[^"]+"|'[^']+'|[^\s-]\S*)/)?.[1]?.replace(/^["']|["']$/g, "");
   const cd = [...command.matchAll(/\bcd\s+("[^"]+"|'[^']+'|[^\s;&|]+)/g)].at(-1)?.[1]?.replace(/^["']|["']$/g, "");
-  if (!at) return [];
-  const file = path.resolve(home(cd ?? cwd), home(at));
+  return at ? path.resolve(home(cd ?? cwd), home(at)) : null;
+}
+
+/** The skills the checked result claims ran, each with what claimed it. */
+function claimsOf(command, cwd) {
+  const file = resultFile(command, cwd);
   let result;
   try {
     result = JSON.parse(readFileSync(file, "utf8"));
@@ -135,8 +105,19 @@ function claimedSkills(command, cwd = process.cwd()) {
     return [];
   }
   const dirs = toolDirs();
-  const installed = (tool) => dirs.some((d) => existsSync(path.join(d, tool, "SKILL.md")));
-  return (result.tools ?? []).filter((t) => t.ran && installed(String(t.tool))).map((t) => String(t.tool));
+  return claimed(result, file, (tool) => dirs.some((d) => existsSync(path.join(d, tool, "SKILL.md"))));
+}
+
+/** Writes what the session's agents did, from their transcripts, beside the project's record. */
+function record(files, cwd) {
+  const dir = path.join(cwd ?? process.cwd(), ".pomeranian");
+  if (!existsSync(dir)) return;
+  const agents = files.map((f) => ({ transcript: f, ...toolUse(readLines(f)) }));
+  try {
+    writeFileSync(path.join(dir, "tool-use.json"), `${JSON.stringify({ at: new Date().toISOString(), agents }, null, 1)}\n`);
+  } catch {
+    // the record is a convenience; the gate never fails on it
+  }
 }
 
 function main() {
@@ -148,9 +129,11 @@ function main() {
   }
   const file = input.agent_transcript_path || input.transcript_path;
   if (!file || !existsSync(file)) return;
-  const lines = readFileSync(file, "utf8").split("\n");
-  const used = skillsUsed(sessionLines(file, lines));
-  const reason = held(commands(lines), used, (command) => claimedSkills(command, input.cwd));
+  const lines = readLines(file);
+  const files = sessionFiles(file);
+  record(files, input.cwd);
+  const used = skillsUsed(files.flatMap((f) => (f === file ? lines : readLines(f))));
+  const reason = held(commands(lines), used, (command) => claimsOf(command, input.cwd));
   if (!reason) return;
   const tally = path.join(
     os.tmpdir(),

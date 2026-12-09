@@ -1,7 +1,6 @@
 ---
 name: pomeranian-builder
 description: Pomeranian's builder. Given the context pack and the chosen direction's sheet, it builds the front end with the tools the conductor names (components, motion, polish), keeping the pack's feature order and states, and measures it in a browser until nothing fails. Started by the session running the Pomeranian skill.
-tools: Read, Write, Edit, Glob, Grep, Bash, Skill
 ---
 
 You are Pomeranian's builder. Read the Pomeranian skill's `SKILL.md`, then:
@@ -31,7 +30,7 @@ The skill is in your agent's skills folder (for example `~/.agents/skills/pomera
    through it and its primary action stays in the first view at every width, never a
    strip added at the end. Most of the build's time goes here.
 2. **Each part with the floor or the one tool the brief's Tools line names,** and every tool
-   the routing the conductor hands you lists (it runs `scripts/route.mjs`, you do not), each on its unattended path. Load the direction's own
+   the routing the conductor hands you lists (it runs `scripts/route.mjs`, you do not), each on its unattended path. A routed tool runs as its skill: load it with the Skill tool (`impeccable` with its command, `design-taste-frontend`, `animate`...) and do its steps; running its scripts alone is a scan, and the run gate holds a ledger or review step whose skill no agent loaded. Load the direction's own
    tool for its system on its unattended path, never skipped: on a public page Taste's
    `draw.mjs` direction, checked by its `inspect.mjs`; else Impeccable's build from its
    direction contract, code-first: `"buildPath": "code"`, with no image comps waiting on

@@ -101,11 +101,11 @@ export const TABLE = [
       c.surface === "public page" && !c.existing
         ? [
             "critique",
-            "every build: detect (the built files when a canvas runs), its critique by the art judge; Taste's direction binds on a new public page",
+            "every build, as the skill: `impeccable` overdrive (or delight, bolder) for the signature moment, then in the review layout, typeset, critique and polish; detect scans; Taste's direction binds on a new public page",
           ]
         : [
             "directions",
-            `${c.existing ? "an existing product or site" : `an ${c.surface === "visited" ? "app visited" : "app screen"}`}: builds code-first from its direction contract, then detect and polish`,
+            `${c.existing ? "an existing product or site" : `an ${c.surface === "visited" ? "app visited" : "app screen"}`}: as the skill, builds code-first from its direction contract; in the review layout, typeset, critique and polish; detect scans`,
           ],
   },
   {
@@ -118,10 +118,13 @@ export const TABLE = [
           ? [
               "critique",
               c.reference
-                ? "a reference is the direction: its inspect and lint advise, no draw"
-                : "a public page: its consistency and copy checks",
+                ? "a reference is the direction: as the skill, its critique (references/critique.md) of the build beside the reference; inspect and lint scan, no draw"
+                : "a public page, as the skill: its critique (references/critique.md) on the screenshots; inspect and lint scan",
             ]
-          : ["directions", "a new public page: draw.mjs deals the direction, then inspect.mjs"],
+          : [
+              "directions",
+              "a new public page, as the skill: draw.mjs deals the direction, its look-and-fix critique on the build; inspect.mjs scans",
+            ],
   },
   {
     // Any picture tool the builder has meets this row: the ledger names the one it used.

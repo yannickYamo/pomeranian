@@ -4,6 +4,11 @@ Read this for a new or redesigned screen. A change to one component does not nee
 
 ## Running the tools
 
+**A tool runs as its skill.** Load it with the Skill tool (`impeccable` with `layout`,
+`design-taste-frontend`, `make-interfaces-feel-better`...) and follow its steps; its scripts
+alone are a scan, not a run. The run gate reads the session's transcripts and holds a
+review step whose skill was never loaded.
+
 Run each tool from the folder that holds its own context files (Impeccable's
 `.impeccable/`), or point it there. Their house rules differ (one bans monospace and
 thin rules that a chosen direction may use on purpose); the chosen world wins.
@@ -26,7 +31,9 @@ thin rules that a chosen direction may use on purpose); the chosen world wins.
    title, section heading and first column at each width.
 3. **type.** Impeccable `typeset`, its assessment apart from the scan (families, sizes,
    hierarchy, measure, figures).
-4. **critique.** On a public page, Taste `references/critique.md` section 1, looks 4
+4. **critique.** Impeccable `critique`: its two assessments as sub-agents where the agent
+   can start them, its closing questions answered from the brief
+   (`Questions skipped: unattended`), its priorities handed to polish. On a public page, Taste `references/critique.md` section 1, looks 4
    (edges), 5 (space and frame), 6 (type) and 13 (collisions); on a screen people work
    in, the same by eye on the pictures: one left edge and one right edge, ragged rows,
    empty bands inside a card. With a reference, the main picture's finish beside its

@@ -1,0 +1,61 @@
+import assert from "node:assert/strict";
+import { mkdtempSync, writeFileSync, mkdirSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { test } from "node:test";
+import { claimed, skillsUsed, toolUse, unrun } from "../measure/tool-use.mjs";
+
+const use = (name, input, id = "m") =>
+  JSON.stringify({
+    message: { id, model: "m1", usage: { input_tokens: 10, output_tokens: 5 }, content: [{ type: "tool_use", id: name, name, input }] },
+  });
+
+test("skills are read from Skill calls with their command and from reference reads", () => {
+  const used = skillsUsed([
+    use("Skill", { skill: "impeccable", args: "polish the hero" }),
+    use("Read", { file_path: "/h/.claude/skills/impeccable/reference/layout.md" }),
+    use("Read", { file_path: "/h/.claude/skills/make-interfaces-feel-better/SKILL.md" }),
+  ]);
+  assert.deepEqual([...used].sort(), ["impeccable", "impeccable layout", "impeccable polish", "make-interfaces-feel-better"]);
+});
+
+test("tool use counts calls, agents, scripts and tokens once per message", () => {
+  const u = toolUse([
+    use("Bash", { command: "node measure.mjs x" }, "a"),
+    use("Agent", { subagent_type: "pomeranian:pomeranian-judge" }, "a"),
+  ]);
+  assert.equal(u.calls, 2);
+  assert.deepEqual(u.scripts, { "measure.mjs": 1 });
+  assert.deepEqual(u.agents, { "pomeranian:pomeranian-judge": 1 });
+  assert.equal(u.tokens.input, 10);
+});
+
+test("a review step recorded as done needs its skill loaded; a skipped one does not", () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), "tu-"));
+  mkdirSync(path.join(dir, ".pomeranian/runs"), { recursive: true });
+  const step = (data) => JSON.stringify({ event: "review_step", data, status: "ok" });
+  writeFileSync(
+    path.join(dir, ".pomeranian/runs/r.jsonl"),
+    [
+      step({ step: "layout", tool: "impeccable layout" }),
+      step({ step: "critique", tool: "Taste critique" }),
+      step({ step: "finish", tool: "x", skipped: "none" }),
+    ].join("\n"),
+  );
+  const result = {
+    tools: [
+      { tool: "animate", ran: true },
+      { tool: "nope", ran: true },
+    ],
+    receipts: { review: ".pomeranian/runs/r.jsonl" },
+  };
+  const need = claimed(result, path.join(dir, ".pomeranian/result.json"), (t) => t !== "nope");
+  assert.deepEqual(
+    need.map((n) => n.skill),
+    ["animate", "impeccable layout", "impeccable critique", "design-taste-frontend"],
+  );
+  assert.deepEqual(
+    unrun(need, new Set(["animate", "impeccable", "impeccable layout"])).map((n) => n.skill),
+    ["impeccable critique", "design-taste-frontend"],
+  );
+});
