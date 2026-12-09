@@ -640,6 +640,104 @@
       "also": "MIT, about 30 kB, SVG or canvas; React Three Fiber when lighting or materials matter",
       "practice": "simple round shapes in the world's palette, drawn from the product's own objects; turns a little with the pointer or drag and rests; a still under reduced motion",
       "not": "a detailed product model; photographic realism"
+    },
+    {
+      "name": "pointer follow",
+      "kind": "pointer",
+      "words": [
+        "follows the cursor",
+        "follow the cursor",
+        "looks at the cursor",
+        "head follows",
+        "gaze follows",
+        "turns toward the cursor",
+        "look at the pointer"
+      ],
+      "tool": "React Three Fiber",
+      "also": "a damped lookAt on the object or its head, its target eased toward the pointer (maath's damp); a frame sequence chosen by pointer position for filmed footage",
+      "practice": "the object turns toward the pointer within a set angle, damped, never snapping; with no pointer for a few seconds it does its own thing (follows the light, breathes, glances away); on touch it answers a drag, never the device's tilt unasked; still under reduced motion",
+      "not": "more than one thing following the pointer; a face that stares at someone reading"
+    },
+    {
+      "name": "pointer trail",
+      "kind": "pointer",
+      "words": ["cursor trail", "pointer trail", "mouse trail", "trail behind the cursor", "sparks", "embers", "cursor particles"],
+      "tool": "floor",
+      "also": "a 2D canvas over the picture; GPU points when a three.js scene already runs",
+      "practice": "particles spawned by distance moved, never by time, each living under a second, capped at a few hundred, in the world's palette and blend; nothing on touch; off under reduced motion",
+      "not": "over text people read; a work screen"
+    },
+    {
+      "name": "frame sequence",
+      "kind": "film",
+      "words": [
+        "frame sequence",
+        "image sequence",
+        "scrubbed frames",
+        "video scrub",
+        "scroll-scrubbed video",
+        "plays once and freezes",
+        "freeze on the last frame"
+      ],
+      "tool": "kit's scenes",
+      "also": "the kit's scroll film: frames cut from footage or rendered from a model (ffmpeg -vf fps=24 to WebP, about 1280 wide on a desktop and 720 on a phone), drawn to one canvas",
+      "practice": "scroll or the pointer picks the frame, damped; the first frame loads first and stands as the still; a clip that plays once ends on its last frame as the resting picture",
+      "not": "more than one per page; over about 6 MB of frames on a phone"
+    },
+    {
+      "name": "masked wipe",
+      "kind": "motion",
+      "words": [
+        "wipe",
+        "wipe transition",
+        "circle reveal",
+        "mask reveal",
+        "masked reveal",
+        "clip-path reveal",
+        "liquid wipe",
+        "brush stroke transition",
+        "slice transition"
+      ],
+      "tool": "GSAP",
+      "also": "clip-path or an SVG mask tweened by GSAP; a shader edge for liquid or brush",
+      "practice": "one wipe carries the page from one act to the next along the scroll's direction, scrubbed or 600 to 900 ms; the next act's words readable as soon as it passes; a crossfade under reduced motion",
+      "not": "between every section; a work screen"
+    },
+    {
+      "name": "glass refraction",
+      "kind": "picture",
+      "words": ["refraction", "refractive", "ray-traced glass", "glass object", "caustics", "transmission material"],
+      "tool": "React Three Fiber",
+      "also": "drei's MeshTransmissionMaterial and Caustics",
+      "practice": "one glass object over something detailed behind it, so the bending shows; samples and resolution lowered on a phone; a still render under reduced motion or without WebGL",
+      "not": "over text people read; a UI panel (glassmorphism)"
+    },
+    {
+      "name": "flock",
+      "kind": "picture",
+      "words": ["flock", "flocking", "boids", "school of fish", "swarm"],
+      "tool": "React Three Fiber",
+      "also": "instanced meshes steered by separation, alignment and cohesion; a 2D canvas for flat creatures",
+      "practice": "a few dozen to a few hundred creatures that answer the pointer or a press (scatter, gather, chase), capped and paused off screen; at rest under reduced motion",
+      "not": "behind text people read"
+    },
+    {
+      "name": "travelling object",
+      "kind": "motion",
+      "words": ["object between sections", "passed between sections", "docks into", "travels between sections", "persistent 3d object"],
+      "tool": "React Three Fiber",
+      "also": "one canvas fixed behind the page, drei's View or a tracked slot per section",
+      "practice": "one object carries the story across sections, easing into each section's slot as it arrives, its size and turn set per slot; still in each slot under reduced motion; inline on a phone where it would cover the words",
+      "not": "more than one travelling object"
+    },
+    {
+      "name": "scanned object",
+      "kind": "picture",
+      "words": ["3d scan", "photogrammetry", "marble bust", "bust", "sculpture", "statue", "scanned object"],
+      "tool": "React Three Fiber",
+      "also": "CC0 scans from Smithsonian Open Access 3D, or a collection whose licence allows the use; decimated with gltf-transform and Draco-compressed; a two-tone look from an ordered (Bayer) dither pass over the render",
+      "practice": "a real scanned object with its licence in the credits; about 1 to 2 MB and under 200k triangles for a phone; shaded in the world's style (dither, halftone, ink), never left a raw photo scan",
+      "not": "a scan whose licence forbids the use"
     }
   ]
 }

@@ -9,6 +9,7 @@
 
 import { contrastOnPixels, decodePng, pictureWithoutInk } from "./pixels.mjs";
 import { push } from "./report.mjs";
+import { judgeFrames, pointerFrames, startFrames, stopFrames, takeFrames } from "./frames.mjs";
 
 // In the page: text on screen with a picture in front of it at its first line.
 function coveredText(max) {
@@ -206,17 +207,20 @@ export async function scrollSweep(page, loaded, options) {
   const viewport = page.viewportSize();
   await paintTiming(page, loaded, options, viewport.width < 600);
   await page.evaluate(() => window.scrollTo(0, 0));
+  if (viewport.width >= 600) await pointerFrames(page, loaded);
   const seen = new Set();
   const height = await page.evaluate(() => document.documentElement.scrollHeight);
   const stops = Math.min(60, Math.ceil(height / (viewport.height / 2)));
   await page.mouse.move(viewport.width / 2, viewport.height / 2);
   for (let stop = 0; stop <= stops; stop++) {
     if (stop) {
+      await startFrames(page);
       for (let k = 0; k < 4; k++) {
         await page.mouse.wheel(0, viewport.height / 8);
         await page.waitForTimeout(40);
       }
       await page.waitForTimeout(450);
+      await stopFrames(page);
     }
     const found = await page.evaluate(coveredText, 12);
     for (const f of found) {
@@ -274,5 +278,6 @@ export async function scrollSweep(page, loaded, options) {
     const end = await page.evaluate(() => scrollY + innerHeight >= document.documentElement.scrollHeight - 2);
     if (end) break;
   }
+  judgeFrames(loaded, await takeFrames(page), "while scrolling");
   await page.evaluate(() => window.scrollTo(0, 0));
 }

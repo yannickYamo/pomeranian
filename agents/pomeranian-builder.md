@@ -59,13 +59,16 @@ The skill is in your agent's skills folder (for example `~/.agents/skills/pomera
    `scripts/fragments/worst-case.mjs`, and `scripts/fragments/first-view.mjs` on every
    screen) and only grows: a fix round adds assertions,
    never drops or loosens one.
-5. **Signature, when the Tools line names one:** the delight plan's moving moments with
-   the motion skills, then the one signature effect the Tools line names (a public page or
+5. **Motion, row by row from the direction's motion plan:** the delight plan's moving
+   moments with the motion skills, then the signature effect the Tools line names (a public page or
    a new product's identity; on a screen used all day, only motion that serves the task,
    never decoration), shaped by
    the five questions of `effects-and-trends.md`
    (React Bits in React; elsewhere the same effect in plain code with GSAP, Motion,
    anime.js or a small WebGL library), with a still for reduced motion and slow phones.
+   Film each row once (`--film` on its press, `scroll` or `pointer`) and read the sheet
+   against its row: trigger, timing, rest. A sweep that warns of dropped frames is cut to
+   the row's budget before review.
 6. **Polish:** Impeccable polish or `make-interfaces-feel-better`, then the "before it
    ships" checks in `delight.md` section 9.
 

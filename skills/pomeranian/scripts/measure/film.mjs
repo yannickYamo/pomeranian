@@ -7,6 +7,7 @@
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { crossPointer } from "./frames.mjs";
 import { push } from "./report.mjs";
 
 const COLUMNS = 6;
@@ -23,8 +24,12 @@ export function sample(frames, fps, ms) {
   return picked;
 }
 
-/** What to set moving: "scroll" scrolls one screen; anything else is pressed as a selector. */
+/** What to set moving: "scroll" scrolls one screen, "pointer" crosses the screen and back; anything else is pressed as a selector. */
 async function setMoving(page, what) {
+  if (what === "pointer") {
+    await crossPointer(page);
+    return true;
+  }
   if (what === "scroll") {
     const { width, height } = page.viewportSize();
     await page.mouse.move(width / 2, height / 2);

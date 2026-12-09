@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>A page that cannot keep up while it scrolls or the pointer moves</title>
+    <!-- Every frame while scrolling or moving the pointer blocks for 80 ms, as a heavy
+     scene drawn on the main thread would. ?ok draws the same marker without the work. -->
+    <style>
+      body {
+        margin: 0;
+        font:
+          18px/1.5 system-ui,
+          sans-serif;
+        color: #14181d;
+        background: #fff;
+      }
+      main {
+        padding: 24px;
+      }
+      section {
+        min-height: 100vh;
+      }
+      #mark {
+        position: fixed;
+        top: 12px;
+        right: 12px;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #1f4fd6;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="mark" aria-hidden="true"></div>
+    <main>
+      <h1>The forecast, hour by hour</h1>
+      <section><p>Sun from nine, cloud after four.</p></section>
+      <section><p>Wind from the west, light.</p></section>
+      <section><p>Rain overnight.</p></section>
+    </main>
+    <script>
+      const heavy = !location.search.includes("ok");
+      let busyUntil = 0;
+      const poke = () => (busyUntil = performance.now() + 300);
+      addEventListener("scroll", poke, { passive: true });
+      addEventListener("pointermove", poke);
+      const frame = (t) => {
+        if (heavy && t < busyUntil) {
+          const end = performance.now() + 80;
+          while (performance.now() < end);
+        }
+        document.getElementById("mark").style.transform = `rotate(${(t / 10) % 360}deg)`;
+        requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    </script>
+  </body>
+</html>

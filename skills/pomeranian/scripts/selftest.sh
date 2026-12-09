@@ -167,6 +167,9 @@ spawn run behind-modal-covered "$base/behind-modal.html?closed,covered" --widths
 spawn run behind-modal-clear "$base/behind-modal.html?closed,clear" --widths 1280
 spawn run sweep "$base/sweep.html" --widths 1280 --sweep
 spawn run sweep-ok "$base/sweep.html?ok" --widths 1280 --sweep
+spawn run jank "$base/jank.html" --widths 1280 --sweep
+spawn run jank-ok "$base/jank.html?ok" --widths 1280 --sweep
+spawn run film-pointer "$base/film.html" --widths 1280 --film pointer --shots "$work/film-pointer"
 spawn run slow-paint "$base/slow-paint.html" --widths 390 --sweep
 spawn run slow-paint-ok "$base/slow-paint.html?ok" --widths 390 --sweep
 spawn run phone-nav "$base/phone-nav.html" --widths 1280,390
@@ -593,8 +596,17 @@ expect sweep.html "FAIL a picture is painted over text while scrolling"
 expect sweep.html "- p \"These words sit under a picture"
 expect sweep.html "FAIL text over a moving picture under WCAG AA while scrolling"
 expect sweep.html "- p \"Pale words over a pale moving sky.\""
+use jank
+expect jank.html "WARN frames dropped while scrolling"
+expect jank.html "WARN frames dropped while the pointer moves"
+use jank-ok
+refuse "jank.html?ok" "frames dropped"
+expect "jank.html?ok" "frames while scrolling"
+use film-pointer
+expect "film.html pointer" "film-1280.png: 15 frames over 1167 ms"
 use sweep-ok
-refuse "sweep.html?ok" "while scrolling"
+refuse "sweep.html?ok" "painted over text while scrolling"
+refuse "sweep.html?ok" "under WCAG AA while scrolling"
 use slow-paint
 expect slow-paint.html "FAIL the largest paint landed late (over 4 s) on a slow phone"
 use slow-paint-ok

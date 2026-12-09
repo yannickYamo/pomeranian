@@ -43,7 +43,11 @@ challenger its verdict marks "wins"; Taste's best of its three against the pack.
 - the picture: what it draws, how large on the first screen (or the working element
   it lives in, on a work screen), how the task runs through it, and where the primary
   action sits at each width;
-- the signature motion;
+- the motion plan, one row per act or moving part: its trigger (scroll, pointer, time
+  or idle), what moves, scrubbed or eased and for how long, what it does when nobody
+  touches it, its still under reduced motion, and its budget (frames, weight); the
+  signature is the row the page is remembered by, each row naming its effect from
+  `route.mjs --effects` where one fits;
 - the one honest risk.
 
 Also give the path to the tool's own sheet (Taste's direction sheet, or Impeccable's

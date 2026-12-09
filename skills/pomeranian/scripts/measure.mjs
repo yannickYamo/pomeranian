@@ -7,7 +7,7 @@
 //                          [--sample <hosts|none>]
 //                          [--inventory <file.json>] [--compare <before.json>] [--har <file.har>]
 //                          [--summary <file.md>] [--axe] [--config <file.json>]
-//                          [--film "<css selector>"|scroll] [--film-fps 12] [--film-ms 1200]
+//                          [--film "<css selector>"|scroll|pointer] [--film-fps 12] [--film-ms 1200]
 //
 // FAIL  a measurable law is broken (exit code 1).
 // WARN  a craft rule looks broken; a person or a reviewer decides.
@@ -44,7 +44,8 @@
 // --page   the page is a public page (landing, marketing, pricing, portfolio): a display
 //          type scale and a slow entrance are its choice, a system face is not. Implies --sweep.
 // --sweep  scroll the page top to end with real wheel input: fail text a picture (image,
-//          canvas, video, drawing) is painted over at any stop, and a largest paint over 4 s.
+//          canvas, video, drawing) is painted over at any stop, and a largest paint over 4 s;
+//          warn when frames drop while it scrolls or while the pointer crosses the screen.
 // --sample <hosts|none>  a sample or demo build: a link to any other host fails unless named
 //          here (a licence, the docs), since an invented address sends the person nowhere.
 // --har    replay a recorded answer (Playwright's routeFromHAR) so a slow scenario is
@@ -56,9 +57,9 @@
 // --axe    also run axe-core at every state, if the project measure.mjs is run from has
 //          it installed: serious and critical findings fail, the others warn. It is never
 //          installed here; without it the report says axe was not run.
-// --film   film one movement (a press on the selector, or one screen of scroll) as a
-//          contact sheet, a frame every 1000/--film-fps ms for --film-ms; then the steps
-//          start again from the address.
+// --film   film one movement (a press on the selector, one screen of scroll, or the
+//          pointer crossing the screen and back) as a contact sheet, a frame every
+//          1000/--film-fps ms for --film-ms; then the steps start again from the address.
 //
 // Order within a width: the page as loaded, the keyboard pass, --press, then the steps.
 // Only what is on screen is compared for collisions, so a steps file scrolls to what

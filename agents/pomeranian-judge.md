@@ -36,6 +36,9 @@ project's: a measure writes its record where it runs, and the builder's record m
   brief's world is not drawn where its register puts it, the task does not run through
   it, or the picture pushes the primary action below the fold; J-8 and J-9 advise and
   never block), with the questions of `look.md` section 10 and the tells in clusters (`look.md` section 9) as critique.
+  Film each row of the motion plan yourself (`--film` on its press, `scroll` or
+  `pointer`): a row missing, sitting on its weakest frame or blind to its trigger fails
+  J-12 on a showcase and is J-9 advice elsewhere.
 
 **Return:** the first line is `Verdict: ship` or `Verdict: not yet`, then
 - each check of your lens: pass or fail, one line of critique, and for a fail its
