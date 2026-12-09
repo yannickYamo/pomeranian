@@ -868,7 +868,7 @@ node "$work/scripts-link/result-check.mjs" "$here/fixtures/result-bad.json" >"$o
 [ "$?" -eq 1 ] || { echo "result-check: through a symlink, the bad result did not exit 1"; status=1; }
 
 # Tool routing and the ledger, against a fixture folder of installed tools so the machine's own
-# never count: Taste only on the public page, a missing tool "not installed"; a ledger that ran
+# never count: Taste directs the public page and its app run advises the app screen, a missing tool "not installed"; a ledger that ran
 # every routed tool passes with its summary, one skipped for time or left out is named, and
 # every check left a line that report.mjs reads.
 tools_env="POMERANIAN_TOOLS_DIR=$here/fixtures/tools"
@@ -876,7 +876,7 @@ env "$tools_env" node "$here/route.mjs" "$here/fixtures/brief-public.md" >"$out"
 expect "route public" "design-taste-frontend"
 expect "route public" "not installed: every finish, after make-interfaces-feel-better"
 env "$tools_env" node "$here/route.mjs" "$here/fixtures/brief-app.md" >"$out" 2>&1
-refuse "route app" "design-taste-frontend"
+expect "route app" "its app run (references/app-screens.md) advises beside Impeccable"
 expect "route app" "user-entered content: worst-case data"
 refuse "route app" "around a model"
 env "$tools_env" node "$here/route.mjs" "$here/fixtures/brief-loose.md" >"$out" 2>&1
@@ -891,13 +891,13 @@ for step in scan layout type critique polish finish verdict; do
 done
 env "$tools_env" node "$here/route.mjs" "$here/fixtures/brief-app.md" --json \
   | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
-g.tools = r.tools.map((t) => ({ tool: t.options ? t.options[0] : t.tool, part: t.part, why: t.why, ran: t.installed, ...(t.installed ? { receipt: "receipt.txt" } : { skipped_why: "not installed" }) }));
+g.tools = r.tools.map((t) => ({ tool: t.options ? t.options[0] : t.tool, part: t.part, why: t.why, ran: t.installed, ...(t.installed ? { receipt: "receipt.txt", ...(t.commands && { commands: t.commands }) } : { skipped_why: "not installed" }) }));
 g.cost = { ...g.cost, refs_loaded: r.read.map((ref) => `references/${ref}`) };
 g.receipts = { review: process.argv[2] };
 Object.assign(g, { measure_exit: null, not_verified: ["the ledger alone is checked here"] });
 console.log(JSON.stringify(g, null, 1));' "$here/fixtures/result-good.json" "$work/.pomeranian/runs/ledger.jsonl" >"$work/result-tools.json"
 env "$tools_env" node "$here/result-check.mjs" "$work/result-tools.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1 || { echo "result-check: a ledger that ran every routed tool did not pass"; cat "$out"; status=1; }
-expect "ledger" "tools 6/7 ran (skipped: emil-design-eng — not installed)"
+expect "ledger" "tools 7/8 ran (skipped: emil-design-eng — not installed)"
 node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); const c = g.tools.find((t) => t.part === "components"); Object.assign(c, { tool: "Zdog", receipt: "gone.png" }); g.tools[0].receipt = "gone.txt"; console.log(JSON.stringify(g));' "$work/result-tools.json" >"$work/result-pick.json"
 env "$tools_env" node "$here/result-check.mjs" "$work/result-pick.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1
 [ "$?" -eq 1 ] || { echo "result-check: a pick outside its part's options and a missing receipt did not exit 1"; status=1; }
@@ -917,7 +917,7 @@ node "$here/trace.mjs" add "$work" half review_step '{"step":"scan","tool":"t","
 node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); g.receipts.review = process.argv[2]; console.log(JSON.stringify(g));' "$work/result-tools.json" "$work/.pomeranian/runs/half.jsonl" >"$work/result-halfreview.json"
 env "$tools_env" node "$here/result-check.mjs" "$work/result-halfreview.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1
 expect "half review" "review: critique: never ran"
-node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); g.tools[1] = { ...g.tools[1], ran: false, skipped_why: "for time" }; g.tools.splice(2, 1); console.log(JSON.stringify(g));' "$work/result-tools.json" >"$work/result-skipped.json"
+node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); const a = g.tools.findIndex((t) => t.tool === "accessibility"); g.tools[a] = { ...g.tools[a], ran: false, skipped_why: "for time" }; g.tools.splice(g.tools.findIndex((t) => t.tool === "break-ui"), 1); console.log(JSON.stringify(g));' "$work/result-tools.json" >"$work/result-skipped.json"
 env "$tools_env" node "$here/result-check.mjs" "$work/result-skipped.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1
 [ "$?" -eq 1 ] || { echo "result-check: a routed tool skipped for time did not exit 1"; status=1; }
 expect "ledger skipped" "routed tool accessibility not run: a complex widget: a form (skipped_why \"for time\" is not accepted at standard effort)"

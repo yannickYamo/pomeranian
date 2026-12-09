@@ -102,6 +102,8 @@
             "type": "string",
             "description": "Required when ran is false: not installed; needs a person, none is present and no unattended path exists; brief: the brief's own words for why the job needs otherwise; or, for a part chosen from the registry, floor: why a few lines do it."
           },
+          "commands": { "type": "array", "items": { "type": "string" }, "description": "For a tool with commands (Impeccable, Taste): the commands run, each proven by the run gate." },
+          "skipped_commands": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Routed commands not run, each with an accepted reason." },
           "receipt": { "type": "string", "description": "A file beside the result that shows the tool's work: its report or detect output; for a registry pick, the before and after pictures of what it changed; for the picture, its screenshot with the picture questions answered." }
         }
       }

@@ -22,7 +22,7 @@ const entry = (tool, fields = {}) => ({ tool, part: "p", why: "w", ran: true, ..
 const ranAll = (routing) =>
   routing.tools.map((t) =>
     t.installed
-      ? entry(t.options ? t.options[0] : t.tool, { part: t.part, receipt: "r.txt" })
+      ? entry(t.options ? t.options[0] : t.tool, { part: t.part, receipt: "r.txt", ...(t.commands && { commands: t.commands }) })
       : entry(t.tool, { ran: false, skipped_why: "not installed" }),
   );
 
@@ -31,13 +31,15 @@ test("every tool in the routing table is named in references/tools.md", () => {
   for (const row of TABLE) for (const name of [row.label, row.tool]) assert.ok(guide.includes(name), `${name} is not in tools.md`);
 });
 
-test("Taste is routed on a public page and never on an app screen", () => {
+test("Taste directs a public page and advises an app screen through its app run", () => {
   const pub = route(publicBrief, tools);
   const app = route(appBrief, tools);
   assert.equal(pub.surface, "public page");
   assert.equal(app.surface, "app screen");
   assert.ok(names(pub).includes("design-taste-frontend"));
-  assert.ok(!names(app).includes("design-taste-frontend"));
+  const taste = app.tools.find((t) => t.tool === "design-taste-frontend");
+  assert.equal(taste.part, "critique");
+  assert.deepEqual(taste.commands, ["app"]);
   assert.ok(names(app).includes("impeccable"));
   assert.equal(app.tools.find((t) => t.tool === "impeccable").part, "directions");
 });
@@ -182,7 +184,13 @@ test("without a Needs line the needs are guessed, and said to be", () => {
 
 test("Needs none routes only the tools every build calls", () => {
   const none = (register) => names(route(`- **Register:** ${register}\n- **Delight moment:** a check settles\n- **Needs:** none\n`, tools));
-  assert.deepEqual(none("worked in all day"), ["impeccable", "modern-web-guidance", "make-interfaces-feel-better", "emil-design-eng"]);
+  assert.deepEqual(none("worked in all day"), [
+    "impeccable",
+    "design-taste-frontend",
+    "modern-web-guidance",
+    "make-interfaces-feel-better",
+    "emil-design-eng",
+  ]);
   assert.deepEqual(none("public page"), [
     "impeccable",
     "design-taste-frontend",
@@ -218,7 +226,9 @@ test("for time or budget is refused at standard and thorough, taken at quick", (
     /routed tool break-ui not run: .*"for time" is not accepted at standard/,
   );
   assert.match(toolProblems(skipped("budget", "thorough"), routing, appBrief).join(), /not accepted at thorough/);
-  assert.deepEqual(toolProblems(skipped("for time", "quick"), routing, appBrief), []);
+  assert.deepEqual(toolProblems(skipped("for time", "quick"), routing, `${appBrief}\n- **Effort:** quick\n`), []);
+  assert.match(toolProblems(skipped("for time", "quick"), routing, appBrief).join(), /not accepted at quick/);
+  assert.match(toolProblems(skipped("brief: the queue"), routing, appBrief).join(), /at least four/);
   assert.match(toolProblems(skipped("for time"), null).join(), /tool break-ui not run/);
   assert.deepEqual(toolProblems(skipped("needs a person: no unattended path"), routing, appBrief), []);
 });

@@ -2,7 +2,7 @@
 // result-check.mjs holds a run's tool ledger to. The table mirrors references/tools.md; a
 // unit test keeps every name in it present there.
 
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -46,6 +46,7 @@ const NEEDS = {
   demo: /\b(product )?demo\b/,
   existing: /\bexisting( product)?\b/,
   figures: /\b(live )?figures?\b/,
+  firstRun: /\b(first run|onboarding)\b/,
 };
 
 // The words a brief without a Needs line is read for: a guess from its vocabulary.
@@ -114,7 +115,7 @@ export const TABLE = [
     label: "Taste",
     when: (c) =>
       c.surface !== "public page"
-        ? null
+        ? ["critique", "an app screen, as the skill: its app run (references/app-screens.md) advises beside Impeccable"]
         : c.existing || c.reference
           ? [
               "critique",
@@ -289,19 +290,60 @@ const norm = (name) =>
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 
-/** The registry entry a ledger name means: its id, its label, or the label's first name. */
+/** The registry entry a ledger name means: its id, its label, an alias, or the label's first name. */
 export function registryTool(name) {
   const n = norm(name);
   if (!n) return null;
+  const names = (t) => [t.id, t.label, ...(t.aliases ?? [])].map(norm);
   return (
-    REGISTRY.find((t) => norm(t.id) === n || norm(t.label) === n) ??
+    REGISTRY.find((t) => names(t).includes(n)) ??
     REGISTRY.find((t) => norm(t.label).split(" with ")[0] === n || norm(t.label).split(", ")[0] === n || n.startsWith(`${norm(t.id)} `)) ??
     null
   );
 }
 
+/** Whether a skill is installed in one of these skills folders, or built into the agent (the registry's builtin). */
+export function installedSkill(tool, dirs = toolDirs()) {
+  return dirs.some((dir) => isFile(path.join(dir, tool, "SKILL.md"))) || Boolean(registryTool(tool)?.builtin);
+}
+
+/** Installed tools deliberately not conducted, each with why (assets/tools.json). */
+export const EXCLUDED = JSON.parse(
+  readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "../../assets/tools.json"), "utf8"),
+).excluded;
+
 // Every field a registry entry may have; the card shows each, so none is declared and unread.
-export const FIELDS = ["id", "label", "part", "stage", "kind", "when", "not", "practice", "install", "proof", "skills", "drawn"];
+export const FIELDS = [
+  "builtin",
+  "id",
+  "label",
+  "role",
+  "part",
+  "stage",
+  "kind",
+  "when",
+  "not",
+  "practice",
+  "install",
+  "proof",
+  "skills",
+  "commands",
+  "ux",
+  "aliases",
+  "drawn",
+];
+export const ROLES = ["guide", "maker", "check", "refine"];
+
+/** Whether a brief signal in a registry `when` holds in this context. */
+export function signal(w, c) {
+  if (w === "always") return true;
+  if (w === "new public page") return Boolean(c.newPublic);
+  if (w === "public page" || w === "app screen" || w === "visited")
+    return c.surface === w || (w === "app screen" && c.surface === "unknown");
+  if (w === "delight") return Boolean(c.delight);
+  if (w === "first run") return Boolean(c.firstRun);
+  return Boolean(c[w]);
+}
 
 /** One registry entry as the conductor reads it before using the tool. */
 export function toolCard(t) {
@@ -309,12 +351,14 @@ export function toolCard(t) {
     .map(([k, v]) => `${k} ${Array.isArray(v) ? v.join(" or ") : v}`)
     .join("; ");
   return [
-    `${t.id}: ${t.label} (${t.kind}${t.drawn ? ", drawn in code: never a public page's hero" : ""})`,
-    `  part: ${t.part}; stage in the chain: ${t.stage}; called when: ${t.when.join(", ") || "asked for by name"}`,
+    `${t.id}: ${t.label} (${t.role}, ${t.kind}${t.drawn ? ", drawn in code: never a public page's hero" : ""})`,
+    `  part: ${t.part}; stage in the chain: ${t.stage}; called when: ${t.when.join(", ") || "asked for by name"}; its rules: references/${t.ux}`,
     `  practice: ${t.practice}`,
     `  not: ${t.not}`,
     `  install: ${t.install}`,
     ...(t.skills?.length ? [`  load with it: ${t.skills.join(", ")}`] : []),
+    ...(t.commands ?? []).map((m) => `  command ${m.name} (${m.role}, ${m.stage}; when ${m.when.join(", ")}): ${m.practice}`),
+    ...(t.aliases?.length ? [`  also named: ${t.aliases.join(", ")}`] : []),
     `  shown by: ${proof}; the ledger entry names it with why it beats the floor and its receipt`,
   ].join("\n");
 }
@@ -331,18 +375,16 @@ const CHOICES = [
   { part: "chart library", parts: ["chart library"], need: (c) => c.chart },
   { part: "figures", parts: ["figures"], need: (c) => c.figures },
   { part: "reference", parts: ["reference"], need: (c) => c.reference },
-  { part: "phone", parts: ["phone"], need: (c) => c.phone },
-  { part: "frame budget", parts: ["frame budget"], need: (c) => c.showcase || c.cinematic },
 ];
 
 /** The registry options for a part in this context: the entry's signals met, drawn ones off a public page. */
 function options(choice, c, has) {
-  const signals = (t) =>
-    !t.when.length ? false : t.when.some((w) => (w === "new public page" ? c.newPublic : w === "delight" ? Boolean(c.delight) : c[w]));
+  const signals = (t) => t.when.some((w) => signal(w, c));
   return REGISTRY.filter(
     (t) =>
       (choice.ids ? choice.ids.includes(t.id) : choice.parts.includes(t.part)) &&
       signals(t) &&
+      t.role === "maker" &&
       !(t.drawn && c.surface === "public page") &&
       (t.kind !== "skill" || has(t.id)),
   );
@@ -359,6 +401,23 @@ export function namedEffects(words) {
 }
 
 const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+/**
+ * Every other registry tool its context calls, as a row of its own: guides, checks and
+ * refiners, and makers whose part is not chosen from options.
+ */
+function ownRows(tools, context, has) {
+  const covered = new Set(tools.map((t) => registryTool(t.tool)?.id).filter(Boolean));
+  const rows = [];
+  for (const t of REGISTRY) {
+    // A tool the code table routes is decided there alone.
+    if (covered.has(t.id) || TABLE.some((r) => r.tool === t.id) || !t.when.some((w) => signal(w, context))) continue;
+    if (t.role === "maker" && CHOICES.some((ch) => ch.parts.includes(t.part) || ch.ids?.includes(t.id))) continue;
+    if (t.kind === "skill" && !has(t.id)) continue;
+    rows.push({ tool: t.id, label: t.label, part: t.part, why: t.practice.split(/(?<=\.)\s/)[0], installed: true, card: t });
+  }
+  return rows;
+}
 
 /**
  * The tools this brief calls, each with its part, the reason, and whether it is installed. `ask`
@@ -380,7 +439,7 @@ export function route(text, dirs = toolDirs(), ask = "") {
   const by = (e) => (theirs.has(e.name) ? "asked for" : "the brief names");
   const pictures = asked.filter((e) => e.kind === "picture");
   if (pictures.length) context.picture = true;
-  const has = (folder) => dirs.some((dir) => existsSync(dir) && isFile(path.join(dir, folder, "SKILL.md")));
+  const has = (folder) => installedSkill(folder, dirs);
   context.newPublic = context.surface === "public page" && !context.existing;
   // A public page or a visited app is opened on a phone browser.
   context.phone = context.surface === "public page" || context.surface === "visited";
@@ -400,6 +459,17 @@ export function route(text, dirs = toolDirs(), ask = "") {
       ...(row.anyTool && { anyTool: true }),
     });
   }
+  // A skill with commands (Impeccable, Taste) is routed with the commands this context calls,
+  // and every routed row carries its registry card for an orchestrator reading --json.
+  for (const row of tools) {
+    const card = registryTool(row.tool);
+    if (!card) continue;
+    row.card = card;
+    const commands = (card.commands ?? [])
+      .filter((m) => m.when.some((w) => signal(w, context)) && !(m.unless ?? []).some((w) => signal(w, context)))
+      .map((m) => m.name);
+    if (commands.length) Object.assign(row, { commands, why: `${row.why}; commands: ${commands.join(", ")}` });
+  }
   for (const choice of CHOICES) {
     if (!choice.need(context)) continue;
     const opts = options(choice, context, has);
@@ -408,8 +478,19 @@ export function route(text, dirs = toolDirs(), ask = "") {
     const why = `one of: ${opts.map((t) => `${t.id} (${t.practice.split(/(?<=\.)\s/)[0]} Not: ${t.not})`).join(" | ")}; or floor: why a few lines do it (route.mjs --tool <id> for each card)`;
     const row = tools.find((t) => t.part === choice.part);
     if (row) Object.assign(row, { options: [...new Set([...(row.options ?? []), ...ids])], why: `${row.why} | ${why}` });
-    else tools.push({ tool: choice.part, label: choice.part, part: choice.part, why, installed: true, anyTool: true, options: ids });
+    else
+      tools.push({
+        tool: choice.part,
+        label: choice.part,
+        part: choice.part,
+        why,
+        installed: true,
+        anyTool: true,
+        options: ids,
+        cards: opts,
+      });
   }
+  tools.push(...ownRows(tools, context, has));
   for (const e of asked.filter((x) => x.kind !== "picture")) {
     const tool = e.skill ?? (e.tool === "floor" ? slug(e.name) : e.tool);
     const why = `${by(e)} ${e.name}: ${e.tool === "floor" ? "the floor" : e.tool}${e.also ? ` (or ${e.also})` : ""}; ${e.practice}; not ${e.not}`;

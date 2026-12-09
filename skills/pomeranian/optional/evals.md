@@ -8,7 +8,8 @@ One question per stage, answered from a file Pomeranian already writes:
 
 | Stage | Question | Receipt | Checked by |
 |---|---|---|---|
-| Routing | The tools the job needs, and none extra? | the result's `tools` ledger | `scripts/selection-eval.mjs` on labelled cases |
+| Routing | The tools the job needs, and none extra? | the result's `tools` ledger | `scripts/selection-eval.mjs` on labelled cases; `test/registry.test.mjs` on the labelled briefs of `fixtures/routing-eval.json` |
+| Wiring | Every tool the record claims really used? | `.pomeranian/tool-use.json`, from the transcripts | the run gate at each stop; `scripts/tool-use.mjs --result` |
 | Direction | The direction the owner would have picked? | `BRIEF.md`'s Direction line | the owner's pick, as a label |
 | Build | Every state within the measurable laws? | `.pomeranian/measure-last.json` | its exit code: deterministic, no model |
 | Review | Each judge's verdict the owner's? | `.pomeranian/judge-*.md` | true-positive and true-negative rates on held-out labels |
@@ -39,7 +40,10 @@ Taste stays a person's: the owner's blind picks are the labels, and model judges
 what a receipt can answer.
 
 ## What to observe
-Each `result-check` appends a line to `.pomeranian/runs.jsonl` (status, verdict, tools run
+`.pomeranian/tool-use.json`, written by the run gate at every stop, is read from the
+transcripts, never from an agent's report (where hooks do not run, `scripts/tool-use.mjs
+<transcript> --result <result.json>` gives the same and exits 1 on an unproven claim): each agent's skills with their commands, agents
+started, scripts, tokens and models, and each claim of the result proven or not. Each `result-check` appends a line to `.pomeranian/runs.jsonl` (status, verdict, tools run
 and skipped with why, rounds, the stop, cost, blocking judge rows, failing checks);
 `scripts/report.mjs` sums them, and `scripts/trace.mjs` keeps the review step by step.
 The caller alone holds the rest, and keeps it in the same trace:
@@ -56,6 +60,11 @@ number that moves is a reason to read traces, never a verdict. Read about 100 tr
 the start, then a fixed half hour each week.
 
 ## Cost
+- **Cheapest eval first, each a gate for the next.** The unit tests and the routing-accuracy
+  eval (free, every change); the run gate replayed on saved transcripts of past runs (free);
+  `scripts/wiring-smoke.mjs`, one small brief on a small model with a spending cap, only
+  after those pass; a full build only after the smoke passes. A full build never finds a
+  wiring fault a free check could.
 - **Deterministic first.** The measure and the result check cost no model tokens; a model
   answers only what they cannot.
 - **Tier by role.** Each helper gets the cheapest model that holds its calibrated rates;

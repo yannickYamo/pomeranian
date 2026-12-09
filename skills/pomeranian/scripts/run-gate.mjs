@@ -12,11 +12,23 @@
 // says ran, and the skill of each review step it records, must have been loaded by an agent
 // in it (measure/tool-use.mjs). Each stop also writes .pomeranian/tool-use.json from them.
 
+import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { toolDirs } from "./measure/routing.mjs";
-import { claimed, projectEvidence, readLines, sessionEvidence, sessionFiles, skillsUsed, toolUse, unrun } from "./measure/tool-use.mjs";
+import { fileURLToPath } from "node:url";
+import { installedSkill, toolDirs } from "./measure/routing.mjs";
+import {
+  claimed,
+  projectEvidence,
+  proofOf,
+  readLines,
+  sessionEvidence,
+  sessionFiles,
+  skillsUsed,
+  toolUse,
+  unrun,
+} from "./measure/tool-use.mjs";
 
 export { skillsUsed };
 
@@ -55,15 +67,16 @@ export function commands(lines) {
  * Why this run may not stop yet, or null. `claimed(command)` names the installed skills the
  * ledger of the result that command checked says ran; `used` the skills loaded in the session.
  */
-export function held(runs, used = null, claims = () => []) {
-  // Routing a brief, or writing one, starts a run.
-  const routedAt = runs.findLastIndex((r) => r.brief || /\broute\.mjs\s+(?!--effects)[^\s|;&]/.test(r.command));
+export function held(runs, used = null, claims = () => [], verify = (run) => run.output) {
+  // Routing a brief, or writing one, starts a run; measured or not, it ends on a checked result.
+  const routedAt = runs.findLastIndex((r) => r.brief || /\broute\.mjs\s+(?!--effects|--tool)[^\s|;&]/.test(r.command));
   if (routedAt < 0) return null;
-  const measuredAt = runs.findLastIndex((r, i) => i > routedAt && /\bmeasure\.mjs\b/.test(r.command));
-  if (measuredAt < 0) return null;
   const brief = runs[routedAt].brief ?? runs[routedAt].command.match(/route\.mjs\s+("[^"]+"|'[^']+'|\S+)/)?.[1] ?? "<brief>";
-  const checks = runs.slice(measuredAt + 1).filter((r) => /\bresult-check\.mjs\b/.test(r.command) && /--brief\b/.test(r.command));
-  const passed = checks.findLast((r) => /^result: valid\b/m.test(r.output));
+  const checks = runs.slice(routedAt + 1).filter((r) => /\bresult-check\.mjs\b/.test(r.command) && /--brief\b/.test(r.command));
+  // The last check is run again here: its printed answer is a claim, the rerun is the fact.
+  const last = checks.at(-1);
+  const answer = last ? verify(last) : "";
+  const passed = last && /^result: valid\b/m.test(answer) ? last : null;
   if (passed) {
     const need = used ? claims(passed.command) : [];
     const ev = used instanceof Set ? { skills: used } : used;
@@ -80,20 +93,21 @@ export function held(runs, used = null, claims = () => []) {
       `Then check the result again with --brief ${brief}.`,
     ].join("\n");
   }
-  const last = checks.at(-1)?.output.split("\n").filter(Boolean).slice(0, 12).join("\n");
+  const said = answer.split("\n").filter(Boolean).slice(0, 12).join("\n");
   return [
-    `Pomeranian: this run routed or wrote ${brief} and measured its build, and its result has not passed the check.`,
+    `Pomeranian: this run routed or wrote ${brief}, and its result has not passed the check (measure the build, then check it).`,
     "Write .pomeranian/result.json (agents/pomeranian.md, the result block): every routed tool in `tools`, ran with its receipt",
     "or skipped with why; `cost.refs_loaded` lists the references read; receipts.review names the review's trace",
     "(skills/pomeranian-review, every step) and receipts.judges a fresh judge's report.",
     `Then run: node <pomeranian>/skills/pomeranian/scripts/result-check.mjs .pomeranian/result.json --brief ${brief}`,
     "and fix what it names, the build or the record, until it says valid. Not yet is a valid result: say it truthfully.",
-    ...(last ? ["Its last answer:", last] : []),
+    ...(said ? ["Its answer, run again by the gate:", said] : []),
   ].join("\n");
 }
 
 const proofText = (p) =>
   [
+    p.skill && `the Skill call or a read of ${p.skill.replace(" ", "'s ")}`,
     p.packages && `${p.packages.join(" or ")} imported in the build`,
     p.mcp && `a call to the ${p.mcp} tool`,
     p.command && `a command matching ${p.command}`,
@@ -103,8 +117,8 @@ const proofText = (p) =>
     .filter(Boolean)
     .join(", or ");
 
-/** The result file a result-check command read: its path tried from each folder the command enters, then the session's. */
-export function resultFile(command, cwd = process.cwd()) {
+/** A path argument of a command (the result after result-check.mjs, or --brief's), tried from each folder the command enters, then the session's. */
+export function argPath(command, pattern, cwd = process.cwd()) {
   const vars = Object.fromEntries(
     [...command.matchAll(/(?:^|[\s;&(])([A-Za-z_]\w*)=("[^"]*"|'[^']*'|[^\s;&|]+)/g)].map((m) => [m[1], m[2]]),
   );
@@ -113,11 +127,36 @@ export function resultFile(command, cwd = process.cwd()) {
       .replace(/^["']|["']$/g, "")
       .replace(/\$\{?(\w+)\}?/g, (all, v) => (vars[v] ?? all).replace(/^["']|["']$/g, ""))
       .replace(/^~(?=\/|$)/, os.homedir());
-  const at = command.match(/result-check\.mjs\s+("[^"]+"|'[^']+'|[^\s-]\S*)/)?.[1];
+  const at = command.match(pattern)?.[1];
   if (!at) return null;
   const dirs = [...command.matchAll(/\bcd\s+("[^"]+"|'[^']+'|[^\s;&|]+)/g)].map((m) => expand(m[1])).reverse();
   const tries = [...dirs, cwd].map((d) => path.resolve(d, expand(at)));
   return tries.find((f) => existsSync(f)) ?? tries[0];
+}
+
+export const resultFile = (command, cwd) => argPath(command, /result-check\.mjs\s+("[^"]+"|'[^']+'|[^\s-]\S*)/, cwd);
+const briefFile = (command, cwd) => argPath(command, /--brief\s+("[^"]+"|'[^']+'|\S+)/, cwd);
+
+/** The check run again on the files the agent's own check named; its full answer. */
+const projectOf = (result) => {
+  const at = result.lastIndexOf(`${path.sep}.pomeranian${path.sep}`);
+  return at > 0 ? result.slice(0, at) : path.dirname(result);
+};
+
+function rerun(command, cwd) {
+  const result = resultFile(command, cwd);
+  const brief = briefFile(command, cwd);
+  if (!result || !brief) return "";
+  try {
+    return execFileSync(
+      process.execPath,
+      [path.join(path.dirname(fileURLToPath(import.meta.url)), "result-check.mjs"), result, "--brief", brief],
+      // From the project, as the agent's check ran: its receipts are read from there.
+      { cwd: projectOf(result), encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 8000 },
+    );
+  } catch (error) {
+    return `${error.stdout ?? ""}${error.stderr ?? ""}`;
+  }
 }
 
 /** The skills the checked result claims ran, each with what claimed it. */
@@ -130,18 +169,30 @@ function claimsOf(command, cwd) {
     return [];
   }
   const dirs = toolDirs();
-  const need = claimed(result, file, (tool) => dirs.some((d) => existsSync(path.join(d, tool, "SKILL.md"))));
+  const need = claimed(result, file, (tool) => installedSkill(tool, dirs));
   need.project = projectEvidence(path.dirname(path.dirname(file)));
   return need;
 }
 
 /** Writes what the session's agents did, from their transcripts, beside the project's record. */
-function record(files, cwd) {
+function record(files, cwd, released = null) {
   const dir = path.join(cwd ?? process.cwd(), ".pomeranian");
   if (!existsSync(dir)) return;
   const agents = files.map((f) => ({ transcript: f, ...toolUse(readLines(f)) }));
+  let proof = null;
   try {
-    writeFileSync(path.join(dir, "tool-use.json"), `${JSON.stringify({ at: new Date().toISOString(), agents }, null, 1)}\n`);
+    const file = path.join(dir, "result.json");
+    const dirs = toolDirs();
+    if (existsSync(file))
+      proof = proofOf(JSON.parse(readFileSync(file, "utf8")), file, files.flatMap(readLines), (tool) => installedSkill(tool, dirs));
+  } catch {
+    // an unreadable result leaves the proof out
+  }
+  try {
+    writeFileSync(
+      path.join(dir, "tool-use.json"),
+      `${JSON.stringify({ at: new Date().toISOString(), ...(released && { released_unproven: released }), proof, agents }, null, 1)}\n`,
+    );
   } catch {
     // the record is a convenience; the gate never fails on it
   }
@@ -160,7 +211,12 @@ function main() {
   const files = sessionFiles(file);
   record(files, input.cwd);
   const used = sessionEvidence(files.flatMap((f) => (f === file ? lines : readLines(f))));
-  const reason = held(commands(lines), used, (command) => claimsOf(command, input.cwd));
+  const reason = held(
+    commands(lines),
+    used,
+    (command) => claimsOf(command, input.cwd),
+    (run) => rerun(run.command, input.cwd),
+  );
   if (!reason) return;
   const tally = path.join(
     os.tmpdir(),
@@ -168,7 +224,9 @@ function main() {
   );
   const count = existsSync(tally) ? Number(readFileSync(tally, "utf8")) || 0 : 0;
   if (count >= HOLDS) {
+    // Never trapped: the stop goes through, and the record says it was released unproven.
     console.error(`${reason}\n(held ${HOLDS} times; letting the stop through)`);
+    record(files, input.cwd, reason);
     return;
   }
   writeFileSync(tally, String(count + 1));

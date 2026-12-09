@@ -8,7 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { fingerprint } from "./record.mjs";
-import { meets, registryTool, sameTool, TABLE } from "./routing.mjs";
+import { installedSkill, meets, registryTool, sameTool, TABLE } from "./routing.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const schema = JSON.parse(fs.readFileSync(path.join(here, "../../assets/result.schema.json"), "utf8"));
@@ -164,13 +164,17 @@ const words = (text) =>
 function refused(entry, effort, briefText, routed, mode) {
   const why = entry.skipped_why?.trim() ?? "";
   if (routed?.options && FLOOR.test(why)) return null;
-  if (LENIENT.has(effort)) return null;
+  // A lenient effort counts only when the brief itself asks for it; a run cannot declare its own.
+  if (LENIENT.has(effort) && (briefText === undefined || new RegExp(`effort\\W+${effort}\\b`, "i").test(briefText))) return null;
   if (/^evaluating\b/i.test(why)) return mode === "evaluate" ? null : "evaluating is accepted only when result.mode is evaluate";
   if (!ACCEPTED.test(why)) return `skipped_why "${why}" is not accepted at ${effort} effort`;
   if (/^not installed/i.test(why) && routed?.installed) return "it is installed";
   const quote = /^brief\s*:\s*(.*)$/is.exec(why)?.[1];
-  if (quote !== undefined && briefText !== undefined && !(words(quote) && words(briefText).includes(words(quote))))
-    return `the brief does not say "${quote}"`;
+  if (quote !== undefined && briefText !== undefined) {
+    const said = words(quote);
+    if (said.split(" ").length < 4) return `a brief: reason quotes at least four of the brief's words, not "${quote}"`;
+    if (!` ${words(briefText)} `.includes(` ${said} `)) return `the brief does not say "${quote}"`;
+  }
   return null;
 }
 
@@ -202,15 +206,35 @@ export function toolProblems(result, routing, briefText, resultFile) {
       if (routed.installed) found.push(`routed tool ${routed.tool} not run: ${routed.why} (not in the ledger)`);
     } else if (entry.ran) {
       const pick = registryTool(entry.tool);
-      if (routed.options && pick && !routed.options.includes(pick.id))
+      if (routed.options && !(pick && routed.options.includes(pick.id)))
         found.push(`${routed.label}: ${entry.tool} is not one of its options here (${routed.options.join(", ")})`);
+      for (const cmd of routed.commands ?? []) {
+        const skip = entry.skipped_commands?.[cmd];
+        if (entry.commands?.includes(cmd)) continue;
+        if (!skip?.trim())
+          found.push(
+            `${routed.label}: command ${cmd} not run (routed: ${routed.card?.commands?.find((m) => m.name === cmd)?.practice ?? cmd})`,
+          );
+        else {
+          const why = refused({ skipped_why: skip }, effort, briefText, routed, result.mode);
+          if (why) found.push(`${routed.label}: command ${cmd} not run (${why})`);
+        }
+      }
       if (!entry.receipt?.trim()) found.push(`${routed.label} ${entry.tool} has no receipt: ${RECEIPT(routed)}`);
       else if (locate && !locate(entry.receipt)) found.push(`${routed.label} ${entry.tool}: receipt ${entry.receipt} does not exist`);
     } else if (entry.skipped_why?.trim()) {
+      // A page people open in a browser has its picture made by a picture tool, never by the floor.
+      if (routed.part === "picture" && FLOOR.test(entry.skipped_why) && ["public page", "visited"].includes(routing.surface)) {
+        found.push(`the picture is made by a picture tool on a ${routing.surface}, never the floor (${entry.skipped_why})`);
+        continue;
+      }
       const why = refused(entry, effort, briefText, routed, result.mode);
       if (why) found.push(`routed tool ${routed.tool} not run: ${routed.why} (${why})`);
     }
   }
+  // A tool that ran is one the registry or an installed skill names: an unknown name proves nothing.
+  for (const entry of ledger.filter((e) => e.ran && e.tool && !registryTool(e.tool) && !installedSkill(e.tool)))
+    found.push(`${entry.tool} is not a tool the registry knows: name it by its id (route.mjs --tool <id>), or tell its part truly`);
   for (const entry of ledger) {
     if (seen.has(entry) || entry.ran || !entry.skipped_why?.trim()) continue;
     const why = refused(entry, effort, briefText, undefined, result.mode);
@@ -220,13 +244,30 @@ export function toolProblems(result, routing, briefText, resultFile) {
 }
 
 /** With a brief, the end-of-build review ran: its trace's card has every required step done. */
+// The tool each review step is run by (skills/pomeranian-review/references/full-pass.md).
+const STEP_TOOL = {
+  layout: "impeccable",
+  type: "impeccable",
+  critique: "impeccable",
+  polish: "impeccable",
+  finish: "make-interfaces-feel-better",
+  motion: "review-animations",
+};
+const hasSkill = (tool) => installedSkill(tool);
+
 export function reviewProblems(result, routing, resultFile) {
   if (!routing) return [];
   const trace = result.receipts?.review;
   if (!trace) return ["the end-of-build review never ran (skills/pomeranian-review; receipts.review names its trace)"];
   const at = locator(resultFile)(trace);
   if (!at) return [`receipts.review ${trace} does not exist`];
-  const { lines, open } = reviewCard(lastSteps(at));
+  const steps = lastSteps(at);
+  // A step whose tool is installed is run, never skipped.
+  const skippedInstalled = [...steps]
+    .filter(([step, d]) => d.skipped && STEP_TOOL[step] && hasSkill(STEP_TOOL[step]))
+    .map(([step, d]) => `review: ${step}: skipped while ${STEP_TOOL[step]} is installed (${d.skipped})`);
+  if (skippedInstalled.length) return skippedInstalled;
+  const { lines, open } = reviewCard(steps);
   return open ? lines.filter((l) => l.startsWith("✗")).map((l) => `review: ${l.slice(2)}`) : [];
 }
 

@@ -49,7 +49,7 @@ export function skillsUsed(lines) {
     const file = part.name === "Read" ? String(part.input?.file_path ?? "") : "";
     const skill = file.match(/\/([^/]+)\/SKILL\.md$/);
     if (skill) used.add(skill[1]);
-    const ref = file.match(/\/skills\/([^/]+)\/reference\/([\w-]+)\.md$/);
+    const ref = file.match(/\/skills\/([^/]+)\/references?\/([\w-]+)\.md$/);
     if (ref) used.add(ref[1]).add(`${ref[1]} ${ref[2]}`);
   }
   return used;
@@ -139,6 +139,12 @@ export function claimed(result, resultFile, installed) {
     if (!t.ran) continue;
     const name = String(t.tool);
     const entry = registryTool(name);
+    const card = entry ?? null;
+    for (const cmd of t.commands ?? []) {
+      const def = card?.commands?.find((m) => m.name === cmd);
+      const id = card?.id ?? name;
+      need.push({ skill: `${id} ${cmd}`, why: `the ledger, ${id}'s command`, ...(def?.proof && { proof: def.proof }) });
+    }
     if (installed(name)) need.push({ skill: name, why: "the ledger" });
     else if (entry) {
       need.push({ skill: entry.id, why: `the ledger, ${entry.part}`, proof: entry.proof });
@@ -201,12 +207,20 @@ export function sessionEvidence(lines) {
 
 /** Whether the evidence shows a proof: any of its packages imported, tools called, commands, source or files. */
 export function proven(proof, ev) {
-  const imported = (pkg) => new RegExp(`["'\`/]${pkg.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(["'\`/@]|$)`, "m").test(ev.source ?? "");
+  // A package counts when the source imports it (import, from, require, dynamic import) or loads it from a CDN.
+  const imported = (pkg) => {
+    const p = pkg.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(
+      `(?:\\bfrom\\s*|\\bimport\\s*\\(?\\s*|\\brequire\\s*\\(\\s*)["'\`]${p}(?:["'\`/])|https?://[^"'\\s]*/(?:npm/)?${p}@`,
+    ).test(ev.source ?? "");
+  };
+  // A command counts when it ran, not when it was echoed or commented.
+  const ran = (ev.commands ?? "").replace(/\b(echo|printf)\b[^;&|\n]*/g, "").replace(/(^|\s)#[^\n]*/g, "");
   return Boolean(
     (proof.skill && ev.skills?.has(proof.skill)) ||
     proof.packages?.some(imported) ||
     (proof.mcp && ev.tools?.some((t) => t.startsWith("mcp__") && new RegExp(proof.mcp, "i").test(t))) ||
-    (proof.command && new RegExp(proof.command, "i").test(ev.commands ?? "")) ||
+    (proof.command && new RegExp(proof.command, "i").test(ran)) ||
     (proof.source && (ev.source ?? "").includes(proof.source)) ||
     (proof.files && ev.files?.some((f) => new RegExp(proof.files, "i").test(f))),
   );
@@ -220,4 +234,12 @@ export function unrun(need, ev) {
 
 export function readLines(file) {
   return readFileSync(file, "utf8").split("\n");
+}
+
+/** Each claim of a result checked against the session and its project: [{skill, why, proven}]. */
+export function proofOf(result, resultFile, lines, installed) {
+  const need = claimed(result, resultFile, installed);
+  const ev = { ...sessionEvidence(lines), ...projectEvidence(path.dirname(path.dirname(resultFile))) };
+  const missing = new Set(unrun(need, ev));
+  return need.map((n) => ({ skill: n.skill, why: n.why, proven: !missing.has(n) }));
 }

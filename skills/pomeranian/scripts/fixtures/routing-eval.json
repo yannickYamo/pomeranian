@@ -1,50 +1,106 @@
 {
-  "about": "Labelled briefs for the routing-accuracy eval (test/registry.test.mjs): the parts each brief must route from the registry, the options a part must offer, and those it must never offer.",
+  "about": "Labelled briefs for the routing-accuracy eval (test/registry.test.mjs): the parts each must route from the registry with the options it must or must not offer, the tool rows it must or must not route, and the commands Impeccable and Taste must or must not be given.",
   "cases": [
     {
-      "id": "showcase",
-      "brief": "- **Register:** showcase\n- **Job:** reserve a seat\n- **Needs:** picture, motion, scroll story\n- **Delight moment:** the poster lights up\n",
-      "parts": ["picture", "type", "motion library", "scroll", "ground", "signature piece", "phone", "frame budget"],
+      "id": "showcase landing",
+      "brief": "- **Job:** choose to start: understand the product and join the waitlist; budget 1 press\n- **Delight moment:** the lamp turns on as you scroll and the room fills with light\n- **Register:** showcase\n- **Needs:** picture, motion, a scroll story\n- **Reference:** none\n",
+      "parts": ["picture", "type", "motion library", "scroll", "ground", "signature piece"],
+      "rows": [
+        "impeccable",
+        "design-taste-frontend",
+        "epic-design",
+        "gsap-scrolltrigger",
+        "mobile-native",
+        "animation-performance",
+        "frontend-design",
+        "review-animations"
+      ],
       "includes": {
-        "picture": ["image-generator", "react-three-fiber", "hairline-create"],
+        "picture": ["image-generator", "react-three-fiber", "hairline-create", "cc0-models"],
         "scroll": ["gsap", "lenis"],
         "ground": ["paper-shaders"],
         "signature piece": ["react-bits"]
       },
-      "excludes": { "picture": ["zdog", "roughjs"] }
+      "excludes": {
+        "picture": ["zdog", "roughjs"]
+      },
+      "commands": {
+        "impeccable": ["clarify", "delight", "overdrive", "critique", "polish"],
+        "design-taste-frontend": ["draw", "assets", "scenes", "critique"]
+      }
     },
     {
-      "id": "work screen with forms and a chart",
-      "brief": "- **Register:** worked in all day\n- **Job:** settle the week's invoices\n- **Needs:** forms, chart\n",
-      "parts": ["components", "chart library"],
-      "absent": ["picture", "type", "phone", "motion library", "ground"],
-      "includes": { "components": ["shadcn", "base-ui"], "chart library": ["recharts"] }
+      "id": "dashboard with forms, tables, charts and figures",
+      "brief": "- **Job:** analyse: spot overdue invoices and act on them; budget 3 presses\n- **Delight moment:** the overdue total counts down as you clear rows\n- **Register:** worked in all day\n- **Needs:** forms, charts, dialogs or tables, live figures\n- **Reference:** none\n",
+      "parts": ["components", "chart library", "figures"],
+      "rows": ["impeccable", "design-taste-frontend", "dataviz", "accessibility", "break-ui", "frontend-a11y", "a11y-debugging"],
+      "absentRows": ["mobile-native", "epic-design", "frontend-design"],
+      "absent": ["picture", "type", "ground"],
+      "includes": {
+        "components": ["shadcn", "base-ui"],
+        "chart library": ["recharts"],
+        "figures": ["numberflow"]
+      },
+      "commands": {
+        "impeccable": ["shape", "clarify", "harden", "audit", "critique", "polish"],
+        "design-taste-frontend": ["app"]
+      }
+    },
+    {
+      "id": "visited phone app with sheets",
+      "brief": "- **Job:** act: tick off and add items; budget 2 presses\n- **Delight moment:** swiping an item away and the list closing the gap\n- **Register:** visited\n- **Needs:** picture, motion, gestures, forms\n- **Reference:** none\n",
+      "parts": ["picture", "components"],
+      "rows": ["gestures", "apple-design", "mobile-native", "accessibility", "break-ui"],
+      "includes": {
+        "components": ["base-ui"]
+      },
+      "commands": {
+        "impeccable": ["adapt", "harden"],
+        "design-taste-frontend": ["app"]
+      }
+    },
+    {
+      "id": "redesign of an existing site",
+      "brief": "- **Job:** decide: pick a plan; budget 2 presses\n- **Register:** public page\n- **Needs:** existing product, motion, forms\n- **Reference:** none\n",
+      "parts": ["components"],
+      "rows": ["improve-animations", "find-animation-opportunities", "design-system", "mobile-native"],
+      "absentRows": ["remove-animations"],
+      "absent": ["type"],
+      "commands": {
+        "impeccable": ["shape", "harden"]
+      },
+      "notCommands": {
+        "design-taste-frontend": ["draw"]
+      }
     },
     {
       "id": "public page from a reference",
-      "brief": "- **Register:** public page\n- **Job:** book a table\n- **Reference:** https://example.com\n- **Needs:** picture\n",
-      "parts": ["picture", "type", "reference", "phone"],
-      "includes": { "reference": ["designlang"] }
+      "brief": "- **Job:** learn: find the getting started guide; budget 1 press\n- **Register:** public page\n- **Needs:** picture, motion\n- **Reference:** https://linear.app (match its look)\n",
+      "parts": ["picture", "type"],
+      "rows": ["designlang", "mobile-native"],
+      "notCommands": {
+        "design-taste-frontend": ["draw"]
+      }
     },
     {
-      "id": "visited app with a sheet",
-      "brief": "- **Register:** visited, a few times a month\n- **Job:** check a delivery\n- **Needs:** gestures\n",
-      "parts": ["components", "phone"],
-      "absent": ["type", "ground"],
-      "includes": { "components": ["base-ui"], "phone": ["mobile-native"] }
+      "id": "AI product screen",
+      "brief": "- **Job:** create: turn notes into a spec; budget 2 presses\n- **Delight moment:** the spec streams in section by section\n- **Register:** app screen\n- **Needs:** a model, forms, motion\n- **Reference:** none\n",
+      "parts": ["components"],
+      "rows": ["transitions-ui-generation", "transitions-dev", "accessibility"],
+      "absentRows": ["mobile-native"],
+      "commands": {
+        "impeccable": ["harden"]
+      }
     },
     {
       "id": "public page with live figures",
       "brief": "- **Register:** public page\n- **Job:** see what a plan costs\n- **Needs:** figures\n",
-      "parts": ["type", "figures", "phone"],
+      "parts": ["type", "figures"],
+      "rows": ["mobile-native"],
       "absent": ["picture", "ground"],
-      "includes": { "figures": ["numberflow"] }
-    },
-    {
-      "id": "existing site",
-      "brief": "- **Register:** public page\n- **Job:** renew a membership\n- **Needs:** existing product, forms\n",
-      "parts": ["components", "phone"],
-      "absent": ["type"]
+      "includes": {
+        "figures": ["numberflow"]
+      }
     }
   ]
 }
