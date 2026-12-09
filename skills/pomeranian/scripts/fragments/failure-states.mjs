@@ -18,15 +18,16 @@
 // The slow state is measured while it waits and again when the data arrives.
 //
 //   screen    the screen's name, as in the brief
-//   requests  the screen's data requests: a URL glob, a RegExp or (url) => boolean
+//   requests  the screen's data requests: a URL glob, a RegExp or (url: string) => boolean
 //   region    where the data is shown; by default `main`, else the body
 //   empty     the body of an empty answer; by default `[]` as JSON
 //   open      async (page) => {}, reaches the screen again; by default the page is reloaded
 //   only      a subset of ["empty", "error", "slow", "offline"]
 //   emptyAction  false when the empty state rightly offers nothing to do
 //
-// Only the forced requests' own failures are left out of the report; any other console
-// error in that time is still the page's.
+// Only the forced requests' own failures are left out of the report, and offline, every
+// request that fails while the connection is gone; any other console error in that time is
+// still the page's.
 
 import { forced } from "../measure/forced.mjs";
 import { inPage, unwrapped } from "../measure/probes/helpers.mjs";
@@ -76,12 +77,21 @@ const ANSWERS = {
 
 const NAMES = { empty: "empty", error: "server error", offline: "offline" };
 
+// While the connection is gone, every request made is the test, not the page's fault: each is
+// noted as it starts, before its failure is reported.
+const lost = (request) => forced.get(request.frame().page())?.add(request.url());
+async function goOffline(page, on) {
+  page[on ? "on" : "off"]("request", lost);
+  await page.context().setOffline(on);
+}
+
 export default async function failureStates(
   { page: walked, check, assert },
   { screen, requests, region = "main", empty = "[]", open = (p) => p.reload(), only = ALL, emptyAction = true },
 ) {
   const page = unwrapped(walked);
   if (!requests) throw new Error("failure-states: say which requests carry the screen's data (requests)");
+  const matches = typeof requests === "function" ? (url) => requests(String(url)) : requests; // Playwright passes a URL object
   const crashes = [];
   const crashed = (error) => crashes.push(String(error.message ?? error).split("\n")[0]);
   page.on("pageerror", crashed);
@@ -99,7 +109,7 @@ export default async function failureStates(
         addresses.add(route.request().url());
         return answerWith(route);
       };
-      await page.route(requests, answer);
+      await page.route(matches, answer);
       crashes.length = 0;
       try {
         if (kind === "slow") {
@@ -115,7 +125,7 @@ export default async function failureStates(
           await check(`${screen}: slow, arrived`);
         } else {
           await open(page);
-          if (kind === "offline") await page.context().setOffline(true);
+          if (kind === "offline") await goOffline(page, true);
           const state = `${screen}: ${NAMES[kind]}`;
           await check(state);
           const now = await read();
@@ -146,8 +156,8 @@ export default async function failureStates(
             );
         }
       } finally {
-        if (kind === "offline") await page.context().setOffline(false);
-        await page.unroute(requests, answer);
+        if (kind === "offline") await goOffline(page, false);
+        await page.unroute(matches, answer);
       }
     }
   } finally {

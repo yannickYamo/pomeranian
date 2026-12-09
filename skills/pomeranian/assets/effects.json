@@ -75,7 +75,7 @@
     {
       "name": "captured place",
       "kind": "picture",
-      "words": ["gaussian splat", "splat", "scanned", "captured place"],
+      "words": ["gaussian splat", "splat", "scanned place", "scanned room", "captured place"],
       "tool": "Spark",
       "practice": "a real place captured with a phone, a poster still first",
       "not": "anything a photo does as well"
@@ -127,7 +127,14 @@
     {
       "name": "shader ground",
       "kind": "surface",
-      "words": ["shader", "shaders", "webgl background", "animated background", "generative background"],
+      "words": [
+        "shader background",
+        "shader backgrounds",
+        "shader ground",
+        "webgl background",
+        "animated background",
+        "generative background"
+      ],
       "tool": "Paper Shaders",
       "practice": "one ground behind the first screen, a still for reduced motion",
       "not": "behind work content",
@@ -139,7 +146,8 @@
       "words": ["dither", "dithering", "dithered", "bayer"],
       "tool": "Paper Shaders",
       "practice": "a dithered picture or ground in the palette's two inks; the picture under it made by a picture tool; remount the shader when its image changes",
-      "not": "under small text"
+      "not": "under small text",
+      "also": "over a live 3D render, an ordered (Bayer) dither pass in the scene's own shader or post-processing: Paper Shaders dithers images and grounds only"
     },
     {
       "name": "halftone",
@@ -650,8 +658,9 @@
         "looks at the cursor",
         "head follows",
         "gaze follows",
-        "turns toward the cursor",
-        "look at the pointer"
+        "look at the pointer",
+        "toward the cursor",
+        "toward the pointer"
       ],
       "tool": "React Three Fiber",
       "also": "a damped lookAt on the object or its head, its target eased toward the pointer (maath's damp); a frame sequence chosen by pointer position for filmed footage",
@@ -738,6 +747,15 @@
       "also": "CC0 scans from Smithsonian Open Access 3D, or a collection whose licence allows the use; decimated with gltf-transform and Draco-compressed; a two-tone look from an ordered (Bayer) dither pass over the render",
       "practice": "a real scanned object with its licence in the credits; about 1 to 2 MB and under 200k triangles for a phone; shaded in the world's style (dither, halftone, ink), never left a raw photo scan",
       "not": "a scan whose licence forbids the use"
+    },
+    {
+      "name": "pinned labels",
+      "kind": "layout",
+      "words": ["pinned labels", "labels pinned", "hotspots", "specimen labels", "annotations on the model", "callouts on the model"],
+      "tool": "React Three Fiber",
+      "also": "drei's Html with a portal target, or a point projected to the screen each frame driving DOM labels and their leader lines",
+      "practice": "three to five labels, each pinned to a named point that moves with the object; the words in the DOM, never drawn in the canvas; a label hides when its point turns away; laid inline under the picture on a phone",
+      "not": "labels over the object's face; more than a glance can read"
     }
   ]
 }

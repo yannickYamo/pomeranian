@@ -20,7 +20,10 @@ The skill is in your agent's skills folder (for example `~/.agents/skills/pomera
    - **A reference:** capture it (`from-a-reference.md`).
 2. Let the tool deal. Answer its questions from the pack. Where nobody can answer, take
    the tool's own unattended path (Impeccable proceeds code-first with its assigned
-   direction; Taste deals). Never wait on a person, and never skip the tool.
+   direction; Taste deals). Never wait on a person, and never skip the tool. With a
+   reference, the capture is the direction and no tool deals; where a tool's house rules
+   (Taste's lint on mono, hairlines, micro-labels) ban what the reference does, the
+   reference wins and the finding is noted, not fixed.
 3. Hold what it deals against the pack:
    - the world;
    - the register;

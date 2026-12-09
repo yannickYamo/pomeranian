@@ -17,7 +17,7 @@
 
   /* ---- primitive: type. Few sizes; three in a section at most ---- */
   --font-sans: system-ui, sans-serif;            /* placeholder: the brand's face */
-  --font-mono: ui-monospace, monospace;          /* data in a tool only; not on a public page */
+  --font-mono: ui-monospace, monospace;          /* data in a tool only; not on a public page unless its reference uses one */
   --text-sm: 0.8125rem;   /* 13: labels, never under 12 */
   --text-base: 1rem;      /* 16: body, and every input on a phone */
   --text-lg: 1.25rem;     /* 20 */
