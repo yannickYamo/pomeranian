@@ -120,17 +120,19 @@ export function unbacked(result, resultFile, journey) {
  */
 /**
  * Why the tools the result says ran are not proven: the run gate's tool-use.json beside the
- * result must be newer than it, prove every claim, and not record a stop released unproven.
+ * result must hold a proof for each of them, every claim proven, and no stop released unproven.
+ * Checked by what it proves, not by file times: an agent checking before its own stop sees the
+ * proof of the stop before.
  */
 function toolProofGaps(result, resultFile) {
-  if (!(result.tools ?? []).some((t) => t.ran)) return [];
-  const file = path.join(path.dirname(resultFile), "tool-use.json");
-  const record = readJson(file);
+  const ran = (result.tools ?? []).filter((t) => t.ran);
+  if (!ran.length) return [];
+  const record = readJson(path.join(path.dirname(resultFile), "tool-use.json"));
   if (!record?.proof) return ["tool use not proven (no tool-use.json from the run gate)"];
-  if (fs.statSync(file).mtimeMs < fs.statSync(resultFile).mtimeMs - 1000) return ["tool-use.json is older than the result"];
   if (record.released_unproven) return ["the run gate released the stop unproven"];
-  const unproven = record.proof.filter((p) => !p.proven).map((p) => p.skill);
-  return unproven.length ? [`tool use unproven: ${unproven.join(", ")}`] : [];
+  const proven = (tool) => record.proof.some((p) => p.proven && sameTool(p.skill, { tool, label: registryTool(tool)?.id }));
+  const unproven = [...record.proof.filter((p) => !p.proven).map((p) => p.skill), ...ran.map((t) => t.tool).filter((t) => !proven(t))];
+  return unproven.length ? [`tool use unproven: ${[...new Set(unproven)].join(", ")}`] : [];
 }
 
 export function standing(result, resultFile) {
@@ -273,6 +275,19 @@ const STEP_TOOL = {
   motion: "review-animations",
 };
 const hasSkill = (tool) => installedSkill(tool);
+
+/** A public page is measured with --page: the scroll sweep that reveals and checks every stop. */
+export function sweepProblems(result, routing, resultFile) {
+  if (routing?.surface !== "public page") return [];
+  const record = readJson(locator(resultFile)(result.receipts?.measure));
+  let how = [];
+  try {
+    how = JSON.parse(record?.how ?? "[]");
+  } catch {
+    // an unreadable record is unbacked() to report
+  }
+  return record && !how[5] ? ["a public page is measured with --page (the scroll sweep); the last measure ran without it"] : [];
+}
 
 export function reviewProblems(result, routing, resultFile) {
   if (!routing) return [];

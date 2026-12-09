@@ -39,6 +39,7 @@ import {
   refProblems,
   reviewProblems,
   schema,
+  sweepProblems,
   standing,
   toolLedger,
   toolProblems,
@@ -160,6 +161,7 @@ function main(argv) {
         ...refProblems(result, routing),
         ...reviewProblems(result, routing, options.file),
         ...evidenceProblems(result, routing?.context.moments, options.file),
+        ...sweepProblems(result, routing, options.file),
       ];
   const ledger = shaped.length ? [] : toolLedger(result, routing);
   if (found.length) {

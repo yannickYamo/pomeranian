@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { homedir, tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
@@ -337,4 +337,10 @@ test("the brief's Asked line routes the user's named effects without --ask, so t
     route("- **Register:** public page\n- **Needs:** picture\n", undefined, "a page with a dithered hero").asked,
   );
   assert.ok(route(brief).asked.length > 0);
+});
+
+test("with its own home (CLAUDE_CONFIG_DIR), Claude Code's skills are looked for there, never in the user's", () => {
+  const dirs = toolDirs({ CLAUDE_CONFIG_DIR: "/arm/home" });
+  assert.equal(dirs[0], path.join("/arm/home", "skills"));
+  assert.ok(!dirs.some((d) => d.startsWith(homedir()) && !d.startsWith(process.cwd())));
 });

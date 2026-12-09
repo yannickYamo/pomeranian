@@ -97,3 +97,12 @@ test("the record keeps each check the steps ran, and the widths where its state 
   recordRun(ran, options(), 1, { 390: { checks: new Set(["as loaded", "run saved"]) } });
   assert.deepEqual(record().walked, { "as loaded": { ran: [390], failed: [] }, "run saved": { ran: [390], failed: [390] } });
 });
+
+test("housekeeping dot-files (.gitignore) leave the fingerprint alone; a source change does not", () => {
+  writeFileSync(path.join(folder, "app.css"), "a{}");
+  const before = fingerprint(folder);
+  writeFileSync(path.join(folder, ".gitignore"), "node_modules\n");
+  assert.equal(fingerprint(folder), before);
+  writeFileSync(path.join(folder, "app.css"), "a{color:red}");
+  assert.notEqual(fingerprint(folder), before);
+});

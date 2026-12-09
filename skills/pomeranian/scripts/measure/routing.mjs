@@ -261,13 +261,13 @@ function pluginSkillDirs(root, depth = 7) {
 export function toolDirs(env = process.env) {
   if (env.POMERANIAN_TOOLS_DIR) return env.POMERANIAN_TOOLS_DIR.split(path.delimiter).filter(Boolean);
   const home = os.homedir();
-  // Any agent's skills folder, the shared .agents one first, in the home and in the project.
   const agents = [".agents", ".claude", ".codex", ".cursor", ".gemini", ".grok"];
-  return [
-    ...agents.map((dir) => path.join(home, dir, "skills")),
-    ...agents.map((dir) => path.join(process.cwd(), dir, "skills")),
-    ...pluginSkillDirs(path.join(home, ".claude", "plugins")),
-  ];
+  const inProject = agents.map((dir) => path.join(process.cwd(), dir, "skills"));
+  // Claude Code with its own home (CLAUDE_CONFIG_DIR) loads only that home's skills and the project's.
+  const config = env.CLAUDE_CONFIG_DIR;
+  if (config) return [path.join(config, "skills"), ...inProject, ...pluginSkillDirs(path.join(config, "plugins"))];
+  // Any agent's skills folder, the shared .agents one first, in the home and in the project.
+  return [...agents.map((dir) => path.join(home, dir, "skills")), ...inProject, ...pluginSkillDirs(path.join(home, ".claude", "plugins"))];
 }
 
 const isFile = (at) => {

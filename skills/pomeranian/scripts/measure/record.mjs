@@ -36,7 +36,8 @@ export function fingerprint(folder, cap = 50_000) {
   const lines = [];
   const walk = (dir) => {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
-      if (entry.isDirectory() && (OUTPUT.has(entry.name) || entry.name.startsWith("."))) continue;
+      // Dot-files and folders (.gitignore, .git, .pomeranian) are housekeeping, not what is served.
+      if (entry.name.startsWith(".") || (entry.isDirectory() && OUTPUT.has(entry.name))) continue;
       const at = path.join(dir, entry.name);
       if (entry.isDirectory()) walk(at);
       else {

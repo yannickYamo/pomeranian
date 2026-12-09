@@ -184,6 +184,14 @@ Pomeranian is one small agent with one job, so a writing tool or another agent c
 
 **In:** `PRODUCT.md`, `DESIGN.md`, the brief, and a Copy line naming the file of words from your writing tool. Your writing tool owns the voice and the words. Pomeranian owns the design, the build, the measure and the review. Supplied words are final: they are placed, never rewritten, and a length that doesn't fit comes back as a decision.
 
+**What to give it.** Pomeranian decides the look and the experience; the tools make the art. A run without them gets a tidy page in plain CSS, and its result says the look was capped. Before an unattended run:
+
+- **Every routed tool it can load.** `scripts/route.mjs --table` lists them. In an isolated home (`CLAUDE_CONFIG_DIR`), link them into that home's `skills` folder; Pomeranian looks there, never in your own.
+- **Installs and the network, for design tools.** Say so in the request: the run cannot ask, and without your yes it installs and downloads nothing. A project with the libraries already installed works as well.
+- **An image generator, if you have one connected.** Pictures come from picture tools, never drawn by hand.
+- **The bar, if you have one.** Two or three sites at the level you want, in the request.
+- **The same for every arm** when you compare it with other tools or skills: the same tools, installs, network and bar.
+
 **Out:** the built screens, the verdict, and the open decisions, each with the default it took. The last block of the reply is the same, for machines:
 
 ```json

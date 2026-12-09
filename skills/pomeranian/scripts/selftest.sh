@@ -865,6 +865,8 @@ echo "{$proof}" >"$work/tool-use.json"
 (cd "$work/example" && check_result "$work/agent-result.json" --require verified) || { echo "result-check: the example in agents/pomeranian.md is not verified"; cat "$out"; status=1; }
 echo "{\"released_unproven\": \"two holds\", $proof}" >"$work/tool-use.json"
 (cd "$work/example" && check_result "$work/agent-result.json" --require verified) && { echo "result-check: a run released unproven was verified"; status=1; }
+echo '{"proof": [{"skill": "animate", "proven": true}]}' >"$work/tool-use.json"
+(cd "$work/example" && check_result "$work/agent-result.json" --require verified) && { echo "result-check: a proof without the tool that ran was verified"; status=1; }
 echo "{$proof}" >"$work/tool-use.json"
 echo "changed" >"$work/example/app.css"
 (cd "$work/example" && check_result "$work/agent-result.json" --require verified)

@@ -1464,11 +1464,11 @@
           "name": "bolder",
           "role": "refine",
           "stage": "review",
-          "if": "the critique finds it bland or generic",
           "practice": "Push a safe design toward a committed one.",
           "proof": {
             "skill": "impeccable bolder"
-          }
+          },
+          "when": ["new public page"]
         },
         {
           "name": "quieter",
@@ -1652,6 +1652,13 @@
           "action": "Which picture, how it is made and cropped.",
           "when": ["picture"],
           "at": "references/imagery.md"
+        },
+        {
+          "name": "scenes",
+          "kind": "reference",
+          "action": "A scene the picture can be: its families, how each is made with scripts/scenes.mjs, and the finish it needs.",
+          "when": ["picture"],
+          "at": "references/scenes.md"
         },
         {
           "name": "motion",
