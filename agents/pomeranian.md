@@ -122,7 +122,7 @@ failed twice): change the approach once, or hand over with `stopped_by: "no prog
    `self_reviewed` is true when no fresh reviewer gave the verdict; `measure_exit` is `null`
    when the measure could not run, with the reason in `not_verified`. `receipts` names the files behind
    the claims (the measure's run record, each judge's report) and `cost` what the run took,
-   with `refs_loaded` held to `route.mjs`'s `read` list. A routed tool runs as its skill: load it with the Skill tool (`impeccable` with its command, `design-taste-frontend`, `animate`...) and do its steps; running its scripts alone is a scan, and the run gate holds a ledger or review step whose skill no agent loaded. `tools` is the ledger: each tool
+   with `refs_loaded` held to `route.mjs`'s `read` list. A routed tool runs as its skill: one Skill call per command with the command as args (skill `impeccable`, args `layout`; `design-taste-frontend`; `animate`...) and do its steps; running its scripts alone is a scan, and the run gate holds a ledger or review step whose skill no agent loaded. `tools` is the ledger: each tool
    `route.mjs` routed, with its part and why, `ran`, or `skipped_why` (not installed;
    needs a person, none is present and no unattended path exists; or `brief:` with the
    brief's own words; never time or budget at `standard` or `thorough`), and a `receipt`

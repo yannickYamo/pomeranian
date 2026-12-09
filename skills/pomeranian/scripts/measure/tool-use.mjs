@@ -136,7 +136,8 @@ export function claimed(result, resultFile, installed) {
   if (review) {
     const trace = path.resolve(path.dirname(resultFile), "..", review);
     for (const [step, data] of lastSteps(existsSync(trace) ? trace : path.resolve(review))) {
-      if (data.skipped || !STEP_SKILL[step]) continue;
+      // A step may be skipped only when its tool is not installed: then it needs nothing.
+      if (!STEP_SKILL[step]) continue;
       const skills = [...STEP_SKILL[step]];
       if (step === "critique" && /taste/i.test(String(data.tool))) skills.push("design-taste-frontend");
       for (const s of skills) if (installed(s.split(" ")[0])) need.push({ skill: s, why: `review step ${step}` });

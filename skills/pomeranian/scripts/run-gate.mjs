@@ -70,9 +70,10 @@ export function held(runs, used = null, claims = () => []) {
     return [
       "Pomeranian: the record says these ran, and no agent in this session loaded them:",
       ...missing.map((m) => `- ${m.skill} (${m.why})`),
-      'A tool runs when its skill is loaded (the Skill tool with its command, e.g. skill impeccable, args "polish") and its',
-      "steps are done; its scripts or a line naming it are not a run. Run each now on the build, or record it as skipped",
-      `with why, then check the result again with --brief ${brief}.`,
+      'Run each now on the build: call the Skill tool with the skill and its command as args (skill "impeccable",',
+      'args "layout"; then "typeset", "critique", "polish"), follow what it loads, fix what it finds, and log the step.',
+      'Its scripts, a line naming it, or "skipped" do not count: an installed tool\'s step is run, not skipped.',
+      `Then check the result again with --brief ${brief}.`,
     ].join("\n");
   }
   const last = checks.at(-1)?.output.split("\n").filter(Boolean).slice(0, 12).join("\n");

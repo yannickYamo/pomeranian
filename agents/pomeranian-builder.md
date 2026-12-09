@@ -30,7 +30,7 @@ The skill is in your agent's skills folder (for example `~/.agents/skills/pomera
    through it and its primary action stays in the first view at every width, never a
    strip added at the end. Most of the build's time goes here.
 2. **Each part with the floor or the one tool the brief's Tools line names,** and every tool
-   the routing the conductor hands you lists (it runs `scripts/route.mjs`, you do not), each on its unattended path. A routed tool runs as its skill: load it with the Skill tool (`impeccable` with its command, `design-taste-frontend`, `animate`...) and do its steps; running its scripts alone is a scan, and the run gate holds a ledger or review step whose skill no agent loaded. Load the direction's own
+   the routing the conductor hands you lists (it runs `scripts/route.mjs`, you do not), each on its unattended path. A routed tool runs as its skill: one Skill call per command with the command as args (skill `impeccable`, args `layout`; `design-taste-frontend`; `animate`...) and do its steps; running its scripts alone is a scan, and the run gate holds a ledger or review step whose skill no agent loaded. Load the direction's own
    tool for its system on its unattended path, never skipped: on a public page Taste's
    `draw.mjs` direction, checked by its `inspect.mjs`; else Impeccable's build from its
    direction contract, code-first: `"buildPath": "code"`, with no image comps waiting on

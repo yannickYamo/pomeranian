@@ -30,7 +30,7 @@ test("tool use counts calls, agents, scripts and tokens once per message", () =>
   assert.equal(u.tokens.input, 10);
 });
 
-test("a review step recorded as done needs its skill loaded; a skipped one does not", () => {
+test("a review step needs its skill loaded, skipped or not, while the skill is installed", () => {
   const dir = mkdtempSync(path.join(os.tmpdir(), "tu-"));
   mkdirSync(path.join(dir, ".pomeranian/runs"), { recursive: true });
   const step = (data) => JSON.stringify({ event: "review_step", data, status: "ok" });
@@ -40,6 +40,7 @@ test("a review step recorded as done needs its skill loaded; a skipped one does 
       step({ step: "layout", tool: "impeccable layout" }),
       step({ step: "critique", tool: "Taste critique" }),
       step({ step: "finish", tool: "x", skipped: "none" }),
+      step({ step: "polish", tool: "impeccable polish", skipped: "not loaded" }),
     ].join("\n"),
   );
   const result = {
@@ -52,10 +53,10 @@ test("a review step recorded as done needs its skill loaded; a skipped one does 
   const need = claimed(result, path.join(dir, ".pomeranian/result.json"), (t) => t !== "nope");
   assert.deepEqual(
     need.map((n) => n.skill),
-    ["animate", "impeccable layout", "impeccable critique", "design-taste-frontend"],
+    ["animate", "impeccable layout", "impeccable critique", "design-taste-frontend", "make-interfaces-feel-better", "impeccable polish"],
   );
   assert.deepEqual(
     unrun(need, new Set(["animate", "impeccable", "impeccable layout"])).map((n) => n.skill),
-    ["impeccable critique", "design-taste-frontend"],
+    ["impeccable critique", "design-taste-frontend", "make-interfaces-feel-better", "impeccable polish"],
   );
 });

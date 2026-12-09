@@ -4,8 +4,9 @@ Read this for a new or redesigned screen. A change to one component does not nee
 
 ## Running the tools
 
-**A tool runs as its skill.** Load it with the Skill tool (`impeccable` with `layout`,
-`design-taste-frontend`, `make-interfaces-feel-better`...) and follow its steps; its scripts
+**A tool runs as its skill.** One Skill call per command, the command as args (skill
+`impeccable`, args `layout`; then `typeset`, `critique`, `polish`; `design-taste-frontend`;
+`make-interfaces-feel-better`), and follow what it loads; its scripts
 alone are a scan, not a run. The run gate reads the session's transcripts and holds a
 review step whose skill was never loaded.
 
@@ -59,7 +60,8 @@ node <pomeranian>/scripts/trace.mjs add <project> <run> review_step '{"step":"la
 ```
 
 - A step that leaves findings open names them in `"left"`.
-- A step that could not run is `{"step":..,"tool":..,"skipped":"<why>"}`.
+- A step whose tool is not installed is `{"step":..,"tool":..,"skipped":"<why>"}`; an
+  installed tool's step is run, never skipped.
 - A finding the chosen world keeps on purpose (an advising critic's rule it breaks by
   design) is counted as fixed and named in `"left"` as "kept: <why>", so the owner sees
   every waiver.
