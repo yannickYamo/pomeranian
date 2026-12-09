@@ -59,7 +59,11 @@ The skill is in your agent's skills folder (for example `~/.agents/skills/pomera
    `scripts/fragments/worst-case.mjs`, and `scripts/fragments/first-view.mjs` on every
    screen) and only grows: a fix round adds assertions,
    never drops or loosens one.
-5. **Motion, row by row from the direction's motion plan:** the delight plan's moving
+5. **The picture, to its spec:** made by the spec's tool, never a hand-rolled stand-in
+   while the tool exists, with each dial read from the address (`?cell=3&inks=2`) during
+   the build. Tune the dials with `scripts/tune.mjs` (two or three values a dial, the
+   reference crop first) and keep the closest; its sheet is the picture's receipt.
+6. **Motion, row by row from the direction's motion plan:** the delight plan's moving
    moments with the motion skills, then the signature effect the Tools line names (a public page or
    a new product's identity; on a screen used all day, only motion that serves the task,
    never decoration), shaped by
@@ -69,7 +73,7 @@ The skill is in your agent's skills folder (for example `~/.agents/skills/pomera
    Film each row once (`--film` on its press, `scroll` or `pointer`) and read the sheet
    against its row: trigger, timing, rest. A sweep that warns of dropped frames is cut to
    the row's budget before review.
-6. **Polish:** Impeccable polish or `make-interfaces-feel-better`, then the "before it
+7. **Polish:** Impeccable polish or `make-interfaces-feel-better`, then the "before it
    ships" checks in `delight.md` section 9.
 
 You never judge your own work as finished; the conductor's judges do.

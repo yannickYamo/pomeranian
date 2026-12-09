@@ -882,6 +882,9 @@ refuse "route app" "around a model"
 env "$tools_env" node "$here/route.mjs" "$here/fixtures/brief-loose.md" >"$out" 2>&1
 expect "route loose" "route: visited, job see now"
 expect "route loose" "(needs guessed from the brief's words; fill the Needs line)"
+node "$here/tune.mjs" "$base/tune.html" --dial cell=4,16 --clip 0,0,200,150 --width 600 --height 400 --wait 200 --out "$work/tune.png" >"$out" 2>&1
+expect "tune" "tune: 2 combinations in $work/tune.png"
+[ -s "$work/tune.png" ] || { echo "tune: no sheet was written"; status=1; }
 for step in scan layout type critique polish finish verdict; do
   node "$here/trace.mjs" add "$work" ledger review_step "{\"step\":\"$step\",\"tool\":\"t\",\"findings\":1,\"fixed\":1}"
 done

@@ -28,7 +28,8 @@ thin rules that a chosen direction may use on purpose); the chosen world wins.
    (edges), 5 (space and frame), 6 (type) and 13 (collisions); on a screen people work
    in, the same by eye on the pictures: one left edge and one right edge, ragged rows,
    empty bands inside a card. With a reference, the main picture's finish beside its
-   frame, both cropped and zoomed: tonal ramp, inks, noise, edges, where the accent falls.
+   frame, both cropped and zoomed: tonal ramp, inks, noise, edges, where the accent falls; a miss is retuned with
+   `scripts/tune.mjs`, never by hand.
 5. **polish.** Impeccable `polish` on what steps 2 to 4 found.
 6. **finish.** `make-interfaces-feel-better`, through its whole checklist.
 7. **motion.** `review-animations`, then `transitions-polish` to the project's timing

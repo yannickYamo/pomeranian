@@ -45,7 +45,11 @@ challenger its verdict marks "wins"; Taste's best of its three against the pack.
 - the palette as ground, ink, accent and support, with proportions;
 - the picture: what it draws, how large on the first screen (or the working element
   it lives in, on a work screen), how the task runs through it, and where the primary
-  action sits at each width;
+  action sits at each width; then its spec, exact enough that two builders make the same
+  picture: the asset and its source and licence, how it is prepared (crop, levels, key
+  light), the technique and the tool that makes it, each dial with a starting value
+  (cell size, inks, light angle, contrast), its crop at each width, and done when (its
+  crop beside the reference frame, or the Bar's, reads as well);
 - the motion plan, one row per act or moving part: its trigger (scroll, pointer, time
   or idle), what moves, scrubbed or eased and for how long, what it does when nobody
   touches it, its still under reduced motion, and its budget (frames, weight); the

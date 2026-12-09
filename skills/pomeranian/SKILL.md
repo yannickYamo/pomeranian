@@ -105,6 +105,7 @@ steps unless asked.
   what it can prove; `optional/verify.md` is its manual. Run it on every build; at
   `standard`, one journey walk and one measure before the review, and the time saved goes
   to the picture. Where node or a browser is missing, say so in the hand-over.
+- `scripts/tune.mjs` tunes a picture's dials beside its reference crop.
 - `kit/` in the repository holds components proven in every state, light and dark.
 - `optional/` holds a heavier process for teams that want one: a staged run with an
   optional fleet of agents (`optional/run.md`) and briefs for fresh reviewers
