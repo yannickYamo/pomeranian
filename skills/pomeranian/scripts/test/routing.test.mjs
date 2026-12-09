@@ -73,7 +73,8 @@ test("choreograph enters a public page or a visited screen, and on a screen work
   }
   const visited = appBrief.replace(/^- \*\*Register:.*$/m, "- **Register:** visited");
   assert.equal(route(visited, tools).surface, "visited");
-  assert.match(chosen(visited.replace("Needs:** forms", "Needs:** forms, picture")).why, /enter as one/);
+  assert.match(chosen(visited.replace("Needs:** forms", "Needs:** forms, picture, motion")).why, /enter as one/);
+  assert.equal(chosen(visited.replace("Needs:** forms", "Needs:** forms, picture")), undefined);
   const unknown = appBrief.replace(/^- \*\*Register:.*$/m, "").replace("Needs:** forms", "Needs:** forms, picture");
   assert.equal(route(unknown, tools).surface, "unknown");
   assert.equal(chosen(unknown), undefined);

@@ -102,8 +102,8 @@
     {
       "id": "first-screen",
       "name": "The answer and the primary action on the first screen",
-      "ref": "web-pages.md",
-      "anchor": "The first screen",
+      "ref": "screens.md",
+      "anchor": "The job decides the first screen",
       "when": ["always"]
     },
     {
@@ -118,21 +118,24 @@
       "name": "Doherty threshold: a response under 400 ms, past that progress with elapsed time",
       "ref": "screens.md",
       "anchor": "Doherty",
-      "when": ["forms", "widget", "chart", "figures", "ai", "gestures"]
+      "when": ["forms", "widget", "chart", "figures", "ai", "gestures"],
+      "checkedBy": "measure.mjs --press: over 400 ms to the first change fails"
     },
     {
       "id": "fitts",
       "name": "Fitts: targets big and near their effect (24 px, 44 px by touch)",
       "ref": "screens.md",
       "anchor": "Fitts",
-      "when": ["forms", "widget", "gestures", "phone"]
+      "when": ["forms", "widget", "gestures", "phone"],
+      "checkedBy": "measure.mjs: pointer targets under 24 px fail"
     },
     {
       "id": "hick",
       "name": "Hick and choice overload: few choices, one recommended",
       "ref": "screens.md",
       "anchor": "Hick",
-      "when": ["forms", "widget", "public page"]
+      "when": ["forms", "widget", "public page"],
+      "checkedBy": "measure.mjs counts the choices at each decision"
     },
     {
       "id": "jakob",
@@ -209,21 +212,24 @@
       "name": "Von Restorff: one loud action",
       "ref": "screens.md",
       "anchor": "Von Restorff",
-      "when": ["public page", "forms"]
+      "when": ["public page", "forms"],
+      "checkedBy": "measure.mjs warns on more than one loud action"
     },
     {
       "id": "accessible",
       "name": "WCAG 2.2 AA: names, focus, contrast, keyboard",
       "ref": "screens.md",
       "anchor": "keyboard reach",
-      "when": ["always"]
+      "when": ["always"],
+      "checkedBy": "measure.mjs: contrast, keyboard reach, focus and spoken names fail"
     },
     {
       "id": "reduced-motion",
       "name": "Reduced motion honoured",
       "ref": "delight.md",
       "anchor": "Reduced motion",
-      "when": ["motion", "gestures", "cinematic"]
+      "when": ["motion", "gestures", "cinematic"],
+      "checkedBy": "measure.mjs: movement under reduced motion fails"
     },
     {
       "id": "motion-earned",
@@ -778,7 +784,7 @@
       "serves": ["motion-earned", "reduced-motion"],
       "takes": ["direction", "tokens", "components"],
       "gives": ["motion"],
-      "with": ["gsap-core", "gsap-timeline", "gsap-plugins", "gsap-react"],
+      "with": ["gsap-core", "gsap-timeline", "gsap-plugins"],
       "practice": "Timelines and scroll scenes: ScrollTrigger pin and scrub with Lenis smooth scroll, SplitText for type that fills, gsap.matchMedia for reduced motion; the gsap-* skills for each.",
       "not": "one enter or hover",
       "install": "npm i gsap lenis",
@@ -787,6 +793,13 @@
       },
       "ux": "delight.md",
       "sections": [
+        {
+          "name": "React",
+          "kind": "skill",
+          "action": "useGSAP, context and cleanup in React.",
+          "if": "the project is React",
+          "tool": "gsap-react"
+        },
         {
           "name": "scroll",
           "kind": "skill",
@@ -1325,8 +1338,8 @@
         "von-restorff",
         "trust"
       ],
-      "takes": ["brief", "build", "screens"],
-      "gives": ["direction", "picture-spec", "tokens", "findings"],
+      "takes": ["brief"],
+      "gives": ["direction", "picture-spec", "tokens"],
       "practice": "Its commands are the build and check practice for any screen: shape before code on an app screen, clarify the words, harden forms, adapt to the phone, then critique, layout, typeset, audit and polish in the review; delight, bolder or overdrive for the signature. One Skill call per command, the command as args.",
       "not": "a native app (its native references only)",
       "install": "the impeccable skill",
@@ -1518,8 +1531,8 @@
       "kind": "skill",
       "when": ["always"],
       "serves": ["world", "aesthetic-usability", "jnd", "first-screen", "picture-by-tools"],
-      "takes": ["brief", "screens"],
-      "gives": ["direction", "picture-spec", "tokens", "picture", "findings"],
+      "takes": ["brief"],
+      "gives": ["direction", "picture-spec", "tokens"],
       "practice": "On a public page its art direction and house rules: its direction dealt from the researched library, its section blueprints, its copy arithmetic, real pictures of the subject's world with credits, its scroll scenes, then its gate and its critique. On an app screen, its app run advises.",
       "not": "an app screen people work in (its app run only when asked)",
       "install": "the design-taste-frontend skill",
@@ -1864,11 +1877,11 @@
           "at": "28-thinking-states.md, 29-reasoning-stream.md, 30-streaming-text.md"
         },
         {
-          "name": "text",
+          "name": "text and icons",
           "kind": "component",
-          "action": "Text reveal, swap, morph.",
+          "action": "Text reveal, swap, morph; icon swap.",
           "when": ["delight"],
-          "at": "18-texts-reveal.md, 33-text-morph.md, 34-text-swap-soft.md, 04-text-states-swap.md"
+          "at": "18-texts-reveal.md, 33-text-morph.md, 34-text-swap-soft.md, 04-text-states-swap.md, 09-icon-swap.md"
         },
         {
           "name": "lists",
@@ -1931,7 +1944,7 @@
       "stage": "motion",
       "part": "motion",
       "kind": "skill",
-      "when": ["motion", "delight"],
+      "when": ["motion"],
       "serves": ["motion-earned", "reduced-motion"],
       "takes": ["direction", "tokens", "components"],
       "gives": ["motion"],
@@ -1951,7 +1964,7 @@
       "stage": "motion",
       "part": "motion",
       "kind": "skill",
-      "when": ["motion", "picture"],
+      "when": ["motion", "gestures"],
       "serves": ["motion-earned", "gestalt"],
       "takes": ["direction", "tokens", "components"],
       "gives": ["motion"],
@@ -2027,7 +2040,7 @@
       "stage": "review",
       "part": "motion",
       "kind": "skill",
-      "when": ["existing"],
+      "when": ["existing+motion"],
       "serves": ["motion-earned"],
       "takes": ["project", "build"],
       "gives": ["findings"],
@@ -2055,7 +2068,7 @@
       "stage": "direction",
       "part": "motion",
       "kind": "skill",
-      "when": ["existing"],
+      "when": ["existing+motion"],
       "serves": ["motion-earned"],
       "takes": ["project"],
       "gives": ["direction"],

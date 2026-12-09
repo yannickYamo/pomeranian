@@ -1,21 +1,15 @@
 // The tool registry (assets/tools.json): every entry complete and shown, and the routing-accuracy eval.
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { EFFECTS, REGISTRY, REGISTRY_FILE, registryTool, route, TABLE, toolCard } from "../measure/routing.mjs";
-import { registryProblems } from "../measure/registry.mjs";
+import { allInstalled, registryProblems, routeSample } from "../measure/registry.mjs";
 import { toolProblems } from "../measure/result-rules.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-// A skills folder where every registry skill is installed: routing judged apart from this machine.
-const dir = mkdtempSync(path.join(tmpdir(), "pomeranian-skills-"));
-for (const t of REGISTRY.filter((x) => x.kind === "skill")) {
-  mkdirSync(path.join(dir, t.id), { recursive: true });
-  writeFileSync(path.join(dir, t.id, "SKILL.md"), `---\nname: ${t.id}\n---\n`);
-}
+const dir = allInstalled();
 
 // A name in the guide's table or the effects catalogue: the tool names in it, markdown and asides removed.
 const toolNames = (cell) =>
@@ -157,24 +151,14 @@ test("closed loopholes: a floor picture on a public page, a short brief quote, a
   assert.match(run({ tool: "picture", ran: false, skipped_why: "for time" }, "quick").join(), /not accepted at quick/);
 });
 
-test("every tool is reached by some brief: as a row, an option, a companion or a branch of a routed tool's tree", () => {
-  const registers = ["showcase", "public page", "visited", "worked in all day"];
-  const needs = ["picture", "motion", "gestures", "forms", "charts", "dialogs or tables", "live figures", "a model", "a scroll story"];
-  const more = ["a product demo", "existing product", "a film", "first run"];
-  const reached = new Set();
-  for (const register of registers)
-    for (const need of [...needs, ...more, needs.join(", ")])
-      for (const reference of ["none", "https://example.com (match its look)"]) {
-        const brief = `- **Register:** ${register}\n- **Job:** see it\n- **Delight moment:** it lands\n- **Needs:** ${need}\n- **Reference:** ${reference}\n`;
-        for (const row of route(brief, [dir]).tools) for (const id of [row.tool, ...(row.options ?? [])]) reached.add(id);
-      }
-  // Down each reached tool's tree: the tools always used with it and those its sections name.
-  for (const id of reached) {
-    const t = registryTool(id);
-    for (const next of [...(t?.with ?? []), ...(t?.sections ?? []).map((x) => x.tool)]) if (next) reached.add(next);
-  }
-  assert.deepEqual(
-    REGISTRY.map((t) => t.id).filter((id) => !reached.has(id)),
-    [],
-  );
+test("every tool is reached by some brief, as route() shows it, and the routing table keeps within each card's signals", () => {
+  assert.deepEqual(routeSample([dir]), { unreached: [], disagree: [] });
+});
+
+test("a tool always used with another is claimed with it, whether the first is a skill or a library", async () => {
+  const { claimed } = await import("../measure/tool-use.mjs");
+  const needs = (tool, installed) => claimed({ tools: [{ tool, ran: true }] }, "/p/.pomeranian/result.json", installed).map((n) => n.skill);
+  assert.ok(needs("blender-web-3d", (n) => n === "blender-web-3d").includes("gltf-transform"));
+  assert.ok(needs("gsap", () => true).includes("gsap-core"));
+  assert.ok(!needs("gsap", () => true).includes("gsap-react"));
 });

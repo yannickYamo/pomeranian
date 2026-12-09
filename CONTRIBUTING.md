@@ -59,14 +59,17 @@ all of this on every pull request.
   `check()` per state.
 - **A new tool** (a skill, library, connected tool or command) joins the registry
   (`assets/tools.json`) through `scripts/tool-intake.mjs <entry.json>`, which checks it by
-  the tests' own rules and `--add`s it. An entry gives its role, stage and part; the brief
+  the tests' own rules, routes the sample briefs with it in place (refused if none shows it),
+  and `--add`s it. An entry gives its role, stage and part; the brief
   signals that call it (`when`), or the tool it belongs with (`with`, or a section's `tool`);
   the UX principles it carries out (`serves`, from the registry's `principles`, each anchored
   in its reference); the artifacts it takes and gives; what proves its use; and its tree:
   `commands` it runs and `sections` for each part of it, by signal or by an `if` the agent
   judges. `--unclassified` lists installed skills the registry does not know yet; one that
-  is not a design tool is recorded with `--exclude <id> "<why>"`. The tests fail when a tool
-  has no route to it, an artifact it takes has no maker, or a principle has no tool.
+  is not a design tool is recorded with `--exclude <id> "<why>"`. The tests fail when no
+  sample brief's routing shows a tool (as a row, an option, or in a routed tree), when the
+  routing table routes a tool outside its card's signals, when an artifact it takes has no
+  maker, or when a principle has no tool.
 - **A user-facing change** gets a line in `CHANGELOG.md`.
 - Functions stay at 80 lines or fewer. Dependencies are pinned to exact versions.
 

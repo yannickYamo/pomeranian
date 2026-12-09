@@ -15,8 +15,8 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { registryProblems } from "./measure/registry.mjs";
-import { REGISTRY_FILE, registryTool, toolCard, toolDirs } from "./measure/routing.mjs";
+import { registryProblems, routeSample } from "./measure/registry.mjs";
+import { REGISTRY, REGISTRY_FILE, registryTool, toolCard, toolDirs } from "./measure/routing.mjs";
 
 const FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), "../assets/tools.json");
 const OWN = new Set(["pomeranian", "pomeranian-review"]);
@@ -24,23 +24,46 @@ const USAGE = 'usage: tool-intake.mjs --unclassified | <entry.json> [--add] | --
 
 const save = (file) => writeFileSync(FILE, `${JSON.stringify(file, null, 2)}\n`);
 
-/** Installed skills the registry neither conducts nor excludes: what a brainstorm brought in. */
+// A skill's own one-line description, from its SKILL.md front matter.
+const describe = (dir, name) =>
+  readFileSync(path.join(dir, name, "SKILL.md"), "utf8")
+    .match(/^description:\s*(.+)$/m)?.[1]
+    .slice(0, 140) ?? "";
+
+/** Installed skills the registry neither conducts nor excludes (what a brainstorm brought in), each with its description. */
 function unclassified() {
   const excluded = new Set(REGISTRY_FILE.excluded.map((x) => x.id));
   const installed = toolDirs().flatMap((dir) => {
     try {
-      return readdirSync(dir).filter((name) => existsSync(path.join(dir, name, "SKILL.md")));
+      return readdirSync(dir)
+        .filter((name) => existsSync(path.join(dir, name, "SKILL.md")))
+        .map((name) => `${name}: ${describe(dir, name)}`);
     } catch {
       return [];
     }
   });
-  return [...new Set(installed)].filter((id) => !OWN.has(id) && !excluded.has(id) && !registryTool(id)).sort();
+  const id = (line) => line.split(":")[0];
+  return [...new Set(installed)].filter((line) => !OWN.has(id(line)) && !excluded.has(id(line)) && !registryTool(id(line))).sort();
 }
 
-/** The entry checked inside the registry as it would be; its card and its problems. */
+/** Whether some sample brief's routing shows the entry, routed with it in the registry for the check's length. */
+function reached(entry) {
+  const at = REGISTRY.findIndex((t) => t.id === entry.id);
+  const before = at >= 0 ? REGISTRY.splice(at, 1, entry)[0] : (REGISTRY.push(entry), null);
+  try {
+    return !routeSample().unreached.includes(entry.id);
+  } finally {
+    if (before) REGISTRY.splice(at, 1, before);
+    else REGISTRY.pop();
+  }
+}
+
+/** The entry checked inside the registry as it would be, by the tests' rules and by routing; its card and its problems. */
 function intake(entry, add) {
   const file = { ...REGISTRY_FILE, tools: [...REGISTRY_FILE.tools.filter((t) => t.id !== entry.id), entry] };
   const problems = registryProblems(file).filter((p) => p.startsWith(`${entry.id}`) || p.includes(` ${entry.id}`));
+  if (!problems.length && !reached(entry))
+    problems.push(`${entry.id}: no sample brief's routing shows it (its part, signals or parent never meet)`);
   if (problems.length) {
     console.log(`intake: ${entry.id} has ${problems.length} problem(s)\n${problems.map((p) => `  ${p}`).join("\n")}`);
     return 1;
