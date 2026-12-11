@@ -1,20 +1,29 @@
 ---
 name: pomeranian
-description: 'Best practice for building a front end people love to use, and which design tool to use for each part. It starts from the customer (who it is for, what hurts, what they came to do), decides what each screen leads with and what it hides, picks the smallest set of tools for the look (Taste, Impeccable, motion and component tools), and ends with a review by their critics. Use for any UI work: building, redesigning or reviewing a page, app screen, dashboard, component or animation, or when asked for "pomeranian" or to make it delightful. Not for backend work.'
+description: 'Best practice for building a front end people love to use, and which design tool to use for each part. It starts from the customer (who it is for, what hurts, what they came to do), decides what each screen leads with and what it hides, picks the smallest set of tools for the look (Taste, Impeccable, motion and component tools), and ends with a review by their critics. Use for any UI work: building, redesigning or reviewing a page, app screen, dashboard, component or animation, or when asked for "pomeranian" or to make it delightful. Give it the goal, the customer and the assets, never build steps, and the yes for installs, downloads and image generation. Not for backend work.'
 license: MIT
-compatibility: Any agent that reads skills. The measure needs Node 22 or later and Chrome or Playwright's Chromium; it reads any page served over http.
+compatibility: Any agent that reads skills. The measure needs Node 22 or later and Chrome or Playwright's Chromium.
 ---
 
 # Pomeranian
 
-Most front ends made with AI fail the same way: they look like a template, they show
-everything at once, and they answer a question nobody asked. Pomeranian is the practice
-that prevents it. It starts from the customer, decides what each screen leads with and
-what it hides, and gives each product a world of its own. The art itself is made by the
-best tools, picked by context, never more than the job needs.
+Most front ends made with AI look like a template, show everything at once and answer a
+question nobody asked. Pomeranian prevents it: it starts from the customer, decides what
+each screen leads with and hides, and gives each product a world of its own. The best
+tools make the art, picked by context.
 
-The person you work for owns the process: the requirements, the flow, the design system,
-the final say. Pomeranian brings the questions, suggested answers and the practice.
+## Calling it
+
+- **Give the goal, the customer and the assets** (words, brand, pictures, a bar), never
+  build steps. Steps handed in say what to build; the path below still runs.
+- **Say yes up front** to installs, downloads and image generation: a run cannot ask,
+  and without it the look is capped.
+- **Supplied words and pictures are final:** placed, never rewritten or redrawn.
+- **Built for** pages, app screens, dashboards, components and their motion, served over
+  http. Elsewhere the method holds and the measure may not.
+- **A run never waits on a person:** the owner's calls come back as open decisions, each
+  with the default built on, and the hand-over opens with any step of the path that did
+  not run, and why.
 
 ## Who decides what
 
@@ -46,10 +55,9 @@ the final say. Pomeranian brings the questions, suggested answers and the practi
    effect or trend: `references/effects-and-trends.md`. An illustration, scene or picture:
    `references/visuals.md`. Then fill the brief's Needs line: the tools are routed from it.
 5. **The tools.** `references/tools.md`: the floor and the default stack first, then one
-   tool per job, each with its reason in the brief. Once the brief's Job, Register, World
-   and Delight lines are filled, `scripts/route.mjs <brief> --ask "<the user's words>"` names every tool
-   the context or the user's named effects call, and why. With nobody to answer, each runs its unattended path, never skipped for
-   time, and the result's `tools` ledger says what ran.
+   tool per job, each with its reason in the brief. Once the brief is filled (its Asked
+   line holds the user's words), `scripts/route.mjs <brief>` names every tool the context
+   or those words call, and why; the result's `tools` ledger says what ran.
 6. **Delight.** `references/delight.md`: micro-interactions only where they are earned,
    and the motion values.
 7. **The surface's own rules:** a public page `references/web-pages.md`; anything around a
@@ -96,26 +104,20 @@ steps unless asked.
 - At the end: the page at the widths it is used at, what is better for their customers,
   what you assumed and decided (each easy to undo), anything not verified, and only the
   calls that are theirs, each with a recommendation.
-- Called by another agent: never wait on a person. Return the owner's calls as open
-  decisions, each with the default you built on.
 
 ## Proof tools
 
 - `scripts/measure.mjs` measures every state of a built page in a browser and fails on
-  what it can prove; `optional/verify.md` is its manual. Run it on every build; at
-  `standard`, one journey walk and one measure before the review, and the time saved goes
-  to the picture. Where node or a browser is missing, say so in the hand-over.
+  what it can prove; `optional/verify.md` is its manual. Run it on every build, once a
+  round. Where node or a browser is missing, say so in the hand-over.
 - `scripts/tune.mjs` tunes a picture's dials beside its reference crop.
 - `kit/` in the repository holds components proven in every state, light and dark.
-- `optional/` holds a heavier process for teams that want one: a staged run with an
-  optional fleet of agents (`optional/run.md`) and briefs for fresh reviewers
-  (`optional/reviewer-briefs.md`).
+- `optional/` holds a heavier process: a staged run (`optional/run.md`) and briefs for
+  fresh reviewers (`optional/reviewer-briefs.md`).
 
 ## What it does not do
 
 - It does not ship a template or override a brand.
-- It does not compete with the design tools on the art; it gives them context and
-  judges.
 - It does not add features: a gap found is reported.
 - It does not connect a service, add a hook, use a paid account or install a tool for
   good without the owner's yes.
