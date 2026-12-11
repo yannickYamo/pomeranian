@@ -1,5 +1,5 @@
 // The report: findings kept per state as { fail, warn, info } buckets, counted, and
-// printed as FAIL, WARN, INFO and PASS lines (or JSON with --json), or written as a short
+// printed as FAIL, WARN, INFO and PASS lines (grouped with --packet, JSON with --json), or written as a short
 // Markdown summary for a build's own page (--summary).
 
 /** Adds `item` under `key` in a bucket of findings. */
@@ -37,11 +37,8 @@ function printState(width, state, result, maxShown) {
   if (!Object.keys(result.fail).length) console.log("PASS no measurable law broken here");
 }
 
-export function print(report, maxShown) {
-  console.log(`pomeranian measure: ${report.url}`);
-  for (const { width, states } of report.widths) {
-    for (const [state, result] of Object.entries(states)) printState(width, state, result, maxShown);
-  }
+// The last lines of a printed report: what was not walked, the totals, what is never measured.
+function closing(report) {
   const untried = Math.max(0, ...report.widths.map(({ states }) => states["as loaded"].untried || 0));
   if (!report.stepped && untried) {
     console.log(`\nOnly the page as loaded was measured. ${untried} button(s) open states that were not: add --steps to walk them.`);
@@ -50,6 +47,49 @@ export function print(report, maxShown) {
   console.log(
     `\n${report.fail} failing check(s), ${report.warn} warning(s). Not measured here: ${unseen}, the outcome vocabulary, taste. See optional/verify.md.`,
   );
+}
+
+export function print(report, maxShown) {
+  console.log(`pomeranian measure: ${report.url}`);
+  for (const { width, states } of report.widths) {
+    for (const [state, result] of Object.entries(states)) printState(width, state, result, maxShown);
+  }
+  closing(report);
+}
+
+// Where one finding shows: its widths, and its states by name when they are few.
+function whereOf(places) {
+  const states = [...new Set(places.map(({ state }) => state))];
+  const widths = [...new Set(places.map(({ width }) => width))].join(", ");
+  return `${widths} px: ${states.length > 2 ? `${states.length} states, first "${states[0]}"` : states.map((s) => `"${s}"`).join(", ")}`;
+}
+
+/**
+ * The report as a packet (--packet, and every --recheck): each finding once, with where it
+ * shows, so a fault in twelve states is read and fixed once. Counts and passes are left out.
+ */
+export function packet(report, maxShown) {
+  const found = { fail: new Map(), warn: new Map() };
+  let states = 0;
+  for (const { width, states: all } of report.widths)
+    for (const [state, result] of Object.entries(all)) {
+      states++;
+      for (const level of ["fail", "warn"])
+        for (const [key, items] of Object.entries(result[level]))
+          for (const item of items) {
+            const byItem = found[level].get(key) ?? found[level].set(key, new Map()).get(key);
+            (byItem.get(item) ?? byItem.set(item, []).get(item)).push({ width, state });
+          }
+    }
+  const left = report.passed?.length ? `; ${report.passed.join(", ")} px passed last time and was not run` : "";
+  console.log(`pomeranian measure: ${report.url} (${states} states at ${report.widths.map(({ width }) => width).join(", ")} px${left})`);
+  for (const level of ["fail", "warn"])
+    for (const [key, byItem] of found[level]) {
+      console.log(`${level.toUpperCase()} ${key} (${byItem.size})`);
+      for (const [item, places] of [...byItem].slice(0, maxShown)) console.log(`       - ${item} [${whereOf(places)}]`);
+      if (byItem.size > maxShown) console.log(`       ... ${byItem.size - maxShown} more (--max to see them)`);
+    }
+  closing(report);
 }
 
 /** The report as Markdown: the totals, then one row per failing check. */

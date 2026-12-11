@@ -61,8 +61,9 @@ given `agents/pomeranian-judge.md`, the brief, the address and the shots, and it
 written to `.pomeranian/judge-*.md`. A judge you are yourself is a self-review. Start both
 judges together and wait for them in the foreground; never poll for their files.
 
-**One measure a round.** Fix the round's whole repair list, then measure once (a public
-page with `--page`, which sweeps every scroll stop); the critics and the art judge get
+**Recheck each fix, prove once.** While repairing, `measure.mjs --recheck` runs only what
+failed and prints each finding once. The round ends on one full measure (a public page
+with `--page`, which sweeps every scroll stop); the critics and the art judge get
 the shots of that sweep, every section revealed, never a capture of a page still hidden.
 
 **Read only what the work needs:** `SKILL.md`, then the references its path names for

@@ -53,7 +53,7 @@ edge, body text at two sizes. The critics catch what the detectors do not.
    the customer. Where the agent can start another agent, that reader is `pomeranian-judge`,
    and its word is the final one. Fix the top three findings, look once more, stop.
 
-Measure after each step, not each edit; a polish that breaks a state is undone. When the
+Measure each step with `--recheck`, the end in full; a breaking polish is undone. When the
 owner's word reverses an assertion in the steps file, change that assertion and say so;
 never delete one to make a run pass.
 

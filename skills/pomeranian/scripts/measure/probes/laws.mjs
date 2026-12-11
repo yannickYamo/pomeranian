@@ -3,7 +3,7 @@
 // share the law context `c`: { h, p, add, opts, out } plus what earlier laws found
 // (sideways, targets, areas, text, hoverWeights). LAWS run in the order of the report.
 
-import { imageLaws } from "./figures.mjs";
+import { drawingLaw, imageLaws } from "./figures.mjs";
 import { controlLooks, fakeInput } from "./looks.mjs";
 import { pageHelpers } from "./helpers.mjs";
 import { aboveTopLaw, anchorLaw, documentLaws, edgeLaws, pastEdge, sidewaysLaw } from "./layout.mjs";
@@ -35,6 +35,7 @@ const LAWS = [
   headingRows,
   firstScreenLaws,
   imageLaws,
+  drawingLaw,
   anchorLaw,
   loopLaws,
   mediaLaws,

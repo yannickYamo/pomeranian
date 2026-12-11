@@ -128,12 +128,21 @@ lane_history() {
   DIR=history run history-corrupt "$base/stepped.html" --widths 1280 --steps walk.mjs
 }
 
+# A page that fails on a phone only: a recheck with no run before it is a full run, and
+# after one it measures the phone alone.
+lane_recheck() {
+  DIR=recheck run recheck-first "$base/recheck.html" --widths 1280,390 --recheck
+  DIR=recheck run recheck "$base/recheck.html" --widths 1280,390 --recheck
+  cp "$work/recheck/.pomeranian/measure-last.json" "$outs/recheck-record.json" 2>/dev/null
+}
+
 mkdir "$work/locked" && chmod 555 "$work/locked"
 echo "not a recording" >"$work/bad.har"
 spawn lane_loading
 spawn lane_inventory
 spawn lane_recorded
 spawn lane_history
+spawn lane_recheck
 spawn run bad "$base/bad.html" --widths 1280 --max 12
 spawn run bad-scale "$base/bad.html" --widths 1280 --max 12 --scale 16,32
 spawn run bad-ready "$base/bad.html" --widths 1280,390 --ready "body"
@@ -160,6 +169,8 @@ spawn run announce "$base/announce.html" --widths 1280 --steps "$here/fixtures/a
 spawn run media "$base/media.html" --widths 1280
 spawn run media-good "$base/media.html?good" --widths 1280,390
 spawn run onpicture "$base/onpicture.html" --widths 1280
+spawn run drawing "$base/drawing.html" --widths 1280
+spawn run drawing-ok "$base/drawing.html?ok" --widths 1280
 spawn run onpicture-good "$base/onpicture.html?good" --widths 1280
 spawn run behind-modal "$base/behind-modal.html" --widths 1280
 spawn run behind-modal-closed "$base/behind-modal.html?closed" --widths 1280
@@ -603,7 +614,8 @@ use jank-ok
 refuse "jank.html?ok" "frames dropped"
 expect "jank.html?ok" "frames while scrolling"
 use film-pointer
-expect "film.html pointer" "film-1280.png: 15 frames over 1167 ms"
+# Nothing on this page answers the pointer: a film of one picture repeated is no proof of motion.
+expect "film.html pointer" "FAIL film: every frame is the same, so nothing moved"
 use sweep-ok
 refuse "sweep.html?ok" "painted over text while scrolling"
 refuse "sweep.html?ok" "under WCAG AA while scrolling"
@@ -635,6 +647,14 @@ expect "form.html typing" "the walk to this state: 1 press"
 refuse "form.html typing" "over budget"
 
 # Text on a picture is judged against the pixels behind it, not the page's colour.
+# A named drawing too pale to make out fails; the same in ink, an icon and a decoration do not.
+use drawing
+expect drawing.html "FAIL a drawing too faint to read"
+expect drawing.html "- svg#faint"
+refuse drawing.html "- svg#clear"
+refuse drawing.html "A small mark"
+use drawing-ok
+refuse "drawing.html?ok" "a drawing too faint to read"
 use onpicture
 expect onpicture.html "FAIL text on a picture under WCAG AA (read from the pixels behind it)"
 expect onpicture.html "- p#on-photo"
@@ -677,6 +697,15 @@ use announce
 for id in silent dressed late clears toast then go; do expect announce.html "- button#$id \""; done
 for id in moves expands says warns copy remove like; do refuse announce.html "- button#$id \""; done
 refuse announce.html "console error"
+
+use recheck-first
+[ "$code" -eq 1 ] || { echo "recheck.html: the first run did not fail (exit $code)"; status=1; }
+expect "recheck.html, no run before" "no earlier run of this page measured this way, so this is a full run"
+expect "recheck.html, no run before" "(2 states at 1280, 390 px)"
+use recheck
+expect "recheck.html --recheck" "(1 states at 390 px; 1280 px passed last time and was not run)"
+expect "recheck.html --recheck" "is 1.67:1, needs 4.5:1 [390 px: \"as loaded\"]"
+grep -q '"recheck": true' "$outs/recheck-record.json" || { echo "recheck: the record does not say it was one"; status=1; }
 
 use history-narrow
 [ "$code" -le 1 ] || { echo "steps history: the narrow run did not measure (exit $code)"; status=1; }

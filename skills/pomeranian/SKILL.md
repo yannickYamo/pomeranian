@@ -108,8 +108,8 @@ steps unless asked.
 ## Proof tools
 
 - `scripts/measure.mjs` measures every state of a built page in a browser and fails on
-  what it can prove; `optional/verify.md` is its manual. Run it on every build, once a
-  round. Where node or a browser is missing, say so in the hand-over.
+  what it can prove; `optional/verify.md` is its manual. Run it on every build; a repair
+  round adds `--recheck`. Without node or a browser, say so in the hand-over.
 - `scripts/tune.mjs` tunes a picture's dials beside its reference crop.
 - `kit/` in the repository holds components proven in every state, light and dark.
 - `optional/` holds a heavier process: a staged run (`optional/run.md`) and briefs for

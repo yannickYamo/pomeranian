@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync, realpathSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
-import { fingerprint, recordRun, recordStopped } from "../measure/record.mjs";
+import { fingerprint, lastFailed, recordRun, recordStopped } from "../measure/record.mjs";
 
 const home = process.cwd();
 let folder;
@@ -105,4 +105,37 @@ test("housekeeping dot-files (.gitignore) leave the fingerprint alone; a source 
   assert.equal(fingerprint(folder), before);
   writeFileSync(path.join(folder, "app.css"), "a{color:red}");
   assert.notEqual(fingerprint(folder), before);
+});
+
+// A report with one state per width: `failing` names the widths whose state fails.
+const widthsReport = (widths, failing) => ({
+  fail: failing.length,
+  warn: 0,
+  widths: widths.map((width) => ({
+    width,
+    states: { home: { fail: failing.includes(width) ? { contrast: ["x"] } : {}, warn: {}, info: {} } },
+  })),
+});
+
+test("the record keeps what failed per width, with the passes that failed, for a recheck", () => {
+  recordRun(widthsReport([1280, 390], [390]), options({ widths: [1280, 390] }), 1, {}, { 390: ["sweep"] });
+  assert.deepEqual(lastFailed(options({ widths: [1280, 390] })), { 390: { states: ["home"], passes: ["sweep"] } });
+  assert.deepEqual(
+    lastFailed(options({ widths: [390] })),
+    { 390: { states: ["home"], passes: ["sweep"] } },
+    "a recheck may name fewer widths",
+  );
+});
+
+test("a run of another address, or measured another way, is nothing to recheck", () => {
+  recordRun(widthsReport([390], [390]), options(), 1);
+  assert.equal(lastFailed(options({ url: "http://127.0.0.1/other" })), null);
+  assert.equal(lastFailed(options({ dark: true })), null);
+});
+
+test("a clean recheck is marked as one and asks for the full run", () => {
+  recordRun(widthsReport([1280, 390], [390]), options({ widths: [1280, 390] }), 1);
+  assert.match(recordRun(widthsReport([390], []), options({ recheck: true }), 0), /Run the full measure once/);
+  assert.equal(record().recheck, true);
+  assert.deepEqual(lastFailed(options()), {});
 });

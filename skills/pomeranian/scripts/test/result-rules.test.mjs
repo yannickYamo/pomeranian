@@ -148,6 +148,14 @@ test("the run record, tools' caches and node_modules do not count as the project
   assert.equal(standing(shipped(), resultFile).status, "verified");
 });
 
+test("a recheck of what had failed is not the proof", () => {
+  writeFileSync(".pomeranian/judge-walk.md", "Verdict: ship");
+  measuredNow({ recheck: true });
+  const { status, why } = standing(shipped(), resultFile);
+  assert.notEqual(status, "verified");
+  assert.match(why.join(), /recheck of what had failed/);
+});
+
 test("a measure with no walk, or no fingerprint, is not a verified measure", () => {
   writeFileSync(".pomeranian/judge-walk.md", "Verdict: ship");
   measuredNow({ steps: null });

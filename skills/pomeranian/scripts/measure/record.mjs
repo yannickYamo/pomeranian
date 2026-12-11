@@ -76,6 +76,24 @@ function walkedOf(report, walked = {}) {
   return out;
 }
 
+// Per width that failed: its failing states and the passes over the page (the keyboard, the
+// sweep, --press, --film) that failed, which is all a recheck runs again in full.
+function failedOf(report, passes = {}) {
+  const out = {};
+  for (const { width, states } of report.widths) {
+    const failing = Object.keys(states).filter((state) => Object.keys(states[state].fail).length);
+    if (failing.length) out[width] = { states: failing, passes: [...(passes[width] ?? [])] };
+  }
+  return out;
+}
+
+/** What failed in the run before, per width, when it measured this address the same way; else null. */
+export function lastFailed(options) {
+  const previous = readPrevious(recordFile());
+  const same = previous?.url === options.url && previous.how && sameHow(previous.how, howOf(options));
+  return same && previous.failed ? previous.failed : null;
+}
+
 const failingOf = (report) =>
   [...new Set(report.widths.flatMap(({ states }) => Object.values(states).flatMap((result) => Object.keys(result.fail))))].sort();
 
@@ -93,6 +111,8 @@ const recordFile = () => path.join(process.cwd(), ".pomeranian", "measure-last.j
 // is a different measurement, never "no progress".
 const howOf = (options) =>
   JSON.stringify([options.widths, options.dark, options.decision, options.press, options.scale, options.page, options.agentWalk]);
+// A recheck runs at fewer widths than the run it rechecks; everything else must match.
+const sameHow = (a, b) => JSON.stringify(JSON.parse(a).slice(1)) === JSON.stringify(JSON.parse(b).slice(1));
 
 /** A run that stopped before measuring (exit 2) replaces the record, so an older one never stands in for it. */
 export function recordStopped(reason) {
@@ -104,8 +124,10 @@ export function recordStopped(reason) {
   }
 }
 
+export const RECHECKED = "Next: what failed is fixed. Run the full measure once (no --recheck): it is the proof the verdict needs.";
+
 /** Writes the run record and returns the line that says what to do next. */
-export function recordRun(report, options, exit, walked) {
+export function recordRun(report, options, exit, walked, passes) {
   const file = recordFile();
   const steps = options.steps ? path.resolve(options.steps) : null;
   const record = {
@@ -115,6 +137,9 @@ export function recordRun(report, options, exit, walked) {
     how: howOf(options),
     steps: steps && existsSync(steps) ? { file: steps, sha256: createHash("sha256").update(readFileSync(steps)).digest("hex") } : null,
     exit,
+    // A recheck ran only the widths that had failed: an answer for the repair round, not the proof.
+    recheck: options.recheck || undefined,
+    failed: failedOf(report, passes),
     states: report.widths.reduce((n, { states }) => n + Object.keys(states).length, 0),
     fail: report.fail,
     warn: report.warn,
@@ -140,6 +165,7 @@ export function recordRun(report, options, exit, walked) {
     !(record.offending < (previous.offending ?? record.offending));
   if (same) return `Next: the same checks failed as in the run before (no progress). Change the approach, or stop and report them.`;
   if (record.fail) return `Next: fix "${record.failing[0]}" first, then run the measure again.`;
+  if (options.recheck) return RECHECKED;
   if (!options.steps) return "Next: walk the journey with --steps, so every state is measured, not only the first.";
   return "Next: the review (pomeranian-review), sized to the change.";
 }
