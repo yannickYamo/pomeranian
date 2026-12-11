@@ -135,8 +135,7 @@ nobody to answer, each tool runs its unattended path, never skipped:** Impeccabl
 code-first (`"buildPath": "code"`), Taste's `draw.mjs` (one direction, written into the
 brief's Direction; a finding this guide's task rules overrule is named as overruled), then
 `inspect.mjs` on a public page. "Floor only" while a fitting tool is installed is a skipped
-tool. `scripts/route.mjs` prints each routed tool with its part and reason; the result's
-ledger marks each as run, or why not (not installed; a person needed and no unattended
+tool. The result's ledger marks each routed tool as run, or why not (not installed; a person needed and no unattended
 path; the brief's own words), and `result-check.mjs --brief` refuses the rest.
 
 - **Impeccable.** Its `PRODUCT.md`, surface brief and direction modes, filled from the
@@ -152,14 +151,14 @@ path; the brief's own words), and `result-check.mjs --brief` refuses the rest.
 ## Fetching and sources
 
 A library goes into the project like any dependency, at an exact version, its source read
-first. Nothing is installed or downloaded to run without the owner's yes: a missing tool is
+first. Nothing is installed or downloaded to run without the owner's yes (a caller's, given up front, counts): a missing tool is
 named in the hand-over with its source below, and the work goes on with what is installed,
 then `look.md`'s recipes; a critic runs only when installed. The component and transition
 CLIs (`npx shadcn`, `npx transitions-dev`, a registry `add`) copy pinned source into the
 project as the build's own work, each listed with its licence. A licence that limits
 selling or use (Commons Clause, non-commercial, none) waits for the owner's yes. A page the
 owner named is read as the task; a page found by a search is named in the hand-over.
-Called by an agent, a missing tool is an open decision, never a fetch. Sources on GitHub: Impeccable
+Without that yes, a missing tool is an open decision, never a fetch. Sources on GitHub: Impeccable
 `pbakaus/impeccable`, Taste `Leonxlnx/taste-skill`, the motion skills `emilkowalski/skills`,
 GSAP `greensock/gsap-skills`, stageshow `benjitaylor/skills`, hairline
 `lucasmarkes/hairline`, Hallmark `nutlope/hallmark`, awwwards `juliobsz/skills`,

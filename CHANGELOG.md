@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.1.4
+
+- **How to call it, where a caller reads.** The skill's description, a new "Calling it" section at the top of `SKILL.md`, the agent's description and the README now say the same thing: give the goal, the customer and the assets, never build steps; say yes up front to installs, downloads and image generation; supplied words and pictures are final; it is built for pages, screens, dashboards, components and their motion.
+- **A caller's steps say what to build, never how it works.** Given a build recipe, the path still runs whole. When a caller rules a step out, the reply opens by naming each step that did not run and why.
+- **A caller's yes is a yes.** The fetching rule no longer turns every missing tool into an open decision when an agent calls: with the yes given up front, the tool is fetched.
+
 ## 3.1.3
 
 - **What to give it.** The README says what an unattended caller hands Pomeranian: every routed tool it can load, installs and network for design tools (the run cannot ask, so the request gives the yes), an image generator if connected, the bar, and the same for every arm of a comparison.
