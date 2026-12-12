@@ -15,6 +15,9 @@ import { isMain } from "./measure/main.mjs";
 import { readLines } from "./measure/tool-use.mjs";
 import { commands } from "./run-gate.mjs";
 
+export const HAND_OVER = "Pomeranian: this conversation now carries";
+/** Past this many tokens carried per turn, the conductor is told once to hand the build to a fresh builder. */
+export const CONTEXT_HIGH = 100_000;
 export const ROUTE_FIRST = "Pomeranian: route the brief before building";
 /** Fresh judges a build gets: one, and one more after a fix; twice that when the brief asks for a thorough run. */
 export const JUDGES = { standard: 2, thorough: 4 };
@@ -98,6 +101,11 @@ export function refusal(input, lines, briefText = () => "") {
   )
     return null;
   if (!brief && !skillLoaded(lines)) return null;
+  return outOfOrder(runs, lines, brief) ?? tooHeavy(input, lines);
+}
+
+/** A build written before its brief was routed, or before a direction tool was called: said once each. */
+function outOfOrder(runs, lines, brief) {
   if (runs.some((run) => ROUTED.test(run.command))) {
     // Routed: the build then starts from the direction its tool deals, never from a look made by hand.
     if (directionDealt(lines) || lines.some((line) => line.includes(DIRECTION_FIRST))) return null;
@@ -108,6 +116,32 @@ export function refusal(input, lines, briefText = () => "") {
     ? `node <pomeranian>/skills/pomeranian/scripts/route.mjs ${brief}`
     : "write the brief (assets/BRIEF.md is its shape) to .pomeranian/BRIEF.md, then node <pomeranian>/skills/pomeranian/scripts/route.mjs .pomeranian/BRIEF.md";
   return `${ROUTE_FIRST}: ${how}\nIt names the house to build on, the tools for each part and what ends the run, so nothing is run afterwards only to fill the record. Said once: the next write goes through.`;
+}
+
+/** Tokens the conversation carried into its last turn: what every further turn pays again. */
+export function contextOf(lines) {
+  for (let i = lines.length - 1; i >= 0; i--) {
+    if (!lines[i].includes('"usage"')) continue;
+    try {
+      const u = JSON.parse(lines[i]).message?.usage;
+      if (u) return (u.input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0);
+    } catch {
+      // not a transcript line
+    }
+  }
+  return 0;
+}
+
+/**
+ * The conductor's own conversation grown past the budget while it is still writing the
+ * build: the cost of a run is its turns times what each carries, so the rest goes to a
+ * fresh builder with a short hand-over. Said once, to the main thread only.
+ */
+function tooHeavy(input, lines) {
+  if (input.agent_id || input.agent_transcript_path || lines.some((line) => line.includes(HAND_OVER))) return null;
+  const carried = contextOf(lines);
+  if (carried < CONTEXT_HIGH) return null;
+  return `${HAND_OVER} ${Math.round(carried / 1000)}k tokens, and every further turn pays for all of them again. Hand the rest of the build to a fresh agent: write .pomeranian/handover.md (under 1,500 tokens: the direction in five lines, what is built with its file map, what is left, how to serve and measure it), start the pomeranian-builder agent on that file and go on from its report. Said once: the next write goes through.`;
 }
 
 function main() {

@@ -101,6 +101,7 @@ A run's cost is its turns times the context each turn replays, so both are count
 | A command run only to satisfy the record | A command outside the review's own steps may be skipped as not needed, with the reason | `test/result-rules.test.mjs` |
 | Two tools routed together that fight each other | The clash is a link in the registry; the route names it and what to do | `test/registry.test.mjs`, `test/routing.test.mjs` |
 | A route so long it is paid for on every turn | The route's answer is held under a word budget | `test/routing.test.mjs` |
+| One conversation carrying the whole build, paid again on every turn | Past the context budget the conductor is told once to hand over to a fresh builder | `test/start-gate.test.mjs` |
 | A film in which nothing moves, a drawing too faint to read | Both fail in the measure | `test/pixels.test.mjs`, `selftest.sh` |
 
 ## What is not established

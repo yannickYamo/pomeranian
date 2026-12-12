@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { DIRECTION_FIRST, JUDGES, refusal, ROUTE_FIRST } from "../start-gate.mjs";
+import { contextOf, DIRECTION_FIRST, HAND_OVER, JUDGES, refusal, ROUTE_FIRST } from "../start-gate.mjs";
 
 const use = (name, input) => JSON.stringify({ message: { content: [{ type: "tool_use", id: String(Math.random()), name, input }] } });
 const brief = use("Write", { file_path: "/p/BRIEF.md", content: "- **Asked:** a page" });
@@ -87,4 +87,18 @@ test("once routed, a build written before a direction tool was called is refused
     refusal(write, [brief, routed, JSON.stringify({ message: { content: [{ type: "tool_result", content: DIRECTION_FIRST }] } })]),
     null,
   );
+});
+
+test("a conductor whose conversation has grown past the budget is told once to hand the build to a fresh builder", () => {
+  const turn = (tokens) =>
+    JSON.stringify({ message: { usage: { input_tokens: 10, cache_read_input_tokens: tokens, cache_creation_input_tokens: 0 } } });
+  const routed = [brief, use("Bash", { command: "node scripts/route.mjs /p/BRIEF.md" }), use("Skill", { skill: "impeccable" })];
+  assert.equal(refusal(write, [...routed, turn(60_000)]), null);
+  assert.match(refusal(write, [...routed, turn(130_000)]), /^Pomeranian: this conversation now carries 130k tokens.*pomeranian-builder/);
+  assert.equal(refusal({ ...write, agent_id: "a1" }, [...routed, turn(130_000)]), null);
+  assert.equal(
+    refusal(write, [...routed, turn(130_000), JSON.stringify({ message: { content: [{ type: "tool_result", content: HAND_OVER }] } })]),
+    null,
+  );
+  assert.equal(contextOf([turn(5), "not json", turn(42_000)]), 42_010);
 });
