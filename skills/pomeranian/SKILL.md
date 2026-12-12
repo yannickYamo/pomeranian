@@ -9,18 +9,20 @@ compatibility: Any agent that reads skills. The measure needs Node 22 or later a
 
 Most front ends made with AI look like a template, show everything at once and answer a
 question nobody asked. Pomeranian prevents it: it starts from the customer, decides what
-each screen leads with and hides, and gives each product a world of its own. The best
-tools make the art, picked by context.
+each screen leads with and hides, and gives each product a world of its own.
 
 ## Calling it
 
 - **Give the goal, the customer and the assets** (words, brand, pictures, a bar), never
-  build steps. Steps handed in say what to build; the path below still runs.
+  build steps.
 - **Say yes up front** to installs, downloads and image generation: a run cannot ask,
-  and without it the look is capped.
+  and without it the look is capped. Name any template or design system:
+  a run builds on it, never beside it.
+- **Past three screens** the system and the first three come back first, a checkpoint;
+  then the rest in parallel.
 - **Supplied words and pictures are final:** placed, never rewritten or redrawn.
 - **Built for** pages, app screens, dashboards, components and their motion, served over
-  http. Elsewhere the method holds and the measure may not.
+  http.
 - **A run never waits on a person:** the owner's calls come back as open decisions, each
   with the default built on, and the hand-over opens with any step of the path that did
   not run, and why.
@@ -40,7 +42,7 @@ tools make the art, picked by context.
 
 1. **Read first:** the project's files, tokens, `.pomeranian/rulings.md` if present, and
    `DESIGN.md`: its Patterns and Corrections are the product's memory, and a new screen
-   follows them.
+   follows them. What it ships (`scripts/house.mjs`) is the brand, never a tell.
 2. **The customer.** `references/customer.md`: six questions, each with your suggested
    answer, asked once; no answer keeps the suggestion. Where the product
    takes money or asks for consent: section 11.
@@ -55,9 +57,8 @@ tools make the art, picked by context.
    effect or trend: `references/effects-and-trends.md`. An illustration, scene or picture:
    `references/visuals.md`. Then fill the brief's Needs line: the tools are routed from it.
 5. **The tools.** `references/tools.md`: the floor and the default stack first, then one
-   tool per job, each with its reason in the brief. Once the brief is filled (its Asked
-   line holds the user's words), `scripts/route.mjs <brief>` names every tool the context
-   or those words call, and why; the result's `tools` ledger says what ran.
+   tool per job, each with its reason in the brief. On the filled brief, `scripts/route.mjs <brief>` names the house to build on,
+   what is capped, and every tool the context calls, with why.
 6. **Delight.** `references/delight.md`: micro-interactions only where they are earned,
    and the motion values.
 7. **The surface's own rules:** a public page `references/web-pages.md`; anything around a
@@ -65,20 +66,19 @@ tools make the art, picked by context.
    terminal, an API or agents as users `references/beyond-the-screen.md`; stack,
    tokens and build order `references/defaults.md`.
 8. **Fill the brief** (`assets/BRIEF.md`) and build.
-9. **Review:** the `pomeranian-review` skill, sized to the change. Not done until every step
-   the change needs has run.
+9. **Review:** the `pomeranian-review` skill, sized to the change, run by a fresh agent
+   where one can start (given the brief, address, shots and run record), so its
+   critics never replay the build. Not done until every step it needs has run.
 10. **Remember:** each new screen's patterns go into `DESIGN.md` under "Patterns": where
    the primary action sits, how a list, a detail and an edit work, what an empty state
    says, each action's one label. The next feature starts from them.
 
-A one-line fix is fixed and reviewed; it is not put through the whole path. A change
-inside an existing product also walks the screens next to it, so the measure sees an
-action that now looks two ways.
+A one-line fix is fixed and reviewed, not put through the path. A change
+inside an existing product also walks the screens next to it.
 
 ## The ten that matter most
 
-Defaults, not laws: where the job (`references/screens.md` section 1) needs another way,
-the job wins and the brief says why.
+Defaults, not laws: where the job needs another way, it wins and the brief says why.
 
 1. The answer the customer came for is on the first screen, in their units. The product
    decides what it can, says what it assumed, and lets one press change it.
@@ -97,8 +97,7 @@ the job wins and the brief says why.
 
 ## Talking to the owner
 
-Work like a designer showing work, not a process being run. Never name these files or
-steps unless asked.
+Work like a designer showing work. Never name these files or steps unless asked.
 - The six-line card and at most three owner calls, each with the answer you will take
   (`references/customer.md` section 1). Then build.
 - At the end: the page at the widths it is used at, what is better for their customers,
@@ -108,12 +107,11 @@ steps unless asked.
 ## Proof tools
 
 - `scripts/measure.mjs` measures every state of a built page in a browser and fails on
-  what it can prove; `optional/verify.md` is its manual. Run it on every build, once a
-  round. Where node or a browser is missing, say so in the hand-over.
+  what it can prove; `optional/verify.md` is its manual. Run it on every build; without node or a
+  browser, say so in the hand-over.
 - `scripts/tune.mjs` tunes a picture's dials beside its reference crop.
 - `kit/` in the repository holds components proven in every state, light and dark.
-- `optional/` holds a heavier process: a staged run (`optional/run.md`) and briefs for
-  fresh reviewers (`optional/reviewer-briefs.md`).
+- `optional/` holds a staged run and briefs for fresh reviewers.
 
 ## What it does not do
 

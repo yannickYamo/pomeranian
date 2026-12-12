@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<title>One press answers late</title>
+<!-- "Save" answers at once; "Send" shows nothing for 900 ms, so the person presses again. -->
+<style>
+  body { font: 16px/1.5 system-ui; margin: 24px; background: #fff; color: #111; }
+  button { font: inherit; min-height: 44px; padding: 0 20px; border-radius: 8px; border: 1px solid #c4c4c4; background: #fff; color: #111; }
+  button:active { transform: scale(0.97); }
+  button:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<h1>Two buttons</h1>
+<p role="status" id="said"></p>
+<button id="save" onclick="said.textContent='Saved'">Save</button>
+<button id="send" onclick="setTimeout(() => (said.textContent='Sent'), 900)">Send</button>
+</body>
+</html>

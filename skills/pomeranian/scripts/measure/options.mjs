@@ -23,11 +23,25 @@ const VALUE_FLAGS = new Set([
   "film-fps",
   "film-ms",
 ]);
-const SWITCHES = new Set(["decision", "json", "dark", "help", "page", "sweep", "axe", "full-shots", "agent-walk"]);
+const SWITCHES = new Set([
+  "decision",
+  "json",
+  "dark",
+  "help",
+  "page",
+  "sweep",
+  "axe",
+  "full-shots",
+  "agent-walk",
+  "recheck",
+  "packet",
+  "long",
+  "full",
+]);
 const DEFAULT_TIMEOUT_S = 30;
 const MAX_TIMEOUT_S = 3600;
 export const USAGE =
-  'usage: node measure.mjs <url> [--widths 1280,390] [--steps <file.mjs>] [--scale 13,15,20] [--decision] [--press "<selector>"] [--dark] [--page] [--sweep] [--sample <hosts|none>] [--wait <ms>] [--max <n>] [--json]\n' +
+  'usage: node measure.mjs <url> [--widths 1280,390] [--steps <file.mjs>] [--scale 13,15,20] [--decision] [--press "<selector>"] [--dark] [--page] [--sweep] [--sample <hosts|none>] [--wait <ms>] [--max <n>] [--json] [--recheck] [--long] [--packet]\n' +
   '                        [--ready "<selector>"] [--timeout <s>] [--shots <dir>] [--full-shots] [--agent-walk] [--inventory <file.json>] [--compare <before.json>] [--har <file.har>] [--summary <file.md>] [--axe] [--config <file.json>]\n' +
   '                        [--film "<selector>"|scroll|pointer] [--film-fps 12] [--film-ms 1200]\n' +
   "See optional/verify.md for what it checks and how to write a steps file.";
@@ -104,6 +118,12 @@ export function parseArgs(argv) {
     sweep: Boolean(flags.sweep || flags.page),
     help: Boolean(flags.help),
     json: Boolean(flags.json),
+    // An inventory needs every state read, so it is never a recheck.
+    full: Boolean(flags.full),
+    recheck: Boolean(flags.recheck && !flags.inventory && !flags.compare),
+    // Short by default: a long report gets cut by the reader and measured again to see the rest.
+    packet: Boolean(flags.packet || flags.recheck || !flags.long),
+    failed: null,
     maxShown: count(flags.max, 6, "--max"),
     settle: count(flags.wait, 800, "--wait"),
     ready: flags.ready ?? null,

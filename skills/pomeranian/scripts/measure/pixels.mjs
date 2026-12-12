@@ -1,7 +1,8 @@
 // Text on a picture, read from the pixels behind it. The page marks such text and keeps
 // its lines and ink (probes/text.mjs, `pictured`); here its ink is made clear for one
 // screenshot, so what is left under each line is the picture alone, and each line is
-// judged against those pixels.
+// judged against those pixels. The same screenshot shows whether a named drawing stands
+// out from its own ground at all.
 
 import { inflateSync } from "node:zlib";
 
@@ -102,6 +103,34 @@ export function contrastOnPixels(image, lines, ink) {
   return ratios[Math.floor(ratios.length * 0.1)];
 }
 
+/**
+ * How far a drawing stands out from its own ground: the contrast that its strongest
+ * five-hundredth of pixels makes with the commonest colour in its box. A few lines are
+ * enough to pass; under 3:1 (WCAG 1.4.11) nothing in it can be made out.
+ * @param {{width: number, height: number, data: Uint8Array}} image
+ * @param {number[]} box [left, top, right, bottom] in the image's pixels
+ * @returns {number|null} the contrast ratio, or null when the box holds no pixel
+ */
+export function drawingContrast(image, [left, top, right, bottom]) {
+  const shades = new Map();
+  const lights = [];
+  for (let y = Math.max(0, top); y < Math.min(image.height, bottom); y++) {
+    for (let x = Math.max(0, left); x < Math.min(image.width, right); x++) {
+      const i = (y * image.width + x) * 4;
+      const [r, g, b] = [image.data[i], image.data[i + 1], image.data[i + 2]];
+      const shade = ((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3);
+      const light = luminance(r, g, b);
+      const seen = shades.get(shade) ?? shades.set(shade, { count: 0, light }).get(shade);
+      seen.count++;
+      lights.push(light);
+    }
+  }
+  if (!lights.length) return null;
+  const ground = [...shades.values()].reduce((most, shade) => (shade.count > most.count ? shade : most)).light;
+  const ratios = lights.map((light) => (Math.max(light, ground) + 0.05) / (Math.min(light, ground) + 0.05)).sort((m, n) => m - n);
+  return ratios[Math.floor(ratios.length * 0.998)];
+}
+
 /** Hides the marked text's ink for one screenshot, then puts the page back as it was. */
 export async function pictureWithoutInk(page) {
   const style = await page.addStyleTag({
@@ -115,32 +144,44 @@ export async function pictureWithoutInk(page) {
 }
 
 const FAILS = "text on a picture under WCAG AA (read from the pixels behind it)";
+const FAINT = "a drawing too faint to read: nothing in it reaches 3:1 against its own ground (WCAG 1.4.11)";
+
+// The text a state found on a picture, each line against the picture's own pixels.
+function judgePictured(image, pictured, result) {
+  let read = 0;
+  for (const { label, ink, needed, lines } of pictured) {
+    const ratio = contrastOnPixels(image, lines, ink);
+    if (ratio === null) continue;
+    read++;
+    if (ratio + 0.005 < needed)
+      push(result.fail, FAILS, `${label} is ${ratio.toFixed(2)}:1 where the picture is least kind to it, needs ${needed}:1`);
+  }
+  if (pictured.length) push(result.info, "text on a picture, read from its pixels", String(read));
+}
 
 /**
- * Judges the text a state found on a picture against the picture's own pixels, and takes
- * the marks off the page. A screenshot that cannot be taken or read leaves that text to
- * the eye, and says so.
+ * Judges from one screenshot what only pixels show: the text a state found on a picture,
+ * and each named drawing against its own ground; then takes the marks off the page. A
+ * screenshot that cannot be taken or read leaves both to the eye, and says so.
  */
 export async function pictureContrast(page, result) {
   const pictured = result.pictured ?? [];
+  const drawings = result.drawings ?? [];
   delete result.pictured;
-  if (!pictured.length) return;
+  delete result.drawings;
+  if (!pictured.length && !drawings.length) return;
   try {
     const image = decodePng(await pictureWithoutInk(page));
-    let read = 0;
-    for (const { label, ink, needed, lines } of pictured) {
-      const ratio = contrastOnPixels(image, lines, ink);
-      if (ratio === null) continue;
-      read++;
-      if (ratio + 0.005 < needed)
-        push(result.fail, FAILS, `${label} is ${ratio.toFixed(2)}:1 where the picture is least kind to it, needs ${needed}:1`);
+    judgePictured(image, pictured, result);
+    for (const { label, box } of drawings) {
+      const ratio = drawingContrast(image, box);
+      if (ratio !== null && ratio < 3) push(result.fail, FAINT, `${label}: its strongest lines are ${ratio.toFixed(2)}:1`);
     }
-    push(result.info, "text on a picture, read from its pixels", String(read));
   } catch (error) {
     push(
       result.info,
       "text on a picture or gradient (check contrast by eye)",
-      `${pictured.length}: the picture could not be read (${firstLine(error)})`,
+      `${pictured.length + drawings.length}: the picture could not be read (${firstLine(error)})`,
     );
   } finally {
     await page

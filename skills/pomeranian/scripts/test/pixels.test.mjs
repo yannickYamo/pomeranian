@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { deflateSync } from "node:zlib";
-import { contrastOnPixels, decodePng } from "../measure/pixels.mjs";
+import { contrastOnPixels, decodePng, drawingContrast } from "../measure/pixels.mjs";
 
 /** A PNG of `rows` (arrays of [r, g, b(, a)]), each row written with `filters[y]`. */
 function png(rows, { alpha = true, filters = [] } = {}) {
@@ -122,4 +122,22 @@ test("only the pixels under the lines count, cut to the picture", () => {
 test("ink with alpha is laid over each pixel before it is judged", () => {
   const half = contrastOnPixels(plain(2, 2, [0, 0, 0]), [[0, 0, 2, 2]], [255, 255, 255, 0.5]);
   assert.ok(half > 4 && half < 6, String(half));
+});
+
+// A 100 by 100 white drawing with one line of `ink` across it, `thick` pixels deep.
+function lineDrawing(ink, thick = 1) {
+  const data = new Uint8Array(100 * 100 * 4).fill(255);
+  for (let y = 50; y < 50 + thick; y++) for (let x = 0; x < 100; x++) data.set(ink, (y * 100 + x) * 4);
+  return { width: 100, height: 100, data };
+}
+
+test("one thin line in ink that reads is enough for a drawing; a pale one is not", () => {
+  assert.ok(drawingContrast(lineDrawing([29, 78, 216]), [0, 0, 100, 100]) >= 3);
+  assert.ok(drawingContrast(lineDrawing([233, 233, 233], 20), [0, 0, 100, 100]) < 3);
+});
+
+test("a drawing is judged inside its own box, against its commonest colour", () => {
+  const drawing = lineDrawing([0, 0, 0]);
+  assert.ok(drawingContrast(drawing, [0, 0, 100, 40]) < 3, "the line is outside this box");
+  assert.equal(drawingContrast(drawing, [200, 200, 300, 300]), null);
 });

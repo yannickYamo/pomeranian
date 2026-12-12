@@ -15,7 +15,7 @@ says a direction is the category default, Pomeranian does not argue for it.
 | A prototype | `quick` | 2 to 4; the builder gives the verdict from its own pictures and says so |
 | One component or one state | `quick` | 2 in a sentence, 4, and the hostile-content lens |
 | A layout pass on an existing screen (spacing, order, overlap; nothing new) | `layout` | 2 in a few lines with the inventory before the first change; 4 at the main width (pictures) and the second width as loaded, compared with the inventory on the same data; one reviewer for craft and the ship verdict together; 5, 6. About 15 minutes |
-| A new screen, a redesign, a new page or product | `standard` | All, with one journey walk and one measure before the review (the time saved goes to the world's picture), then two judges (the customer walk with the ship verdict; the art against the bar) |
+| A new screen, a redesign, a new page or product | `standard` | All, with one journey walk and one measure before the review (the time saved goes to the world's picture), then one fresh judge with both lenses (the customer walk with the ship verdict; the art against the bar), reading the build's own receipts |
 | A release the owner names as one | `thorough` | All, every lens, and a second look at every fix |
 
 ## 2. Intake and the context pack
@@ -193,8 +193,8 @@ harnesses stop a started agent from starting more, so only the conductor fans ou
 | Agent | Gets | Returns |
 |---|---|---|
 | `pomeranian-direction`, one (two at `thorough`) | the pack and one tool to drive | one direction, written |
-| `pomeranian-builder` | the pack and the chosen direction's sheet | the build, measured until nothing fails |
-| `pomeranian-judge`, two in parallel | the running build, the pack, the pictures, the steps file, one lens | the checks of `optional/reviewer-briefs.md`, ship or not yet |
+| `pomeranian-builder` | the pack and the chosen direction's sheet | the build, measured once per fix round |
+| `pomeranian-judge`, one with both lenses (two, one lens each, at `thorough`) | the running build, the pack, the final pictures, the run record, the steps file | the checks of `optional/reviewer-briefs.md`, ship or not yet |
 
 The conductor rules on a judge's request marked "breaks <rule>" or on two judges asking
 opposite things, writes the ruling down, and sends the builder only ruled fixes, worst

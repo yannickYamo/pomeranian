@@ -1,5 +1,26 @@
 # Changelog
 
+## 3.2.0
+
+- **Only what failed is measured again.** After a failing run, the next `measure.mjs` walks the journey and measures only the states and passes that failed, at the widths that failed, and stops there if they still fail. Once they pass, the same command goes on to the full measure, which stays the proof. `--full` skips the first part.
+- **Fix all, measure once.** The measure's closing line asks for every failing check to be fixed before the next run. The builder, the review and the judges are told once per round: no measure after each fix, no second confirmation of a finding, each detector once.
+- **Checks that do not converge stop.** A check that fails three runs in a row, or a build that fails five in a row whatever fails each time, is handed over as a blocker.
+- **Nothing is measured twice.** The same measure of a build that passed, with no file changed since, answers from its record at once; `--full` forces it.
+- **Routed first, judged a fixed number of times.** A new hook, `start-gate.mjs`, refuses once the first write of a build whose brief was not written and routed, refuses a third judge on one build (a fifth on a thorough brief), and refuses a judge started in the background or a loop that waits on a task's output file. It sees a build written or measured from the shell as one written with a tool.
+- **Required, and as needed.** `route.mjs` lists first the tools that make and judge the look (the direction, the critique, the picture, the polish, and anything asked for by name): the result accounts for each. The others are listed as needed and, below a thorough run, need no line in the record. Once routed, the first write of a build made before a direction tool was called is refused once.
+- **What does not work together.** A tool's card may name a tool it clashes with and what to do about it; `route.mjs` prints the clash when both are routed, and the registry check refuses a clash with a tool that does not exist or a card too thin to act on.
+- **A short route.** `route.mjs` prints the required tools with why and the others by name under their part; a tool's card (`route.mjs --tool <id>`) says the rest. References are listed as read now or read when their part comes up, so none is carried through every turn before it is needed.
+- **Pattern grounds.** Five named effects drawn as SVG (flow field, truchet tiles, phyllotaxis, isometric pattern, interference pattern), and Book of Shapes as an optional connected tool for a finished vector pattern, used one pattern to one product as its licence asks.
+- **A conversation that grows too heavy hands over.** A run costs its turns times what each carries. Past 100,000 tokens carried per turn, the conductor is told once to write a short hand-over and give the rest of the build to a fresh builder.
+- **Commands sized to the work.** A core tool's commands outside the review's own steps (layout, typeset, critique, polish) may be skipped as not needed, with the reason.
+- **A short report.** Each finding prints once with where it shows; `--long` prints state by state.
+- **The house is read first.** `house.mjs` reads the faces, colour tokens and kit a product ships, and the template and brand files beside it. `route.mjs` opens with the house to build on, what the brief withholds, and, past three screens, a checkpoint: the system and the first three are shown before the rest is built. The result check accepts a checkpoint as a hand-over and refuses many screens without one.
+- **The review's scan is one command.** `scan.mjs` runs the installed detectors at each width and writes one list, each finding once; a face the product ships is marked as its choice, and a detector that did not run is named.
+- **A result says what it covered.** `coverage` gives what was walked out of how much, with the rest named. Outside the parts that make and judge the look, a routed tool may be skipped as not needed, with the reason. The result is judged on the build: the list of references read is no longer checked.
+- **What a run cost.** `run-cost.mjs` reads a session's transcripts and prints its turns, the context each replayed, what they were spent on and how often the measure ran, against `assets/budgets.json`. The stop hook records the same at every stop, and now sees a brief written from the shell.
+- **New checks.** A film whose frames are all the same fails. A named drawing too faint to read fails. Each press in a walk is timed to its first change and warned over 400 ms. A state is read once a smooth scroll has stopped.
+- **Guide.** The primary action within a thumb's reach on a phone, how long a toast stays, and the limit on flashing.
+
 ## 3.1.4
 
 - **How to call it, where a caller reads.** The skill's description, a new "Calling it" section at the top of `SKILL.md`, the agent's description and the README now say the same thing: give the goal, the customer and the assets, never build steps; say yes up front to installs, downloads and image generation; supplied words and pictures are final; it is built for pages, screens, dashboards, components and their motion.

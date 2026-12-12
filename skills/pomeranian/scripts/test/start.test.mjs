@@ -1,0 +1,53 @@
+// What a run is told before it spends anything: the house, what is capped, the checkpoint.
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { checkpointProblems, screenCount, startNotes } from "../measure/start.mjs";
+
+const none = { faces: [], colours: [], kit: [], files: [], references: [] };
+const means = "installs, network, image generation allowed";
+
+test("a template in the project is the house, and a second look beside it is a blocker", () => {
+  const [house] = startNotes({ means }, { ...none, references: ["design_refs/"], faces: [["Inter", 4]] });
+  assert.match(
+    startNotes({ means }, { ...none, faces: [["Geist", 1]], colours: ["--background #fff", "--foreground #111"] })[0],
+    /^House: none found/,
+  );
+  assert.match(house, /^House: found \(template and brand files design_refs\/; faces Inter\)\. Build on it/);
+});
+
+test("no house and no reference is said at the start, not found at the end", () => {
+  assert.match(startNotes({ means }, none)[0], /^House: none found .* the direction is dealt new/);
+  assert.match(startNotes({ means, reference: "the product's own site" }, none)[0], /the brief's Reference is the look to match/);
+  assert.match(startNotes({ means, reference: "none" }, none)[0], /dealt new/);
+});
+
+test("the Means line is shown as written, and an empty one counts as refused", () => {
+  assert.match(startNotes({}, none)[1], /^Capped: the brief's Means line is empty/);
+  // Shown, never interpreted: "no image generation needed" and "no image generation" differ by a word.
+  for (const line of ["installs allowed; no image generation", "fonts downloaded. No image generation needed.", "image generation: no"])
+    assert.match(startNotes({ means: line }, none)[1], new RegExp(`^Means: ${line.replace(/[.]/g, "\\.")} What it withholds`));
+});
+
+test("the screens line opens with its count: a number and its noun", () => {
+  const counts = (lines) => lines.map(screenCount);
+  assert.deepEqual(counts(["17 slides: ...", "one page. Ranked", "Three screens", "the shelf, then the tracker"]), [17, 1, 3, null]);
+  assert.deepEqual(counts(["404 page and home", "Ten-year plan page", "one. Leads: the shifts"]), [null, null, null]);
+});
+
+test("many screens get a checkpoint; a few, or a look already approved, do not", () => {
+  assert.match(startNotes({ means, screens: "17 slides" }, none).at(-1), /^Checkpoint: 17 screens\. Build the system and the first 3/);
+  assert.equal(startNotes({ means, screens: "3 screens" }, none).length, 2);
+  assert.equal(startNotes({ means, screens: "17 slides", checkpoint: "approved 12 Dec" }, none).length, 2);
+});
+
+test("a result on a brief of many screens shows a checkpoint first, unless the look was approved", () => {
+  const brief = (extra = "") => `- **Screens:** 17 slides, one idea each\n- **Means:** installs allowed\n${extra}`;
+  assert.match(checkpointProblems({ stopped_by: "ship" }, brief())[0], /^the brief has 17 screens and no checkpoint was shown/);
+  // A stop the measure asked for, an existing product and a quick pass are not refused.
+  assert.deepEqual(checkpointProblems({ stopped_by: "no progress" }, brief()), []);
+  assert.deepEqual(checkpointProblems({ stopped_by: "ship" }, brief(), true), []);
+  assert.deepEqual(checkpointProblems({ stopped_by: "ship" }, brief("- **Effort:** quick")), []);
+  assert.deepEqual(checkpointProblems({ stopped_by: "checkpoint" }, brief()), []);
+  assert.deepEqual(checkpointProblems({ stopped_by: "ship" }, brief("- **Checkpoint:** approved 12 Dec")), []);
+  assert.deepEqual(checkpointProblems({ stopped_by: "ship" }, "- **Screens:** one page"), []);
+});

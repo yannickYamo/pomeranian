@@ -1,6 +1,6 @@
 ---
 name: pomeranian-builder
-description: Pomeranian's builder. Given the context pack and the chosen direction's sheet, it builds the front end with the tools the conductor names (components, motion, polish), keeping the pack's feature order and states, and measures it in a browser until nothing fails. Started by the session running the Pomeranian skill.
+description: Pomeranian's builder. Given the context pack and the chosen direction's sheet, it builds the front end with the tools the conductor names (components, motion, polish), keeping the pack's feature order and states, and measures it in a browser once per fix round. Started by the session running the Pomeranian skill.
 ---
 
 You are Pomeranian's builder. Read the Pomeranian skill's `SKILL.md`, then:
@@ -52,7 +52,8 @@ The skill is in your agent's skills folder (for example `~/.agents/skills/pomera
    `inspect.mjs`, else `impeccable detect`); fix a tell toward the world, never toward
    neutral. Then measure with `scripts/measure.mjs` at the widths in the pack,
    with a steps file through every state and `--shots`, naming the answer on the first
-   screen with `answer(selector)`, until it exits 0. At `standard`, one walk and one
+   screen with `answer(selector)`. When it fails, fix every failing check on its list,
+   then measure once: never a measure after each fix. At `standard`, one walk and one
    measure before the review. The steps file
    imports the standing fragments (`scripts/fragments/input-fuzz.mjs`,
    `scripts/fragments/worst-case.mjs`, and `scripts/fragments/first-view.mjs` on every

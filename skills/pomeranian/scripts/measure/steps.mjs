@@ -8,6 +8,7 @@ import { answerSeen } from "./probes/answer.mjs";
 import { firstErrorFocus } from "./probes/focus.mjs";
 import { inPage, REAL_PAGE } from "./probes/helpers.mjs";
 import { firstLine, push } from "./report.mjs";
+import { takeShift } from "./probes/speed.mjs";
 import { recordState, settle } from "./state.mjs";
 
 const SILENT =
@@ -58,6 +59,19 @@ function asAgent(page) {
 // How the walk reached this state, from what the page saw, not from how the steps file is
 // written: a click no person made, and under --agent-walk a press on something with no
 // role or no name, which an agent finding controls by role and name could not have made.
+/** A state that passed last time, walked through in a recheck: its page probes are emptied, nothing is measured. */
+async function passedBefore(page, loading) {
+  await page.evaluate(
+    (keep) => (window.__pomeranianPressTimes?.(), window.__pomeranianFocusLost?.(), window.__pomeranianSilent?.(keep)),
+    loading,
+  );
+  // Its layout shift is taken too, or the next measured state would be charged with it.
+  await page.evaluate(takeShift);
+  return { fail: {}, warn: {}, info: {}, passedBefore: true };
+}
+
+// A warning, not a failure: a headless browser drawing a live scene answers later than a device.
+const SLOW_PRESS = (ms) => `a press took over ${ms} ms to its first change (Doherty; headless is slower than a device: try it on one)`;
 const SCRIPTED = "the walk reached this state by a click no person made (a script's)";
 const UNNAMED = "a press landed on something with no role or no name, which an agent cannot find";
 function judgeHow(result, pressed, agentWalk) {
@@ -94,19 +108,31 @@ export async function walkSteps(steps, { page, options, run, width, phone, state
   await page.evaluate(() => (window.__pomeranianFocusLost?.(), window.__pomeranianSilent?.()));
   const check = async (name, { presses: pressBudget, seconds: secondsBudget, loading = false } = {}) => {
     walked.checks.add(String(name));
+    let key = String(name);
+    for (let n = 2; Object.hasOwn(states, key); n++) key = `${name} (${n})`; // a name used twice keeps both
     // The customer waits for loading too, so the wait counts in the walk's seconds.
     const settled = loading ? null : await settle(page, options, (run.lingering[width] ||= new Set()));
+    // A recheck walks through a state that passed last time without measuring it again:
+    // what passed is validated, and the full measure that ends the round reads it all.
+    if (options.recheck && !options.failed?.[width]?.states.includes(key)) {
+      measuring += settled?.still ?? 0;
+      states[(latest = key)] = await passedBefore(page, loading);
+      return;
+    }
+    // Read before the laws run: they mark the page, and a mark is not the page's answer.
+    const slow = ((await page.evaluate(() => window.__pomeranianPressTimes?.())) ?? []).filter(({ ms }) => ms > options.limits.pressMs);
     const lost = (await page.evaluate(() => window.__pomeranianFocusLost?.())) ?? [];
     const silent = (await page.evaluate((keep) => window.__pomeranianSilent?.(keep), loading)) ?? [];
     const presses = pressed.count - before;
+    // Waiting for a scroll to stop is the measure's care, not the customer's time.
+    measuring += settled?.still ?? 0;
     const seconds = (Date.now() - started - measuring) / 1000;
     const from = Date.now();
     await page.waitForTimeout(250);
-    let key = String(name);
-    for (let n = 2; Object.hasOwn(states, key); n++) key = `${name} (${n})`; // a name used twice keeps both
     const result = await recordState(page, options, run, { width, phone, state: key, loading, settled });
     judgeWalk(result, presses, seconds, { presses: pressBudget, seconds: secondsBudget });
     if (lost.length) result.fail["focus fell to the page after a press removed or disabled its control"] = lost;
+    if (slow.length) result.warn[SLOW_PRESS(options.limits.pressMs)] = slow.map(({ what, ms }) => `${what}: ${ms} ms`);
     if (silent.length) result.fail[SILENT] = silent;
     judgeHow(result, pressed, options.agentWalk);
     states[key] = result;

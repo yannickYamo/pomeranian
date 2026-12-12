@@ -69,9 +69,21 @@ export async function settle(page, options, lingering) {
     const fresh = busy.sure.filter((sign) => !lingering.has(sign));
     if (!fresh.length || Date.now() - started >= options.timeoutMs) {
       await finiteAnimationsDone(page);
-      return { busy, fresh, waited: Date.now() - started };
+      const from = Date.now();
+      await scrollStill(page);
+      return { busy, fresh, waited: from - started, still: Date.now() - from };
     }
     await page.waitForTimeout(250);
+  }
+}
+
+/** Waits, up to 1.5 s, for a smooth scroll to stop, so a state is never read on the way to it. */
+async function scrollStill(page, capMs = 1500) {
+  const where = () => page.evaluate(() => `${scrollX},${scrollY}`).catch(() => "");
+  const until = Date.now() + capMs;
+  for (let last = await where(), now; Date.now() < until; last = now) {
+    await page.waitForTimeout(100);
+    if ((now = await where()) === last) return;
   }
 }
 
@@ -175,7 +187,10 @@ export async function recordState(page, options, run, { width, phone, state, loa
   const result = await measureState(page, options, phone);
   keepLooks(run, width, state, result);
   judgeLoading(result, waited, loading, lingering);
-  if (options.shots) await saveShot(page, options, run, result, { width, state, midLoad: Boolean(waited.fresh.length && !loading) });
+  // A recheck takes a picture only of what fails now or failed before: the rest has its picture.
+  const failing = Object.keys(result.fail).length || options.failed?.[width]?.states.includes(state);
+  if (options.shots && (!options.recheck || failing))
+    await saveShot(page, options, run, result, { width, state, midLoad: Boolean(waited.fresh.length && !loading) });
   if (run.inventory) (run.inventory[width] ||= Object.create(null))[state] = await readInventory(page);
   return result;
 }

@@ -339,6 +339,7 @@ export const FIELDS = [
   "proof",
   "commands",
   "sections",
+  "clashes",
   "ux",
   "aliases",
   "drawn",
@@ -379,6 +380,7 @@ export function toolCard(t) {
     `  serves: ${t.serves.map((id) => PRINCIPLES.find((p) => p.id === id)?.name ?? id).join("; ")}`,
     `  takes ${t.takes.join(", ")}; gives ${t.gives.join(", ")}`,
     ...(t.with?.length ? [`  always with: ${t.with.join(", ")}`] : []),
+    ...(t.clashes ?? []).map((c) => `  does not work with ${c.tool}: ${c.why}`),
     ...(t.commands ?? []).map((m) => `  command ${m.name} (${m.role}, ${m.stage}; ${conditionOf(m)}): ${m.practice}`),
     ...(t.sections ?? []).map(
       (x) => `  section ${x.name} (${x.kind}${x.tool ? ` → ${x.tool}` : ""}; ${conditionOf(x)}): ${x.action}${x.at ? ` [${x.at}]` : ""}`,
@@ -663,6 +665,8 @@ export function route(text, dirs = toolDirs(), words = "") {
   return {
     context,
     read: readingList(context, asked.length > 0),
+    readLater: readLater(context, asked.length > 0),
+    clashes: clashesOf(tools),
     principles,
     graph: graph(tools),
     surface: context.surface,
@@ -675,7 +679,32 @@ export function route(text, dirs = toolDirs(), words = "") {
   };
 }
 
-/** The references SKILL.md's path sends this context to; result-check holds `cost.refs_loaded` to them. */
+/**
+ * What does not work together among the tools a routing may use: each clash once, read from
+ * either side's card. A part's options count, since any one of them may be the one chosen.
+ */
+export function clashesOf(tools) {
+  const used = new Set(tools.flatMap((t) => [t.tool, ...(t.options ?? [])]));
+  return REGISTRY.filter((t) => used.has(t.id)).flatMap((t) =>
+    (t.clashes ?? []).filter((c) => used.has(c.tool)).map((c) => ({ a: t.id, b: c.tool, why: c.why })),
+  );
+}
+
+/** The references read as a part comes up, each with the part that calls for it: read then, they are not carried through every turn before. */
+function readLater(c, effects) {
+  return [
+    [c.delight, "delight.md", "the delight moment and motion"],
+    [c.picture, "visuals.md", "the picture"],
+    [effects, "effects-and-trends.md", "a named effect"],
+    [c.ai, "ai-ux.md", "the model's part"],
+    [c.forms || c.widget, "forms-and-tables.md", "a form, a dialog or a table"],
+    [true, "tools.md", "a tool's card leaves a question"],
+  ]
+    .filter(([on]) => on)
+    .map(([, file, when]) => ({ file, when }));
+}
+
+/** The references SKILL.md's path sends this context to. */
 function readingList(c, effects) {
   return [
     "customer.md",

@@ -69,8 +69,6 @@ How often a screen is opened sets how much it holds and how it speaks.
 - A screen used both ways serves the shared job, then adds speed for the frequent user.
 - Nothing the product can work out is asked twice.
 - One owner for each thing; a shared thing still names who answers for it.
-- The size of an input sets the length written in it: a small box for a short update, a
-  page for an essay.
 
 ## 5. Wayfinding
 On a screen reached by a deep link, a newcomer can say within seconds:
@@ -223,6 +221,8 @@ the markup, in a modern format, lazy below the fold.
   at `thorough`. A product used only at a desk: its main width and one more.
 - **Targets:** 44 px on touch, 24 px at the least with a pointer; the hit area is larger
   than a small mark, and pressable rows have no dead gaps between them.
+- **The thumb:** on a phone the primary action sits low, in one hand's reach, away
+  from what destroys.
 - The answer and the primary action lead at every width, with the picture on the same
   screen. No sideways page scroll; a drawing that cannot shrink scrolls in its own frame.
   Restack by container width.
@@ -251,7 +251,7 @@ change (Doherty).
 **It warns or counts, and a person judges:** Von Restorff (one loud action), Hick
 (choices at each decision), the word budget (150 words of prose above the fold on a
 decision screen, 250 elsewhere, figures not counted), touch targets under 44 px, layout shift
-over 0.02, transitions over 500 ms.
+over 0.02, transitions over 500 ms, a walked press over 400 ms.
 
 **It does not catch:** Miller's chunking past about nine; a shift within half a second
 of a press; anything below the fold the steps never reach; the inside of a web

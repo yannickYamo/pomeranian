@@ -48,6 +48,9 @@ export function contradictions(result) {
   if (result.mode === "evaluate") {
     if (result.stopped_by !== "evaluated") found.push(`an evaluation is stopped by "evaluated", not ${result.stopped_by}`);
   } else if (ship !== (result.stopped_by === "ship")) found.push(`result says ${result.verdict} but stopped by ${result.stopped_by}`);
+  // A checkpoint shows the first screens before the rest is built: what is left is named.
+  if (result.stopped_by === "checkpoint" && !(result.coverage?.walked < result.coverage?.of))
+    found.push('stopped by "checkpoint" needs result.coverage with fewer walked than there are');
   if (result.stopped_by === "evaluated" && result.mode !== "evaluate") found.push('stopped by "evaluated" needs result.mode "evaluate"');
   (result.tools ?? []).forEach((entry, i) => {
     if (!entry.ran && !entry.skipped_why?.trim())
@@ -145,6 +148,7 @@ export function standing(result, resultFile) {
   let measured = false;
   if (!record) why.push(result.measure_exit === null ? "not measured" : "no run record backs the measure");
   else if (record.exit !== 0 || !record.states) why.push("the run record is not a clean measure");
+  else if (record.recheck) why.push("the last measure was a recheck of what had failed: run the full measure once before the verdict");
   else if (!record.steps) why.push("the measure walked no journey (--steps)");
   else if (!record.project?.fingerprint)
     why.push("the run record has no project fingerprint (over 50,000 files or unreadable: measure from the project's own folder)");
@@ -175,6 +179,20 @@ const ACCEPTED = /^\s*(not installed|needs a person|brief\s*:)/i;
 // A part chosen from the registry may be met by the floor, its reason after "floor:" (a few lines of CSS do it).
 const FLOOR = /^\s*floor\s*:\s*\S/i;
 const LENIENT = new Set(["quick", "layout"]);
+// The parts that make and judge the look, and what the person asked for by name, are
+// required: each runs or is skipped for an accepted reason. The others serve the build when
+// its work calls for them: below `thorough` they need no line in the record at all, so no
+// tool is loaded, and no reason written, only to satisfy it.
+const CORE = new Set(["critique", "directions", "picture", "polish", "asked"]);
+/** True when a routed tool must be accounted for in the result: a core part, or any part of a thorough run. */
+export const required = (routed, effort, briefText) => CORE.has(routed.part) || thorough(effort, briefText);
+// Of a core tool's commands, these are the review itself; its others serve the build when
+// the work calls for them, and are skipped as a tool outside the core is.
+const CORE_COMMANDS = new Set(["layout", "typeset", "critique", "polish"]);
+// The brief's effort stands over the result's: a run cannot declare itself a lighter one.
+const briefSays = (briefText, effort) => new RegExp(`effort\\W+${effort}\\b`, "i").test(briefText ?? "");
+const thorough = (effort, briefText) => effort === "thorough" || briefSays(briefText, "thorough");
+const NOT_NEEDED = /^\s*not needed\s*:\s*(\S+\s+){3,}\S+/i;
 const words = (text) =>
   text
     .toLowerCase()
@@ -187,8 +205,10 @@ function refused(entry, effort, briefText, routed, mode) {
   if (routed?.options && FLOOR.test(why)) return null;
   // A lenient effort counts only when the brief itself asks for it; a run cannot declare its own.
   if (LENIENT.has(effort) && (briefText === undefined || new RegExp(`effort\\W+${effort}\\b`, "i").test(briefText))) return null;
+  if (!thorough(effort, briefText) && routed && !CORE.has(routed.part) && NOT_NEEDED.test(why)) return null;
   if (/^evaluating\b/i.test(why)) return mode === "evaluate" ? null : "evaluating is accepted only when result.mode is evaluate";
-  if (!ACCEPTED.test(why)) return `skipped_why "${why}" is not accepted at ${effort} effort`;
+  if (!ACCEPTED.test(why))
+    return `skipped_why "${why}" is not accepted at ${effort} effort: start it with "not installed", "needs a person", "brief:" and its words${routed && !CORE.has(routed.part) && !thorough(effort, briefText) ? ', or "not needed:" and why' : ""}`;
   if (/^not installed/i.test(why) && routed?.installed) return "it is installed";
   const quote = /^brief\s*:\s*(.*)$/is.exec(why)?.[1];
   if (quote !== undefined && briefText !== undefined) {
@@ -223,6 +243,7 @@ export function toolProblems(result, routing, briefText, resultFile) {
   for (const routed of routing?.tools ?? []) {
     const entry = ledger.find((e) => meets(e, routed));
     if (entry) seen.add(entry);
+    if (!entry?.ran && !required(routed, effort, briefText)) continue;
     if (!entry) {
       if (routed.installed) found.push(`routed tool ${routed.tool} not run: ${routed.why} (not in the ledger)`);
     } else if (entry.ran) {
@@ -234,10 +255,16 @@ export function toolProblems(result, routing, briefText, resultFile) {
         if (entry.commands?.includes(cmd)) continue;
         if (!skip?.trim())
           found.push(
-            `${routed.label}: command ${cmd} not run (routed: ${routed.card?.commands?.find((m) => m.name === cmd)?.practice ?? cmd})`,
+            `${routed.label}: command ${cmd} not run (routed: ${routed.card?.commands?.find((m) => m.name === cmd)?.practice ?? cmd})${CORE_COMMANDS.has(cmd) ? "" : `; run it, or skipped_commands.${cmd}: "not needed: " and why`}`,
           );
         else {
-          const why = refused({ skipped_why: skip }, effort, briefText, routed, result.mode);
+          const why = refused(
+            { skipped_why: skip },
+            effort,
+            briefText,
+            CORE_COMMANDS.has(cmd) ? routed : { ...routed, part: "command" },
+            result.mode,
+          );
           if (why) found.push(`${routed.label}: command ${cmd} not run (${why})`);
         }
       }
@@ -305,12 +332,18 @@ export function reviewProblems(result, routing, resultFile) {
   return open ? lines.filter((l) => l.startsWith("✗")).map((l) => `review: ${l.slice(2)}`) : [];
 }
 
-/** With a brief, each reference its context sends the run to is in `cost.refs_loaded`. */
-export function refProblems(result, routing) {
-  const loaded = (result.cost?.refs_loaded ?? []).map(String);
-  return (routing?.read ?? [])
-    .filter((ref) => !loaded.some((name) => name.endsWith(ref)))
-    .map((ref) => `references/${ref} not read (this brief's path sends the run to it; cost.refs_loaded lists what was read)`);
+/**
+ * Coverage: what was walked out of how much, so a narrow run is seen at once. With a brief,
+ * the result says it; what was left out is named in not_verified.
+ */
+export function coverageProblems(result, routing, briefText) {
+  if (!routing || result.mode === "evaluate" || (LENIENT.has(result.effort) && briefSays(briefText, result.effort))) return [];
+  const { walked, of } = result.coverage ?? {};
+  if (!Number.isInteger(walked) || !Number.isInteger(of))
+    return ["result.coverage is missing: how many screens or states were walked, out of how many"];
+  if (walked > of) return [`result.coverage says ${walked} walked of ${of}`];
+  if (walked < of && !result.not_verified?.length) return [`${walked} of ${of} were walked, and not_verified does not name the rest`];
+  return [];
 }
 
 /** Every tool the run should account for: the ledger, then routed tools it leaves out, as not run. */

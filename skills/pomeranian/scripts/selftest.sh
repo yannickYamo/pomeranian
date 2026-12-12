@@ -33,7 +33,7 @@ run() {
   local id="$1" dir="$work/${DIR:-$1}"
   shift
   mkdir -p "$dir"
-  (cd "$dir" && node "$here/measure.mjs" "$@" >"$outs/$id.out" 2>&1; echo "$?" >"$outs/$id.code")
+  (cd "$dir" && node "$here/measure.mjs" "$@" --long ${FULL---full} >"$outs/$id.out" 2>&1; echo "$?" >"$outs/$id.code")
 }
 # spawn <command...>: in the background, once fewer than $jobs_at_once are running.
 spawn() {
@@ -128,12 +128,28 @@ lane_history() {
   DIR=history run history-corrupt "$base/stepped.html" --widths 1280 --steps walk.mjs
 }
 
+# A page that fails on a phone only: a recheck with no run before it is a full run, and
+# after one it measures the phone alone.
+lane_recheck() {
+  DIR=recheck run recheck-first "$base/recheck.html" --widths 1280,390 --recheck
+  DIR=recheck run recheck "$base/recheck.html" --widths 1280,390 --recheck
+  cp "$work/recheck/.pomeranian/measure-last.json" "$outs/recheck-record.json" 2>/dev/null
+  # With no flag at all, a run after a failing one measures what failed first and stops there;
+  # once the page passes, the same command goes on to the full measure.
+  DIR=first FULL= run first-fails "$base/recheck.html" --widths 1280,390
+  DIR=first FULL= run first-again "$base/recheck.html" --widths 1280,390
+  DIR=fixed FULL= run fixed-fails "$base/recheck.html" --widths 1280,390
+  sed -i.bak 's|recheck.html|good.html|' "$work/fixed/.pomeranian/measure-last.json"
+  DIR=fixed FULL= run fixed-passes "$base/good.html" --widths 1280,390
+}
+
 mkdir "$work/locked" && chmod 555 "$work/locked"
 echo "not a recording" >"$work/bad.har"
 spawn lane_loading
 spawn lane_inventory
 spawn lane_recorded
 spawn lane_history
+spawn lane_recheck
 spawn run bad "$base/bad.html" --widths 1280 --max 12
 spawn run bad-scale "$base/bad.html" --widths 1280 --max 12 --scale 16,32
 spawn run bad-ready "$base/bad.html" --widths 1280,390 --ready "body"
@@ -160,6 +176,9 @@ spawn run announce "$base/announce.html" --widths 1280 --steps "$here/fixtures/a
 spawn run media "$base/media.html" --widths 1280
 spawn run media-good "$base/media.html?good" --widths 1280,390
 spawn run onpicture "$base/onpicture.html" --widths 1280
+spawn run slowpress "$base/slowpress.html" --widths 1280 --steps "$here/fixtures/slowpress.walk.mjs"
+spawn run drawing "$base/drawing.html" --widths 1280
+spawn run drawing-ok "$base/drawing.html?ok" --widths 1280
 spawn run onpicture-good "$base/onpicture.html?good" --widths 1280
 spawn run behind-modal "$base/behind-modal.html" --widths 1280
 spawn run behind-modal-closed "$base/behind-modal.html?closed" --widths 1280
@@ -603,7 +622,8 @@ use jank-ok
 refuse "jank.html?ok" "frames dropped"
 expect "jank.html?ok" "frames while scrolling"
 use film-pointer
-expect "film.html pointer" "film-1280.png: 15 frames over 1167 ms"
+# Nothing on this page answers the pointer: a film of one picture repeated is no proof of motion.
+expect "film.html pointer" "FAIL film: every frame is the same, so nothing moved"
 use sweep-ok
 refuse "sweep.html?ok" "painted over text while scrolling"
 refuse "sweep.html?ok" "under WCAG AA while scrolling"
@@ -635,6 +655,19 @@ expect "form.html typing" "the walk to this state: 1 press"
 refuse "form.html typing" "over budget"
 
 # Text on a picture is judged against the pixels behind it, not the page's colour.
+# Every press of the walk is timed: one answered after 900 ms is warned, one answered at once is not.
+use slowpress
+expect slowpress.html "WARN a press took over 400 ms to its first change (Doherty"
+expect slowpress.html "- button#send"
+refuse slowpress.html "- button#save"
+# A named drawing too pale to make out fails; the same in ink, an icon and a decoration do not.
+use drawing
+expect drawing.html "FAIL a drawing too faint to read"
+expect drawing.html "- svg#faint"
+refuse drawing.html "- svg#clear"
+refuse drawing.html "A small mark"
+use drawing-ok
+refuse "drawing.html?ok" "a drawing too faint to read"
 use onpicture
 expect onpicture.html "FAIL text on a picture under WCAG AA (read from the pixels behind it)"
 expect onpicture.html "- p#on-photo"
@@ -677,6 +710,23 @@ use announce
 for id in silent dressed late clears toast then go; do expect announce.html "- button#$id \""; done
 for id in moves expands says warns copy remove like; do refuse announce.html "- button#$id \""; done
 refuse announce.html "console error"
+
+use recheck-first
+[ "$code" -eq 1 ] || { echo "recheck.html: the first run did not fail (exit $code)"; status=1; }
+expect "recheck.html, no run before" "no earlier run of this page measured this way, so this is a full run"
+expect "recheck.html, no run before" "(2 states at 1280, 390 px)"
+use recheck
+expect "recheck.html --recheck" "(1 states at 390 px; 1280 px passed last time and was not run)"
+expect "recheck.html --recheck" "is 1.67:1, needs 4.5:1 [390 px: \"as loaded\"]"
+use first-again
+[ "$code" -eq 1 ] || { echo "recheck.html: the run after a failing one did not fail (exit $code)"; status=1; }
+expect "recheck.html, run again" "(1 states at 390 px; 1280 px passed last time and was not run)"
+use fixed-passes
+[ "$code" -eq 0 ] || { echo "good.html after a failing run: exit $code"; status=1; }
+expect "good.html after a failing run" "What failed in the run before now passes. The full measure follows."
+expect "good.html after a failing run" "0 failing check(s)"
+refuse "good.html after a failing run" "passed last time and was not run"
+grep -q '"recheck": true' "$outs/recheck-record.json" || { echo "recheck: the record does not say it was one"; status=1; }
 
 use history-narrow
 [ "$code" -le 1 ] || { echo "steps history: the narrow run did not measure (exit $code)"; status=1; }
@@ -886,7 +936,7 @@ expect "route public" "design-taste-frontend"
 expect "route public" "not installed: every finish, after make-interfaces-feel-better"
 env "$tools_env" node "$here/route.mjs" "$here/fixtures/brief-app.md" >"$out" 2>&1
 expect "route app" "its app run (references/app-screens.md) advises beside Impeccable"
-expect "route app" "user-entered content: worst-case data"
+expect "route app" "hostile content: break-ui"
 refuse "route app" "around a model"
 env "$tools_env" node "$here/route.mjs" "$here/fixtures/brief-loose.md" >"$out" 2>&1
 expect "route loose" "route: visited, job see now"
@@ -907,7 +957,7 @@ done
 env "$tools_env" node "$here/route.mjs" "$here/fixtures/brief-app.md" --json \
   | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
 g.tools = r.tools.map((t) => ({ tool: t.options ? t.options[0] : t.tool, part: t.part, why: t.why, ran: t.installed, ...(t.installed ? { receipt: "receipt.txt", ...(t.commands && { commands: t.commands }) } : { skipped_why: "not installed" }) }));
-g.cost = { ...g.cost, refs_loaded: r.read.map((ref) => `references/${ref}`) };
+g.coverage = { walked: 4, of: 4, unit: "states" };
 g.receipts = { review: process.argv[2] };
 Object.assign(g, { measure_exit: null, not_verified: ["the ledger alone is checked here"] });
 console.log(JSON.stringify(g, null, 1));' "$here/fixtures/result-good.json" "$work/.pomeranian/runs/ledger.jsonl" >"$work/result-tools.json"
@@ -920,10 +970,10 @@ expect "pick" "components: Zdog is not one of its options here (shadcn, base-ui)
 expect "pick" "receipt gone.txt does not exist"
 node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); const c = g.tools.find((t) => t.part === "components"); Object.assign(c, { ran: false, skipped_why: "floor: native inputs with the tokens do it" }); delete c.receipt; console.log(JSON.stringify(g));' "$work/result-tools.json" >"$work/result-floor.json"
 env "$tools_env" node "$here/result-check.mjs" "$work/result-floor.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1 || { echo "result-check: a part met by the floor with its reason did not pass"; cat "$out"; status=1; }
-node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); g.cost.refs_loaded = g.cost.refs_loaded.filter((r) => !r.endsWith("screens.md")); console.log(JSON.stringify(g));' "$work/result-tools.json" >"$work/result-unread.json"
-env "$tools_env" node "$here/result-check.mjs" "$work/result-unread.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1
-[ "$?" -eq 1 ] || { echo "result-check: a reference the brief's path names, not read, did not exit 1"; status=1; }
-expect "refs unread" "references/screens.md not read"
+node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); delete g.coverage; console.log(JSON.stringify(g));' "$work/result-tools.json" >"$work/result-uncovered.json"
+env "$tools_env" node "$here/result-check.mjs" "$work/result-uncovered.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1
+[ "$?" -eq 1 ] || { echo "result-check: a result that does not say what it walked did not exit 1"; status=1; }
+expect "no coverage" "result.coverage is missing"
 node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); delete g.receipts.review; console.log(JSON.stringify(g));' "$work/result-tools.json" >"$work/result-unreviewed.json"
 env "$tools_env" node "$here/result-check.mjs" "$work/result-unreviewed.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1
 [ "$?" -eq 1 ] || { echo "result-check: a build with a brief and no review did not exit 1"; status=1; }
@@ -932,14 +982,14 @@ node "$here/trace.mjs" add "$work" half review_step '{"step":"scan","tool":"t","
 node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); g.receipts.review = process.argv[2]; console.log(JSON.stringify(g));' "$work/result-tools.json" "$work/.pomeranian/runs/half.jsonl" >"$work/result-halfreview.json"
 env "$tools_env" node "$here/result-check.mjs" "$work/result-halfreview.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1
 expect "half review" "review: critique: never ran"
-node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); const a = g.tools.findIndex((t) => t.tool === "accessibility"); g.tools[a] = { ...g.tools[a], ran: false, skipped_why: "for time" }; g.tools.splice(g.tools.findIndex((t) => t.tool === "break-ui"), 1); console.log(JSON.stringify(g));' "$work/result-tools.json" >"$work/result-skipped.json"
+node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); const a = g.tools.findIndex((t) => t.tool === "make-interfaces-feel-better"); g.tools[a] = { ...g.tools[a], ran: false, skipped_why: "for time" }; g.tools.splice(g.tools.findIndex((t) => t.tool === "design-taste-frontend"), 1); console.log(JSON.stringify(g));' "$work/result-tools.json" >"$work/result-skipped.json"
 env "$tools_env" node "$here/result-check.mjs" "$work/result-skipped.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1
 [ "$?" -eq 1 ] || { echo "result-check: a routed tool skipped for time did not exit 1"; status=1; }
-expect "ledger skipped" "routed tool accessibility not run: a complex widget: a form (skipped_why \"for time\" is not accepted at standard effort)"
-expect "ledger skipped" "routed tool break-ui not run: user-entered content: worst-case data, walked, never a shipped toggle (not in the ledger)"
+expect "ledger skipped" "routed tool make-interfaces-feel-better not run: every finish: alignment, radii, wrapping, hit areas (skipped_why \"for time\" is not accepted at standard effort"
+expect "ledger skipped" "routed tool design-taste-frontend not run: "
 env "$tools_env" node "$here/result-check.mjs" "$work/result-skipped.json" >"$out" 2>&1
 refuse "ledger without a brief" "not in the ledger"
-expect "ledger without a brief" "tool accessibility not run"
+expect "ledger without a brief" "tool make-interfaces-feel-better not run"
 node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); Object.assign(g, { verdict: "not yet", stopped_by: "round limit", blockers: ["J-11 (art judge): the picture is clip-art", "J-6: text cut at 320"] }); console.log(JSON.stringify(g));' "$work/result-tools.json" >"$work/result-blocked.json"
 env "$tools_env" node "$here/result-check.mjs" "$work/result-blocked.json" >/dev/null 2>&1
 node "$here/report.mjs" "$work/.pomeranian/runs.jsonl" >"$out" 2>&1 || { echo "report: the runs this selftest checked could not be read"; status=1; }

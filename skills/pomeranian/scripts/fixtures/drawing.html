@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<title>Two drawings of one route</title>
+<!-- The first drawing's lines are so pale they cannot be made out; the second is the same
+     drawing in ink that reads. ?ok shows the second alone. A small faint icon and a faint
+     drawing hidden from assistive technology (decoration) are never judged. -->
+<style>
+  body { font: 16px/1.5 system-ui; margin: 24px; background: #fff; color: #111; }
+  svg { display: block; margin-top: 16px; }
+</style>
+</head>
+<body>
+<h1>The route today</h1>
+<svg id="faint" role="img" aria-label="The route, drawn too pale" width="320" height="200" viewBox="0 0 320 200" fill="none" stroke="#e9e9e9" stroke-width="2">
+  <path d="M20 180 L90 60 L170 130 L300 20"/><circle cx="90" cy="60" r="6"/><circle cx="170" cy="130" r="6"/>
+</svg>
+<svg id="clear" role="img" aria-label="The route" width="320" height="200" viewBox="0 0 320 200" fill="none" stroke="#1d4ed8" stroke-width="2">
+  <path d="M20 180 L90 60 L170 130 L300 20"/><circle cx="90" cy="60" r="6"/><circle cx="170" cy="130" r="6"/>
+</svg>
+<svg aria-hidden="true" width="320" height="140" viewBox="0 0 320 140" fill="none" stroke="#f0f0f0"><path d="M0 70 H320"/></svg>
+<svg role="img" aria-label="A small mark" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#eee"><circle cx="12" cy="12" r="8"/></svg>
+<script>if (location.search === "?ok") document.getElementById("faint").remove();</script>
+</body>
+</html>

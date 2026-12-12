@@ -1,0 +1,4 @@
+{
+  "page": { "turns": 70, "meanContext": 90000, "peakContext": 160000, "replayed": 5000000, "measures": 5 },
+  "component": { "turns": 25, "meanContext": 50000, "peakContext": 80000, "replayed": 1000000, "measures": 3 }
+}

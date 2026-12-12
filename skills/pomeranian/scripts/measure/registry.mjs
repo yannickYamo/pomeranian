@@ -37,6 +37,13 @@ function entryProblems(t, file, ids) {
     ...[...(t.takes ?? []), ...(t.gives ?? [])].filter((a) => !artifacts.has(a)).map((a) => at(`unknown artifact ${a}`)),
     ...(t.gives?.length ? [] : [at("gives nothing")]),
     ...(t.with ?? []).filter((id) => !ids.has(id)).map((id) => at(`with unknown tool ${id}`)),
+    // A clash names a tool that exists, never itself, and says what to do about it.
+    ...(t.clashes ?? []).filter((c) => !ids.has(c.tool) || c.tool === t.id).map((c) => at(`clashes with unknown tool ${c.tool}`)),
+    ...(t.clashes ?? [])
+      .filter((c) => String(c.why ?? "").split(/\s+/).length < 8)
+      .map((c) => at(`its clash with ${c.tool} does not say what to do`)),
+    // A card an agent can act on says more than the tool's name.
+    ...(String(t.practice ?? "").split(/\s+/).length < 8 ? [at("its practice is too thin to act on (under 8 words)")] : []),
   ];
   // Each branch of the tree is called by signals or by a condition the agent judges.
   for (const x of [...(t.commands ?? []), ...(t.sections ?? [])]) {

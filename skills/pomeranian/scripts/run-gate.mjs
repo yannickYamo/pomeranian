@@ -3,7 +3,7 @@
 //
 // An agent that routed a brief (scripts/route.mjs <brief>) or wrote one, then measured its build
 // (measure.mjs) is not done until result-check.mjs --brief has said "result: valid" after
-// that measure: every routed tool ran with its receipt or is written as skipped with why,
+// that measure: every required routed tool ran with its receipt or is written as skipped with why,
 // and the references the brief's path names were read. A "not yet" result is a valid one;
 // the gate asks for the record, not for a ship. It reads the agent's own transcript, so it
 // holds wherever the agent worked. Any other stop goes through, and after two holds in a
@@ -14,6 +14,7 @@
 
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { costOf, sessionCost } from "./measure/usage.mjs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -54,6 +55,13 @@ export function commands(lines) {
         runs.push({ brief: part.input.file_path, command: "", output: "" });
       } else if (part.type === "tool_use" && part.name === "Bash" && part.input?.command) {
         const run = { command: part.input.command, output: "" };
+        // A brief written from the shell (a heredoc, tee) starts a run as one written with a tool does.
+        // Written, not read or named: a redirect or tee whose target is brief.md or <name>-brief.md.
+        const written = /(?:(?:^|[\s;&|(])>>?|\btee\s+(?:-a\s+)?)\s*("[^"]*"|'[^']*'|[^\s;&|<>]+)/gi;
+        const target = [...run.command.matchAll(written)]
+          .map((m) => m[1].replace(/^["']|["']$/g, ""))
+          .find((file) => /(^|[/_. -])brief\.md$/i.test(file));
+        if (target) run.brief = target;
         byId.set(part.id, run);
         runs.push(run);
       } else if (part.type === "tool_result" && byId.has(part.tool_use_id)) {
@@ -71,7 +79,7 @@ export function commands(lines) {
  */
 export function held(runs, used = null, claims = () => [], verify = (run) => run.output) {
   // Routing a brief, or writing one, starts a run; measured or not, it ends on a checked result.
-  const routedAt = runs.findLastIndex((r) => r.brief || /\broute\.mjs\s+(?!--effects|--tool)[^\s|;&]/.test(r.command));
+  const routedAt = runs.findLastIndex((r) => r.brief || /\broute\.mjs\s+(?!--(?:effects|tool|table|help)\b)[^\s|;&]/.test(r.command));
   if (routedAt < 0) return null;
   const brief = runs[routedAt].brief ?? runs[routedAt].command.match(/route\.mjs\s+("[^"]+"|'[^']+'|\S+)/)?.[1] ?? "<brief>";
   const checks = runs.slice(routedAt + 1).filter((r) => /\bresult-check\.mjs\b/.test(r.command) && /--brief\b/.test(r.command));
@@ -98,8 +106,8 @@ export function held(runs, used = null, claims = () => [], verify = (run) => run
   const said = answer.split("\n").filter(Boolean).slice(0, 12).join("\n");
   return [
     `Pomeranian: this run routed or wrote ${brief}, and its result has not passed the check (measure the build, then check it).`,
-    "Write .pomeranian/result.json (agents/pomeranian.md, the result block): every routed tool in `tools`, ran with its receipt",
-    "or skipped with why; `cost.refs_loaded` lists the references read; receipts.review names the review's trace",
+    "Write .pomeranian/result.json (agents/pomeranian.md, the result block): each tool route.mjs lists as Required in `tools`, ran with its receipt",
+    "or skipped with why; `coverage` says what was walked out of how much; receipts.review names the review's trace",
     "(skills/pomeranian-review, every step) and receipts.judges a fresh judge's report.",
     `Then run: node <pomeranian>/skills/pomeranian/scripts/result-check.mjs .pomeranian/result.json --brief ${brief}`,
     "and fix what it names, the build or the record, until it says valid. Not yet is a valid result: say it truthfully.",
@@ -189,10 +197,19 @@ function record(files, cwd, released = null) {
   try {
     writeFileSync(
       path.join(dir, "tool-use.json"),
-      `${JSON.stringify({ at: new Date().toISOString(), ...(released && { released_unproven: released }), proof, agents }, null, 1)}\n`,
+      `${JSON.stringify({ at: new Date().toISOString(), ...(released && { released_unproven: released }), cost: costSoFar(files), proof, agents }, null, 1)}\n`,
     );
   } catch {
     // the record is a convenience; the gate never fails on it
+  }
+}
+
+/** What the run has cost so far (run-cost.mjs prints the same), or null when it cannot be read. */
+function costSoFar(files) {
+  try {
+    return sessionCost(files.map((f) => costOf(readLines(f))));
+  } catch {
+    return null;
   }
 }
 

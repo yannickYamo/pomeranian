@@ -1,7 +1,7 @@
 // The report: the count, and the Markdown summary a build shows.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { firstLine, push, summary, tally } from "../measure/report.mjs";
+import { firstLine, packet, push, summary, tally } from "../measure/report.mjs";
 
 const run = (states) => ({
   url: "http://x.test/",
@@ -67,4 +67,26 @@ test("what a page wrote cannot break the table or run as markup", () => {
   assert.doesNotMatch(row, /`/);
   assert.match(row, /a \\\| b/);
   assert.ok(row.length < 320, `the row is ${row.length} characters`);
+});
+
+test("the packet prints a finding once, with where it shows", (t) => {
+  const lines = [];
+  t.mock.method(console, "log", (line) => lines.push(line));
+  const pale = { fail: { contrast: ["p.note is 1.7:1"] }, warn: {}, info: { measured: ["3 controls"] } };
+  packet(
+    {
+      url: "http://x.test/",
+      fail: 3,
+      warn: 0,
+      stepped: true,
+      passed: [390],
+      widths: [{ width: 1280, states: { "as loaded": pale, cart: pale, paid: pale } }],
+    },
+    6,
+  );
+  const out = lines.join("\n");
+  assert.equal(out.match(/p\.note is 1\.7:1/g).length, 1);
+  assert.match(out, /\[1280 px: 3 states, first "as loaded"\]/);
+  assert.match(out, /390 px passed last time and was not run/);
+  assert.doesNotMatch(out, /INFO|PASS/);
 });

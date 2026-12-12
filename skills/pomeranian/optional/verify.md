@@ -20,6 +20,11 @@ The builder does steps 1, 3 and 7 to 10. Steps 2 and 4 to 6 are the reviewers' w
    ```
    A public page adds `--page`: it also scrolls top to end, failing a picture over words
    or words unreadable on a moving scene at any stop, and a largest paint over 4 s.
+   **After a failing run, the next one measures what failed first** (the widths that
+   failed, every state's laws, the slow passes only if they failed) and stops there if it
+   still fails, so a fix is answered in a fraction of the time; once it passes, the same
+   command goes on to the full measure. `--full` skips the first part, `--long` prints
+   state by state. A run that stopped on what failed is never the proof.
 4. **Read the copy** as the user: the outcome said once, in one vocabulary; every count
    has its rows; one quantity reads the same everywhere.
 5. **Press every button** that claims to lead somewhere: it lands on the exact box, with
@@ -92,8 +97,8 @@ node <this skill>/scripts/route.mjs BRIEF.md                         # the tools
 node <this skill>/scripts/result-check.mjs result.json --brief BRIEF.md
 node <this skill>/scripts/report.mjs                                 # across runs
 ```
-- The result's `tools` ledger names each routed tool as run, with its output as a receipt,
-  or why not. A routed, installed tool missing from it, or skipped for time at `standard`
+- The result's `tools` ledger names each required tool as run, with its output as a receipt,
+  or why not. A required, installed tool missing, or skipped for time at `standard`
   or `thorough`, is a problem; a receipt that does not exist is one too.
 - Each check appends a line to `.pomeranian/runs.jsonl`: status, verdict, the tools that
   ran and why others did not, rounds, the stop, cost and the measure's failing checks.

@@ -756,6 +756,51 @@
       "also": "drei's Html with a portal target, or a point projected to the screen each frame driving DOM labels and their leader lines",
       "practice": "three to five labels, each pinned to a named point that moves with the object; the words in the DOM, never drawn in the canvas; a label hides when its point turns away; laid inline under the picture on a phone",
       "not": "labels over the object's face; more than a glance can read"
+    },
+    {
+      "name": "flow field",
+      "kind": "surface",
+      "words": ["flow field", "flow lines", "flow pattern", "vector field"],
+      "tool": "floor",
+      "also": "Book of Shapes when it is connected",
+      "practice": "short strokes or dots that follow one smooth noise field, drawn once as SVG from a seed kept in the code; one stroke weight, two tokens, denser where the eye should land and thinning to nothing under the text",
+      "not": "a different pattern per section; a pattern behind body text at full contrast; a work screen’s data area"
+    },
+    {
+      "name": "truchet tiles",
+      "kind": "surface",
+      "words": ["truchet", "truchet tiles", "arc tiles", "quarter-circle tiles"],
+      "tool": "floor",
+      "also": "Book of Shapes when it is connected",
+      "practice": "one square tile of two quarter arcs, turned by a seeded choice per cell so the arcs join into paths; one stroke weight, cells sized to the spacing scale, drawn as SVG",
+      "not": "a different pattern per section; a pattern behind body text at full contrast; a work screen’s data area"
+    },
+    {
+      "name": "phyllotaxis",
+      "kind": "surface",
+      "words": ["phyllotaxis", "sunflower pattern", "spiral dots", "fibonacci spiral"],
+      "tool": "floor",
+      "also": "Book of Shapes when it is connected",
+      "practice": "dots placed at the golden angle (137.5 degrees) with the radius growing as the square root of the index; dot size from the type scale, one token, the centre set off the page’s centre",
+      "not": "a different pattern per section; a pattern behind body text at full contrast; a work screen’s data area"
+    },
+    {
+      "name": "isometric pattern",
+      "kind": "surface",
+      "words": ["isometric grid", "isometric cubes", "iso pattern", "cube pattern"],
+      "tool": "floor",
+      "also": "Book of Shapes when it is connected",
+      "practice": "a 30 degree grid of cubes or ribbons with three tones from one token (top light, sides darker); one cell size, a seeded few cells lifted or left out so it reads as made, not tiled",
+      "not": "a different pattern per section; a pattern behind body text at full contrast; a work screen’s data area"
+    },
+    {
+      "name": "interference pattern",
+      "kind": "surface",
+      "words": ["moire", "moiré", "interference pattern", "concentric rings", "ripple pattern"],
+      "tool": "floor",
+      "also": "Book of Shapes when it is connected",
+      "practice": "two sets of thin concentric rings or lines, the second offset or turned a few degrees so bands appear; hairline strokes, one token, never animated behind text",
+      "not": "a different pattern per section; a pattern behind body text at full contrast; a work screen’s data area"
     }
   ]
 }
