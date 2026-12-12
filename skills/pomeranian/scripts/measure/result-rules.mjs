@@ -48,6 +48,9 @@ export function contradictions(result) {
   if (result.mode === "evaluate") {
     if (result.stopped_by !== "evaluated") found.push(`an evaluation is stopped by "evaluated", not ${result.stopped_by}`);
   } else if (ship !== (result.stopped_by === "ship")) found.push(`result says ${result.verdict} but stopped by ${result.stopped_by}`);
+  // A checkpoint shows the first screens before the rest is built: what is left is named.
+  if (result.stopped_by === "checkpoint" && !(result.coverage?.walked < result.coverage?.of))
+    found.push('stopped by "checkpoint" needs result.coverage with fewer walked than there are');
   if (result.stopped_by === "evaluated" && result.mode !== "evaluate") found.push('stopped by "evaluated" needs result.mode "evaluate"');
   (result.tools ?? []).forEach((entry, i) => {
     if (!entry.ran && !entry.skipped_why?.trim())
@@ -176,6 +179,11 @@ const ACCEPTED = /^\s*(not installed|needs a person|brief\s*:)/i;
 // A part chosen from the registry may be met by the floor, its reason after "floor:" (a few lines of CSS do it).
 const FLOOR = /^\s*floor\s*:\s*\S/i;
 const LENIENT = new Set(["quick", "layout"]);
+// The parts that make and judge the look are never skipped for a plain reason. The others
+// serve the build when its work calls for them: below `thorough`, "not needed:" with the
+// reason is enough, so no tool is loaded only to satisfy the record.
+const CORE = new Set(["critique", "directions", "picture", "polish"]);
+const NOT_NEEDED = /^\s*not needed\s*:\s*(\S+\s+){3,}\S+/i;
 const words = (text) =>
   text
     .toLowerCase()
@@ -188,8 +196,10 @@ function refused(entry, effort, briefText, routed, mode) {
   if (routed?.options && FLOOR.test(why)) return null;
   // A lenient effort counts only when the brief itself asks for it; a run cannot declare its own.
   if (LENIENT.has(effort) && (briefText === undefined || new RegExp(`effort\\W+${effort}\\b`, "i").test(briefText))) return null;
+  if (effort !== "thorough" && routed && !CORE.has(routed.part) && NOT_NEEDED.test(why)) return null;
   if (/^evaluating\b/i.test(why)) return mode === "evaluate" ? null : "evaluating is accepted only when result.mode is evaluate";
-  if (!ACCEPTED.test(why)) return `skipped_why "${why}" is not accepted at ${effort} effort`;
+  if (!ACCEPTED.test(why))
+    return `skipped_why "${why}" is not accepted at ${effort} effort: start it with "not installed", "needs a person", "brief:" and its words${routed && !CORE.has(routed.part) && effort !== "thorough" ? ', or "not needed:" and why' : ""}`;
   if (/^not installed/i.test(why) && routed?.installed) return "it is installed";
   const quote = /^brief\s*:\s*(.*)$/is.exec(why)?.[1];
   if (quote !== undefined && briefText !== undefined) {
@@ -306,12 +316,18 @@ export function reviewProblems(result, routing, resultFile) {
   return open ? lines.filter((l) => l.startsWith("✗")).map((l) => `review: ${l.slice(2)}`) : [];
 }
 
-/** With a brief, each reference its context sends the run to is in `cost.refs_loaded`. */
-export function refProblems(result, routing) {
-  const loaded = (result.cost?.refs_loaded ?? []).map(String);
-  return (routing?.read ?? [])
-    .filter((ref) => !loaded.some((name) => name.endsWith(ref)))
-    .map((ref) => `references/${ref} not read (this brief's path sends the run to it; cost.refs_loaded lists what was read)`);
+/**
+ * Coverage: what was walked out of how much, so a narrow run is seen at once. With a brief,
+ * the result says it; what was left out is named in not_verified.
+ */
+export function coverageProblems(result, routing) {
+  if (!routing || result.mode === "evaluate" || LENIENT.has(result.effort)) return [];
+  const { walked, of } = result.coverage ?? {};
+  if (!Number.isInteger(walked) || !Number.isInteger(of))
+    return ["result.coverage is missing: how many screens or states were walked, out of how many"];
+  if (walked > of) return [`result.coverage says ${walked} walked of ${of}`];
+  if (walked < of && !result.not_verified?.length) return [`${walked} of ${of} were walked, and not_verified does not name the rest`];
+  return [];
 }
 
 /** Every tool the run should account for: the ledger, then routed tools it leaves out, as not run. */

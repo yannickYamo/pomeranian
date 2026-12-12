@@ -62,6 +62,34 @@ export function coloursIn(text) {
   );
 }
 
+// A template, a brand folder or reference decks are a house too, before any code exists.
+const REFERENCE_FOLDER = /^(design[-_ ]?refs?|brand(ing)?|references?|templates?|style[-_ ]?guide|design[-_ ]?system)$/i;
+const REFERENCE_FILE =
+  /\.(pptx|potx|key|fig|sketch|ase|indd)$|(brand|guideline|template|style[-_ ]?guide)[^/]*\.(pdf|md|json)$|^tokens[^/]*\.json$/i;
+
+/** Design files and folders in the project's top two levels: where a template or a brand lives. */
+export function referencesIn(folder) {
+  const found = [];
+  const look = (dir, depth) => {
+    let entries;
+    try {
+      entries = readdirSync(dir, { withFileTypes: true });
+    } catch {
+      return;
+    }
+    for (const entry of entries) {
+      if (entry.name.startsWith(".") || SKIP.has(entry.name)) continue;
+      const at = path.relative(folder, path.join(dir, entry.name));
+      if (entry.isDirectory()) {
+        if (REFERENCE_FOLDER.test(entry.name)) found.push(`${at}/`);
+        else if (depth < 1) look(path.join(dir, entry.name), depth + 1);
+      } else if (REFERENCE_FILE.test(entry.name)) found.push(at);
+    }
+  };
+  look(folder, 0);
+  return found.slice(0, 8);
+}
+
 /** What the project in `folder` already ships: faces, colour tokens, its component kit and design files. */
 export function houseOf(folder) {
   const texts = sources(folder).map((file) => readFileSync(file, "utf8"));
@@ -89,16 +117,22 @@ export function houseOf(folder) {
     colours: [...new Set(texts.flatMap(coloursIn))].slice(0, 16),
     kit: [...(has("components.json") ? ["shadcn (components.json)"] : []), ...kits.filter((name) => packages[name])],
     files: ["DESIGN.md", "PRODUCT.md", "AGENTS.md", "CLAUDE.md"].filter(has),
+    references: referencesIn(folder),
   };
 }
 
-function print({ faces, colours, kit, files }) {
-  if (!faces.length && !colours.length && !kit.length && !files.length)
+/** True when the project has a look of its own to build on. */
+export const hasHouse = (house) =>
+  Boolean(house.faces.length || house.colours.length || house.references.length || house.files.includes("DESIGN.md"));
+
+function print({ faces, colours, kit, files, references }) {
+  if (!faces.length && !colours.length && !kit.length && !files.length && !references.length)
     return console.log("House: nothing shipped yet. The look is the brief's to choose.");
   console.log("House (what the product already ships: chosen, built on, never a tell):");
   if (faces.length) console.log(`- Faces: ${faces.map(([name, n]) => `${name} (${n})`).join(", ")}`);
   if (colours.length) console.log(`- Colour tokens: ${colours.join("; ")}`);
   if (kit.length) console.log(`- Built with: ${kit.join(", ")}`);
+  if (references.length) console.log(`- Template and brand files: ${references.join(", ")}`);
   if (files.length) console.log(`- Read first: ${files.join(", ")}`);
 }
 

@@ -7,7 +7,16 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
 import { fingerprint } from "../measure/record.mjs";
-import { contradictions, problems, schema, standing, sweepProblems, toolProblems, unbacked } from "../measure/result-rules.mjs";
+import {
+  contradictions,
+  coverageProblems,
+  problems,
+  schema,
+  standing,
+  sweepProblems,
+  toolProblems,
+  unbacked,
+} from "../measure/result-rules.mjs";
 
 const good = JSON.parse(readFileSync(new URL("../fixtures/result-good.json", import.meta.url), "utf8"));
 const home = process.cwd();
@@ -247,4 +256,38 @@ test("a public page's measure must be the scroll sweep (--page); a screen's need
   assert.deepEqual(sweepProblems(result, { surface: "visited" }, file), []);
   record(true);
   assert.deepEqual(sweepProblems(result, { surface: "public page" }, file), []);
+});
+
+test("with a brief, a result says what it walked out of how much, and names the rest", () => {
+  const routing = { tools: [] };
+  assert.deepEqual(coverageProblems({ coverage: { walked: 4, of: 4 } }, routing), []);
+  assert.match(coverageProblems({}, routing)[0], /result\.coverage is missing/);
+  assert.match(
+    coverageProblems({ coverage: { walked: 1, of: 11 } }, routing)[0],
+    /1 of 11 were walked, and not_verified does not name the rest/,
+  );
+  assert.deepEqual(coverageProblems({ coverage: { walked: 1, of: 11 }, not_verified: ["ten applications not walked"] }, routing), []);
+  assert.deepEqual(coverageProblems({}, null), []);
+  assert.deepEqual(coverageProblems({ effort: "quick" }, routing), []);
+});
+
+test("a checkpoint is a valid stop only when it says what is left", () => {
+  const base = { verdict: "not yet", stopped_by: "checkpoint", measure_exit: 0 };
+  assert.deepEqual(contradictions({ ...base, coverage: { walked: 3, of: 17 } }), []);
+  assert.match(contradictions({ ...base, coverage: { walked: 3, of: 3 } })[0], /checkpoint/);
+});
+
+test("below thorough, a tool outside the look's core may be skipped as not needed, with the reason", () => {
+  const routing = (part) => ({ tools: [{ tool: "numberflow", label: "figures", part, why: "a figure changes", installed: true }] });
+  const skipped = (skipped_why, effort) => ({ effort, tools: [{ tool: "numberflow", part: "figures", ran: false, skipped_why }] });
+  assert.deepEqual(toolProblems(skipped("not needed: no figure changes in place here"), routing("figures"), "brief"), []);
+  assert.match(
+    toolProblems(skipped("not needed: short on time"), routing("figures"), "brief")[0],
+    /not accepted .* or "not needed:" and why/,
+  );
+  assert.match(
+    toolProblems(skipped("not needed: no figure changes in place here", "thorough"), routing("figures"), "brief")[0],
+    /not accepted at thorough/,
+  );
+  assert.match(toolProblems(skipped("not needed: the page looks fine as it is"), routing("critique"), "brief")[0], /not accepted/);
 });

@@ -957,7 +957,7 @@ done
 env "$tools_env" node "$here/route.mjs" "$here/fixtures/brief-app.md" --json \
   | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
 g.tools = r.tools.map((t) => ({ tool: t.options ? t.options[0] : t.tool, part: t.part, why: t.why, ran: t.installed, ...(t.installed ? { receipt: "receipt.txt", ...(t.commands && { commands: t.commands }) } : { skipped_why: "not installed" }) }));
-g.cost = { ...g.cost, refs_loaded: r.read.map((ref) => `references/${ref}`) };
+g.coverage = { walked: 4, of: 4, unit: "states" };
 g.receipts = { review: process.argv[2] };
 Object.assign(g, { measure_exit: null, not_verified: ["the ledger alone is checked here"] });
 console.log(JSON.stringify(g, null, 1));' "$here/fixtures/result-good.json" "$work/.pomeranian/runs/ledger.jsonl" >"$work/result-tools.json"
@@ -970,10 +970,10 @@ expect "pick" "components: Zdog is not one of its options here (shadcn, base-ui)
 expect "pick" "receipt gone.txt does not exist"
 node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); const c = g.tools.find((t) => t.part === "components"); Object.assign(c, { ran: false, skipped_why: "floor: native inputs with the tokens do it" }); delete c.receipt; console.log(JSON.stringify(g));' "$work/result-tools.json" >"$work/result-floor.json"
 env "$tools_env" node "$here/result-check.mjs" "$work/result-floor.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1 || { echo "result-check: a part met by the floor with its reason did not pass"; cat "$out"; status=1; }
-node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); g.cost.refs_loaded = g.cost.refs_loaded.filter((r) => !r.endsWith("screens.md")); console.log(JSON.stringify(g));' "$work/result-tools.json" >"$work/result-unread.json"
-env "$tools_env" node "$here/result-check.mjs" "$work/result-unread.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1
-[ "$?" -eq 1 ] || { echo "result-check: a reference the brief's path names, not read, did not exit 1"; status=1; }
-expect "refs unread" "references/screens.md not read"
+node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); delete g.coverage; console.log(JSON.stringify(g));' "$work/result-tools.json" >"$work/result-uncovered.json"
+env "$tools_env" node "$here/result-check.mjs" "$work/result-uncovered.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1
+[ "$?" -eq 1 ] || { echo "result-check: a result that does not say what it walked did not exit 1"; status=1; }
+expect "no coverage" "result.coverage is missing"
 node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); delete g.receipts.review; console.log(JSON.stringify(g));' "$work/result-tools.json" >"$work/result-unreviewed.json"
 env "$tools_env" node "$here/result-check.mjs" "$work/result-unreviewed.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1
 [ "$?" -eq 1 ] || { echo "result-check: a build with a brief and no review did not exit 1"; status=1; }
@@ -985,7 +985,7 @@ expect "half review" "review: critique: never ran"
 node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); const a = g.tools.findIndex((t) => t.tool === "accessibility"); g.tools[a] = { ...g.tools[a], ran: false, skipped_why: "for time" }; g.tools.splice(g.tools.findIndex((t) => t.tool === "break-ui"), 1); console.log(JSON.stringify(g));' "$work/result-tools.json" >"$work/result-skipped.json"
 env "$tools_env" node "$here/result-check.mjs" "$work/result-skipped.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1
 [ "$?" -eq 1 ] || { echo "result-check: a routed tool skipped for time did not exit 1"; status=1; }
-expect "ledger skipped" "routed tool accessibility not run: a complex widget: a form (skipped_why \"for time\" is not accepted at standard effort)"
+expect "ledger skipped" "routed tool accessibility not run: a complex widget: a form (skipped_why \"for time\" is not accepted at standard effort"
 expect "ledger skipped" "routed tool break-ui not run: user-entered content: worst-case data, walked, never a shipped toggle (not in the ledger)"
 env "$tools_env" node "$here/result-check.mjs" "$work/result-skipped.json" >"$out" 2>&1
 refuse "ledger without a brief" "not in the ledger"

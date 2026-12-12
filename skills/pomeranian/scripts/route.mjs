@@ -27,7 +27,10 @@
 // Exit 0, or 2 when the brief cannot be read.
 
 import { readFileSync } from "node:fs";
-import { EFFECTS, PRINCIPLES, REGISTRY, route, STAGES, toolCard } from "./measure/routing.mjs";
+import path from "node:path";
+import { houseOf } from "./house.mjs";
+import { EFFECTS, PRINCIPLES, readBrief, REGISTRY, route, STAGES, toolCard } from "./measure/routing.mjs";
+import { startNotes } from "./measure/start.mjs";
 
 const USAGE =
   'usage: route.mjs <BRIEF.md> [--ask "<words>"] [--json] | route.mjs --effects [kind] | route.mjs --tool <id|part> | route.mjs --table';
@@ -89,6 +92,8 @@ function main(argv) {
   console.log(
     `route: ${routing.showcase ? "showcase " : ""}${routing.surface}, job ${routing.job}; ${routing.tools.length} tools routed, ${missing} not installed`,
   );
+  // Before anything is spent: the house to build on, what the brief withholds, the checkpoint.
+  for (const note of startNotes(readBrief(text), houseOf(projectOf(rest[0])))) console.log(note);
   const width = Math.max(...routing.tools.map((t) => t.tool.length), 4);
   const partWidth = Math.max(...routing.tools.map((t) => t.part.length), 4);
   for (const t of routing.tools)
@@ -109,6 +114,12 @@ function main(argv) {
   if (routing.guessed) console.log("  (needs guessed from the brief's words; fill the Needs line)");
   console.log(`a run on this brief ends with: node scripts/result-check.mjs .pomeranian/result.json --brief ${rest[0]}`);
   return 0;
+}
+
+/** The project a brief belongs to: the folder that holds it, or the one above its .pomeranian folder. */
+function projectOf(brief) {
+  const dir = path.dirname(path.resolve(brief));
+  return path.basename(dir) === ".pomeranian" ? path.dirname(dir) : dir;
 }
 
 process.exitCode = main(process.argv.slice(2));

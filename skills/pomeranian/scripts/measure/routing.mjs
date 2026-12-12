@@ -675,7 +675,7 @@ export function route(text, dirs = toolDirs(), words = "") {
   };
 }
 
-/** The references SKILL.md's path sends this context to; result-check holds `cost.refs_loaded` to them. */
+/** The references SKILL.md's path sends this context to. */
 function readingList(c, effects) {
   return [
     "customer.md",

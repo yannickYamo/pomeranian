@@ -142,3 +142,26 @@ test("a clean recheck is marked as one and asks for the full run", () => {
   assert.equal(record().recheck, true);
   assert.deepEqual(lastFailed(options()), {});
 });
+
+test("a check that fails three runs in a row, among others that come and go, is a stop", () => {
+  recordRun(report("stuck", "a"), options(), 1);
+  assert.doesNotMatch(recordRun(report("stuck", "b"), options(), 1), /stop measuring/);
+  assert.match(recordRun(report("stuck", "c"), options(), 1), /^Next: stop measuring for "stuck": it has failed 3 runs in a row/);
+  assert.deepEqual(record().streaks, { c: 1, stuck: 3 });
+  assert.equal(record().count, 3);
+});
+
+test("a check that passes once starts its count again, and another address starts everything again", () => {
+  recordRun(report("flaky"), options(), 1);
+  recordRun(report("other"), options(), 1);
+  recordRun(report("flaky"), options(), 1);
+  assert.equal(record().streaks.flaky, 1);
+  recordRun(report("flaky"), options({ url: "http://127.0.0.1/other" }), 1);
+  assert.deepEqual([record().count, record().streaks.flaky], [1, 1]);
+});
+
+test("what failed is still known after the flags change, and forgotten for another address", () => {
+  recordRun(report("a"), options({ scale: [14, 16] }), 1);
+  assert.deepEqual(Object.keys(lastFailed(options({ scale: [13, 16, 20] }))), ["390"]);
+  assert.equal(lastFailed(options({ url: "http://127.0.0.1/other" })), null);
+});

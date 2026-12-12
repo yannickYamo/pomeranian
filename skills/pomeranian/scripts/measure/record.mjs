@@ -87,11 +87,22 @@ function failedOf(report, passes = {}) {
   return out;
 }
 
-/** What failed in the run before, per width, when it measured this address the same way; else null. */
+/**
+ * What failed in the run before of this address, per width; else null. The flags may have
+ * changed since (a scale corrected, a walk grown): a fix is still answered on what failed first.
+ */
 export function lastFailed(options) {
   const previous = readPrevious(recordFile());
-  const same = previous?.url === options.url && previous.how && sameHow(previous.how, howOf(options));
-  return same && previous.failed ? previous.failed : null;
+  return sameSubject(previous, options) && previous.failed ? previous.failed : null;
+}
+
+// A check that fails this many runs in a row is not being fixed by measuring it again.
+export const STUCK_AFTER = 3;
+
+/** How many runs in a row each failing check has failed, counting this one. */
+export function streaksOf(failing, previous, options) {
+  const before = sameSubject(previous, options) ? (previous.streaks ?? {}) : {};
+  return Object.fromEntries(failing.map((check) => [check, (before[check] ?? 0) + 1]));
 }
 
 const failingOf = (report) =>
@@ -111,8 +122,10 @@ const recordFile = () => path.join(process.cwd(), ".pomeranian", "measure-last.j
 // is a different measurement, never "no progress".
 const howOf = (options) =>
   JSON.stringify([options.widths, options.dark, options.decision, options.press, options.scale, options.page, options.agentWalk]);
-// A recheck runs at fewer widths than the run it rechecks; everything else must match.
-const sameHow = (a, b) => JSON.stringify(JSON.parse(a).slice(1)) === JSON.stringify(JSON.parse(b).slice(1));
+// The same subject measured again: the same address in the same colour scheme. Its other
+// flags may be corrected between runs without the history of what failed being lost.
+const sameSubject = (previous, options) =>
+  previous?.url === options.url && Boolean(JSON.parse(previous.how ?? "[]")[1]) === Boolean(options.dark);
 
 /** A run that stopped before measuring (exit 2) replaces the record, so an older one never stands in for it. */
 export function recordStopped(reason) {
@@ -130,6 +143,7 @@ export const RECHECKED = "Next: what failed is fixed. Run the full measure once 
 export function recordRun(report, options, exit, walked, passes) {
   const file = recordFile();
   const steps = options.steps ? path.resolve(options.steps) : null;
+  const previous = readPrevious(file);
   const record = {
     at: new Date().toISOString(),
     url: options.url,
@@ -145,10 +159,12 @@ export function recordRun(report, options, exit, walked, passes) {
     warn: report.warn,
     walked: walkedOf(report, walked),
     failing: failingOf(report),
+    // Kept across runs of one address: how often it was measured, and how long each check has failed.
+    count: (sameSubject(previous, options) ? (previous.count ?? 0) : 0) + 1,
+    streaks: streaksOf(failingOf(report), previous, options),
     offending: offendingOf(report),
     project: { folder: process.cwd(), fingerprint: fingerprint(process.cwd()) },
   };
-  const previous = readPrevious(file);
   try {
     mkdirSync(path.dirname(file), { recursive: true });
     writeFileSync(file, JSON.stringify(record, null, 2));
@@ -164,6 +180,9 @@ export function recordRun(report, options, exit, walked, passes) {
     previous.failing?.join("\n") === record.failing.join("\n") &&
     !(record.offending < (previous.offending ?? record.offending));
   if (same) return `Next: the same checks failed as in the run before (no progress). Change the approach, or stop and report them.`;
+  const stuck = record.failing.find((check) => record.streaks[check] >= STUCK_AFTER);
+  if (stuck)
+    return `Next: stop measuring for "${stuck}": it has failed ${record.streaks[stuck]} runs in a row. Hand it over as a blocker (stopped_by: "no progress"), or change the approach once.`;
   // The repair round is pointed at the recheck here, where the failure is read, not only in the guide.
   if (record.fail) return `Next: fix "${record.failing[0]}" first, then run this again: it measures what failed first.`;
   if (options.recheck) return RECHECKED;

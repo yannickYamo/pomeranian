@@ -109,8 +109,8 @@
       "maximum": 3
     },
     "stopped_by": {
-      "enum": ["ship", "round limit", "time limit", "no progress", "evaluated"],
-      "description": "no progress: two rounds in a row failed the same checks (the measure's Next line says so). evaluated: an evaluation of what exists, nothing changed."
+      "enum": ["ship", "round limit", "time limit", "no progress", "checkpoint", "evaluated"],
+      "description": "no progress: two rounds in a row failed the same checks (the measure's Next line says so). evaluated: an evaluation of what exists, nothing changed. checkpoint: the system and the first screens are shown before the rest is built."
     },
     "receipts": {
       "type": "object",
@@ -160,7 +160,7 @@
           },
           "part": {
             "type": "string",
-            "description": "The part it serves (directions, motion, polish, …)."
+            "description": "The part it serves (directions, motion, polish, \u2026)."
           },
           "why": {
             "type": "string",
@@ -237,6 +237,26 @@
           "items": {
             "type": "string"
           }
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["walked", "of"],
+      "description": "What was walked out of how much, so a narrow run is seen at once.",
+      "properties": {
+        "walked": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "of": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unit": {
+          "type": "string",
+          "description": "screens, states, slides, applications."
         }
       }
     }

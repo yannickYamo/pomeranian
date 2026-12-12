@@ -144,12 +144,13 @@ failed twice): change the approach once, or hand over with `stopped_by: "no prog
     "tools": [{"tool": "impeccable", "part": "directions", "why": "", "ran": true},
               {"tool": "emil-design-eng", "part": "polish", "why": "", "ran": false, "skipped_why": "not installed"}],
     "receipts": {"measure": ".pomeranian/measure-last.json", "judges": [".pomeranian/judge-walk.md"], "review": ".pomeranian/runs/<run>.jsonl"},
-    "cost": {"elapsed_ms": 0, "tokens": null, "agents_started": 0, "refs_loaded": []}}
+    "coverage": {"walked": 0, "of": 0, "unit": "screens"},
+    "cost": {"elapsed_ms": 0, "tokens": null, "agents_started": 0}}
    ```
    `self_reviewed` is true when no fresh reviewer gave the verdict; `measure_exit` is `null`
    when the measure could not run, with the reason in `not_verified`. `receipts` names the files behind
-   the claims (the measure's run record, each judge's report) and `cost` what the run took,
-   with `refs_loaded` held to `route.mjs`'s `read` list.
+   the claims (the measure's run record, each judge's report), `coverage` what was walked
+   out of how much (the rest named in `not_verified`) and `cost` what the run took.
    Using the routed tools:
    - A row marked `one of:` is a part chosen from the registry (`assets/tools.json`): read each option's card (`route.mjs --tool <id>`), pick the one that fits the world and the job, use it by its practice with what its card and its `optionTrees` entry bring with it, and record it by its id with why it beats the floor and its receipt (before and after pictures). A library goes in only where it clearly beats the floor; what a few lines of CSS do is the floor, recorded as skipped with `floor: <why>`.
    - A routed tool runs as its skill: one Skill call per command with the command as args (skill `impeccable`, args `layout`). A row with `commands:` (Impeccable, Taste) runs each at its stage (the card names each one's role: guides while building, checks in the review), each listed in the entry's `commands` or in `skipped_commands` with an accepted reason. Running a tool's scripts alone is a scan.

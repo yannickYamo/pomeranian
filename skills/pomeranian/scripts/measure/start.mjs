@@ -1,0 +1,59 @@
+// pomeranian: what a run is told before it spends anything. Three faults cost a whole
+// rebuild when they are found at the end: a look invented beside one that exists, a means
+// the brief withheld, and many screens built before anyone saw the first. Each is named
+// here, at the start, from the brief's own lines and the project's files.
+
+const COUNT = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
+// Past this many screens, the system and the first few are shown before the rest is built.
+export const CHECKPOINT_PAST = 3;
+
+/** How many screens the brief's Screens line opens with ("17 slides", "one page"), or null. */
+export function screenCount(screens = "") {
+  const first = /^\W*(\d+|[a-z]+)\b/i.exec(screens)?.[1]?.toLowerCase();
+  if (!first) return null;
+  return /^\d+$/.test(first) ? Number(first) : (COUNT[first] ?? null);
+}
+
+/** The house line: what exists to build on, or that nothing was found. */
+function houseNote(house, fields) {
+  const named = fields.reference && !/^none\b/i.test(fields.reference);
+  const parts = [
+    house.references.length && `template and brand files ${house.references.join(", ")}`,
+    house.files.includes("DESIGN.md") && "DESIGN.md",
+    house.faces.length && `faces ${house.faces.map(([face]) => face).join(", ")}`,
+    house.colours.length && `${house.colours.length} colour tokens`,
+  ].filter(Boolean);
+  if (parts.length) return `House: found (${parts.join("; ")}). Build on it: a second look beside it is a blocker.`;
+  if (named) return "House: none in the project; the brief's Reference is the look to match.";
+  return "House: none found in the project and no Reference in the brief, so the direction is dealt new. Say so first in the hand-over: if a template exists, it was not here.";
+}
+
+/** What the brief's Means line withholds; the look is capped by it and the hand-over opens with it. */
+function capNotes(fields) {
+  const means = fields.means ?? "";
+  if (!means)
+    return [
+      "Capped: the brief's Means line is empty, so installs, network and image generation count as refused. Fill it, or say first in the hand-over what was capped.",
+    ];
+  const refused = [
+    /\bno (installs?|network|downloads?)\b/i.test(means) && "installs or network",
+    /\b(no|without an?) image|image generat\w+:? (none|no|refused|blocked)/i.test(means) && "image generation",
+  ].filter(Boolean);
+  return refused.length
+    ? [`Capped: the brief refuses ${refused.join(" and ")}, so the picture and the tools are capped. Say so first in the hand-over.`]
+    : [];
+}
+
+/** The checkpoint line for work of many screens, unless the brief says the look was already approved. */
+function checkpointNote(fields) {
+  const count = screenCount(fields.screens);
+  if (!count || count <= CHECKPOINT_PAST || /\b(approved|skip|none)\b/i.test(fields.checkpoint ?? "")) return [];
+  return [
+    `Checkpoint: ${count} screens. Build the system and the first ${CHECKPOINT_PAST}, then hand over with stopped_by: "checkpoint". After the look, the rest goes to parallel fresh builders, each given DESIGN.md and its own screens.`,
+  ];
+}
+
+/** The lines a run reads first, from the brief's fields and the project's house. */
+export function startNotes(fields, house) {
+  return [houseNote(house, fields), ...capNotes(fields), ...checkpointNote(fields)];
+}
