@@ -124,7 +124,7 @@ export function recordStopped(reason) {
   }
 }
 
-export const RECHECKED = "Next: what failed is fixed. Run the full measure once (no --recheck): it is the proof the verdict needs.";
+export const RECHECKED = "Next: what failed is fixed. Run the full measure once (--full): it is the proof the verdict needs.";
 
 /** Writes the run record and returns the line that says what to do next. */
 export function recordRun(report, options, exit, walked, passes) {
@@ -165,7 +165,7 @@ export function recordRun(report, options, exit, walked, passes) {
     !(record.offending < (previous.offending ?? record.offending));
   if (same) return `Next: the same checks failed as in the run before (no progress). Change the approach, or stop and report them.`;
   // The repair round is pointed at the recheck here, where the failure is read, not only in the guide.
-  if (record.fail) return `Next: fix "${record.failing[0]}" first, then run this again with --recheck: it runs only what failed.`;
+  if (record.fail) return `Next: fix "${record.failing[0]}" first, then run this again: it measures what failed first.`;
   if (options.recheck) return RECHECKED;
   if (!options.steps) return "Next: walk the journey with --steps, so every state is measured, not only the first.";
   return "Next: the review (pomeranian-review), sized to the change.";

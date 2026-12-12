@@ -58,6 +58,8 @@
 // --axe    also run axe-core at every state, if the project measure.mjs is run from has
 //          it installed: serious and critical findings fail, the others warn. It is never
 //          installed here; without it the report says axe was not run.
+// --full   measure everything even when the run before failed. Without it, a run after a
+//          failing one measures what failed first and stops there if it still fails.
 // --recheck  a repair round: only the widths that failed in the run before are measured,
 //          every state's laws again; the keyboard pass, the sweep, --press and --film run
 //          only if they failed, and only what fails is pictured. The full run stays the proof.
@@ -190,9 +192,32 @@ async function main() {
     return options.help ? 0 : 2;
   }
   if (options.recheck && !narrowToFailed(options)) {
-    console.log("Nothing failed in the run before, so there is nothing to recheck. Run the full measure (no --recheck).");
+    console.log("Nothing failed in the run before, so there is nothing to recheck. Run the full measure (--full).");
     return 0;
   }
+  const first = failedFirst(options);
+  if (first) {
+    const exit = await measure(first);
+    if (exit) return exit;
+    console.log("What failed in the run before now passes. The full measure follows.\n");
+  }
+  return measure(options);
+}
+
+/**
+ * After a failing run, the next one measures what failed first and stops there if it
+ * still fails: the answer to a fix comes in a fraction of the time, with no flag to
+ * remember. `--full` skips it; so does a run whose output a program reads.
+ */
+function failedFirst(options) {
+  if (options.recheck || options.full || options.json || options.inventory || options.compare) return null;
+  const failed = lastFailed(options);
+  const widths = failed ? options.widths.filter((width) => failed[width]) : [];
+  if (!widths.length) return null;
+  return { ...options, first: true, recheck: true, packet: true, failed, widths, passed: options.widths.filter((width) => !failed[width]) };
+}
+
+async function measure(options) {
   const { steps, before } = await prepare(options);
   const run = {
     shots: [],
@@ -222,6 +247,8 @@ async function main() {
   writeFiles(options, run);
   const exit = report.fail ? 1 : 0;
   const next = recordRun(report, options, exit, run.walked, run.passes);
+  // What failed first now passes: the full measure that follows is the one to read.
+  if (options.first && !exit) return exit;
   if (options.json) console.log(JSON.stringify({ ...report, next }, null, 2));
   else {
     (options.packet ? packet : print)(report, options.maxShown);

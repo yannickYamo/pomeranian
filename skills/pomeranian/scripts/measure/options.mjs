@@ -36,6 +36,7 @@ const SWITCHES = new Set([
   "recheck",
   "packet",
   "long",
+  "full",
 ]);
 const DEFAULT_TIMEOUT_S = 30;
 const MAX_TIMEOUT_S = 3600;
@@ -118,6 +119,7 @@ export function parseArgs(argv) {
     help: Boolean(flags.help),
     json: Boolean(flags.json),
     // An inventory needs every state read, so it is never a recheck.
+    full: Boolean(flags.full),
     recheck: Boolean(flags.recheck && !flags.inventory && !flags.compare),
     // Short by default: a long report gets cut by the reader and measured again to see the rest.
     packet: Boolean(flags.packet || flags.recheck || !flags.long),

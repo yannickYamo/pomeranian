@@ -15,13 +15,11 @@ Run each tool from the folder that holds its own context files (Impeccable's
 thin rules that a chosen direction may use on purpose); the chosen world wins.
 
 1. **scan.**
-   - `impeccable detect --json` on the running page at each width (`--viewport`), then
-     `--scope layout` and `--scope type`; on the source as well, though a built app
-     often shows nothing there. A page that never goes idle (a live canvas, polling)
-     times it out: scan its still state (the address that pauses the canvas and the
-     fetches, which the build gives it), never skip the URL scan.
-   - On a public page, Taste `scripts/lint.mjs <files>` and
-     `scripts/inspect.mjs <page> --widths 1440,390`.
+   - `node scripts/scan.mjs <url>` from the pomeranian skill (a public page adds
+     `--page`): the installed detectors (`impeccable detect`, Taste's `inspect.mjs`) at
+     each width, written as one list, each finding once. A page that never goes idle (a
+     live canvas, polling) times a detector out: scan its still state (the address that
+     pauses the canvas and the fetches), never skip the scan.
    - With a steps file, `measure.mjs <url> --steps <file>` from the pomeranian skill;
      on a public page with `--page`, which scrolls it top to end. Every critic reads the
      shots of that sweep, each section revealed; a capture taken without scrolling shows

@@ -33,7 +33,7 @@ run() {
   local id="$1" dir="$work/${DIR:-$1}"
   shift
   mkdir -p "$dir"
-  (cd "$dir" && node "$here/measure.mjs" "$@" --long >"$outs/$id.out" 2>&1; echo "$?" >"$outs/$id.code")
+  (cd "$dir" && node "$here/measure.mjs" "$@" --long ${FULL---full} >"$outs/$id.out" 2>&1; echo "$?" >"$outs/$id.code")
 }
 # spawn <command...>: in the background, once fewer than $jobs_at_once are running.
 spawn() {
@@ -134,6 +134,13 @@ lane_recheck() {
   DIR=recheck run recheck-first "$base/recheck.html" --widths 1280,390 --recheck
   DIR=recheck run recheck "$base/recheck.html" --widths 1280,390 --recheck
   cp "$work/recheck/.pomeranian/measure-last.json" "$outs/recheck-record.json" 2>/dev/null
+  # With no flag at all, a run after a failing one measures what failed first and stops there;
+  # once the page passes, the same command goes on to the full measure.
+  DIR=first FULL= run first-fails "$base/recheck.html" --widths 1280,390
+  DIR=first FULL= run first-again "$base/recheck.html" --widths 1280,390
+  DIR=fixed FULL= run fixed-fails "$base/recheck.html" --widths 1280,390
+  sed -i.bak 's|recheck.html|good.html|' "$work/fixed/.pomeranian/measure-last.json"
+  DIR=fixed FULL= run fixed-passes "$base/good.html" --widths 1280,390
 }
 
 mkdir "$work/locked" && chmod 555 "$work/locked"
@@ -711,6 +718,14 @@ expect "recheck.html, no run before" "(2 states at 1280, 390 px)"
 use recheck
 expect "recheck.html --recheck" "(1 states at 390 px; 1280 px passed last time and was not run)"
 expect "recheck.html --recheck" "is 1.67:1, needs 4.5:1 [390 px: \"as loaded\"]"
+use first-again
+[ "$code" -eq 1 ] || { echo "recheck.html: the run after a failing one did not fail (exit $code)"; status=1; }
+expect "recheck.html, run again" "(1 states at 390 px; 1280 px passed last time and was not run)"
+use fixed-passes
+[ "$code" -eq 0 ] || { echo "good.html after a failing run: exit $code"; status=1; }
+expect "good.html after a failing run" "What failed in the run before now passes. The full measure follows."
+expect "good.html after a failing run" "0 failing check(s)"
+refuse "good.html after a failing run" "passed last time and was not run"
 grep -q '"recheck": true' "$outs/recheck-record.json" || { echo "recheck: the record does not say it was one"; status=1; }
 
 use history-narrow

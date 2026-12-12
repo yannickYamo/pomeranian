@@ -20,10 +20,11 @@ The builder does steps 1, 3 and 7 to 10. Steps 2 and 4 to 6 are the reviewers' w
    ```
    A public page adds `--page`: it also scrolls top to end, failing a picture over words
    or words unreadable on a moving scene at any stop, and a largest paint over 4 s.
-   **A repair round adds `--recheck`:** it measures only the widths that failed in the
-   run before, every state's laws again, and runs the slow passes (the keyboard, the
-   sweep, a film) only if they failed, so a fix is answered in a fraction of the time. Each
-   finding prints once, with where it shows (`--long` prints state by state). The round's last measure is the full one: a recheck is never the proof.
+   **After a failing run, the next one measures what failed first** (the widths that
+   failed, every state's laws, the slow passes only if they failed) and stops there if it
+   still fails, so a fix is answered in a fraction of the time; once it passes, the same
+   command goes on to the full measure. `--full` skips the first part, `--long` prints
+   state by state. A run that stopped on what failed is never the proof.
 4. **Read the copy** as the user: the outcome said once, in one vocabulary; every count
    has its rows; one quantity reads the same everywhere.
 5. **Press every button** that claims to lead somewhere: it lands on the exact box, with
