@@ -116,8 +116,12 @@ re-reviewed marked as such.
 **Hard stop.** At most two build and review rounds (one at `quick`, three at
 `thorough`), and never past a time limit the caller names. At the
 cap, stop and hand over: the verdict "not yet", the blockers still open, and why it
-stopped. Stop too when the measure's `Next:` line says no progress (the same checks
-failed twice): change the approach once, or hand over with `stopped_by: "no progress"`. A blocker is never hidden; it is handed over named.
+stopped. Stop too when the measure's `Next:` line says no progress or to stop measuring
+for a check: one retry, then hand over with `stopped_by: "no progress"`. `route.mjs` opens
+with the house to build on, what the brief withholds and, past three screens, the
+checkpoint: follow all three. After the checkpoint's look, split the rest across parallel
+fresh builders, each given `DESIGN.md` and its own screens; repairs after the first full
+measure go to a fresh builder given the findings and the files, never this conversation. A blocker is never hidden; it is handed over named.
 
 **Return, in this order, and nothing else:**
 1. The verdict: ship, or not yet with at most three blockers.

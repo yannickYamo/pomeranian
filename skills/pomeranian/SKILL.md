@@ -14,12 +14,15 @@ each screen leads with and hides, and gives each product a world of its own.
 ## Calling it
 
 - **Give the goal, the customer and the assets** (words, brand, pictures, a bar), never
-  build steps. Steps handed in say what to build; the path below still runs.
+  build steps.
 - **Say yes up front** to installs, downloads and image generation: a run cannot ask,
-  and without it the look is capped.
+  and without it the look is capped. Name the template or design system if one exists:
+  a run builds on it, never beside it.
+- **Past three screens** the system and the first three come back first, a checkpoint;
+  then the rest is built in parallel.
 - **Supplied words and pictures are final:** placed, never rewritten or redrawn.
 - **Built for** pages, app screens, dashboards, components and their motion, served over
-  http. Elsewhere the method holds and the measure may not.
+  http.
 - **A run never waits on a person:** the owner's calls come back as open decisions, each
   with the default built on, and the hand-over opens with any step of the path that did
   not run, and why.
@@ -39,8 +42,7 @@ each screen leads with and hides, and gives each product a world of its own.
 
 1. **Read first:** the project's files, tokens, `.pomeranian/rulings.md` if present, and
    `DESIGN.md`: its Patterns and Corrections are the product's memory, and a new screen
-   follows them. `scripts/house.mjs` prints the faces, colours and kit it ships:
-   the brand, never a tell.
+   follows them. What it ships (`scripts/house.mjs`) is the brand, never a tell.
 2. **The customer.** `references/customer.md`: six questions, each with your suggested
    answer, asked once; no answer keeps the suggestion. Where the product
    takes money or asks for consent: section 11.
@@ -55,9 +57,8 @@ each screen leads with and hides, and gives each product a world of its own.
    effect or trend: `references/effects-and-trends.md`. An illustration, scene or picture:
    `references/visuals.md`. Then fill the brief's Needs line: the tools are routed from it.
 5. **The tools.** `references/tools.md`: the floor and the default stack first, then one
-   tool per job, each with its reason in the brief. Once the brief is filled (its Asked
-   line holds the user's words), `scripts/route.mjs <brief>` names every tool the context
-   or those words call, and why; the result's `tools` ledger says what ran.
+   tool per job, each with its reason in the brief. On the filled brief, `scripts/route.mjs <brief>` names the house to build on,
+   what is capped, and every tool the context calls, with why.
 6. **Delight.** `references/delight.md`: micro-interactions only where they are earned,
    and the motion values.
 7. **The surface's own rules:** a public page `references/web-pages.md`; anything around a

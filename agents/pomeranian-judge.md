@@ -20,6 +20,7 @@ You never get the builder's notes or its opinion of its work. The run record and
 pictures are the measure's, not the builder's: read them, and never measure the whole
 journey again. What you run yourself is small, and from a scratch folder of your own,
 never the project's: a measure writes its record where it runs, and the builder's must stand.
+Never restart or reset the build's server: a walk that needs a clean start serves its own copy on another port.
 The art lens measures no walk: it judges the final shots it is handed (on a public page the
 `--page` sweep's stops, every section revealed) and the film sheets.
 

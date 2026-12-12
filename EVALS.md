@@ -80,8 +80,26 @@ Once the owner has labelled about 20 real runs, the method in [optional/evals.md
 
 On the same consumer apps, the budgeted method took about 20 minutes and about 185k tokens for the builder, against 30 to 50 minutes and 200 to 250k without it. A plain build took 5 to 10 minutes and about 110k. Judged blind against the unbudgeted builds, the budgeted ones held up when every step ran.
 
+## Cost, watched on every run
+
+A run's cost is its turns times the context each turn replays, so both are counted. `node skills/pomeranian/scripts/run-cost.mjs <transcript.jsonl> --budget page` reads a session's transcripts and prints the turns, the tokens replayed, the mean and peak context, what the turns were spent on and how often the measure ran, each held against `assets/budgets.json`; it exits 1 when a line is over. The stop hook writes the same figures to `.pomeranian/tool-use.json` at every stop. A change to this skill is an improvement when the same brief stays inside the budget and the measure and the judge find no more than before.
+
+## Guardrails, each with its test
+
+| What goes wrong | What stops it | Tested in |
+|---|---|---|
+| A new look built beside a template or brand that exists | `route.mjs` opens with the house found: faces, colour tokens, `DESIGN.md`, template and brand files | `test/house.test.mjs`, `test/start.test.mjs` |
+| A means the brief withheld, found at the end | `route.mjs` names what is capped before anything is built | `test/start.test.mjs` |
+| Many screens built before anyone saw the first | Past three screens the run stops at a checkpoint, a valid hand-over | `test/start.test.mjs`, `test/result-rules.test.mjs` |
+| A check measured again and again without being fixed | After three failing runs in a row the measure says to stop and hand it over | `test/record.test.mjs` |
+| The whole page measured again to answer one fix | After a failing run the next measures what failed first | `selftest.sh` (recheck lanes) |
+| A narrow run that reads like a wide one | The result says what it walked out of how much, and names the rest | `test/result-rules.test.mjs`, `selftest.sh` |
+| A tool loaded only to satisfy the record | Outside the look's core a tool may be skipped as not needed, with the reason | `test/result-rules.test.mjs` |
+| A film in which nothing moves, a drawing too faint to read | Both fail in the measure | `test/pixels.test.mjs`, `selftest.sh` |
+
 ## What is not established
 
+- **The budgets are first values.** They are set from a few runs and will move as runs are recorded.
 - **The judges' checks are not calibrated.** No held-out labels exist, so a judge's "ship" is a first opinion.
 - **Tool selection is not measured.** Only the scorer is tested; no real picks have been scored.
 - **The script is a floor, not a judge.** In the rebuild it raised no failure on a first build that was missing a whole column and had not loaded its typeface. A person or a reviewer caught those. It does not see whether the main content gets room, whether a figure wraps, or anything about meaning.

@@ -18,7 +18,7 @@ from the project's evidence; no answer keeps the suggestion.
 - **Chosen way:** <the one taken, and why it beats the others for this customer>
 - **Delight moment:** <the one moment expected to delight, and what makes it>
 - **Moments:** <moment → what they should feel (its states: pending, success, failure, empty, loading); the delight marked peak; semicolons between. A moment that ends the journey (sold out, finished, empty) names what they can do next>
-- **Screens:** <per screen: its jobs ranked by who and how often; what leads; what is folded away and why; what is cut and why (`references/screens.md`)>
+- **Screens:** <how many first ("17 slides", "one page"), then per screen: its jobs ranked by who and how often; what leads; what is folded away and why; what is cut and why (`references/screens.md`)>
 - **Register:** <worked in all day (no decoration; the world lives in the main working element) | visited (the world may own the screen) | public page (the world is the argument) | showcase (a brand, launch or portfolio page: the experience is the argument)>
 - **World:** <This product is [a world], and its answer is drawn as [the picture], where people [do the main task]. The picture's job. On a public page or a visited screen it leads the first screen at roughly 35–55% of it; on a screen worked in all day it is the main working element. Either way the main task runs through it and the answer and primary action stay in the first view (`references/look.md` section 2)>
 - **Needs:** <from: picture, motion, gestures, forms, charts, dialogs or tables, a model, a scroll story, a product demo, a film, live figures, first run, existing product; or none. Routes the tools>
