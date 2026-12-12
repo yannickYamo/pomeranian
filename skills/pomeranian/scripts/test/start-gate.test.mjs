@@ -41,3 +41,17 @@ test("a judge started in the background is refused: its report is the call's ans
   const background = { tool_name: "Agent", tool_input: { subagent_type: "pomeranian:pomeranian-judge", run_in_background: true } };
   assert.match(refusal(background, [brief]), /start the judge in the foreground/);
 });
+
+test("a build written or measured from the shell before routing is refused as one written with a tool is", () => {
+  const bash = (command) => ({ tool_name: "Bash", tool_input: { command } });
+  assert.match(refusal(bash("cat > style.css <<'EOF'\nbody{}\nEOF"), [brief]), /route the brief before building/);
+  assert.match(refusal(bash("node scripts/measure.mjs http://127.0.0.1:8000/ --steps walk.mjs"), [brief]), /route the brief/);
+  for (const other of [
+    "ls -la",
+    "cat > BRIEF.md <<'EOF'\nx\nEOF",
+    "npm pack @fontsource/inter",
+    "node scripts/measure.mjs --help",
+    "cat style.css",
+  ])
+    assert.equal(refusal(bash(other), [brief]), null, other);
+});

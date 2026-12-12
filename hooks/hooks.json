@@ -3,7 +3,7 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Write|Edit|Agent|Task",
+        "matcher": "Write|Edit|Bash|Agent|Task",
         "hooks": [
           {
             "type": "command",

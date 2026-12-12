@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Pomeranian's start gate, a PreToolUse hook on Write, Edit and Agent. Two things a guide
+// Pomeranian's start gate, a PreToolUse hook on Write, Edit, Bash and Agent. Two things a guide
 // can only ask for are kept here, where they cost nothing to follow:
 //
 // - A brief is routed before the build is written. Routing at the end means the tools it
@@ -20,6 +20,8 @@ export const ROUTE_FIRST = "Pomeranian: route the brief before building";
 export const JUDGES = { standard: 2, thorough: 4 };
 const ROUTED = /\broute\.mjs\s+(?!--(?:effects|tool|table|help)\b)[^\s|;&]/;
 const BRIEF = /brief[^/]*\.md$/i;
+// A shell command that builds or measures: a front-end file written by a redirect, or the measure run on an address.
+const BUILDS = />\s*["']?[^\s"'|;&<>]+\.(html?|css|jsx?|tsx?|vue|svelte)\b|\bmeasure\.mjs\s+["']?https?:/i;
 
 /** How many judges this session has started. */
 export function judgesStarted(lines) {
@@ -66,7 +68,12 @@ export function refusal(input, lines, briefText = () => "") {
   }
   // The brief itself and the run's own notes are written before routing; the build is not.
   const file = String(call.file_path ?? "");
-  if (BRIEF.test(file) || file.includes(`${path.sep}.pomeranian${path.sep}`)) return null;
+  if (
+    input.tool_name === "Bash"
+      ? !BUILDS.test(String(call.command ?? ""))
+      : BRIEF.test(file) || file.includes(`${path.sep}.pomeranian${path.sep}`)
+  )
+    return null;
   if (!brief && !skillLoaded(lines)) return null;
   if (runs.some((run) => ROUTED.test(run.command)) || lines.some((line) => line.includes(ROUTE_FIRST))) return null;
   const how = brief
@@ -82,6 +89,8 @@ function main() {
   } catch {
     return;
   }
+  // Most shell commands neither build nor measure: those are let through before anything is read.
+  if (input.tool_name === "Bash" && !BUILDS.test(String(input.tool_input?.command ?? ""))) return;
   const file = input.transcript_path;
   if (!file || !existsSync(file)) return;
   const read = (brief) => {
