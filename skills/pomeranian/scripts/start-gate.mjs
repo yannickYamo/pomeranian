@@ -36,6 +36,20 @@ export function judgesStarted(lines) {
   return count;
 }
 
+/** True when the session loaded the Pomeranian skill: a run has begun, with or without a brief yet. */
+export function skillLoaded(lines) {
+  return lines.some((line) => {
+    if (!line.includes('"Skill"')) return false;
+    try {
+      return (JSON.parse(line).message?.content ?? []).some(
+        (part) => part.type === "tool_use" && part.name === "Skill" && /(^|:)pomeranian$/.test(String(part.input?.skill ?? "")),
+      );
+    } catch {
+      return false;
+    }
+  });
+}
+
 /** Why this call is refused, or null. `briefText(file)` reads the session's brief. */
 export function refusal(input, lines, briefText = () => "") {
   const runs = commands(lines);
@@ -43,15 +57,22 @@ export function refusal(input, lines, briefText = () => "") {
   const call = input.tool_input ?? {};
   if (/^(Agent|Task)$/.test(input.tool_name)) {
     if (!/pomeranian-judge$/.test(String(call.subagent_type ?? ""))) return null;
+    // A judge in the background is waited for by polling a file, which has cost more minutes than the build.
+    if (call.run_in_background)
+      return "Pomeranian: start the judge in the foreground (no run_in_background). Its report is this call's answer: nothing to poll, nothing to wait on.";
     const most = /effort\W+thorough\b/i.test(brief ? briefText(brief) : "") ? JUDGES.thorough : JUDGES.standard;
     if (judgesStarted(lines) < most) return null;
     return `Pomeranian: ${most} judges have judged this build, which is all a run gets. Hand over now with the last verdict and what is still open (not yet is a valid result): another round is the owner's call.`;
   }
   // The brief itself and the run's own notes are written before routing; the build is not.
   const file = String(call.file_path ?? "");
-  if (!brief || BRIEF.test(file) || file.includes(`${path.sep}.pomeranian${path.sep}`)) return null;
+  if (BRIEF.test(file) || file.includes(`${path.sep}.pomeranian${path.sep}`)) return null;
+  if (!brief && !skillLoaded(lines)) return null;
   if (runs.some((run) => ROUTED.test(run.command)) || lines.some((line) => line.includes(ROUTE_FIRST))) return null;
-  return `${ROUTE_FIRST}: node <pomeranian>/skills/pomeranian/scripts/route.mjs ${brief}\nIt names the house to build on, the tools for each part and what ends the run, so nothing is run afterwards only to fill the record. Said once: the next write goes through.`;
+  const how = brief
+    ? `node <pomeranian>/skills/pomeranian/scripts/route.mjs ${brief}`
+    : "write the brief (assets/BRIEF.md is its shape) to .pomeranian/BRIEF.md, then node <pomeranian>/skills/pomeranian/scripts/route.mjs .pomeranian/BRIEF.md";
+  return `${ROUTE_FIRST}: ${how}\nIt names the house to build on, the tools for each part and what ends the run, so nothing is run afterwards only to fill the record. Said once: the next write goes through.`;
 }
 
 function main() {

@@ -30,3 +30,14 @@ test("a build gets a fixed number of judges, twice as many on a thorough brief; 
   );
   assert.equal(refusal({ tool_name: "Agent", tool_input: { subagent_type: "general-purpose" } }, two), null);
 });
+
+test("a run that loaded the skill and wrote no brief is told to write and route one, once", () => {
+  const skill = use("Skill", { skill: "pomeranian:pomeranian" });
+  assert.match(refusal(write, [skill]), /write the brief .* then node .*route\.mjs \.pomeranian\/BRIEF\.md/);
+  assert.equal(refusal(write, [use("Skill", { skill: "pomeranian:pomeranian-review" })]), null);
+});
+
+test("a judge started in the background is refused: its report is the call's answer", () => {
+  const background = { tool_name: "Agent", tool_input: { subagent_type: "pomeranian:pomeranian-judge", run_in_background: true } };
+  assert.match(refusal(background, [brief]), /start the judge in the foreground/);
+});
