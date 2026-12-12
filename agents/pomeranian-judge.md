@@ -32,7 +32,8 @@ The art lens measures no walk: it judges the final shots it is handed (on a publ
   `seen(selector)` after each press): the hardest item in the data (the late one, the
   struggling one, the over-budget one, the one owned by someone else). Its actions must
   follow the product's own advice for it.
-  Answer J-1 to J-7, J-10 and every law in `screens.md` section 17 by name, one line each.
+  Answer J-1 to J-7 and J-10, one line each. Name a judgment law
+  (`optional/reviewer-briefs.md`, "Judgment laws") only where the build breaks it.
   Every state that ends a journey (sold out, nothing left, finished, empty) offers what to
   do next; one that offers nothing is a blocker.
 - **The art.** First read what each installed tool critic found on this build

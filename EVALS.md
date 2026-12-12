@@ -94,14 +94,15 @@ A run's cost is its turns times the context each turn replays, so both are count
 | A check measured again and again without being fixed | After three failing runs in a row the measure says to stop and hand it over | `test/record.test.mjs` |
 | The whole page measured again to answer one fix | After a failing run the next measures what failed first | `selftest.sh` (recheck lanes) |
 | A narrow run that reads like a wide one | The result says what it walked out of how much, and names the rest | `test/result-rules.test.mjs`, `selftest.sh` |
-| A tool loaded only to satisfy the record | Outside the look's core a tool may be skipped as not needed, with the reason | `test/result-rules.test.mjs` |
-| A build written before its brief is routed, its tools then run only to fill the record | The first write of the build is refused once with the routing command | `test/start-gate.test.mjs` |
+| A tool loaded only to satisfy the record | Outside the look's core a routed tool is never a condition of the result | `test/result-rules.test.mjs` |
+| A build written before its brief is routed, its tools then run only to fill the record | The first write of the build is told so once, with the routing command, and goes through | `test/start-gate.test.mjs` |
 | Judge after judge on one build | A build gets two fresh judges (four on a thorough brief); a further one is refused | `test/start-gate.test.mjs` |
 | A passing measure run again on a build nobody changed | The same measure of unchanged files answers from its record | `test/record.test.mjs` |
-| A command run only to satisfy the record | A command outside the review's own steps may be skipped as not needed, with the reason | `test/result-rules.test.mjs` |
+| A command run only to satisfy the record | A command outside the review's own steps needs no line in the record | `test/result-rules.test.mjs` |
 | Two tools routed together that fight each other | The clash is a link in the registry; the route names it and what to do | `test/registry.test.mjs`, `test/routing.test.mjs` |
 | A route so long it is paid for on every turn | The route's answer is held under a word budget | `test/routing.test.mjs` |
-| One conversation carrying the whole build, paid again on every turn | Past the context budget the conductor is told once to hand over to a fresh builder | `test/start-gate.test.mjs` |
+| The final check released while a judge is still running | A stop made while a started agent runs is neither held nor counted | `test/run-gate.test.mjs` |
+| A record written by hand from facts the scripts already hold | `result-check.mjs --draft` writes them and keeps what the agent wrote | `test/draft.test.mjs` |
 | A film in which nothing moves, a drawing too faint to read | Both fail in the measure | `test/pixels.test.mjs`, `selftest.sh` |
 
 ## What is not established

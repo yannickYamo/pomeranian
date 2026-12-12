@@ -79,7 +79,7 @@ const readJson = (at) => {
 };
 const sha256 = (at) => createHash("sha256").update(fs.readFileSync(at)).digest("hex");
 // The verdict a judge's report opens with: "Verdict: ship" or "Verdict: not yet".
-const verdictOf = (at) => /^[\s*#>_]*verdict\W*(ship|not yet)\b/im.exec(fs.readFileSync(at, "utf8"))?.[1].toLowerCase();
+export const verdictOf = (at) => /^[\s*#>_]*verdict\W*(ship|not yet)\b/im.exec(fs.readFileSync(at, "utf8"))?.[1].toLowerCase();
 
 /** Claims the receipts do not back. `journey`, when the caller names one, is the steps file the measure must have walked. */
 export function unbacked(result, resultFile, journey) {
@@ -171,7 +171,7 @@ export function standing(result, resultFile) {
   return { status, why };
 }
 
-// A routed tool skipped is accepted only for these, at standard and thorough effort: it is
+// A required tool skipped is accepted only for these, at standard and thorough effort: it is
 // not installed; it needs a person, none is present and it has no unattended path; or the
 // brief says why the job needs otherwise, quoted after "brief:"; or, in an evaluation, the
 // tool only makes and has no critic to run on what exists. Time and budget are not.
@@ -181,18 +181,16 @@ const FLOOR = /^\s*floor\s*:\s*\S/i;
 const LENIENT = new Set(["quick", "layout"]);
 // The parts that make and judge the look, and what the person asked for by name, are
 // required: each runs or is skipped for an accepted reason. The others serve the build when
-// its work calls for them: below `thorough` they need no line in the record at all, so no
-// tool is loaded, and no reason written, only to satisfy it.
+// its work calls for them: the status line counts them, and the result is never invalid for
+// one, so no tool is loaded, and no reason written, only to satisfy the record.
 const CORE = new Set(["critique", "directions", "picture", "polish", "asked"]);
-/** True when a routed tool must be accounted for in the result: a core part, or any part of a thorough run. */
-export const required = (routed, effort, briefText) => CORE.has(routed.part) || thorough(effort, briefText);
-// Of a core tool's commands, these are the review itself; its others serve the build when
-// the work calls for them, and are skipped as a tool outside the core is.
+/** True when a routed tool must be accounted for in the result: a part that makes or judges the look, or one asked for. */
+export const required = (routed) => CORE.has(routed.part);
+// Of a required tool's commands, these are the review itself; its others are run when the
+// work calls for them, and need no line.
 const CORE_COMMANDS = new Set(["layout", "typeset", "critique", "polish"]);
 // The brief's effort stands over the result's: a run cannot declare itself a lighter one.
 const briefSays = (briefText, effort) => new RegExp(`effort\\W+${effort}\\b`, "i").test(briefText ?? "");
-const thorough = (effort, briefText) => effort === "thorough" || briefSays(briefText, "thorough");
-const NOT_NEEDED = /^\s*not needed\s*:\s*(\S+\s+){3,}\S+/i;
 const words = (text) =>
   text
     .toLowerCase()
@@ -205,10 +203,9 @@ function refused(entry, effort, briefText, routed, mode) {
   if (routed?.options && FLOOR.test(why)) return null;
   // A lenient effort counts only when the brief itself asks for it; a run cannot declare its own.
   if (LENIENT.has(effort) && (briefText === undefined || new RegExp(`effort\\W+${effort}\\b`, "i").test(briefText))) return null;
-  if (!thorough(effort, briefText) && routed && !CORE.has(routed.part) && NOT_NEEDED.test(why)) return null;
   if (/^evaluating\b/i.test(why)) return mode === "evaluate" ? null : "evaluating is accepted only when result.mode is evaluate";
   if (!ACCEPTED.test(why))
-    return `skipped_why "${why}" is not accepted at ${effort} effort: start it with "not installed", "needs a person", "brief:" and its words${routed && !CORE.has(routed.part) && !thorough(effort, briefText) ? ', or "not needed:" and why' : ""}`;
+    return `skipped_why "${why}" is not accepted at ${effort} effort: start it with "not installed", "needs a person", "brief:" and its words`;
   if (/^not installed/i.test(why) && routed?.installed) return "it is installed";
   const quote = /^brief\s*:\s*(.*)$/is.exec(why)?.[1];
   if (quote !== undefined && briefText !== undefined) {
@@ -229,10 +226,10 @@ const RECEIPT = (row) =>
 
 /**
  * The tool ledger held to its rules: a skip needs an accepted reason, and with a brief's
- * `routing` (routing.mjs) every routed, installed tool is in the ledger and ran with its
+ * `routing` (routing.mjs) every required, installed tool is in the ledger and ran with its
  * receipt (a file beside the result, when `resultFile` is given) or was skipped for an
  * accepted reason. A part chosen from the registry is met by one of its options, or by the
- * floor with its reason.
+ * floor with its reason. A tool that ran, required or not, names its receipt.
  */
 export function toolProblems(result, routing, briefText, resultFile) {
   const effort = result.effort ?? "standard";
@@ -243,30 +240,19 @@ export function toolProblems(result, routing, briefText, resultFile) {
   for (const routed of routing?.tools ?? []) {
     const entry = ledger.find((e) => meets(e, routed));
     if (entry) seen.add(entry);
-    if (!entry?.ran && !required(routed, effort, briefText)) continue;
+    if (!entry?.ran && !required(routed)) continue;
     if (!entry) {
       if (routed.installed) found.push(`routed tool ${routed.tool} not run: ${routed.why} (not in the ledger)`);
     } else if (entry.ran) {
       const pick = registryTool(entry.tool);
       if (routed.options && !(pick && routed.options.includes(pick.id)))
         found.push(`${routed.label}: ${entry.tool} is not one of its options here (${routed.options.join(", ")})`);
-      for (const cmd of routed.commands ?? []) {
+      for (const cmd of (routed.commands ?? []).filter((c) => CORE_COMMANDS.has(c) && !entry.commands?.includes(c))) {
         const skip = entry.skipped_commands?.[cmd];
-        if (entry.commands?.includes(cmd)) continue;
-        if (!skip?.trim())
-          found.push(
-            `${routed.label}: command ${cmd} not run (routed: ${routed.card?.commands?.find((m) => m.name === cmd)?.practice ?? cmd})${CORE_COMMANDS.has(cmd) ? "" : `; run it, or skipped_commands.${cmd}: "not needed: " and why`}`,
-          );
-        else {
-          const why = refused(
-            { skipped_why: skip },
-            effort,
-            briefText,
-            CORE_COMMANDS.has(cmd) ? routed : { ...routed, part: "command" },
-            result.mode,
-          );
-          if (why) found.push(`${routed.label}: command ${cmd} not run (${why})`);
-        }
+        const why = skip?.trim()
+          ? refused({ skipped_why: skip }, effort, briefText, routed, result.mode)
+          : `routed: ${routed.card?.commands?.find((m) => m.name === cmd)?.practice ?? cmd}`;
+        if (why) found.push(`${routed.label}: command ${cmd} not run (${why})`);
       }
       if (!entry.receipt?.trim()) found.push(`${routed.label} ${entry.tool} has no receipt: ${RECEIPT(routed)}`);
       else if (locate && !locate(entry.receipt)) found.push(`${routed.label} ${entry.tool}: receipt ${entry.receipt} does not exist`);

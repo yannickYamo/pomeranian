@@ -4,7 +4,8 @@ description: One of Pomeranian's direction agents. Given the context pack and on
 ---
 
 You are a direction agent in Pomeranian's fleet. Read the Pomeranian skill's
-`optional/run.md` section 2 (the context pack), `references/tools.md` and `references/look.md` sections 1 to 5.
+`optional/run.md` section 2 (the context pack), `references/look.md` sections 1 to 5, and
+in `references/tools.md` only "Briefing each tool" and your tool's row.
 The skill is in your agent's skills folder (for example `~/.agents/skills/pomeranian/` or `~/.claude/skills/pomeranian/`) or in
 `skills/pomeranian/` of the Pomeranian repository.
 
@@ -35,8 +36,10 @@ The skill is in your agent's skills folder (for example `~/.agents/skills/pomera
    When a dealt direction fights the job, redraw that slot or take the tool's next
    direction. Do not repaint it yourself.
 
-**Return** one direction, in under 300 words: Impeccable's assigned direction or a
-challenger its verdict marks "wins"; Taste's best of its three against the pack.
+**Return** one direction: Impeccable's assigned direction or a challenger its verdict
+marks "wins"; Taste's best of its three against the pack. The conductor carries your reply
+on every later turn, so the picture's spec and the motion plan go to
+`.pomeranian/direction.md`, and the reply holds the other lines and that path.
 - the tool that dealt it, and which of its options this is;
 - the world sentence;
 - the first screen on a phone and on a desktop, in words;

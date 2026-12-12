@@ -66,8 +66,8 @@ You are the person who decides whether <product> at <url> goes to customers toda
 brief and the customer card are below. Walk it once as that customer, at both widths,
 from the pictures you were given, taking a new one only for a state you cannot trust
 from them. Keep a friction log as you go: each moment that needs a fix or blocks, one
-line each; the nice touches in a sentence. Answer the walk checks (J-1 to J-7) and
-every law in `references/screens.md` section 17 by name, one line each. Then in one line: ship (every
+line each; the nice touches in a sentence. Answer the walk checks (J-1 to J-7), one line
+each, and name a judgment law (below) only where the build breaks it. Then in one line: ship (every
 blocking check passes, J-1 with the world included; J-8 and J-9 go to the owner as advice), or not yet with at most three
 blockers, each a failed check marked critical (wrong, broken, misleading, or the
 outcome cannot be reached) or serious (hidden, missing, hard to read, generated). On a
@@ -162,3 +162,25 @@ says what it does, headings are in order, a status that changes is announced, an
 is tied to its box. Check contrast in every state (hover, focus, disabled, error), and
 that a border or an icon that carries meaning reaches 3:1. Zoom to 200% and to a 320 px
 width: nothing is cut off or overlaps.
+
+## Judgment laws
+Named in a report only where the build breaks one.
+- **Jakob:** use the patterns people know from other products.
+- **Gestalt:** near, alike, enclosed or moving together reads as one group. Space
+  carries structure, not boxes. What looks the same behaves the same.
+- **Tesler:** the product absorbs the complexity that cannot be removed.
+- **Postel:** accept loosely, show back strictly.
+- **Peak-end:** polish the first real answer and the completion states most.
+- **Serial position:** first and last carry weight; order is chosen.
+- **Goal-gradient and Zeigarnik:** a real route that fills; tension never manufactured.
+- **Recognition over recall:** show what was chosen or seen before.
+- **Default effect:** the default is what most people want, safe if left alone.
+- **Choice overload:** past a few options, a comparison with one recommended.
+- **Active user:** help at the point of use.
+- **Signifiers and mapping:** a control looks like its action and sits by its effect.
+- **Steering:** widen narrow paths, or open on press.
+- **Just-noticeable difference:** type steps of 1.2 times or more; a difference meant
+  to carry nothing is removed.
+- **Selective attention:** an answer never looks like an ad.
+- **Aesthetic-usability:** beauty buys patience, never a pass for a broken flow.
+- **Friction:** removing steps is the default; a kept step is chosen (`web-pages.md`).

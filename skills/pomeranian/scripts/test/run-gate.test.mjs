@@ -3,7 +3,7 @@ import test from "node:test";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { commands, held, resultFile, skillsUsed } from "../run-gate.mjs";
+import { commands, held, resultFile, skillsUsed, waiting } from "../run-gate.mjs";
 
 let id = 0;
 // One shell command and its output, as two transcript lines.
@@ -149,4 +149,14 @@ test("routing a brief with a flag before it is still routing", () => {
 
 test("asking the router for its help or a tool's card routes no brief", () => {
   assert.equal(held(commands([...ran("node scripts/route.mjs --help"), ...ran("node scripts/route.mjs --tool shadcn"), ...measure])), null);
+});
+
+test("a stop while an agent the session started is still running is a wait, never a hold", () => {
+  const judge = { id: "a1", type: "subagent", status: "running", agent_type: "pomeranian:pomeranian-judge" };
+  assert.equal(waiting({ background_tasks: [judge] }), true);
+  assert.equal(waiting({ background_tasks: [{ id: "s1", type: "shell", status: "running" }] }), false);
+  assert.equal(waiting({ background_tasks: [] }), false);
+  assert.equal(waiting({}), false);
+  // A sub-agent's own stop is held as before: the tasks listed are its parent's, itself among them.
+  assert.equal(waiting({ agent_id: "a1", background_tasks: [judge] }), false);
 });

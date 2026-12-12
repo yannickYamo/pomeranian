@@ -11,9 +11,9 @@
 // $POMERANIAN_TOOLS_DIR (folders joined by the path delimiter), else in any agent's skills
 // folder (.agents, .claude, .codex, .cursor, .gemini, .grok) in the home or the project, or a
 // skills folder under ~/.claude/plugins; one that is not is listed as
-// "not installed", never an error. Every routed, installed tool runs on its unattended path,
-// and the result's `tools` ledger records it; result-check.mjs --brief holds the ledger to
-// this list. Without a filled Needs line the needs are guessed from the brief's words, said
+// "not installed", never an error. Each installed tool it lists as Required runs on its
+// unattended path and is recorded in the result's `tools` ledger, which result-check.mjs
+// --brief holds to that list; one listed As needed is loaded when the work calls for it. Without a filled Needs line the needs are guessed from the brief's words, said
 // in the output and as "guessed": true in --json. An effect the user's words (--ask) or the
 // brief's Direction, Delight moment, World, Visuals or Tools lines name (assets/effects.json:
 // glassmorphism, an exploded view, a scroll story...) routes its tool with its practice.
@@ -26,12 +26,12 @@
 // --brief passes on its result.
 // Exit 0, or 2 when the brief cannot be read.
 
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { required } from "./measure/result-rules.mjs";
 import path from "node:path";
 import { houseOf } from "./house.mjs";
 import { EFFECTS, PRINCIPLES, readBrief, REGISTRY, route, STAGES, toolCard } from "./measure/routing.mjs";
-import { startNotes } from "./measure/start.mjs";
+import { budgetNote, startNotes } from "./measure/start.mjs";
 
 const USAGE =
   'usage: route.mjs <BRIEF.md> [--ask "<words>"] [--json] | route.mjs --effects [kind] | route.mjs --tool <id|part> | route.mjs --table';
@@ -95,7 +95,8 @@ function main(argv) {
   );
   // Before anything is spent: the house to build on, what the brief withholds, the checkpoint.
   for (const note of startNotes(readBrief(text), houseOf(projectOf(rest[0])))) console.log(note);
-  printTools(routing, text);
+  console.log(budgetNote(BUDGETS, ...soFar(rest[0])));
+  printTools(routing);
   for (const c of routing.clashes) console.log(`  Clash: ${c.a} and ${c.b}: ${c.why}`);
   const unserved = routing.principles.filter((p) => !p.servedBy.length).map((p) => p.id);
   console.log(
@@ -131,12 +132,12 @@ const brief = (why) => {
  * for it and its card (route.mjs --tool <id>) says the rest. A short answer is read on
  * every turn after it, so its length is a cost.
  */
-function printTools(routing, text) {
-  const needed = routing.tools.filter((t) => required(t, "standard", text));
+function printTools(routing) {
+  const needed = routing.tools.filter(required);
   const optional = routing.tools.filter((t) => !needed.includes(t));
   const width = Math.max(...needed.map((t) => t.tool.length), 4);
   const partWidth = Math.max(...needed.map((t) => t.part.length), 4);
-  console.log(`Required (${needed.length}): these make and judge the look. Use each; the result check asks for it.`);
+  console.log(`Required (${needed.length}): these make and judge the look. Use each, and record it in the result's tools ledger.`);
   for (const t of needed)
     console.log(
       `  ${t.part.padEnd(partWidth)}  ${t.tool.padEnd(width)}  ${t.installed ? "" : "not installed: "}${t.part === "asked" || /^(asked for|the brief names)/.test(t.why) ? t.why : brief(t.why)}`,
@@ -156,6 +157,20 @@ function printTools(routing, text) {
       ...(t.options ?? [t.tool]).map((id) => (t.installed ? id : `${id} (not installed)`)),
     ]);
   for (const [part, names] of byPart) console.log(`  ${part}: ${names.join(", ")}`);
+}
+
+const BUDGETS = JSON.parse(readFileSync(new URL("../assets/budgets.json", import.meta.url), "utf8"));
+
+/** How far the run is: minutes since its brief was first written, and measures taken, by the project's run record. */
+function soFar(brief) {
+  const { birthtimeMs, mtimeMs } = statSync(brief);
+  let measures = 0;
+  try {
+    measures = JSON.parse(readFileSync(path.join(projectOf(brief), ".pomeranian", "measure-last.json"), "utf8")).count ?? 0;
+  } catch {
+    // not measured yet
+  }
+  return [Math.max(0, Math.round((Date.now() - (birthtimeMs || mtimeMs)) / 60_000)), measures];
 }
 
 /** The project a brief belongs to: the folder that holds it, or the one above its .pomeranian folder. */

@@ -177,7 +177,7 @@ For anything automated or model-driven; `ai-ux.md` has the surfaces.
 - **The customer walk** (`optional/reviewer-briefs.md`): a reviewer given only the card
   walks cold from where the customer starts and says where they hesitated, what they
   believed the product could do, and whether they would come back.
-- **The other checks a person runs**: `screens.md` section 18.
+- **The other checks a person runs**: `optional/run.md` section 6.
 - **Between variants**: the measure that decides is chosen before looking.
 - **A guardrail beside each measure**: one figure that must not get worse (refunds,
   cancellations, support contacts, the time the job takes). A variant that wins the

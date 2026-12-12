@@ -53,8 +53,16 @@ function checkpointNote(fields) {
   const count = screenCount(fields.screens);
   if (!count || count <= CHECKPOINT_PAST || /\b(approved|skip|none)\b/i.test(fields.checkpoint ?? "")) return [];
   return [
-    `Checkpoint: ${count} screens. Build the system and the first ${CHECKPOINT_PAST}, then hand over with stopped_by: "checkpoint". After the look, the rest goes to parallel fresh builders, each given DESIGN.md and its own screens.`,
+    `Checkpoint: ${count} screens. Build the system and the first ${CHECKPOINT_PAST}, then hand over with stopped_by: "checkpoint". After the look, the rest can go to parallel fresh builders, each given DESIGN.md and its own screens.`,
   ];
+}
+
+/**
+ * The run's size, said once in the route as information: what a page and a component usually
+ * take, how far this run is, and when a fresh builder pays. Never a limit: nothing stops on it.
+ */
+export function budgetNote({ page, component }, minutes, measures) {
+  return `Budget, as information and never a limit: a page usually takes about ${page.minutes} minutes and ${page.measures} measures, one component ${component.minutes} and ${component.measures}. So far: ${minutes} min since the brief, ${measures} measure(s). A fresh builder pays from about three separate screens after the checkpoint, since it starts by reading the skill again; a repair or anything smaller is cheaper where the build's context already is.`;
 }
 
 /** The lines a run reads first, from the brief's fields and the project's house. */

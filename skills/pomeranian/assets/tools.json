@@ -160,14 +160,14 @@
     {
       "id": "jakob",
       "name": "Jakob: the patterns people know from other products",
-      "ref": "screens.md",
+      "ref": "../optional/reviewer-briefs.md",
       "anchor": "Jakob",
       "when": ["forms", "widget", "app screen", "visited"]
     },
     {
       "id": "gestalt",
       "name": "Gestalt: space carries structure; what looks alike behaves alike",
-      "ref": "screens.md",
+      "ref": "../optional/reviewer-briefs.md",
       "anchor": "Gestalt",
       "when": ["always"]
     },
@@ -181,49 +181,49 @@
     {
       "id": "tesler",
       "name": "Tesler: the product absorbs the complexity that cannot be removed",
-      "ref": "screens.md",
+      "ref": "../optional/reviewer-briefs.md",
       "anchor": "Tesler",
       "when": ["ai", "forms", "existing"]
     },
     {
       "id": "postel",
       "name": "Postel: accept loosely, show back strictly",
-      "ref": "screens.md",
+      "ref": "../optional/reviewer-briefs.md",
       "anchor": "Postel",
       "when": ["forms"]
     },
     {
       "id": "peak-end",
       "name": "Peak-end: polish the first real answer and the completion most",
-      "ref": "screens.md",
+      "ref": "../optional/reviewer-briefs.md",
       "anchor": "Peak-end",
       "when": ["delight", "first run"]
     },
     {
       "id": "goal-gradient",
       "name": "Goal-gradient: a real route that fills, never manufactured tension",
-      "ref": "screens.md",
+      "ref": "../optional/reviewer-briefs.md",
       "anchor": "Goal-gradient",
       "when": ["first run", "figures"]
     },
     {
       "id": "recognition",
       "name": "Recognition over recall: show what was chosen or seen before",
-      "ref": "screens.md",
+      "ref": "../optional/reviewer-briefs.md",
       "anchor": "Recognition over recall",
       "when": ["app screen", "existing", "visited"]
     },
     {
       "id": "jnd",
       "name": "Just-noticeable difference: type steps of 1.2 or more",
-      "ref": "screens.md",
+      "ref": "../optional/reviewer-briefs.md",
       "anchor": "Just-noticeable difference",
       "when": ["always"]
     },
     {
       "id": "aesthetic-usability",
       "name": "Aesthetic-usability: beauty buys patience, never a pass for a broken flow",
-      "ref": "screens.md",
+      "ref": "../optional/reviewer-briefs.md",
       "anchor": "Aesthetic-usability",
       "when": ["public page", "picture", "showcase"]
     },
@@ -1618,7 +1618,7 @@
           "role": "maker",
           "stage": "picture",
           "when": ["picture", "public page"],
-          "practice": "scripts/assets.mjs finds real pictures of the subject's world in open collections, --get with the credit.",
+          "practice": "scripts/assets.mjs finds real pictures of the subject's world in open collections, --get with the credit. Search one source at a time with a count (--source commons --limit 3): a result list is mostly addresses, and it stays in the conversation.",
           "proof": {
             "command": "assets\\.mjs"
           }

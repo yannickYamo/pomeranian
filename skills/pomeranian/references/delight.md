@@ -174,5 +174,3 @@ started by a hover, a press or a scroll is checked by hand.
 - Turn on reduced motion.
 - Throttle the processor four times: does it hold its frames?
 - Anything random takes a fixed seed, so every run and film draws the same frames.
-
-Then `review-animations` on the diff.

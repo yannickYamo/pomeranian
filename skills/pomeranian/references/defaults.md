@@ -93,7 +93,7 @@ inventing them. So:
 2. Tokens, before any component.
 3. The first journey end to end with real content, plain, before anything is polished.
    A working whole before a polished part.
-4. One section or screen at a time. One change per round of review.
+4. One section or screen at a time.
 5. States and hostile content.
 6. Motion, last, and little (`delight.md`).
 7. Measure with `scripts/measure.mjs`, then review with the `pomeranian-review` skill

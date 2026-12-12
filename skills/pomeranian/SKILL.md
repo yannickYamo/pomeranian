@@ -56,16 +56,17 @@ each screen leads with and hides, and gives each product a world of its own.
    From a link, screenshot or named style: `references/from-a-reference.md`. A named
    effect or trend: `references/effects-and-trends.md`. An illustration, scene or picture:
    `references/visuals.md`. Then fill the brief's Needs line: the tools are routed from it.
-5. **The tools.** `references/tools.md`: the floor and the default stack first, then one
-   tool per job, each with its reason in the brief. On the filled brief, `scripts/route.mjs <brief>` names the house to build on,
-   what is capped, and every tool the context calls, with why.
-6. **Delight.** `references/delight.md`: micro-interactions only where they are earned,
-   and the motion values.
+5. **The tools.** On the filled brief, `scripts/route.mjs <brief>` names the house to build
+   on, what is capped, the tools to use with why, and which references to read now and which
+   when their part comes up. One tool per job, each with its reason in the brief.
+6. **Delight,** where the brief has a moment that moves: `references/delight.md`, for which
+   micro-interactions are earned and the motion values.
 7. **The surface's own rules:** a public page `references/web-pages.md`; anything around a
    model `references/ai-ux.md`; a form or a table `references/forms-and-tables.md`; a
    terminal, an API or agents as users `references/beyond-the-screen.md`; stack,
    tokens and build order `references/defaults.md`.
-8. **Fill the brief** (`assets/BRIEF.md`) and build.
+8. **Fill the brief** (`assets/BRIEF.md`), route it, call the direction tool the route
+   names, then build, in that order: tools found at the end are run only to fill a record.
 9. **Review:** the `pomeranian-review` skill, sized to the change, run by a fresh agent
    where one can start (given the brief, address, shots and run record), so its
    critics never replay the build. Not done until every step it needs has run.

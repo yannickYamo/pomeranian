@@ -1,5 +1,5 @@
 {
-  "description": "Pomeranian's gates: a brief is routed before its build is written and a build gets a fixed number of judges (start-gate.mjs); an agent that routed a brief is not done until its result passes result-check.mjs --brief (run-gate.mjs).",
+  "description": "Pomeranian's gates: a build gets a fixed number of judges, and one written before its brief is routed is told so once (start-gate.mjs); an agent that routed a brief is not done until its result passes result-check.mjs --brief (run-gate.mjs).",
   "hooks": {
     "PreToolUse": [
       {

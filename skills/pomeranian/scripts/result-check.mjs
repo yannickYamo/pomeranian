@@ -1,7 +1,11 @@
 #!/usr/bin/env node
 // pomeranian: check an agent's JSON result against assets/result.schema.json and its receipts.
 //
-//   node result-check.mjs <result.json> [--brief <BRIEF.md>] [--journey <steps file>] [--require verified|provisional]
+//   node result-check.mjs <result.json> [--brief <BRIEF.md>] [--journey <steps file>] [--require verified|provisional] [--draft]
+//
+// --draft (with --brief) first writes the result from what the scripts hold: the measure's
+// record, the route, the receipts on disk, the skills the run gate saw loaded. What the agent
+// already wrote is kept; then the check runs as usual and names what is left.
 //
 // Exit 0 when it is valid, 1 with each problem named, 2 on a usage error. When the result
 // names its receipts, they are opened: the measure's run record must exist, have measured
@@ -21,8 +25,9 @@
 //
 // The tool ledger (`tools`): a tool that did not run says why, and at standard or thorough
 // effort time or budget is no reason. With a brief (--brief, else receipts.brief) the brief
-// is routed as route.mjs does, and every routed, installed tool must be in the ledger, run
-// or skipped for an accepted reason. The status line ends with the tools that ran.
+// is routed as route.mjs does, and every installed tool it lists as Required must be in the
+// ledger, run or skipped for an accepted reason. The other routed tools and a tool's commands
+// outside the review's own are information: the status line ends with the tools that ran.
 //
 // Every check appends one line to .pomeranian/runs.jsonl in the folder it is run in: the
 // status, the verdict, the tools that ran and why others did not, the rounds, the stop, the
@@ -33,6 +38,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { writeDraft } from "./measure/draft.mjs";
 import { checkpointProblems } from "./measure/start.mjs";
 import {
   contradictions,
@@ -51,20 +57,23 @@ import { evidenceProblems } from "./measure/evidence.mjs";
 import { route } from "./measure/routing.mjs";
 
 const RANK = { blocked: 0, evaluated: 0, unverified: 1, provisional: 2, verified: 3 };
-const USAGE = "usage: result-check.mjs <result.json> [--brief <BRIEF.md>] [--journey <steps file>] [--require verified|provisional]";
+const USAGE =
+  "usage: result-check.mjs <result.json> [--brief <BRIEF.md>] [--journey <steps file>] [--require verified|provisional] [--draft]";
 
 function parse(argv) {
   const options = {};
   const rest = [...argv];
   while (rest.length) {
     const arg = rest.shift();
-    if (arg === "--journey" || arg === "--require" || arg === "--brief") {
+    if (arg === "--draft") options.draft = true;
+    else if (arg === "--journey" || arg === "--require" || arg === "--brief") {
       const value = rest.shift();
       if (!value || value.startsWith("-")) return null;
       options[arg.slice(2)] = value;
     } else if (arg.startsWith("-") || options.file) return null;
     else options.file = arg;
   }
+  if (options.draft && !options.brief) return null;
   if (!options.file || (options.require && !(options.require in RANK && RANK[options.require] >= RANK.provisional))) return null;
   return options;
 }
@@ -134,15 +143,16 @@ function main(argv) {
     console.error(USAGE);
     return 2;
   }
+  if (options.brief && readText(options.brief) === undefined) {
+    console.error(`result-check: the brief ${options.brief} cannot be read`);
+    return 2;
+  }
   let result;
   try {
+    if (options.draft) console.log(writeDraft(options.file, options.brief));
     result = JSON.parse(fs.readFileSync(options.file, "utf8"));
   } catch (error) {
     console.error(`result-check: ${options.file} is not readable JSON (${error.message})`);
-    return 2;
-  }
-  if (options.brief && readText(options.brief) === undefined) {
-    console.error(`result-check: the brief ${options.brief} cannot be read`);
     return 2;
   }
   const shaped = problems(result, schema);

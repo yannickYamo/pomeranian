@@ -5,7 +5,7 @@ marked "assumed"; a line that does not apply to this task is left out. The build
 The Asked line is the user's own words; the six lines after it are the customer card (`references/customer.md`), each suggested
 from the project's evidence; no answer keeps the suggestion.
 
-- **Asked:** <the user's request, word for word, never summarised: the result is checked against it>
+- **Asked:** <the user's request, word for word, never summarised: every verb in it is delivered or is an open decision>
 - **Who and the moment before:** <the customer it is built for; where they come from, device, time they have; what they already use>
 - **What hurts:** <the last time it happened, in a customer's words>
 - **Pull, worry and habit:** <the promise that draws them; what makes them hesitate; what they do today instead>

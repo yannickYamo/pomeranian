@@ -8,6 +8,7 @@
 // the gate asks for the record, not for a ship. It reads the agent's own transcript, so it
 // holds wherever the agent worked. Any other stop goes through, and after two holds in a
 // run the stop goes through with the reason on stderr, so a stuck agent is never trapped.
+// A stop while an agent the session started is still running is a wait, never a hold.
 // A valid result is then held to the session's transcripts: every installed skill its ledger
 // says ran, and the skill of each review step it records, must have been loaded by an agent
 // in it (measure/tool-use.mjs). Each stop also writes .pomeranian/tool-use.json from them.
@@ -106,11 +107,10 @@ export function held(runs, used = null, claims = () => [], verify = (run) => run
   const said = answer.split("\n").filter(Boolean).slice(0, 12).join("\n");
   return [
     `Pomeranian: this run routed or wrote ${brief}, and its result has not passed the check (measure the build, then check it).`,
-    "Write .pomeranian/result.json (agents/pomeranian.md, the result block): each tool route.mjs lists as Required in `tools`, ran with its receipt",
-    "or skipped with why; `coverage` says what was walked out of how much; receipts.review names the review's trace",
-    "(skills/pomeranian-review, every step) and receipts.judges a fresh judge's report.",
-    `Then run: node <pomeranian>/skills/pomeranian/scripts/result-check.mjs .pomeranian/result.json --brief ${brief}`,
-    "and fix what it names, the build or the record, until it says valid. Not yet is a valid result: say it truthfully.",
+    `Run: node <pomeranian>/skills/pomeranian/scripts/result-check.mjs .pomeranian/result.json --draft --brief ${brief}`,
+    "It writes the result from the measure's record, the route and the receipts, keeps what you already wrote, and checks it.",
+    "Yours to write: the verdict's blockers, open decisions, what you decided and assumed, what is not verified, `coverage`,",
+    "and each tool's receipt. Fix what it names, the build or the record, until it says valid. Not yet is a valid result: say it truthfully.",
     ...(said ? ["Its answer, run again by the gate:", said] : []),
   ].join("\n");
 }
@@ -213,6 +213,13 @@ function costSoFar(files) {
   }
 }
 
+/**
+ * True when the main agent stops while an agent it started is still running (the hook's
+ * `background_tasks`): its report starts the next turn, so the holds are kept for the end.
+ */
+export const waiting = (input) =>
+  !input.agent_id && !input.agent_transcript_path && (input.background_tasks ?? []).some((task) => task?.type === "subagent");
+
 function main() {
   let input;
   try {
@@ -225,6 +232,7 @@ function main() {
   const lines = readLines(file);
   const files = sessionFiles(file);
   record(files, input.cwd);
+  if (waiting(input)) return;
   const used = sessionEvidence(files.flatMap((f) => (f === file ? lines : readLines(f))));
   const reason = held(
     commands(lines),

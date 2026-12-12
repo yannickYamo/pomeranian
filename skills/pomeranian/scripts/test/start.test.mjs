@@ -1,7 +1,7 @@
 // What a run is told before it spends anything: the house, what is capped, the checkpoint.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { checkpointProblems, screenCount, startNotes } from "../measure/start.mjs";
+import { budgetNote, checkpointProblems, screenCount, startNotes } from "../measure/start.mjs";
 
 const none = { faces: [], colours: [], kit: [], files: [], references: [] };
 const means = "installs, network, image generation allowed";
@@ -50,4 +50,15 @@ test("a result on a brief of many screens shows a checkpoint first, unless the l
   assert.deepEqual(checkpointProblems({ stopped_by: "checkpoint" }, brief()), []);
   assert.deepEqual(checkpointProblems({ stopped_by: "ship" }, brief("- **Checkpoint:** approved 12 Dec")), []);
   assert.deepEqual(checkpointProblems({ stopped_by: "ship" }, "- **Screens:** one page"), []);
+});
+
+test("the run's size is said as information: the usual time and measures, how far it is, when a fresh builder pays", () => {
+  const note = budgetNote({ page: { minutes: 40, measures: 8 }, component: { minutes: 15, measures: 4 } }, 12, 3);
+  assert.match(
+    note,
+    /^Budget, as information and never a limit: a page usually takes about 40 minutes and 8 measures, one component 15 and 4\./,
+  );
+  assert.match(note, /So far: 12 min since the brief, 3 measure\(s\)\./);
+  assert.match(note, /A fresh builder pays from about three separate screens/);
+  assert.equal(note.split("\n").length, 1);
 });

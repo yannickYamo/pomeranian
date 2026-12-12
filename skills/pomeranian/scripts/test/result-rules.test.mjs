@@ -278,39 +278,33 @@ test("a checkpoint is a valid stop only when it says what is left", () => {
   assert.match(contradictions({ ...base, coverage: { walked: 3, of: 3 } })[0], /checkpoint/);
 });
 
-test("below thorough, a tool outside the look's core needs no line in the record; a core tool and a thorough run do", () => {
+test("a tool outside the look's core is never a condition of the result; a core tool is", () => {
   const routing = (part) => ({ tools: [{ tool: "numberflow", label: "figures", part, why: "a figure changes", installed: true }] });
   const skipped = (skipped_why, effort) => ({ effort, tools: [{ tool: "numberflow", part: "figures", ran: false, skipped_why }] });
   assert.deepEqual(toolProblems({ tools: [] }, routing("figures"), "brief"), []);
   assert.deepEqual(toolProblems(skipped("built by hand"), routing("figures"), "brief"), []);
+  assert.deepEqual(toolProblems({ tools: [] }, routing("figures"), "Effort: thorough"), []);
+  assert.deepEqual(toolProblems(skipped("built by hand", "thorough"), routing("figures"), "brief"), []);
   assert.match(toolProblems({ tools: [] }, routing("critique"), "brief")[0], /routed tool numberflow not run/);
   assert.match(toolProblems({ tools: [] }, routing("asked"), "brief")[0], /routed tool numberflow not run/);
   assert.match(toolProblems(skipped("not needed: the page looks fine as it is"), routing("critique"), "brief")[0], /not accepted/);
-  assert.match(toolProblems({ tools: [] }, routing("figures"), "Effort: thorough")[0], /routed tool numberflow not run/);
-  assert.match(
-    toolProblems(skipped("not needed: no figure changes in place here", "thorough"), routing("figures"), "brief")[0],
-    /not accepted at thorough/,
-  );
 });
 
-test("a core tool's commands outside the review may be skipped as not needed; the review's own may not", () => {
+test("a core tool's commands outside the review need no line; the review's own are run or skipped for an accepted reason", () => {
   const routing = {
     tools: [
       { tool: "impeccable", label: "Impeccable", part: "directions", why: "the look", installed: true, commands: ["harden", "polish"] },
     ],
   };
-  const ran = (skipped_commands) => ({
-    tools: [{ tool: "impeccable", part: "directions", ran: true, receipt: "x", commands: [], skipped_commands }],
-  });
-  const why = "not needed: one small form with no long content";
-  const found = toolProblems(ran({ harden: why, polish: why }), routing, "brief");
-  assert.equal(found.filter((line) => /command harden/.test(line)).length, 0);
+  const ran = (extra) => ({ tools: [{ tool: "impeccable", part: "directions", ran: true, receipt: "x", ...extra }] });
+  assert.deepEqual(toolProblems(ran({ commands: ["polish"] }), routing, "brief"), []);
+  assert.deepEqual(toolProblems(ran({ commands: ["polish"], skipped_commands: { harden: "no long content" } }), routing, "brief"), []);
+  const found = toolProblems(ran({ commands: [] }), routing, "brief");
+  assert.equal(found.length, 1);
+  assert.match(found[0], /command polish not run \(routed: /);
   assert.match(
-    found.find((line) => /command polish/.test(line)),
-    /not accepted/,
+    toolProblems(ran({ skipped_commands: { polish: "no time" } }), routing, "brief")[0],
+    /command polish not run \(.*not accepted/,
   );
-  assert.match(
-    toolProblems(ran({}), routing, "brief").find((line) => /command harden/.test(line)),
-    /skipped_commands\.harden: "not needed: " and why/,
-  );
+  assert.deepEqual(toolProblems(ran({ skipped_commands: { polish: "needs a person" } }), routing, "brief"), []);
 });
