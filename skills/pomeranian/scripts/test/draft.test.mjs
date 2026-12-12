@@ -56,6 +56,22 @@ test("a draft holds the measure, the receipts and each required tool; it claims 
   assert.equal(result.tools[0].receipt, ".pomeranian/tool-use.json");
 });
 
+test("a tool written as not run before it was used is set again from what the gate saw since", () => {
+  const first = draftResult({ record, routing, loaded: new Set() });
+  const skipped = first.tools.map((t) => (t.tool === "impeccable" ? { ...t, skipped_why: "brief: not needed here at all" } : t));
+  const again = draftResult({
+    record,
+    routing,
+    previous: { ...first, tools: skipped },
+    loaded: new Set(["impeccable", "impeccable polish"]),
+  });
+  const entry = again.tools.find((t) => t.tool === "impeccable");
+  assert.deepEqual(
+    [entry.ran, entry.skipped_why, entry.commands, entry.receipt],
+    [true, undefined, ["polish"], ".pomeranian/tool-use.json"],
+  );
+});
+
 test("coverage is drafted from the measure: the states of one width, all walked; what the agent wrote stands", () => {
   const measured = { ...record, states: 27, widths: [390, 768, 1280] };
   assert.deepEqual(draftResult({ record: measured }).coverage, { walked: 9, of: 9 });

@@ -62,7 +62,16 @@ export function draftResult({ previous = {}, record, routing, briefText = "", re
   const ship = Boolean(judges.length) && judges.every((j) => j.verdict === "ship") && record?.exit === 0;
   const verdict = previous.verdict ?? (ship ? "ship" : "not yet");
   const effort = /effort\W+(quick|layout|standard|thorough)\b/i.exec(briefText)?.[1].toLowerCase();
-  const ledger = previous.tools ?? [];
+  // An entry written as not run, or without its commands, before the tool was used is set
+  // again from what the gate saw since: the ledger never says less than the session did.
+  const ledger = (previous.tools ?? []).map((entry) => {
+    const routed = (routing?.tools ?? []).find((row) => meets(entry, row));
+    const seen = routed && loaded.has(routed.tool) ? entryOf(routed, loaded) : null;
+    if (!seen) return entry;
+    const kept = Object.fromEntries(Object.entries(entry).filter(([key]) => key !== "skipped_why"));
+    const commands = [...new Set([...(entry.commands ?? []), ...(seen.commands ?? [])])];
+    return { ...kept, ran: true, ...(commands.length ? { commands } : {}), receipt: entry.receipt?.trim() || seen.receipt };
+  });
   // A state is measured once per width: the walk covered as many as one width holds.
   const walked = record?.states && record.widths?.length ? Math.round(record.states / record.widths.length) : null;
   const drafted = (routing?.tools ?? [])

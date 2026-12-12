@@ -172,6 +172,31 @@ function writeFiles(options, run) {
     console.error(`--inventory: not written, since the page was not ready at every width; ${options.inventory} is unchanged`);
 }
 
+// The report as printed, kept beside the run's record.
+const REPORT_FILE = path.join(".pomeranian", "measure-last.txt");
+
+/**
+ * Prints what `write` logs and keeps it in REPORT_FILE, named on the last line: a reader
+ * who cut the output short (| tail, | head) reads the rest there, where measuring again
+ * to see it costs minutes.
+ */
+function sayAndKeep(write) {
+  const lines = [];
+  const log = console.log;
+  console.log = (...parts) => (lines.push(parts.join(" ")), log(...parts));
+  try {
+    write();
+  } finally {
+    console.log = log;
+  }
+  try {
+    writeFileSync(REPORT_FILE, `${lines.join("\n")}\n`);
+    console.log(`This report, whole: ${REPORT_FILE}`);
+  } catch {
+    // A folder that cannot be written keeps the printed report only.
+  }
+}
+
 // A recheck runs only the widths that failed in the run before, and says which it left.
 // With no such run to go by it is a full run. False when nothing had failed.
 function narrowToFailed(options) {
@@ -262,12 +287,13 @@ async function measure(options) {
   if (options.first && !exit) return exit;
   const next = recordRun(report, options, exit, run.walked, run.passes);
   if (options.json) console.log(JSON.stringify({ ...report, next }, null, 2));
-  else {
-    (options.packet ? packet : print)(report, options.maxShown);
-    console.log(next);
-    // A run that never routed its brief still reads, at its first measure, what it should have read first.
-    if (measuredTimes() === 1) for (const note of briefNotes(process.cwd())) console.log(note);
-  }
+  else
+    sayAndKeep(() => {
+      (options.packet ? packet : print)(report, options.maxShown);
+      console.log(next);
+      // A run that never routed its brief still reads, at its first measure, what it should have read first.
+      if (measuredTimes() === 1) for (const note of briefNotes(process.cwd())) console.log(note);
+    });
   return exit;
 }
 

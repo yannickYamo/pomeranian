@@ -900,6 +900,10 @@ grep -q "(no progress)" "$outs/noprogress-2.out" || { echo "measure: a second id
 # replaces the record with exit 2, so an older record never stands in for it.
 DIR=noprogress run noprogress-3 "$base/bad.html" --widths 1280
 grep -q "(no progress)" "$outs/noprogress-3.out" && { echo "measure: a run at another width said no progress"; status=1; }
+# The report as printed is kept whole beside the record and named on the last line, so a
+# reader who cut the output short reads the file and does not measure again.
+tail -1 "$outs/noprogress-3.out" | grep -q "This report, whole: .pomeranian/measure-last.txt" || { echo "measure: the last line did not name the kept report"; status=1; }
+grep -q "^FAIL " "$work/noprogress/.pomeranian/measure-last.txt" || { echo "measure: the kept report does not hold the findings"; status=1; }
 DIR=noprogress run noprogress-4 "$base/bad.html" --steps "$work/no-such-steps.mjs"
 grep -q '"exit": 2' "$work/noprogress/.pomeranian/measure-last.json" || { echo "measure: a stopped run left the older record in place"; status=1; }
 echo '{"cases": []}' >"$work/no-cases.json"; echo '{}' >"$work/no-picks.json"

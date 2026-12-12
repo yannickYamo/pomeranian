@@ -82,8 +82,10 @@ export default async function steps({ page, check, phone }) {
 ## What a run leaves
 - `.pomeranian/measure-last.json` in the folder it ran from: the address, the steps file
   and its hash, the exit code and the failing checks. A result names it as its receipt.
-- A last line, `Next:`, with the one next step: the first failing check to fix, the walk
+- A `Next:` line with the one next step: the first failing check to fix, the walk
   to add, or the review. Two runs failing the same checks say "no progress".
+- `.pomeranian/measure-last.txt`, the report as printed, named on the last line: read it
+  when the output was cut short, never measure again to see the rest.
 - Pictures with `--shots` are the window; `--full-shots` takes whole pages.
 - A warning when a state was reached by a click no person made (a script's), judged by
   what the page saw, whatever code the steps used: no person can do that.
