@@ -127,3 +127,10 @@ test("a review step skipped while its tool is installed is refused", async () =>
     delete process.env.POMERANIAN_TOOLS_DIR;
   }
 });
+
+test("a brief written from the shell starts a run as one written with a tool does", () => {
+  const heredoc = ran("mkdir -p .pomeranian && cat > .pomeranian/BRIEF.md <<'EOF'\n- **Asked:** a page\nEOF");
+  assert.match(held(commands([...heredoc, ...measure])), /routed or wrote \.pomeranian\/BRIEF\.md, and its result has not passed/);
+  assert.match(held(commands(ran('printf "x" | tee "docs/design brief.md"'))), /wrote docs\/design brief\.md/);
+  assert.equal(held(commands([...ran("cat .pomeranian/BRIEF.md"), ...measure])), null);
+});

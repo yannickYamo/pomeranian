@@ -55,6 +55,11 @@ export function commands(lines) {
         runs.push({ brief: part.input.file_path, command: "", output: "" });
       } else if (part.type === "tool_use" && part.name === "Bash" && part.input?.command) {
         const run = { command: part.input.command, output: "" };
+        // A brief written from the shell (a heredoc, tee) starts a run as one written with a tool does.
+        const written = /(?:>|\btee\s+(?:-a\s+)?)\s*("[^"]*brief[^/"]*\.md"|'[^']*brief[^/']*\.md'|[^\s;&|<>]*brief[^/\s;&|<>]*\.md)/i.exec(
+          run.command,
+        );
+        if (written) run.brief = written[1].replace(/^["']|["']$/g, "");
         byId.set(part.id, run);
         runs.push(run);
       } else if (part.type === "tool_result" && byId.has(part.tool_use_id)) {
