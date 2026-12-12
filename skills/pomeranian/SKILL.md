@@ -16,10 +16,10 @@ each screen leads with and hides, and gives each product a world of its own.
 - **Give the goal, the customer and the assets** (words, brand, pictures, a bar), never
   build steps.
 - **Say yes up front** to installs, downloads and image generation: a run cannot ask,
-  and without it the look is capped. Name the template or design system if one exists:
+  and without it the look is capped. Name any template or design system:
   a run builds on it, never beside it.
 - **Past three screens** the system and the first three come back first, a checkpoint;
-  then the rest is built in parallel.
+  then the rest in parallel.
 - **Supplied words and pictures are final:** placed, never rewritten or redrawn.
 - **Built for** pages, app screens, dashboards, components and their motion, served over
   http.

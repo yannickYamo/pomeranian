@@ -90,7 +90,8 @@ import { launch, loadPlaywright, measureWidth } from "./measure/browser.mjs";
 import { compareInventories } from "./measure/inventory.mjs";
 import { withConfig } from "./measure/limits.mjs";
 import { parseArgs, USAGE } from "./measure/options.mjs";
-import { lastFailed, recordRun, recordStopped } from "./measure/record.mjs";
+import { lastFailed, measuredTimes, recordRun, recordStopped } from "./measure/record.mjs";
+import { briefNotes } from "./measure/start.mjs";
 import { firstLine, packet, print, push, summary, tally } from "./measure/report.mjs";
 import { oneLookPerAction } from "./measure/state.mjs";
 import { keepStepsCumulative } from "./measure/steps.mjs";
@@ -254,6 +255,8 @@ async function measure(options) {
   else {
     (options.packet ? packet : print)(report, options.maxShown);
     console.log(next);
+    // A run that never routed its brief still reads, at its first measure, what it should have read first.
+    if (measuredTimes() === 1) for (const note of briefNotes(process.cwd())) console.log(note);
   }
   return exit;
 }

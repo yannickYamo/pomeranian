@@ -53,7 +53,8 @@ the detectors do not.
    the customer. Where the agent can start another agent, that reader is `pomeranian-judge`,
    and its word is the final one. Fix the top three findings, look once more, stop.
 
-Measure after each step, the end with `--full`; a breaking polish is undone. When the
+Measure once after the changing steps, the end with `--full`; each detector once; a
+breaking polish is undone. When the
 owner's word reverses an assertion in the steps file, change that assertion and say so;
 never delete one to make a run pass.
 

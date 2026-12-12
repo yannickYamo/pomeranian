@@ -52,7 +52,8 @@ The skill is in your agent's skills folder (for example `~/.agents/skills/pomera
    `inspect.mjs`, else `impeccable detect`); fix a tell toward the world, never toward
    neutral. Then measure with `scripts/measure.mjs` at the widths in the pack,
    with a steps file through every state and `--shots`, naming the answer on the first
-   screen with `answer(selector)`, until it exits 0. At `standard`, one walk and one
+   screen with `answer(selector)`. When it fails, fix every failing check on its list,
+   then measure once: never a measure after each fix. At `standard`, one walk and one
    measure before the review. The steps file
    imports the standing fragments (`scripts/fragments/input-fuzz.mjs`,
    `scripts/fragments/worst-case.mjs`, and `scripts/fragments/first-view.mjs` on every

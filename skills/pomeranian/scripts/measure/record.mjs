@@ -98,6 +98,8 @@ export function lastFailed(options) {
 
 // A check that fails this many runs in a row is not being fixed by measuring it again.
 export const STUCK_AFTER = 3;
+// A build that fails this many runs in a row, whatever fails each time, is handed over as it stands.
+export const FAILING_RUNS = 5;
 
 /** How many runs in a row each failing check has failed, counting this one. */
 export function streaksOf(failing, previous, options) {
@@ -139,6 +141,9 @@ export function recordStopped(reason) {
 
 export const RECHECKED = "Next: what failed is fixed. Run the full measure once (--full): it is the proof the verdict needs.";
 
+/** How many times this folder's subject has been measured, by the record; 0 before the first. */
+export const measuredTimes = () => readPrevious(recordFile())?.count ?? 0;
+
 /** Writes the run record and returns the line that says what to do next. */
 export function recordRun(report, options, exit, walked, passes) {
   const file = recordFile();
@@ -162,6 +167,7 @@ export function recordRun(report, options, exit, walked, passes) {
     // Kept across runs of one address: how often it was measured, and how long each check has failed.
     count: (sameSubject(previous, options) ? (previous.count ?? 0) : 0) + 1,
     streaks: streaksOf(failingOf(report), previous, options),
+    failingRuns: exit ? (sameSubject(previous, options) ? (previous.failingRuns ?? 0) : 0) + 1 : 0,
     offending: offendingOf(report),
     project: { folder: process.cwd(), fingerprint: fingerprint(process.cwd()) },
   };
@@ -180,11 +186,17 @@ export function recordRun(report, options, exit, walked, passes) {
     previous.failing?.join("\n") === record.failing.join("\n") &&
     !(record.offending < (previous.offending ?? record.offending));
   if (same) return `Next: the same checks failed as in the run before (no progress). Change the approach, or stop and report them.`;
+  if (record.failingRuns >= FAILING_RUNS)
+    return `Next: stop. This build has failed ${record.failingRuns} measures in a row. Hand it over now with what still fails as blockers (stopped_by: "no progress"): another round is the owner's call.`;
   const stuck = record.failing.find((check) => record.streaks[check] >= STUCK_AFTER);
   if (stuck)
     return `Next: stop measuring for "${stuck}": it has failed ${record.streaks[stuck]} runs in a row. Hand it over as a blocker (stopped_by: "no progress"), or change the approach once.`;
   // The repair round is pointed at the recheck here, where the failure is read, not only in the guide.
-  if (record.fail) return `Next: fix "${record.failing[0]}" first, then run this again: it measures what failed first.`;
+  // Every failing check in one round, then one measure: a measure after each fix is the slow way.
+  if (record.fail)
+    return record.failing.length > 1
+      ? `Next: fix all ${record.failing.length} failing checks above, then run this once: it measures what failed first.`
+      : `Next: fix "${record.failing[0]}", then run this again: it measures what failed first.`;
   if (options.recheck) return RECHECKED;
   if (!options.steps) return "Next: walk the journey with --steps, so every state is measured, not only the first.";
   return "Next: the review (pomeranian-review), sized to the change.";

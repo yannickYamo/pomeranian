@@ -193,7 +193,7 @@ harnesses stop a started agent from starting more, so only the conductor fans ou
 | Agent | Gets | Returns |
 |---|---|---|
 | `pomeranian-direction`, one (two at `thorough`) | the pack and one tool to drive | one direction, written |
-| `pomeranian-builder` | the pack and the chosen direction's sheet | the build, measured until nothing fails |
+| `pomeranian-builder` | the pack and the chosen direction's sheet | the build, measured once per fix round |
 | `pomeranian-judge`, one with both lenses (two, one lens each, at `thorough`) | the running build, the pack, the final pictures, the run record, the steps file | the checks of `optional/reviewer-briefs.md`, ship or not yet |
 
 The conductor rules on a judge's request marked "breaks <rule>" or on two judges asking

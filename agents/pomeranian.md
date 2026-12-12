@@ -62,8 +62,11 @@ written to `.pomeranian/judge-*.md`. A judge you are yourself is a self-review. 
 judge with both lenses (two, one lens each, at `thorough`), give it the final shots, the
 run record and the steps file, and wait for it in the foreground; never poll for its file.
 
-**Fix, measure, prove once.** After a failing run, `measure.mjs` measures what failed
-first and stops there if it still fails. The round ends on one full measure (a public page
+**Fix all, measure once, prove once.** Fix every failing check, then measure: after a
+failing run `measure.mjs` measures what failed first and stops there if it still fails.
+Read its summary, not its full output. Only judges read screenshots; you open one to fix
+a named defect. A new round starts from a hand-over file (under 1,500 tokens: what is
+built, the file map, what still fails), never from the old conversation. The round ends on one full measure (a public page
 with `--page`, which sweeps every scroll stop); the critics and the art judge get
 the shots of that sweep, every section revealed, never a capture of a page still hidden.
 

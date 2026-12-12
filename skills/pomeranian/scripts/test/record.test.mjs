@@ -27,7 +27,7 @@ const NO_PROGRESS = /no progress/;
 test("the first failing run names the first check to fix", () => {
   assert.match(
     recordRun(report("text under 12 px"), options(), 1),
-    /^Next: fix "text under 12 px" first, then run this again: it measures what failed first/,
+    /^Next: fix "text under 12 px", then run this again: it measures what failed first/,
   );
   assert.equal(record().exit, 1);
   assert.deepEqual(record().failing, ["text under 12 px"]);
@@ -164,4 +164,16 @@ test("what failed is still known after the flags change, and forgotten for anoth
   recordRun(report("a"), options({ scale: [14, 16] }), 1);
   assert.deepEqual(Object.keys(lastFailed(options({ scale: [13, 16, 20] }))), ["390"]);
   assert.equal(lastFailed(options({ url: "http://127.0.0.1/other" })), null);
+});
+
+test("five failing measures in a row is a stop, whatever failed each time; a pass starts the count again", () => {
+  for (const check of ["a", "b", "c", "d"]) assert.doesNotMatch(recordRun(report(check), options(), 1), /^Next: stop\./);
+  assert.match(recordRun(report("e"), options(), 1), /^Next: stop\. This build has failed 5 measures in a row/);
+  recordRun(report(), options(), 0);
+  assert.equal(record().failingRuns, 0);
+  assert.doesNotMatch(recordRun(report("f"), options(), 1), /^Next: stop\./);
+});
+
+test("several failing checks are fixed in one round, then measured once", () => {
+  assert.match(recordRun(report("a", "b", "c"), options(), 1), /^Next: fix all 3 failing checks above, then run this once/);
 });

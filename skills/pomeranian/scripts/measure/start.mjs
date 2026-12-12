@@ -3,7 +3,10 @@
 // the brief withheld, and many screens built before anyone saw the first. Each is named
 // here, at the start, from the brief's own lines and the project's files.
 
-import { hasHouse } from "../house.mjs";
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { hasHouse, houseOf } from "../house.mjs";
+import { readBrief } from "./routing.mjs";
 
 const COUNT = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
 // Past this many screens, the system and the first few are shown before the rest is built.
@@ -61,4 +64,25 @@ function checkpointNote(fields) {
 /** The lines a run reads first, from the brief's fields and the project's house. */
 export function startNotes(fields, house) {
   return [houseNote(house, fields), ...capNotes(fields), ...checkpointNote(fields)];
+}
+
+const BRIEFS = [".pomeranian/BRIEF.md", ".pomeranian/brief.md", "BRIEF.md", "brief.md"];
+
+/** The start notes of the project in `folder`, from its brief; none when it has no brief. Never throws. */
+export function briefNotes(folder) {
+  try {
+    const brief = BRIEFS.map((name) => path.join(folder, name)).find((file) => existsSync(file));
+    return brief ? startNotes(readBrief(readFileSync(brief, "utf8")), houseOf(folder)) : [];
+  } catch {
+    return [];
+  }
+}
+
+/** With a brief of many screens, the look is shown at a checkpoint before the rest is built: the result says so, or the brief says it was approved. */
+export function checkpointProblems(result, briefText) {
+  const fields = readBrief(briefText ?? "");
+  if (!checkpointNote(fields).length || result.mode === "evaluate" || result.stopped_by === "checkpoint") return [];
+  return [
+    `the brief has ${screenCount(fields.screens)} screens and no checkpoint was shown: hand over the system and the first ${CHECKPOINT_PAST} with stopped_by "checkpoint", and build the rest once the brief's Checkpoint line says approved`,
+  ];
 }

@@ -1,7 +1,7 @@
 // What a run is told before it spends anything: the house, what is capped, the checkpoint.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { screenCount, startNotes } from "../measure/start.mjs";
+import { checkpointProblems, screenCount, startNotes } from "../measure/start.mjs";
 
 const none = { faces: [], colours: [], kit: [], files: [], references: [] };
 const means = "installs, network, image generation allowed";
@@ -38,4 +38,12 @@ test("many screens get a checkpoint; a few, or a look already approved, do not",
   assert.match(startNotes({ means, screens: "17 slides" }, none).at(-1), /^Checkpoint: 17 screens\. Build the system and the first 3/);
   assert.equal(startNotes({ means, screens: "3 screens" }, none).length, 1);
   assert.equal(startNotes({ means, screens: "17 slides", checkpoint: "approved 12 Dec" }, none).length, 1);
+});
+
+test("a result on a brief of many screens shows a checkpoint first, unless the look was approved", () => {
+  const brief = (extra = "") => `- **Screens:** 17 slides, one idea each\n- **Means:** installs allowed\n${extra}`;
+  assert.match(checkpointProblems({ stopped_by: "round limit" }, brief())[0], /^the brief has 17 screens and no checkpoint was shown/);
+  assert.deepEqual(checkpointProblems({ stopped_by: "checkpoint" }, brief()), []);
+  assert.deepEqual(checkpointProblems({ stopped_by: "ship" }, brief("- **Checkpoint:** approved 12 Dec")), []);
+  assert.deepEqual(checkpointProblems({ stopped_by: "ship" }, "- **Screens:** one page"), []);
 });

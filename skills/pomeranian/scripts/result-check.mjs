@@ -33,6 +33,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { checkpointProblems } from "./measure/start.mjs";
 import {
   contradictions,
   problems,
@@ -159,6 +160,7 @@ function main(argv) {
         ...unbacked(result, options.file, options.journey),
         ...toolProblems(result, routing, briefText, options.file),
         ...coverageProblems(result, routing, briefText),
+        ...(briefText === undefined ? [] : checkpointProblems(result, briefText)),
         // At a checkpoint the first screens are shown before the review; the review ends the build.
         ...(result.stopped_by === "checkpoint" ? [] : reviewProblems(result, routing, options.file)),
         ...evidenceProblems(result, routing?.context.moments, options.file),
