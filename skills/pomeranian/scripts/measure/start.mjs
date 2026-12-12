@@ -43,9 +43,14 @@ function capNotes(fields) {
     return [
       "Capped: the brief's Means line is empty, so installs, network and image generation count as refused. Fill it, or say first in the hand-over what was capped.",
     ];
+  // Refused only when the line says so outright: "image generation allowed, none needed" refuses nothing.
   const refused = [
-    /\bno (installs?|network|downloads?)\b/i.test(means) && "installs or network",
-    /\b(no|without an?) image|image generat\w+:? (none|no|refused|blocked)/i.test(means) && "image generation",
+    /\b(no|without) (installs?|network|downloads?)\b|\b(installs?|network|downloads?)\W+(refused|blocked|not allowed|none)\b/i.test(
+      means,
+    ) && "installs or network",
+    /\b(no|without( an?)?) image(?! generat\w+ (is |was )?needed)|\bimage generat\w+\W+(refused|blocked|not allowed|none\b(?! needed))/i.test(
+      means,
+    ) && "image generation",
   ].filter(Boolean);
   return refused.length
     ? [`Capped: the brief refuses ${refused.join(" and ")}, so the picture and the tools are capped. Say so first in the hand-over.`]
@@ -72,7 +77,8 @@ const BRIEFS = [".pomeranian/BRIEF.md", ".pomeranian/brief.md", "BRIEF.md", "bri
 export function briefNotes(folder) {
   try {
     const brief = BRIEFS.map((name) => path.join(folder, name)).find((file) => existsSync(file));
-    return brief ? startNotes(readBrief(readFileSync(brief, "utf8")), houseOf(folder)) : [];
+    // Once a build is being measured, the files it wrote are no evidence of a house: only the brief's lines are read.
+    return brief ? startNotes(readBrief(readFileSync(brief, "utf8")), houseOf(folder)).slice(1) : [];
   } catch {
     return [];
   }

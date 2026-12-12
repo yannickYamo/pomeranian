@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.2.0
+
+- **Only what failed is measured again.** After a failing run, the next `measure.mjs` walks the journey and measures only the states and passes that failed, at the widths that failed, and stops there if they still fail. Once they pass, the same command goes on to the full measure, which stays the proof. `--full` skips the first part.
+- **Fix all, measure once.** The measure's closing line asks for every failing check to be fixed before the next run. The builder, the review and the judges are told once per round: no measure after each fix, no second confirmation of a finding, each detector once.
+- **Checks that do not converge stop.** A check that fails three runs in a row, or a build that fails five in a row whatever fails each time, is handed over as a blocker.
+- **A short report.** Each finding prints once with where it shows; `--long` prints state by state.
+- **The house is read first.** `house.mjs` reads the faces, colour tokens and kit a product ships, and the template and brand files beside it. `route.mjs` opens with the house to build on, what the brief withholds, and, past three screens, a checkpoint: the system and the first three are shown before the rest is built. The result check accepts a checkpoint as a hand-over and refuses many screens without one.
+- **The review's scan is one command.** `scan.mjs` runs the installed detectors at each width and writes one list, each finding once; a face the product ships is marked as its choice, and a detector that did not run is named.
+- **A result says what it covered.** `coverage` gives what was walked out of how much, with the rest named. Outside the parts that make and judge the look, a routed tool may be skipped as not needed, with the reason. The result is judged on the build: the list of references read is no longer checked.
+- **What a run cost.** `run-cost.mjs` reads a session's transcripts and prints its turns, the context each replayed, what they were spent on and how often the measure ran, against `assets/budgets.json`. The stop hook records the same at every stop, and now sees a brief written from the shell.
+- **New checks.** A film whose frames are all the same fails. A named drawing too faint to read fails. Each press in a walk is timed to its first change and warned over 400 ms. A state is read once a smooth scroll has stopped.
+- **Guide.** The primary action within a thumb's reach on a phone, how long a toast stays, and the limit on flashing.
+
 ## 3.1.4
 
 - **How to call it, where a caller reads.** The skill's description, a new "Calling it" section at the top of `SKILL.md`, the agent's description and the README now say the same thing: give the goal, the customer and the assets, never build steps; say yes up front to installs, downloads and image generation; supplied words and pictures are final; it is built for pages, screens, dashboards, components and their motion.

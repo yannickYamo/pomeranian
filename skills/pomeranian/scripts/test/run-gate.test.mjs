@@ -134,3 +134,7 @@ test("a brief written from the shell starts a run as one written with a tool doe
   assert.match(held(commands(ran('printf "x" | tee "docs/design brief.md"'))), /wrote docs\/design brief\.md/);
   assert.equal(held(commands([...ran("cat .pomeranian/BRIEF.md"), ...measure])), null);
 });
+
+test("asking the router for its help or a tool's card routes no brief", () => {
+  assert.equal(held(commands([...ran("node scripts/route.mjs --help"), ...ran("node scripts/route.mjs --tool shadcn"), ...measure])), null);
+});

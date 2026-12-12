@@ -77,7 +77,7 @@ export function commands(lines) {
  */
 export function held(runs, used = null, claims = () => [], verify = (run) => run.output) {
   // Routing a brief, or writing one, starts a run; measured or not, it ends on a checked result.
-  const routedAt = runs.findLastIndex((r) => r.brief || /\broute\.mjs\s+(?!--effects|--tool)[^\s|;&]/.test(r.command));
+  const routedAt = runs.findLastIndex((r) => r.brief || /\broute\.mjs\s+(?!-)[^\s|;&]/.test(r.command));
   if (routedAt < 0) return null;
   const brief = runs[routedAt].brief ?? runs[routedAt].command.match(/route\.mjs\s+("[^"]+"|'[^']+'|\S+)/)?.[1] ?? "<brief>";
   const checks = runs.slice(routedAt + 1).filter((r) => /\bresult-check\.mjs\b/.test(r.command) && /--brief\b/.test(r.command));

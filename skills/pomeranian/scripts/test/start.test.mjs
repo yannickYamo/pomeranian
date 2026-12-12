@@ -26,6 +26,9 @@ test("a means the brief withholds caps the run, by name", () => {
   assert.match(startNotes({ means: "installs allowed; no image generation" }, none)[1], /^Capped: the brief refuses image generation/);
   assert.equal(startNotes({ means }, none).length, 1);
   assert.equal(startNotes({ means: "there is no network restriction; installs yes; no image limits" }, none).length, 1);
+  assert.equal(startNotes({ means: "installs and network allowed; image generation allowed but none needed" }, none).length, 1);
+  assert.match(startNotes({ means: "installs allowed; image generation: blocked" }, none)[1], /refuses image generation/);
+  assert.equal(startNotes({ means: "fonts downloaded. No image generation needed." }, none).length, 1);
 });
 
 test("the screens line opens with its count: a number and its noun", () => {
