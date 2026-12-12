@@ -90,7 +90,7 @@ import { launch, loadPlaywright, measureWidth } from "./measure/browser.mjs";
 import { compareInventories } from "./measure/inventory.mjs";
 import { withConfig } from "./measure/limits.mjs";
 import { parseArgs, USAGE } from "./measure/options.mjs";
-import { lastFailed, measuredTimes, recordRun, recordStopped } from "./measure/record.mjs";
+import { lastFailed, measuredTimes, recordRun, recordStopped, unchanged } from "./measure/record.mjs";
 import { briefNotes } from "./measure/start.mjs";
 import { firstLine, packet, print, push, summary, tally } from "./measure/report.mjs";
 import { oneLookPerAction } from "./measure/state.mjs";
@@ -196,6 +196,14 @@ async function main() {
     console.log("Nothing failed in the run before, so there is nothing to recheck. Run the full measure (--full).");
     return 0;
   }
+  // Nothing is written by these, so the record can answer for them; a run that writes shots, a film or a summary measures.
+  const same = wholeRun(options) && !options.shots && !options.film && !options.summary ? unchanged(options) : null;
+  if (same) {
+    console.log(
+      `Unchanged: this measure passed at ${same.at} (${same.states} states, ${same.warn} warning(s)) and no file of the project has changed since. Nothing was measured again; --full forces it.`,
+    );
+    return 0;
+  }
   const first = failedFirst(options);
   if (first) {
     const exit = await measure(first);
@@ -210,8 +218,10 @@ async function main() {
  * still fails: the answer to a fix comes in a fraction of the time, with no flag to
  * remember. `--full` skips it; so does a run whose output a program reads.
  */
+const wholeRun = (options) => !(options.recheck || options.full || options.json || options.inventory || options.compare);
+
 function failedFirst(options) {
-  if (options.recheck || options.full || options.json || options.inventory || options.compare) return null;
+  if (!wholeRun(options)) return null;
   const failed = lastFailed(options);
   const widths = failed ? options.widths.filter((width) => failed[width]) : [];
   if (!widths.length) return null;

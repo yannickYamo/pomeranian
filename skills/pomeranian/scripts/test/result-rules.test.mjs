@@ -296,3 +296,25 @@ test("below thorough, a tool outside the look's core may be skipped as not neede
     /not accepted/,
   );
 });
+
+test("a core tool's commands outside the review may be skipped as not needed; the review's own may not", () => {
+  const routing = {
+    tools: [
+      { tool: "impeccable", label: "Impeccable", part: "directions", why: "the look", installed: true, commands: ["harden", "polish"] },
+    ],
+  };
+  const ran = (skipped_commands) => ({
+    tools: [{ tool: "impeccable", part: "directions", ran: true, receipt: "x", commands: [], skipped_commands }],
+  });
+  const why = "not needed: one small form with no long content";
+  const found = toolProblems(ran({ harden: why, polish: why }), routing, "brief");
+  assert.equal(found.filter((line) => /command harden/.test(line)).length, 0);
+  assert.match(
+    found.find((line) => /command polish/.test(line)),
+    /not accepted/,
+  );
+  assert.match(
+    toolProblems(ran({}), routing, "brief").find((line) => /command harden/.test(line)),
+    /skipped_commands\.harden: "not needed: " and why/,
+  );
+});

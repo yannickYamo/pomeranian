@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync, realpathSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
-import { fingerprint, lastFailed, recordRun, recordStopped } from "../measure/record.mjs";
+import { fingerprint, lastFailed, recordRun, recordStopped, unchanged } from "../measure/record.mjs";
 
 const home = process.cwd();
 let folder;
@@ -184,4 +184,16 @@ test("five failing measures in a row stop the build, even on the same check, and
   assert.match(line, /^Next: stop\. This build has failed 5 measures in a row/);
   recordRun(report(), { ...options(), recheck: true }, 0);
   assert.match(recordRun(report("b"), options(), 1), /^Next: stop\. This build has failed 6 measures/);
+});
+
+test("the same passing measure of unchanged files answers from its record; a changed file, flag or failing run does not", () => {
+  writeFileSync(path.join(folder, "index.html"), "<p>one</p>");
+  recordRun(report(), options(), 0);
+  assert.equal(unchanged(options())?.exit, 0);
+  assert.equal(unchanged(options({ widths: [390, 1280] })), null);
+  assert.equal(unchanged(options({ url: "http://127.0.0.1/other" })), null);
+  writeFileSync(path.join(folder, "index.html"), "<p>two, longer</p>");
+  assert.equal(unchanged(options()), null);
+  recordRun(report("a"), options(), 1);
+  assert.equal(unchanged(options()), null);
 });

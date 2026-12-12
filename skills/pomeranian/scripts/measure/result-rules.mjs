@@ -183,6 +183,9 @@ const LENIENT = new Set(["quick", "layout"]);
 // serve the build when its work calls for them: below `thorough`, "not needed:" with the
 // reason is enough, so no tool is loaded only to satisfy the record.
 const CORE = new Set(["critique", "directions", "picture", "polish"]);
+// Of a core tool's commands, these are the review itself; its others serve the build when
+// the work calls for them, and are skipped as a tool outside the core is.
+const CORE_COMMANDS = new Set(["layout", "typeset", "critique", "polish"]);
 // The brief's effort stands over the result's: a run cannot declare itself a lighter one.
 const briefSays = (briefText, effort) => new RegExp(`effort\\W+${effort}\\b`, "i").test(briefText ?? "");
 const thorough = (effort, briefText) => effort === "thorough" || briefSays(briefText, "thorough");
@@ -248,10 +251,16 @@ export function toolProblems(result, routing, briefText, resultFile) {
         if (entry.commands?.includes(cmd)) continue;
         if (!skip?.trim())
           found.push(
-            `${routed.label}: command ${cmd} not run (routed: ${routed.card?.commands?.find((m) => m.name === cmd)?.practice ?? cmd})`,
+            `${routed.label}: command ${cmd} not run (routed: ${routed.card?.commands?.find((m) => m.name === cmd)?.practice ?? cmd})${CORE_COMMANDS.has(cmd) ? "" : `; run it, or skipped_commands.${cmd}: "not needed: " and why`}`,
           );
         else {
-          const why = refused({ skipped_why: skip }, effort, briefText, routed, result.mode);
+          const why = refused(
+            { skipped_why: skip },
+            effort,
+            briefText,
+            CORE_COMMANDS.has(cmd) ? routed : { ...routed, part: "command" },
+            result.mode,
+          );
           if (why) found.push(`${routed.label}: command ${cmd} not run (${why})`);
         }
       }

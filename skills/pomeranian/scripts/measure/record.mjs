@@ -142,6 +142,21 @@ export function recordStopped(reason) {
   }
 }
 
+const hashOf = (file) => (file && existsSync(file) ? createHash("sha256").update(readFileSync(file)).digest("hex") : null);
+
+/**
+ * The record of the last run when it was this same full measure, it passed, and no file of
+ * the project has changed since; null otherwise. What passed is validated: the same
+ * measure of the same files answers from its record.
+ */
+export function unchanged(options) {
+  const previous = readPrevious(recordFile());
+  if (!previous || previous.exit !== 0 || previous.recheck || previous.url !== options.url || previous.how !== howOf(options)) return null;
+  if ((previous.steps?.sha256 ?? null) !== hashOf(options.steps ? path.resolve(options.steps) : null)) return null;
+  const now = fingerprint(process.cwd());
+  return now && now === previous.project?.fingerprint ? previous : null;
+}
+
 export const RECHECKED = "Next: what failed is fixed. Run the full measure once (--full): it is the proof the verdict needs.";
 
 /** How many times this folder's subject has been measured, by the record; 0 before the first. */

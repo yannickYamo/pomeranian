@@ -95,6 +95,10 @@ A run's cost is its turns times the context each turn replays, so both are count
 | The whole page measured again to answer one fix | After a failing run the next measures what failed first | `selftest.sh` (recheck lanes) |
 | A narrow run that reads like a wide one | The result says what it walked out of how much, and names the rest | `test/result-rules.test.mjs`, `selftest.sh` |
 | A tool loaded only to satisfy the record | Outside the look's core a tool may be skipped as not needed, with the reason | `test/result-rules.test.mjs` |
+| A build written before its brief is routed, its tools then run only to fill the record | The first write of the build is refused once with the routing command | `test/start-gate.test.mjs` |
+| Judge after judge on one build | A build gets two fresh judges (four on a thorough brief); a further one is refused | `test/start-gate.test.mjs` |
+| A passing measure run again on a build nobody changed | The same measure of unchanged files answers from its record | `test/record.test.mjs` |
+| A command run only to satisfy the record | A command outside the review's own steps may be skipped as not needed, with the reason | `test/result-rules.test.mjs` |
 | A film in which nothing moves, a drawing too faint to read | Both fail in the measure | `test/pixels.test.mjs`, `selftest.sh` |
 
 ## What is not established

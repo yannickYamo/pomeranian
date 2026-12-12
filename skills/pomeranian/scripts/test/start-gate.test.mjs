@@ -1,0 +1,32 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { JUDGES, refusal, ROUTE_FIRST } from "../start-gate.mjs";
+
+const use = (name, input) => JSON.stringify({ message: { content: [{ type: "tool_use", id: String(Math.random()), name, input }] } });
+const brief = use("Write", { file_path: "/p/BRIEF.md", content: "- **Asked:** a page" });
+const judge = use("Agent", { subagent_type: "pomeranian:pomeranian-judge", prompt: "judge" });
+const write = { tool_name: "Write", tool_input: { file_path: "/p/index.html" } };
+const start = { tool_name: "Agent", tool_input: { subagent_type: "pomeranian:pomeranian-judge" } };
+
+test("a build written before its brief is routed is refused once, with the command", () => {
+  assert.match(refusal(write, [brief]), /^Pomeranian: route the brief before building: node .*route\.mjs \/p\/BRIEF\.md/);
+  assert.equal(refusal(write, [brief, JSON.stringify({ message: { content: [{ type: "tool_result", content: ROUTE_FIRST }] } })]), null);
+  assert.equal(refusal(write, [brief, use("Bash", { command: "node scripts/route.mjs /p/BRIEF.md" })]), null);
+});
+
+test("a session with no brief, the brief itself and the run's own notes are never refused", () => {
+  assert.equal(refusal(write, [use("Bash", { command: "ls" })]), null);
+  assert.equal(refusal({ tool_name: "Edit", tool_input: { file_path: "/p/BRIEF.md" } }, [brief]), null);
+  assert.equal(refusal({ tool_name: "Write", tool_input: { file_path: "/p/.pomeranian/context.md" } }, [brief]), null);
+});
+
+test("a build gets a fixed number of judges, twice as many on a thorough brief; other agents are never counted", () => {
+  const two = [brief, judge, judge];
+  assert.equal(refusal(start, [brief, judge]), null);
+  assert.match(refusal(start, two), new RegExp(`^Pomeranian: ${JUDGES.standard} judges have judged this build`));
+  assert.equal(
+    refusal(start, two, () => "- **Effort:** thorough"),
+    null,
+  );
+  assert.equal(refusal({ tool_name: "Agent", tool_input: { subagent_type: "general-purpose" } }, two), null);
+});
