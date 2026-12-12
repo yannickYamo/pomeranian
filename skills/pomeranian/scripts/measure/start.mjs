@@ -3,15 +3,19 @@
 // the brief withheld, and many screens built before anyone saw the first. Each is named
 // here, at the start, from the brief's own lines and the project's files.
 
+import { hasHouse } from "../house.mjs";
+
 const COUNT = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
 // Past this many screens, the system and the first few are shown before the rest is built.
 export const CHECKPOINT_PAST = 3;
 
-/** How many screens the brief's Screens line opens with ("17 slides", "one page"), or null. */
+/** How many screens the brief's Screens line opens with ("17 slides", "one page"), or null: a count is a number and its noun. */
 export function screenCount(screens = "") {
-  const first = /^\W*(\d+|[a-z]+)\b/i.exec(screens)?.[1]?.toLowerCase();
+  const first = /^\W*(\d{1,3}|[a-z]+)\s+(screens?|slides?|pages?|views?|steps?)\b/i.exec(screens)?.[1]?.toLowerCase();
   if (!first) return null;
-  return /^\d+$/.test(first) ? Number(first) : (COUNT[first] ?? null);
+  const count = /^\d+$/.test(first) ? Number(first) : (COUNT[first] ?? null);
+  // "404 page" is a page's name, not four hundred of them.
+  return count && count <= 200 ? count : null;
 }
 
 /** The house line: what exists to build on, or that nothing was found. */
@@ -23,15 +27,16 @@ function houseNote(house, fields) {
     house.faces.length && `faces ${house.faces.map(([face]) => face).join(", ")}`,
     house.colours.length && `${house.colours.length} colour tokens`,
   ].filter(Boolean);
-  if (parts.length) return `House: found (${parts.join("; ")}). Build on it: a second look beside it is a blocker.`;
+  if (hasHouse(house)) return `House: found (${parts.join("; ")}). Build on it: a second look beside it is a blocker.`;
   if (named) return "House: none in the project; the brief's Reference is the look to match.";
   return "House: none found in the project and no Reference in the brief, so the direction is dealt new. Say so first in the hand-over: if a template exists, it was not here.";
 }
 
 /** What the brief's Means line withholds; the look is capped by it and the hand-over opens with it. */
 function capNotes(fields) {
-  const means = fields.means ?? "";
-  if (!means)
+  // "No limits on installs" refuses nothing.
+  const means = (fields.means ?? "").replace(/\bno\b[^;,.]*\b(limits?|restrictions?)\b/gi, " ");
+  if (!means.trim())
     return [
       "Capped: the brief's Means line is empty, so installs, network and image generation count as refused. Fill it, or say first in the hand-over what was capped.",
     ];

@@ -25,6 +25,8 @@ test("a finding that names a face the product ships is marked as its choice; oth
   const [inter, other] = marked(once([at(390, "overused font: inter on body", "font"), at(390)]), ["Inter"]);
   assert.equal(inter.house, "Inter");
   assert.equal(other.house, null);
+  const [cursor] = marked(once([at(390, "interactive element has no pointer cursor", "cursor")]), ["Inter"]);
+  assert.equal(cursor.house, null);
 });
 
 test("the list puts failures first and names a detector that is not installed", () => {
@@ -33,4 +35,8 @@ test("the list puts failures first and names a detector that is not installed", 
   assert.equal(lines[0], "Scan: 2 finding(s), each once.");
   assert.match(lines[1], /^- Taste fail \[eyebrow\]/);
   assert.match(lines[3], /^- Taste: not installed/);
+  assert.match(
+    listed([], ["Impeccable at 390 px did not run (timed out)"]),
+    /^Scan: 0 finding\(s\), each once\.\n- Impeccable at 390 px did not run \(timed out\)$/,
+  );
 });

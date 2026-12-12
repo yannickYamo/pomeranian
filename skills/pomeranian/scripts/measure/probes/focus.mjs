@@ -48,6 +48,8 @@ export function pressTracker(h) {
     });
     watching.add(observer);
     observer.observe(document.documentElement, { subtree: true, childList: true, attributes: true, characterData: true });
+    // A press that changed nothing in three seconds is not timed against a later, unrelated change.
+    setTimeout(() => (observer.disconnect(), watching.delete(observer)), 3000);
   };
   let lastReal = 0;
   const press = (event) => {

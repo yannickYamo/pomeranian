@@ -158,7 +158,7 @@ function main(argv) {
         ...contradictions(result),
         ...unbacked(result, options.file, options.journey),
         ...toolProblems(result, routing, briefText, options.file),
-        ...coverageProblems(result, routing),
+        ...coverageProblems(result, routing, briefText),
         // At a checkpoint the first screens are shown before the review; the review ends the build.
         ...(result.stopped_by === "checkpoint" ? [] : reviewProblems(result, routing, options.file)),
         ...evidenceProblems(result, routing?.context.moments, options.file),

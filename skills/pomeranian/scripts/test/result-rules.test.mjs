@@ -268,7 +268,8 @@ test("with a brief, a result says what it walked out of how much, and names the 
   );
   assert.deepEqual(coverageProblems({ coverage: { walked: 1, of: 11 }, not_verified: ["ten applications not walked"] }, routing), []);
   assert.deepEqual(coverageProblems({}, null), []);
-  assert.deepEqual(coverageProblems({ effort: "quick" }, routing), []);
+  assert.deepEqual(coverageProblems({ effort: "quick" }, routing, "Effort: quick"), []);
+  assert.match(coverageProblems({ effort: "quick" }, routing, "a brief that names no effort")[0], /coverage is missing/);
 });
 
 test("a checkpoint is a valid stop only when it says what is left", () => {
@@ -290,4 +291,8 @@ test("below thorough, a tool outside the look's core may be skipped as not neede
     /not accepted at thorough/,
   );
   assert.match(toolProblems(skipped("not needed: the page looks fine as it is"), routing("critique"), "brief")[0], /not accepted/);
+  assert.match(
+    toolProblems(skipped("not needed: no figure changes in place here"), routing("figures"), "Effort: thorough")[0],
+    /not accepted/,
+  );
 });

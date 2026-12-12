@@ -246,9 +246,10 @@ async function measure(options) {
   run.report = report;
   writeFiles(options, run);
   const exit = report.fail ? 1 : 0;
-  const next = recordRun(report, options, exit, run.walked, run.passes);
-  // What failed first now passes: the full measure that follows is the one to read.
+  // What failed first now passes: the full measure that follows is the one to read and to
+  // record, so the history of what failed (and for how long) is kept for it.
   if (options.first && !exit) return exit;
+  const next = recordRun(report, options, exit, run.walked, run.passes);
   if (options.json) console.log(JSON.stringify({ ...report, next }, null, 2));
   else {
     (options.packet ? packet : print)(report, options.maxShown);

@@ -69,8 +69,9 @@ export async function settle(page, options, lingering) {
     const fresh = busy.sure.filter((sign) => !lingering.has(sign));
     if (!fresh.length || Date.now() - started >= options.timeoutMs) {
       await finiteAnimationsDone(page);
+      const from = Date.now();
       await scrollStill(page);
-      return { busy, fresh, waited: Date.now() - started };
+      return { busy, fresh, waited: from - started, still: Date.now() - from };
     }
     await page.waitForTimeout(250);
   }

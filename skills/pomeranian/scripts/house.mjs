@@ -15,18 +15,50 @@ import { isMain } from "./measure/main.mjs";
 
 const SKIP = new Set(["node_modules", "dist", "build", "out", "coverage", "vendor", "public"]);
 const STYLED = /\.(css|scss|less|html|vue|svelte|astro|[jt]sx?|mjs|cjs)$/;
-const GENERIC = new Set(["serif", "sans-serif", "monospace", "system-ui", "inherit", "initial", "unset", "cursive", "fantasy"]);
+const GENERIC = new Set([
+  "serif",
+  "sans-serif",
+  "monospace",
+  "system-ui",
+  "inherit",
+  "initial",
+  "unset",
+  "cursive",
+  "fantasy",
+  "arial",
+  "helvetica",
+  "times new roman",
+  "georgia",
+  "courier new",
+  "verdana",
+]);
 const MAX_FILES = 4000;
+
+// A folder that cannot be read or a link that leads nowhere is skipped, never a crash.
+const listed = (dir) => {
+  try {
+    return readdirSync(dir, { withFileTypes: true });
+  } catch {
+    return [];
+  }
+};
+const sizeOf = (file) => {
+  try {
+    return statSync(file).size;
+  } catch {
+    return Infinity;
+  }
+};
 
 /** The project's own source files that can carry style, dot-folders and build output left out. */
 function sources(folder) {
   const found = [];
   const walk = (dir) => {
-    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    for (const entry of listed(dir)) {
       if (entry.name.startsWith(".") || SKIP.has(entry.name) || found.length >= MAX_FILES) continue;
       const at = path.join(dir, entry.name);
       if (entry.isDirectory()) walk(at);
-      else if (STYLED.test(entry.name) && statSync(at).size < 400_000) found.push(at);
+      else if (STYLED.test(entry.name) && sizeOf(at) < 400_000) found.push(at);
     }
   };
   walk(folder);
@@ -71,13 +103,7 @@ const REFERENCE_FILE =
 export function referencesIn(folder) {
   const found = [];
   const look = (dir, depth) => {
-    let entries;
-    try {
-      entries = readdirSync(dir, { withFileTypes: true });
-    } catch {
-      return;
-    }
-    for (const entry of entries) {
+    for (const entry of listed(dir)) {
       if (entry.name.startsWith(".") || SKIP.has(entry.name)) continue;
       const at = path.relative(folder, path.join(dir, entry.name));
       if (entry.isDirectory()) {
@@ -122,8 +148,9 @@ export function houseOf(folder) {
 }
 
 /** True when the project has a look of its own to build on. */
+// A scaffold's defaults (one face, a background and a foreground) are not a brand.
 export const hasHouse = (house) =>
-  Boolean(house.faces.length || house.colours.length || house.references.length || house.files.includes("DESIGN.md"));
+  Boolean(house.references.length || house.files.includes("DESIGN.md") || (house.faces.length && house.colours.length >= 4));
 
 function print({ faces, colours, kit, files, references }) {
   if (!faces.length && !colours.length && !kit.length && !files.length && !references.length)

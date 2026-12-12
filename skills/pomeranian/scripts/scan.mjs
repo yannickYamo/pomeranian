@@ -27,38 +27,45 @@ function located(tool, dirs = toolDirs()) {
   return dirs.map((dir) => path.join(dir, ...TOOLS[tool])).find((file) => existsSync(file)) ?? null;
 }
 
-/** A command's output; a detector exits non-zero when it finds something, so that is not an error. */
+/** A command's output and why it gave none; a detector exits non-zero when it finds something, so only no output is a failure. */
 function ran(command, args, cwd) {
   return new Promise((resolve) => {
-    execFile(command, args, { cwd, timeout: 240_000, maxBuffer: 32 << 20 }, (error, stdout) => resolve(stdout || ""));
+    execFile(command, args, { cwd, timeout: 240_000, maxBuffer: 32 << 20 }, (error, stdout) => {
+      const why = error?.killed ? "timed out" : (error?.code ?? "no output");
+      resolve({ out: stdout || "", why: stdout ? null : String(why) });
+    });
   });
 }
 
-const parsed = (text, fallback) => {
+/** A detector's JSON, or the reason it cannot be read: a detector that did not run is never a clean scan. */
+function read({ out, why }, pick) {
   try {
-    return JSON.parse(text);
+    const list = pick(JSON.parse(out));
+    return Array.isArray(list) ? { list } : { failed: "its output is not a list of findings" };
   } catch {
-    return fallback;
+    return { failed: why ?? "its output is not JSON" };
   }
-};
+}
 
 async function impeccable(file, url, widths) {
   const one = async (width) => {
-    const out = await ran(file, ["detect", url, "--json", "--viewport", `${width}x${width < 768 ? 844 : 900}`]);
-    return parsed(out, []).map((f) => ({ tool: "Impeccable", id: f.antipattern, level: f.severity, what: f.snippet || f.name, width }));
+    const { list, failed } = read(
+      await ran(file, ["detect", url, "--json", "--viewport", `${width}x${width < 768 ? 844 : 900}`]),
+      (json) => json,
+    );
+    if (failed) return { failed: `Impeccable at ${width} px did not run (${failed})` };
+    return { findings: list.map((f) => ({ tool: "Impeccable", id: f.antipattern, level: f.severity, what: f.snippet || f.name, width })) };
   };
-  return (await Promise.all(widths.map(one))).flat();
+  return Promise.all(widths.map(one));
 }
 
 async function taste(file, url, widths, out) {
-  const text = await ran("node", [file, url, "--widths", widths.join(","), "--json", "--out", path.join(out, "taste")]);
-  return (parsed(text, {}).findings ?? []).map((f) => ({
-    tool: "Taste",
-    id: f.id,
-    level: f.level.toLowerCase(),
-    what: f.message,
-    width: f.width,
-  }));
+  const args = [file, url, "--widths", widths.join(","), "--json", "--out", path.join(out, "taste")];
+  const { list, failed } = read(await ran("node", args), (json) => json.findings);
+  if (failed) return [{ failed: `Taste did not run (${failed})` }];
+  return [
+    { findings: list.map((f) => ({ tool: "Taste", id: f.id, level: String(f.level).toLowerCase(), what: f.message, width: f.width })) },
+  ];
 }
 
 /** Each finding once, with every width it shows at; the widest report of it is the one kept. */
@@ -77,7 +84,9 @@ export function once(findings) {
 
 /** Marks a finding that names a face the product ships: its choice, to be judged in context. */
 export function marked(findings, faces) {
-  const named = (what) => faces.find((face) => String(what).toLowerCase().includes(face.toLowerCase()));
+  // The whole name, never a part of a word: Inter is not named by "interactive".
+  const names = faces.map((face) => [face, new RegExp(`(^|[^\\p{L}])${face.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^\\p{L}])`, "iu")]);
+  const named = (what) => names.find(([, pattern]) => pattern.test(String(what)))?.[0];
   return findings.map((finding) => ({ ...finding, house: named(finding.what) ?? null }));
 }
 
@@ -90,8 +99,17 @@ export function listed(findings, missing = []) {
       const house = f.house ? ` (names ${f.house}, a face the product ships: its choice)` : "";
       return `- ${f.tool} ${f.level} [${f.id}] ${String(f.what).replace(/\s+/g, " ").slice(0, 200)} @ ${f.widths.join(", ")} px${house}`;
     });
-  const absent = missing.map((tool) => `- ${tool}: not installed, so not run`);
+  const absent = missing.map((tool) => (/did not run/.test(tool) ? `- ${tool}` : `- ${tool}: not installed, so not run`));
   return [`Scan: ${findings.length} finding(s), each once.`, ...lines, ...absent].join("\n");
+}
+
+/** The faces the project ships; a project that cannot be read has none, and the scan still stands. */
+function facesOf(folder) {
+  try {
+    return houseOf(folder).faces.map(([face]) => face);
+  } catch {
+    return [];
+  }
 }
 
 async function main(argv) {
@@ -101,20 +119,32 @@ async function main(argv) {
     console.error("usage: node scan.mjs <url> [--widths 1440,390] [--page] [--out .pomeranian/review/scan.md]");
     return 2;
   }
+  // A detector reads a page that does not answer as an empty one: that is no scan.
+  const answers = await fetch(url, { signal: AbortSignal.timeout(15_000) }).then(
+    (response) => response.ok,
+    () => false,
+  );
+  if (!answers) {
+    console.error(`scan: ${url} does not answer, so nothing was scanned. Serve the build first.`);
+    return 2;
+  }
   const widths = flag("--widths", "1440,390").split(",").map(Number);
   const out = path.resolve(flag("--out", ".pomeranian/review/scan.md"));
   mkdirSync(path.dirname(out), { recursive: true });
   const tools = { Impeccable: located("impeccable"), Taste: argv.includes("--page") ? located("taste") : undefined };
   const missing = Object.keys(tools).filter((tool) => tools[tool] === null);
-  const found = await Promise.all([
-    tools.Impeccable ? impeccable(tools.Impeccable, url, widths) : [],
-    tools.Taste ? taste(tools.Taste, url, widths, path.dirname(out)) : [],
-  ]);
-  const faces = houseOf(process.cwd()).faces.map(([face]) => face);
-  const text = listed(marked(once(found.flat()), faces), missing);
+  const ranAll = (
+    await Promise.all([
+      tools.Impeccable ? impeccable(tools.Impeccable, url, widths) : [],
+      tools.Taste ? taste(tools.Taste, url, widths, path.dirname(out)) : [],
+    ])
+  ).flat();
+  const failed = ranAll.filter((one) => one.failed).map((one) => one.failed);
+  const text = listed(marked(once(ranAll.flatMap((one) => one.findings ?? [])), facesOf(process.cwd())), [...missing, ...failed]);
   writeFileSync(out, `${text}\n`);
   console.log(`${text}\nWritten to ${path.relative(process.cwd(), out)}.`);
-  return 0;
+  // A detector that was there and did not run is a failed scan, not a clean one.
+  return failed.length ? 1 : 0;
 }
 
 if (isMain(import.meta.url)) process.exitCode = await main(process.argv.slice(2));

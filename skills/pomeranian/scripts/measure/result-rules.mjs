@@ -183,6 +183,9 @@ const LENIENT = new Set(["quick", "layout"]);
 // serve the build when its work calls for them: below `thorough`, "not needed:" with the
 // reason is enough, so no tool is loaded only to satisfy the record.
 const CORE = new Set(["critique", "directions", "picture", "polish"]);
+// The brief's effort stands over the result's: a run cannot declare itself a lighter one.
+const briefSays = (briefText, effort) => new RegExp(`effort\\W+${effort}\\b`, "i").test(briefText ?? "");
+const thorough = (effort, briefText) => effort === "thorough" || briefSays(briefText, "thorough");
 const NOT_NEEDED = /^\s*not needed\s*:\s*(\S+\s+){3,}\S+/i;
 const words = (text) =>
   text
@@ -196,10 +199,10 @@ function refused(entry, effort, briefText, routed, mode) {
   if (routed?.options && FLOOR.test(why)) return null;
   // A lenient effort counts only when the brief itself asks for it; a run cannot declare its own.
   if (LENIENT.has(effort) && (briefText === undefined || new RegExp(`effort\\W+${effort}\\b`, "i").test(briefText))) return null;
-  if (effort !== "thorough" && routed && !CORE.has(routed.part) && NOT_NEEDED.test(why)) return null;
+  if (!thorough(effort, briefText) && routed && !CORE.has(routed.part) && NOT_NEEDED.test(why)) return null;
   if (/^evaluating\b/i.test(why)) return mode === "evaluate" ? null : "evaluating is accepted only when result.mode is evaluate";
   if (!ACCEPTED.test(why))
-    return `skipped_why "${why}" is not accepted at ${effort} effort: start it with "not installed", "needs a person", "brief:" and its words${routed && !CORE.has(routed.part) && effort !== "thorough" ? ', or "not needed:" and why' : ""}`;
+    return `skipped_why "${why}" is not accepted at ${effort} effort: start it with "not installed", "needs a person", "brief:" and its words${routed && !CORE.has(routed.part) && !thorough(effort, briefText) ? ', or "not needed:" and why' : ""}`;
   if (/^not installed/i.test(why) && routed?.installed) return "it is installed";
   const quote = /^brief\s*:\s*(.*)$/is.exec(why)?.[1];
   if (quote !== undefined && briefText !== undefined) {
@@ -320,8 +323,8 @@ export function reviewProblems(result, routing, resultFile) {
  * Coverage: what was walked out of how much, so a narrow run is seen at once. With a brief,
  * the result says it; what was left out is named in not_verified.
  */
-export function coverageProblems(result, routing) {
-  if (!routing || result.mode === "evaluate" || LENIENT.has(result.effort)) return [];
+export function coverageProblems(result, routing, briefText) {
+  if (!routing || result.mode === "evaluate" || (LENIENT.has(result.effort) && briefSays(briefText, result.effort))) return [];
   const { walked, of } = result.coverage ?? {};
   if (!Number.isInteger(walked) || !Number.isInteger(of))
     return ["result.coverage is missing: how many screens or states were walked, out of how many"];

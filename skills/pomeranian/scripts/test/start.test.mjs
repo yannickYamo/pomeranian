@@ -8,6 +8,10 @@ const means = "installs, network, image generation allowed";
 
 test("a template in the project is the house, and a second look beside it is a blocker", () => {
   const [house] = startNotes({ means }, { ...none, references: ["design_refs/"], faces: [["Inter", 4]] });
+  assert.match(
+    startNotes({ means }, { ...none, faces: [["Geist", 1]], colours: ["--background #fff", "--foreground #111"] })[0],
+    /^House: none found/,
+  );
   assert.match(house, /^House: found \(template and brand files design_refs\/; faces Inter\)\. Build on it/);
 });
 
@@ -21,15 +25,13 @@ test("a means the brief withholds caps the run, by name", () => {
   assert.match(startNotes({}, none)[1], /^Capped: the brief's Means line is empty/);
   assert.match(startNotes({ means: "installs allowed; no image generation" }, none)[1], /^Capped: the brief refuses image generation/);
   assert.equal(startNotes({ means }, none).length, 1);
+  assert.equal(startNotes({ means: "there is no network restriction; installs yes; no image limits" }, none).length, 1);
 });
 
-test("the screens line opens with its count", () => {
-  assert.deepEqual(["17 slides: ...", "one page. Ranked", "Three screens", "the shelf, then the tracker"].map(screenCount), [
-    17,
-    1,
-    3,
-    null,
-  ]);
+test("the screens line opens with its count: a number and its noun", () => {
+  const counts = (lines) => lines.map(screenCount);
+  assert.deepEqual(counts(["17 slides: ...", "one page. Ranked", "Three screens", "the shelf, then the tracker"]), [17, 1, 3, null]);
+  assert.deepEqual(counts(["404 page and home", "Ten-year plan page", "one. Leads: the shifts"]), [null, null, null]);
 });
 
 test("many screens get a checkpoint; a few, or a look already approved, do not", () => {

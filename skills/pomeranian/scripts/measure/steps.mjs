@@ -103,6 +103,8 @@ export async function walkSteps(steps, { page, options, run, width, phone, state
     const lost = (await page.evaluate(() => window.__pomeranianFocusLost?.())) ?? [];
     const silent = (await page.evaluate((keep) => window.__pomeranianSilent?.(keep), loading)) ?? [];
     const presses = pressed.count - before;
+    // Waiting for a scroll to stop is the measure's care, not the customer's time.
+    measuring += settled?.still ?? 0;
     const seconds = (Date.now() - started - measuring) / 1000;
     const from = Date.now();
     await page.waitForTimeout(250);
