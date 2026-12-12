@@ -456,7 +456,7 @@
           "name": "physics",
           "kind": "skill",
           "action": "Rigid bodies.",
-          "if": "objects fall, stack or collide",
+          "if": "objects fall, stack, collide or are pushed by the pointer",
           "tool": "r3f-rapier"
         },
         {
@@ -553,7 +553,7 @@
       "serves": ["picture-by-tools", "world"],
       "takes": ["picture-spec", "tokens"],
       "gives": ["picture"],
-      "practice": "Isometric line scene, exploded layer stack, soft 3D diorama, product stage or scroll film from kit/src/scenes, fed the product's own objects.",
+      "practice": "Isometric line scene, exploded layer stack, soft 3D diorama, physics shapes, product stage or scroll film from kit/src/scenes, fed the product's own objects.",
       "not": "a photographic world",
       "install": "the kit (kit/README.md)",
       "proof": {
@@ -2861,12 +2861,12 @@
       "stage": "motion",
       "part": "signature piece",
       "kind": "npm",
-      "when": [],
+      "when": ["showcase", "picture+delight"],
       "serves": ["peak-end"],
       "takes": ["direction", "tokens", "components"],
       "gives": ["motion"],
-      "practice": "Rigid bodies in a 3D scene: a few dozen simple colliders at most, damping so bodies settle and sleep, the pointer as a kinematic body that pushes, the simulation paused off screen and under reduced motion.",
-      "not": "no 3D scene",
+      "practice": "Rigid bodies in a React Three Fiber scene, tuned so the scene ends: bodies drift in, collide, rest within about six seconds and sleep. Primitive colliders (ball, capsule, round cuboid, round cone, round cylinder), never a mesh collider on a moving body; for floating shapes, zero gravity and a spring pull to the centre applied each step before the engine steps, capped, weaker on a body at rest, and never waking a sleeping one; linear damping near 2.4 and angular near 2.5; a pile that still crawls is put to sleep; the pointer as a kinematic body moved to its place, never a force; Physics with updateLoop independent under a Canvas with frameloop demand, so a frame is drawn only while a body is awake, and paused off screen and in a hidden tab; fewer bodies on a phone (about 12 for 24); the engine in its own lazy chunk; under reduced motion and where WebGL fails, the rest pose as a still with nothing simulated. Start from kit/src/components/scenes/shapes.",
+      "not": "no 3D scene; a work screen; bodies that never settle; anything a person must read or press while it moves",
       "install": "npm i @react-three/rapier",
       "proof": {
         "packages": ["@react-three/rapier"]

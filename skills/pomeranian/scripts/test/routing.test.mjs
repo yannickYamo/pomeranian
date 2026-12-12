@@ -7,7 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { contradictions, toolLedger, toolProblems, toolSummary, unbacked } from "../measure/result-rules.mjs";
-import { EFFECTS, namedEffects, route, TABLE, toolDirs } from "../measure/routing.mjs";
+import { EFFECTS, namedEffects, registryTool, route, TABLE, toolDirs } from "../measure/routing.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const fixture = (name) => path.join(here, "../fixtures", name);
@@ -339,6 +339,36 @@ test("the brief's Asked line routes the user's named effects without --ask, so t
     route("- **Register:** public page\n- **Needs:** picture\n", undefined, "a page with a dithered hero").asked,
   );
   assert.ok(route(brief).asked.length > 0);
+});
+
+test("a hero of soft 3D shapes routes React Three Fiber with the physics tool and the kit's scene, never on a work screen", () => {
+  const brief =
+    "- **Asked:** a hero of soft 3D shapes that react to the cursor\n- **Register:** public page\n- **Job:** sign up\n- **Needs:** none\n";
+  const routing = route(brief, tools);
+  assert.ok(routing.asked.includes("physics shapes"), routing.asked.join());
+  // Naming the effect is what calls for a picture: the Needs line asked for none.
+  const picture = routing.tools.find((t) => t.tool === "picture");
+  assert.match(picture.why, /asked for physics shapes: React Three Fiber \(or @react-three\/rapier for the bodies; the kit's shapes scene/);
+  for (const value of ["zero gravity", "damping", "kinematic", "sleep", "pixel ratio capped at 2", "reduced motion", "WebGL fails"])
+    assert.ok(picture.why.includes(value), `the practice leaves out ${value}`);
+  for (const id of ["react-three-fiber", "kit-scenes"]) assert.ok(picture.options.includes(id), `${id} is not an option for the picture`);
+  // The physics tool comes with React Three Fiber's tree, under the name the effect gives it.
+  assert.ok(picture.optionTrees["react-three-fiber"].reaches.includes("r3f-rapier"));
+  assert.equal(registryTool("@react-three/rapier").id, "r3f-rapier");
+  assert.match(registryTool("r3f-rapier").practice, /never waking a sleeping one/);
+  // Each phrase a person might use names it.
+  for (const words of ["floating shapes behind the headline", "a physics playground", "pastel shapes that collide", "bouncing shapes"])
+    assert.ok(
+      namedEffects(words).some((e) => e.name === "physics shapes"),
+      words,
+    );
+  // As a signature piece it is offered on a showcase, and never on a screen people work in.
+  const offered = (text) => route(text, tools).tools.some((t) => t.options?.includes("r3f-rapier"));
+  assert.equal(offered("Register: showcase\nJob: learn who he is\nNeeds: none\n"), true);
+  assert.equal(
+    offered(appBrief.replace("Needs:** forms", "Needs:** forms, picture, motion") + "- **Delight moment:** the first parcel sent\n"),
+    false,
+  );
 });
 
 test("with its own home (CLAUDE_CONFIG_DIR), Claude Code's skills are looked for there, never in the user's", () => {

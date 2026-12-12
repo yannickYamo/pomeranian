@@ -623,6 +623,27 @@
       "not": "anything a person must read or press while it moves"
     },
     {
+      "name": "physics shapes",
+      "kind": "picture",
+      "words": [
+        "3d shapes",
+        "floating shapes",
+        "bouncing shapes",
+        "pastel shapes",
+        "soft shapes",
+        "clay shapes",
+        "primitive shapes",
+        "physics playground",
+        "shapes that react to the cursor",
+        "shapes that react to the pointer",
+        "shapes that collide"
+      ],
+      "tool": "React Three Fiber",
+      "also": "@react-three/rapier for the bodies; the kit's shapes scene (kit/src/components/scenes/shapes) as the start",
+      "practice": "about 24 shapes on a desktop and 12 on a phone, sizes mixed (a few large, most middling); a long lens (a field of view near 16 degrees from far back) or an orthographic camera, looking slightly down; an environment of light panels (drei's Lightformer, no image file) plus one key light casting soft shadows, and a floor shadow under the pile; matte paint (roughness near 0.7, no metal), a clear coat on a few; pastels near OKLCH lightness 0.84 and chroma 0.07 to 0.11, taken from the tokens, under neutral tone mapping; zero gravity and a spring pull to the centre (about 5 per unit, stiffer in depth, capped, weaker on a body at rest); linear damping near 2.4 and angular near 2.5, so the pile rests within about six seconds and is put to sleep; a pull that never wakes a sleeping body; the pointer as a kinematic ball that pushes; primitive colliders; frames on demand, the engine stopped off screen and in a hidden tab; pixel ratio capped at 2 (1.5 on a phone); the canvas lazy and aria-hidden, the words and the action in the page; the composed still, with nothing simulated, under reduced motion, while loading and where WebGL fails",
+      "not": "a work screen; shapes that never settle; a canvas that carries the page's only message"
+    },
+    {
       "name": "camera path",
       "kind": "motion",
       "words": ["camera path", "camera move", "fly through", "flythrough", "camera on scroll", "orbit on scroll", "dolly"],
