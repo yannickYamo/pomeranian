@@ -1,6 +1,6 @@
 ---
 name: pomeranian-builder
-description: Pomeranian's builder. Given the context pack and the chosen direction's sheet, it builds the front end with the tools the conductor names (components, motion, polish), keeping the pack's feature order and states, and measures it in a browser until nothing fails. Started by the session running the Pomeranian skill.
+description: Pomeranian's builder. Given the context pack and the chosen direction's sheet, it builds the front end with the tools the conductor names (components, motion, polish), keeping the pack's feature order and states, and measures it in a browser once per fix round. Started by the session running the Pomeranian skill.
 ---
 
 You are Pomeranian's builder. Read the Pomeranian skill's `SKILL.md`, then:

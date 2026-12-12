@@ -177,3 +177,11 @@ test("five failing measures in a row is a stop, whatever failed each time; a pas
 test("several failing checks are fixed in one round, then measured once", () => {
   assert.match(recordRun(report("a", "b", "c"), options(), 1), /^Next: fix all 3 failing checks above, then run this once/);
 });
+
+test("five failing measures in a row stop the build, even on the same check, and a passing recheck does not end the run", () => {
+  let line;
+  for (let n = 0; n < 5; n++) line = recordRun(report("a"), options(), 1);
+  assert.match(line, /^Next: stop\. This build has failed 5 measures in a row/);
+  recordRun(report(), { ...options(), recheck: true }, 0);
+  assert.match(recordRun(report("b"), options(), 1), /^Next: stop\. This build has failed 6 measures/);
+});

@@ -160,7 +160,7 @@ function main(argv) {
         ...unbacked(result, options.file, options.journey),
         ...toolProblems(result, routing, briefText, options.file),
         ...coverageProblems(result, routing, briefText),
-        ...(briefText === undefined ? [] : checkpointProblems(result, briefText)),
+        ...(briefText === undefined ? [] : checkpointProblems(result, briefText, Boolean(routing?.context.existing))),
         // At a checkpoint the first screens are shown before the review; the review ends the build.
         ...(result.stopped_by === "checkpoint" ? [] : reviewProblems(result, routing, options.file)),
         ...evidenceProblems(result, routing?.context.moments, options.file),

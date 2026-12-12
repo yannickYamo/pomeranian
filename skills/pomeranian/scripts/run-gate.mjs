@@ -56,10 +56,12 @@ export function commands(lines) {
       } else if (part.type === "tool_use" && part.name === "Bash" && part.input?.command) {
         const run = { command: part.input.command, output: "" };
         // A brief written from the shell (a heredoc, tee) starts a run as one written with a tool does.
-        const written = /(?:>|\btee\s+(?:-a\s+)?)\s*("[^"]*brief[^/"]*\.md"|'[^']*brief[^/']*\.md'|[^\s;&|<>]*brief[^/\s;&|<>]*\.md)/i.exec(
-          run.command,
-        );
-        if (written) run.brief = written[1].replace(/^["']|["']$/g, "");
+        // Written, not read or named: a redirect or tee whose target is brief.md or <name>-brief.md.
+        const written = /(?:(?:^|[\s;&|(])>>?|\btee\s+(?:-a\s+)?)\s*("[^"]*"|'[^']*'|[^\s;&|<>]+)/gi;
+        const target = [...run.command.matchAll(written)]
+          .map((m) => m[1].replace(/^["']|["']$/g, ""))
+          .find((file) => /(^|[/_. -])brief\.md$/i.test(file));
+        if (target) run.brief = target;
         byId.set(part.id, run);
         runs.push(run);
       } else if (part.type === "tool_result" && byId.has(part.tool_use_id)) {
@@ -77,7 +79,7 @@ export function commands(lines) {
  */
 export function held(runs, used = null, claims = () => [], verify = (run) => run.output) {
   // Routing a brief, or writing one, starts a run; measured or not, it ends on a checked result.
-  const routedAt = runs.findLastIndex((r) => r.brief || /\broute\.mjs\s+(?!-)[^\s|;&]/.test(r.command));
+  const routedAt = runs.findLastIndex((r) => r.brief || /\broute\.mjs\s+(?!--(?:effects|tool|table|help)\b)[^\s|;&]/.test(r.command));
   if (routedAt < 0) return null;
   const brief = runs[routedAt].brief ?? runs[routedAt].command.match(/route\.mjs\s+("[^"]+"|'[^']+'|\S+)/)?.[1] ?? "<brief>";
   const checks = runs.slice(routedAt + 1).filter((r) => /\bresult-check\.mjs\b/.test(r.command) && /--brief\b/.test(r.command));

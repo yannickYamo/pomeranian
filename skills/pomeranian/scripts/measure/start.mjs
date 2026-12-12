@@ -35,26 +35,17 @@ function houseNote(house, fields) {
   return "House: none found in the project and no Reference in the brief, so the direction is dealt new. Say so first in the hand-over: if a template exists, it was not here.";
 }
 
-/** What the brief's Means line withholds; the look is capped by it and the hand-over opens with it. */
+/**
+ * The brief's Means line, as written: what it withholds caps the look. It is shown, never
+ * interpreted here, since "no image generation needed" and "no image generation" differ by a word.
+ */
 function capNotes(fields) {
-  // "No limits on installs" refuses nothing.
-  const means = (fields.means ?? "").replace(/\bno\b[^;,.]*\b(limits?|restrictions?)\b/gi, " ");
-  if (!means.trim())
+  const means = (fields.means ?? "").trim();
+  if (!means)
     return [
       "Capped: the brief's Means line is empty, so installs, network and image generation count as refused. Fill it, or say first in the hand-over what was capped.",
     ];
-  // Refused only when the line says so outright: "image generation allowed, none needed" refuses nothing.
-  const refused = [
-    /\b(no|without) (installs?|network|downloads?)\b|\b(installs?|network|downloads?)\W+(refused|blocked|not allowed|none)\b/i.test(
-      means,
-    ) && "installs or network",
-    /\b(no|without( an?)?) image(?! generat\w+ (is |was )?needed)|\bimage generat\w+\W+(refused|blocked|not allowed|none\b(?! needed))/i.test(
-      means,
-    ) && "image generation",
-  ].filter(Boolean);
-  return refused.length
-    ? [`Capped: the brief refuses ${refused.join(" and ")}, so the picture and the tools are capped. Say so first in the hand-over.`]
-    : [];
+  return [`Means: ${means} What it withholds (installs, network, image generation) caps the look: the hand-over opens with it.`];
 }
 
 /** The checkpoint line for work of many screens, unless the brief says the look was already approved. */
@@ -78,16 +69,23 @@ export function briefNotes(folder) {
   try {
     const brief = BRIEFS.map((name) => path.join(folder, name)).find((file) => existsSync(file));
     // Once a build is being measured, the files it wrote are no evidence of a house: only the brief's lines are read.
-    return brief ? startNotes(readBrief(readFileSync(brief, "utf8")), houseOf(folder)).slice(1) : [];
+    const fields = brief ? readBrief(readFileSync(brief, "utf8")) : {};
+    // A brief of this skill has its Asked and Screens lines; any other brief.md is not ours to read.
+    return fields.asked && fields.screens ? startNotes(fields, houseOf(folder)).slice(1) : [];
   } catch {
     return [];
   }
 }
 
-/** With a brief of many screens, the look is shown at a checkpoint before the rest is built: the result says so, or the brief says it was approved. */
-export function checkpointProblems(result, briefText) {
+/**
+ * With a brief of many screens, the look is shown at a checkpoint before the rest is built.
+ * Only a new product handed over as "ship" is refused for skipping it: a stop for a limit or
+ * no progress, an existing product, an evaluation and a quick or layout pass are not.
+ */
+export function checkpointProblems(result, briefText, existing = false) {
   const fields = readBrief(briefText ?? "");
-  if (!checkpointNote(fields).length || result.mode === "evaluate" || result.stopped_by === "checkpoint") return [];
+  const light = /effort\W+(quick|layout)\b/i.test(briefText ?? "");
+  if (!checkpointNote(fields).length || result.stopped_by !== "ship" || result.mode === "evaluate" || existing || light) return [];
   return [
     `the brief has ${screenCount(fields.screens)} screens and no checkpoint was shown: hand over the system and the first ${CHECKPOINT_PAST} with stopped_by "checkpoint", and build the rest once the brief's Checkpoint line says approved`,
   ];

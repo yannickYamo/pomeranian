@@ -133,6 +133,18 @@ test("a brief written from the shell starts a run as one written with a tool doe
   assert.match(held(commands([...heredoc, ...measure])), /routed or wrote \.pomeranian\/BRIEF\.md, and its result has not passed/);
   assert.match(held(commands(ran('printf "x" | tee "docs/design brief.md"'))), /wrote docs\/design brief\.md/);
   assert.equal(held(commands([...ran("cat .pomeranian/BRIEF.md"), ...measure])), null);
+  // Naming a brief, or writing a file whose name only contains the word, writes no brief.
+  for (const other of [
+    "node build.js 2>brief-errors.md",
+    'git commit -m "notes -> BRIEF.md updated"',
+    "ls > debrief.md",
+    "git log > docs/briefing-notes.md",
+  ])
+    assert.equal(held(commands([...ran(other), ...measure])), null, other);
+});
+
+test("routing a brief with a flag before it is still routing", () => {
+  assert.match(held(commands([...ran("node scripts/route.mjs --json BRIEF.md"), ...measure])), /routed or wrote/);
 });
 
 test("asking the router for its help or a tool's card routes no brief", () => {

@@ -8,6 +8,7 @@ import { answerSeen } from "./probes/answer.mjs";
 import { firstErrorFocus } from "./probes/focus.mjs";
 import { inPage, REAL_PAGE } from "./probes/helpers.mjs";
 import { firstLine, push } from "./report.mjs";
+import { takeShift } from "./probes/speed.mjs";
 import { recordState, settle } from "./state.mjs";
 
 const SILENT =
@@ -64,6 +65,8 @@ async function passedBefore(page, loading) {
     (keep) => (window.__pomeranianPressTimes?.(), window.__pomeranianFocusLost?.(), window.__pomeranianSilent?.(keep)),
     loading,
   );
+  // Its layout shift is taken too, or the next measured state would be charged with it.
+  await page.evaluate(takeShift);
   return { fail: {}, warn: {}, info: {}, passedBefore: true };
 }
 
@@ -112,6 +115,7 @@ export async function walkSteps(steps, { page, options, run, width, phone, state
     // A recheck walks through a state that passed last time without measuring it again:
     // what passed is validated, and the full measure that ends the round reads it all.
     if (options.recheck && !options.failed?.[width]?.states.includes(key)) {
+      measuring += settled?.still ?? 0;
       states[(latest = key)] = await passedBefore(page, loading);
       return;
     }

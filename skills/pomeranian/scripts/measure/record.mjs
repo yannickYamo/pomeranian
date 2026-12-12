@@ -133,7 +133,10 @@ const sameSubject = (previous, options) =>
 export function recordStopped(reason) {
   try {
     mkdirSync(path.dirname(recordFile()), { recursive: true });
-    writeFileSync(recordFile(), JSON.stringify({ at: new Date().toISOString(), exit: 2, states: 0, stopped: reason }, null, 2));
+    // A run that could not start keeps the history of the build it could not measure.
+    const { url, how, count, streaks, failingRuns, failed } = readPrevious(recordFile()) ?? {};
+    const kept = { url, how, count, streaks, failingRuns, failed };
+    writeFileSync(recordFile(), JSON.stringify({ at: new Date().toISOString(), exit: 2, states: 0, stopped: reason, ...kept }, null, 2));
   } catch {
     // Nothing to keep: the command itself is what failed.
   }
@@ -167,7 +170,8 @@ export function recordRun(report, options, exit, walked, passes) {
     // Kept across runs of one address: how often it was measured, and how long each check has failed.
     count: (sameSubject(previous, options) ? (previous.count ?? 0) : 0) + 1,
     streaks: streaksOf(failingOf(report), previous, options),
-    failingRuns: exit ? (sameSubject(previous, options) ? (previous.failingRuns ?? 0) : 0) + 1 : 0,
+    // A recheck that passes proves nothing yet, so it does not end a run of failures; a passing full measure does.
+    failingRuns: (sameSubject(previous, options) ? (previous.failingRuns ?? 0) : 0) * (exit || options.recheck ? 1 : 0) + (exit ? 1 : 0),
     offending: offendingOf(report),
     project: { folder: process.cwd(), fingerprint: fingerprint(process.cwd()) },
   };
@@ -185,9 +189,9 @@ export function recordRun(report, options, exit, walked, passes) {
     record.failing.length &&
     previous.failing?.join("\n") === record.failing.join("\n") &&
     !(record.offending < (previous.offending ?? record.offending));
-  if (same) return `Next: the same checks failed as in the run before (no progress). Change the approach, or stop and report them.`;
   if (record.failingRuns >= FAILING_RUNS)
     return `Next: stop. This build has failed ${record.failingRuns} measures in a row. Hand it over now with what still fails as blockers (stopped_by: "no progress"): another round is the owner's call.`;
+  if (same) return `Next: the same checks failed as in the run before (no progress). Change the approach, or stop and report them.`;
   const stuck = record.failing.find((check) => record.streaks[check] >= STUCK_AFTER);
   if (stuck)
     return `Next: stop measuring for "${stuck}": it has failed ${record.streaks[stuck]} runs in a row. Hand it over as a blocker (stopped_by: "no progress"), or change the approach once.`;
