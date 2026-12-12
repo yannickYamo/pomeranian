@@ -30,6 +30,25 @@ export function pressTracker(h) {
     return lost.splice(0);
   };
   const ROLES = `${h.CONTROL},[role=option],[role=menuitemcheckbox],[role=menuitemradio],[role=combobox],[role=slider],[role=treeitem],[role=gridcell],[role=searchbox],[role=textbox],[role=spinbutton]`;
+  // From each press to the first change the page makes, kept for the walk to judge. A
+  // press that changes nothing the page can observe (a focus ring, a navigation) is not timed.
+  const times = [];
+  const watching = new Set();
+  window.__pomeranianPressTimes = () => {
+    for (const observer of watching) observer.disconnect();
+    watching.clear();
+    return times.splice(0);
+  };
+  const timePress = (what) => {
+    const start = performance.now();
+    const observer = new MutationObserver(() => {
+      observer.disconnect();
+      watching.delete(observer);
+      requestAnimationFrame(() => times.push({ what, ms: Math.round(performance.now() - start) }));
+    });
+    watching.add(observer);
+    observer.observe(document.documentElement, { subtree: true, childList: true, attributes: true, characterData: true });
+  };
   let lastReal = 0;
   const press = (event) => {
     settleFocus();
@@ -37,6 +56,7 @@ export function pressTracker(h) {
     lastPressed = last ?? lastPressed;
     const on = event.type === "keydown" ? document.activeElement : event.target;
     const control = on?.closest?.(ROLES) ?? null;
+    timePress(h.label(control ?? on));
     window.__pomeranianPress?.({
       role: Boolean(control),
       name: Boolean(control && h.accessibleText(control)),

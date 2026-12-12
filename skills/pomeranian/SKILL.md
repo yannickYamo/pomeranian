@@ -9,8 +9,7 @@ compatibility: Any agent that reads skills. The measure needs Node 22 or later a
 
 Most front ends made with AI look like a template, show everything at once and answer a
 question nobody asked. Pomeranian prevents it: it starts from the customer, decides what
-each screen leads with and hides, and gives each product a world of its own. The best
-tools make the art, picked by context.
+each screen leads with and hides, and gives each product a world of its own.
 
 ## Calling it
 
@@ -40,7 +39,8 @@ tools make the art, picked by context.
 
 1. **Read first:** the project's files, tokens, `.pomeranian/rulings.md` if present, and
    `DESIGN.md`: its Patterns and Corrections are the product's memory, and a new screen
-   follows them.
+   follows them. `scripts/house.mjs` prints the faces, colours and kit it ships:
+   the brand, never a tell.
 2. **The customer.** `references/customer.md`: six questions, each with your suggested
    answer, asked once; no answer keeps the suggestion. Where the product
    takes money or asks for consent: section 11.
@@ -112,8 +112,7 @@ steps unless asked.
   round adds `--recheck`. Without node or a browser, say so in the hand-over.
 - `scripts/tune.mjs` tunes a picture's dials beside its reference crop.
 - `kit/` in the repository holds components proven in every state, light and dark.
-- `optional/` holds a heavier process: a staged run (`optional/run.md`) and briefs for
-  fresh reviewers (`optional/reviewer-briefs.md`).
+- `optional/` holds a staged run and briefs for fresh reviewers.
 
 ## What it does not do
 

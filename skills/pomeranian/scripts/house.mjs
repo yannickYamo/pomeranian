@@ -1,0 +1,105 @@
+#!/usr/bin/env node
+// pomeranian: what the product already ships, read from its own files.
+//
+//   node house.mjs [project folder]
+//
+// A product that exists has a look: its faces, its colours, its components. A build that
+// does not read them invents a second identity, and a critic's house rule then flags the
+// first as a mistake. This prints what the project's styles and settings already use, for
+// the brief's House line. What it lists is chosen: built on, never replaced, never a tell.
+// It reads source text only: no browser, no network, nothing written.
+
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import path from "node:path";
+import { isMain } from "./measure/main.mjs";
+
+const SKIP = new Set(["node_modules", "dist", "build", "out", "coverage", "vendor", "public"]);
+const STYLED = /\.(css|scss|less|html|vue|svelte|astro|[jt]sx?|mjs|cjs)$/;
+const GENERIC = new Set(["serif", "sans-serif", "monospace", "system-ui", "inherit", "initial", "unset", "cursive", "fantasy"]);
+const MAX_FILES = 4000;
+
+/** The project's own source files that can carry style, dot-folders and build output left out. */
+function sources(folder) {
+  const found = [];
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name.startsWith(".") || SKIP.has(entry.name) || found.length >= MAX_FILES) continue;
+      const at = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(at);
+      else if (STYLED.test(entry.name) && statSync(at).size < 400_000) found.push(at);
+    }
+  };
+  walk(folder);
+  return found;
+}
+
+// A count per name, most used first.
+const tally = (names) => [...names.reduce((m, n) => m.set(n, (m.get(n) ?? 0) + 1), new Map())].sort((a, b) => b[1] - a[1]);
+
+/** The faces a text names: font-family lists, @font-face, and fonts loaded by a framework or package. */
+export function facesIn(text) {
+  const faces = [];
+  // The first name of a stack is the face chosen; the rest are its fallbacks.
+  for (const [, list] of text.matchAll(/font-family\s*:\s*([^;}{]+)/gi))
+    faces.push(
+      list
+        .split(",")[0]
+        .trim()
+        .replace(/^["']|["']$/g, ""),
+    );
+  for (const [, name] of text.matchAll(/["']@fontsource(?:-variable)?\/([a-z0-9-]+)/gi)) faces.push(name.replace(/-/g, " "));
+  for (const [, names] of text.matchAll(/import\s*\{([^}]+)\}\s*from\s*["']next\/font\/google["']/g))
+    for (const name of names.split(",")) faces.push(name.trim().replace(/_/g, " "));
+  return faces.filter(
+    (name) => /^[\p{L}][\p{L}\p{N} ._-]*$/u.test(name) && !GENERIC.has(name.toLowerCase()) && !/^(blinkmac|ui-)/i.test(name),
+  );
+}
+
+/** The colours a text sets as custom properties: `--name: <colour>`. */
+export function coloursIn(text) {
+  return [...text.matchAll(/(--[\w-]+)\s*:\s*(#[0-9a-f]{3,8}\b|(?:rgb|hsl|oklch|oklab|lab|lch)a?\([^)]*\))/gi)].map(
+    ([, name, value]) => `${name} ${value}`,
+  );
+}
+
+/** What the project in `folder` already ships: faces, colour tokens, its component kit and design files. */
+export function houseOf(folder) {
+  const texts = sources(folder).map((file) => readFileSync(file, "utf8"));
+  const has = (name) => existsSync(path.join(folder, name));
+  let packages = {};
+  try {
+    const pkg = JSON.parse(readFileSync(path.join(folder, "package.json"), "utf8"));
+    packages = { ...pkg.dependencies, ...pkg.devDependencies };
+  } catch {
+    // no package file: a plain page
+  }
+  const kits = [
+    "tailwindcss",
+    "@radix-ui/themes",
+    "@mui/material",
+    "@chakra-ui/react",
+    "antd",
+    "bootstrap",
+    "@mantine/core",
+    "motion",
+    "gsap",
+  ];
+  return {
+    faces: tally(texts.flatMap(facesIn)).slice(0, 6),
+    colours: [...new Set(texts.flatMap(coloursIn))].slice(0, 16),
+    kit: [...(has("components.json") ? ["shadcn (components.json)"] : []), ...kits.filter((name) => packages[name])],
+    files: ["DESIGN.md", "PRODUCT.md", "AGENTS.md", "CLAUDE.md"].filter(has),
+  };
+}
+
+function print({ faces, colours, kit, files }) {
+  if (!faces.length && !colours.length && !kit.length && !files.length)
+    return console.log("House: nothing shipped yet. The look is the brief's to choose.");
+  console.log("House (what the product already ships: chosen, built on, never a tell):");
+  if (faces.length) console.log(`- Faces: ${faces.map(([name, n]) => `${name} (${n})`).join(", ")}`);
+  if (colours.length) console.log(`- Colour tokens: ${colours.join("; ")}`);
+  if (kit.length) console.log(`- Built with: ${kit.join(", ")}`);
+  if (files.length) console.log(`- Read first: ${files.join(", ")}`);
+}
+
+if (isMain(import.meta.url)) print(houseOf(path.resolve(process.argv[2] ?? ".")));

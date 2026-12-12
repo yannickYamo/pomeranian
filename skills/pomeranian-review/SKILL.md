@@ -16,8 +16,8 @@ compatibility: Any agent that reads skills. Used with the pomeranian skill, whic
 Run no step the change does not need. **It is not done until every step it needs has
 run.**
 
-A build that passes its measurements can still look unfinished: lines that miss their
-edge, body text at two sizes. The critics catch what the detectors do not.
+A build that passes its measurements can still look unfinished; the critics catch what
+the detectors do not.
 
 ## Before anything
 
@@ -36,7 +36,7 @@ edge, body text at two sizes. The critics catch what the detectors do not.
 
 1. **scan.** The detectors (Impeccable `detect`, Taste's checker on a public page,
    `measure.mjs` with the steps file); fix every failure, a tell toward the world, never
-   toward neutral. A clean scan is a floor, not a finish.
+   toward neutral. A face or colour it ships is never a finding. A clean scan is a floor, not a finish.
 2. **layout.** Does every block share the same left and right edge as the block above
    and below it? A difference at any width is a finding.
 3. **type.** Count the sizes in use: body text at two sizes, or more than about six sizes

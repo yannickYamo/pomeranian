@@ -69,9 +69,20 @@ export async function settle(page, options, lingering) {
     const fresh = busy.sure.filter((sign) => !lingering.has(sign));
     if (!fresh.length || Date.now() - started >= options.timeoutMs) {
       await finiteAnimationsDone(page);
+      await scrollStill(page);
       return { busy, fresh, waited: Date.now() - started };
     }
     await page.waitForTimeout(250);
+  }
+}
+
+/** Waits, up to 1.5 s, for a smooth scroll to stop, so a state is never read on the way to it. */
+async function scrollStill(page, capMs = 1500) {
+  const where = () => page.evaluate(() => `${scrollX},${scrollY}`).catch(() => "");
+  const until = Date.now() + capMs;
+  for (let last = await where(), now; Date.now() < until; last = now) {
+    await page.waitForTimeout(100);
+    if ((now = await where()) === last) return;
   }
 }
 

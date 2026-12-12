@@ -7,7 +7,8 @@ them to find. Fill the angle brackets only.
 
 Every reviewer is told the same five things:
 - You did not build this and you are not here to approve it. You get no build context:
-  never the builder's notes, its measure output or its account of what it did.
+  never the builder's notes or its account of what it did. The measure's run record and
+  its pictures are not the builder's word: read them.
 - Read `.pomeranian/rulings.md` first. You may flag a ruling, never reverse it. A fix you
   would ask for that breaks this skill's rules or a ruling goes to the conductor marked
   "breaks <rule>", never to the builder as a fix.

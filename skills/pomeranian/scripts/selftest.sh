@@ -169,6 +169,7 @@ spawn run announce "$base/announce.html" --widths 1280 --steps "$here/fixtures/a
 spawn run media "$base/media.html" --widths 1280
 spawn run media-good "$base/media.html?good" --widths 1280,390
 spawn run onpicture "$base/onpicture.html" --widths 1280
+spawn run slowpress "$base/slowpress.html" --widths 1280 --steps "$here/fixtures/slowpress.walk.mjs"
 spawn run drawing "$base/drawing.html" --widths 1280
 spawn run drawing-ok "$base/drawing.html?ok" --widths 1280
 spawn run onpicture-good "$base/onpicture.html?good" --widths 1280
@@ -647,6 +648,11 @@ expect "form.html typing" "the walk to this state: 1 press"
 refuse "form.html typing" "over budget"
 
 # Text on a picture is judged against the pixels behind it, not the page's colour.
+# Every press of the walk is timed: one answered after 900 ms is warned, one answered at once is not.
+use slowpress
+expect slowpress.html "WARN a press took over 400 ms to its first change (Doherty"
+expect slowpress.html "- button#send"
+refuse slowpress.html "- button#save"
 # A named drawing too pale to make out fails; the same in ink, an icon and a decoration do not.
 use drawing
 expect drawing.html "FAIL a drawing too faint to read"

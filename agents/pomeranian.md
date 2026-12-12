@@ -58,8 +58,9 @@ way to start an agent, start the judge as a new run of your own command line, wh
 nothing with this one and may run the measure (`claude -p --allowedTools "Bash(node:*) Read Write"`,
 `codex exec --sandbox workspace-write`, `gemini -p` or your agent's equivalent, its tools allowed),
 given `agents/pomeranian-judge.md`, the brief, the address and the shots, and its report
-written to `.pomeranian/judge-*.md`. A judge you are yourself is a self-review. Start both
-judges together and wait for them in the foreground; never poll for their files.
+written to `.pomeranian/judge-*.md`. A judge you are yourself is a self-review. Start one
+judge with both lenses (two, one lens each, at `thorough`), give it the final shots, the
+run record and the steps file, and wait for it in the foreground; never poll for its file.
 
 **Recheck each fix, prove once.** While repairing, `measure.mjs --recheck` runs only what
 failed and prints each finding once. The round ends on one full measure (a public page
