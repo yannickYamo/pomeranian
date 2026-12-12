@@ -278,22 +278,18 @@ test("a checkpoint is a valid stop only when it says what is left", () => {
   assert.match(contradictions({ ...base, coverage: { walked: 3, of: 3 } })[0], /checkpoint/);
 });
 
-test("below thorough, a tool outside the look's core may be skipped as not needed, with the reason", () => {
+test("below thorough, a tool outside the look's core needs no line in the record; a core tool and a thorough run do", () => {
   const routing = (part) => ({ tools: [{ tool: "numberflow", label: "figures", part, why: "a figure changes", installed: true }] });
   const skipped = (skipped_why, effort) => ({ effort, tools: [{ tool: "numberflow", part: "figures", ran: false, skipped_why }] });
-  assert.deepEqual(toolProblems(skipped("not needed: no figure changes in place here"), routing("figures"), "brief"), []);
-  assert.match(
-    toolProblems(skipped("not needed: short on time"), routing("figures"), "brief")[0],
-    /not accepted .* or "not needed:" and why/,
-  );
+  assert.deepEqual(toolProblems({ tools: [] }, routing("figures"), "brief"), []);
+  assert.deepEqual(toolProblems(skipped("built by hand"), routing("figures"), "brief"), []);
+  assert.match(toolProblems({ tools: [] }, routing("critique"), "brief")[0], /routed tool numberflow not run/);
+  assert.match(toolProblems({ tools: [] }, routing("asked"), "brief")[0], /routed tool numberflow not run/);
+  assert.match(toolProblems(skipped("not needed: the page looks fine as it is"), routing("critique"), "brief")[0], /not accepted/);
+  assert.match(toolProblems({ tools: [] }, routing("figures"), "Effort: thorough")[0], /routed tool numberflow not run/);
   assert.match(
     toolProblems(skipped("not needed: no figure changes in place here", "thorough"), routing("figures"), "brief")[0],
     /not accepted at thorough/,
-  );
-  assert.match(toolProblems(skipped("not needed: the page looks fine as it is"), routing("critique"), "brief")[0], /not accepted/);
-  assert.match(
-    toolProblems(skipped("not needed: no figure changes in place here"), routing("figures"), "Effort: thorough")[0],
-    /not accepted/,
   );
 });
 

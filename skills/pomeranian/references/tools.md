@@ -135,7 +135,7 @@ nobody to answer, each tool runs its unattended path, never skipped:** Impeccabl
 code-first (`"buildPath": "code"`), Taste's `draw.mjs` (one direction, written into the
 brief's Direction; a finding this guide's task rules overrule is named as overruled), then
 `inspect.mjs` on a public page. "Floor only" while a fitting tool is installed is a skipped
-tool. The result's ledger marks each routed tool as run, or why not (not installed; a person needed and no unattended
+tool. The result's ledger marks each required tool as run, or why not (not installed; a person needed and no unattended
 path; the brief's own words), and `result-check.mjs --brief` refuses the rest.
 
 - **Impeccable.** Its `PRODUCT.md`, surface brief and direction modes, filled from the

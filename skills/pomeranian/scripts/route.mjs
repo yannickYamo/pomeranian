@@ -27,6 +27,7 @@
 // Exit 0, or 2 when the brief cannot be read.
 
 import { readFileSync } from "node:fs";
+import { required } from "./measure/result-rules.mjs";
 import path from "node:path";
 import { houseOf } from "./house.mjs";
 import { EFFECTS, PRINCIPLES, readBrief, REGISTRY, route, STAGES, toolCard } from "./measure/routing.mjs";
@@ -96,8 +97,15 @@ function main(argv) {
   for (const note of startNotes(readBrief(text), houseOf(projectOf(rest[0])))) console.log(note);
   const width = Math.max(...routing.tools.map((t) => t.tool.length), 4);
   const partWidth = Math.max(...routing.tools.map((t) => t.part.length), 4);
-  for (const t of routing.tools)
+  const line = (t) =>
     console.log(`  ${t.part.padEnd(partWidth)}  ${t.tool.padEnd(width)}  ${t.installed ? "" : "not installed: "}${t.why}`);
+  const needed = routing.tools.filter((t) => required(t, "standard", text));
+  const optional = routing.tools.filter((t) => !needed.includes(t));
+  console.log(`Required (${needed.length}): these make and judge the look. Use each; the result check asks for it.`);
+  needed.forEach(line);
+  if (optional.length)
+    console.log(`As needed (${optional.length}): load one only when the work calls for it. Nothing to record for one left out.`);
+  optional.forEach(line);
   for (const t of routing.tools.filter((x) => x.sections || x.with))
     console.log(
       `  ${t.tool}: ${[t.sections && `sections ${t.sections.join(", ")}`, t.with && `with ${t.with.join(", ")}`, t.moments && `for ${t.moments.join(", ")}`].filter(Boolean).join("; ")}`,

@@ -3,7 +3,7 @@
 //
 // An agent that routed a brief (scripts/route.mjs <brief>) or wrote one, then measured its build
 // (measure.mjs) is not done until result-check.mjs --brief has said "result: valid" after
-// that measure: every routed tool ran with its receipt or is written as skipped with why,
+// that measure: every required routed tool ran with its receipt or is written as skipped with why,
 // and the references the brief's path names were read. A "not yet" result is a valid one;
 // the gate asks for the record, not for a ship. It reads the agent's own transcript, so it
 // holds wherever the agent worked. Any other stop goes through, and after two holds in a
@@ -106,7 +106,7 @@ export function held(runs, used = null, claims = () => [], verify = (run) => run
   const said = answer.split("\n").filter(Boolean).slice(0, 12).join("\n");
   return [
     `Pomeranian: this run routed or wrote ${brief}, and its result has not passed the check (measure the build, then check it).`,
-    "Write .pomeranian/result.json (agents/pomeranian.md, the result block): every routed tool in `tools`, ran with its receipt",
+    "Write .pomeranian/result.json (agents/pomeranian.md, the result block): each tool route.mjs lists as Required in `tools`, ran with its receipt",
     "or skipped with why; `coverage` says what was walked out of how much; receipts.review names the review's trace",
     "(skills/pomeranian-review, every step) and receipts.judges a fresh judge's report.",
     `Then run: node <pomeranian>/skills/pomeranian/scripts/result-check.mjs .pomeranian/result.json --brief ${brief}`,

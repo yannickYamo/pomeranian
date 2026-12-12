@@ -982,14 +982,14 @@ node "$here/trace.mjs" add "$work" half review_step '{"step":"scan","tool":"t","
 node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); g.receipts.review = process.argv[2]; console.log(JSON.stringify(g));' "$work/result-tools.json" "$work/.pomeranian/runs/half.jsonl" >"$work/result-halfreview.json"
 env "$tools_env" node "$here/result-check.mjs" "$work/result-halfreview.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1
 expect "half review" "review: critique: never ran"
-node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); const a = g.tools.findIndex((t) => t.tool === "accessibility"); g.tools[a] = { ...g.tools[a], ran: false, skipped_why: "for time" }; g.tools.splice(g.tools.findIndex((t) => t.tool === "break-ui"), 1); console.log(JSON.stringify(g));' "$work/result-tools.json" >"$work/result-skipped.json"
+node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); const a = g.tools.findIndex((t) => t.tool === "make-interfaces-feel-better"); g.tools[a] = { ...g.tools[a], ran: false, skipped_why: "for time" }; g.tools.splice(g.tools.findIndex((t) => t.tool === "design-taste-frontend"), 1); console.log(JSON.stringify(g));' "$work/result-tools.json" >"$work/result-skipped.json"
 env "$tools_env" node "$here/result-check.mjs" "$work/result-skipped.json" --brief "$here/fixtures/brief-app.md" >"$out" 2>&1
 [ "$?" -eq 1 ] || { echo "result-check: a routed tool skipped for time did not exit 1"; status=1; }
-expect "ledger skipped" "routed tool accessibility not run: a complex widget: a form (skipped_why \"for time\" is not accepted at standard effort"
-expect "ledger skipped" "routed tool break-ui not run: user-entered content: worst-case data, walked, never a shipped toggle (not in the ledger)"
+expect "ledger skipped" "routed tool make-interfaces-feel-better not run: every finish: alignment, radii, wrapping, hit areas (skipped_why \"for time\" is not accepted at standard effort"
+expect "ledger skipped" "routed tool design-taste-frontend not run: "
 env "$tools_env" node "$here/result-check.mjs" "$work/result-skipped.json" >"$out" 2>&1
 refuse "ledger without a brief" "not in the ledger"
-expect "ledger without a brief" "tool accessibility not run"
+expect "ledger without a brief" "tool make-interfaces-feel-better not run"
 node -e 'const g = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); Object.assign(g, { verdict: "not yet", stopped_by: "round limit", blockers: ["J-11 (art judge): the picture is clip-art", "J-6: text cut at 320"] }); console.log(JSON.stringify(g));' "$work/result-tools.json" >"$work/result-blocked.json"
 env "$tools_env" node "$here/result-check.mjs" "$work/result-blocked.json" >/dev/null 2>&1
 node "$here/report.mjs" "$work/.pomeranian/runs.jsonl" >"$out" 2>&1 || { echo "report: the runs this selftest checked could not be read"; status=1; }

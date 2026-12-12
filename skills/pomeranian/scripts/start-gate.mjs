@@ -56,6 +56,23 @@ export function skillLoaded(lines) {
   });
 }
 
+export const DIRECTION_FIRST = "Pomeranian: the look comes from the routed direction tool";
+const DIRECTION = /(^|:)(impeccable|design-taste-frontend)$/;
+
+/** True when the session has loaded a direction tool's skill. */
+function directionDealt(lines) {
+  return lines.some((line) => {
+    if (!line.includes('"Skill"')) return false;
+    try {
+      return (JSON.parse(line).message?.content ?? []).some(
+        (part) => part.type === "tool_use" && part.name === "Skill" && DIRECTION.test(String(part.input?.skill ?? "")),
+      );
+    } catch {
+      return false;
+    }
+  });
+}
+
 /** Why this call is refused, or null. `briefText(file)` reads the session's brief. */
 export function refusal(input, lines, briefText = () => "") {
   const runs = commands(lines);
@@ -81,7 +98,12 @@ export function refusal(input, lines, briefText = () => "") {
   )
     return null;
   if (!brief && !skillLoaded(lines)) return null;
-  if (runs.some((run) => ROUTED.test(run.command)) || lines.some((line) => line.includes(ROUTE_FIRST))) return null;
+  if (runs.some((run) => ROUTED.test(run.command))) {
+    // Routed: the build then starts from the direction its tool deals, never from a look made by hand.
+    if (directionDealt(lines) || lines.some((line) => line.includes(DIRECTION_FIRST))) return null;
+    return `${DIRECTION_FIRST}, not from a build written by hand. Call the Skill tool with the tool route.mjs lists under "directions" (impeccable; on a public page design-taste-frontend too) and build from what it deals; the review at the end runs the same tools. Said once: the next write goes through.`;
+  }
+  if (lines.some((line) => line.includes(ROUTE_FIRST))) return null;
   const how = brief
     ? `node <pomeranian>/skills/pomeranian/scripts/route.mjs ${brief}`
     : "write the brief (assets/BRIEF.md is its shape) to .pomeranian/BRIEF.md, then node <pomeranian>/skills/pomeranian/scripts/route.mjs .pomeranian/BRIEF.md";

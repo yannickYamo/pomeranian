@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { JUDGES, refusal, ROUTE_FIRST } from "../start-gate.mjs";
+import { DIRECTION_FIRST, JUDGES, refusal, ROUTE_FIRST } from "../start-gate.mjs";
 
 const use = (name, input) => JSON.stringify({ message: { content: [{ type: "tool_use", id: String(Math.random()), name, input }] } });
 const brief = use("Write", { file_path: "/p/BRIEF.md", content: "- **Asked:** a page" });
@@ -12,7 +12,7 @@ const start = { tool_name: "Agent", tool_input: { subagent_type: "pomeranian:pom
 test("a build written before its brief is routed is refused once, with the command", () => {
   assert.match(refusal(write, [brief]), /^Pomeranian: route the brief before building: node .*route\.mjs \/p\/BRIEF\.md/);
   assert.equal(refusal(write, [brief, JSON.stringify({ message: { content: [{ type: "tool_result", content: ROUTE_FIRST }] } })]), null);
-  assert.equal(refusal(write, [brief, use("Bash", { command: "node scripts/route.mjs /p/BRIEF.md" })]), null);
+  assert.doesNotMatch(refusal(write, [brief, use("Bash", { command: "node scripts/route.mjs /p/BRIEF.md" })]) ?? "", /route the brief/);
 });
 
 test("a session with no brief, the brief itself and the run's own notes are never refused", () => {
@@ -74,4 +74,17 @@ test("a loop that waits on a background task's output file is refused; reading t
     /do not wait on a task's output file/,
   );
   assert.equal(refusal(bash(`cat ${file}`), []), null);
+});
+
+test("once routed, a build written before a direction tool was called is refused once", () => {
+  const routed = use("Bash", { command: "node scripts/route.mjs /p/BRIEF.md" });
+  assert.match(
+    refusal(write, [brief, routed]),
+    /^Pomeranian: the look comes from the routed direction tool, not from a build written by hand/,
+  );
+  assert.equal(refusal(write, [brief, routed, use("Skill", { skill: "impeccable", args: "shape" })]), null);
+  assert.equal(
+    refusal(write, [brief, routed, JSON.stringify({ message: { content: [{ type: "tool_result", content: DIRECTION_FIRST }] } })]),
+    null,
+  );
 });

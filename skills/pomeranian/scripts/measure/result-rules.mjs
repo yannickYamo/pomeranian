@@ -179,10 +179,13 @@ const ACCEPTED = /^\s*(not installed|needs a person|brief\s*:)/i;
 // A part chosen from the registry may be met by the floor, its reason after "floor:" (a few lines of CSS do it).
 const FLOOR = /^\s*floor\s*:\s*\S/i;
 const LENIENT = new Set(["quick", "layout"]);
-// The parts that make and judge the look are never skipped for a plain reason. The others
-// serve the build when its work calls for them: below `thorough`, "not needed:" with the
-// reason is enough, so no tool is loaded only to satisfy the record.
-const CORE = new Set(["critique", "directions", "picture", "polish"]);
+// The parts that make and judge the look, and what the person asked for by name, are
+// required: each runs or is skipped for an accepted reason. The others serve the build when
+// its work calls for them: below `thorough` they need no line in the record at all, so no
+// tool is loaded, and no reason written, only to satisfy it.
+const CORE = new Set(["critique", "directions", "picture", "polish", "asked"]);
+/** True when a routed tool must be accounted for in the result: a core part, or any part of a thorough run. */
+export const required = (routed, effort, briefText) => CORE.has(routed.part) || thorough(effort, briefText);
 // Of a core tool's commands, these are the review itself; its others serve the build when
 // the work calls for them, and are skipped as a tool outside the core is.
 const CORE_COMMANDS = new Set(["layout", "typeset", "critique", "polish"]);
@@ -240,6 +243,7 @@ export function toolProblems(result, routing, briefText, resultFile) {
   for (const routed of routing?.tools ?? []) {
     const entry = ledger.find((e) => meets(e, routed));
     if (entry) seen.add(entry);
+    if (!entry?.ran && !required(routed, effort, briefText)) continue;
     if (!entry) {
       if (routed.installed) found.push(`routed tool ${routed.tool} not run: ${routed.why} (not in the ledger)`);
     } else if (entry.ran) {

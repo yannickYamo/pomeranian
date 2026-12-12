@@ -97,8 +97,8 @@ node <this skill>/scripts/route.mjs BRIEF.md                         # the tools
 node <this skill>/scripts/result-check.mjs result.json --brief BRIEF.md
 node <this skill>/scripts/report.mjs                                 # across runs
 ```
-- The result's `tools` ledger names each routed tool as run, with its output as a receipt,
-  or why not. A routed, installed tool missing from it, or skipped for time at `standard`
+- The result's `tools` ledger names each required tool as run, with its output as a receipt,
+  or why not. A required, installed tool missing, or skipped for time at `standard`
   or `thorough`, is a problem; a receipt that does not exist is one too.
 - Each check appends a line to `.pomeranian/runs.jsonl`: status, verdict, the tools that
   ran and why others did not, rounds, the stop, cost and the measure's failing checks.
