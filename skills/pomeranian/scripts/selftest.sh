@@ -33,7 +33,7 @@ run() {
   local id="$1" dir="$work/${DIR:-$1}"
   shift
   mkdir -p "$dir"
-  (cd "$dir" && node "$here/measure.mjs" "$@" >"$outs/$id.out" 2>&1; echo "$?" >"$outs/$id.code")
+  (cd "$dir" && node "$here/measure.mjs" "$@" --long >"$outs/$id.out" 2>&1; echo "$?" >"$outs/$id.code")
 }
 # spawn <command...>: in the background, once fewer than $jobs_at_once are running.
 spawn() {

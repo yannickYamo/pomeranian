@@ -1,5 +1,5 @@
 // The report: findings kept per state as { fail, warn, info } buckets, counted, and
-// printed as FAIL, WARN, INFO and PASS lines (grouped with --packet, JSON with --json), or written as a short
+// printed as FAIL, WARN, INFO and PASS lines (state by state with --long, JSON with --json), or written as a short
 // Markdown summary for a build's own page (--summary).
 
 /** Adds `item` under `key` in a bucket of findings. */
@@ -65,7 +65,7 @@ function whereOf(places) {
 }
 
 /**
- * The report as a packet (--packet, and every --recheck): each finding once, with where it
+ * The report as a packet (the default; --long prints state by state): each finding once, with where it
  * shows, so a fault in twelve states is read and fixed once. Counts and passes are left out.
  */
 export function packet(report, maxShown) {

@@ -25,7 +25,10 @@ const record = () => JSON.parse(readFileSync(path.join(folder, ".pomeranian", "m
 const NO_PROGRESS = /no progress/;
 
 test("the first failing run names the first check to fix", () => {
-  assert.match(recordRun(report("text under 12 px"), options(), 1), /^Next: fix "text under 12 px" first/);
+  assert.match(
+    recordRun(report("text under 12 px"), options(), 1),
+    /^Next: fix "text under 12 px" first, then run this again with --recheck/,
+  );
   assert.equal(record().exit, 1);
   assert.deepEqual(record().failing, ["text under 12 px"]);
 });

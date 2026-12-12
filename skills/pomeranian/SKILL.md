@@ -65,20 +65,19 @@ each screen leads with and hides, and gives each product a world of its own.
    terminal, an API or agents as users `references/beyond-the-screen.md`; stack,
    tokens and build order `references/defaults.md`.
 8. **Fill the brief** (`assets/BRIEF.md`) and build.
-9. **Review:** the `pomeranian-review` skill, sized to the change. Not done until every step
-   the change needs has run.
+9. **Review:** the `pomeranian-review` skill, sized to the change, run by a fresh agent
+   where one can start (given the brief, address, shots and run record), so its
+   critics never replay the build. Not done until every step it needs has run.
 10. **Remember:** each new screen's patterns go into `DESIGN.md` under "Patterns": where
    the primary action sits, how a list, a detail and an edit work, what an empty state
    says, each action's one label. The next feature starts from them.
 
-A one-line fix is fixed and reviewed; it is not put through the whole path. A change
-inside an existing product also walks the screens next to it, so the measure sees an
-action that now looks two ways.
+A one-line fix is fixed and reviewed, not put through the path. A change
+inside an existing product also walks the screens next to it.
 
 ## The ten that matter most
 
-Defaults, not laws: where the job (`references/screens.md` section 1) needs another way,
-the job wins and the brief says why.
+Defaults, not laws: where the job needs another way, it wins and the brief says why.
 
 1. The answer the customer came for is on the first screen, in their units. The product
    decides what it can, says what it assumed, and lets one press change it.
@@ -97,8 +96,7 @@ the job wins and the brief says why.
 
 ## Talking to the owner
 
-Work like a designer showing work, not a process being run. Never name these files or
-steps unless asked.
+Work like a designer showing work. Never name these files or steps unless asked.
 - The six-line card and at most three owner calls, each with the answer you will take
   (`references/customer.md` section 1). Then build.
 - At the end: the page at the widths it is used at, what is better for their customers,
@@ -108,8 +106,8 @@ steps unless asked.
 ## Proof tools
 
 - `scripts/measure.mjs` measures every state of a built page in a browser and fails on
-  what it can prove; `optional/verify.md` is its manual. Run it on every build; a repair
-  round adds `--recheck`. Without node or a browser, say so in the hand-over.
+  what it can prove; `optional/verify.md` is its manual. Run it on every build; without node or a
+  browser, say so in the hand-over.
 - `scripts/tune.mjs` tunes a picture's dials beside its reference crop.
 - `kit/` in the repository holds components proven in every state, light and dark.
 - `optional/` holds a staged run and briefs for fresh reviewers.

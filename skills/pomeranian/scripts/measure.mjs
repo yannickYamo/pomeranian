@@ -3,7 +3,7 @@
 //
 //   node measure.mjs <url> [--widths 1280,390 | 1366x768] [--steps <file.mjs>] [--scale 13,15,20,28]
 //                          [--decision] [--press "<css selector>"] [--json] [--max 6] [--wait 800]
-//                          [--recheck] [--packet]
+//                          [--recheck] [--long]
 //                          [--ready "<css selector>"] [--timeout 30] [--shots <dir>] [--dark] [--page] [--sweep]
 //                          [--sample <hosts|none>]
 //                          [--inventory <file.json>] [--compare <before.json>] [--har <file.har>]
@@ -61,7 +61,8 @@
 // --recheck  a repair round: only the widths that failed in the run before are measured,
 //          every state's laws again; the keyboard pass, the sweep, --press and --film run
 //          only if they failed, and only what fails is pictured. The full run stays the proof.
-// --packet  print each finding once, with where it shows, instead of state by state.
+// --long   print state by state, with the INFO and PASS lines. The default prints each
+//          finding once, with where it shows.
 // --film   film one movement (a press on the selector, one screen of scroll, or the
 //          pointer crossing the screen and back) as a contact sheet, a frame every
 //          1000/--film-fps ms for --film-ms; then the steps start again from the address.

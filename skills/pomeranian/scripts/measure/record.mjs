@@ -164,7 +164,8 @@ export function recordRun(report, options, exit, walked, passes) {
     previous.failing?.join("\n") === record.failing.join("\n") &&
     !(record.offending < (previous.offending ?? record.offending));
   if (same) return `Next: the same checks failed as in the run before (no progress). Change the approach, or stop and report them.`;
-  if (record.fail) return `Next: fix "${record.failing[0]}" first, then run the measure again.`;
+  // The repair round is pointed at the recheck here, where the failure is read, not only in the guide.
+  if (record.fail) return `Next: fix "${record.failing[0]}" first, then run this again with --recheck: it runs only what failed.`;
   if (options.recheck) return RECHECKED;
   if (!options.steps) return "Next: walk the journey with --steps, so every state is measured, not only the first.";
   return "Next: the review (pomeranian-review), sized to the change.";
