@@ -10,7 +10,16 @@ import { meets, route } from "./routing.mjs";
 
 // What only the agent knows: kept as written, empty in a first draft.
 const LISTS = ["blockers", "open_decisions", "decided", "assumed", "not_verified", "shots", "files_written"];
-export const YOURS = "blockers, open_decisions, decided, assumed, not_verified, shots, coverage, and the receipt of each tool that ran";
+// What is left to the agent, with the shape of each, so no turn is spent finding it.
+export const YOURS = [
+  'blockers, assumed, not_verified, shots, files_written: ["..."]',
+  'open_decisions: [{"question", "default", "undo"}]',
+  'decided: [{"what", "undo"}]',
+  'coverage {"walked", "of"}: drafted as every measured state walked, lower "walked" and name the rest in not_verified',
+  'a tool left out: skipped_why "brief: <four or more of the brief\'s own words>" or "not installed"',
+].join("; ");
+// The run gate's record of the skills and commands a session loaded: the receipt of a tool it saw run.
+const SEEN = path.join(".pomeranian", "tool-use.json");
 
 const readJson = (file) => {
   try {
@@ -40,7 +49,7 @@ function entryOf(routed, loaded) {
   if (!routed.installed) return { ...entry, ran: false, skipped_why: "not installed" };
   if (!loaded.has(routed.tool)) return { ...entry, ran: false, skipped_why: "" };
   const commands = (routed.commands ?? []).filter((cmd) => loaded.has(`${routed.tool} ${cmd}`));
-  return { ...entry, ran: true, ...(commands.length ? { commands } : {}) };
+  return { ...entry, ran: true, ...(commands.length ? { commands } : {}), receipt: SEEN };
 }
 
 /**
@@ -54,6 +63,8 @@ export function draftResult({ previous = {}, record, routing, briefText = "", re
   const verdict = previous.verdict ?? (ship ? "ship" : "not yet");
   const effort = /effort\W+(quick|layout|standard|thorough)\b/i.exec(briefText)?.[1].toLowerCase();
   const ledger = previous.tools ?? [];
+  // A state is measured once per width: the walk covered as many as one width holds.
+  const walked = record?.states && record.widths?.length ? Math.round(record.states / record.widths.length) : null;
   const drafted = (routing?.tools ?? [])
     .filter((routed) => required(routed) && !ledger.some((entry) => meets(entry, routed)))
     .map((routed) => entryOf(routed, loaded));
@@ -68,6 +79,7 @@ export function draftResult({ previous = {}, record, routing, briefText = "", re
     stopped_by: previous.stopped_by ?? (verdict === "ship" ? "ship" : "round limit"),
     ...(effort ? { effort } : {}),
     tools: [...ledger, ...drafted],
+    ...(previous.coverage || !walked ? {} : { coverage: { walked, of: walked } }),
     receipts: {
       ...previous.receipts,
       ...(record ? { measure: receipts.measure } : {}),
@@ -104,5 +116,5 @@ export function writeDraft(file, briefFile) {
   });
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(file, `${JSON.stringify(result, null, 1)}\n`);
-  return `drafted ${file} from the measure's record, the route and the receipts; what you wrote is kept. Yours: ${YOURS}.`;
+  return `drafted ${file} from the measure's record, the route and the receipts; what you wrote is kept. Yours, in these shapes: ${YOURS}.`;
 }

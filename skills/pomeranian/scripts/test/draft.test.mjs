@@ -52,6 +52,14 @@ test("a draft holds the measure, the receipts and each required tool; it claims 
     ],
   );
   assert.equal(result.coverage, undefined);
+  // A tool the session saw run names the gate's record of it as its receipt.
+  assert.equal(result.tools[0].receipt, ".pomeranian/tool-use.json");
+});
+
+test("coverage is drafted from the measure: the states of one width, all walked; what the agent wrote stands", () => {
+  const measured = { ...record, states: 27, widths: [390, 768, 1280] };
+  assert.deepEqual(draftResult({ record: measured }).coverage, { walked: 9, of: 9 });
+  assert.deepEqual(draftResult({ record: measured, previous: { coverage: { walked: 4, of: 9 } } }).coverage, { walked: 4, of: 9 });
 });
 
 test("with no judge the draft says not yet and self-reviewed; with no measure, not measured", () => {
@@ -94,7 +102,10 @@ test("the draft is written from the project's own files", () => {
     }),
   );
   const file = path.join(dir, "result.json");
-  assert.match(writeDraft(file, path.join(dir, "BRIEF.md")), /^drafted .*what you wrote is kept\. Yours: blockers/);
+  assert.match(
+    writeDraft(file, path.join(dir, "BRIEF.md")),
+    /^drafted .*what you wrote is kept\. Yours, in these shapes: blockers.*decided: \[\{"what", "undo"\}\]/,
+  );
   const result = JSON.parse(readFileSync(file, "utf8"));
   assert.deepEqual(result.receipts, {
     measure: ".pomeranian/measure-last.json",

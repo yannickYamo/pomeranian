@@ -404,4 +404,9 @@ test("the router's answer stays short: it is read again on every turn after it",
   assert.match(out, /^Required \(\d+\)/m);
   assert.match(out, /^ {2}read now: references\/customer\.md, references\/screens\.md, references\/look\.md/m);
   assert.match(out, /read when you reach it: .*tools\.md/);
+  // What the last check holds the run to is said here, at the start, with the command that drafts the record.
+  assert.match(out, /^Done when this says valid: node scripts\/result-check\.mjs \.pomeranian\/result\.json --draft --brief /m);
+  assert.match(out, /the review ran after the last change/);
+  // A part chosen from the registry names its options by id: no line carries their cards.
+  assert.ok(Math.max(...out.split("\n").map((line) => line.length)) < 700);
 });

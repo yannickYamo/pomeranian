@@ -62,8 +62,9 @@ The art lens measures no walk: it judges the final shots it is handed (on a publ
 - minor findings, listed only;
 - what you could not cover.
 
-Keep the reply under about 1,500 tokens: the verdict and the blockers first, the rest in
-short lines. The conductor saves it as `.pomeranian/judge-<lens>.md`, the receipt the
-result names.
+Save the report yourself as `.pomeranian/judge-<lens>.md` in the project (`walk`, `art` or
+`both`), the verdict line first: it is the receipt the result names. Keep it under about
+1,500 tokens, the verdict and the blockers first, the rest in short lines. Reply with the
+verdict line, the blockers and the file's path only: the conductor reads the file for the rest.
 
-Edit nothing in the project, and never edit a check, a steps assertion or a rule.
+Edit nothing else in the project, and never edit a check, a steps assertion or a rule.

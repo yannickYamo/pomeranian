@@ -116,7 +116,7 @@ function main(argv) {
   if (routing.briefed.length) console.log(`  (the brief names: ${routing.briefed.join(", ")})`);
   if (routing.surface === "unknown") console.log("  (the brief's Register is not filled: read as an app screen)");
   if (routing.guessed) console.log("  (needs guessed from the brief's words; fill the Needs line)");
-  console.log(`a run on this brief ends with: node scripts/result-check.mjs .pomeranian/result.json --brief ${rest[0]}`);
+  for (const line of doneWhen(routing, rest[0])) console.log(line);
   return 0;
 }
 
@@ -124,6 +124,14 @@ function main(argv) {
 const brief = (why) => {
   const first = why.split(/(?<=[.;|])\s/)[0];
   return first.length > 150 ? `${first.slice(0, 149)}…` : first;
+};
+
+// Why a required tool is here. What the brief asked for is kept whole; a part chosen from
+// the registry names its options by id, since each one's card says the rest.
+const said = (t) => {
+  const [own] = t.why.split(" | one of:");
+  const why = t.part === "asked" || /^(asked for|the brief names)/.test(own) ? own : brief(own);
+  return t.options ? `${why} | one of: ${t.options.join(", ")}, or the floor with why` : why;
 };
 
 /**
@@ -137,11 +145,11 @@ function printTools(routing) {
   const optional = routing.tools.filter((t) => !needed.includes(t));
   const width = Math.max(...needed.map((t) => t.tool.length), 4);
   const partWidth = Math.max(...needed.map((t) => t.part.length), 4);
-  console.log(`Required (${needed.length}): these make and judge the look. Use each, and record it in the result's tools ledger.`);
+  console.log(
+    `Required (${needed.length}): these make and judge the look. Use each on the build: the result is drafted from what the session saw run.`,
+  );
   for (const t of needed)
-    console.log(
-      `  ${t.part.padEnd(partWidth)}  ${t.tool.padEnd(width)}  ${t.installed ? "" : "not installed: "}${t.part === "asked" || /^(asked for|the brief names)/.test(t.why) ? t.why : brief(t.why)}`,
-    );
+    console.log(`  ${t.part.padEnd(partWidth)}  ${t.tool.padEnd(width)}  ${t.installed ? "" : "not installed: "}${said(t)}`);
   for (const t of needed.filter((x) => x.sections || x.with))
     console.log(
       `  ${t.tool}: ${[t.sections && `sections ${t.sections.join(", ")}`, t.with && `with ${t.with.join(", ")}`, t.moments && `for ${t.moments.join(", ")}`].filter(Boolean).join("; ")}`,
@@ -157,6 +165,22 @@ function printTools(routing) {
       ...(t.options ?? [t.tool]).map((id) => (t.installed ? id : `${id} (not installed)`)),
     ]);
   for (const [part, names] of byPart) console.log(`  ${part}: ${names.join(", ")}`);
+}
+
+/**
+ * What the run's last check holds it to, said at the start: found out at the end, each of
+ * these is done late, on the longest context of the run.
+ */
+function doneWhen(routing, briefFile) {
+  const commands = routing.tools.find((t) => t.tool === "impeccable" && required(t))?.commands ?? [];
+  const core = ["layout", "typeset", "critique", "polish"].filter((cmd) => commands.includes(cmd));
+  return [
+    `Done when this says valid: node scripts/result-check.mjs .pomeranian/result.json --draft --brief ${briefFile}`,
+    "  It writes the record itself. Plan what it holds the run to into the build:",
+    `  - the last measure exits 0${routing.surface === "public page" ? ", run with --page" : ""};`,
+    `  - each Required tool was used on the build, called as a skill where it is one${core.length ? ` (impeccable with ${core.join(", ")})` : ""}, or is left out with "brief: <the brief's words>" or "not installed";`,
+    "  - the review ran after the last change: the pomeranian-review skill, whose fresh judge saves .pomeranian/judge-<lens>.md.",
+  ];
 }
 
 const BUDGETS = JSON.parse(readFileSync(new URL("../assets/budgets.json", import.meta.url), "utf8"));
