@@ -173,3 +173,19 @@ test("a section file read is recorded as that part of its skill, at the skill's 
   assert.ok(used.has("transitions-dev 10-success-check") && used.has("impeccable polish"));
   assert.ok(!skillsUsed([read("/h/.claude/skills/animate/SKILL.md")]).has("animate SKILL"));
 });
+
+test("what does not work together is a link in the registry, checked and shown on both cards' side", () => {
+  const withClash = REGISTRY.filter((t) => t.clashes?.length);
+  assert.ok(withClash.length >= 5);
+  for (const t of withClash)
+    for (const c of t.clashes) assert.ok(toolCard(t).includes(`does not work with ${c.tool}`), `${t.id}: card lacks ${c.tool}`);
+  const broken = structuredClone(REGISTRY_FILE);
+  broken.tools.find((t) => t.id === "lenis").clashes = [{ tool: "no-such-tool", why: "x" }];
+  assert.ok(registryProblems(broken).some((line) => /lenis: clashes with unknown tool no-such-tool/.test(line)));
+});
+
+test("a card too thin to act on is a registry problem", () => {
+  const thin = structuredClone(REGISTRY_FILE);
+  thin.tools[0].practice = "Does things.";
+  assert.ok(registryProblems(thin).some((line) => /too thin to act on/.test(line)));
+});

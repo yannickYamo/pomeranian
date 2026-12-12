@@ -95,33 +95,67 @@ function main(argv) {
   );
   // Before anything is spent: the house to build on, what the brief withholds, the checkpoint.
   for (const note of startNotes(readBrief(text), houseOf(projectOf(rest[0])))) console.log(note);
-  const width = Math.max(...routing.tools.map((t) => t.tool.length), 4);
-  const partWidth = Math.max(...routing.tools.map((t) => t.part.length), 4);
-  const line = (t) =>
-    console.log(`  ${t.part.padEnd(partWidth)}  ${t.tool.padEnd(width)}  ${t.installed ? "" : "not installed: "}${t.why}`);
-  const needed = routing.tools.filter((t) => required(t, "standard", text));
-  const optional = routing.tools.filter((t) => !needed.includes(t));
-  console.log(`Required (${needed.length}): these make and judge the look. Use each; the result check asks for it.`);
-  needed.forEach(line);
-  if (optional.length)
-    console.log(`As needed (${optional.length}): load one only when the work calls for it. Nothing to record for one left out.`);
-  optional.forEach(line);
-  for (const t of routing.tools.filter((x) => x.sections || x.with))
-    console.log(
-      `  ${t.tool}: ${[t.sections && `sections ${t.sections.join(", ")}`, t.with && `with ${t.with.join(", ")}`, t.moments && `for ${t.moments.join(", ")}`].filter(Boolean).join("; ")}`,
-    );
+  printTools(routing, text);
+  for (const c of routing.clashes) console.log(`  Clash: ${c.a} and ${c.b}: ${c.why}`);
   const unserved = routing.principles.filter((p) => !p.servedBy.length).map((p) => p.id);
   console.log(
     `  principles: ${routing.principles.map((p) => p.id).join(", ")}${unserved.length ? ` (no tool serves: ${unserved.join(", ")})` : ""}`,
   );
   for (const l of routing.graph.layers) console.log(`  ${l.stage}: ${l.steps.map((x) => x.join(" + ")).join(" → ")}`);
-  console.log(`  read: ${routing.read.map((r) => `references/${r}`).join(", ")}`);
+  // Read as each part comes up, a reference is not carried through every turn before it is needed.
+  const later = new Set(routing.readLater.map((r) => r.file));
+  console.log(
+    `  read now: ${routing.read
+      .filter((r) => !later.has(r))
+      .map((r) => `references/${r}`)
+      .join(", ")}`,
+  );
+  console.log(`  read when you reach it: ${routing.readLater.map((r) => `${r.file} (${r.when})`).join("; ")}`);
   if (routing.asked.length) console.log(`  (asked for: ${routing.asked.join(", ")})`);
   if (routing.briefed.length) console.log(`  (the brief names: ${routing.briefed.join(", ")})`);
   if (routing.surface === "unknown") console.log("  (the brief's Register is not filled: read as an app screen)");
   if (routing.guessed) console.log("  (needs guessed from the brief's words; fill the Needs line)");
   console.log(`a run on this brief ends with: node scripts/result-check.mjs .pomeranian/result.json --brief ${rest[0]}`);
   return 0;
+}
+
+// One sentence of a tool's reason: the rest is on its card.
+const brief = (why) => {
+  const first = why.split(/(?<=[.;|])\s/)[0];
+  return first.length > 150 ? `${first.slice(0, 149)}…` : first;
+};
+
+/**
+ * The tools of a routing, in two lists. Those that make and judge the look are printed with
+ * why; the others by name under their part, since one is loaded only when the work calls
+ * for it and its card (route.mjs --tool <id>) says the rest. A short answer is read on
+ * every turn after it, so its length is a cost.
+ */
+function printTools(routing, text) {
+  const needed = routing.tools.filter((t) => required(t, "standard", text));
+  const optional = routing.tools.filter((t) => !needed.includes(t));
+  const width = Math.max(...needed.map((t) => t.tool.length), 4);
+  const partWidth = Math.max(...needed.map((t) => t.part.length), 4);
+  console.log(`Required (${needed.length}): these make and judge the look. Use each; the result check asks for it.`);
+  for (const t of needed)
+    console.log(
+      `  ${t.part.padEnd(partWidth)}  ${t.tool.padEnd(width)}  ${t.installed ? "" : "not installed: "}${t.part === "asked" || /^(asked for|the brief names)/.test(t.why) ? t.why : brief(t.why)}`,
+    );
+  for (const t of needed.filter((x) => x.sections || x.with))
+    console.log(
+      `  ${t.tool}: ${[t.sections && `sections ${t.sections.join(", ")}`, t.with && `with ${t.with.join(", ")}`, t.moments && `for ${t.moments.join(", ")}`].filter(Boolean).join("; ")}`,
+    );
+  if (!optional.length) return;
+  console.log(
+    `As needed (${optional.length}): load one only when the work calls for it; its card is route.mjs --tool <id>. Nothing to record for one left out.`,
+  );
+  const byPart = new Map();
+  for (const t of optional)
+    byPart.set(t.part, [
+      ...(byPart.get(t.part) ?? []),
+      ...(t.options ?? [t.tool]).map((id) => (t.installed ? id : `${id} (not installed)`)),
+    ]);
+  for (const [part, names] of byPart) console.log(`  ${part}: ${names.join(", ")}`);
 }
 
 /** The project a brief belongs to: the folder that holds it, or the one above its .pomeranian folder. */

@@ -936,7 +936,7 @@ expect "route public" "design-taste-frontend"
 expect "route public" "not installed: every finish, after make-interfaces-feel-better"
 env "$tools_env" node "$here/route.mjs" "$here/fixtures/brief-app.md" >"$out" 2>&1
 expect "route app" "its app run (references/app-screens.md) advises beside Impeccable"
-expect "route app" "user-entered content: worst-case data"
+expect "route app" "hostile content: break-ui"
 refuse "route app" "around a model"
 env "$tools_env" node "$here/route.mjs" "$here/fixtures/brief-loose.md" >"$out" 2>&1
 expect "route loose" "route: visited, job see now"

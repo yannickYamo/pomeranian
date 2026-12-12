@@ -99,6 +99,8 @@ A run's cost is its turns times the context each turn replays, so both are count
 | Judge after judge on one build | A build gets two fresh judges (four on a thorough brief); a further one is refused | `test/start-gate.test.mjs` |
 | A passing measure run again on a build nobody changed | The same measure of unchanged files answers from its record | `test/record.test.mjs` |
 | A command run only to satisfy the record | A command outside the review's own steps may be skipped as not needed, with the reason | `test/result-rules.test.mjs` |
+| Two tools routed together that fight each other | The clash is a link in the registry; the route names it and what to do | `test/registry.test.mjs`, `test/routing.test.mjs` |
+| A route so long it is paid for on every turn | The route's answer is held under a word budget | `test/routing.test.mjs` |
 | A film in which nothing moves, a drawing too faint to read | Both fail in the measure | `test/pixels.test.mjs`, `selftest.sh` |
 
 ## What is not established

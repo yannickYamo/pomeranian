@@ -467,7 +467,21 @@
           "tool": "r3f-postprocessing"
         }
       ],
-      "aliases": ["React Three Fiber", "r3f", "drei"]
+      "aliases": ["React Three Fiber", "r3f", "drei"],
+      "clashes": [
+        {
+          "tool": "paper-shaders",
+          "why": "two WebGL canvases share one frame budget: draw the ground inside the scene, or drop one at phone width"
+        },
+        {
+          "tool": "webgl-fluid",
+          "why": "two WebGL canvases share one frame budget: draw the ground inside the scene, or drop one at phone width"
+        },
+        {
+          "tool": "ogl",
+          "why": "two WebGL canvases share one frame budget: draw the ground inside the scene, or drop one at phone width"
+        }
+      ]
     },
     {
       "id": "gltf-transform",
@@ -902,7 +916,17 @@
       "proof": {
         "packages": ["lenis", "@studio-freight/lenis"]
       },
-      "ux": "web-pages.md"
+      "ux": "web-pages.md",
+      "clashes": [
+        {
+          "tool": "mobile-native",
+          "why": "smooth scroll takes over the phone’s own scrolling and its pull to refresh: keep native scroll at phone width"
+        },
+        {
+          "tool": "gestures",
+          "why": "a drag or a sheet inside a smoothed page fights the scroll: stop the smoothing while a gesture is held"
+        }
+      ]
     },
     {
       "id": "numberflow",
@@ -921,7 +945,13 @@
       "proof": {
         "packages": ["@number-flow/react", "number-flow"]
       },
-      "ux": "screens.md"
+      "ux": "screens.md",
+      "clashes": [
+        {
+          "tool": "transitions-dev",
+          "why": "two ways to animate one figure: the figure component where a value counts, the CSS swap where it only changes, never both on one number"
+        }
+      ]
     },
     {
       "id": "shadcn",
@@ -1155,7 +1185,7 @@
       "serves": ["picture-by-tools", "world"],
       "takes": ["direction", "picture", "build"],
       "gives": ["film"],
-      "practice": "A product film from plain HTML scenes.",
+      "practice": "A product film from plain HTML scenes: one scene per beat on one timeline, real text for captions, the product’s own tokens and type, rendered headless at the page’s size; 15 to 45 seconds, the first frame able to stand as a still.",
       "not": "a still; a scored film",
       "install": "npm i -E hyperframes@0.10.15",
       "proof": {
@@ -1933,6 +1963,12 @@
           "at": "19-card-tilt.md, 38-magnetic-slider.md",
           "input": "fine pointer"
         }
+      ],
+      "clashes": [
+        {
+          "tool": "motion",
+          "why": "a CSS transition and a spring on one property fight: CSS for state changes, the library for layout and gestures, never both on one element’s property"
+        }
       ]
     },
     {
@@ -2300,7 +2336,7 @@
       "serves": ["motion-earned"],
       "takes": ["direction", "tokens", "components"],
       "gives": ["motion"],
-      "practice": "GSAP in Vue and Svelte.",
+      "practice": "GSAP in Vue and Svelte: tweens created when the component mounts and scoped to its root, every tween and ScrollTrigger killed when it unmounts, refs or bound elements as targets, never a selector that reaches outside the component.",
       "not": "React or plain HTML",
       "install": "the gsap-frameworks skill",
       "proof": {
@@ -2453,13 +2489,23 @@
       "serves": ["world"],
       "takes": ["direction", "tokens"],
       "gives": ["motion", "scene"],
-      "practice": "Glass material for a named glass effect.",
+      "practice": "Glass material for a named glass effect: on controls and navigation over a picture only, one blur radius and one tint from the tokens, a hairline highlight on the top edge, contrast measured over the busiest part of the backdrop, a solid fill where backdrop blur is missing or reduced transparency is asked.",
       "not": "glass not asked for",
       "install": "the liquid-glass-design skill",
       "proof": {
         "skill": "liquid-glass-design"
       },
-      "ux": "effects-and-trends.md"
+      "ux": "effects-and-trends.md",
+      "clashes": [
+        {
+          "tool": "paper-shaders",
+          "why": "a backdrop blur over a moving canvas repaints every frame: blur a still, or hold the ground still under the glass"
+        },
+        {
+          "tool": "webgl-fluid",
+          "why": "a backdrop blur over a moving canvas repaints every frame: blur a still, or hold the ground still under the glass"
+        }
+      ]
     },
     {
       "id": "remotion-best-practices",
@@ -2819,7 +2865,7 @@
       "serves": ["peak-end"],
       "takes": ["direction", "tokens", "components"],
       "gives": ["motion"],
-      "practice": "Rigid bodies in a 3D scene.",
+      "practice": "Rigid bodies in a 3D scene: a few dozen simple colliders at most, damping so bodies settle and sleep, the pointer as a kinematic body that pushes, the simulation paused off screen and under reduced motion.",
       "not": "no 3D scene",
       "install": "npm i @react-three/rapier",
       "proof": {
@@ -2845,6 +2891,26 @@
         "packages": ["d3-contour"]
       },
       "ux": "effects-and-trends.md"
+    },
+    {
+      "id": "book-of-shapes",
+      "label": "Book of Shapes (connected)",
+      "role": "maker",
+      "stage": "picture",
+      "part": "ground",
+      "kind": "mcp",
+      "when": ["showcase", "picture"],
+      "serves": ["picture-by-tools", "world"],
+      "takes": ["tokens", "direction"],
+      "gives": ["scene"],
+      "practice": "A finished vector pattern for a ground, a section break or an empty state from the owner’s Book of Shapes subscription: pick one family for the whole product (grid, radial, flow, noise or isometric), render it at the size it is shown, recolour it to two or three tokens, keep it under the text’s contrast, save the SVG in the project. One pattern for one product: never a set of them offered to pick from, which its licence forbids.",
+      "not": "a server that is not connected (draw the pattern in SVG by its named effect); a picker, a template or a pack of patterns; a work screen’s data area",
+      "install": "claude mcp add --scope user --transport http bookofshapes https://mcp.bookofshapes.com/mcp (the owner subscribes and signs in; never ask for the email or the code)",
+      "proof": {
+        "mcp": "bookofshapes"
+      },
+      "ux": "effects-and-trends.md",
+      "aliases": ["Book of Shapes", "bookofshapes"]
     },
     {
       "id": "shadcndesign",
@@ -2876,7 +2942,7 @@
       "serves": ["hostile-content"],
       "takes": ["build", "screens"],
       "gives": ["findings"],
-      "practice": "Headless browser checks beyond the steps file.",
+      "practice": "Headless browser checks beyond the steps file: a journey across several pages, a download, an upload or a second tab, each located by role and name as a person would find it, each asserting what the person sees; never a visible window.",
       "not": "measure.mjs covers it",
       "install": "the playwright connector",
       "proof": {
