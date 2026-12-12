@@ -4,7 +4,8 @@ import { JUDGES, refusal, ROUTE_FIRST } from "../start-gate.mjs";
 
 const use = (name, input) => JSON.stringify({ message: { content: [{ type: "tool_use", id: String(Math.random()), name, input }] } });
 const brief = use("Write", { file_path: "/p/BRIEF.md", content: "- **Asked:** a page" });
-const judge = use("Agent", { subagent_type: "pomeranian:pomeranian-judge", prompt: "judge" });
+const judging = () => use("Agent", { subagent_type: "pomeranian:pomeranian-judge", prompt: "judge" });
+const judge = judging();
 const write = { tool_name: "Write", tool_input: { file_path: "/p/index.html" } };
 const start = { tool_name: "Agent", tool_input: { subagent_type: "pomeranian:pomeranian-judge" } };
 
@@ -21,7 +22,7 @@ test("a session with no brief, the brief itself and the run's own notes are neve
 });
 
 test("a build gets a fixed number of judges, twice as many on a thorough brief; other agents are never counted", () => {
-  const two = [brief, judge, judge];
+  const two = [brief, judge, judging()];
   assert.equal(refusal(start, [brief, judge]), null);
   assert.match(refusal(start, two), new RegExp(`^Pomeranian: ${JUDGES.standard} judges have judged this build`));
   assert.equal(
@@ -54,4 +55,23 @@ test("a build written or measured from the shell before routing is refused as on
     "cat style.css",
   ])
     assert.equal(refusal(bash(other), [brief]), null, other);
+});
+
+test("the call being asked about is not counted as a judge already started, and one call on two lines counts once", () => {
+  const first = JSON.stringify({
+    message: { content: [{ type: "tool_use", id: "a", name: "Agent", input: { subagent_type: "pomeranian:pomeranian-judge" } }] },
+  });
+  const second = first.replace('"id":"a"', '"id":"b"');
+  assert.equal(refusal({ ...start, tool_use_id: "b" }, [brief, first, first, second]), null);
+  assert.match(refusal({ ...start, tool_use_id: "c" }, [brief, first, second]), /2 judges have judged/);
+});
+
+test("a loop that waits on a background task's output file is refused; reading the file once is not", () => {
+  const bash = (command) => ({ tool_name: "Bash", tool_input: { command } });
+  const file = "/tmp/claude-1000/-p/9fa0/tasks/ade697bc91eb6e32c.output";
+  assert.match(
+    refusal(bash(`f=${file}; for i in $(seq 1 55); do [ -s $f ] && break; sleep 10; done`), []),
+    /do not wait on a task's output file/,
+  );
+  assert.equal(refusal(bash(`cat ${file}`), []), null);
 });

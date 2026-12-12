@@ -18,24 +18,28 @@ import { commands } from "./run-gate.mjs";
 export const ROUTE_FIRST = "Pomeranian: route the brief before building";
 /** Fresh judges a build gets: one, and one more after a fix; twice that when the brief asks for a thorough run. */
 export const JUDGES = { standard: 2, thorough: 4 };
+// A loop that waits on a background task's output file: the file stays empty until the task ends.
+const POLLS = /\b(for|while|until)\b[\s\S]*\/tasks\/[\w-]+\.output|\/tasks\/[\w-]+\.output[\s\S]*\b(for|while|until)\b/;
 const ROUTED = /\broute\.mjs\s+(?!--(?:effects|tool|table|help)\b)[^\s|;&]/;
 const BRIEF = /brief[^/]*\.md$/i;
 // A shell command that builds or measures: a front-end file written by a redirect, or the measure run on an address.
 const BUILDS = />\s*["']?[^\s"'|;&<>]+\.(html?|css|jsx?|tsx?|vue|svelte)\b|\bmeasure\.mjs\s+["']?https?:/i;
 
-/** How many judges this session has started. */
-export function judgesStarted(lines) {
-  let count = 0;
+/** How many judges this session has started, the call being asked about (`current`, its id) left out. */
+export function judgesStarted(lines, current) {
+  const ids = new Set();
   for (const line of lines) {
     if (!line.includes("pomeranian-judge")) continue;
     try {
       for (const part of JSON.parse(line).message?.content ?? [])
-        if (part.type === "tool_use" && /pomeranian-judge$/.test(String(part.input?.subagent_type ?? ""))) count++;
+        if (part.type === "tool_use" && part.id !== current && /pomeranian-judge$/.test(String(part.input?.subagent_type ?? "")))
+          ids.add(part.id);
     } catch {
       // not a transcript line
     }
   }
-  return count;
+  // A transcript may hold one call on several lines, and may already hold the call being asked about.
+  return ids.size;
 }
 
 /** True when the session loaded the Pomeranian skill: a run has begun, with or without a brief yet. */
@@ -63,9 +67,11 @@ export function refusal(input, lines, briefText = () => "") {
     if (call.run_in_background)
       return "Pomeranian: start the judge in the foreground (no run_in_background). Its report is this call's answer: nothing to poll, nothing to wait on.";
     const most = /effort\W+thorough\b/i.test(brief ? briefText(brief) : "") ? JUDGES.thorough : JUDGES.standard;
-    if (judgesStarted(lines) < most) return null;
+    if (judgesStarted(lines, input.tool_use_id) < most) return null;
     return `Pomeranian: ${most} judges have judged this build, which is all a run gets. Hand over now with the last verdict and what is still open (not yet is a valid result): another round is the owner's call.`;
   }
+  if (input.tool_name === "Bash" && POLLS.test(String(call.command ?? "")))
+    return "Pomeranian: do not wait on a task's output file in a loop: it stays empty until the task ends, and that wait has cost more minutes than the build. An agent's report comes to you by itself when it finishes. Go on with work that does not need it, or end the turn's work here.";
   // The brief itself and the run's own notes are written before routing; the build is not.
   const file = String(call.file_path ?? "");
   if (
@@ -90,7 +96,8 @@ function main() {
     return;
   }
   // Most shell commands neither build nor measure: those are let through before anything is read.
-  if (input.tool_name === "Bash" && !BUILDS.test(String(input.tool_input?.command ?? ""))) return;
+  const command = String(input.tool_input?.command ?? "");
+  if (input.tool_name === "Bash" && !BUILDS.test(command) && !POLLS.test(command)) return;
   const file = input.transcript_path;
   if (!file || !existsSync(file)) return;
   const read = (brief) => {
