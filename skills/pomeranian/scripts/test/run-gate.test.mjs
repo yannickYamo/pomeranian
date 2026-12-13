@@ -54,6 +54,10 @@ test("the last check is run again: its printed answer is a claim, and a check wi
 test("listing effects or tool cards, or no routing at all, is never held", () => {
   assert.equal(held(commands([...ran("node scripts/route.mjs --effects motion"), ...measure])), null);
   assert.equal(held(commands(ran("node scripts/route.mjs --tool gsap"))), null);
+  // Finding or reading the script is not a run of it.
+  assert.equal(held(commands(ran("find / -name route.mjs -path '*pomeranian*' | head -3"))), null);
+  assert.equal(held(commands(ran("cat scripts/route.mjs references/tools.md"))), null);
+  assert.match(held(commands(ran('node "/a b/scripts/route.mjs" .pomeranian/BRIEF.md'))), /BRIEF\.md/);
   assert.equal(held(commands([...measure, "not json"])), null);
 });
 

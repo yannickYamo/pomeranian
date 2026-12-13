@@ -199,6 +199,25 @@ async function paintTiming(page, loaded, { limits, ...options }, phone) {
   else loaded.info[`largest paint${on}`] = [`${seconds}`];
 }
 
+// The longest one scroll sweep may take at one width: about twice what a long page needs.
+const SWEEP_MS = 150000;
+
+/**
+ * True once a sweep has run past SWEEP_MS, with the warning written. A page that paints this
+ * slowly (a picture drawn every frame, most often) is the finding: the sweep says so and ends,
+ * so one stuck page never costs a run its minutes.
+ */
+function outOfTime(loaded, began, stop, stops) {
+  const spent = Date.now() - began;
+  if (spent <= SWEEP_MS) return false;
+  push(
+    loaded.warn,
+    "the scroll check ran out of time: the page paints slowly, look for a canvas or animation drawing off screen",
+    `${stop} of ${stops} stops in ${Math.round(spent / 1000)} s, ${(spent / 1000 / stop).toFixed(1)} s a stop (about 1.5 s is usual)`,
+  );
+  return true;
+}
+
 /**
  * Scrolls the page from the top to the end and records, in the page-as-loaded state, text a
  * picture is painted over at any stop, and a late largest paint.
@@ -212,7 +231,9 @@ export async function scrollSweep(page, loaded, options) {
   const height = await page.evaluate(() => document.documentElement.scrollHeight);
   const stops = Math.min(60, Math.ceil(height / (viewport.height / 2)));
   await page.mouse.move(viewport.width / 2, viewport.height / 2);
+  const began = Date.now();
   for (let stop = 0; stop <= stops; stop++) {
+    if (outOfTime(loaded, began, stop, stops)) break;
     if (stop) {
       await startFrames(page);
       for (let k = 0; k < 4; k++) {

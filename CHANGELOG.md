@@ -16,6 +16,8 @@
 - **What done means, said at the start.** `route.mjs` ends with what the result check holds the run to (the last measure, each required tool used on the build, the review after the last change), so none of it is found out at the end. A part chosen from the registry lists its options by id.
 - **A draft that fills more.** The draft sets `coverage` from the measure, names the gate's record as the receipt of a tool it saw run, credits a tool used after an earlier draft, and prints the shape of each field left to the agent. The judge saves its own report.
 - **The report is kept.** `measure.mjs` writes its report as printed to `.pomeranian/measure-last.txt` and names it on the last line, so an output cut short is read there and not measured again.
+- **A scroll check with an end.** On a page that paints too slowly to sweep (a canvas drawing every frame, most often) the scroll check stops after 150 s at a width and says how far it got, as a warning that names the likely cause.
+- **Only a routed brief starts a run.** The stop hook counts `route.mjs` run by node on a brief; finding or reading the script holds no one.
 - **A wait is not a stop.** The stop hook neither holds nor counts a stop made while an agent the session started is still running, so its two holds are kept for the end of the run.
 - **Commands sized to the work.** A core tool's commands outside the review's own steps (layout, typeset, critique, polish) need no line in the record.
 - **A short report.** Each finding prints once with where it shows; `--long` prints state by state.
