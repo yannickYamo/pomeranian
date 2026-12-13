@@ -43,6 +43,10 @@ each screen leads with and hides, and gives each product a world of its own.
 1. **Read first:** the project's files, tokens, `.pomeranian/rulings.md` if present, and
    `DESIGN.md`: its Patterns and Corrections are the product's memory, and a new screen
    follows them. What it ships (`scripts/house.mjs`) is the brand, never a tell.
+   A product that exists is read before it is touched: `scripts/measure.mjs <url> --before`
+   writes `.pomeranian/before/sheet.md`, what fails in the journey, what any product
+   could have, and where a picture of its own would serve. The brief is filled from it and
+   the product improved in place, the journey first; `--after` then writes the proof.
 2. **The customer.** `references/customer.md`: six questions, each with your suggested
    answer, asked once; no answer keeps the suggestion. Where the product
    takes money or asks for consent: section 11.

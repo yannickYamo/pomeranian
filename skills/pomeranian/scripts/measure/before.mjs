@@ -104,9 +104,9 @@ export function beforeSheet(report, house, packages = []) {
 }
 
 /** Writes the sheet and the report it was read from; returns the sheet. */
-export function keepBefore(report, folder = process.cwd()) {
+export function keepBefore(report, folder = process.cwd(), kept = BEFORE_DIR) {
   const sheet = beforeSheet(report, houseOf(folder), packagesOf(folder));
-  const dir = path.join(folder, BEFORE_DIR);
+  const dir = path.join(folder, kept);
   mkdirSync(dir, { recursive: true });
   writeFileSync(path.join(dir, "sheet.md"), `${sheet}\n`);
   writeFileSync(

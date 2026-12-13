@@ -38,8 +38,10 @@ const SWITCHES = new Set([
   "long",
   "full",
   "before",
+  "after",
 ]);
 export const BEFORE_DIR = ".pomeranian/before";
+export const AFTER_DIR = ".pomeranian/after";
 const DEFAULT_TIMEOUT_S = 30;
 const MAX_TIMEOUT_S = 3600;
 export const USAGE =
@@ -107,6 +109,8 @@ export function parseArgs(argv) {
       .split(",")
       .map((h) => h.trim().toLowerCase())
       .filter(Boolean);
+  // A baseline (--before) and its counterpart after the work (--after) each keep their pictures and inventory.
+  const keep = flags.after ? AFTER_DIR : flags.before ? BEFORE_DIR : null;
   return {
     url,
     widths: sizes.map(([w]) => w),
@@ -121,7 +125,7 @@ export function parseArgs(argv) {
     help: Boolean(flags.help),
     json: Boolean(flags.json),
     // An inventory needs every state read, so it is never a recheck.
-    full: Boolean(flags.full || flags.before),
+    full: Boolean(flags.full || keep),
     recheck: Boolean(flags.recheck && !flags.inventory && !flags.compare),
     // Short by default: a long report gets cut by the reader and measured again to see the rest.
     packet: Boolean(flags.packet || flags.recheck || !flags.long),
@@ -131,11 +135,12 @@ export function parseArgs(argv) {
     ready: flags.ready ?? null,
     timeoutMs: timeout * 1000,
     // The baseline of an existing product: every state read, pictured and inventoried, kept in BEFORE_DIR.
-    before: Boolean(flags.before),
-    shots: flags.shots ?? (flags.before ? BEFORE_DIR : null),
+    before: Boolean(flags.before || flags.after),
+    after: Boolean(flags.after),
+    shots: flags.shots ?? keep,
     fullShots: Boolean(flags["full-shots"]),
     agentWalk: Boolean(flags["agent-walk"]),
-    inventory: flags.inventory ?? (flags.before ? `${BEFORE_DIR}/inventory.json` : null),
+    inventory: flags.inventory ?? (keep ? `${keep}/inventory.json` : null),
     compare: flags.compare ?? null,
     har: flags.har ?? null,
     sample: flags.sample ? hosts(flags.sample) : null,

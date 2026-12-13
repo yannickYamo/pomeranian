@@ -461,6 +461,12 @@ expect "borrowed.html --before" "cards that differ only in their words (1): 3 ×
 expect "borrowed.html --before" "words any product could say (2)"
 expect "borrowed.html --before" "- 3 icon(s): the objects of this product's day"
 [ -f "$work/borrowed/.pomeranian/before/sheet.md" ] && [ -f "$work/borrowed/.pomeranian/before/inventory.json" ] || { echo "borrowed.html --before: the sheet or the inventory was not kept"; status=1; }
+# The same reading after the work is compared with the baseline, and the proof is written.
+(cd "$work/borrowed" && node "$here/measure.mjs" "$base/good.html" --widths 1280 --after >"$outs/after.out" 2>&1)
+out="$outs/after.out"
+expect "good.html --after" "borrowed parts 8 → 0"
+expect "good.html --after" "The proof, to open or share: .pomeranian/after/proof.html"
+[ -s "$work/borrowed/.pomeranian/after/proof.html" ] || { echo "--after: proof.html was not written"; status=1; }
 use good-before
 expect "good.html --before" "nothing borrowed was found"
 use crafted-page
@@ -1036,6 +1042,11 @@ select_eval "$here/fixtures/picks-good.json" --min 1.5
 echo '{"no-such-case": {}}' >"$work/picks-unknown.json"
 select_eval "$work/picks-unknown.json"
 [ "$?" -eq 2 ] || { echo "selection-eval: an unknown case was not refused"; status=1; }
+
+# A drawn sheet is cut into its objects, and an edge is read for its colour.
+cut="$(node "$here/pictures.mjs" split "$here/fixtures/sheet.png" "$work/cut" --names a,b,c,d,e,f 2>&1)"
+[ "$(printf '%s\n' "$cut" | grep -c '\.webp$')" -eq 6 ] && [ -s "$work/cut/f.webp" ] || { echo "pictures split: 6 objects were not cut from sheet.png: $cut"; status=1; }
+node "$here/pictures.mjs" edge "$here/fixtures/sheet.png" 2>&1 | grep -q "flat: set the page" || { echo "pictures edge: a flat edge was not read as flat"; status=1; }
 
 use good
 if [ "$code" -eq 0 ]; then

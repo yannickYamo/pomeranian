@@ -62,6 +62,9 @@
 //          pictured and inventoried into .pomeranian/before/, with what any product could
 //          have (emoji or stock icons, a gradient for a picture, cards alike, borrowed
 //          words) and where a picture of its own would serve. Prints one sheet; exits 0.
+// --after  the same reading once the work is done, kept in .pomeranian/after/, and compared
+//          with the baseline: prints what was fixed and what is still open, and writes
+//          proof.html, a before and after page with a slider and the measured numbers.
 // --full   measure everything even when the run before failed. Without it, a run after a
 //          failing one measures what failed first and stops there if it still fails.
 // --recheck  a repair round: only the widths that failed in the run before are measured,
@@ -94,7 +97,8 @@ import { keepBefore } from "./measure/before.mjs";
 import { launch, loadPlaywright, measureWidth } from "./measure/browser.mjs";
 import { compareInventories } from "./measure/inventory.mjs";
 import { withConfig } from "./measure/limits.mjs";
-import { parseArgs, USAGE } from "./measure/options.mjs";
+import { AFTER_DIR, BEFORE_DIR, parseArgs, USAGE } from "./measure/options.mjs";
+import { keepProof } from "./measure/proof.mjs";
 import { lastFailed, measuredTimes, recordRun, recordStopped, unchanged } from "./measure/record.mjs";
 import { briefNotes } from "./measure/start.mjs";
 import { firstLine, packet, print, push, summary, tally } from "./measure/report.mjs";
@@ -288,7 +292,8 @@ async function measure(options) {
   writeFiles(options, run);
   // A baseline is read, never judged: it is not a round of the build, so it is not recorded as one.
   if (options.before) {
-    console.log(keepBefore(report));
+    const sheet = keepBefore(report, process.cwd(), options.after ? AFTER_DIR : BEFORE_DIR);
+    console.log(options.after ? keepProof(report, process.cwd(), BEFORE_DIR, AFTER_DIR) : sheet);
     return run.unready ? 1 : 0;
   }
   const exit = report.fail ? 1 : 0;
