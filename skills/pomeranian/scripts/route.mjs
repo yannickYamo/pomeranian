@@ -30,6 +30,7 @@ import { readFileSync, statSync } from "node:fs";
 import { required } from "./measure/result-rules.mjs";
 import path from "node:path";
 import { houseOf } from "./house.mjs";
+import { gathered } from "./measure/before.mjs";
 import { EFFECTS, PRINCIPLES, readBrief, REGISTRY, route, STAGES, toolCard } from "./measure/routing.mjs";
 import { budgetNote, startNotes } from "./measure/start.mjs";
 
@@ -84,7 +85,7 @@ function main(argv) {
     console.error(`route: ${rest[0]} cannot be read (${error.message})`);
     return 2;
   }
-  const routing = route(text, undefined, ask);
+  const routing = route(text, undefined, ask, baselineOf(projectOf(rest[0])));
   if (json) {
     console.log(JSON.stringify(routing, null, 2));
     return 0;
@@ -95,6 +96,7 @@ function main(argv) {
   );
   // Before anything is spent: the house to build on, what the brief withholds, the checkpoint.
   for (const note of startNotes(readBrief(text), houseOf(projectOf(rest[0])))) console.log(note);
+  if (routing.baseline) console.log(routing.baseline);
   console.log(budgetNote(BUDGETS, ...soFar(rest[0])));
   printTools(routing);
   for (const c of routing.clashes) console.log(`  Clash: ${c.a} and ${c.b}: ${c.why}`);
@@ -195,6 +197,16 @@ function soFar(brief) {
     // not measured yet
   }
   return [Math.max(0, Math.round((Date.now() - (birthtimeMs || mtimeMs)) / 60_000)), measures];
+}
+
+/** The project's baseline (measure.mjs --before), as its counts and the checks that failed or warned; null without one. */
+function baselineOf(project) {
+  try {
+    const { counts, report } = JSON.parse(readFileSync(path.join(project, ".pomeranian", "before", "report.json"), "utf8"));
+    return { counts, findings: [...gathered(report, "fail"), ...gathered(report, "warn")].map(({ key }) => key) };
+  } catch {
+    return null;
+  }
 }
 
 /** The project a brief belongs to: the folder that holds it, or the one above its .pomeranian folder. */
