@@ -37,7 +37,14 @@ async function axeFindings(page, source, result) {
 
 async function measureState(page, options, phone) {
   const { limits } = options;
-  const result = await measureLaws(page, { decision: options.decision, phone, scale: options.scale, publicPage: options.page, limits });
+  const result = await measureLaws(page, {
+    decision: options.decision,
+    phone,
+    scale: options.scale,
+    publicPage: options.page,
+    before: options.before,
+    limits,
+  });
   await pictureContrast(page, result);
   const shift = await page.evaluate(takeShift);
   const { trapped, walk } = await inPage(page, modalState);

@@ -86,6 +86,12 @@ export default async function steps({ page, check, phone }) {
   to add, or the review. Two runs failing the same checks say "no progress".
 - `.pomeranian/measure-last.txt`, the report as printed, named on the last line: read it
   when the output was cut short, never measure again to see the rest.
+- `--before`, on a product that exists and before any change: every state read, pictured
+  and inventoried into `.pomeranian/before/`, with `sheet.md`: the journey's failing and
+  warning checks, the borrowed parts, the picture slots and what it ships. A baseline is
+  read, not judged: it exits 0 and is no round of the build. `route.mjs` reads it, so a
+  finding calls its tool. `--after`, once the work is done, prints what was fixed, what
+  is open and what is new, and writes `.pomeranian/after/proof.html` to hand over.
 - Pictures with `--shots` are the window; `--full-shots` takes whole pages.
 - A warning when a state was reached by a click no person made (a script's), judged by
   what the page saw, whatever code the steps used: no person can do that.

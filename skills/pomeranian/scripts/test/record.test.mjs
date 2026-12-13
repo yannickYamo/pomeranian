@@ -192,6 +192,12 @@ test("the same passing measure of unchanged files answers from its record; a cha
   assert.equal(unchanged(options())?.exit, 0);
   assert.equal(unchanged(options({ widths: [390, 1280] })), null);
   assert.equal(unchanged(options({ url: "http://127.0.0.1/other" })), null);
+  // A stricter or differently configured run is measured, never answered from the lighter one.
+  assert.equal(unchanged(options({ axe: true })), null);
+  assert.equal(unchanged(options({ ready: "#app" })), null);
+  assert.equal(unchanged(options({ har: "out.har" })), null);
+  writeFileSync(path.join(folder, "limits.json"), "{}");
+  assert.equal(unchanged(options({ config: "limits.json" })), null);
   writeFileSync(path.join(folder, "index.html"), "<p>two, longer</p>");
   assert.equal(unchanged(options()), null);
   recordRun(report("a"), options(), 1);

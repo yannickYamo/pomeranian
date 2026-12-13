@@ -37,8 +37,8 @@ Minutes, and no question the files can answer.
      delivers it. One it cannot deliver is an open decision before the build.
    - **States**, empty, loading, error and done included.
    - **AI in the product** (`ai-ux.md`), when a model is involved.
-   - **Register:** worked in all day (no decoration; the world lives in the main working
-     element), visited (the world may own the screen), or a public page (the world is
+   - **Register:** worked in all day (sleek and quiet, no drawn world: `look.md`
+     section 2), visited (the world may own the screen), or a public page (the world is
      the argument). Density follows.
    - **The world in one sentence** and the picture the task runs through, sized by the
      register (`look.md` section 2); **the

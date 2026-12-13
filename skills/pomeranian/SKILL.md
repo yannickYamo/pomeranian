@@ -43,6 +43,10 @@ each screen leads with and hides, and gives each product a world of its own.
 1. **Read first:** the project's files, tokens, `.pomeranian/rulings.md` if present, and
    `DESIGN.md`: its Patterns and Corrections are the product's memory, and a new screen
    follows them. What it ships (`scripts/house.mjs`) is the brand, never a tell.
+   A product that exists is read before it is touched: `scripts/measure.mjs <url> --before`
+   writes `.pomeranian/before/sheet.md` (the journey's failures, the borrowed parts, the
+   picture slots). The brief is filled from it, the product improved in place, the
+   journey first; `--after` writes the proof.
 2. **The customer.** `references/customer.md`: six questions, each with your suggested
    answer, asked once; no answer keeps the suggestion. Where the product
    takes money or asks for consent: section 11.
@@ -69,7 +73,8 @@ each screen leads with and hides, and gives each product a world of its own.
    names, then build, in that order: tools found at the end are run only to fill a record.
 9. **Review:** the `pomeranian-review` skill, sized to the change, run by a fresh agent
    where one can start (given the brief, address, shots and run record), so its
-   critics never replay the build. Not done until every step it needs has run.
+   critics never replay the build. It is the one review: no tool's closing review runs
+   beside it. Not done until every step it needs has run.
 10. **Remember:** each new screen's patterns go into `DESIGN.md` under "Patterns": where
    the primary action sits, how a list, a detail and an edit work, what an empty state
    says, each action's one label. The next feature starts from them.
@@ -89,10 +94,10 @@ Defaults, not laws: where the job needs another way, it wins and the brief says 
 5. Every problem shown carries what is wrong, by how much, and the press that fixes it.
 6. Never a blank start or a tour: their data, or a ready example.
 7. Acknowledge a press at once, answer or show progress soon after, keep the layout still.
-8. One world per product, drawn as the picture the task runs through, never pushing the
-   primary action out of the first view; never the category's own look, never a template.
-9. Quiet is not plain: a screen used all day drops decoration, never its world, which
-   lives in the main working element; a public page is louder.
+8. A public page or visited screen has one world, drawn as the picture the task runs
+   through, never pushing the primary action out of the first view; never a template.
+9. A screen used all day is sleek, not themed: neutral ground, hairlines, one accent, one
+   type family, dense aligned rows, no drawn motif. Less is better.
 10. Delight removes friction first; motion answers the person and stops under reduced
     motion.
 

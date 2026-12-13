@@ -410,3 +410,41 @@ test("the router's answer stays short: it is read again on every turn after it",
   // A part chosen from the registry names its options by id: no line carries their cards.
   assert.ok(Math.max(...out.split("\n").map((line) => line.length)) < 700);
 });
+
+// An existing product's baseline: a finding calls a tool, and a guess from the brief's words gives way to it.
+const baseline = (counts, findings = []) => ({ counts: { fail: 0, warn: 0, borrowed: 0, slots: 0, ...counts }, findings });
+const loose = readFileSync(fixture("brief-loose.md"), "utf8");
+
+test("a baseline makes the work an existing product, so a public page is not dealt a new direction", () => {
+  const routing = route(publicBrief, tools, "", baseline({ slots: 2 }));
+  assert.equal(routing.context.existing, true);
+  assert.equal(routing.context.newPublic, false);
+  assert.match(routing.baseline, /2 picture slot\(s\).*call: picture/);
+});
+
+test("a need only guessed from the brief's words gives way to the baseline", () => {
+  const guessed = route(loose, tools);
+  assert.equal(guessed.guessed, true);
+  const quiet = route(loose, tools, "", baseline({}));
+  assert.equal(quiet.context.picture, false);
+  assert.equal(quiet.context.motion, false);
+  assert.equal(quiet.guessed, false);
+  assert.ok(names(quiet).length <= names(guessed).length);
+  assert.match(quiet.baseline, /call: no picture, form or motion tool/);
+});
+
+test("a finding calls its tool: slots the pictures, a field the forms, a transition the motion", () => {
+  const routing = route(
+    loose,
+    tools,
+    "",
+    baseline({ slots: 3, fail: 2 }, ["a field invites typing and cannot be typed in", "transition longer than 500 ms"]),
+  );
+  assert.equal(routing.context.picture, true);
+  assert.equal(routing.context.forms, true);
+  assert.equal(routing.context.motion, true);
+});
+
+test("a need the brief's Needs line names stands with a baseline that found none", () => {
+  assert.equal(route(appBrief, tools, "", baseline({})).context.forms, true);
+});

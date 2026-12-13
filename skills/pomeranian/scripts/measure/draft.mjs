@@ -29,6 +29,19 @@ const readJson = (file) => {
   }
 };
 
+/**
+ * What the agent already wrote in `file`. A result that is there but does not parse (a
+ * trailing comma) is moved beside itself, so a draft never writes over work it could not read.
+ */
+function previousOf(file) {
+  if (!fs.existsSync(file)) return { previous: {}, aside: null };
+  const previous = readJson(file);
+  if (previous && typeof previous === "object") return { previous, aside: null };
+  const aside = `${file}.unreadable`;
+  fs.renameSync(file, aside);
+  return { previous: {}, aside };
+}
+
 /** The files in `dir` whose name matches, newest last, each as a path from the project. */
 function receiptsIn(dir, pattern, root) {
   try {
@@ -108,8 +121,9 @@ export function writeDraft(file, briefFile) {
   const measure = path.join(root, ".pomeranian", "measure-last.json");
   const use = readJson(path.join(root, ".pomeranian", "tool-use.json"));
   const judges = receiptsIn(path.join(root, ".pomeranian"), /^judge.*\.md$/, root);
+  const { previous, aside } = previousOf(file);
   const result = draftResult({
-    previous: readJson(file) ?? {},
+    previous,
     record: readJson(measure),
     routing: route(briefText),
     briefText,
@@ -125,5 +139,6 @@ export function writeDraft(file, briefFile) {
   });
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(file, `${JSON.stringify(result, null, 1)}\n`);
-  return `drafted ${file} from the measure's record, the route and the receipts; what you wrote is kept. Yours, in these shapes: ${YOURS}.`;
+  const lost = aside ? `${file} was not readable JSON: it is kept as ${aside}, copy what you wrote back from it. ` : "";
+  return `${lost}drafted ${file} from the measure's record, the route and the receipts; what you wrote is kept. Yours, in these shapes: ${YOURS}.`;
 }

@@ -32,8 +32,8 @@ thin rules that a chosen direction may use on purpose); the chosen world wins.
    title, section heading and first column at each width.
 3. **type.** Impeccable `typeset`, its assessment apart from the scan (families, sizes,
    hierarchy, measure, figures).
-4. **critique.** Impeccable `critique`: its two assessments as sub-agents where the agent
-   can start them, its closing questions answered from the brief
+4. **critique.** Impeccable `critique`, read once in this context (its two assessments
+   are one reading here, no agent started for either), its closing questions answered from the brief
    (`Questions skipped: unattended`), its priorities handed to polish. On a public page, Taste `references/critique.md` section 1, looks 4
    (edges), 5 (space and frame), 6 (type) and 13 (collisions); on a screen people work
    in, the same by eye on the pictures: one left edge and one right edge, ragged rows,
@@ -47,9 +47,9 @@ thin rules that a chosen direction may use on purpose); the chosen world wins.
 6. **finish.** `make-interfaces-feel-better`, its whole checklist, never undoing a choice
    of the direction contract.
 7. **motion.** `transitions-polish` to the project's timing tokens.
-8. **verdict.** Impeccable's `impeccable-finish-reviewer` agent with the direction
-   contract when Impeccable gave the direction; otherwise Impeccable `critique`, its
-   closing question answered from the brief. A reviewer without a browser gets the
+8. **verdict.** One fresh reader, `pomeranian-judge`, given the direction contract when a
+   tool gave the direction. A tool's own closing review (Impeccable's finish reviewer) is
+   this step, never a second verdict beside it. A reviewer without a browser gets the
    pictures handed to it: one raw frame per screen at each width, at exactly the
    viewport size and device pixel ratio 1, never a scaled side-by-side.
 

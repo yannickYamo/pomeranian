@@ -597,8 +597,32 @@ const taken = (line) =>
  * tool with its practice. A named picture effect joins the picture tool's row. The brief's
  * Asked line holds the same words, so a later check routes the same asks without --ask.
  */
-export function route(text, dirs = toolDirs(), words = "") {
+// What a baseline's findings call for (measure.mjs --before): each need with the words of a
+// failing or warning check that show it. Pictures are called by the slots it found.
+const BASELINE_NEEDS = {
+  forms: /\b(field|form|label|invalid|input|typing|error message)/i,
+  motion: /\b(transition|animation|frames dropped|loop|motion)/i,
+};
+
+/**
+ * Sets the context from an existing product's baseline: it is an existing product, and a
+ * need is called by a finding. A need only guessed from the brief's words gives way to the
+ * baseline; one the brief's Needs line names stands. Returns one line saying what it read.
+ */
+export function withBaseline(context, before) {
+  if (!before) return null;
+  const found = { picture: before.counts.slots > 0 };
+  for (const [need, words] of Object.entries(BASELINE_NEEDS)) found[need] = before.findings.some((key) => words.test(key));
+  for (const [need, called] of Object.entries(found)) context[need] = context.guessed ? called : context[need] || called;
+  context.existing = true;
+  const { fail, warn, borrowed, slots } = before.counts;
+  const calls = Object.keys(found).filter((need) => found[need]);
+  return `Before: ${fail} failing and ${warn} warning check(s), ${borrowed} borrowed part(s), ${slots} picture slot(s) (.pomeranian/before/sheet.md). An existing product, improved in place: the journey first, then what is borrowed. Its findings call: ${calls.join(", ") || "no picture, form or motion tool"}.`;
+}
+
+export function route(text, dirs = toolDirs(), words = "", before = null) {
   const context = contextOf(text);
+  const baseline = withBaseline(context, before);
   const f = readBrief(text);
   const ask = [words, f.asked].filter(Boolean).join("\n");
   const asked = namedEffects([ask, ...LOOK_LINES.map((k) => taken(f[k] ?? ""))].join("\n"));
@@ -672,7 +696,8 @@ export function route(text, dirs = toolDirs(), words = "") {
     surface: context.surface,
     showcase: context.showcase,
     job: context.job,
-    guessed: context.guessed,
+    guessed: context.guessed && !before,
+    baseline,
     asked: asked.filter((e) => theirs.has(e.name)).map((e) => e.name),
     briefed: asked.filter((e) => !theirs.has(e.name)).map((e) => e.name),
     tools,

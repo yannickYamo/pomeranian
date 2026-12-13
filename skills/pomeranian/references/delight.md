@@ -92,8 +92,8 @@ What moves, for every file of this skill, is this one list. **With character:**
    control, stopped off screen, still under reduced motion.
 
 **Nothing else.** On a screen used all
-day, only the touch and a moment that speeds the work move; the world lives in the
-drawn working element, never in an added effect (`tools.md`, "Signature").
+day, only the touch and a moment that speeds the work move; the character is in the
+working element's precision, never in an added effect (`tools.md`, "Signature").
 
 ## 5. The values
 
