@@ -9,6 +9,10 @@ It's open source and works with any coding agent that reads skills. It is meant 
 
 <p align="center"><img src="assets/pomeranian.png" alt="A small, fluffy orange Pomeranian, smiling" width="240"></p>
 
+<p align="center"><a href="assets/before-after.mp4"><img src="assets/before-after.jpg" alt="A generated fleet dashboard on the left and the same screen after Pomeranian on the right, split by a divider" width="820"></a></p>
+
+<p align="center"><b>Give it a front end that already exists.</b> It reads the page in a browser, fixes the journey first, then the look. <a href="assets/before-after.mp4">Watch the 20-second film.</a></p>
+
 ## What the people using your product get
 
 - **The answer on the first screen, in their words.** "You owe €78." "Arrives 9:46." Nobody fills in a form to earn an answer.
