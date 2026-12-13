@@ -15,7 +15,9 @@ export function borrowedLaw({ add, h, opts }) {
       .join("")
       .trim();
   const said = (el) => `"${own(el).replace(/\s+/g, " ").slice(0, 48)}"`;
-  const texts = [...document.querySelectorAll("h1,h2,h3,h4,p,li,a,button,span,div,label,td,th")].filter((el) => own(el) && h.visible(el));
+  const texts = [...document.querySelectorAll("h1,h2,h3,h4,p,li,a,button,span,div,label,td,th,b,strong")].filter(
+    (el) => own(el) && h.visible(el),
+  );
   const slot = (what) => add("info", "picture slot", what);
 
   const emoji = texts.filter((el) => /^\p{Extended_Pictographic}/u.test(own(el)) || /\p{Extended_Pictographic}️?$/u.test(own(el)));
