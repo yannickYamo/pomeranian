@@ -84,7 +84,7 @@ export function beforeSheet(report, house, packages = []) {
     ),
     ...(first.length ? [`The first screen: ${first.join("; ")}`] : []),
     ...part(
-      "What any product could have (make these its own):",
+      "What any product could have (make these its own; a line that says nothing true of this product is reworded to what it does, or cut, and each is listed in the hand-over with how to undo it):",
       borrowed.map((f) => line(f)),
       "nothing borrowed was found",
     ),

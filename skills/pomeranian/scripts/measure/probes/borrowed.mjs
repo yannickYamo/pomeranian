@@ -72,6 +72,6 @@ export function borrowedLaw({ add, h, opts }) {
   }
 
   const ANY =
-    /supercharge|seamless|unlock (the|your)|elevate your|all[- ]in[- ]one|next[- ]level|welcome back|revolutioni[sz]e|effortless|cutting[- ]edge|game[- ]chang|everything (you|your team) needs?|build faster|powerful (yet|and) simple/i;
+    /supercharge|seamless|unlock (the|your)|elevate your|all[- ]in[- ]one|next[- ]level|welcome back|revolutioni[sz]e|effortless|cutting[- ]edge|game[- ]chang|everything (you|your team) needs?|build faster|powerful (yet|and) simple|leverag\w* synerg|unlock the (full )?power/i;
   for (const el of texts) if (ANY.test(own(el))) add("info", "borrowed: words any product could say", said(el));
 }
