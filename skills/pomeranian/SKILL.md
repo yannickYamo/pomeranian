@@ -94,10 +94,10 @@ Defaults, not laws: where the job needs another way, it wins and the brief says 
 5. Every problem shown carries what is wrong, by how much, and the press that fixes it.
 6. Never a blank start or a tour: their data, or a ready example.
 7. Acknowledge a press at once, answer or show progress soon after, keep the layout still.
-8. One world per product, drawn as the picture the task runs through, never pushing the
-   primary action out of the first view; never the category's own look, never a template.
-9. Quiet is not plain: a screen used all day drops decoration, never its world, which
-   lives in the main working element; a public page is louder.
+8. A public page or visited screen has one world, drawn as the picture the task runs
+   through, never pushing the primary action out of the first view; never a template.
+9. A screen used all day is sleek, not themed: neutral ground, hairlines, one accent, one
+   type family, dense aligned rows, no drawn motif. Less is better.
 10. Delight removes friction first; motion answers the person and stops under reduced
     motion.
 

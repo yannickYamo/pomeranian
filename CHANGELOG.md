@@ -2,6 +2,7 @@
 
 ## 3.2.0
 
+- **A work screen is sleek, not themed.** A screen people work in all day takes no drawn world: neutral ground, hairlines, one accent, one type family, dense aligned rows. Drawn worlds and picture sets stay for public pages and visited screens.
 - **Only what failed is measured again.** After a failing run, the next `measure.mjs` walks the journey and measures only the states and passes that failed, at the widths that failed, and stops there if they still fail. Once they pass, the same command goes on to the full measure, which stays the proof. `--full` skips the first part.
 - **Fix all, measure once.** The measure's closing line asks for every failing check to be fixed before the next run. The builder, the review and the judges are told once per round: no measure after each fix, no second confirmation of a finding, each detector once.
 - **Checks that do not converge stop.** A check that fails three runs in a row, or a build that fails five in a row whatever fails each time, is handed over as a blocker.

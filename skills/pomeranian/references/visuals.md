@@ -36,15 +36,18 @@ screenshot or a figure, not an illustration.
 | A figure is the answer | The chart or the number itself, set large | `dataviz`, NumberFlow | Either |
 
 One family per page section, and one signature per page (`tools.md`, "Signature"). On a
-screen used all day, the visual is the working element drawn in the world, never one beside it.
+screen used all day, the visual is the working element itself (the table, the map, the chart), plain and precise, never a picture beside it.
 
 ## 3. A set of its own, from the customer's day
 
 Borrowed pictures (emoji, a stock icon set, a gradient where a scene should be) are what
-makes a product look like every other. Its own come from the brief's customer: the
+makes a product look like every other. On a public page or a visited screen, its own come from the brief's customer: the
 **objects** that fill their day become the icons, and **where and when** they use the
 product becomes the scene. A bakery's are a rolling pin, a bread box, a cargo bike, at
 3 am by the oven.
+
+A screen worked in all day takes none of this: its borrowed icons become one plain line
+set at one stroke width, and it gets no scene.
 
 - **Plan the slots first** (`measure.mjs --before` lists them): the icon set and the first
   scene are made first, the rest only once those two hold as one family.

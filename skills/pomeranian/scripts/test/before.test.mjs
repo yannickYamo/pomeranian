@@ -41,7 +41,7 @@ test("the sheet names the journey, the borrowed parts, the slots, the house and 
   assert.match(sheet, /^Before: http:\/\/x\/ \(2 state\(s\) at 1280, 390 px\)/);
   assert.match(sheet, /- FAIL text cut \(2\): a \| b/);
   assert.match(sheet, /- emoji standing in for icons \(1\)/);
-  assert.match(sheet, /Picture slots:\n- 1 icon\(s\)/);
+  assert.match(sheet, /Picture slots \(for a public page[^\n]*\):\n- 1 icon\(s\)/);
   assert.match(sheet, /choices on the first screen \(Hick\): 9/);
   assert.match(sheet, /faces Inter; built with tailwindcss; icons from lucide-react/);
   assert.match(sheet, /Not read: any state behind a press/);
