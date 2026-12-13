@@ -211,6 +211,8 @@ window.axe = { run: async () => ({ violations: [
 JS
 spawn run axe "$base/reach.html?good" --widths 1280 --axe
 spawn run generic "$base/generic.html" --widths 1280 --page
+spawn run borrowed "$base/borrowed.html" --widths 1280 --before
+spawn run good-before "$base/good.html" --widths 1280 --before
 spawn run crafted-page "$base/crafted.html" --widths 1280,390 --page
 spawn run crafted "$base/crafted.html" --widths 1280
 spawn run edge "$base/edge.html" --widths 390
@@ -447,6 +449,20 @@ expect "generic.html --page" "the generated gradient: violet into blue or pink (
 expect "generic.html --page" "controls in more than two accent hues"
 expect "generic.html --page" "WARN color-scheme not set"
 refuse "generic.html --page" "WARN transition longer than 500 ms"
+# Borrowed parts are read only for a baseline.
+refuse "generic.html --page" "borrowed:"
+use borrowed
+[ "$code" -eq 0 ] || { echo "borrowed.html --before: a baseline exits 0, not $code"; status=1; }
+expect "borrowed.html --before" "emoji standing in for icons (2)"
+expect "borrowed.html --before" "a stock icon set (1): Lucide, 1 icon(s)"
+expect "borrowed.html --before" "the first screen's only picture is a gradient"
+expect "borrowed.html --before" "gradient text (1)"
+expect "borrowed.html --before" "cards that differ only in their words (1): 3 × div.card"
+expect "borrowed.html --before" "words any product could say (2)"
+expect "borrowed.html --before" "- 3 icon(s): the objects of this product's day"
+[ -f "$work/borrowed/.pomeranian/before/sheet.md" ] && [ -f "$work/borrowed/.pomeranian/before/inventory.json" ] || { echo "borrowed.html --before: the sheet or the inventory was not kept"; status=1; }
+use good-before
+expect "good.html --before" "nothing borrowed was found"
 use crafted-page
 expect "crafted.html --page" "0 failing check(s), 0 warning(s)"
 expect "crafted.html --page" "typefaces in use: Fixture Face, ui-monospace"

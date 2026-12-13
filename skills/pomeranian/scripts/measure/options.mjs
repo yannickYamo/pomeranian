@@ -37,7 +37,9 @@ const SWITCHES = new Set([
   "packet",
   "long",
   "full",
+  "before",
 ]);
+export const BEFORE_DIR = ".pomeranian/before";
 const DEFAULT_TIMEOUT_S = 30;
 const MAX_TIMEOUT_S = 3600;
 export const USAGE =
@@ -119,7 +121,7 @@ export function parseArgs(argv) {
     help: Boolean(flags.help),
     json: Boolean(flags.json),
     // An inventory needs every state read, so it is never a recheck.
-    full: Boolean(flags.full),
+    full: Boolean(flags.full || flags.before),
     recheck: Boolean(flags.recheck && !flags.inventory && !flags.compare),
     // Short by default: a long report gets cut by the reader and measured again to see the rest.
     packet: Boolean(flags.packet || flags.recheck || !flags.long),
@@ -128,10 +130,12 @@ export function parseArgs(argv) {
     settle: count(flags.wait, 800, "--wait"),
     ready: flags.ready ?? null,
     timeoutMs: timeout * 1000,
-    shots: flags.shots ?? null,
+    // The baseline of an existing product: every state read, pictured and inventoried, kept in BEFORE_DIR.
+    before: Boolean(flags.before),
+    shots: flags.shots ?? (flags.before ? BEFORE_DIR : null),
     fullShots: Boolean(flags["full-shots"]),
     agentWalk: Boolean(flags["agent-walk"]),
-    inventory: flags.inventory ?? null,
+    inventory: flags.inventory ?? (flags.before ? `${BEFORE_DIR}/inventory.json` : null),
     compare: flags.compare ?? null,
     har: flags.har ?? null,
     sample: flags.sample ? hosts(flags.sample) : null,

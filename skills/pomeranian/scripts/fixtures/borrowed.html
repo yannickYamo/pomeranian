@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Borrowed fixture</title>
+<style>
+  /* Every part here could sit on any product: emoji for icons, a stock icon set, a wash
+     for a picture, gradient text, three cards alike and words that say nothing. */
+  :root { color-scheme: light; }
+  body { font: 16px/1.5 Georgia, serif; margin: 0; background: #fff; color: #111; }
+  nav { display: flex; gap: 24px; padding: 16px 24px; }
+  nav a { color: #111; min-height: 44px; display: inline-flex; align-items: center; }
+  .hero { min-height: 60vh; padding: 48px 24px; background: linear-gradient(135deg, #0f766e, #115e59); color: #fff; }
+  h1 { font-size: 48px; margin: 0; }
+  h1 span { background: linear-gradient(90deg, #fde68a, #fca5a5); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 24px; }
+  .card { border: 1px solid #d4d4d4; border-radius: 8px; padding: 24px; min-height: 96px; }
+  .card h2 { font-size: 20px; margin: 0 0 8px; }
+  .card p { margin: 0; }
+  svg { width: 20px; height: 20px; }
+</style>
+</head>
+<body>
+<nav><a href="#a">🏠 Home</a><a href="#b">📊 Reports</a><a href="#c"><svg class="lucide lucide-settings" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor"/></svg> Settings</a></nav>
+<main>
+<div class="hero"><h1>Supercharge your <span>workflow</span></h1><p>The all-in-one platform for modern teams.</p></div>
+<div class="cards">
+  <div class="card"><h2>Orders</h2><p>142 today</p></div>
+  <div class="card"><h2>Batches</h2><p>6 baking</p></div>
+  <div class="card"><h2>Deliveries</h2><p>9 out</p></div>
+</div>
+</main>
+</body>
+</html>

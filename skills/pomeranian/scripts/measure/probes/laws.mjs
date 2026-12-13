@@ -3,6 +3,7 @@
 // share the law context `c`: { h, p, add, opts, out } plus what earlier laws found
 // (sideways, targets, areas, text, hoverWeights). LAWS run in the order of the report.
 
+import { borrowedLaw } from "./borrowed.mjs";
 import { drawingLaw, imageLaws } from "./figures.mjs";
 import { controlLooks, fakeInput } from "./looks.mjs";
 import { pageHelpers } from "./helpers.mjs";
@@ -47,6 +48,7 @@ const LAWS = [
   gradientLaw,
   accentLaw,
   controlLooks,
+  borrowedLaw,
 ];
 
 const SCRIPT = `(opts) => {

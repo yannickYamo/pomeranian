@@ -58,6 +58,10 @@
 // --axe    also run axe-core at every state, if the project measure.mjs is run from has
 //          it installed: serious and critical findings fail, the others warn. It is never
 //          installed here; without it the report says axe was not run.
+// --before  the baseline of an existing product, before any change: every state is read,
+//          pictured and inventoried into .pomeranian/before/, with what any product could
+//          have (emoji or stock icons, a gradient for a picture, cards alike, borrowed
+//          words) and where a picture of its own would serve. Prints one sheet; exits 0.
 // --full   measure everything even when the run before failed. Without it, a run after a
 //          failing one measures what failed first and stops there if it still fails.
 // --recheck  a repair round: only the widths that failed in the run before are measured,
@@ -86,6 +90,7 @@ import { accessSync, appendFileSync, constants, existsSync, mkdirSync, readFileS
 import { createRequire } from "node:module";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { keepBefore } from "./measure/before.mjs";
 import { launch, loadPlaywright, measureWidth } from "./measure/browser.mjs";
 import { compareInventories } from "./measure/inventory.mjs";
 import { withConfig } from "./measure/limits.mjs";
@@ -281,6 +286,11 @@ async function measure(options) {
   tally(report);
   run.report = report;
   writeFiles(options, run);
+  // A baseline is read, never judged: it is not a round of the build, so it is not recorded as one.
+  if (options.before) {
+    console.log(keepBefore(report));
+    return run.unready ? 1 : 0;
+  }
   const exit = report.fail ? 1 : 0;
   // What failed first now passes: the full measure that follows is the one to read and to
   // record, so the history of what failed (and for how long) is kept for it.
