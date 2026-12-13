@@ -1,5 +1,9 @@
 # Pomeranian
 
+**Pomeranian gives any agent that builds software the judgment of a great product designer, the craft of a great front-end engineer, and a real understanding of what makes a customer's day better.**
+
+Agents will soon build most of the world's software. The products people keep will be the ones where someone cared about the person using them. Pomeranian makes that care repeatable, on a new product or on one that already exists.
+
 Pomeranian is a product designer and art director for your coding agent. Ask your agent for a screen, and Pomeranian works out who it's for, what they came to do and what the first screen has to answer. Then it hands each part of the art to the design tool that does that part best, checks the result in a real browser, and has someone who didn't build it decide whether it ships.
 
 It's open source and works with any coding agent that reads skills. It is meant to be wired into your development system (the coding agent, the pipeline or the CI that builds your front end) as its design and UX layer. Your system does the making. Pomeranian tells it which tool, library and skill to use for each part, what best practice to follow, what to check, what to measure in a real browser and who judges the result, and it hands back a result your system can check against its receipts.
