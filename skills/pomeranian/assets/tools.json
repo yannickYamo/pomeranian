@@ -1467,7 +1467,7 @@
           "role": "check",
           "stage": "review",
           "when": ["always"],
-          "practice": "Two assessments as sub-agents, questions answered from the brief, priorities to polish."
+          "practice": "Its two assessments in one reading, questions answered from the brief, priorities to polish."
         },
         {
           "name": "audit",

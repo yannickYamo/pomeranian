@@ -44,9 +44,9 @@ each screen leads with and hides, and gives each product a world of its own.
    `DESIGN.md`: its Patterns and Corrections are the product's memory, and a new screen
    follows them. What it ships (`scripts/house.mjs`) is the brand, never a tell.
    A product that exists is read before it is touched: `scripts/measure.mjs <url> --before`
-   writes `.pomeranian/before/sheet.md`, what fails in the journey, what any product
-   could have, and where a picture of its own would serve. The brief is filled from it and
-   the product improved in place, the journey first; `--after` then writes the proof.
+   writes `.pomeranian/before/sheet.md` (the journey's failures, the borrowed parts, the
+   picture slots). The brief is filled from it, the product improved in place, the
+   journey first; `--after` writes the proof.
 2. **The customer.** `references/customer.md`: six questions, each with your suggested
    answer, asked once; no answer keeps the suggestion. Where the product
    takes money or asks for consent: section 11.
@@ -73,7 +73,8 @@ each screen leads with and hides, and gives each product a world of its own.
    names, then build, in that order: tools found at the end are run only to fill a record.
 9. **Review:** the `pomeranian-review` skill, sized to the change, run by a fresh agent
    where one can start (given the brief, address, shots and run record), so its
-   critics never replay the build. Not done until every step it needs has run.
+   critics never replay the build. It is the one review: no tool's closing review runs
+   beside it. Not done until every step it needs has run.
 10. **Remember:** each new screen's patterns go into `DESIGN.md` under "Patterns": where
    the primary action sits, how a list, a detail and an edit work, what an empty state
    says, each action's one label. The next feature starts from them.
