@@ -118,12 +118,26 @@ function readPrevious(file) {
   }
 }
 
+const hashOf = (file) => (file && existsSync(file) ? createHash("sha256").update(readFileSync(file)).digest("hex") : null);
 const recordFile = () => path.join(process.cwd(), ".pomeranian", "measure-last.json");
 
 // What was measured, beside the address and the steps: a run at other widths or in dark
-// is a different measurement, never "no progress".
+// is a different measurement, never "no progress". Every flag that changes what is checked
+// or written belongs here, so a stricter run is never answered from a lighter one's record.
 const howOf = (options) =>
-  JSON.stringify([options.widths, options.dark, options.decision, options.press, options.scale, options.page, options.agentWalk]);
+  JSON.stringify([
+    options.widths,
+    options.dark,
+    options.decision,
+    options.press,
+    options.scale,
+    options.page,
+    options.agentWalk,
+    Boolean(options.axe),
+    options.ready ?? null,
+    options.har ?? null,
+    hashOf(options.config ? path.resolve(options.config) : null),
+  ]);
 // The same subject measured again: the same address in the same colour scheme. Its other
 // flags may be corrected between runs without the history of what failed being lost.
 const sameSubject = (previous, options) =>
@@ -141,8 +155,6 @@ export function recordStopped(reason) {
     // Nothing to keep: the command itself is what failed.
   }
 }
-
-const hashOf = (file) => (file && existsSync(file) ? createHash("sha256").update(readFileSync(file)).digest("hex") : null);
 
 /**
  * The record of the last run when it was this same full measure, it passed, and no file of

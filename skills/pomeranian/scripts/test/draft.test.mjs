@@ -100,6 +100,18 @@ test("what the agent already wrote is kept, and the facts are set again from the
   assert.equal(result.tools.filter((t) => /impeccable/i.test(t.tool)).length, 1);
 });
 
+test("a result that does not parse is set aside, never written over", () => {
+  const root = mkdtempSync(path.join(os.tmpdir(), "draft-"));
+  const dir = path.join(root, ".pomeranian");
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(path.join(dir, "BRIEF.md"), "- **Asked:** a page\n");
+  const file = path.join(dir, "result.json");
+  writeFileSync(file, '{"blockers": ["mine"],}');
+  assert.match(writeDraft(file, path.join(dir, "BRIEF.md")), /^.*was not readable JSON: it is kept as .*result\.json\.unreadable/);
+  assert.equal(readFileSync(`${file}.unreadable`, "utf8"), '{"blockers": ["mine"],}');
+  assert.deepEqual(JSON.parse(readFileSync(file, "utf8")).blockers, []);
+});
+
 test("the draft is written from the project's own files", () => {
   const root = mkdtempSync(path.join(os.tmpdir(), "draft-"));
   const dir = path.join(root, ".pomeranian");

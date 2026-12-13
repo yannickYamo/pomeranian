@@ -2,6 +2,9 @@
 
 ## 3.2.0
 
+- **A stricter measure is always run.** The record of a passing measure no longer answers a run that adds `--axe`, `--ready`, `--har` or another `--config`.
+- **A draft never writes over a result it cannot read.** A `result.json` that does not parse is kept beside itself as `result.json.unreadable`, and the draft says so.
+- **The scroll check says where it stopped.** A page longer than its sixty stops gets a warning naming the pixels left unread.
 - **A work screen is sleek, not themed.** A screen people work in all day takes no drawn world: neutral ground, hairlines, one accent, one type family, dense aligned rows. Drawn worlds and picture sets stay for public pages and visited screens.
 - **Only what failed is measured again.** After a failing run, the next `measure.mjs` walks the journey and measures only the states and passes that failed, at the widths that failed, and stops there if they still fail. Once they pass, the same command goes on to the full measure, which stays the proof. `--full` skips the first part.
 - **Fix all, measure once.** The measure's closing line asks for every failing check to be fixed before the next run. The builder, the review and the judges are told once per round: no measure after each fix, no second confirmation of a finding, each detector once.
