@@ -121,7 +121,7 @@ test("aliases name one tool each", () => {
     }
 });
 
-test("a skill's commands are routed by context and each must be run or skipped with a reason", () => {
+test("a skill's commands are routed by context; the review's own must be run or skipped with a reason", () => {
   const app = route("- **Register:** worked in all day\n- **Job:** settle invoices\n- **Needs:** forms\n", []);
   const imp = app.tools.find((t) => t.tool === "impeccable");
   assert.ok(
@@ -133,8 +133,8 @@ test("a skill's commands are routed by context and each must be run or skipped w
   const ran = (extra) =>
     toolProblems({ tools: [{ tool: "impeccable", part: imp.part, why: "w", ran: true, receipt: "r", ...extra }] }, routing);
   assert.deepEqual(ran({ commands: imp.commands }), []);
-  assert.match(ran({ commands: ["polish"] }).join(), /command shape not run/);
-  assert.deepEqual(ran({ commands: imp.commands.filter((c) => c !== "harden"), skipped_commands: { harden: "brief: x" } }).length, 0);
+  assert.match(ran({ commands: ["shape"] }).join(), /command polish not run/);
+  assert.deepEqual(ran({ commands: ["layout", "typeset", "critique", "polish"] }), []);
 });
 
 test("closed loopholes: a floor picture on a public page, a short brief quote, a self-declared quick effort", () => {
@@ -172,4 +172,20 @@ test("a section file read is recorded as that part of its skill, at the skill's 
   ]);
   assert.ok(used.has("transitions-dev 10-success-check") && used.has("impeccable polish"));
   assert.ok(!skillsUsed([read("/h/.claude/skills/animate/SKILL.md")]).has("animate SKILL"));
+});
+
+test("what does not work together is a link in the registry, checked and shown on both cards' side", () => {
+  const withClash = REGISTRY.filter((t) => t.clashes?.length);
+  assert.ok(withClash.length >= 5);
+  for (const t of withClash)
+    for (const c of t.clashes) assert.ok(toolCard(t).includes(`does not work with ${c.tool}`), `${t.id}: card lacks ${c.tool}`);
+  const broken = structuredClone(REGISTRY_FILE);
+  broken.tools.find((t) => t.id === "lenis").clashes = [{ tool: "no-such-tool", why: "x" }];
+  assert.ok(registryProblems(broken).some((line) => /lenis: clashes with unknown tool no-such-tool/.test(line)));
+});
+
+test("a card too thin to act on is a registry problem", () => {
+  const thin = structuredClone(REGISTRY_FILE);
+  thin.tools[0].practice = "Does things.";
+  assert.ok(registryProblems(thin).some((line) => /too thin to act on/.test(line)));
 });

@@ -69,8 +69,6 @@ How often a screen is opened sets how much it holds and how it speaks.
 - A screen used both ways serves the shared job, then adds speed for the frequent user.
 - Nothing the product can work out is asked twice.
 - One owner for each thing; a shared thing still names who answers for it.
-- The size of an input sets the length written in it: a small box for a short update, a
-  page for an essay.
 
 ## 5. Wayfinding
 On a screen reached by a deep link, a newcomer can say within seconds:
@@ -223,6 +221,8 @@ the markup, in a modern format, lazy below the fold.
   at `thorough`. A product used only at a desk: its main width and one more.
 - **Targets:** 44 px on touch, 24 px at the least with a pointer; the hit area is larger
   than a small mark, and pressable rows have no dead gaps between them.
+- **The thumb:** on a phone the primary action sits low, in one hand's reach, away
+  from what destroys.
 - The answer and the primary action lead at every width, with the picture on the same
   screen. No sideways page scroll; a drawing that cannot shrink scrolls in its own frame.
   Restack by container width.
@@ -236,9 +236,9 @@ the markup, in a modern format, lazy below the fold.
 - Sign-in allows pasting and password managers, with no puzzle.
 
 ## 17. The laws
-Measurable laws are asserted by a test or by `scripts/measure.mjs`. Judgment laws are
-the skill's call: decide them and list each in the hand-over as a call that can be
-undone.
+Measurable laws are asserted by a test or by `scripts/measure.mjs`. Judgment laws
+(`optional/reviewer-briefs.md`, "Judgment laws") are the skill's call: decide them and
+list each in the hand-over as a call that can be undone.
 
 **The script fails on:** Fitts (pointer targets under 24 px, WCAG 2.5.8); contrast (4.5:1 on
 every ground the text sits on, 3:1 for large text); one press, one target; sideways
@@ -251,43 +251,6 @@ change (Doherty).
 **It warns or counts, and a person judges:** Von Restorff (one loud action), Hick
 (choices at each decision), the word budget (150 words of prose above the fold on a
 decision screen, 250 elsewhere, figures not counted), touch targets under 44 px, layout shift
-over 0.02, transitions over 500 ms.
+over 0.02, transitions over 500 ms, a walked press over 400 ms.
 
-**It does not catch:** Miller's chunking past about nine; a shift within half a second
-of a press; anything below the fold the steps never reach; the inside of a web
-component or frame; words shown by opacity or height that nothing announces; whether the answer leads, a figure wraps or the words are true.
-Check these by hand; the full list is in `optional/verify.md`.
-
-**Judgment laws:**
-- **Jakob:** use the patterns people know from other products.
-- **Gestalt:** near, alike, enclosed or moving together reads as one group. Space
-  carries structure, not boxes. What looks the same behaves the same.
-- **Tesler:** the product absorbs the complexity that cannot be removed.
-- **Postel:** accept loosely, show back strictly.
-- **Peak-end:** polish the first real answer and the completion states most.
-- **Serial position:** first and last carry weight; order is chosen.
-- **Goal-gradient and Zeigarnik:** a real route that fills; tension never manufactured.
-- **Recognition over recall:** show what was chosen or seen before.
-- **Default effect:** the default is what most people want, safe if left alone.
-- **Choice overload:** past a few options, a comparison with one recommended.
-- **Active user:** help at the point of use.
-- **Signifiers and mapping:** a control looks like its action and sits by its effect.
-- **Steering:** widen narrow paths, or open on press.
-- **Just-noticeable difference:** type steps of 1.2 times or more; a difference meant
-  to carry nothing is removed.
-- **Selective attention:** an answer never looks like an ad.
-- **Aesthetic-usability:** beauty buys patience, never a pass for a broken flow.
-- **Friction:** removing steps is the default; a kept step is chosen (`web-pages.md`).
-
-## 18. Five checks a person runs on any build
-1. **Five seconds** on the first screen, then hide it: what is it, for whom, what next?
-   On a public page, note where the first click goes.
-2. **Hallway test:** 3 to 5 people, one real task each, watched without help.
-3. **Trunk test** on an inner screen reached by a deep link: the four answers of
-   section 5.
-4. **Break and recover:** a wrong input, a dropped connection, a reload mid-task, Back.
-   Nothing is lost and each error names its fix.
-5. **The tenth visit with real volume:** hundreds of rows, long names, a full month.
-   The frequent path stays fast and the view is where they left it.
-
-A pass by an agent does not replace a test with people.
+What it does not catch is in `optional/verify.md`, "What it proves".

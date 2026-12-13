@@ -27,3 +27,14 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## Libraries
+
+Nothing in `src/components/scenes/` is adapted from another project: the scenes are
+written new. Two of them use libraries, installed from npm at the exact versions in
+`package.json` and loaded only by the scene that needs them:
+
+- `scenes/diorama` and `scenes/shapes`: `three` (MIT), `@react-three/fiber` (MIT) and
+  `@react-three/drei` (MIT).
+- `scenes/shapes`: `@react-three/rapier` (MIT), which brings `@dimforge/rapier3d-compat`
+  (Apache-2.0), the Rapier physics engine compiled to WebAssembly.

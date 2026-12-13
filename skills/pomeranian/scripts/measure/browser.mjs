@@ -133,30 +133,44 @@ async function timePress(page, selector, loaded, { pressMs: limit, pressWarnMs: 
   else push(loaded.info, key, `${Math.round(ms)} ms`);
 }
 
+// One of the passes over the page as loaded (the keyboard, the sweep, --press, --film).
+// A recheck runs a pass again only if it failed last time; the run keeps which fail now.
+async function pass(name, { run, width, states }, options, work) {
+  const loaded = states["as loaded"];
+  if (options.recheck && !options.failed[width].passes.includes(name)) return;
+  const failing = Object.keys(loaded.fail).length;
+  await work();
+  if (Object.keys(loaded.fail).length > failing) (run.passes[width] ||= []).push(name);
+}
+
+async function keyboard(page, loaded) {
+  const { missing, covered } = await keyboardPass(page);
+  if (missing.length) loaded.fail["keyboard focus is not visible"] = missing;
+  if (covered.length) loaded.fail["keyboard focus lands under a bar that stays put (scroll-padding, or room for the bar)"] = covered;
+}
+
 // Order within a width: the page as loaded, the keyboard pass, --press, the steps, then
 // paste, run last on the state the walk ended in and reported there.
 async function measureReady(page, options, steps, walk) {
   const { states, width, phone } = walk;
   const loaded = states["as loaded"];
   Object.assign(loaded, await recordState(page, options, walk.run, { width, phone, state: "as loaded" }));
-  if (!phone) {
-    const { missing, covered } = await keyboardPass(page);
-    if (missing.length) loaded.fail["keyboard focus is not visible"] = missing;
-    if (covered.length) loaded.fail["keyboard focus lands under a bar that stays put (scroll-padding, or room for the bar)"] = covered;
-  }
-  if (options.sweep) {
-    await scrollSweep(page, loaded, options);
-    // A smooth-scroll library ignores a jump back to the top: the journey starts from a fresh load.
-    await page.reload({ waitUntil: "load", timeout: options.timeoutMs });
-    await waitUntilReady(page, options, loaded);
-  }
-  if (options.press) await timePress(page, options.press, loaded, options.limits);
-  if (options.film) {
-    await film(page, loaded, options, width);
-    // The filmed press may have left the page: the steps start from the address, not a reload.
-    await page.goto(options.url, { waitUntil: "load", timeout: options.timeoutMs });
-    await waitUntilReady(page, options, loaded);
-  }
+  if (!phone) await pass("keyboard", walk, options, () => keyboard(page, loaded));
+  if (options.sweep)
+    await pass("sweep", walk, options, async () => {
+      await scrollSweep(page, loaded, options);
+      // A smooth-scroll library ignores a jump back to the top: the journey starts from a fresh load.
+      await page.reload({ waitUntil: "load", timeout: options.timeoutMs });
+      await waitUntilReady(page, options, loaded);
+    });
+  if (options.press) await pass("press", walk, options, () => timePress(page, options.press, loaded, options.limits));
+  if (options.film)
+    await pass("film", walk, options, async () => {
+      await film(page, loaded, options, width);
+      // The filmed press may have left the page: the steps start from the address, not a reload.
+      await page.goto(options.url, { waitUntil: "load", timeout: options.timeoutMs });
+      await waitUntilReady(page, options, loaded);
+    });
   loaded.untried = await inPage(page, untriedControls);
   const latest = steps ? await walkSteps(steps, { page, options, ...walk }) : "as loaded";
   const blocked = await page.evaluate(pasteBlocked);

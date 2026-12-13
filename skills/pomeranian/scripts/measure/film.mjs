@@ -91,6 +91,8 @@ export async function film(page, loaded, options, width) {
   // A still screen paints nothing new: the frame before holds across the sheet.
   const cells = sample(before ? [{ at: 0, data: before }, ...frames] : frames, fps, ms);
   if (!cells.length) return push(loaded.warn, "film: no frame was painted while it moved", what);
+  // A film whose frames are all one picture shows nothing moving: it is no proof of motion.
+  if (new Set(cells.map((cell) => cell.data)).size === 1) return push(loaded.fail, "film: every frame is the same, so nothing moved", what);
   const label = String(what).replace(/[&<>]/g, (c) => `&#${c.charCodeAt(0)};`);
   const png = await sheet(page, cells, `${label} at ${width} px: a frame every ${Math.round(1000 / fps)} ms`);
   const dir = options.shots ?? path.join(".pomeranian", "film");

@@ -339,6 +339,7 @@ export const FIELDS = [
   "proof",
   "commands",
   "sections",
+  "clashes",
   "ux",
   "aliases",
   "drawn",
@@ -379,6 +380,7 @@ export function toolCard(t) {
     `  serves: ${t.serves.map((id) => PRINCIPLES.find((p) => p.id === id)?.name ?? id).join("; ")}`,
     `  takes ${t.takes.join(", ")}; gives ${t.gives.join(", ")}`,
     ...(t.with?.length ? [`  always with: ${t.with.join(", ")}`] : []),
+    ...(t.clashes ?? []).map((c) => `  does not work with ${c.tool}: ${c.why}`),
     ...(t.commands ?? []).map((m) => `  command ${m.name} (${m.role}, ${m.stage}; ${conditionOf(m)}): ${m.practice}`),
     ...(t.sections ?? []).map(
       (x) => `  section ${x.name} (${x.kind}${x.tool ? ` → ${x.tool}` : ""}; ${conditionOf(x)}): ${x.action}${x.at ? ` [${x.at}]` : ""}`,
@@ -595,8 +597,32 @@ const taken = (line) =>
  * tool with its practice. A named picture effect joins the picture tool's row. The brief's
  * Asked line holds the same words, so a later check routes the same asks without --ask.
  */
-export function route(text, dirs = toolDirs(), words = "") {
+// What a baseline's findings call for (measure.mjs --before): each need with the words of a
+// failing or warning check that show it. Pictures are called by the slots it found.
+const BASELINE_NEEDS = {
+  forms: /\b(field|form|label|invalid|input|typing|error message)/i,
+  motion: /\b(transition|animation|frames dropped|loop|motion)/i,
+};
+
+/**
+ * Sets the context from an existing product's baseline: it is an existing product, and a
+ * need is called by a finding. A need only guessed from the brief's words gives way to the
+ * baseline; one the brief's Needs line names stands. Returns one line saying what it read.
+ */
+export function withBaseline(context, before) {
+  if (!before) return null;
+  const found = { picture: before.counts.slots > 0 };
+  for (const [need, words] of Object.entries(BASELINE_NEEDS)) found[need] = before.findings.some((key) => words.test(key));
+  for (const [need, called] of Object.entries(found)) context[need] = context.guessed ? called : context[need] || called;
+  context.existing = true;
+  const { fail, warn, borrowed, slots } = before.counts;
+  const calls = Object.keys(found).filter((need) => found[need]);
+  return `Before: ${fail} failing and ${warn} warning check(s), ${borrowed} borrowed part(s), ${slots} picture slot(s) (.pomeranian/before/sheet.md). An existing product, improved in place: the journey first, then what is borrowed. Its findings call: ${calls.join(", ") || "no picture, form or motion tool"}.`;
+}
+
+export function route(text, dirs = toolDirs(), words = "", before = null) {
   const context = contextOf(text);
+  const baseline = withBaseline(context, before);
   const f = readBrief(text);
   const ask = [words, f.asked].filter(Boolean).join("\n");
   const asked = namedEffects([ask, ...LOOK_LINES.map((k) => taken(f[k] ?? ""))].join("\n"));
@@ -663,19 +689,47 @@ export function route(text, dirs = toolDirs(), words = "") {
   return {
     context,
     read: readingList(context, asked.length > 0),
+    readLater: readLater(context, asked.length > 0),
+    clashes: clashesOf(tools),
     principles,
     graph: graph(tools),
     surface: context.surface,
     showcase: context.showcase,
     job: context.job,
-    guessed: context.guessed,
+    guessed: context.guessed && !before,
+    baseline,
     asked: asked.filter((e) => theirs.has(e.name)).map((e) => e.name),
     briefed: asked.filter((e) => !theirs.has(e.name)).map((e) => e.name),
     tools,
   };
 }
 
-/** The references SKILL.md's path sends this context to; result-check holds `cost.refs_loaded` to them. */
+/**
+ * What does not work together among the tools a routing may use: each clash once, read from
+ * either side's card. A part's options count, since any one of them may be the one chosen.
+ */
+export function clashesOf(tools) {
+  const used = new Set(tools.flatMap((t) => [t.tool, ...(t.options ?? [])]));
+  return REGISTRY.filter((t) => used.has(t.id)).flatMap((t) =>
+    (t.clashes ?? []).filter((c) => used.has(c.tool)).map((c) => ({ a: t.id, b: c.tool, why: c.why })),
+  );
+}
+
+/** The references read as a part comes up, each with the part that calls for it: read then, they are not carried through every turn before. */
+function readLater(c, effects) {
+  return [
+    [c.delight, "delight.md", "the delight moment and motion"],
+    [c.picture, "visuals.md", "the picture"],
+    [effects, "effects-and-trends.md", "a named effect"],
+    [c.ai, "ai-ux.md", "the model's part"],
+    [c.forms || c.widget, "forms-and-tables.md", "a form, a dialog or a table"],
+    [true, "tools.md", "a tool's card leaves a question"],
+  ]
+    .filter(([on]) => on)
+    .map(([, file, when]) => ({ file, when }));
+}
+
+/** The references SKILL.md's path sends this context to. */
 function readingList(c, effects) {
   return [
     "customer.md",

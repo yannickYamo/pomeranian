@@ -3,7 +3,7 @@ import test from "node:test";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { commands, held, resultFile, skillsUsed } from "../run-gate.mjs";
+import { commands, held, resultFile, skillsUsed, waiting } from "../run-gate.mjs";
 
 let id = 0;
 // One shell command and its output, as two transcript lines.
@@ -54,6 +54,10 @@ test("the last check is run again: its printed answer is a claim, and a check wi
 test("listing effects or tool cards, or no routing at all, is never held", () => {
   assert.equal(held(commands([...ran("node scripts/route.mjs --effects motion"), ...measure])), null);
   assert.equal(held(commands(ran("node scripts/route.mjs --tool gsap"))), null);
+  // Finding or reading the script is not a run of it.
+  assert.equal(held(commands(ran("find / -name route.mjs -path '*pomeranian*' | head -3"))), null);
+  assert.equal(held(commands(ran("cat scripts/route.mjs references/tools.md"))), null);
+  assert.match(held(commands(ran('node "/a b/scripts/route.mjs" .pomeranian/BRIEF.md'))), /BRIEF\.md/);
   assert.equal(held(commands([...measure, "not json"])), null);
 });
 
@@ -126,4 +130,37 @@ test("a review step skipped while its tool is installed is refused", async () =>
   } finally {
     delete process.env.POMERANIAN_TOOLS_DIR;
   }
+});
+
+test("a brief written from the shell starts a run as one written with a tool does", () => {
+  const heredoc = ran("mkdir -p .pomeranian && cat > .pomeranian/BRIEF.md <<'EOF'\n- **Asked:** a page\nEOF");
+  assert.match(held(commands([...heredoc, ...measure])), /routed or wrote \.pomeranian\/BRIEF\.md, and its result has not passed/);
+  assert.match(held(commands(ran('printf "x" | tee "docs/design brief.md"'))), /wrote docs\/design brief\.md/);
+  assert.equal(held(commands([...ran("cat .pomeranian/BRIEF.md"), ...measure])), null);
+  // Naming a brief, or writing a file whose name only contains the word, writes no brief.
+  for (const other of [
+    "node build.js 2>brief-errors.md",
+    'git commit -m "notes -> BRIEF.md updated"',
+    "ls > debrief.md",
+    "git log > docs/briefing-notes.md",
+  ])
+    assert.equal(held(commands([...ran(other), ...measure])), null, other);
+});
+
+test("routing a brief with a flag before it is still routing", () => {
+  assert.match(held(commands([...ran("node scripts/route.mjs --json BRIEF.md"), ...measure])), /routed or wrote/);
+});
+
+test("asking the router for its help or a tool's card routes no brief", () => {
+  assert.equal(held(commands([...ran("node scripts/route.mjs --help"), ...ran("node scripts/route.mjs --tool shadcn"), ...measure])), null);
+});
+
+test("a stop while an agent the session started is still running is a wait, never a hold", () => {
+  const judge = { id: "a1", type: "subagent", status: "running", agent_type: "pomeranian:pomeranian-judge" };
+  assert.equal(waiting({ background_tasks: [judge] }), true);
+  assert.equal(waiting({ background_tasks: [{ id: "s1", type: "shell", status: "running" }] }), false);
+  assert.equal(waiting({ background_tasks: [] }), false);
+  assert.equal(waiting({}), false);
+  // A sub-agent's own stop is held as before: the tasks listed are its parent's, itself among them.
+  assert.equal(waiting({ agent_id: "a1", background_tasks: [judge] }), false);
 });

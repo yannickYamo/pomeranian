@@ -7,7 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { contradictions, toolLedger, toolProblems, toolSummary, unbacked } from "../measure/result-rules.mjs";
-import { EFFECTS, namedEffects, route, TABLE, toolDirs } from "../measure/routing.mjs";
+import { EFFECTS, namedEffects, registryTool, route, TABLE, toolDirs } from "../measure/routing.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const fixture = (name) => path.join(here, "../fixtures", name);
@@ -211,11 +211,13 @@ test("a form routes hostile content and accessibility", () => {
 
 test("with a brief, a routed and installed tool left out of the ledger is named with why it was routed", () => {
   const routing = route(appBrief, tools);
-  const result = { ...good, tools: ranAll(routing).filter((t) => t.tool !== "break-ui") };
+  const result = { ...good, tools: ranAll(routing).filter((t) => t.tool !== "make-interfaces-feel-better") };
   assert.deepEqual(toolProblems(result, routing, appBrief), [
-    "routed tool break-ui not run: user-entered content: worst-case data, walked, never a shipped toggle (not in the ledger)",
+    "routed tool make-interfaces-feel-better not run: every finish: alignment, radii, wrapping, hit areas (not in the ledger)",
   ]);
   assert.deepEqual(toolProblems({ ...good, tools: ranAll(routing) }, routing, appBrief), []);
+  // A tool outside the look's core, left out below thorough, is not asked for.
+  assert.deepEqual(toolProblems({ ...good, tools: ranAll(routing).filter((t) => t.tool !== "break-ui") }, routing, appBrief), []);
 });
 
 test("for time or budget is refused at standard and thorough, taken at quick", () => {
@@ -223,17 +225,17 @@ test("for time or budget is refused at standard and thorough, taken at quick", (
   const skipped = (why, effort) => ({
     ...good,
     effort,
-    tools: ranAll(routing).map((t) => (t.tool === "break-ui" ? { ...t, ran: false, skipped_why: why } : t)),
+    tools: ranAll(routing).map((t) => (t.tool === "make-interfaces-feel-better" ? { ...t, ran: false, skipped_why: why } : t)),
   });
   assert.match(
     toolProblems(skipped("for time", undefined), routing, appBrief).join(),
-    /routed tool break-ui not run: .*"for time" is not accepted at standard/,
+    /routed tool make-interfaces-feel-better not run: .*"for time" is not accepted at standard/,
   );
   assert.match(toolProblems(skipped("budget", "thorough"), routing, appBrief).join(), /not accepted at thorough/);
   assert.deepEqual(toolProblems(skipped("for time", "quick"), routing, `${appBrief}\n- **Effort:** quick\n`), []);
   assert.match(toolProblems(skipped("for time", "quick"), routing, appBrief).join(), /not accepted at quick/);
   assert.match(toolProblems(skipped("brief: the queue"), routing, appBrief).join(), /at least four/);
-  assert.match(toolProblems(skipped("for time"), null).join(), /tool break-ui not run/);
+  assert.match(toolProblems(skipped("for time"), null).join(), /tool make-interfaces-feel-better not run/);
   assert.deepEqual(toolProblems(skipped("needs a person: no unattended path"), routing, appBrief), []);
 });
 
@@ -241,7 +243,7 @@ test("not installed must be true, and a brief: reason must quote the brief", () 
   const routing = route(appBrief, tools);
   const skipped = (why) => ({
     ...good,
-    tools: ranAll(routing).map((t) => (t.tool === "break-ui" ? { ...t, ran: false, skipped_why: why } : t)),
+    tools: ranAll(routing).map((t) => (t.tool === "make-interfaces-feel-better" ? { ...t, ran: false, skipped_why: why } : t)),
   });
   assert.match(toolProblems(skipped("not installed"), routing, appBrief).join(), /it is installed/);
   assert.deepEqual(toolProblems(skipped("brief: the queue, a ticket with its reply form"), routing, appBrief), []);
@@ -339,8 +341,110 @@ test("the brief's Asked line routes the user's named effects without --ask, so t
   assert.ok(route(brief).asked.length > 0);
 });
 
+test("a hero of soft 3D shapes routes React Three Fiber with the physics tool and the kit's scene, never on a work screen", () => {
+  const brief =
+    "- **Asked:** a hero of soft 3D shapes that react to the cursor\n- **Register:** public page\n- **Job:** sign up\n- **Needs:** none\n";
+  const routing = route(brief, tools);
+  assert.ok(routing.asked.includes("physics shapes"), routing.asked.join());
+  // Naming the effect is what calls for a picture: the Needs line asked for none.
+  const picture = routing.tools.find((t) => t.tool === "picture");
+  assert.match(picture.why, /asked for physics shapes: React Three Fiber \(or @react-three\/rapier for the bodies; the kit's shapes scene/);
+  for (const value of ["zero gravity", "damping", "kinematic", "sleep", "pixel ratio capped at 2", "reduced motion", "WebGL fails"])
+    assert.ok(picture.why.includes(value), `the practice leaves out ${value}`);
+  for (const id of ["react-three-fiber", "kit-scenes"]) assert.ok(picture.options.includes(id), `${id} is not an option for the picture`);
+  // The physics tool comes with React Three Fiber's tree, under the name the effect gives it.
+  assert.ok(picture.optionTrees["react-three-fiber"].reaches.includes("r3f-rapier"));
+  assert.equal(registryTool("@react-three/rapier").id, "r3f-rapier");
+  assert.match(registryTool("r3f-rapier").practice, /never waking a sleeping one/);
+  // Each phrase a person might use names it.
+  for (const words of ["floating shapes behind the headline", "a physics playground", "pastel shapes that collide", "bouncing shapes"])
+    assert.ok(
+      namedEffects(words).some((e) => e.name === "physics shapes"),
+      words,
+    );
+  // As a signature piece it is offered on a showcase, and never on a screen people work in.
+  const offered = (text) => route(text, tools).tools.some((t) => t.options?.includes("r3f-rapier"));
+  assert.equal(offered("Register: showcase\nJob: learn who he is\nNeeds: none\n"), true);
+  assert.equal(
+    offered(appBrief.replace("Needs:** forms", "Needs:** forms, picture, motion") + "- **Delight moment:** the first parcel sent\n"),
+    false,
+  );
+});
+
 test("with its own home (CLAUDE_CONFIG_DIR), Claude Code's skills are looked for there, never in the user's", () => {
   const dirs = toolDirs({ CLAUDE_CONFIG_DIR: "/arm/home" });
   assert.equal(dirs[0], path.join("/arm/home", "skills"));
   assert.ok(!dirs.some((d) => d.startsWith(homedir()) && !d.startsWith(process.cwd())));
+});
+
+test("two routed tools that clash are named with what to do; tools that are not both routed are not", () => {
+  const brief = `${appBrief}\n- **Needs:** forms, motion\n- **Delight moment:** the reply lands\n`;
+  const clashes = route(brief, tools).clashes;
+  assert.ok(clashes.every((c) => c.a && c.b && c.why.split(" ").length >= 8));
+  assert.deepEqual(
+    route(appBrief, tools).clashes.filter((c) => c.a === "lenis"),
+    [],
+  );
+});
+
+test("a named pattern is drawn on the floor, with the connected pattern tool as the other way", () => {
+  const [effect] = namedEffects("a hero over a flow field");
+  assert.equal(effect.name, "flow field");
+  assert.equal(effect.tool, "floor");
+  assert.match(effect.also, /Book of Shapes/);
+});
+
+test("the router's answer stays short: it is read again on every turn after it", () => {
+  const script = path.join(path.dirname(fileURLToPath(import.meta.url)), "../route.mjs");
+  const out = execFileSync(process.execPath, [script, fixture("brief-app.md")], {
+    encoding: "utf8",
+    env: { ...process.env, POMERANIAN_TOOLS: tools[0] },
+  });
+  assert.ok(out.split(/\s+/).length < 450, `${out.split(/\s+/).length} words`);
+  assert.match(out, /^Required \(\d+\)/m);
+  assert.match(out, /^ {2}read now: references\/customer\.md, references\/screens\.md, references\/look\.md/m);
+  assert.match(out, /read when you reach it: .*tools\.md/);
+  // What the last check holds the run to is said here, at the start, with the command that drafts the record.
+  assert.match(out, /^Done when this says valid: node scripts\/result-check\.mjs \.pomeranian\/result\.json --draft --brief /m);
+  assert.match(out, /the review ran after the last change/);
+  // A part chosen from the registry names its options by id: no line carries their cards.
+  assert.ok(Math.max(...out.split("\n").map((line) => line.length)) < 700);
+});
+
+// An existing product's baseline: a finding calls a tool, and a guess from the brief's words gives way to it.
+const baseline = (counts, findings = []) => ({ counts: { fail: 0, warn: 0, borrowed: 0, slots: 0, ...counts }, findings });
+const loose = readFileSync(fixture("brief-loose.md"), "utf8");
+
+test("a baseline makes the work an existing product, so a public page is not dealt a new direction", () => {
+  const routing = route(publicBrief, tools, "", baseline({ slots: 2 }));
+  assert.equal(routing.context.existing, true);
+  assert.equal(routing.context.newPublic, false);
+  assert.match(routing.baseline, /2 picture slot\(s\).*call: picture/);
+});
+
+test("a need only guessed from the brief's words gives way to the baseline", () => {
+  const guessed = route(loose, tools);
+  assert.equal(guessed.guessed, true);
+  const quiet = route(loose, tools, "", baseline({}));
+  assert.equal(quiet.context.picture, false);
+  assert.equal(quiet.context.motion, false);
+  assert.equal(quiet.guessed, false);
+  assert.ok(names(quiet).length <= names(guessed).length);
+  assert.match(quiet.baseline, /call: no picture, form or motion tool/);
+});
+
+test("a finding calls its tool: slots the pictures, a field the forms, a transition the motion", () => {
+  const routing = route(
+    loose,
+    tools,
+    "",
+    baseline({ slots: 3, fail: 2 }, ["a field invites typing and cannot be typed in", "transition longer than 500 ms"]),
+  );
+  assert.equal(routing.context.picture, true);
+  assert.equal(routing.context.forms, true);
+  assert.equal(routing.context.motion, true);
+});
+
+test("a need the brief's Needs line names stands with a baseline that found none", () => {
+  assert.equal(route(appBrief, tools, "", baseline({})).context.forms, true);
 });

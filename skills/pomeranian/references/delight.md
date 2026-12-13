@@ -1,9 +1,7 @@
 # Delight and motion: what is earned, and the values
 
 This file is which moments are earned, what may move, at what values, and how it holds
-under reduced motion. The craft of a single animation (press
-scale, origins, interruption, springs, gestures) belongs to the motion skills: read `emil-design-eng`,
-`animate`, `choreograph` and `gestures`. This file cites them rather than restating them.
+under reduced motion. The craft of a single animation belongs to the motion skills (section 6).
 
 ## 1. Motivators first
 
@@ -28,7 +26,7 @@ need, exceed an expectation. Sort every planned moment:
 | **Surface** | an emotional need only | a year-end recap | one or two moments a product |
 
 - **Start where the customer feels worst** (an error, a wait, an empty start) and remove
-  the friction there. "Feel bad in the same way that customers feel bad."
+  the friction there.
 - **Ask what a person would do.** "If my product was a human, how would the experience
   be better?"
 - **Anticipate, then hand control back.** Apply the coupon, fill the date, and show it
@@ -66,8 +64,7 @@ The craft people feel without seeing it:
   shows what it is for.
 - **Optimistic where it is safe** (`screens.md` section 10).
 - **Before it ships,** click through every state with real data and walk each key journey
-  from where the customer starts, logging blocker, friction or nice touch. "Good enough is not enough. It's mediocre." "Things that are more
-  beautiful increase trust."
+  from where the customer starts, logging blocker, friction or nice touch.
 
 ## 4. What may move
 
@@ -95,8 +92,8 @@ What moves, for every file of this skill, is this one list. **With character:**
    control, stopped off screen, still under reduced motion.
 
 **Nothing else.** On a screen used all
-day, only the touch and a moment that speeds the work move; the world lives in the
-drawn working element, never in an added effect (`tools.md`, "Signature").
+day, only the touch and a moment that speeds the work move; the character is in the
+working element's precision, never in an added effect (`tools.md`, "Signature").
 
 ## 5. The values
 
@@ -141,6 +138,9 @@ House rules on top:
 - A theme switch runs no transitions. A loop pauses off-screen; anything playing by
   itself for more than 5 s has pause, stop or hide. [Vercel]
 - Hover effects only under `@media (hover: hover) and (pointer: fine)`.
+- Nothing flashes more than three times a second (WCAG 2.3.1).
+- A toast stays long enough to read (5 s, longer with more words), holds under the
+  pointer or focus, and never carries an error or the only copy of anything.
 
 ## 7. Reduced motion
 
@@ -174,5 +174,3 @@ started by a hover, a press or a scroll is checked by hand.
 - Turn on reduced motion.
 - Throttle the processor four times: does it hold its frames?
 - Anything random takes a fixed seed, so every run and film draws the same frames.
-
-Then `review-animations` on the diff.

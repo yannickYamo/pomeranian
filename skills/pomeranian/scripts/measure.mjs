@@ -3,6 +3,7 @@
 //
 //   node measure.mjs <url> [--widths 1280,390 | 1366x768] [--steps <file.mjs>] [--scale 13,15,20,28]
 //                          [--decision] [--press "<css selector>"] [--json] [--max 6] [--wait 800]
+//                          [--recheck] [--long]
 //                          [--ready "<css selector>"] [--timeout 30] [--shots <dir>] [--dark] [--page] [--sweep]
 //                          [--sample <hosts|none>]
 //                          [--inventory <file.json>] [--compare <before.json>] [--har <file.har>]
@@ -57,6 +58,20 @@
 // --axe    also run axe-core at every state, if the project measure.mjs is run from has
 //          it installed: serious and critical findings fail, the others warn. It is never
 //          installed here; without it the report says axe was not run.
+// --before  the baseline of an existing product, before any change: every state is read,
+//          pictured and inventoried into .pomeranian/before/, with what any product could
+//          have (emoji or stock icons, a gradient for a picture, cards alike, borrowed
+//          words) and where a picture of its own would serve. Prints one sheet; exits 0.
+// --after  the same reading once the work is done, kept in .pomeranian/after/, and compared
+//          with the baseline: prints what was fixed and what is still open, and writes
+//          proof.html, a before and after page with a slider and the measured numbers.
+// --full   measure everything even when the run before failed. Without it, a run after a
+//          failing one measures what failed first and stops there if it still fails.
+// --recheck  a repair round: only the widths that failed in the run before are measured,
+//          every state's laws again; the keyboard pass, the sweep, --press and --film run
+//          only if they failed, and only what fails is pictured. The full run stays the proof.
+// --long   print state by state, with the INFO and PASS lines. The default prints each
+//          finding once, with where it shows.
 // --film   film one movement (a press on the selector, one screen of scroll, or the
 //          pointer crossing the screen and back) as a contact sheet, a frame every
 //          1000/--film-fps ms for --film-ms; then the steps start again from the address.
@@ -78,12 +93,15 @@ import { accessSync, appendFileSync, constants, existsSync, mkdirSync, readFileS
 import { createRequire } from "node:module";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { keepBefore } from "./measure/before.mjs";
 import { launch, loadPlaywright, measureWidth } from "./measure/browser.mjs";
 import { compareInventories } from "./measure/inventory.mjs";
 import { withConfig } from "./measure/limits.mjs";
-import { parseArgs, USAGE } from "./measure/options.mjs";
-import { recordRun, recordStopped } from "./measure/record.mjs";
-import { firstLine, print, push, summary, tally } from "./measure/report.mjs";
+import { AFTER_DIR, BEFORE_DIR, parseArgs, USAGE } from "./measure/options.mjs";
+import { keepProof } from "./measure/proof.mjs";
+import { lastFailed, measuredTimes, recordRun, recordStopped, unchanged } from "./measure/record.mjs";
+import { briefNotes } from "./measure/start.mjs";
+import { firstLine, packet, print, push, summary, tally } from "./measure/report.mjs";
 import { oneLookPerAction } from "./measure/state.mjs";
 import { keepStepsCumulative } from "./measure/steps.mjs";
 
@@ -154,11 +172,52 @@ async function prepare(options) {
 // not written, and an earlier one is kept.
 function writeFiles(options, run) {
   if (options.summary) appendFileSync(options.summary, summary(run.report));
-  if (options.shots) writeFileSync(path.join(options.shots, "shots.json"), JSON.stringify({ url: options.url, shots: run.shots }, null, 2));
+  // A recheck pictures only what fails, so the full run's list of pictures stands.
+  if (options.shots && !options.recheck)
+    writeFileSync(path.join(options.shots, "shots.json"), JSON.stringify({ url: options.url, shots: run.shots }, null, 2));
   if (options.inventory && !run.unready)
     writeFileSync(options.inventory, JSON.stringify({ url: options.url, widths: run.inventory }, null, 2));
   else if (options.inventory)
     console.error(`--inventory: not written, since the page was not ready at every width; ${options.inventory} is unchanged`);
+}
+
+// The report as printed, kept beside the run's record.
+const REPORT_FILE = path.join(".pomeranian", "measure-last.txt");
+
+/**
+ * Prints what `write` logs and keeps it in REPORT_FILE, named on the last line: a reader
+ * who cut the output short (| tail, | head) reads the rest there, where measuring again
+ * to see it costs minutes.
+ */
+function sayAndKeep(write) {
+  const lines = [];
+  const log = console.log;
+  console.log = (...parts) => (lines.push(parts.join(" ")), log(...parts));
+  try {
+    write();
+  } finally {
+    console.log = log;
+  }
+  try {
+    writeFileSync(REPORT_FILE, `${lines.join("\n")}\n`);
+    console.log(`This report, whole: ${REPORT_FILE}`);
+  } catch {
+    // A folder that cannot be written keeps the printed report only.
+  }
+}
+
+// A recheck runs only the widths that failed in the run before, and says which it left.
+// With no such run to go by it is a full run. False when nothing had failed.
+function narrowToFailed(options) {
+  options.failed = lastFailed(options);
+  if (!options.failed) {
+    console.error("--recheck: no earlier run of this page measured this way, so this is a full run");
+    options.recheck = false;
+    return true;
+  }
+  options.passed = options.widths.filter((width) => !options.failed[width]);
+  options.widths = options.widths.filter((width) => options.failed[width]);
+  return options.widths.length > 0;
 }
 
 async function main() {
@@ -167,6 +226,43 @@ async function main() {
     (options.help ? console.log : console.error)(USAGE);
     return options.help ? 0 : 2;
   }
+  if (options.recheck && !narrowToFailed(options)) {
+    console.log("Nothing failed in the run before, so there is nothing to recheck. Run the full measure (--full).");
+    return 0;
+  }
+  // Nothing is written by these, so the record can answer for them; a run that writes shots, a film or a summary measures.
+  const same = wholeRun(options) && !options.shots && !options.film && !options.summary ? unchanged(options) : null;
+  if (same) {
+    console.log(
+      `Unchanged: this measure passed at ${same.at} (${same.states} states, ${same.warn} warning(s)) and no file of the project has changed since. Nothing was measured again; --full forces it.`,
+    );
+    return 0;
+  }
+  const first = failedFirst(options);
+  if (first) {
+    const exit = await measure(first);
+    if (exit) return exit;
+    console.log("What failed in the run before now passes. The full measure follows.\n");
+  }
+  return measure(options);
+}
+
+/**
+ * After a failing run, the next one measures what failed first and stops there if it
+ * still fails: the answer to a fix comes in a fraction of the time, with no flag to
+ * remember. `--full` skips it; so does a run whose output a program reads.
+ */
+const wholeRun = (options) => !(options.recheck || options.full || options.json || options.inventory || options.compare);
+
+function failedFirst(options) {
+  if (!wholeRun(options)) return null;
+  const failed = lastFailed(options);
+  const widths = failed ? options.widths.filter((width) => failed[width]) : [];
+  if (!widths.length) return null;
+  return { ...options, first: true, recheck: true, packet: true, failed, widths, passed: options.widths.filter((width) => !failed[width]) };
+}
+
+async function measure(options) {
   const { steps, before } = await prepare(options);
   const run = {
     shots: [],
@@ -176,10 +272,12 @@ async function main() {
     unready: false,
     reducedDone: false,
     walked: {},
+    passes: {},
   };
   const browser = await launch(loadPlaywright().chromium);
-  const report = { url: options.url, stepped: Boolean(steps), widths: [], fail: 0, warn: 0 };
+  const report = { url: options.url, stepped: Boolean(steps), widths: [], fail: 0, warn: 0, passed: options.passed };
   try {
+    // One width at a time: side by side they slow each other, and the timed laws would fail on the load.
     for (const width of options.widths) report.widths.push({ width, ...(await measureWidth(browser, width, options, steps, run)) });
   } finally {
     await browser.close();
@@ -192,13 +290,25 @@ async function main() {
   tally(report);
   run.report = report;
   writeFiles(options, run);
-  const exit = report.fail ? 1 : 0;
-  const next = recordRun(report, options, exit, run.walked);
-  if (options.json) console.log(JSON.stringify({ ...report, next }, null, 2));
-  else {
-    print(report, options.maxShown);
-    console.log(next);
+  // A baseline is read, never judged: it is not a round of the build, so it is not recorded as one.
+  if (options.before) {
+    const sheet = keepBefore(report, process.cwd(), options.after ? AFTER_DIR : BEFORE_DIR);
+    console.log(options.after ? keepProof(report, process.cwd(), BEFORE_DIR, AFTER_DIR) : sheet);
+    return run.unready ? 1 : 0;
   }
+  const exit = report.fail ? 1 : 0;
+  // What failed first now passes: the full measure that follows is the one to read and to
+  // record, so the history of what failed (and for how long) is kept for it.
+  if (options.first && !exit) return exit;
+  const next = recordRun(report, options, exit, run.walked, run.passes);
+  if (options.json) console.log(JSON.stringify({ ...report, next }, null, 2));
+  else
+    sayAndKeep(() => {
+      (options.packet ? packet : print)(report, options.maxShown);
+      console.log(next);
+      // A run that never routed its brief still reads, at its first measure, what it should have read first.
+      if (measuredTimes() === 1) for (const note of briefNotes(process.cwd())) console.log(note);
+    });
   return exit;
 }
 

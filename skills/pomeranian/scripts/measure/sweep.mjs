@@ -199,6 +199,46 @@ async function paintTiming(page, loaded, { limits, ...options }, phone) {
   else loaded.info[`largest paint${on}`] = [`${seconds}`];
 }
 
+// The longest one scroll sweep may take at one width: about twice what a long page needs.
+const SWEEP_MS = 150000;
+
+/**
+ * True once a sweep has run past SWEEP_MS, with the warning written. A page that paints this
+ * slowly (a picture drawn every frame, most often) is the finding: the sweep says so and ends,
+ * so one stuck page never costs a run its minutes.
+ */
+function outOfTime(loaded, began, stop, stops) {
+  const spent = Date.now() - began;
+  if (spent <= SWEEP_MS) return false;
+  push(
+    loaded.warn,
+    "the scroll check ran out of time: the page paints slowly, look for a canvas or animation drawing off screen",
+    `${stop} of ${stops} stops in ${Math.round(spent / 1000)} s, ${(spent / 1000 / stop).toFixed(1)} s a stop (about 1.5 s is usual)`,
+  );
+  return true;
+}
+
+const MOST_STOPS = 60;
+/** The stops a page of `height` takes at half a viewport each, and the px left unread past the last one. */
+export function sweepStops(height, viewportHeight) {
+  const needed = Math.ceil(height / (viewportHeight / 2));
+  const stops = Math.min(MOST_STOPS, needed);
+  return { stops, unread: Math.max(0, Math.round(height - (stops * viewportHeight) / 2 - viewportHeight)) };
+}
+
+/** The stops to make; a page too long to read to its end says so in the page-as-loaded state. */
+function reach(loaded, height, viewportHeight) {
+  const { stops, unread } = sweepStops(height, viewportHeight);
+  if (unread) {
+    push(
+      loaded.warn,
+      "the scroll check did not reach the end of the page",
+      `the last ${unread} px of ${height} px were not read: measure that part at its own address or state`,
+    );
+  }
+  return stops;
+}
+
 /**
  * Scrolls the page from the top to the end and records, in the page-as-loaded state, text a
  * picture is painted over at any stop, and a late largest paint.
@@ -210,9 +250,11 @@ export async function scrollSweep(page, loaded, options) {
   if (viewport.width >= 600) await pointerFrames(page, loaded);
   const seen = new Set();
   const height = await page.evaluate(() => document.documentElement.scrollHeight);
-  const stops = Math.min(60, Math.ceil(height / (viewport.height / 2)));
+  const stops = reach(loaded, height, viewport.height);
   await page.mouse.move(viewport.width / 2, viewport.height / 2);
+  const began = Date.now();
   for (let stop = 0; stop <= stops; stop++) {
+    if (outOfTime(loaded, began, stop, stops)) break;
     if (stop) {
       await startFrames(page);
       for (let k = 0; k < 4; k++) {

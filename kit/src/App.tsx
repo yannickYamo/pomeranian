@@ -49,6 +49,7 @@ import { HoldPart, NumberTickerPart, SegmentedPart, StatusBadgePart, SubmitPart,
 import { IsoLinePart } from "./demos/scenes";
 import { LayerStackPart } from "./demos/scenes-stack";
 import { DioramaPart } from "./demos/scenes-diorama";
+import { ShapesPart } from "./demos/scenes-shapes";
 import { AtmospherePart } from "./demos/scenes-atmosphere";
 import { ProductStagePart, ScrollFilmPart } from "./demos/scenes-stage";
 import { Part } from "./part";
@@ -481,6 +482,7 @@ export default function App() {
         <IsoLinePart />
         <LayerStackPart />
         <DioramaPart />
+        <ShapesPart />
       </main>
       <Toaster />
     </TooltipProvider>

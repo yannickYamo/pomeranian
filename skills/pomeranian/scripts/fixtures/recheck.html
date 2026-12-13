@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<title>Fails on a phone only</title>
+<!-- Clean at desktop widths; on a phone the note turns too pale to read. A recheck runs the phone alone. -->
+<style>
+  body { font: 16px/1.5 system-ui; margin: 24px; background: #fff; color: #111; max-width: 60ch; }
+  button { font: inherit; min-height: 44px; padding: 0 20px; border-radius: 8px; border: 1px solid #c4c4c4; background: #1d4ed8; color: #fff; }
+  button:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+  button:active { transform: scale(0.97); }
+  @media (max-width: 600px) { .note { color: #c8c8c8; } }
+</style>
+</head>
+<body>
+<h1>Your order is on its way</h1>
+<p class="note">It arrives on Thursday, between nine and noon.</p>
+<button onclick="this.textContent='Tracking'">Track it</button>
+</body>
+</html>

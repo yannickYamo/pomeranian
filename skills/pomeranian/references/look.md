@@ -50,9 +50,13 @@ stall, a workshop bench); the craft or tradition of the field (a timetable, a le
 map, a type specimen); the feeling after success (calm, pride, relief), which sets the
 tempo and the temperature of the palette.
 
-A screen worked in all day keeps its world in the main working element instead: the
-queue is a film strip of tickets coloured by lateness, the ledger is the table people
-edit. Quiet drops ornament, never the world. On any surface the answer and the primary
+A screen worked in all day takes no drawn world. Its look is restraint, the way the
+best work tools look (Linear, Stripe): a neutral ground, hairlines instead of boxes, one
+accent kept for the primary action and the selected state, one type family in few
+sizes, tabular figures, dense aligned rows, status as a dot and a word. Its own is the
+working element showing real data precisely (the queue, the ledger, the map), never a
+themed object, a display face or a texture. Less is better; a drawn world only when the
+brief asks. On any surface the answer and the primary
 action (a queue's reply box) are on the first screen at every width, picture or not; on
 a phone the task comes before or inside the picture, never after a screenful of it.
 

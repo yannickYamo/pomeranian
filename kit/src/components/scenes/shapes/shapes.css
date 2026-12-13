@@ -1,0 +1,16 @@
+/* The room the shapes float in. Light: pale paper, brightest behind the cluster, so the
+   pastels sit on something lighter than they are. Dark: a dim room with one pool of light
+   in the middle, never the light scene inverted. */
+.shapes-stage {
+  background:
+    radial-gradient(ellipse 60% 56% at 50% 46%, var(--raised), transparent 76%),
+    color-mix(in oklab, var(--surface) 93%, var(--accent));
+}
+
+@media (prefers-color-scheme: dark) {
+  .shapes-stage {
+    background:
+      radial-gradient(ellipse 58% 54% at 50% 48%, color-mix(in oklab, var(--raised) 62%, var(--text-quiet)), transparent 76%),
+      color-mix(in oklab, var(--ground) 80%, black);
+  }
+}

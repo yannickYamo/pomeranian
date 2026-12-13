@@ -22,6 +22,7 @@ export default async function steps(api) {
   await blocks(api);
   await scenes(api);
   await diorama(api);
+  await shapes(api);
 }
 
 // ---- Floor parts ----
@@ -1644,4 +1645,128 @@ async function dioramaDetail(api) {
     );
   }
   await check("diorama: product detail");
+}
+
+// The physics shapes are measured as this browser draws them: live where it has WebGL, the
+// still where it has none. Either way the picture is decoration, and the words and the
+// action are in the page beside it.
+async function shapesState(api, value) {
+  const { page, assert } = api;
+  const stage = page.locator("[data-shapes]");
+  await page.click(`#shapes-${value}`);
+  await page
+    .locator("section[aria-labelledby=shapes-title]")
+    .scrollIntoViewIfNeeded();
+  if (value !== "loading")
+    await page
+      .locator('[data-shapes]:not([data-shapes="loading"])')
+      .waitFor({ timeout: 30000 });
+  const hidden = await stage.evaluate((el) =>
+    [...el.querySelectorAll("canvas, svg")].every((pic) =>
+      pic.closest("[aria-hidden=true]"),
+    ),
+  );
+  assert(`shapes ${value}: the drawing is hidden from screen readers`, hidden);
+  assert(
+    `shapes ${value}: the words and the action are in the page`,
+    (await page.locator("#shapes-hero h3").isVisible()) &&
+      (await page.locator("#shapes-action").isEnabled()),
+  );
+  return stage.getAttribute("data-shapes");
+}
+
+// Live: the shapes come to rest by themselves, the pointer wakes them, and the pause button stops them.
+async function shapesLive(api) {
+  const { page, check, assert } = api;
+  const stage = page.locator("[data-shapes]");
+  const pause = stage.locator("[data-shapes-pause]");
+  const rest = (value) =>
+    page
+      .locator(`[data-shapes-rest="${value}"]`)
+      .waitFor({ timeout: 60000 })
+      .then(
+        () => true,
+        () => false,
+      );
+  assert("shapes: they settle and sleep", await rest(true));
+  await check("shapes: at rest");
+  const box = await stage.boundingBox();
+  for (let i = 0; i <= 10; i++)
+    await page.mouse.move(
+      box.x + box.width * (0.25 + 0.05 * i),
+      box.y + box.height * 0.5,
+    );
+  assert("shapes: the pointer pushes them awake", await rest(false));
+  const target = await pause.boundingBox();
+  assert(
+    "shapes: the pause button is a 44 px target",
+    target.width >= 44 && target.height >= 44,
+    `${target.width} by ${target.height}`,
+  );
+  await pause.click();
+  assert(
+    "shapes: paused, it offers play",
+    (await pause.getAttribute("aria-label")) === "Play the shapes" &&
+      (await pause.getAttribute("aria-pressed")) === "true",
+  );
+  await check("shapes: paused");
+  await pause.click();
+  await page.mouse.move(2, 2);
+}
+
+async function shapes(api) {
+  const { page, check, assert } = api;
+  const stage = page.locator("[data-shapes]");
+  const pause = stage.locator("[data-shapes-pause]");
+
+  const mode = await shapesState(api, "default");
+  // The measuring browser draws WebGL in software, so the live checks always run.
+  assert(
+    "shapes: the scene is live in the measuring browser",
+    mode === "live",
+    String(mode),
+  );
+  if (mode === "live") await shapesLive(api);
+
+  // Loading: the still drawn from the same shapes, marked busy.
+  await shapesState(api, "loading");
+  assert(
+    "shapes loading: the still shows",
+    await stage.locator("svg").first().isVisible(),
+  );
+  await check("shapes: loading", { loading: true });
+
+  // No WebGL: the still, nothing moving, no pause; a phone-wide window shows half the shapes.
+  assert(
+    "shapes no WebGL: the still, not a canvas",
+    (await shapesState(api, "nowebgl")) === "still" &&
+      (await stage.locator("canvas").count()) === 0,
+  );
+  assert("shapes no WebGL: no pause button", (await pause.count()) === 0);
+  const wanted = page.viewportSize().width < 640 ? 12 : 24;
+  const drawn = await stage.locator("svg > g").count();
+  assert(
+    `shapes no WebGL: ${wanted} shapes at this width`,
+    drawn === wanted,
+    String(drawn),
+  );
+  await check("shapes: no WebGL");
+
+  // Reduced motion: the composed arrangement, nothing simulated, and so no pause button.
+  const reduced = await shapesState(api, "reduced");
+  assert(
+    "shapes reduced motion: held still",
+    reduced === "reduced" || reduced === "still",
+  );
+  assert(
+    "shapes reduced motion: no pause button",
+    (await pause.count()) === 0,
+  );
+  await check("shapes: reduced motion");
+
+  // A caller's own count and colours.
+  await shapesState(api, "six");
+  await check("shapes: six shapes");
+  await shapesState(api, "own");
+  await check("shapes: own colours");
 }
