@@ -14,6 +14,7 @@
 // in it (measure/tool-use.mjs). Each stop also writes .pomeranian/tool-use.json from them.
 
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { costOf, sessionCost } from "./measure/usage.mjs";
 import os from "node:os";
@@ -88,7 +89,15 @@ export function held(runs, used = null, claims = () => [], verify = (run) => run
   const routedAt = runs.findLastIndex((r) => r.brief || ROUTED.test(r.command));
   if (routedAt < 0) return null;
   const brief = runs[routedAt].brief ?? runs[routedAt].command.match(ROUTED)?.[1] ?? "<brief>";
-  const checks = runs.slice(routedAt + 1).filter((r) => /\bresult-check\.mjs\b/.test(r.command) && /--brief\b/.test(r.command));
+  // Only a check of this brief counts: a result checked against another brief says nothing of this run.
+  const named = (command) => (command.match(/--brief[=\s]+("[^"]+"|'[^']+'|\S+)/)?.[1] ?? "").replace(/^["']|["']$/g, "");
+  const tail = (file) => path.resolve("/", file).toLowerCase();
+  const same = (a, b) => Boolean(a && b) && (tail(a).endsWith(tail(b)) || tail(b).endsWith(tail(a)));
+  const checks = runs
+    .slice(routedAt + 1)
+    .filter(
+      (r) => /\bresult-check\.mjs\b/.test(r.command) && (brief === "<brief>" ? /--brief\b/.test(r.command) : same(named(r.command), brief)),
+    );
   // The last check is run again here: its printed answer is a claim, the rerun is the fact.
   const last = checks.at(-1);
   const answer = last ? verify(last) : "";
@@ -248,7 +257,11 @@ function main() {
   if (!reason) return;
   const tally = path.join(
     os.tmpdir(),
-    `pomeranian-gate-${String(input.session_id ?? "x")}-${String(input.agent_id ?? "main")}`.replace(/[^\w.-]/g, "_"),
+    // Counted per brief: a new brief in the same session starts its own count.
+    `pomeranian-gate-${String(input.session_id ?? "x")}-${String(input.agent_id ?? "main")}-${createHash("sha1").update(reason.split("\n")[0]).digest("hex").slice(0, 8)}`.replace(
+      /[^\w.-]/g,
+      "_",
+    ),
   );
   const count = existsSync(tally) ? Number(readFileSync(tally, "utf8")) || 0 : 0;
   if (count >= HOLDS) {

@@ -128,6 +128,17 @@ const measuredNow = (fields = {}) =>
     ...fields,
   });
 
+test("a clean measure of another project does not verify this one", () => {
+  writeFileSync("app.tsx", "x");
+  const elsewhere = mkdtempSync(path.join(tmpdir(), "other-"));
+  writeFileSync(path.join(elsewhere, "app.tsx"), "y");
+  measuredNow({ project: { folder: elsewhere, fingerprint: fingerprint(elsewhere) } });
+  writeFileSync(".pomeranian/judge-walk.md", "Verdict: ship\n- all checks pass");
+  const { status, why } = standing(shipped(), resultFile);
+  assert.equal(status, "provisional");
+  assert.match(why.join(), /measured another project/);
+});
+
 test("a clean measure along a journey and a fresh judge's ship after it is verified", () => {
   writeFileSync("app.tsx", "x");
   measuredNow();

@@ -72,9 +72,9 @@ test("a tool written as not run before it was used is set again from what the ga
   );
 });
 
-test("coverage is drafted from the measure: the states of one width, all walked; what the agent wrote stands", () => {
+test("coverage is never drafted as fully walked: it is the agent's to state, and what the agent wrote stands", () => {
   const measured = { ...record, states: 27, widths: [390, 768, 1280] };
-  assert.deepEqual(draftResult({ record: measured }).coverage, { walked: 9, of: 9 });
+  assert.equal(draftResult({ record: measured }).coverage, undefined);
   assert.deepEqual(draftResult({ record: measured, previous: { coverage: { walked: 4, of: 9 } } }).coverage, { walked: 4, of: 9 });
 });
 

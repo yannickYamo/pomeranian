@@ -15,7 +15,7 @@ export const YOURS = [
   'blockers, assumed, not_verified, shots, files_written: ["..."]',
   'open_decisions: [{"question", "default", "undo"}]',
   'decided: [{"what", "undo"}]',
-  'coverage {"walked", "of"}: drafted as every measured state walked, lower "walked" and name the rest in not_verified',
+  'coverage {"walked", "of"}: the states you walked, out of the states the journey has; name the rest in not_verified',
   'a tool left out: skipped_why "brief: <four or more of the brief\'s own words>" or "not installed"',
 ].join("; ");
 // The run gate's record of the skills and commands a session loaded: the receipt of a tool it saw run.
@@ -86,7 +86,6 @@ export function draftResult({ previous = {}, record, routing, briefText = "", re
     return { ...kept, ran: true, ...(commands.length ? { commands } : {}), receipt: entry.receipt?.trim() || seen.receipt };
   });
   // A state is measured once per width: the walk covered as many as one width holds.
-  const walked = record?.states && record.widths?.length ? Math.round(record.states / record.widths.length) : null;
   const drafted = (routing?.tools ?? [])
     .filter((routed) => required(routed) && !ledger.some((entry) => meets(entry, routed)))
     .map((routed) => entryOf(routed, loaded));
@@ -101,7 +100,7 @@ export function draftResult({ previous = {}, record, routing, briefText = "", re
     stopped_by: previous.stopped_by ?? (verdict === "ship" ? "ship" : "round limit"),
     ...(effort ? { effort } : {}),
     tools: [...ledger, ...drafted],
-    ...(previous.coverage || !walked ? {} : { coverage: { walked, of: walked } }),
+    // No coverage is drafted: the measure knows what it walked, never how much there was to walk.
     receipts: {
       ...previous.receipts,
       ...(record ? { measure: receipts.measure } : {}),
