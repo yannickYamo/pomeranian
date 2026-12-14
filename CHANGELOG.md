@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 3.3.0
 
 - **An existing product is improved through one command.** `improve.mjs <folder or address>` serves the project, reads it in a browser and prints the whole run in one answer: what fails, the few sections of the guide that apply, and six steps to a hand-over. `--check` is the only measure a run types, with pictures kept; `--done` measures the final page and writes the proof and the hand-over from the files.
 - **A folder is measured as it stands.** `measure.mjs` takes a folder or a page in one and serves it for the length of the run, at an address that stays the same for that folder. No server to start, no port to choose.
