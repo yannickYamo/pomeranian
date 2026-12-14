@@ -19,16 +19,18 @@ below traces back to one of them.
 Delight is joy plus surprise, and it comes three ways: remove friction, anticipate a
 need, exceed an expectation. Sort every planned moment:
 
-| Kind | Serves | Example | Share |
-|---|---|---|---|
-| **Low** | a functional need | a refund in two clicks instead of a form | about half |
-| **Deep** | a functional and an emotional need at once | tabs moved aside, never closed | about two fifths |
-| **Surface** | an emotional need only | a year-end recap | one or two moments a product |
+| Kind | Serves | Example |
+|---|---|---|
+| **Low** | a functional need | a refund in two clicks instead of a form |
+| **Deep** | a functional and an emotional need at once | tabs moved aside, never closed |
+| **Surface** | an emotional need only, rarely | a year-end recap |
+
+Most delight has no motion: work already saved, a recommendation with its reason, a
+mistake prevented.
 
 - **Start where the customer feels worst** (an error, a wait, an empty start) and remove
   the friction there.
-- **Ask what a person would do.** "If my product was a human, how would the experience
-  be better?"
+- **Ask what a person would do** in the product's place.
 - **Anticipate, then hand control back.** Apply the coupon, fill the date, and show it
   was done so it can be undone. "You don't have to do anything, but you will know."
 - **Celebrate only what was earned:** a goal met, a first success, never a routine save.

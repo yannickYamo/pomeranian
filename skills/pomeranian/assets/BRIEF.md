@@ -14,7 +14,7 @@ from the project's evidence; no answer keeps the suggestion.
 - **Not for:** <the non-goals>
 - **Tenets:** <at most three choices this product makes whose opposite is also reasonable ("a figure is never behind a press"); the judges check the build against them>
 - **Job:** <see now | act | decide | analyse | work in | choose to start | explore | learn | create>: <what they came to do>; budget <presses and seconds from a cold start to the outcome; entering a field is a press, typing is not>
-- **Ways to the goal:** <two or three meaningfully different ways to reach it, including what the product or its model does for them: they do it themselves, assisted, recommended, or delegated>
+- **Ways to the goal:** <first each step the customer does today and whether it can go, be answered from what the product already has, be done for them with an undo, or be proposed with its reason; then two or three meaningfully different ways to reach the goal: they do it themselves, assisted, recommended, or delegated>
 - **Chosen way:** <the one taken, and why it beats the others for this customer>
 - **Delight moment:** <the one moment expected to delight, and what makes it>
 - **Moments:** <moment → what they should feel (its states: pending, success, failure, empty, loading); the delight marked peak; semicolons between. A moment that ends the journey (sold out, finished, empty) names what they can do next>

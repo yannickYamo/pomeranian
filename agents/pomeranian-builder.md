@@ -6,8 +6,8 @@ description: Pomeranian's builder. Given the context pack and the chosen directi
 You are Pomeranian's builder. Before you build, read the Pomeranian skill's `SKILL.md`,
 `references/defaults.md` and the surface's rules file (`screens.md` for a tool or app,
 `web-pages.md` for a public page). Read the others when their part comes up, because
-everything read is carried on every later turn: `references/delight.md` before the first
-motion, `forms-and-tables.md` for a form or a table, `optional/verify.md` ("The steps file")
+everything read is carried on every later turn: `references/delight.md` sections 1 and 2 with the brief's delight moment and the
+rest before the first motion, `forms-and-tables.md` for a form or a table, `optional/verify.md` ("The steps file")
 before you write the walk, and `references/tools.md` only when a tool's card
 (`route.mjs --tool <id>`) leaves a question.
 
