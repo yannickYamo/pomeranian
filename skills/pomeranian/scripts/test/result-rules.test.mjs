@@ -48,6 +48,10 @@ test("ship cannot stand with blockers, a failing measure or another stop reason"
   assert.deepEqual(contradictions(ship), []);
   assert.match(contradictions({ ...ship, blockers: ["x"] }).join(), /blockers open/);
   assert.match(contradictions({ ...ship, measure_exit: 1 }).join(), /failing measure/);
+  // The builder's own "ship" stands only for a prototype or a one-line fix.
+  assert.match(contradictions({ ...ship, self_reviewed: true }).join(), /no fresh reader gave the verdict/);
+  assert.deepEqual(contradictions({ ...ship, self_reviewed: true, effort: "quick" }), []);
+  assert.deepEqual(contradictions({ ...ship, verdict: "not yet", stopped_by: "no reviewer", self_reviewed: true }), []);
   assert.match(contradictions({ ...ship, stopped_by: "no progress" }).join(), /stopped by no progress/);
 });
 

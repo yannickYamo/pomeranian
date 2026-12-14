@@ -198,6 +198,8 @@ Pomeranian is one small agent with one job, so a writing tool or another agent c
 **What to give it.** Pomeranian decides the look and the experience; the tools make the art. A run without them gets a tidy page in plain CSS, and its result says the look was capped. Before an unattended run:
 
 - **The goal, the customer and the assets, not build steps.** Say what it is for, who uses it and what must stay, and hand over the words, brand and pictures. A recipe of steps tells it what to build; its own process still runs, and if you rule a step out its reply opens by saying so.
+- **A design file only when it is the design.** A `DESIGN.md` with nothing built on it is read as a draft: Pomeranian deals its own directions beside it and says which it built on. Name it as final in the request to make it the house.
+- **One fresh judge, always.** Ask for less effort and nothing is repeated; the reader who did not build it still gives the verdict. Without one the result is "not yet", never "ship".
 - **Every routed tool it can load.** `scripts/route.mjs --table` lists them. In an isolated home (`CLAUDE_CONFIG_DIR`), link them into that home's `skills` folder; Pomeranian looks there, never in your own.
 - **Installs and the network, for design tools.** Say so in the request: the run cannot ask, and without your yes it installs and downloads nothing. A project with the libraries already installed works as well.
 - **An image generator, if you have one connected.** Pictures come from picture tools, never drawn by hand.

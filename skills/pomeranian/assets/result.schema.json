@@ -109,8 +109,8 @@
       "maximum": 3
     },
     "stopped_by": {
-      "enum": ["ship", "round limit", "time limit", "no progress", "checkpoint", "evaluated"],
-      "description": "no progress: two rounds in a row failed the same checks (the measure's Next line says so). evaluated: an evaluation of what exists, nothing changed. checkpoint: the system and the first screens are shown before the rest is built."
+      "enum": ["ship", "round limit", "time limit", "no progress", "no reviewer", "checkpoint", "evaluated"],
+      "description": "no reviewer: no fresh reader could be started, so nobody but the builder has judged it and it is not shipped. no progress: two rounds in a row failed the same checks (the measure's Next line says so). evaluated: an evaluation of what exists, nothing changed. checkpoint: the system and the first screens are shown before the rest is built."
     },
     "receipts": {
       "type": "object",

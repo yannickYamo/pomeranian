@@ -43,6 +43,11 @@ export function contradictions(result) {
   const ship = result.verdict === "ship";
   if (ship && result.blockers?.length) found.push("result says ship with blockers open");
   if (ship && result.measure_exit) found.push("result says ship with a failing measure");
+  // Whoever built it cannot be the one who says ship: only a prototype's or a one-line fix's verdict is the builder's own.
+  if (ship && result.self_reviewed && result.effort !== "quick" && result.mode !== "evaluate")
+    found.push(
+      'result says ship and no fresh reader gave the verdict: start one, or hand over "not yet" with stopped_by "no reviewer" and say so first',
+    );
   if (result.measure_exit === null && !result.not_verified?.length)
     found.push("result was not measured, and not_verified does not say why");
   // An evaluation stops once judged, whatever the verdict; a build stops at ship or a limit.

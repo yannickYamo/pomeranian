@@ -152,6 +152,14 @@ export function houseOf(folder) {
 export const hasHouse = (house) =>
   Boolean(house.references.length || house.files.includes("DESIGN.md") || (house.faces.length && house.colours.length >= 4));
 
+/**
+ * True when the only look in the project is a DESIGN.md with nothing built on it: no face,
+ * no colour token, no kit, no brand file. That is a draft of a direction, written before
+ * the first screen, and not yet the product's own look.
+ */
+export const draftHouse = (house) =>
+  house.files.includes("DESIGN.md") && !house.references.length && !house.faces.length && !house.colours.length && !house.kit.length;
+
 function print({ faces, colours, kit, files, references }) {
   if (!faces.length && !colours.length && !kit.length && !files.length && !references.length)
     return console.log("House: nothing shipped yet. The look is the brief's to choose.");

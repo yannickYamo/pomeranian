@@ -62,3 +62,17 @@ test("the run's size is said as information: the usual time and measures, how fa
   assert.match(note, /A fresh builder pays from about three separate screens/);
   assert.equal(note.split("\n").length, 1);
 });
+
+test("a design file with nothing built on it is a draft: directions are still dealt", () => {
+  const draft = { ...none, files: ["DESIGN.md"] };
+  assert.match(startNotes({ means }, draft)[0], /^House: DESIGN\.md is here with nothing built on it yet, so it is a draft/);
+  // The brief can say the file is the look to match; then it is the house.
+  assert.match(startNotes({ means, reference: "DESIGN.md, final" }, draft)[0], /^House: found \(DESIGN\.md\)\. Build on it/);
+  // A product built on it (faces and tokens in its styles) is a house whatever the brief says.
+  const built = { ...draft, faces: [["Inter", 9]], colours: ["--ink #111", "--ground #fff", "--line #ddd", "--accent #06f"] };
+  assert.match(startNotes({ means }, built)[0], /^House: found/);
+});
+
+test("what the brief withholds is never made up for by hand", () => {
+  assert.match(startNotes({ means: "no image generation." }, none)[1], /never replaced by a picture or a scene written by hand/);
+});
