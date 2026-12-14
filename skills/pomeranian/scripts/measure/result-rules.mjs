@@ -9,7 +9,7 @@ import path from "node:path";
 import { projectOf } from "./evidence.mjs";
 import { fileURLToPath } from "node:url";
 import { fingerprint } from "./record.mjs";
-import { installedSkill, meets, registryTool, sameTool, TABLE } from "./routing.mjs";
+import { installedSkill, meets, readBrief, registryTool, sameTool, TABLE } from "./routing.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const schema = JSON.parse(fs.readFileSync(path.join(here, "../../assets/result.schema.json"), "utf8"));
@@ -215,6 +215,13 @@ const words = (text) =>
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 
+/** Whether the words are in the brief's Means or Reference line; a brief with neither line is not held to it. */
+function gives(briefText, said) {
+  const fields = readBrief(briefText);
+  const lines = [fields.means, fields.reference].filter((line) => line !== undefined);
+  return !lines.length || lines.some((line) => ` ${words(line)} `.includes(` ${said} `));
+}
+
 /** Why a skipped tool's reason is refused, or nothing. `briefText` checks a "brief:" quote and `row` "not installed". */
 function refused(entry, effort, briefText, routed, mode) {
   const why = entry.skipped_why?.trim() ?? "";
@@ -230,6 +237,9 @@ function refused(entry, effort, briefText, routed, mode) {
     const said = words(quote);
     if (said.split(" ").length < 4) return `a brief: reason quotes at least four of the brief's words, not "${quote}"`;
     if (!` ${words(briefText)} `.includes(` ${said} `)) return `the brief does not say "${quote}"`;
+    // A tool that makes or judges the look is dropped only by what the brief withholds or names as the look.
+    if (routed && required(routed) && !gives(briefText, said))
+      return `"${quote}" is not in the brief's Means or Reference line: a word for less (lean, fast) never drops a tool that makes or judges the look`;
   }
   return null;
 }

@@ -349,3 +349,17 @@ test("on a public page the direction tool must have dealt: its critic alone is n
   assert.deepEqual(toolProblems({ tools: [skip] }, page, "Reference: DESIGN.md, the look is final and approved"), []);
   assert.deepEqual(toolProblems({ tools: [entry] }, { ...page, surface: "app screen" }, "brief"), []);
 });
+
+test("a word for less in the request never drops a tool that makes or judges the look", () => {
+  const row = { tool: "design-taste-frontend", label: "Taste", part: "directions", installed: true, why: "a new public page" };
+  const brief =
+    "- **Asked:** build it, keep it lean please today\n- **Means:** installs allowed; no image generator is connected\n- **Reference:** none";
+  const skip = (why) =>
+    toolProblems(
+      { tools: [{ tool: "design-taste-frontend", part: "directions", why: "x", ran: false, skipped_why: why }] },
+      { surface: "public page", tools: [row] },
+      brief,
+    );
+  assert.match(skip("brief: keep it lean please today").join(), /not in the brief's Means or Reference line/);
+  assert.deepEqual(skip("brief: no image generator is connected"), []);
+});
