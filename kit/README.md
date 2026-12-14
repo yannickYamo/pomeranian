@@ -12,7 +12,7 @@ Run it as CI does, from the repo root:
     cd skills/pomeranian && npm install
     node scripts/measure.mjs http://127.0.0.1:4173/ --steps ../../kit/kit.walk.mjs --widths 1280,390 [--dark]
 
-Adding a part: `npx shadcn@4.23.0 add <part>` in `kit/`, show it in `src/App.tsx` in each of its
+Adding a part: `npx shadcn@4.24.1 add <part>` in `kit/`, show it in `src/App.tsx` in each of its
 states, open and close it in `kit.walk.mjs` with a `check()` per state. It enters the floor only
 when both runs exit 0; a shadcn default that fails is fixed in `src/components/ui/`, not in measure.
 

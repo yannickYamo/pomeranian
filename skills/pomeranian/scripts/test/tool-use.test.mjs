@@ -91,7 +91,7 @@ test("a registry tool is shown by its proof: a package imported, a connected too
     ...none,
     source: 'import { gsap } from "gsap";',
     tools: ["mcp__claude_ai_Figma__generate_image"],
-    commands: "npx shadcn@4.23.0 add button",
+    commands: "npx shadcn@4.24.1 add button",
   };
   assert.deepEqual(unrun(need, all), []);
   assert.equal(proven({ packages: ["gsap"] }, { source: "// gsap is great" }), false);
