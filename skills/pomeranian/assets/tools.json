@@ -960,13 +960,13 @@
       "stage": "system",
       "part": "components",
       "kind": "cli",
-      "when": ["forms", "widget", "gestures"],
+      "when": ["forms", "widget", "gestures", "ai"],
       "serves": ["jakob", "fitts", "accessible"],
       "takes": ["tokens"],
       "gives": ["components"],
-      "practice": "The floor's accessible controls on the system's tokens: npx shadcn@4.23.0 add <component>, restyled to the world, every state built.",
+      "practice": "The floor's accessible controls on the system's tokens: npx shadcn@4.24.1 add <component>, restyled to the world, every state built.",
       "not": "the project has its own component library",
-      "install": "npx shadcn@4.23.0",
+      "install": "npx shadcn@4.24.1",
       "proof": {
         "command": "shadcn(@[\\w.]+)? +(add|init)",
         "mcp": "shadcn__",
@@ -979,6 +979,12 @@
           "kind": "component",
           "action": "Every control the job needs, every state.",
           "when": ["forms", "widget"]
+        },
+        {
+          "name": "chat and agent turns",
+          "kind": "component",
+          "action": "The thread and its turns from the chat components (message, message-scroller, bubble, marker, attachment), composed by the AI Elements patterns (ui.shadcn.com/docs/ai-elements: copied in, no package).",
+          "when": ["ai"]
         },
         {
           "name": "chart wrapper",
@@ -1006,6 +1012,13 @@
           "action": "The library for a control neither shadcn nor Base UI has.",
           "if": "neither has the control",
           "tool": "pick-ui-library"
+        },
+        {
+          "name": "the project's own setup",
+          "kind": "skill",
+          "action": "The project's framework, base library and installed components, read before anything is added.",
+          "if": "the project already has a components.json",
+          "tool": "shadcn-skill"
         }
       ],
       "aliases": ["the floor", "floor components", "shadcn/ui"]
@@ -1042,7 +1055,7 @@
       "gives": ["motion", "scene"],
       "practice": "Animated pieces only, never layout or controls: one text animation, animated background, cursor or card effect the direction calls for (its Lanyard for a hanging badge), added by its shadcn registry, restyled to the world's type and palette, still under reduced motion; Commons Clause licence told.",
       "not": "a second piece; not React; a work screen",
-      "install": "npx shadcn@4.23.0 add https://reactbits.dev/r/<piece>",
+      "install": "npx shadcn@4.24.1 add https://reactbits.dev/r/<piece>",
       "proof": {
         "command": "reactbits|react-bits"
       },
@@ -1083,7 +1096,7 @@
       "gives": ["motion", "scene"],
       "practice": "One animated piece the direction calls for, never layout or controls: a marquee of real names, a beam between two real things, a device frame around the product's own screen, a text or number animation, a patterned ground. Added by its shadcn registry, restyled to the world's type and palette, still under reduced motion; MIT.",
       "not": "a second piece; not React with Tailwind; a work screen",
-      "install": "npx shadcn@4.23.0 add @magicui/<piece>",
+      "install": "npx shadcn@4.24.1 add @magicui/<piece>",
       "proof": {
         "command": "@magicui/|magicui\\.design/r/"
       },
@@ -1129,7 +1142,7 @@
       "gives": ["motion", "scene"],
       "practice": "A micro-interaction with character or a model-interface block, through the kit's gate (kit/README.md).",
       "not": "the floor already has it",
-      "install": "npx shadcn@4.23.0 add https://better-design.com/registry/<item>",
+      "install": "npx shadcn@4.24.1 add https://better-design.com/registry/<item>",
       "proof": {
         "command": "better-design\\.com/registry"
       },
@@ -1148,7 +1161,7 @@
       "gives": ["chart"],
       "practice": "Charts by the dataviz skill's form heuristic and palette, units on the axis, a table fallback; through shadcn's chart wrapper.",
       "not": "one figure",
-      "install": "npx shadcn@4.23.0 add chart",
+      "install": "npx shadcn@4.24.1 add chart",
       "proof": {
         "packages": ["recharts"]
       },
@@ -2506,6 +2519,25 @@
       "ux": "forms-and-tables.md"
     },
     {
+      "id": "shadcn-skill",
+      "label": "the shadcn skill",
+      "role": "guide",
+      "stage": "system",
+      "part": "components",
+      "kind": "skill",
+      "when": [],
+      "serves": ["gestalt", "jakob"],
+      "takes": ["tokens"],
+      "gives": ["components"],
+      "practice": "In a project that already uses shadcn: its own setup first (shadcn info --json: framework, Tailwind version, base library, aliases, what is installed), then components found and read with shadcn search and shadcn docs before any is written by hand, composed by the library's own rules.",
+      "not": "no components.json; plain HTML",
+      "install": "npx skills add shadcn/ui",
+      "proof": {
+        "skill": "shadcn"
+      },
+      "ux": "forms-and-tables.md"
+    },
+    {
       "id": "ask-sonner",
       "label": "ask-sonner",
       "role": "guide",
@@ -2737,7 +2769,7 @@
       "gives": ["tokens", "components"],
       "practice": "A finished system as a shadcn theme for a third direction.",
       "not": "a brand exists",
-      "install": "npx shadcn@4.23.0 add <registry url>",
+      "install": "npx shadcn@4.24.1 add <registry url>",
       "proof": {
         "command": "better-design\\.com/(r|registry)/.*theme"
       },
@@ -2971,7 +3003,7 @@
       "gives": ["components"],
       "practice": "A finished marketing or app block from shadcndesign.com, restyled to the system.",
       "not": "the floor has the block",
-      "install": "npx shadcn@4.23.0 add <block url>",
+      "install": "npx shadcn@4.24.1 add <block url>",
       "proof": {
         "command": "shadcndesign"
       },

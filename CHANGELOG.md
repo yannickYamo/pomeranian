@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.3.1
+
+- **shadcn for a model's screen.** The shadcn card is routed on a screen with a model in it, and names the chat components and the AI Elements patterns to compose a thread from.
+- **The project's own setup is read first.** In a project that already uses shadcn, the shadcn skill is offered: it reads the framework, the base library and what is installed before anything is added.
+- **shadcn 4.24.1.** The pinned CLI version moves from 4.23.0.
+
 ## 3.3.0
 
 - **An existing product is improved through one command.** `improve.mjs <folder or address>` serves the project, reads it in a browser and prints the whole run in one answer: what fails, the few sections of the guide that apply, and six steps to a hand-over. `--check` is the only measure a run types, with pictures kept; `--done` measures the final page and writes the proof and the hand-over from the files.

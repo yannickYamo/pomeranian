@@ -90,6 +90,9 @@
       "absentRows": ["mobile-native"],
       "commands": {
         "impeccable": ["harden"]
+      },
+      "includes": {
+        "components": ["shadcn"]
       }
     },
     {

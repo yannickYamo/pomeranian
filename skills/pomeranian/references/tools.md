@@ -67,7 +67,7 @@ Each pick is a Tools line entry, keyed by the part names in
 | Taste (`design-taste-frontend`) | Researched directions with section blueprints | A new public page, art- or image-led; its app run advises app screens | Editing an existing site (Impeccable leads) | Skill; node | World sentence, job, the brief's order |
 | designlang **(yes, unless installed)** | A site's tokens and `DESIGN.md`, extracted | The owner gave a reference site (`from-a-reference.md`) | No reference | `npm i -g -E designlang@13.4.1`, MIT; network, browser | The address |
 | awesome-design-md **(yes)** | Written design systems of well-known products, one `DESIGN.md` each | The owner named a product as the reference (`from-a-reference.md`) | No named product | One file from `VoltAgent/awesome-design-md` (commit `dd50aa8`), MIT, for orientation; designlang's capture is the `system` pick | The product named |
-| better-design systems | About a hundred finished systems as shadcn themes | A third direction, no brand | A brand exists; a company's look | `npx shadcn@4.23.0 add <registry url>`, network | The world to push toward |
+| better-design systems | About a hundred finished systems as shadcn themes | A third direction, no brand | A brand exists; a company's look | `npx shadcn@4.24.1 add <registry url>`, network | The world to push toward |
 | Hallmark **(yes)** | Templates to pick from; `sloplint --before/--kept` | The person wants to pick a template | Otherwise | Third-party skill | |
 | **Type** (`type`; the floor is the direction's pair on the `tokens.css` scale) | | | | | |
 | Google Fonts, Fontshare, Velvetyne | Real faces, self-hosted | A new direction | The brand fixes the face | Download | Each face's licence read |
@@ -75,17 +75,17 @@ Each pick is a Tools line entry, keyed by the part names in
 | **Layout** (`layout`) | | | | | |
 | Impeccable `layout`, `typeset` | Regroups an existing screen's order, rhythm and type | An existing screen's composition or type is off | A new build (the direction owns it) | As Impeccable | The brief's placement |
 | **Components** (`components`, `drawer`, `chart`) | | | | | |
-| The floor | Accessible controls on the system | Always first | | Installed, or `npx shadcn@4.23.0` | Component, states, tokens |
+| The floor | Accessible controls on the system | Always first | | Installed, or `npx shadcn@4.24.1` | Component, states, tokens |
 | Base UI | Swipe drawer, combobox, one-time code | A drawer or sheet in React | Plain HTML: native `<dialog>` | npm | Tokens |
-| better-design registry | Micro-interactions with character; model-interface blocks | A new piece joins only through the kit's gate (`kit/README.md`) | The floor has it | `npx shadcn@4.23.0 add`; needs `motion` | Its source read |
-| React Bits **(yes: Commons Clause)** or Magic UI (MIT, `@magicui/<piece>`) | One show-stopper piece | React, the direction needs one | A second piece; not React | `npx shadcn@4.23.0 add`; Commons Clause | Its source read |
+| better-design registry | Micro-interactions with character; model-interface blocks | A new piece joins only through the kit's gate (`kit/README.md`) | The floor has it | `npx shadcn@4.24.1 add`; needs `motion` | Its source read |
+| React Bits **(yes: Commons Clause)** or Magic UI (MIT, `@magicui/<piece>`) | One show-stopper piece | React, the direction needs one | A second piece; not React | `npx shadcn@4.24.1 add`; Commons Clause | Its source read |
 | `dataviz` with Recharts | A chart that reads right | Any chart | One figure | With shadcn | Units, `screens.md` §12 |
 | **Motion** (`motion`, `figures`, `frame animation`; values and library in `delight.md`) | | | | | |
 | transitions-dev, then transitions-polish | Ready CSS transitions for components and thinking states | Component motion; a quiet screen's view transition | Motion the plan doesn't name | `npx transitions-dev@0.3.0 add`, free ones need no account | Timing tokens |
 | Motion skills (`animate`, `choreograph`, `gestures`) | One animation decided in order; several together; drag and sheets | A delight moment no recipe covers | A standard transition | Skill | The moment |
 | GSAP (`gsap-*` skills; `gsap-scrolltrigger` for scroll) | Timelines and scroll scrubbing | A sequence or scroll scene; a showcase | One enter or hover | npm | The moment |
 | NumberFlow | A figure that rolls to its new value | A figure changes in place | Static figures | `npm i -E @number-flow/react@0.6.2` | The format |
-| sakuga-vfx | A control that reacts like hand-drawn animation, then rests plain | A playful product: the one confirm the delight plan names | A work screen; a form; money, health or errors; a second moment | `npx shadcn@4.23.0 add finktheartist/sakuga-vfx/<control>` (commit `58e1fae`), MIT, calm under reduced motion | `--sk-*` colours from the tokens; the moment |
+| sakuga-vfx | A control that reacts like hand-drawn animation, then rests plain | A playful product: the one confirm the delight plan names | A work screen; a form; money, health or errors; a second moment | `npx shadcn@4.24.1 add finktheartist/sakuga-vfx/<control>` (commit `58e1fae`), MIT, calm under reduced motion | `--sk-*` colours from the tokens; the moment |
 | oil-motion **(yes)** | Frames from a video driven by scroll, pointer or drag | Footage to scrub | No footage; else GSAP on a `<canvas>` | Python, ffmpeg | The footage |
 | **Signature effects** (`signature`, `3d`) | | | | | |
 | Paper Shaders | Grounds and image effects: dither, halftone, grain, fluted glass, lens, water, metal | A public page's ground; over a picture | Behind work content | `npm i -E @paper-design/shaders-react@0.0.82`, any stack | A still for reduced motion |
