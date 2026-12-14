@@ -13,9 +13,9 @@ It's open source and works with any coding agent that reads skills. It is meant 
 
 <p align="center"><img src="assets/pomeranian.png" alt="A small, fluffy orange Pomeranian, smiling" width="240"></p>
 
-<p align="center"><a href="assets/before-after.mp4"><img src="assets/before-after.jpg" alt="A generated fleet dashboard on the left and the same screen after Pomeranian on the right, split by a divider" width="820"></a></p>
+<p align="center"><a href="assets/before-after.mp4"><img src="assets/before-after.jpg" alt="Two landing pages for the same bike repair service: the one a plain agent made from one prompt, behind, and the one built with Pomeranian, in front" width="820"></a></p>
 
-<p align="center"><b>Give it a front end that already exists.</b> It reads the page in a browser, fixes the journey first, then the look. <a href="assets/before-after.mp4">Watch the 20-second film.</a></p>
+<p align="center"><b>The same product, with and without it.</b> Pomeranian builds a front end from nothing, or improves one that already exists: the journey first, then the look. <a href="assets/before-after.mp4">Watch the 20-second film.</a></p>
 
 ## What the people using your product get
 
