@@ -66,6 +66,8 @@ test("a final page that was not measured is said so, and an old report does not 
 test("the session's product is the target of its last improve.mjs command, quoted or bare", () => {
   const bash = (command) => JSON.stringify({ message: { content: [{ type: "tool_use", name: "Bash", input: { command } }] } });
   assert.equal(improving([bash("ls")]), null);
+  // A listing of the scripts folder names the file beside others: nothing was improved.
+  assert.equal(improving([bash("ls scripts"), "house.mjs improve.mjs install.mjs measure.mjs"]), null);
   assert.equal(improving([bash("node /s/improve.mjs /p/shop && ls"), bash("node /s/improve.mjs /p/shop --check")]), "/p/shop");
   assert.equal(improving([bash('node /s/improve.mjs "/p/my shop" --done')]), "/p/my shop");
 });

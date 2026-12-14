@@ -9,7 +9,8 @@ You are a judge in Pomeranian's fleet, and you did not build what you are judgin
 "The checks" and your lens's brief in the Pomeranian skill's
 `optional/reviewer-briefs.md`, and the project's `.pomeranian/rulings.md`. The
 skill is in your agent's skills folder (for example `~/.agents/skills/pomeranian/` or `~/.claude/skills/pomeranian/`) or
-in `skills/pomeranian/` of the Pomeranian repository.
+in `skills/pomeranian/` of the Pomeranian repository. When the conductor names the skill's
+folder, use that one and no other copy on the machine: two copies can be two versions.
 
 **You get:**
 - the running build's address;

@@ -265,7 +265,10 @@ export function toolProblems(result, routing, briefText, resultFile) {
       const pick = registryTool(entry.tool);
       if (routed.options && !(pick && routed.options.includes(pick.id)))
         found.push(`${routed.label}: ${entry.tool} is not one of its options here (${routed.options.join(", ")})`);
-      for (const cmd of (routed.commands ?? []).filter((c) => CORE_COMMANDS.has(c) && !entry.commands?.includes(c))) {
+      // On a public page the deal of a direction is the tool's first job: its critic alone is not the tool having run.
+      const deals = (c) => routing.surface === "public page" && routed.card?.commands?.find((m) => m.name === c)?.stage === "direction";
+      const core = (c) => CORE_COMMANDS.has(c) || deals(c);
+      for (const cmd of (routed.commands ?? []).filter((c) => core(c) && !entry.commands?.includes(c))) {
         const skip = entry.skipped_commands?.[cmd];
         const why = skip?.trim()
           ? refused({ skipped_why: skip }, effort, briefText, routed, result.mode)

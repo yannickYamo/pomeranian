@@ -225,7 +225,8 @@ export function close(named, project, log = console.log) {
 export function improving(lines) {
   let target = null;
   for (const line of lines) {
-    for (const [, quoted, bare] of line.matchAll(/improve\.mjs\s+(?:\\?"([^"\\]+)\\?"|([^\s"'\\;&|]+))/g)) {
+    // Only the command as run (node …/improve.mjs <target>): a folder listing names the file too.
+    for (const [, quoted, bare] of line.matchAll(/\bnode\s+[^\s"'\\;&|]*improve\.mjs\s+(?:\\?"([^"\\]+)\\?"|([^\s"'\\;&|]+))/g)) {
       const found = quoted ?? bare;
       if (found && !found.startsWith("--")) target = found;
     }

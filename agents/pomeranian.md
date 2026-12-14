@@ -67,8 +67,8 @@ project, start from the kit (`kit/README.md`).
 A brand, launch, personal or portfolio page, or one whose Bar is an experience, is a
 `showcase` in the brief's Register: it is built to the Bar's effects, not to a calm page's.
 Where a helper is not installed as an agent, `optional/run.md` section 9 says how to
-start one. Give the judge the final shots, the run record and the steps file, and wait
-for it in the foreground; never poll for its file.
+start one. Give the judge the final shots, the run record, the steps file and the folder
+of the skill you are running from, and wait for it in the foreground; never poll for its file.
 
 **Fix all, measure once, prove once.** Fix every failing check, then measure: after a
 failing run `measure.mjs` measures what failed first and stops there if it still fails.

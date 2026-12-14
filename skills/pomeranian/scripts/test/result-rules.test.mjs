@@ -323,3 +323,29 @@ test("a core tool's commands outside the review need no line; the review's own a
   );
   assert.deepEqual(toolProblems(ran({ skipped_commands: { polish: "needs a person" } }), routing, "brief"), []);
 });
+
+test("on a public page the direction tool must have dealt: its critic alone is not a run", () => {
+  const card = {
+    commands: [
+      { name: "draw", stage: "direction", practice: "deals the direction" },
+      { name: "critique", stage: "review" },
+    ],
+  };
+  const row = {
+    tool: "design-taste-frontend",
+    label: "Taste",
+    part: "directions",
+    installed: true,
+    why: "a new public page",
+    commands: ["draw", "critique"],
+    card,
+  };
+  const entry = { tool: "design-taste-frontend", part: "directions", why: "x", ran: true, receipt: "r.md", commands: ["critique"] };
+  const page = { surface: "public page", tools: [row] };
+  assert.match(toolProblems({ tools: [entry] }, page, "brief").join(), /command draw not run \(routed: deals the direction\)/);
+  assert.deepEqual(toolProblems({ tools: [{ ...entry, commands: ["draw", "critique"] }] }, page, "brief"), []);
+  // The brief can name the look as final, in its own words; an app screen is not held to a deal.
+  const skip = { ...entry, skipped_commands: { draw: "brief: the look is final and approved" } };
+  assert.deepEqual(toolProblems({ tools: [skip] }, page, "Reference: DESIGN.md, the look is final and approved"), []);
+  assert.deepEqual(toolProblems({ tools: [entry] }, { ...page, surface: "app screen" }, "brief"), []);
+});
