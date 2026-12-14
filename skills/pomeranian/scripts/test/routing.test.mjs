@@ -7,7 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { contradictions, toolLedger, toolProblems, toolSummary, unbacked } from "../measure/result-rules.mjs";
-import { EFFECTS, namedEffects, registryTool, route, TABLE, toolDirs } from "../measure/routing.mjs";
+import { contextOf, EFFECTS, namedEffects, registryTool, route, TABLE, toolDirs } from "../measure/routing.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const fixture = (name) => path.join(here, "../fixtures", name);
@@ -447,4 +447,16 @@ test("a finding calls its tool: slots the pictures, a field the forms, a transit
 
 test("a need the brief's Needs line names stands with a baseline that found none", () => {
   assert.equal(route(appBrief, tools, "", baseline({})).context.forms, true);
+});
+
+test("with no Needs line, a delight moment without movement asks for no motion, and a World of none for no picture", () => {
+  const brief = [
+    "- **Register:** worked in all day",
+    "- **Job:** act: reassign a route",
+    "- **Delight moment:** the best driver is already chosen",
+    "- **World:** none: the working element, the queue",
+  ].join("\n");
+  const context = contextOf(brief);
+  assert.equal(context.motion, false);
+  assert.equal(context.picture, false);
 });

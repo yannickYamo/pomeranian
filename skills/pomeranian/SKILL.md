@@ -21,8 +21,6 @@ each screen leads with and hides, and gives each product a world of its own.
 - **Past three screens** the system and the first three come back first, a checkpoint;
   then the rest in parallel.
 - **Supplied words and pictures are final:** placed, never rewritten or redrawn.
-- **Built for** pages, app screens, dashboards, components and their motion, served over
-  http.
 - **A run never waits on a person:** the owner's calls come back as open decisions, each
   with the default built on, and the hand-over opens with any step of the path that did
   not run, and why.
@@ -43,16 +41,17 @@ each screen leads with and hides, and gives each product a world of its own.
 1. **Read first:** the project's files, tokens, `.pomeranian/rulings.md` if present, and
    `DESIGN.md`: its Patterns and Corrections are the product's memory, and a new screen
    follows them. What it ships (`scripts/house.mjs`) is the brand, never a tell.
-   A product that exists is read before it is touched: `scripts/measure.mjs <url> --before`
-   writes `.pomeranian/before/sheet.md` (the journey's failures, the borrowed parts, the
-   picture slots). The brief is filled from it, the product improved in place, the
-   journey first; `--after` writes the proof.
+   A product that exists is read first: `scripts/measure.mjs <url> --before` writes
+   `.pomeranian/before/sheet.md` (failures, borrowed parts, what works). Name the kind of
+   problem before the look changes (wrong job, extra steps, a hidden answer, lost work, a
+   borrowed look), keep what customers have learned, improve in place; `--after` proves it.
 2. **The customer.** `references/customer.md`: six questions, each with your suggested
    answer, asked once; no answer keeps the suggestion. Where the product
    takes money or asks for consent: section 11.
-3. **The screens.** First two or three ways to the customer's goal (they do it, the
-   product assists, recommends or does it for them), one taken with why, and the moment
-   meant to delight. Then `references/screens.md`: the job decides the first screen; per
+3. **The screens.** First the work the customer should never do: each step goes, is
+   answered from what the product has, is done for them with an undo, or is proposed
+   with its reason; only then made faster. Two or three ways to the goal, one taken with
+   why, and the delight moment. A fix beyond the front end is an open decision. Then `references/screens.md`: the job decides the first screen; per
    screen, jobs ranked, what leads, what is folded and what is cut.
 4. **The look.** `references/look.md`: the bar, the world in one sentence and the
    picture that draws it, with the main task running through it and its primary action
@@ -63,14 +62,14 @@ each screen leads with and hides, and gives each product a world of its own.
 5. **The tools.** On the filled brief, `scripts/route.mjs <brief>` names the house to build
    on, what is capped, the tools to use with why, and which references to read now and which
    when their part comes up. One tool per job, each with its reason in the brief.
-6. **Delight,** where the brief has a moment that moves: `references/delight.md`, for which
-   micro-interactions are earned and the motion values.
+6. **Delight,** moving or not: `references/delight.md` sections 1 and 2; its motion
+   values only where something moves.
 7. **The surface's own rules:** a public page `references/web-pages.md`; anything around a
    model `references/ai-ux.md`; a form or a table `references/forms-and-tables.md`; a
    terminal, an API or agents as users `references/beyond-the-screen.md`; stack,
    tokens and build order `references/defaults.md`.
 8. **Fill the brief** (`assets/BRIEF.md`), route it, call the direction tool the route
-   names, then build, in that order: tools found at the end are run only to fill a record.
+   names, then build, in that order.
 9. **Review:** the `pomeranian-review` skill, sized to the change, run by a fresh agent
    where one can start (given the brief, address, shots and run record), so its
    critics never replay the build. It is the one review: no tool's closing review runs
@@ -95,7 +94,7 @@ Defaults, not laws: where the job needs another way, it wins and the brief says 
 6. Never a blank start or a tour: their data, or a ready example.
 7. Acknowledge a press at once, answer or show progress soon after, keep the layout still.
 8. A public page or visited screen has one world, drawn as the picture the task runs
-   through, never pushing the primary action out of the first view; never a template.
+   through, never pushing the primary action out of the first view.
 9. A screen used all day is sleek, not themed: neutral ground, hairlines, one accent, one
    type family, dense aligned rows, no drawn motif. Less is better.
 10. Delight removes friction first; motion answers the person and stops under reduced

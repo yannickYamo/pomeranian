@@ -55,6 +55,18 @@ export function counts(report) {
   };
 }
 
+/** The states that neither failed nor warned at any width: what already works, to be kept. */
+export function clean(report) {
+  const dirty = new Set(
+    report.widths.flatMap(({ states }) =>
+      Object.entries(states)
+        .filter(([, found]) => Object.keys(found.fail ?? {}).length || Object.keys(found.warn ?? {}).length)
+        .map(([name]) => name),
+    ),
+  );
+  return [...new Set(report.widths.flatMap(({ states }) => Object.keys(states)))].filter((name) => !dirty.has(name));
+}
+
 /** The sheet as text. `house` is what house.mjs read; `packages` the project's dependencies. */
 export function beforeSheet(report, house, packages = []) {
   const states = report.widths.reduce((n, { states: all }) => n + Object.keys(all).length, 0);
@@ -94,6 +106,7 @@ export function beforeSheet(report, house, packages = []) {
       "none found",
     ),
     `What it ships (kept, built on): ${ships.join("; ") || "nothing of its own yet"}`,
+    `What already works (keep its order, names and presses; customers have learned them): ${clean(report).join(", ") || "no state read was free of findings"}`,
     report.stepped
       ? ""
       : "Not read: any state behind a press (empty, error, loading, a filled form). Walk the main journey with --steps to read them.",

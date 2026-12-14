@@ -54,7 +54,7 @@ const NEEDS = {
 // The words a brief without a Needs line is read for: a guess from its vocabulary.
 const GUESS = {
   existing: /\b(existing|redesign\w*)\b/i,
-  motion: /\b(motion|animat\w*|transitions?|scroll\w*|stagger\w*|entrances?)\b/i,
+  motion: /\b(motion|animat\w*|transitions?|scroll\w*|stagger\w*|entrances?|slides?|rolls?|springs?|bounces?|fades?)\b/i,
   gestures: /\b(drag\w*|swipe\w*|sheets?|drawers?|fling\w*)\b/i,
   forms: /\b(forms?|fields?|inputs?|sign[- ]?ups?|checkouts?|entry|entries)\b/i,
   chart: /\b(charts?|graphs?|trends?|sparklines?|plots?)\b/i,
@@ -92,8 +92,10 @@ export function contextOf(text) {
   const all = Object.values(f).join(" ");
   for (const [signal, re] of Object.entries(GUESS)) context[signal] = re.test(all);
   context.ai ||= /\bAI\b/.test(all);
-  context.picture = Boolean(f.world) || Boolean(f.visuals && !/^none\b/i.test(f.visuals));
-  context.motion ||= Boolean(delight);
+  // "none: the working element" is a work screen's World line: it asks for no picture.
+  const named = (line) => Boolean(line && !/^none\b/i.test(line.trim()));
+  context.picture = named(f.world) || named(f.visuals);
+  // A delight moment is not a motion need: most delight is work removed. Motion is read from the words.
   if (showcase) Object.assign(context, { picture: true, motion: true, cinematic: true });
   return context;
 }
