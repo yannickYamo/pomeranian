@@ -195,10 +195,13 @@ Pomeranian is one small agent with one job, so a writing tool or another agent c
 
 **In:** `PRODUCT.md`, `DESIGN.md`, the brief, and a Copy line naming the file of words from your writing tool. Your writing tool owns the voice and the words. Pomeranian owns the design, the build, the measure and the review. Supplied words are final: they are placed, never rewritten, and a length that doesn't fit comes back as a decision.
 
-**What to give it.** Pomeranian decides the look and the experience; the tools make the art. A run without them gets a tidy page in plain CSS, and its result says the look was capped. Before an unattended run:
+**Who does what.** You own the art direction, the design system and the facts, and you check that your agent hands them over and asks for the right job. Pomeranian drives the rest: the customer, the journey, where each feature goes, the tools, the build, the measure and the review. Let it drive: an agent that builds the page itself and calls Pomeranian only to review gets a review, not its design. With no art direction given, it deals the look and offers it as a decision you can change.
+
+**What to give it.** The tools make the art. A run without them gets a tidy page in plain CSS, and its result says the look was capped. Before an unattended run:
 
 - **The goal, the customer and the assets, not build steps.** Say what it is for, who uses it and what must stay, and hand over the words, brand and pictures. A recipe of steps tells it what to build; its own process still runs, and if you rule a step out its reply opens by saying so.
 - **A design file only when it is the design.** A `DESIGN.md` with nothing built on it is read as a draft: Pomeranian deals its own directions beside it and says which it built on. Name it as final in the request to make it the house.
+- **Fixes to something built are fixes.** "Polish", "correct" or "not there yet" about a front end you approved means improve it in place, with the full tools. Ask for new directions only when you want a redesign; even then the approved look competes, and a new one is shown only when it beats it.
 - **One fresh judge, always.** Ask for less effort and nothing is repeated; the reader who did not build it still gives the verdict. Without one the result is "not yet", never "ship".
 - **Every routed tool it can load.** `scripts/route.mjs --table` lists them. In an isolated home (`CLAUDE_CONFIG_DIR`), link them into that home's `skills` folder; Pomeranian looks there, never in your own.
 - **Installs and the network, for design tools.** Say so in the request: the run cannot ask, and without your yes it installs and downloads nothing. A project with the libraries already installed works as well.
