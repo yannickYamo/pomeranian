@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, utimesSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { handover, projectOf, steps } from "../improve.mjs";
+import { handover, improving, projectOf, readerBrief, steps } from "../improve.mjs";
 
 const found = (fail = {}, warn = {}) => ({ fail, warn, info: {} });
 const report = (fail, warn) => ({
@@ -49,8 +49,31 @@ test("what was not done is said: no walk, no reader, no decisions, or a change a
   assert.match(late, /the product changed after the reader's answer/);
 });
 
+test("a final page that was not measured is said so, and an old report does not stand in for it", () => {
+  const text = handover(project({ judge: "Verdict: ship\n", decisions: true, walk: true }), new Date(), false);
+  assert.match(text, /The final page was NOT measured:/);
+  assert.match(text, /- failing checks: 2 → not measured/);
+  assert.match(text, /the final page could not be measured by this command/);
+  assert.match(text, /The proof, to open or share: not written/);
+});
+
+test("the session's product is the target of its last improve.mjs command, quoted or bare", () => {
+  const bash = (command) => JSON.stringify({ message: { content: [{ type: "tool_use", name: "Bash", input: { command } }] } });
+  assert.equal(improving([bash("ls")]), null);
+  assert.equal(improving([bash("node /s/improve.mjs /p/shop && ls"), bash("node /s/improve.mjs /p/shop --check")]), "/p/shop");
+  assert.equal(improving([bash('node /s/improve.mjs "/p/my shop" --done')]), "/p/my shop");
+});
+
+test("the reader's brief names its one file to write, the four questions and the second read", () => {
+  const brief = readerBrief();
+  assert.match(brief, /your only write is \.pomeranian\/judge-walk\.md/);
+  assert.equal(brief.match(/^\d\. /gm).length, 4);
+  assert.match(brief, /Asked again after fixes: answer only whether each earlier blocker is closed/);
+});
+
 test("the steps name this project's own commands, and an address belongs to the folder it is typed in", () => {
-  assert.match(steps("/p/shop"), /measure\.mjs \/p\/shop --steps \.pomeranian\/walk\.mjs/);
+  assert.match(steps("/p/shop"), /improve\.mjs \/p\/shop --check/);
+  assert.match(steps("/p/shop"), /Read \/p\/shop\/\.pomeranian\/reader\.md and do what it says\./);
   assert.match(steps("/p/shop"), /improve\.mjs \/p\/shop --done/);
   assert.equal(projectOf("http://127.0.0.1:3000/"), process.cwd());
 });

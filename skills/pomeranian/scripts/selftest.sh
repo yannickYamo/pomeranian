@@ -1053,6 +1053,17 @@ echo "$pack" | grep -q "^Before: http://127.0.0.1:[0-9]*/index.html" || { echo "
 echo "$pack" | grep -q "THE RULES THAT APPLY" || { echo "improve: the card was not printed"; status=1; }
 echo "$pack" | grep -q "improve.mjs $site --done" || { echo "improve: the steps do not name the closing command"; status=1; }
 [ -f "$site/.pomeranian/before/sheet.md" ] || { echo "improve: the baseline was not kept in the project"; status=1; }
+[ -f "$site/.pomeranian/reader.md" ] || { echo "improve: the reader's brief was not written"; status=1; }
+(cd "$work" && node "$here/improve.mjs" "$site" --check >"$outs/improve-check.out" 2>&1)
+grep -q "^Pictures: .pomeranian/shots/" "$outs/improve-check.out" && [ -f "$site/.pomeranian/check.txt" ] && ls "$site/.pomeranian/shots" | grep -q "png$" || { echo "improve --check: the check, its record or its pictures are missing"; status=1; }
+# A page that cannot be reached is not a measured page: the hand-over says so and the command fails.
+dead="$(cd "$site" && node "$here/improve.mjs" http://127.0.0.1:9/ --done 2>&1; echo "exit $?")"
+echo "$dead" | grep -q "The final page was NOT measured" && echo "$dead" | grep -q "^exit 1" || { echo "improve --done: an unreachable page was handed over as measured"; status=1; }
+# A session that stops without a hand-over is closed by the hook, once.
+printf '%s\n' "{\"message\":{\"content\":[{\"type\":\"tool_use\",\"id\":\"1\",\"name\":\"Bash\",\"input\":{\"command\":\"node improve.mjs $site\"}}]}}" >"$work/session.jsonl"
+rm -f "$site/.pomeranian/handover.md"
+echo "{\"transcript_path\":\"$work/session.jsonl\",\"cwd\":\"$work\"}" | node "$here/improve.mjs" --hook | grep -q '"decision":"block"' && [ -f "$site/.pomeranian/handover.md" ] || { echo "improve --hook: a session without a hand-over was not closed"; status=1; }
+[ -z "$(echo "{\"transcript_path\":\"$work/session.jsonl\",\"cwd\":\"$work\"}" | node "$here/improve.mjs" --hook)" ] || { echo "improve --hook: a closed session was closed again"; status=1; }
 closing="$(cd "$work" && node "$here/improve.mjs" "$site" --done 2>&1)"
 echo "$closing" | grep -q "^# Hand-over" || { echo "improve --done: no hand-over was printed"; status=1; }
 echo "$closing" | grep -q "no independent reader read it" || { echo "improve --done: a missing reader was not said"; status=1; }
