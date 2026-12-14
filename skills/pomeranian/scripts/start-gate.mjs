@@ -24,6 +24,8 @@ export const JUDGES = { standard: 2, thorough: 4 };
 const POLLS = /\b(for|while|until)\b[\s\S]*\/tasks\/[\w-]+\.output|\/tasks\/[\w-]+\.output[\s\S]*\b(for|while|until)\b/;
 const ROUTED = /\broute\.mjs\s+(?!--(?:effects|tool|table|help)\b)[^\s|;&]/;
 const BRIEF = /brief[^/]*\.md$/i;
+// An existing product improved through improve.mjs has its steps from that command: no brief is routed.
+const IMPROVES = /\bimprove\.mjs\b/;
 // A shell command that builds or measures: a front-end file written by a redirect, or the measure run on an address.
 const BUILDS = />\s*["']?[^\s"'|;&<>]+\.(html?|css|jsx?|tsx?|vue|svelte)\b|\bmeasure\.mjs\s+["']?https?:/i;
 
@@ -105,6 +107,7 @@ export function note(input, lines) {
     if (!BUILDS.test(String(call.command ?? ""))) return null;
   } else if (!/^(Write|Edit)$/.test(input.tool_name) || BRIEF.test(file) || file.includes(`${path.sep}.pomeranian${path.sep}`)) return null;
   const runs = commands(lines);
+  if (runs.some((run) => IMPROVES.test(run.command))) return null;
   const brief = runs.findLast((run) => run.brief)?.brief;
   if (!brief && !skillLoaded(lines)) return null;
   const said = (text) => lines.some((line) => line.includes(text));

@@ -41,10 +41,10 @@ each screen leads with and hides, and gives each product a world of its own.
 1. **Read first:** the project's files, tokens, `.pomeranian/rulings.md` if present, and
    `DESIGN.md`: its Patterns and Corrections are the product's memory, and a new screen
    follows them. What it ships (`scripts/house.mjs`) is the brand, never a tell.
-   A product that exists is read first: `scripts/measure.mjs <url> --before` writes
-   `.pomeranian/before/sheet.md` (failures, borrowed parts, picture slots). Name the kind of
-   problem before the look changes (wrong job, extra steps, a hidden answer, lost work, a
-   borrowed look), keep what customers have learned, improve in place; `--after` proves it.
+   **A product that exists:** `node scripts/improve.mjs <folder or url>` reads it and
+   prints the whole run (findings, the rules that apply, six steps to a hand-over).
+   Follow what it prints, not the path below: name the kind of problem before the look
+   changes, keep what customers have learned, change it in place.
 2. **The customer.** `references/customer.md`: six questions, each with your suggested
    answer, asked once; no answer keeps the suggestion. Where the product
    takes money or asks for consent: section 11.
