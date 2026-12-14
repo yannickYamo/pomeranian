@@ -2,7 +2,7 @@
 // and a sheet that names each part.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { beforeSheet, clean, counts, gathered } from "../measure/before.mjs";
+import { beforeSheet, counts, gathered } from "../measure/before.mjs";
 
 const state = (fail, warn, info) => ({ fail, warn, info });
 const report = {
@@ -49,17 +49,4 @@ test("the sheet names the journey, the borrowed parts, the slots, the house and 
 
 test("a walked baseline does not say states were left unread", () => {
   assert.doesNotMatch(beforeSheet({ ...report, stepped: true }, house), /Not read/);
-});
-
-test("a state with no finding at any width is named as working, to be kept", () => {
-  const found = (fail = {}, warn = {}) => ({ fail, warn, info: {} });
-  const widths = [
-    { width: 1280, states: { "as loaded": found({ "text cut": ["a"] }), "form open": found(), paid: found() } },
-    { width: 390, states: { "as loaded": found(), "form open": found({}, { "small target": ["b"] }), paid: found() } },
-  ];
-  assert.deepEqual(clean({ widths }), ["paid"]);
-  assert.match(
-    beforeSheet({ url: "http://x/", widths, stepped: true }, { faces: [], colours: [], kit: [], files: [] }),
-    /What already works \(keep[^\n]*\): paid/,
-  );
 });

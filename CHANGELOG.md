@@ -4,7 +4,7 @@
 
 - **The customer's work goes first.** Before any step is made faster, the brief asks whether it can go, be answered from what the product already has, be done for them with an undo, or be proposed with its reason. A fix that lies beyond the front end is handed to the owner as an open decision.
 - **Delight is not motion.** The delight guidance is read with the customer on every product; only its motion values wait for something that moves. A delight moment no longer calls the motion tools on its own, and a World line of "none" no longer calls a picture tool.
-- **An existing product keeps what works.** The baseline sheet names the states that had no finding, to be kept, and the guide asks for the kind of problem before the look changes.
+- **An existing product keeps what works.** The guide asks for the kind of problem before the look changes, and for what customers have learned to be kept.
 
 ## 3.2.0
 

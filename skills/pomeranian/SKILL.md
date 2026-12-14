@@ -42,7 +42,7 @@ each screen leads with and hides, and gives each product a world of its own.
    `DESIGN.md`: its Patterns and Corrections are the product's memory, and a new screen
    follows them. What it ships (`scripts/house.mjs`) is the brand, never a tell.
    A product that exists is read first: `scripts/measure.mjs <url> --before` writes
-   `.pomeranian/before/sheet.md` (failures, borrowed parts, what works). Name the kind of
+   `.pomeranian/before/sheet.md` (failures, borrowed parts, picture slots). Name the kind of
    problem before the look changes (wrong job, extra steps, a hidden answer, lost work, a
    borrowed look), keep what customers have learned, improve in place; `--after` proves it.
 2. **The customer.** `references/customer.md`: six questions, each with your suggested
