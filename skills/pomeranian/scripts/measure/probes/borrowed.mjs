@@ -48,9 +48,11 @@ export function borrowedLaw({ add, h, opts }) {
     return r.width >= w && r.height >= hgt && r.top < innerHeight && r.bottom > 0;
   };
   const gradient = (el) => getComputedStyle(el).backgroundImage.includes("gradient");
+  // A repeating gradient is a texture (ruled paper, a grid), not a wash standing in for a picture.
+  const washed = (el) => gradient(el) && !getComputedStyle(el).backgroundImage.includes("repeating-");
   const pictured = [...document.querySelectorAll("img,video,canvas,svg,picture")].some((el) => h.visible(el) && big(el, 120, 120));
   const wash = [...document.querySelectorAll("header,section,main,div")].find(
-    (el) => h.visible(el) && big(el, innerWidth * 0.6, innerHeight * 0.3) && gradient(el),
+    (el) => h.visible(el) && big(el, innerWidth * 0.6, innerHeight * 0.3) && washed(el),
   );
   if (wash && !pictured) {
     add("info", "borrowed: the first screen's only picture is a gradient", h.label(wash));

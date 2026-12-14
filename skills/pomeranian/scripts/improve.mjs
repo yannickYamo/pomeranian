@@ -53,7 +53,8 @@ THE RUN, whole. Read nothing more from the guide unless a line above leaves a qu
    re-types what works, for minutes. A rewrite is a choice, written in the decisions with its reason.
 3. Write the walk of the main journey as ${WALK}, then:
      ${self} --check
-   It measures what the change needs and saves pictures in ${SHOTS}. Look at two or three,
+   The walk presses the main action twice in a row once, and checks it acted once. The check
+   measures what the change needs and saves pictures in ${SHOTS}. Look at two or three,
    fix everything it names and everything you see in one batch, and check again. Three
    checks carry most runs; no other measure command is needed.
 4. One reader who did not build it, and who changes no file. Start one agent
@@ -108,11 +109,11 @@ const readJson = (file) => {
 };
 const mtime = (file) => (existsSync(file) ? statSync(file).mtimeMs : 0);
 
-/** The newest change to a file of the product itself, the run's own folder left out. */
+/** The newest change to a file of the product itself: the run's own folder and written notes (DESIGN.md, a README) left out. */
 function lastChange(project) {
   let newest = 0;
   for (const entry of readdirSync(project, { withFileTypes: true })) {
-    if (entry.name.startsWith(".") || entry.name === "node_modules") continue;
+    if (entry.name.startsWith(".") || entry.name === "node_modules" || /\.(md|txt)$/i.test(entry.name)) continue;
     const file = path.join(project, entry.name);
     newest = Math.max(newest, entry.isDirectory() ? lastChange(file) : mtime(file));
   }

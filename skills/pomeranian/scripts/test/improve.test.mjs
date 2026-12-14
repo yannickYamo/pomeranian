@@ -47,6 +47,12 @@ test("what was not done is said: no walk, no reader, no decisions, or a change a
   const late = handover(root);
   assert.match(late, /The reader: not yet/);
   assert.match(late, /the product changed after the reader's answer/);
+  // A note written after the verdict is not a change to the product.
+  const noted = project({ judge: "Verdict: ship\n", decisions: true, walk: true });
+  utimesSync(path.join(noted, "index.html"), new Date(Date.now() - 60000), new Date(Date.now() - 60000));
+  writeFileSync(path.join(noted, "DESIGN.md"), "# Patterns");
+  utimesSync(path.join(noted, "DESIGN.md"), new Date(Date.now() + 60000), new Date(Date.now() + 60000));
+  assert.match(handover(noted), /Nothing was left unverified\.$/);
 });
 
 test("a final page that was not measured is said so, and an old report does not stand in for it", () => {
