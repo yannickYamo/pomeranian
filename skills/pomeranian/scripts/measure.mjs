@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // pomeranian: measure a built page against the measurable laws.
 //
-//   node measure.mjs <url> [--widths 1280,390 | 1366x768] [--steps <file.mjs>] [--scale 13,15,20,28]
+//   node measure.mjs <url | folder | page.html> [--widths 1280,390 | 1366x768] [--steps <file.mjs>] [--scale 13,15,20,28]
 //                          [--decision] [--press "<css selector>"] [--json] [--max 6] [--wait 800]
 //                          [--recheck] [--long]
 //                          [--ready "<css selector>"] [--timeout 30] [--shots <dir>] [--dark] [--page] [--sweep]
@@ -100,6 +100,7 @@ import { withConfig } from "./measure/limits.mjs";
 import { AFTER_DIR, BEFORE_DIR, parseArgs, USAGE } from "./measure/options.mjs";
 import { keepProof } from "./measure/proof.mjs";
 import { lastFailed, measuredTimes, recordRun, recordStopped, unchanged } from "./measure/record.mjs";
+import { onDisk, serveFolder } from "./measure/serve.mjs";
 import { briefNotes } from "./measure/start.mjs";
 import { firstLine, packet, print, push, summary, tally } from "./measure/report.mjs";
 import { oneLookPerAction } from "./measure/state.mjs";
@@ -226,6 +227,22 @@ async function main() {
     (options.help ? console.log : console.error)(USAGE);
     return options.help ? 0 : 2;
   }
+  // A folder, or a page in one, is served here for the length of the run.
+  if (!onDisk(options.url)) return run(options);
+  const served = await serveFolder(options.url);
+  // The record, the pictures and the baseline belong with the project: the run works from its
+  // folder, with the files it was handed still found from where the command was typed.
+  const typed = Object.fromEntries(["steps", "config", "compare"].map((key) => [key, options[key] && path.resolve(options[key])]));
+  process.chdir(served.root);
+  try {
+    return await run({ ...options, ...typed, url: served.url });
+  } finally {
+    await served.close();
+  }
+}
+
+/** One command's work on an address: a recheck, the record's answer, or the measure. */
+async function run(options) {
   if (options.recheck && !narrowToFailed(options)) {
     console.log("Nothing failed in the run before, so there is nothing to recheck. Run the full measure (--full).");
     return 0;

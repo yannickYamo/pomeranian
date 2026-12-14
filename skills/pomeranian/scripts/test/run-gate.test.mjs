@@ -63,14 +63,22 @@ test("listing effects or tool cards, or no routing at all, is never held", () =>
 
 test("writing a brief starts a run as routing one does", () => {
   const wrote = JSON.stringify({
-    message: { content: [{ type: "tool_use", id: "w", name: "Write", input: { file_path: "/p/.pomeranian/brief.md" } }] },
+    message: { content: [{ type: "tool_use", id: "w", name: "Write", input: { file_path: "/p/BRIEF.md" } }] },
   });
-  assert.match(held(commands([wrote, ...measure])), /wrote \/p\/.pomeranian\/brief.md/);
+  assert.match(held(commands([wrote, ...measure])), /wrote \/p\/BRIEF.md/);
   assert.equal(held(commands([wrote, ...measure, ...check("result: valid, provisional")])), null);
   const judge = JSON.stringify({
     message: { content: [{ type: "tool_use", id: "j", name: "Write", input: { file_path: "/p/.pomeranian/judge-walk.md" } }] },
   });
   assert.equal(held(commands([judge, ...measure])), null);
+});
+
+test("a result checked against another brief does not release this brief's run", () => {
+  const other = ran("node scripts/result-check.mjs .pomeranian/result.json --brief home-brief.md", "result: valid, provisional");
+  const routed = ran("node scripts/route.mjs checkout-brief.md");
+  assert.match(held(commands([...routed, ...measure, ...other])), /routed or wrote checkout-brief\.md/);
+  const own = ran("node scripts/result-check.mjs .pomeranian/result.json --brief ./checkout-brief.md", "result: valid, provisional");
+  assert.equal(held(commands([...routed, ...measure, ...other, ...own])), null);
 });
 
 test("a valid result is held while a skill it says ran was never loaded", () => {

@@ -88,3 +88,10 @@ test("once routed, a build written before a direction tool was called is told on
   assert.equal(note(write, [brief, routed, use("Skill", { skill: "impeccable", args: "shape" })]), null);
   assert.equal(note(write, [brief, routed, told(DIRECTION_FIRST)]), null);
 });
+
+test("an existing product improved through improve.mjs is not told to route a brief", () => {
+  const improving = use("Bash", { command: "node /x/skills/pomeranian/scripts/improve.mjs /p" });
+  const skill = use("Skill", { skill: "pomeranian:pomeranian" });
+  assert.match(note(write, [skill]) ?? "", /routed brief/);
+  assert.equal(note(write, [skill, improving]), null);
+});

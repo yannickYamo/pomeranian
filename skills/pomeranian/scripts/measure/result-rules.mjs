@@ -6,6 +6,7 @@ import { lastSteps, reviewCard } from "./review-card.mjs";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { projectOf } from "./evidence.mjs";
 import { fileURLToPath } from "node:url";
 import { fingerprint } from "./record.mjs";
 import { installedSkill, meets, registryTool, sameTool, TABLE } from "./routing.mjs";
@@ -138,6 +139,15 @@ function toolProofGaps(result, resultFile) {
   return unproven.length ? [`tool use unproven: ${[...new Set(unproven)].join(", ")}`] : [];
 }
 
+/** True when two paths name one folder on disk, links followed; false when either is missing. */
+function sameFolder(a, b) {
+  try {
+    return fs.realpathSync(a) === fs.realpathSync(b);
+  } catch {
+    return false;
+  }
+}
+
 export function standing(result, resultFile) {
   // An evaluation judges what exists: it is evaluated, its verdict beside it, never verified.
   if (result.mode === "evaluate") return { status: "evaluated", why: result.blockers ?? [] };
@@ -152,6 +162,9 @@ export function standing(result, resultFile) {
   else if (!record.steps) why.push("the measure walked no journey (--steps)");
   else if (!record.project?.fingerprint)
     why.push("the run record has no project fingerprint (over 50,000 files or unreadable: measure from the project's own folder)");
+  // The measured folder is the result's own project, or the folder the check is run from (a result kept elsewhere).
+  else if (![projectOf(path.resolve(resultFile)), process.cwd()].some((own) => sameFolder(record.project.folder, own)))
+    why.push(`the run record measured another project (${record.project.folder})`);
   else if (fingerprint(record.project.folder) !== record.project.fingerprint) why.push("files changed after the measure");
   else measured = true;
   let judged = false;

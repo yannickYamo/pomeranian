@@ -1,0 +1,51 @@
+// The folder server: one address per folder, nothing served from outside it.
+import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { test } from "node:test";
+import { fileFor, located, onDisk, portOf, serveFolder } from "../measure/serve.mjs";
+
+const folder = () => {
+  const root = mkdtempSync(path.join(os.tmpdir(), "serve-"));
+  mkdirSync(path.join(root, "css"));
+  writeFileSync(path.join(root, "index.html"), "<p>home</p>");
+  writeFileSync(path.join(root, "css", "site.css"), "p{}");
+  return root;
+};
+
+test("an address is not on disk; a folder and a page in it are, and name the same root", () => {
+  const root = folder();
+  assert.equal(onDisk("http://127.0.0.1:1/"), false);
+  assert.equal(onDisk(path.join(root, "missing")), false);
+  assert.deepEqual(located(root), { root, page: "index.html" });
+  assert.deepEqual(located(path.join(root, "index.html")), { root, page: "index.html" });
+});
+
+test("a request never leaves the folder, and a folder path serves its index", () => {
+  const root = folder();
+  assert.equal(fileFor(root, "/"), path.join(root, "index.html"));
+  assert.equal(fileFor(root, "/css/site.css?v=2"), path.join(root, "css", "site.css"));
+  assert.equal(fileFor(root, "/../../etc/passwd"), null);
+  assert.equal(fileFor(root, "/%2e%2e/%2e%2e/etc/passwd"), null);
+  assert.equal(fileFor(root, "/css"), null);
+  assert.equal(fileFor(root, "/%E0%A4%A"), null);
+});
+
+test("the same folder gets the same port, and a port in use is passed over", async () => {
+  const root = folder();
+  assert.equal(portOf(root), portOf(root));
+  const first = await serveFolder(root);
+  const second = await serveFolder(root);
+  try {
+    assert.equal(first.url, `http://127.0.0.1:${portOf(root)}/index.html`);
+    assert.equal(second.url, `http://127.0.0.1:${portOf(root) + 1}/index.html`);
+    const answer = await fetch(first.url);
+    assert.equal(await answer.text(), "<p>home</p>");
+    assert.equal(answer.headers.get("cache-control"), "no-store");
+    assert.equal((await fetch(new URL("/nothing.js", first.url))).status, 404);
+  } finally {
+    await first.close();
+    await second.close();
+  }
+});

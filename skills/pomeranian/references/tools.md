@@ -78,7 +78,7 @@ Each pick is a Tools line entry, keyed by the part names in
 | The floor | Accessible controls on the system | Always first | | Installed, or `npx shadcn@4.23.0` | Component, states, tokens |
 | Base UI | Swipe drawer, combobox, one-time code | A drawer or sheet in React | Plain HTML: native `<dialog>` | npm | Tokens |
 | better-design registry | Micro-interactions with character; model-interface blocks | A new piece joins only through the kit's gate (`kit/README.md`) | The floor has it | `npx shadcn@4.23.0 add`; needs `motion` | Its source read |
-| React Bits **(yes: Commons Clause)** | One show-stopper piece | React, the direction needs one | A second piece; not React | `npx shadcn@4.23.0 add`; Commons Clause | Its source read |
+| React Bits **(yes: Commons Clause)** or Magic UI (MIT, `@magicui/<piece>`) | One show-stopper piece | React, the direction needs one | A second piece; not React | `npx shadcn@4.23.0 add`; Commons Clause | Its source read |
 | `dataviz` with Recharts | A chart that reads right | Any chart | One figure | With shadcn | Units, `screens.md` §12 |
 | **Motion** (`motion`, `figures`, `frame animation`; values and library in `delight.md`) | | | | | |
 | transitions-dev, then transitions-polish | Ready CSS transitions for components and thinking states | Component motion; a quiet screen's view transition | Motion the plan doesn't name | `npx transitions-dev@0.3.0 add`, free ones need no account | Timing tokens |
@@ -124,8 +124,8 @@ Each pick is a Tools line entry, keyed by the part names in
 | playwright MCP, `e2e-testing` | Journeys across pages and logins | A steps file cannot walk it | | Browser | The journey |
 | `browser-qa` | Ship or not, after deploy | A deployed build | Local only | Browser | Address |
 
-Also **(yes)**: Inspo MCP, the Figma MCP, the awwwards `/jury` (observations as receipts,
-score ignored), Limora, paid template libraries. An MCP loads only for its job.
+Also **(yes)**: Inspo MCP, the Figma MCP, the awwwards `/jury` (observations only),
+paid template libraries. An MCP loads only for its job.
 
 ## Briefing each tool
 

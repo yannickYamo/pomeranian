@@ -48,9 +48,11 @@ export function borrowedLaw({ add, h, opts }) {
     return r.width >= w && r.height >= hgt && r.top < innerHeight && r.bottom > 0;
   };
   const gradient = (el) => getComputedStyle(el).backgroundImage.includes("gradient");
+  // A repeating gradient is a texture (ruled paper, a grid), not a wash standing in for a picture.
+  const washed = (el) => gradient(el) && !getComputedStyle(el).backgroundImage.includes("repeating-");
   const pictured = [...document.querySelectorAll("img,video,canvas,svg,picture")].some((el) => h.visible(el) && big(el, 120, 120));
   const wash = [...document.querySelectorAll("header,section,main,div")].find(
-    (el) => h.visible(el) && big(el, innerWidth * 0.6, innerHeight * 0.3) && gradient(el),
+    (el) => h.visible(el) && big(el, innerWidth * 0.6, innerHeight * 0.3) && washed(el),
   );
   if (wash && !pictured) {
     add("info", "borrowed: the first screen's only picture is a gradient", h.label(wash));
@@ -65,6 +67,9 @@ export function borrowedLaw({ add, h, opts }) {
   for (const parent of document.querySelectorAll("section,div,ul,ol,main")) {
     const cards = [...parent.children].filter((el) => h.visible(el) && el.children.length && big(el, 120, 80));
     if (cards.length < 3 || new Set(cards.map(shape)).size > 1) continue;
+    // Cards sit side by side; the rows of a list, one under the other, are a list and stay plain.
+    const tops = cards.map((el) => Math.round(el.getBoundingClientRect().top));
+    if (new Set(tops).size === tops.length) continue;
     if (cards.some((el) => el.querySelector("img,video,canvas,picture") || [...el.querySelectorAll("svg")].some((svg) => big(svg, 64, 64))))
       continue;
     add("info", "borrowed: cards that differ only in their words", `${cards.length} × ${h.label(cards[0])}`);

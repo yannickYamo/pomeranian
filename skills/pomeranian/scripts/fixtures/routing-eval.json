@@ -19,7 +19,7 @@
         "picture": ["image-generator", "react-three-fiber", "hairline-create", "cc0-models"],
         "scroll": ["gsap", "lenis"],
         "ground": ["paper-shaders"],
-        "signature piece": ["react-bits"]
+        "signature piece": ["react-bits", "magic-ui"]
       },
       "excludes": {
         "picture": ["zdog", "roughjs"]
@@ -63,7 +63,7 @@
       "id": "redesign of an existing site",
       "brief": "- **Job:** decide: pick a plan; budget 2 presses\n- **Register:** public page\n- **Needs:** existing product, motion, forms\n- **Reference:** none\n",
       "parts": ["components"],
-      "rows": ["improve-animations", "find-animation-opportunities", "design-system", "mobile-native"],
+      "rows": ["improve-animations", "find-animation-opportunities", "design-system", "mobile-native", "frontend-design"],
       "absentRows": ["remove-animations"],
       "absent": ["type"],
       "commands": {
@@ -96,7 +96,7 @@
       "id": "public page with live figures",
       "brief": "- **Register:** public page\n- **Job:** see what a plan costs\n- **Needs:** figures\n",
       "parts": ["type", "figures"],
-      "rows": ["mobile-native"],
+      "rows": ["mobile-native", "frontend-design"],
       "absent": ["picture", "ground"],
       "includes": {
         "figures": ["numberflow"]

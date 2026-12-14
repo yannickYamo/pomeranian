@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.3.0
+
+- **An existing product is improved through one command.** `improve.mjs <folder or address>` serves the project, reads it in a browser and prints the whole run in one answer: what fails, the few sections of the guide that apply, and six steps to a hand-over. `--check` is the only measure a run types, with pictures kept; `--done` measures the final page and writes the proof and the hand-over from the files.
+- **A folder is measured as it stands.** `measure.mjs` takes a folder or a page in one and serves it for the length of the run, at an address that stays the same for that folder. No server to start, no port to choose.
+- **The reader starts from a file.** The one independent read of an improvement is briefed by `.pomeranian/reader.md`: what to read, four questions, a verdict line, and a second read that answers only whether its blockers are closed.
+- **A hand-over is always written, and never claims more than was measured.** A session that improved a product and stops without one gets it written by code. A final page that could not be reached is handed over as not measured.
+- **A result is verified only by its own project's measure.** A run record of another folder no longer counts, and a result checked against one brief no longer releases the run of another. The gate's hold count starts again with each brief.
+- **Coverage is stated, not assumed.** A drafted result no longer says every state was walked: how many there were to walk is written by whoever walked them.
+- **A texture is not a wash, and a list is not a row of cards.** A repeating background and the rows of a list are no longer reported as borrowed parts.
+- **Two tools wired.** Magic UI joins the show pieces (one animated piece, a device frame or a patterned ground on a public page, by its shadcn registry; it and React Bits are never both a page's piece). The frontend-design card is rewritten for its current version and is routed on every public page, not only a showcase.
+- **A learned default is kept.** The order of a list, what opens first and what a key does are not changed for the customer: the better choice is offered a press away, and said.
+
 ## 3.2.1
 
 - **The customer's work goes first.** Before any step is made faster, the brief asks whether it can go, be answered from what the product already has, be done for them with an undo, or be proposed with its reason. A fix that lies beyond the front end is handed to the owner as an open decision.
