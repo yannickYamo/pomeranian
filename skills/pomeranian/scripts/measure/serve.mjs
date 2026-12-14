@@ -3,7 +3,7 @@
 // folder's own path: the same folder gets the same address on every run, which is what lets
 // the measure's record compare one run with the next.
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import http from "node:http";
 import path from "node:path";
 
@@ -42,6 +42,38 @@ export function located(target) {
   return statSync(full).isDirectory() ? { root: full, page: "index.html" } : { root: path.dirname(full), page: path.basename(full) };
 }
 
+// A project a bundler builds is not what its visitors get: its source imports packages by
+// name, which no browser resolves. What is served is the build it already made.
+const BUNDLERS = /^(vite|astro|webpack|rollup|rsbuild|parcel)\.config\.[cm]?[jt]s$|^\.parcelrc$/;
+const BUILDS = ["dist", "build", "out", "_site"];
+const SOURCES = ["src", "index.html", "public"];
+
+/** The newest change under `file` (a file or a folder), node_modules and dot folders apart. */
+function newest(file) {
+  if (!existsSync(file)) return 0;
+  const stat = statSync(file);
+  if (!stat.isDirectory()) return stat.mtimeMs;
+  return readdirSync(file)
+    .filter((name) => name !== "node_modules" && !name.startsWith("."))
+    .reduce((latest, name) => Math.max(latest, newest(path.join(file, name))), 0);
+}
+
+/**
+ * For a folder a bundler builds, the folder of its build and whether the source changed
+ * after it; null for any other folder. A bundled project with no build throws, saying what
+ * to do: nothing is built here, since a build is the project's own command to run.
+ */
+export function builtOf(root) {
+  if (!readdirSync(root).some((name) => BUNDLERS.test(name))) return null;
+  const made = BUILDS.map((name) => path.join(root, name)).find((dir) => existsSync(path.join(dir, "index.html")));
+  if (!made)
+    throw new Error(
+      `${root} is built by a bundler and has no build yet (${BUILDS.join("/, ")}/): run its build and measure again, or measure the address of its dev server`,
+    );
+  const stale = Math.max(...SOURCES.map((name) => newest(path.join(root, name)))) > newest(made);
+  return { dir: made, stale };
+}
+
 /** The port a folder is first tried on: the same for the same path, spread over PORTS. */
 export const portOf = (root) => FIRST_PORT + (createHash("sha1").update(root).digest().readUInt32BE(0) % PORTS);
 
@@ -67,9 +99,13 @@ const listen = (server, port) =>
 /**
  * Serves the folder `target` names on this machine only. Resolves to the page's address and
  * a `close` to call when the command is done. A port in use is skipped for the next one.
+ * A project a bundler builds is served from its build (`built` says which, and if it is stale).
  */
 export async function serveFolder(target) {
-  const { root, page } = located(target);
+  const { root: project, page } = located(target);
+  // The project's folder stays the run's home (its record, its pictures); its build is what is read.
+  const built = page === "index.html" ? builtOf(project) : null;
+  const root = built?.dir ?? project;
   const handler = (request, response) => {
     const file = fileFor(root, request.url ?? "/");
     if (!file) {
@@ -86,9 +122,9 @@ export async function serveFolder(target) {
   };
   for (let n = 0; n < TRIES; n++) {
     const server = http.createServer(handler);
-    const port = portOf(root) + n;
+    const port = portOf(project) + n;
     if (await listen(server, port))
-      return { url: `http://127.0.0.1:${port}/${page}`, root, close: () => new Promise((done) => server.close(done)) };
+      return { url: `http://127.0.0.1:${port}/${page}`, root: project, built, close: () => new Promise((done) => server.close(done)) };
   }
   throw new Error(`no free port to serve ${root} on`);
 }

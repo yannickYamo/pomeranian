@@ -18,8 +18,10 @@ The builder does steps 1, 3 and 7 to 10. Steps 2 and 4 to 6 are the reviewers' w
    ```
    node <this skill>/scripts/measure.mjs <url> --steps <screen.walk.mjs> --scale <the project's type sizes>
    ```
-   A public page adds `--page`: it also scrolls top to end, failing a picture over words
-   or words unreadable on a moving scene at any stop, and a largest paint over 4 s.
+   Any page that scrolls is swept top to end, with no flag: a picture over words, the
+   page's words running through a clear bar that stays put, and an empty band filling a
+   screen are found at whatever stop shows them. A public page adds `--page`: words
+   unreadable on a moving scene, dropped frames and a largest paint over 4 s.
    **After a failing run, the next one measures what failed first** (the widths that
    failed, every state's laws, the slow passes only if they failed) and stops there if it
    still fails, so a fix is answered in a fraction of the time; once it passes, the same

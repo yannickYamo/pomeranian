@@ -103,21 +103,24 @@ It checks the page at desktop and phone width, exits 1 on a broken law, and ends
 
 ## Install
 
-```bash
-git clone https://github.com/yannickYamo/pomeranian
-cd pomeranian/skills/pomeranian && npm install
-```
-
-It works with any coding agent that reads skills, whatever the model behind it: Claude Code, Codex, Cursor, Gemini CLI, Grok and others. Put `skills/pomeranian` and `skills/pomeranian-review` where your agent looks for skills: `~/.agents/skills/` (shared by most agents), `~/.claude/skills/` for Claude Code, `~/.codex/skills/` for Codex. To run it as its own agent, copy the four files in `agents/` where your agent looks for agents (`~/.claude/agents/` for Claude Code); an agent with another format takes each file's text as the agent's instructions. `pomeranian.md` is the one you call, and the other three are its helpers. Its checks are plain Node scripts and every judge reads pictures, so no step depends on one model.
-
-In Claude Code it also installs as a plugin, skills and agents together:
+In Claude Code, install it as a plugin: skills and agents together, updated together.
 
 ```
 /plugin marketplace add yannickYamo/pomeranian
 /plugin install pomeranian@pomeranian
 ```
 
-The measure then needs `npm install` once, in the installed `skills/pomeranian` folder.
+For any other agent, or a copy you keep yourself, one command installs every part from a clone, and the same command updates it after `git pull`:
+
+```bash
+git clone https://github.com/yannickYamo/pomeranian
+node pomeranian/skills/pomeranian/scripts/install.mjs            # into ~/.claude
+node pomeranian/skills/pomeranian/scripts/install.mjs --to ~/.agents
+```
+
+It copies `skills/pomeranian`, `skills/pomeranian-review` and the four agents into the folder's `skills/` and `agents/`: `~/.agents` is shared by most agents, `~/.claude` is Claude Code's, `~/.codex` is Codex's. An agent with another format takes each agent file's text as its instructions; `pomeranian.md` is the one you call, and the other three are its helpers. Every part carries the version, and a run says at its first command when they disagree. Its checks are plain Node scripts and every judge reads pictures, so no step depends on one model: Claude Code, Codex, Cursor, Gemini CLI, Grok and others.
+
+The measure needs `npm install` once, in the installed `skills/pomeranian` folder.
 
 To run the measure on every pull request, `skills/pomeranian/optional/ci.md` has the job: it fails the build on a broken law and writes the failing checks to the build's summary.
 

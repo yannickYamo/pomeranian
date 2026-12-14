@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>What only scrolling shows, found with no flag</title>
+    <!-- Three faults a person sees in one scroll and no settled state shows: a drawn scene
+     that lets the pointer through, laid over a heading; a clear bar that stays put, so the
+     page's words run through its own; a band of bare ground taller than a screen. ?ok sets
+     the scene beside the heading, gives the bar a ground and closes the band. -->
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      body {
+        margin: 0;
+        font:
+          18px/1.5 Georgia,
+          serif;
+        color: #14181d;
+        background: #fff;
+      }
+      header {
+        position: fixed;
+        inset: 0 0 auto 0;
+        padding: 16px 24px;
+        font-weight: 700;
+      }
+      .ok header {
+        background: #fff;
+        border-bottom: 1px solid #d5d9de;
+      }
+      main {
+        padding: 96px 24px 24px;
+      }
+      section {
+        position: relative;
+        margin-bottom: 64px;
+      }
+      h1,
+      h2 {
+        font-size: 44px;
+        line-height: 1.1;
+        margin: 0 0 12px;
+      }
+      p {
+        max-width: 40rem;
+        margin: 0 0 16px;
+      }
+      canvas {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 520px;
+        height: 110px;
+        pointer-events: none;
+      }
+      .ok canvas {
+        position: static;
+        display: block;
+      }
+      .band {
+        height: 1100px;
+      }
+      .ok .band {
+        height: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header>Northwind Freight</header>
+    <main>
+      <section>
+        <h1>Every parcel, on the day you were told</h1>
+        <p>We tell you the day before it leaves, and again when it is an hour away.</p>
+        <p>Forty depots, one promise: the day we said. A late parcel is refunded without a form.</p>
+        <p>Track it by the street it is on, not by a code. Change the door it goes to until noon.</p>
+        <p>Your regular driver knows the bell that sticks and the dog that does not bite.</p>
+        <p>Businesses get one invoice a month and a person who answers the phone.</p>
+        <p>We have done this since the vans were horses, and the promise has not changed.</p>
+      </section>
+      <section id="scene">
+        <h2>Ask us for a price today</h2>
+        <p>One line with the two addresses and the weight is enough to get a figure back.</p>
+        <canvas id="drawn" width="520" height="110" role="img" aria-label="A van on its round"></canvas>
+      </section>
+      <div class="band"></div>
+      <section>
+        <h2>Where we deliver this week</h2>
+        <p>All forty depots are open, and the coast road is clear again after the storm.</p>
+        <p>Islands go out on Tuesday and Friday, weather allowing, and we say so the day before.</p>
+        <p>Heavy goods take a second pair of hands, booked with the parcel at no extra charge.</p>
+        <p>Returns are collected from the same door, on the same round, the next working day.</p>
+        <p>Ring the depot before nine and the driver will have your note when the van leaves.</p>
+        <p>That is the whole of it: a day, a door and a person who keeps to both.</p>
+        <p>Write to us from any page and the answer comes from the depot nearest to you.</p>
+      </section>
+    </main>
+    <script>
+      if (location.search.includes("ok")) document.documentElement.classList.add("ok");
+      const pen = document.getElementById("drawn").getContext("2d");
+      pen.fillStyle = "#1f5fbf";
+      pen.fillRect(0, 0, 520, 110);
+    </script>
+  </body>
+</html>

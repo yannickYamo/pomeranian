@@ -3,7 +3,7 @@
 // once more with reduced motion on.
 
 import { film } from "./film.mjs";
-import { scrollSweep } from "./sweep.mjs";
+import { scrollSweep, tallPage } from "./sweep.mjs";
 import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
@@ -156,7 +156,8 @@ async function measureReady(page, options, steps, walk) {
   const loaded = states["as loaded"];
   Object.assign(loaded, await recordState(page, options, walk.run, { width, phone, state: "as loaded" }));
   if (!phone) await pass("keyboard", walk, options, () => keyboard(page, loaded));
-  if (options.sweep)
+  // A page that scrolls is swept for what only scrolling shows, asked or not: see sweep.mjs.
+  if (options.sweep || (await tallPage(page)))
     await pass("sweep", walk, options, async () => {
       await scrollSweep(page, loaded, options);
       // A smooth-scroll library ignores a jump back to the top: the journey starts from a fresh load.

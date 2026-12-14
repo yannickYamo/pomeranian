@@ -13,11 +13,13 @@
 //    guidance stays short enough to read whole; and the whole guide stays under its
 //    frozen total, so a new rule replaces an old one.
 // 4. Frontmatter: every skill and agent opens with a name and a description that a strict
-//    YAML reader takes, so no loader drops the file. A value holding ": " is quoted.
+//    YAML reader takes, so no loader drops the file. A value holding ": " is quoted. Each
+//    carries the version of the scripts, so an install with parts of two versions is seen.
 
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { stampOf, VERSION } from "./version.mjs";
 
 const here = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // A copy of the repository can be checked instead (the selftest plants faults in one).
@@ -163,14 +165,21 @@ for (const file of [...skills, ...agents]) {
     continue;
   }
   const keys = new Set();
+  let opened = false;
   for (const line of front.split("\n")) {
+    // A value nested one level under a key that opens a map (metadata) is that key's own.
+    if (/^ {2}[A-Za-z][\w-]*: +\S/.test(line) && opened) continue;
     const [, key, value = ""] = /^([A-Za-z][\w-]*):(?: +(.*))?$/.exec(line) ?? [];
+    opened = Boolean(key) && !value;
     if (!key) findings.push(`${rel(file)} frontmatter has a line that is not "key: value": ${line.slice(0, 40)}`);
     else if (!quoted(value.trim()) && unsafe(value.trim()))
       findings.push(`${rel(file)} frontmatter "${key}" needs quotes: a strict YAML reader stops inside it`);
     if (key) keys.add(key);
   }
   for (const need of ["name", "description"]) if (!keys.has(need)) findings.push(`${rel(file)} frontmatter has no ${need}`);
+  // One version across the parts: a part on another is how an install ends up mixed.
+  const stamp = stampOf(readFileSync(file, "utf8"));
+  if (stamp !== VERSION) findings.push(`${rel(file)} carries version ${stamp ?? "none"}, and the scripts are ${VERSION}`);
 }
 
 for (const finding of findings) console.log(`FAIL ${finding}`);

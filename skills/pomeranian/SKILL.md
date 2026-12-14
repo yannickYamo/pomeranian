@@ -3,21 +3,23 @@ name: pomeranian
 description: 'Best practice for building a front end people love to use, and which design tool to use for each part. It starts from the customer (who it is for, what hurts, what they came to do), decides what each screen leads with and what it hides, picks the smallest set of tools for the look (Taste, Impeccable, motion and component tools), and ends with a review by their critics. Use for any UI work: building, redesigning or reviewing a page, app screen, dashboard, component or animation, or when asked for "pomeranian" or to make it delightful. Give it the goal, the customer and the assets, never build steps, and the yes for installs, downloads and image generation. Not for backend work.'
 license: MIT
 compatibility: Any agent that reads skills. The measure needs Node 22 or later and Chrome or Playwright's Chromium.
+metadata:
+  version: "3.4.0"
 ---
 
 # Pomeranian
 
 Most front ends made with AI look like a template, show everything at once and answer a
-question nobody asked. Pomeranian prevents it: it starts from the customer, decides what
-each screen leads with and hides, and gives each product a world of its own.
+question nobody asked. Pomeranian starts from the customer, decides what each screen
+leads with and hides, and gives each product its own world.
 
 ## Calling it
 
 - **Give the goal, the customer and the assets** (words, brand, pictures, a bar), never
   build steps.
 - **Say yes up front** to installs, downloads and image generation: a run cannot ask,
-  and without it the look is capped. Name any template or design system:
-  a run builds on it, never beside it.
+  and without it the look is capped. Name any template or design system: a run builds
+  on it.
 - **Past three screens** the system and the first three come back first, a checkpoint;
   then the rest in parallel.
 - **Supplied words and pictures are final:** placed, never rewritten or redrawn.

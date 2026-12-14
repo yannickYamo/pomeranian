@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.4.0
+
+- **A page that scrolls is always scrolled.** Any page taller than a screen and a half is swept top to end with no flag, on a new build and on an improvement alike. `--page` and `--sweep` now add only the timing checks.
+- **A drawn scene that lets the pointer through still covers words.** The scroll check hit-tests everything, so a canvas or a film laid over a heading is found, and one picture over several lines is reported for each.
+- **Words running through a clear bar fail.** A header that stays put with no ground of its own, and the page's text passing through its words, is a failing check: the next line is scrolled up to the bar and looked at.
+- **An empty band is said.** Bare ground filling most of a screen at any stop is a warning, with where it is.
+- **The version is the first line.** `route.mjs`, `improve.mjs` and the measure's report open with it. Each skill and agent carries the version; an install with parts on two versions, or one replaced by an older version in the middle of a run, stops `route.mjs` and `improve.mjs` with the line that fixes it.
+- **One command installs and updates a copy.** `scripts/install.mjs` copies both skills and the four agents from a clone, together, and keeps the installed dependencies.
+- **A bundled project is measured as built.** A folder with a bundler's config is served from its build, never its source; a build older than the source is said, and a missing one stops the run with what to do.
+
 ## 3.3.1
 
 - **shadcn for a model's screen.** The shadcn card is routed on a screen with a model in it, and names the chat components and the AI Elements patterns to compose a thread from.

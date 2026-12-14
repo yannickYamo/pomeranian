@@ -44,9 +44,12 @@
 //          went missing, so a redesign proves it lost nothing. Compare on the same data.
 // --page   the page is a public page (landing, marketing, pricing, portfolio): a display
 //          type scale and a slow entrance are its choice, a system face is not. Implies --sweep.
-// --sweep  scroll the page top to end with real wheel input: fail text a picture (image,
-//          canvas, video, drawing) is painted over at any stop, and a largest paint over 4 s;
-//          warn when frames drop while it scrolls or while the pointer crosses the screen.
+// --sweep  a page taller than a screen and a half is always scrolled top to end with real
+//          wheel input: text a picture (image, canvas, video, drawing) is painted over at
+//          any stop fails, as do the page's words running through the words of a clear bar
+//          that stays put; an empty band filling most of a screen warns. This flag adds a
+//          largest paint over 4 s, text unreadable over a moving picture, and a warning
+//          when frames drop while it scrolls or while the pointer crosses the screen.
 // --sample <hosts|none>  a sample or demo build: a link to any other host fails unless named
 //          here (a licence, the docs), since an invented address sends the person nowhere.
 // --har    replay a recorded answer (Playwright's routeFromHAR) so a slow scenario is
@@ -100,7 +103,8 @@ import { withConfig } from "./measure/limits.mjs";
 import { AFTER_DIR, BEFORE_DIR, parseArgs, USAGE } from "./measure/options.mjs";
 import { keepProof } from "./measure/proof.mjs";
 import { lastFailed, measuredTimes, recordRun, recordStopped, unchanged } from "./measure/record.mjs";
-import { onDisk, serveFolder } from "./measure/serve.mjs";
+import { located, onDisk, serveFolder } from "./measure/serve.mjs";
+import { versionProblems } from "./version.mjs";
 import { briefNotes } from "./measure/start.mjs";
 import { firstLine, packet, print, push, summary, tally } from "./measure/report.mjs";
 import { oneLookPerAction } from "./measure/state.mjs";
@@ -227,9 +231,15 @@ async function main() {
     (options.help ? console.log : console.error)(USAGE);
     return options.help ? 0 : 2;
   }
+  // A mixed or replaced install is said at once; the measure still runs, since it stands alone in a build.
+  for (const problem of versionProblems(onDisk(options.url) ? located(options.url).root : process.cwd())) console.error(problem);
   // A folder, or a page in one, is served here for the length of the run.
   if (!onDisk(options.url)) return run(options);
   const served = await serveFolder(options.url);
+  if (served.built)
+    console.error(
+      `Measuring the build in ${path.relative(served.root, served.built.dir)}/, as a bundler builds this project.${served.built.stale ? " The source has changed since it was built: run the build, or this measures the page as it was." : ""}`,
+    );
   // The record, the pictures and the baseline belong with the project: the run works from its
   // folder, with the files it was handed still found from where the command was typed.
   const typed = Object.fromEntries(["steps", "config", "compare"].map((key) => [key, options[key] && path.resolve(options[key])]));

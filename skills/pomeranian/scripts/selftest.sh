@@ -186,6 +186,8 @@ spawn run behind-modal-covered "$base/behind-modal.html?closed,covered" --widths
 spawn run behind-modal-clear "$base/behind-modal.html?closed,clear" --widths 1280
 spawn run sweep "$base/sweep.html" --widths 1280 --sweep
 spawn run sweep-ok "$base/sweep.html?ok" --widths 1280 --sweep
+spawn run scroll-faults "$base/scroll-faults.html" --widths 1280
+spawn run scroll-faults-ok "$base/scroll-faults.html?ok" --widths 1280
 spawn run jank "$base/jank.html" --widths 1280 --sweep
 spawn run jank-ok "$base/jank.html?ok" --widths 1280 --sweep
 spawn run film-pointer "$base/film.html" --widths 1280 --film pointer --shots "$work/film-pointer"
@@ -637,6 +639,19 @@ expect sweep.html "FAIL a picture is painted over text while scrolling"
 expect sweep.html "- p \"These words sit under a picture"
 expect sweep.html "FAIL text over a moving picture under WCAG AA while scrolling"
 expect sweep.html "- p \"Pale words over a pale moving sky.\""
+# With no flag at all, a page that scrolls is swept: a drawn scene that lets the pointer
+# through still covers the heading, the page's words run through a clear bar's own, and a
+# band of bare ground fills the screen. Set right, none is raised.
+use scroll-faults
+expect scroll-faults.html "FAIL a picture is painted over text while scrolling"
+expect scroll-faults.html "- h2 \"Ask us for a price today\" under a picture (canvas)"
+expect scroll-faults.html "FAIL text scrolls through the words of a bar that stays put"
+expect scroll-faults.html "through \"Northwind Freight\""
+expect scroll-faults.html "WARN an empty band fills most of a screen while scrolling"
+use scroll-faults-ok
+refuse "scroll-faults.html?ok" "painted over text while scrolling"
+refuse "scroll-faults.html?ok" "a bar that stays put"
+refuse "scroll-faults.html?ok" "an empty band"
 use jank
 expect jank.html "WARN frames dropped while scrolling"
 expect jank.html "WARN frames dropped while the pointer moves"

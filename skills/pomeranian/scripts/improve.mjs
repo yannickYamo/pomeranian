@@ -26,6 +26,7 @@ import { isMain } from "./measure/main.mjs";
 import { readLines } from "./measure/tool-use.mjs";
 import { AFTER_DIR, BEFORE_DIR } from "./measure/options.mjs";
 import { located, onDisk } from "./measure/serve.mjs";
+import { startCheck } from "./version.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WALK = path.join(".pomeranian", "walk.mjs");
@@ -266,6 +267,7 @@ function main(argv) {
   // An address stays as typed; a folder is named whole, so each later command finds it from anywhere.
   const named = onDisk(target) ? path.resolve(target) : target;
   const project = projectOf(target);
+  if (!startCheck(project)) return 2;
   if (argv.includes("--done")) return close(named, project);
   if (argv.includes("--check")) return check(named, project);
   return begin(target, named, project);

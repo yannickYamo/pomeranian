@@ -189,3 +189,26 @@ export async function pictureContrast(page, result) {
       .catch(() => {});
   }
 }
+
+/**
+ * The tallest run of empty rows in a screenshot: a row is empty when it is one colour from
+ * edge to edge, as bare ground is and a picture, a line of text or a rule is not.
+ * @param {{width: number, height: number, data: Uint8Array}} image
+ * @returns {{top: number, rows: number}} where the run starts and how many rows it has
+ */
+export function emptyBand({ width, height, data }) {
+  const best = { top: 0, rows: 0 };
+  let top = 0;
+  for (let y = 0; y <= height; y++) {
+    let empty = y < height;
+    for (let x = 4; empty && x < width; x += 4) {
+      const at = (y * width + x) * 4;
+      const from = y * width * 4;
+      empty = Math.abs(data[at] - data[from]) + Math.abs(data[at + 1] - data[from + 1]) + Math.abs(data[at + 2] - data[from + 2]) <= 12;
+    }
+    if (empty) continue;
+    if (y - top > best.rows) Object.assign(best, { top, rows: y - top });
+    top = y + 1;
+  }
+  return best;
+}
