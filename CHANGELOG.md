@@ -9,6 +9,7 @@
 - **A result is verified only by its own project's measure.** A run record of another folder no longer counts, and a result checked against one brief no longer releases the run of another. The gate's hold count starts again with each brief.
 - **Coverage is stated, not assumed.** A drafted result no longer says every state was walked: how many there were to walk is written by whoever walked them.
 - **A texture is not a wash, and a list is not a row of cards.** A repeating background and the rows of a list are no longer reported as borrowed parts.
+- **Two tools wired.** Magic UI joins the show pieces (one animated piece, a device frame or a patterned ground on a public page, by its shadcn registry; it and React Bits are never both a page's piece). The frontend-design card is rewritten for its current version and is routed on every public page, not only a showcase.
 - **A learned default is kept.** The order of a list, what opens first and what a key does are not changed for the customer: the better choice is offered a press away, and said.
 
 ## 3.2.1

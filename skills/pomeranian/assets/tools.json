@@ -1071,6 +1071,52 @@
       "aliases": ["React Bits", "reactbits"]
     },
     {
+      "id": "magic-ui",
+      "label": "Magic UI (animated pieces, device frames, backgrounds)",
+      "role": "maker",
+      "stage": "build",
+      "part": "signature piece",
+      "kind": "cli",
+      "when": ["showcase", "delight"],
+      "serves": ["peak-end", "world"],
+      "takes": ["direction", "tokens"],
+      "gives": ["motion", "scene"],
+      "practice": "One animated piece the direction calls for, never layout or controls: a marquee of real names, a beam between two real things, a device frame around the product's own screen, a text or number animation, a patterned ground. Added by its shadcn registry, restyled to the world's type and palette, still under reduced motion; MIT.",
+      "not": "a second piece; not React with Tailwind; a work screen",
+      "install": "npx shadcn@4.23.0 add @magicui/<piece>",
+      "proof": {
+        "command": "@magicui/|magicui\\.design/r/"
+      },
+      "ux": "delight.md",
+      "sections": [
+        {
+          "name": "text and number animations",
+          "kind": "component",
+          "action": "One headline or figure animation (text animate, number ticker).",
+          "when": ["showcase", "delight"]
+        },
+        {
+          "name": "device frames",
+          "kind": "component",
+          "action": "The product's own screen inside a phone or browser frame.",
+          "when": ["showcase", "picture"]
+        },
+        {
+          "name": "backgrounds and beams",
+          "kind": "component",
+          "action": "One patterned ground or one beam joining two real things on the first screen.",
+          "when": ["showcase"]
+        }
+      ],
+      "aliases": ["Magic UI", "magicui"],
+      "clashes": [
+        {
+          "tool": "react-bits",
+          "why": "two libraries of show pieces: the page takes its one piece from one of them"
+        }
+      ]
+    },
+    {
       "id": "better-design",
       "label": "better-design registry",
       "role": "maker",
@@ -2973,13 +3019,13 @@
       "stage": "direction",
       "part": "system",
       "kind": "skill",
-      "when": ["showcase"],
+      "when": ["showcase", "public page"],
       "serves": ["world", "aesthetic-usability"],
       "takes": ["brief"],
       "gives": ["direction", "picture-spec"],
-      "practice": "Commit to one bold aesthetic before code: an unexpected type pair, a dominant palette with a sharp accent, motion in one orchestrated entrance, composition that breaks the grid on purpose; read beside Taste's sheet on a showcase.",
+      "practice": "Before any code, a short plan: four to six named colours, the typefaces and their roles, one layout idea, what makes this page its own. Read the plan against the brief and replace each part that would suit any similar page (its list of the looks a generated page defaults to is the test). Then build with the boldness spent in one place; read beside Taste's sheet where both are routed.",
       "not": "a work screen; it never overrides the dealt direction",
-      "install": "the frontend-design plugin",
+      "install": "the frontend-design plugin (/plugin install frontend-design@claude-plugins-official)",
       "proof": {
         "skill": "frontend-design"
       },
@@ -3084,10 +3130,6 @@
     {
       "id": "Kitchen",
       "why": "inspiration only"
-    },
-    {
-      "id": "Limora",
-      "why": "an outside design generator, asked by name only"
     },
     {
       "id": "playground",
