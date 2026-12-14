@@ -65,6 +65,9 @@ export function borrowedLaw({ add, h, opts }) {
   for (const parent of document.querySelectorAll("section,div,ul,ol,main")) {
     const cards = [...parent.children].filter((el) => h.visible(el) && el.children.length && big(el, 120, 80));
     if (cards.length < 3 || new Set(cards.map(shape)).size > 1) continue;
+    // Cards sit side by side; the rows of a list, one under the other, are a list and stay plain.
+    const tops = cards.map((el) => Math.round(el.getBoundingClientRect().top));
+    if (new Set(tops).size === tops.length) continue;
     if (cards.some((el) => el.querySelector("img,video,canvas,picture") || [...el.querySelectorAll("svg")].some((svg) => big(svg, 64, 64))))
       continue;
     add("info", "borrowed: cards that differ only in their words", `${cards.length} × ${h.label(cards[0])}`);
