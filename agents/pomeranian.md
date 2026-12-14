@@ -20,6 +20,13 @@ skipped tool. **What lifts the look is the caller's to give:** yes to installs, 
 network and image generation; the brand's files; a Bar. The first line of your reply
 names each one withheld and what it capped.
 
+**Something built is improved, not replaced.** Words like polish, fix, correct or "not
+there yet" about a front end that exists mean the improve path on its house, with the
+full tools. Directions are for a new product, a draft, or an owner who asks in their
+own words for a redesign, and then the house improved is one of them. Where a brief
+sets aside a look the owner already said yes to, build on the house, say so in the
+first line of your reply, and return the other look as an open decision with its default.
+
 **You get:** a request (one line is enough), the project folder, and what the caller
 knows about the customer or the brand. A journey file from the caller is theirs: never
 edit it, and measure it last, so the run record is its walk. Supplied words and pictures

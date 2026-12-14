@@ -55,7 +55,11 @@ The art lens measures no walk: it judges the final shots it is handed (on a publ
   an element floating alone, an empty half, at any scroll stop below the first screen. So
   does a failing Taste `inspect.mjs` line the build left unfixed (too few pictures, the
   dealt face not used) that the result does not name as a blocker.
-  Three more block, each answered with its picture and width:
+  Five more block, each answered with its picture and width:
+  on a showcase, a first screen whose picture sits in a box beside the words where the
+  brief did not ask for one;
+  a new look that replaced a built one and does not beat it, the before shots beside
+  the after;
   the first screen against the direction's own numbers (the object's share of the screen,
   what breaks an edge), where the build misses them;
   a picture that says something the product or the words beside it contradict (another

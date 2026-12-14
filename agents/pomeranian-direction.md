@@ -13,6 +13,7 @@ The skill is in your agent's skills folder (for example `~/.agents/skills/pomera
 **You get:** the context pack, the project folder, and the one tool to drive.
 
 **Do:**
+
 1. Brief the tool in its own format from the pack (`tools.md`, "Briefing each tool"):
    - **Impeccable:** `PRODUCT.md` in its schema, the surface brief with the feature
      order and the rut, `"buildPath": "code"`, then its world step and `concept-seed`.
@@ -30,7 +31,15 @@ The skill is in your agent's skills folder (for example `~/.agents/skills/pomera
    - the register;
    - the picture carrying the answer with the task running through it, sized by the
      register, never pushing the primary action out of the first view;
-   - staying out of the category's own look;
+   - what decides, in this order (`look.md` section 5): what the owner already said
+     yes to; the bar the brief names; the category's average, kept out; novelty last.
+     So with a built house, the house improved is one of the directions and yours is
+     returned only with why it beats it. With a named bar, a direction in the bar's
+     kind (its ground, its scale, how its picture fills the screen) is weighed, never
+     set aside as the rut or the category's look: tell the tool so when you brief it;
+   - the subject's own world: an idea seeded from another field, or a suggested
+     picture that does not show this subject, is drawn again or dropped;
+   - on a showcase, the world edge to edge on the first screen, not a picture in a box;
    - each verb of the request: one the direction or its stack cannot deliver is named
      as its risk, for the conductor to raise as an open decision before the build.
 
@@ -41,6 +50,7 @@ The skill is in your agent's skills folder (for example `~/.agents/skills/pomera
 marks "wins"; Taste's best of its three against the pack. The conductor carries your reply
 on every later turn, so the picture's spec and the motion plan go to
 `.pomeranian/direction.md`, and the reply holds the other lines and that path.
+
 - the tool that dealt it, and which of its options this is;
 - the world sentence;
 - the first screen on a phone and on a desktop, in words;
