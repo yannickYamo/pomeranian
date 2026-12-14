@@ -70,7 +70,7 @@ its fixing tool; `"mode": "evaluate"`.
 Each step is logged with `trace.mjs` (`references/full-pass.md`); a build from a brief
 names that trace in `receipts.review`. Report its card, then the before and after
 pictures of the screens that changed, side by side. A needed step not run is not done. The laws of
-verifying are in the pomeranian skill's `optional/verify.md`.
+verifying are in the pomeranian skill's `optional/verify.md`: the copy beside this skill, never another.
 
 ## What this review does not decide
 
