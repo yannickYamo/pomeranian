@@ -204,6 +204,7 @@ Pomeranian is one small agent with one job, so a writing tool or another agent c
 - **Fixes to something built are fixes.** "Polish", "correct" or "not there yet" about a front end you approved means improve it in place, with the full tools. Ask for new directions only when you want a redesign; even then the approved look competes, and a new one is shown only when it beats it.
 - **One fresh judge, always.** Ask for less effort and nothing is repeated; the reader who did not build it still gives the verdict. Without one the result is "not yet", never "ship".
 - **Every routed tool it can load.** `scripts/route.mjs --table` lists them. In an isolated home (`CLAUDE_CONFIG_DIR`), link them into that home's `skills` folder; Pomeranian looks there, never in your own.
+- **Time for its agents, when headless.** Its direction agents run beside it and a deal can take a quarter of an hour. Under `claude -p`, set `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0`, or the session stops agents still working ten minutes after its last turn.
 - **Installs and the network, for design tools.** Say so in the request: the run cannot ask, and without your yes it installs and downloads nothing. A project with the libraries already installed works as well.
 - **An image generator, if you have one connected.** Pictures come from picture tools, never drawn by hand.
 - **The bar, if you have one.** Two or three sites at the level you want, in the request.
