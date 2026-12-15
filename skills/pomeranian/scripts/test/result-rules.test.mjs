@@ -363,3 +363,9 @@ test("a word for less in the request never drops a tool that makes or judges the
   assert.match(skip("brief: keep it lean please today").join(), /not in the brief's Means or Reference line/);
   assert.deepEqual(skip("brief: no image generator is connected"), []);
 });
+
+test("a result named by a relative path belongs to the folder holding its .pomeranian", async () => {
+  const { projectOf } = await import("../measure/evidence.mjs");
+  assert.equal(projectOf(".pomeranian/result.json"), process.cwd());
+  assert.equal(projectOf("/p/shop/.pomeranian/result.json"), "/p/shop");
+});

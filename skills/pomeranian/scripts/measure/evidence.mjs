@@ -12,8 +12,10 @@ const read = (file) => (file && existsSync(file) ? readFileSync(file, "utf8") : 
 
 /** The project a result belongs to: the folder holding its `.pomeranian/`. */
 export function projectOf(resultFile) {
-  const at = resultFile.lastIndexOf(`${path.sep}.pomeranian${path.sep}`);
-  return at > 0 ? resultFile.slice(0, at) : path.dirname(resultFile);
+  // Resolved first: ".pomeranian/result.json", as the gate names it, has no folder before it to find.
+  const file = path.resolve(resultFile);
+  const at = file.lastIndexOf(`${path.sep}.pomeranian${path.sep}`);
+  return at > 0 ? file.slice(0, at) : path.dirname(file);
 }
 
 /** The checks the last measure ran (receipts.measure names its record): name → { ran, failed }. */

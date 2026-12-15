@@ -14,6 +14,7 @@
 - **A direction tool that only criticised has not run.** On a public page the ledger asks for the deal itself (Taste's `draw.mjs`), or the brief's own words naming the look as final.
 - **The closing hook fires only after an improvement.** It reads the commands a session ran, never the guide's own examples, and the review uses the copy of the skill beside it.
 - **A word for less never drops a design tool.** A tool that makes or judges the look is skipped only for what the brief's Means line withholds or its Reference line names, never for "lean" or "fast" in the request.
+- **The result check finds the project from a relative path.** `.pomeranian/result.json`, as the gate names it, no longer has its receipts looked for inside `.pomeranian/`.
 - **A skill reserved for a person is not asked of a run.** One marked for a person's own command counts as not installed, so no run stops on a tool it cannot start.
 - **One order decides a look.** What the owner already said yes to, then the bar the brief names, then the category's average kept out, then novelty. A built house is improved and a new look is shown only when it beats it; a direction in the bar's kind is always weighed; ideas and pictures come from the subject's own world; a showcase leads its first screen edge to edge.
 - **A withheld tool is not replaced by hand.** The start note says to use the routed tool the Means still allows, and the agent treats a caller's method for a picture as a preference.
