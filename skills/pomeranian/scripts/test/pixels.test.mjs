@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { deflateSync } from "node:zlib";
-import { contrastOnPixels, decodePng, drawingContrast } from "../measure/pixels.mjs";
+import { contrastOnPixels, decodePng, drawingContrast, emptyBand } from "../measure/pixels.mjs";
 
 /** A PNG of `rows` (arrays of [r, g, b(, a)]), each row written with `filters[y]`. */
 function png(rows, { alpha = true, filters = [] } = {}) {
@@ -140,4 +140,27 @@ test("a drawing is judged inside its own box, against its commonest colour", () 
   const drawing = lineDrawing([0, 0, 0]);
   assert.ok(drawingContrast(drawing, [0, 0, 100, 40]) < 3, "the line is outside this box");
   assert.equal(drawingContrast(drawing, [200, 200, 300, 300]), null);
+});
+
+test("the tallest run of one-colour rows is the empty band; a row with anything on it ends a run", () => {
+  const width = 16;
+  const row = (colour, mark) => Array.from({ length: width }, (_, x) => (x === mark ? [0, 0, 0, 255] : colour));
+  const white = [255, 255, 255, 255];
+  const grey = [240, 240, 240, 255];
+  // Two bare rows, a row of text, five bare rows that shade from white to grey, a rule.
+  const rows = [
+    row(white),
+    row(white),
+    row(white, 8),
+    row(white),
+    row(white),
+    row(grey),
+    row(grey),
+    row(grey),
+    row([0, 0, 0, 255], 4).map(() => [0, 0, 0, 255]),
+  ];
+  const image = { width, height: rows.length, data: Uint8Array.from(rows.flat(2)) };
+  // A rule is one colour from edge to edge too, so the run reaches the last row.
+  assert.deepEqual(emptyBand(image), { top: 3, rows: 6 });
+  assert.deepEqual(emptyBand({ width, height: 1, data: Uint8Array.from(row(white, 8).flat()) }), { top: 0, rows: 0 });
 });

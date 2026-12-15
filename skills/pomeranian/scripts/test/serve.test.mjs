@@ -1,10 +1,10 @@
 // The folder server: one address per folder, nothing served from outside it.
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, utimesSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { fileFor, located, onDisk, portOf, serveFolder } from "../measure/serve.mjs";
+import { builtOf, fileFor, located, onDisk, portOf, serveFolder } from "../measure/serve.mjs";
 
 const folder = () => {
   const root = mkdtempSync(path.join(os.tmpdir(), "serve-"));
@@ -48,4 +48,26 @@ test("the same folder gets the same port, and a port in use is passed over", asy
     await first.close();
     await second.close();
   }
+});
+
+test("a project a bundler builds is served from its build, never from its source", async () => {
+  const root = folder();
+  assert.equal(builtOf(root), null);
+  writeFileSync(path.join(root, "vite.config.js"), "export default {}");
+  // No build yet: the run is told what to do, and nothing is built for it.
+  assert.throws(() => builtOf(root), /has no build yet/);
+  mkdirSync(path.join(root, "dist"));
+  writeFileSync(path.join(root, "dist", "index.html"), "<p>built</p>");
+  assert.deepEqual(builtOf(root), { dir: path.join(root, "dist"), stale: false });
+  const served = await serveFolder(root);
+  try {
+    assert.equal(served.root, root);
+    assert.equal(await (await fetch(served.url)).text(), "<p>built</p>");
+  } finally {
+    await served.close();
+  }
+  // The source changed after the build was made.
+  const later = new Date(Date.now() + 60000);
+  utimesSync(path.join(root, "index.html"), later, later);
+  assert.equal(builtOf(root).stale, true);
 });

@@ -3,20 +3,41 @@
 // scrolls with real wheel input, half a screen at a time, and at each stop finds text with
 // a picture (an image, a canvas, a video, a drawing) in front of it. The picture is then
 // hidden for one screenshot: if the text's box changes, the picture is painted over the
-// words. It also reads when the largest paint landed, since a heavy scene can hold it: at a
-// phone width, on a fresh load slowed to a mid-range phone on a slow mobile network, the
-// throttling a lab speed test applies, since a fast machine hides a slow page.
+// words. At each stop it also finds words of the page running through the words of a bar
+// that stays put and has no ground of its own, and a band of bare ground filling most of
+// the screen. Every page taller than a screen and a half is swept for these three.
+//
+// Asked for by name (--sweep, --page), it also reads when the largest paint landed, since a
+// heavy scene can hold it: at a phone width, on a fresh load slowed to a mid-range phone on
+// a slow mobile network, the throttling a lab speed test applies, since a fast machine
+// hides a slow page. And it times the frames while the page scrolls.
 
-import { contrastOnPixels, decodePng, pictureWithoutInk } from "./pixels.mjs";
+import { contrastOnPixels, decodePng, emptyBand, pictureWithoutInk } from "./pixels.mjs";
 import { push } from "./report.mjs";
 import { judgeFrames, pointerFrames, startFrames, stopFrames, takeFrames } from "./frames.mjs";
 
-// In the page: text on screen with a picture in front of it at its first line.
+// In the page: text on screen with a picture in front of it at its first line. Everything
+// is hit-tested for this read: a picture that lets the pointer through (most drawn scenes
+// do) still covers the words under it.
 function coveredText(max) {
   const PICTURE = "img,canvas,video,svg,picture";
   const found = [];
+  const hitAll = document.createElement("style");
+  hitAll.textContent = "*, *::before, *::after { pointer-events: auto !important; }";
+  document.head.append(hitAll);
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   const range = document.createRange();
+  // The picture painted above the text's own element at a point, or null.
+  const above = (el, x, y) => {
+    const stack = document.elementsFromPoint(x, y);
+    const own = stack.findIndex((s) => el.contains(s));
+    // Text that is not hit at all (clipped, or scrolled out of its pane) is judged by the topmost element alone.
+    for (const s of stack.slice(0, own < 0 ? 1 : own)) {
+      const picture = s.closest(PICTURE);
+      if (picture && !picture.contains(el) && !el.contains(picture)) return picture;
+    }
+    return null;
+  };
   for (let node = walker.nextNode(); node && found.length < max; node = walker.nextNode()) {
     if (node.textContent.trim().length < 3) continue;
     const el = node.parentElement;
@@ -28,10 +49,10 @@ function coveredText(max) {
     const y = line.top + line.height / 2;
     for (const x of [line.left + line.width * 0.25, line.left + line.width * 0.5, line.left + line.width * 0.75]) {
       if (x < 0 || x >= innerWidth || y < 0 || y >= innerHeight) continue;
-      const top = document.elementFromPoint(x, y);
-      const picture = top?.closest(PICTURE);
-      if (!picture || picture.contains(el) || el.contains(picture)) continue;
-      const id = `pm-cover-${found.length}`;
+      const picture = above(el, x, y);
+      if (!picture) continue;
+      // One picture can cover several lines: it keeps the first name it was given.
+      const id = picture.getAttribute("data-pm-cover") ?? `pm-cover-${found.length}`;
       picture.setAttribute("data-pm-cover", id);
       const words = node.textContent.trim().replace(/\s+/g, " ").slice(0, 40);
       found.push({
@@ -44,6 +65,84 @@ function coveredText(max) {
       break;
     }
   }
+  hitAll.remove();
+  return found;
+}
+
+// In the page: words of the page running through the words of a bar that stays put (a
+// header that is fixed or stuck) and has no ground of its own, so the two are read as one
+// tangle. A bar with a fill, a picture or a blur behind its words is fine: the page passes
+// under it. A pinned scene is not a bar: only what is under a third of the screen tall is.
+// When nothing crosses yet, the answer is how far to scroll to bring the next line there.
+function textUnderBar(max) {
+  const found = [];
+  const alpha = (colour) => {
+    const parts = (colour.match(/[\d.]+/g) ?? []).map(Number);
+    return parts.length > 3 ? parts[3] : parts.length ? 1 : 0;
+  };
+  const stays = (el) => ["fixed", "sticky"].includes(getComputedStyle(el).position);
+  const bars = [...document.body.querySelectorAll("*")].filter((el) => {
+    if (!stays(el) || !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false;
+    const box = el.getBoundingClientRect();
+    return box.top <= 8 && box.bottom > 0 && box.height < innerHeight / 3 && box.height > 0;
+  });
+  const grounded = (from, bar) => {
+    for (let el = from; el; el = el.parentElement) {
+      const cs = getComputedStyle(el);
+      if (alpha(cs.backgroundColor) > 0.5 || cs.backgroundImage !== "none" || (cs.backdropFilter ?? "none") !== "none") return true;
+      if (el === bar) return false;
+    }
+    return false;
+  };
+  const range = document.createRange();
+  const lines = (root, keep) => {
+    const out = [];
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const el = node.parentElement;
+      if (node.textContent.trim().length < 3 || !el || !keep(el)) continue;
+      if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+      range.selectNodeContents(node);
+      for (const box of range.getClientRects()) if (box.width >= 8 && box.height >= 6) out.push({ el, box, words: node.textContent });
+    }
+    return out;
+  };
+  const hitAll = document.createElement("style");
+  hitAll.textContent = "*, *::before, *::after { pointer-events: auto !important; }";
+  document.head.append(hitAll);
+  const say = (text) => text.trim().replace(/\s+/g, " ").slice(0, 40);
+  for (const bar of bars.filter((el) => !bars.some((other) => other !== el && other.contains(el)))) {
+    const edge = bar.getBoundingClientRect();
+    const own = lines(bar, () => true).filter((line) => !grounded(line.el, bar));
+    if (!own.length) continue;
+    const under = lines(document.body, (el) => !bars.some((other) => other.contains(el))).filter(
+      ({ box }) => box.bottom > edge.top && box.top < edge.bottom,
+    );
+    // The next line of the page that will pass through the bar's words: how far to scroll to see it there.
+    const next = under.length
+      ? null
+      : lines(document.body, (el) => !bars.some((other) => other.contains(el)))
+          .filter(({ box }) => box.top >= edge.bottom && box.top < innerHeight)
+          .find(({ box }) => own.some((a) => Math.min(a.box.right, box.right) - Math.max(a.box.left, box.left) >= 4));
+    if (next) found.push({ scroll: Math.round(next.box.top - own[0].box.top) });
+    for (const a of own) {
+      const hit = under.find(({ el, box }) => {
+        const wide = Math.min(a.box.right, box.right) - Math.max(a.box.left, box.left);
+        const tall = Math.min(a.box.bottom, box.bottom) - Math.max(a.box.top, box.top);
+        if (wide < 4 || tall < Math.min(a.box.height, box.height) / 3) return false;
+        // Both are painted at the point where they cross: neither is clipped away there.
+        const x = Math.max(a.box.left, box.left) + wide / 2;
+        const y = Math.max(a.box.top, box.top) + tall / 2;
+        const stack = document.elementsFromPoint(x, y);
+        return stack.some((s) => el.contains(s)) && stack.some((s) => a.el.contains(s));
+      });
+      if (!hit) continue;
+      // One finding a bar: its other words cross the same line.
+      if (found.length < max) found.push({ bar: say(a.words), words: say(hit.words), tag: hit.el.tagName.toLowerCase() });
+      break;
+    }
+  }
+  hitAll.remove();
   return found;
 }
 
@@ -239,15 +338,138 @@ function reach(loaded, height, viewportHeight) {
   return stops;
 }
 
+// A band of bare ground this much of the screen or more is reported.
+const EMPTY_PART = 0.6;
+const MOST_BANDS = 3;
+
+/** One stop's text with a picture painted over it, proved by a screenshot with the picture hidden. */
+async function coveredAt(page, loaded, seen, viewport) {
+  const found = await page.evaluate(coveredText, 12);
+  for (const f of found) {
+    const key = `${f.words}|${f.cover}`;
+    if (seen.has(key)) continue;
+    const clip = {
+      x: Math.max(0, f.box.x),
+      y: Math.max(0, f.box.y),
+      width: Math.min(f.box.width, viewport.width - Math.max(0, f.box.x)),
+      height: Math.min(f.box.height, viewport.height - Math.max(0, f.box.y)),
+    };
+    if (clip.width < 4 || clip.height < 4) continue;
+    const shown = await page.screenshot({ clip, animations: "disabled" });
+    await page.evaluate((id) => {
+      const el = document.querySelector(`[data-pm-cover="${id}"]`);
+      if (el) el.style.setProperty("visibility", "hidden", "important");
+    }, f.id);
+    const hidden = await page.screenshot({ clip, animations: "disabled" });
+    await page.evaluate((id) => {
+      const el = document.querySelector(`[data-pm-cover="${id}"]`);
+      if (el) el.style.removeProperty("visibility");
+    }, f.id);
+    if (changed(shown, hidden) > 0.15) {
+      seen.add(key);
+      const at = await page.evaluate(() => Math.round(scrollY));
+      push(
+        loaded.fail,
+        "a picture is painted over text while scrolling",
+        `${f.tag} "${f.words}" under a picture (${f.cover}), at ${at} px down`,
+      );
+    }
+  }
+  await page.evaluate(() => document.querySelectorAll("[data-pm-cover]").forEach((el) => el.removeAttribute("data-pm-cover")));
+}
+
+// How many times one sweep scrolls a line of the page up to a bar to see whether they cross.
+const MOST_BAR_TRIES = 3;
+
+/**
+ * One stop's words of the page that run through the words of a bar with no ground. A stop
+ * rarely lands with a line exactly under the bar, so the next line below it is scrolled
+ * there and looked at, then the page is put back.
+ */
+async function underBarAt(page, loaded, seen) {
+  if (seen.has("bar")) return;
+  let found = await page.evaluate(textUnderBar, 4);
+  const tries = [...seen].filter((key) => key.startsWith("bar-try|")).length;
+  const scroll = found.find((f) => f.scroll)?.scroll;
+  if (scroll && tries < MOST_BAR_TRIES) {
+    seen.add(`bar-try|${tries}`);
+    await page.evaluate((by) => window.scrollBy(0, by), scroll);
+    await page.waitForTimeout(250);
+    found = await page.evaluate(textUnderBar, 4);
+    await report(found);
+    await page.evaluate((by) => window.scrollBy(0, -by), scroll);
+    await page.waitForTimeout(150);
+    return;
+  }
+  await report(found);
+
+  async function report(list) {
+    const f = list.find((item) => item.bar);
+    if (!f) return;
+    seen.add("bar");
+    const at = await page.evaluate(() => Math.round(scrollY));
+    push(
+      loaded.fail,
+      "text scrolls through the words of a bar that stays put (give the bar a ground once the page scrolls)",
+      `${f.tag} "${f.words}" through "${f.bar}", at ${at} px down`,
+    );
+  }
+}
+
+/** One stop's band of bare ground, when it fills most of the screen. A person decides: a pause can be meant. */
+async function bandAt(page, loaded, seen, viewport) {
+  const bands = [...seen].filter((key) => key.startsWith("band|")).map((key) => Number(key.slice(5)));
+  if (bands.length >= MOST_BANDS) return;
+  const { top, rows } = emptyBand(decodePng(await page.screenshot({ animations: "disabled" })));
+  if (rows < viewport.height * EMPTY_PART) return;
+  const at = await page.evaluate(() => Math.round(scrollY));
+  // Half a screen further on, the same band is still in view: it is said once.
+  if (bands.some((y) => Math.abs(y - (at + top)) < viewport.height * 1.5)) return;
+  seen.add(`band|${at + top}`);
+  push(
+    loaded.warn,
+    "an empty band fills most of a screen while scrolling",
+    `${rows} px of ${viewport.height} px with nothing on them, at ${at + top} px down`,
+  );
+}
+
+/** One stop's text over a moving picture, judged on the pixels behind its lines. */
+async function motionAt(page, loaded, seen) {
+  const moving = await page.evaluate(textOverMotion, 16);
+  if (!moving.length) return;
+  const image = decodePng(await pictureWithoutInk(page));
+  for (const t of moving) {
+    const key = `motion|${t.words}`;
+    if (seen.has(key)) continue;
+    const ratio = contrastOnPixels(image, t.lines, t.ink);
+    if (ratio !== null && ratio + 0.005 < t.needed) {
+      seen.add(key);
+      const at = await page.evaluate(() => Math.round(scrollY));
+      push(
+        loaded.fail,
+        "text over a moving picture under WCAG AA while scrolling",
+        `${t.tag} "${t.words}" is ${ratio.toFixed(2)}:1 at ${at} px down, needs ${t.needed}:1`,
+      );
+    }
+  }
+  await page.evaluate(() => document.querySelectorAll("[data-pomeranian-ink]").forEach((el) => el.removeAttribute("data-pomeranian-ink")));
+}
+
+/** True when the page scrolls far enough to be swept unasked: more than a screen and a half. */
+export const tallPage = (page) => page.evaluate(() => document.documentElement.scrollHeight > innerHeight * 1.5);
+
 /**
  * Scrolls the page from the top to the end and records, in the page-as-loaded state, text a
- * picture is painted over at any stop, and a late largest paint.
+ * picture is painted over at any stop, words running through a bar's words, and an empty
+ * band. Asked for by name (`options.sweep`), also a late largest paint, dropped frames and
+ * text over a moving picture.
  */
 export async function scrollSweep(page, loaded, options) {
   const viewport = page.viewportSize();
-  await paintTiming(page, loaded, options, viewport.width < 600);
+  const whole = options.sweep;
+  if (whole) await paintTiming(page, loaded, options, viewport.width < 600);
   await page.evaluate(() => window.scrollTo(0, 0));
-  if (viewport.width >= 600) await pointerFrames(page, loaded);
+  if (whole && viewport.width >= 600) await pointerFrames(page, loaded);
   const seen = new Set();
   const height = await page.evaluate(() => document.documentElement.scrollHeight);
   const stops = reach(loaded, height, viewport.height);
@@ -256,70 +478,21 @@ export async function scrollSweep(page, loaded, options) {
   for (let stop = 0; stop <= stops; stop++) {
     if (outOfTime(loaded, began, stop, stops)) break;
     if (stop) {
-      await startFrames(page);
+      if (whole) await startFrames(page);
       for (let k = 0; k < 4; k++) {
         await page.mouse.wheel(0, viewport.height / 8);
         await page.waitForTimeout(40);
       }
       await page.waitForTimeout(450);
-      await stopFrames(page);
+      if (whole) await stopFrames(page);
     }
-    const found = await page.evaluate(coveredText, 12);
-    for (const f of found) {
-      const key = `${f.words}|${f.cover}`;
-      if (seen.has(key)) continue;
-      const clip = {
-        x: Math.max(0, f.box.x),
-        y: Math.max(0, f.box.y),
-        width: Math.min(f.box.width, viewport.width - Math.max(0, f.box.x)),
-        height: Math.min(f.box.height, viewport.height - Math.max(0, f.box.y)),
-      };
-      if (clip.width < 4 || clip.height < 4) continue;
-      const shown = await page.screenshot({ clip, animations: "disabled" });
-      await page.evaluate((id) => {
-        const el = document.querySelector(`[data-pm-cover="${id}"]`);
-        if (el) el.style.setProperty("visibility", "hidden", "important");
-      }, f.id);
-      const hidden = await page.screenshot({ clip, animations: "disabled" });
-      await page.evaluate((id) => {
-        const el = document.querySelector(`[data-pm-cover="${id}"]`);
-        if (el) el.style.removeProperty("visibility");
-      }, f.id);
-      if (changed(shown, hidden) > 0.15) {
-        seen.add(key);
-        const at = await page.evaluate(() => Math.round(scrollY));
-        push(
-          loaded.fail,
-          "a picture is painted over text while scrolling",
-          `${f.tag} "${f.words}" under a picture (${f.cover}), at ${at} px down`,
-        );
-      }
-    }
-    await page.evaluate(() => document.querySelectorAll("[data-pm-cover]").forEach((el) => el.removeAttribute("data-pm-cover")));
-    const moving = await page.evaluate(textOverMotion, 16);
-    if (moving.length) {
-      const image = decodePng(await pictureWithoutInk(page));
-      for (const t of moving) {
-        const key = `motion|${t.words}`;
-        if (seen.has(key)) continue;
-        const ratio = contrastOnPixels(image, t.lines, t.ink);
-        if (ratio !== null && ratio + 0.005 < t.needed) {
-          seen.add(key);
-          const at = await page.evaluate(() => Math.round(scrollY));
-          push(
-            loaded.fail,
-            "text over a moving picture under WCAG AA while scrolling",
-            `${t.tag} "${t.words}" is ${ratio.toFixed(2)}:1 at ${at} px down, needs ${t.needed}:1`,
-          );
-        }
-      }
-      await page.evaluate(() =>
-        document.querySelectorAll("[data-pomeranian-ink]").forEach((el) => el.removeAttribute("data-pomeranian-ink")),
-      );
-    }
+    await coveredAt(page, loaded, seen, viewport);
+    await underBarAt(page, loaded, seen);
+    await bandAt(page, loaded, seen, viewport);
+    if (whole) await motionAt(page, loaded, seen);
     const end = await page.evaluate(() => scrollY + innerHeight >= document.documentElement.scrollHeight - 2);
     if (end) break;
   }
-  judgeFrames(loaded, await takeFrames(page), "while scrolling");
+  if (whole) judgeFrames(loaded, await takeFrames(page), "while scrolling");
   await page.evaluate(() => window.scrollTo(0, 0));
 }

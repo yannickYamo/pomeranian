@@ -30,6 +30,7 @@ import { readFileSync, statSync } from "node:fs";
 import { required } from "./measure/result-rules.mjs";
 import path from "node:path";
 import { houseOf } from "./house.mjs";
+import { startCheck } from "./version.mjs";
 import { gathered } from "./measure/before.mjs";
 import { EFFECTS, PRINCIPLES, readBrief, REGISTRY, route, STAGES, toolCard } from "./measure/routing.mjs";
 import { budgetNote, startNotes } from "./measure/start.mjs";
@@ -85,6 +86,8 @@ function main(argv) {
     console.error(`route: ${rest[0]} cannot be read (${error.message})`);
     return 2;
   }
+  // The version first, and a mixed or replaced install stops here, before anything is built on it.
+  if (!json && !startCheck(projectOf(rest[0]))) return 2;
   const routing = route(text, undefined, ask, baselineOf(projectOf(rest[0])));
   if (json) {
     console.log(JSON.stringify(routing, null, 2));

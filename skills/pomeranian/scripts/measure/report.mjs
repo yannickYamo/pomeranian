@@ -2,6 +2,8 @@
 // printed as FAIL, WARN, INFO and PASS lines (state by state with --long, JSON with --json), or written as a short
 // Markdown summary for a build's own page (--summary).
 
+import { VERSION } from "../version.mjs";
+
 /** Adds `item` under `key` in a bucket of findings. */
 export const push = (bucket, key, item) => {
   (bucket[key] ||= []).push(item);
@@ -50,7 +52,7 @@ function closing(report) {
 }
 
 export function print(report, maxShown) {
-  console.log(`pomeranian measure: ${report.url}`);
+  console.log(`pomeranian ${VERSION} measure: ${report.url}`);
   for (const { width, states } of report.widths) {
     for (const [state, result] of Object.entries(states)) printState(width, state, result, maxShown);
   }
@@ -82,7 +84,9 @@ export function packet(report, maxShown) {
           }
     }
   const left = report.passed?.length ? `; ${report.passed.join(", ")} px passed last time and was not run` : "";
-  console.log(`pomeranian measure: ${report.url} (${states} states at ${report.widths.map(({ width }) => width).join(", ")} px${left})`);
+  console.log(
+    `pomeranian ${VERSION} measure: ${report.url} (${states} states at ${report.widths.map(({ width }) => width).join(", ")} px${left})`,
+  );
   for (const level of ["fail", "warn"])
     for (const [key, byItem] of found[level]) {
       console.log(`${level.toUpperCase()} ${key} (${byItem.size})`);
