@@ -126,16 +126,11 @@ To run the measure on every pull request, `skills/pomeranian/optional/ci.md` has
 
 It needs Node 22 or later and Chrome. There is no account. It never connects a service, adds a hook or uses a paid account without you.
 
-**Make your agent reach for it.** An installed skill is not always called on its own. Two lines in your project's `CLAUDE.md` (Claude Code) or `AGENTS.md` (other agents) make it the default for every front-end task:
-
-```markdown
-- Any change people will see (a screen, a page, a component, its motion): use the pomeranian skill before writing code.
-- To judge a front end that already exists, ask pomeranian to evaluate it: it reports and changes nothing.
-```
-
 ## Use it
 
-Talk to your agent the way you would talk to a designer:
+**Who does what.** You bring what only you know: what it's for, who uses it, your design system or art direction, and the real assets. Pomeranian drives the rest: the journey, what each screen leads with, where every feature goes, which tools run, the build, the measure in a browser and the review. Let it drive. An agent that builds the page itself and calls Pomeranian only at the end gets a review, not its design. With no art direction given, it deals the look and offers it as a decision you can change.
+
+**Ask the way you would ask a designer.**
 
 > Build the phone app where our customers place an order.
 
@@ -147,7 +142,36 @@ Talk to your agent the way you would talk to a designer:
 
 > Evaluate our live site at https://example.com. Is it good enough to launch? Don't change anything.
 
-That's all. It decides the rest and tells you what it assumed.
+That is enough to start. It decides the rest and tells you what it assumed.
+
+**Give it the real things, and the look follows.** Pomeranian decides the experience. The art is made from what you hand over:
+
+- **What it is for and who uses it,** not build steps.
+- **What must stay:** your design system, brand, components or `DESIGN.md`. A `DESIGN.md` with nothing built on it is read as a draft until you call it final.
+- **Your assets:** the words, the logo, the photos, a 3D model. It places, lights and moves them. Without them, or an image generator, the art is drawn in code, and it looks it.
+- **The bar:** two or three sites at the level you want.
+- **Your yes, up front,** to installs, downloads and image generation. A run started by another agent cannot ask. Without the yes it installs nothing, and its result says the look was capped.
+
+**Once it is built.** "Polish", "fix" or "not there yet" improves what is there, with the full tools. Ask for new directions only when you want a redesign: the current look still competes, and a new one is shown only when it beats it. Every result ends with a fresh judge who did not build it, at any effort: `quick` on a prototype, `layout` for a tidier pass, `standard` for a new screen (the default), `thorough` before a release.
+
+**For your agent.** An installed skill is not always called on its own. Two lines in your project's `CLAUDE.md` (Claude Code) or `AGENTS.md` (other agents) make it the default for every front-end task:
+
+```markdown
+- Any change people will see (a screen, a page, a component, its motion): use the pomeranian skill before writing code, and let it drive.
+- To judge a front end that already exists, ask pomeranian to evaluate it: it reports and changes nothing.
+```
+
+When an agent hands it the work, this is the whole hand-off:
+
+```markdown
+Use pomeranian for this front end and let it drive.
+Asked: <the request, in the owner's words>
+Customer: <who uses it, what they came to do, what hurts today>
+Keep: <design system, DESIGN.md, brand, components; or none>
+Assets: <paths to the words, logo, photos, 3D model>
+The bar: <two or three sites>
+Means: installs, downloads and image generation allowed
+```
 
 ## Your words pick the tools
 
@@ -195,19 +219,10 @@ Pomeranian is one small agent with one job, so a writing tool or another agent c
 
 **In:** `PRODUCT.md`, `DESIGN.md`, the brief, and a Copy line naming the file of words from your writing tool. Your writing tool owns the voice and the words. Pomeranian owns the design, the build, the measure and the review. Supplied words are final: they are placed, never rewritten, and a length that doesn't fit comes back as a decision.
 
-**Who does what.** You own the art direction, the design system and the facts, and you check that your agent hands them over and asks for the right job. Pomeranian drives the rest: the customer, the journey, where each feature goes, the tools, the build, the measure and the review. Let it drive: an agent that builds the page itself and calls Pomeranian only to review gets a review, not its design. With no art direction given, it deals the look and offers it as a decision you can change.
+**What to give it.** Everything in [Use it](#use-it). For a run with nobody watching, also:
 
-**What to give it.** The tools make the art. A run without them gets a tidy page in plain CSS, and its result says the look was capped. Before an unattended run:
-
-- **The goal, the customer and the assets, not build steps.** Say what it is for, who uses it and what must stay, and hand over the words, brand and pictures. A recipe of steps tells it what to build; its own process still runs, and if you rule a step out its reply opens by saying so.
-- **A design file only when it is the design.** A `DESIGN.md` with nothing built on it is read as a draft: Pomeranian deals its own directions beside it and says which it built on. Name it as final in the request to make it the house.
-- **Fixes to something built are fixes.** "Polish", "correct" or "not there yet" about a front end you approved means improve it in place, with the full tools. Ask for new directions only when you want a redesign; even then the approved look competes, and a new one is shown only when it beats it.
-- **One fresh judge, always.** Ask for less effort and nothing is repeated; the reader who did not build it still gives the verdict. Without one the result is "not yet", never "ship".
 - **Every routed tool it can load.** `scripts/route.mjs --table` lists them. In an isolated home (`CLAUDE_CONFIG_DIR`), link them into that home's `skills` folder; Pomeranian looks there, never in your own.
 - **Time for its agents, when headless.** Its direction agents run beside it and a deal can take a quarter of an hour. Under `claude -p`, set `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0`, or the session stops agents still working ten minutes after its last turn.
-- **Installs and the network, for design tools.** Say so in the request: the run cannot ask, and without your yes it installs and downloads nothing. A project with the libraries already installed works as well.
-- **An image generator, if you have one connected.** Pictures come from picture tools, never drawn by hand.
-- **The bar, if you have one.** Two or three sites at the level you want, in the request.
 - **The same for every arm** when you compare it with other tools or skills: the same tools, installs, network and bar.
 
 **Out:** the built screens, the verdict, and the open decisions, each with the default it took. The last block of the reply is the same, for machines:
@@ -223,7 +238,7 @@ Pomeranian is one small agent with one job, so a writing tool or another agent c
  "cost": {"elapsed_ms": 0, "tokens": null, "agents_started": 0, "refs_loaded": []}}
 ```
 
-It follows `skills/pomeranian/assets/result.schema.json`. `scripts/result-check.mjs` checks one against its receipts: the measure writes a run record, so "measured, nothing failing" is never only typed. The check, not the agent, then says how far to trust it: verified only when a clean measure walked a journey on the project exactly as it is now (a fingerprint of its files, taken by the measure, still holds) and a fresh judge's ship came after that measure. Hand in your own journey file and the check proves that is the one that was walked. Every design tool your brief calls runs, never skipped for time, and the result says which ran and why; hand in the brief and the check proves none was left out, while `scripts/report.mjs` shows across runs which tools run, which checks fail and which judge rows block most. An optional stop hook (`optional/ci.md`) can hold the agent to it. What to eval, how to build those evals and what to watch across runs is in `optional/evals.md`: Pomeranian writes the receipts, your system runs the evals. Answered decisions go into `.pomeranian/rulings.md`, and every later run honors them. It stops after two build and review rounds (three at `thorough`), at the time limit you give it, or when a round fixes nothing, and says why. It installs nothing from the network without your yes, and each helper agent gets only the tools its job needs. Ask for `quick` on a prototype, `layout` for a tidier pass, `standard` for a new screen (the default) or `thorough` before a release.
+It follows `skills/pomeranian/assets/result.schema.json`. `scripts/result-check.mjs` checks one against its receipts: the measure writes a run record, so "measured, nothing failing" is never only typed. The check, not the agent, then says how far to trust it: verified only when a clean measure walked a journey on the project exactly as it is now (a fingerprint of its files, taken by the measure, still holds) and a fresh judge's ship came after that measure. Hand in your own journey file and the check proves that is the one that was walked. Every design tool your brief calls runs, never skipped for time, and the result says which ran and why; hand in the brief and the check proves none was left out, while `scripts/report.mjs` shows across runs which tools run, which checks fail and which judge rows block most. An optional stop hook (`optional/ci.md`) can hold the agent to it. What to eval, how to build those evals and what to watch across runs is in `optional/evals.md`: Pomeranian writes the receipts, your system runs the evals. Answered decisions go into `.pomeranian/rulings.md`, and every later run honors them. It stops after two build and review rounds (three at `thorough`), at the time limit you give it, or when a round fixes nothing, and says why. It installs nothing from the network without your yes, and each helper agent gets only the tools its job needs.
 
 ## What's shown so far
 
