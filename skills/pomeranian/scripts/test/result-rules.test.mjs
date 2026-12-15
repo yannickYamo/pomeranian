@@ -48,6 +48,10 @@ test("ship cannot stand with blockers, a failing measure or another stop reason"
   assert.deepEqual(contradictions(ship), []);
   assert.match(contradictions({ ...ship, blockers: ["x"] }).join(), /blockers open/);
   assert.match(contradictions({ ...ship, measure_exit: 1 }).join(), /failing measure/);
+  // The builder's own "ship" stands only for a prototype or a one-line fix.
+  assert.match(contradictions({ ...ship, self_reviewed: true }).join(), /no fresh reader gave the verdict/);
+  assert.deepEqual(contradictions({ ...ship, self_reviewed: true, effort: "quick" }), []);
+  assert.deepEqual(contradictions({ ...ship, verdict: "not yet", stopped_by: "no reviewer", self_reviewed: true }), []);
   assert.match(contradictions({ ...ship, stopped_by: "no progress" }).join(), /stopped by no progress/);
 });
 
@@ -318,4 +322,50 @@ test("a core tool's commands outside the review need no line; the review's own a
     /command polish not run \(.*not accepted/,
   );
   assert.deepEqual(toolProblems(ran({ skipped_commands: { polish: "needs a person" } }), routing, "brief"), []);
+});
+
+test("on a public page the direction tool must have dealt: its critic alone is not a run", () => {
+  const card = {
+    commands: [
+      { name: "draw", stage: "direction", practice: "deals the direction" },
+      { name: "critique", stage: "review" },
+    ],
+  };
+  const row = {
+    tool: "design-taste-frontend",
+    label: "Taste",
+    part: "directions",
+    installed: true,
+    why: "a new public page",
+    commands: ["draw", "critique"],
+    card,
+  };
+  const entry = { tool: "design-taste-frontend", part: "directions", why: "x", ran: true, receipt: "r.md", commands: ["critique"] };
+  const page = { surface: "public page", tools: [row] };
+  assert.match(toolProblems({ tools: [entry] }, page, "brief").join(), /command draw not run \(routed: deals the direction\)/);
+  assert.deepEqual(toolProblems({ tools: [{ ...entry, commands: ["draw", "critique"] }] }, page, "brief"), []);
+  // The brief can name the look as final, in its own words; an app screen is not held to a deal.
+  const skip = { ...entry, skipped_commands: { draw: "brief: the look is final and approved" } };
+  assert.deepEqual(toolProblems({ tools: [skip] }, page, "Reference: DESIGN.md, the look is final and approved"), []);
+  assert.deepEqual(toolProblems({ tools: [entry] }, { ...page, surface: "app screen" }, "brief"), []);
+});
+
+test("a word for less in the request never drops a tool that makes or judges the look", () => {
+  const row = { tool: "design-taste-frontend", label: "Taste", part: "directions", installed: true, why: "a new public page" };
+  const brief =
+    "- **Asked:** build it, keep it lean please today\n- **Means:** installs allowed; no image generator is connected\n- **Reference:** none";
+  const skip = (why) =>
+    toolProblems(
+      { tools: [{ tool: "design-taste-frontend", part: "directions", why: "x", ran: false, skipped_why: why }] },
+      { surface: "public page", tools: [row] },
+      brief,
+    );
+  assert.match(skip("brief: keep it lean please today").join(), /not in the brief's Means or Reference line/);
+  assert.deepEqual(skip("brief: no image generator is connected"), []);
+});
+
+test("a result named by a relative path belongs to the folder holding its .pomeranian", async () => {
+  const { projectOf } = await import("../measure/evidence.mjs");
+  assert.equal(projectOf(".pomeranian/result.json"), process.cwd());
+  assert.equal(projectOf("/p/shop/.pomeranian/result.json"), "/p/shop");
 });

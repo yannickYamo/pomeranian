@@ -103,13 +103,14 @@ apps of the category do and takes nothing people expect there away; a consumer a
 pictures what is bought. Write it in `DESIGN.md` and offer it as an open decision:
 "built on this identity; swap in yours".
 
-## 5. The category's own look, kept out
+## 5. What decides a look, in order
 
-Every category has a look its products share: dark ground, monospace and one acid accent
-for developer tools; white cards and pastel tiles for personal finance. Name it in the
-brief before any direction is dealt, and reject a direction that lands on it.
-Keeping what people expect (where the total sits, how a cart works) is right; taking the
-category's face, palette and hero is the template.
+1. **What the owner said yes to.** A built house is improved; another look is shown
+   only when it beats it.
+2. **The bar the brief names.** One direction meets it in kind.
+3. **The category's average, kept out** (dark, mono and acid for developer tools; pastel
+   tiles for finance), never the bar's look.
+4. **Novelty**, last, from the subject's world.
 
 ## 6. Where the look comes from, and its register
 

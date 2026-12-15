@@ -460,3 +460,19 @@ test("with no Needs line, a delight moment without movement asks for no motion, 
   assert.equal(context.motion, false);
   assert.equal(context.picture, false);
 });
+
+test("a skill reserved for a person's own command is, to a run, not installed", async () => {
+  const { mkdtempSync, mkdirSync, writeFileSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { installedSkill } = await import("../measure/routing.mjs");
+  const dir = mkdtempSync(path.join(tmpdir(), "pm-skills-"));
+  for (const [name, flag] of [
+    ["open-skill", ""],
+    ["person-only", "disable-model-invocation: true\n"],
+  ]) {
+    mkdirSync(path.join(dir, name));
+    writeFileSync(path.join(dir, name, "SKILL.md"), `---\nname: ${name}\n${flag}---\n\n# ${name}\n`);
+  }
+  assert.equal(installedSkill("open-skill", [dir]), true);
+  assert.equal(installedSkill("person-only", [dir]), false);
+});

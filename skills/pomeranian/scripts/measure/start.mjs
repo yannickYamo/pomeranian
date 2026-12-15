@@ -5,7 +5,7 @@
 
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { hasHouse, houseOf } from "../house.mjs";
+import { draftHouse, hasHouse, houseOf } from "../house.mjs";
 import { readBrief } from "./routing.mjs";
 
 const COUNT = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
@@ -30,7 +30,12 @@ function houseNote(house, fields) {
     house.faces.length && `faces ${house.faces.map(([face]) => face).join(", ")}`,
     house.colours.length && `${house.colours.length} colour tokens`,
   ].filter(Boolean);
-  if (hasHouse(house)) return `House: found (${parts.join("; ")}). Build on it: a second look beside it is a blocker.`;
+  // A design file with nothing built on it is a draft, unless the brief names it as the look to match.
+  if (draftHouse(house) && !(named && /DESIGN\.md|\b(final|approved|locked)\b/i.test(fields.reference)))
+    return "House: DESIGN.md is here with nothing built on it yet, so it is a draft, not a house. Deal the directions with it as one of them, build on the strongest, and say in the hand-over which that was and what of the draft was kept. It becomes the house when the brief's Reference line names it as final.";
+  // What exists was said yes to: another look competes with it, and never replaces it unseen.
+  if (hasHouse(house))
+    return `House: found (${parts.join("; ")}). Build on it. Where the brief asks for another look, the house improved is still one of the directions: a new one is built only when it beats what is there, the hand-over's first line says which won, and the other is an open decision. A second look beside the house on one screen is a blocker.`;
   if (named) return "House: none in the project; the brief's Reference is the look to match.";
   return "House: none found in the project and no Reference in the brief, so the direction is dealt new. Say so first in the hand-over: if a template exists, it was not here.";
 }
@@ -45,7 +50,25 @@ function capNotes(fields) {
     return [
       "Capped: the brief's Means line is empty, so installs, network and image generation count as refused. Fill it, or say first in the hand-over what was capped.",
     ];
-  return [`Means: ${means} What it withholds (installs, network, image generation) caps the look: the hand-over opens with it.`];
+  return [
+    `Means: ${means} What it withholds (installs, network, image generation) caps the look: the hand-over opens with it. A withheld tool is never replaced by a picture or a scene written by hand: use the routed tool the Means still allows, and name the one that would lift the look.`,
+  ];
+}
+
+/**
+ * The bar the brief names, and the first screen a showcase owes. The category's own look is
+ * its average, kept out; the bar is its best, so a direction like it is always weighed.
+ */
+function barNotes(fields) {
+  const bar = (fields.bar ?? fields["the bar"] ?? "").trim();
+  const showcase = /showcase/i.test((fields.register ?? "").replace(/\(.*$/, ""));
+  return [
+    bar &&
+      !/^(none|<)/i.test(bar) &&
+      `Bar: ${bar.replace(/[.\s]+$/, "")}. One direction meets it in kind (its ground, its scale, how its picture fills the screen), and that look is never set aside as the category's own. A direction's idea and pictures come from this subject's own world: one seeded from another field is drawn again.`,
+    showcase &&
+      "Showcase: the first screen leads with the world edge to edge; a picture in a box beside the words is a finding unless the brief asks for one.",
+  ].filter(Boolean);
 }
 
 /** The checkpoint line for work of many screens, unless the brief says the look was already approved. */
@@ -67,7 +90,7 @@ export function budgetNote({ page, component }, minutes, measures) {
 
 /** The lines a run reads first, from the brief's fields and the project's house. */
 export function startNotes(fields, house) {
-  return [houseNote(house, fields), ...capNotes(fields), ...checkpointNote(fields)];
+  return [houseNote(house, fields), ...capNotes(fields), ...barNotes(fields), ...checkpointNote(fields)];
 }
 
 const BRIEFS = [".pomeranian/BRIEF.md", ".pomeranian/brief.md", "BRIEF.md", "brief.md"];

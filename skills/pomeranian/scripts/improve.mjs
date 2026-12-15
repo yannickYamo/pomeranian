@@ -221,11 +221,22 @@ export function close(named, project, log = console.log) {
   return measuredNow && !counts(readJson(report).report).fail ? 0 : 1;
 }
 
-/** The target of the last improve.mjs command in a session's lines, or null. */
+/** The shell commands a transcript line ran: a file read, or the guide's own text, is not one. */
+function commandsOf(line) {
+  try {
+    const content = JSON.parse(line).message?.content;
+    if (!Array.isArray(content)) return [];
+    return content.filter((part) => part.type === "tool_use" && part.name === "Bash").map((part) => String(part.input?.command ?? ""));
+  } catch {
+    return [];
+  }
+}
+
+/** The target of the last improve.mjs command a session ran, or null. */
 export function improving(lines) {
   let target = null;
-  for (const line of lines) {
-    for (const [, quoted, bare] of line.matchAll(/improve\.mjs\s+(?:\\?"([^"\\]+)\\?"|([^\s"'\\;&|]+))/g)) {
+  for (const command of lines.flatMap(commandsOf)) {
+    for (const [, quoted, bare] of command.matchAll(/\bnode\s+[^\s"';&|]*improve\.mjs\s+(?:"([^"]+)"|([^\s"';&|<]+))/g)) {
       const found = quoted ?? bare;
       if (found && !found.startsWith("--")) target = found;
     }

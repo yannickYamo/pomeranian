@@ -151,7 +151,7 @@ function printTools(routing) {
   const width = Math.max(...needed.map((t) => t.tool.length), 4);
   const partWidth = Math.max(...needed.map((t) => t.part.length), 4);
   console.log(
-    `Required (${needed.length}): these make and judge the look. Use each on the build: the result is drafted from what the session saw run.`,
+    `Required (${needed.length}): these make and judge the look. Use each on the build: the result is drafted from what the session saw run. "Lean" or "fast" drops none: a skip needs the Means or Reference line.`,
   );
   for (const t of needed)
     console.log(`  ${t.part.padEnd(partWidth)}  ${t.tool.padEnd(width)}  ${t.installed ? "" : "not installed: "}${said(t)}`);

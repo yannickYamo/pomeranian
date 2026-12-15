@@ -51,9 +51,9 @@ the detectors do not.
    wrapping (`balance`, `pretty`), tabular numbers, hit areas 44 px on touch (24 px
    with a pointer), consistent shadows and borders.
 7. **motion**, only when motion changed: `review-animations`, then `transitions-polish`.
-8. **verdict.** Someone who did not polish it, and beside it one walk of the top job as
-   the customer. Where the agent can start another agent, that reader is `pomeranian-judge`,
-   and its word is the final one. Fix the top three findings, look once more, stop.
+8. **verdict.** Someone who did not polish it, with one walk of the top job as the
+   customer. Where an agent can be started, that reader is `pomeranian-judge`; its word is
+   final, and no effort level drops it. Fix the top three findings, look once more, stop.
 
 Measure once after the changing steps, the end with `--full`; each detector once; a
 breaking polish is undone. When the
@@ -70,7 +70,7 @@ its fixing tool; `"mode": "evaluate"`.
 Each step is logged with `trace.mjs` (`references/full-pass.md`); a build from a brief
 names that trace in `receipts.review`. Report its card, then the before and after
 pictures of the screens that changed, side by side. A needed step not run is not done. The laws of
-verifying are in the pomeranian skill's `optional/verify.md`.
+verifying are in the pomeranian skill's `optional/verify.md`: the copy beside this skill, never another.
 
 ## What this review does not decide
 

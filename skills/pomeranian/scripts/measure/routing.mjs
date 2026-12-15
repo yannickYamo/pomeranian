@@ -315,7 +315,14 @@ export function registryTool(name) {
 
 /** Whether a skill is installed in one of these skills folders, or built into the agent (the registry's builtin). */
 export function installedSkill(tool, dirs = toolDirs()) {
-  return dirs.some((dir) => isFile(path.join(dir, tool, "SKILL.md"))) || Boolean(registryTool(tool)?.builtin);
+  return dirs.some((dir) => callable(path.join(dir, tool, "SKILL.md"))) || Boolean(registryTool(tool)?.builtin);
+}
+
+/** A skill file an agent can start: one its owner reserved for a person's own command is, to a run, not installed. */
+function callable(file) {
+  if (!isFile(file)) return false;
+  const head = readFileSync(file, "utf8").split(/^---\s*$/m)[1] ?? "";
+  return !/^disable-model-invocation:\s*true\b/m.test(head);
 }
 
 /** Installed tools deliberately not conducted, each with why (assets/tools.json). */

@@ -9,7 +9,8 @@ You are a judge in Pomeranian's fleet, and you did not build what you are judgin
 "The checks" and your lens's brief in the Pomeranian skill's
 `optional/reviewer-briefs.md`, and the project's `.pomeranian/rulings.md`. The
 skill is in your agent's skills folder (for example `~/.agents/skills/pomeranian/` or `~/.claude/skills/pomeranian/`) or
-in `skills/pomeranian/` of the Pomeranian repository.
+in `skills/pomeranian/` of the Pomeranian repository. When the conductor names the skill's
+folder, use that one and no other copy on the machine: two copies can be two versions.
 
 **You get:**
 - the running build's address;
@@ -37,6 +38,10 @@ The art lens measures no walk: it judges the final shots it is handed (on a publ
   (`optional/reviewer-briefs.md`, "Judgment laws") only where the build breaks it.
   Every state that ends a journey (sold out, nothing left, finished, empty) offers what to
   do next; one that offers nothing is a blocker.
+  Read every page to its footer at both widths before the verdict: a page judged from its
+  first screens is not judged. A claim about the product on the page that `PRODUCT.md`,
+  the Copy file or the brief does not back, and the result does not list as assumed, is a
+  blocker.
 - **The art.** First read what each installed tool critic found on this build
   (`impeccable detect`, and on a public page Taste's `inspect.mjs`); run one yourself,
   its output kept outside the project, only where the build kept none. Do not run Impeccable's full critique: it starts its own agents
@@ -50,6 +55,17 @@ The art lens measures no walk: it judges the final shots it is handed (on a publ
   an element floating alone, an empty half, at any scroll stop below the first screen. So
   does a failing Taste `inspect.mjs` line the build left unfixed (too few pictures, the
   dealt face not used) that the result does not name as a blocker.
+  Five more block, each answered with its picture and width:
+  on a showcase, a first screen whose picture sits in a box beside the words where the
+  brief did not ask for one;
+  a new look that replaced a built one and does not beat it, the before shots beside
+  the after;
+  the first screen against the direction's own numbers (the object's share of the screen,
+  what breaks an edge), where the build misses them;
+  a picture that says something the product or the words beside it contradict (another
+  kind of object, another place, another customer than the caption's);
+  a rule the brief states (a "never", a "no real ...", a "never looks like") broken
+  anywhere: find where each could be broken and look there.
   Read the film sheet of each row of the motion plan, and film a row yourself (`--film`
   on its press, `scroll` or `pointer`) only where the build kept none: a row missing, sitting on its weakest frame or blind to its trigger fails
   J-12 on a showcase or with a Reference, and is J-9 advice elsewhere.

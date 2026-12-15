@@ -13,6 +13,8 @@ test("a template in the project is the house, and a second look beside it is a b
     /^House: none found/,
   );
   assert.match(house, /^House: found \(template and brand files design_refs\/; faces Inter\)\. Build on it/);
+  // A brief asking for another look does not remove the house: it competes, and the winner is said first.
+  assert.match(house, /the house improved is still one of the directions: a new one is built only when it beats what is there/);
 });
 
 test("no house and no reference is said at the start, not found at the end", () => {
@@ -61,4 +63,28 @@ test("the run's size is said as information: the usual time and measures, how fa
   assert.match(note, /So far: 12 min since the brief, 3 measure\(s\)\./);
   assert.match(note, /A fresh builder pays from about three separate screens/);
   assert.equal(note.split("\n").length, 1);
+});
+
+test("a design file with nothing built on it is a draft: directions are still dealt", () => {
+  const draft = { ...none, files: ["DESIGN.md"] };
+  assert.match(startNotes({ means }, draft)[0], /^House: DESIGN\.md is here with nothing built on it yet, so it is a draft/);
+  // The brief can say the file is the look to match; then it is the house.
+  assert.match(startNotes({ means, reference: "DESIGN.md, final" }, draft)[0], /^House: found \(DESIGN\.md\)\. Build on it/);
+  // A product built on it (faces and tokens in its styles) is a house whatever the brief says.
+  const built = { ...draft, faces: [["Inter", 9]], colours: ["--ink #111", "--ground #fff", "--line #ddd", "--accent #06f"] };
+  assert.match(startNotes({ means }, built)[0], /^House: found/);
+});
+
+test("what the brief withholds is never made up for by hand", () => {
+  assert.match(startNotes({ means: "no image generation." }, none)[1], /never replaced by a picture or a scene written by hand/);
+});
+
+test("a named bar is weighed in kind, and a showcase leads edge to edge", () => {
+  const notes = (fields) => startNotes({ means, ...fields }, none).slice(2);
+  assert.deepEqual(notes({}), []);
+  assert.deepEqual(notes({ "the bar": "none", register: "app screen (not a showcase)" }), []);
+  const [bar, showcase] = notes({ "the bar": "linear.app, vercel.com.", register: "showcase public page" });
+  assert.match(bar, /^Bar: linear\.app, vercel\.com\. One direction meets it in kind .* never set aside as the category's own/);
+  assert.match(bar, /come from this subject's own world/);
+  assert.match(showcase, /^Showcase: the first screen leads with the world edge to edge/);
 });

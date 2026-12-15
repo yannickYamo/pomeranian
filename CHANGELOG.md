@@ -8,6 +8,17 @@
 - **An empty band is said.** Bare ground filling most of a screen at any stop is a warning, with where it is.
 - **The version is the first line.** `route.mjs`, `improve.mjs` and the measure's report open with it. Each skill and agent carries the version; an install with parts on two versions, or one replaced by an older version in the middle of a run, stops `route.mjs` and `improve.mjs` with the line that fixes it.
 - **One command installs and updates a copy.** `scripts/install.mjs` copies both skills and the four agents from a clone, together, and keeps the installed dependencies.
+- **A design file with nothing built on it is a draft.** `route.mjs` says so, and the directions are still dealt with it as one of them; the brief's Reference line naming it as final makes it the house.
+- **Nobody who built it says ship.** Above a prototype, a self-reviewed "ship" is refused by `result-check.mjs`: with no fresh reader the result is "not yet", stopped by "no reviewer". No effort level drops the judge.
+- **The judge reads to the footer, at both widths,** and three more things block: a first screen that misses the direction's own numbers, a picture that contradicts the product or the words beside it, and a rule of the brief broken anywhere on the page. A product claim nothing backs blocks too.
+- **A direction tool that only criticised has not run.** On a public page the ledger asks for the deal itself (Taste's `draw.mjs`), or the brief's own words naming the look as final.
+- **The closing hook fires only after an improvement.** It reads the commands a session ran, never the guide's own examples, and the review uses the copy of the skill beside it.
+- **A word for less never drops a design tool.** A tool that makes or judges the look is skipped only for what the brief's Means line withholds or its Reference line names, never for "lean" or "fast" in the request.
+- **The result check finds the project from a relative path.** `.pomeranian/result.json`, as the gate names it, no longer has its receipts looked for inside `.pomeranian/`.
+- **A skill reserved for a person is not asked of a run.** One marked for a person's own command counts as not installed, so no run stops on a tool it cannot start.
+- **One order decides a look.** What the owner already said yes to, then the bar the brief names, then the category's average kept out, then novelty. A built house is improved and a new look is shown only when it beats it; a direction in the bar's kind is always weighed; ideas and pictures come from the subject's own world; a showcase leads its first screen edge to edge.
+- **A withheld tool is not replaced by hand.** The start note says to use the routed tool the Means still allows, and the agent treats a caller's method for a picture as a preference.
+- **The agent says what it does by default,** for a public page and for a work screen, and what a caller can give to lift the look. Effort is one table. A run no longer writes an agent's settings into the project.
 - **A bundled project is measured as built.** A folder with a bundler's config is served from its build, never its source; a build older than the source is said, and a missing one stops the run with what to do.
 
 ## 3.3.1
