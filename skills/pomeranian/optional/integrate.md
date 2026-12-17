@@ -39,7 +39,7 @@ same, for machines:
 
 The full schema is `assets/result.schema.json`.
 
-## Trust, checked
+## Checking a result
 
 `scripts/result-check.mjs` checks a result against its receipts, so "measured, nothing failing" is never only typed. A
 result is verified only when a clean measure walked the project as it is now and a fresh judge said ship after it. Every
