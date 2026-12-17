@@ -243,7 +243,10 @@ function begin(target, named, project) {
   const head = read
     ? before.text
     : `The product could not be read in a browser (measure exit ${before.status ?? "none"}); there is no baseline, and the hand-over will say so.\n${before.text}`;
-  console.log([head, "", "THE RULES THAT APPLY (the guide's own sections):", card(markupOf(target)), "", steps(named)].join("\n"));
+  // The steps first: a long baseline and card can push them past what an agent reads.
+  console.log(
+    [steps(named), "", head, "", "THE RULES THAT APPLY (the guide's own sections):", card(markupOf(target)), "", steps(named)].join("\n"),
+  );
   return read ? 0 : 1;
 }
 
