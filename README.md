@@ -1,12 +1,8 @@
 # Pomeranian
 
-**Pomeranian gives any agent that builds software the judgment of a great product designer, the craft of a great front-end engineer, and a real understanding of what makes a customer's day better.**
+**Your coding agent gets the judgment of a great product designer and the craft of a great front-end engineer.**
 
-Agents will soon build most of the world's software. The products people keep will be the ones where someone cared about the person using them. Pomeranian makes that care repeatable, on a new product or on one that already exists.
-
-Pomeranian is a product designer and art director for your coding agent. Ask your agent for a screen, and Pomeranian works out who it's for, what they came to do and what the first screen has to answer. Then it hands each part of the art to the design tool that does that part best, checks the result in a real browser, and has someone who didn't build it decide whether it ships.
-
-It's open source and works with any coding agent that reads skills. It is meant to be wired into your development system (the coding agent, the pipeline or the CI that builds your front end) as its design and UX layer. Your system does the making. Pomeranian tells it which tool, library and skill to use for each part, what best practice to follow, what to check, what to measure in a real browser and who judges the result, and it hands back a result your system can check against its receipts.
+Ask Claude Code, Codex, Cursor or any coding agent that reads skills to build a screen, or to improve one you already have. Pomeranian works out who it is for, what they came to do and what the first screen has to answer. Then it has the best design tools make the look, checks every state in a real browser, and has someone who did not build it decide whether it ships.
 
 [![CI](https://github.com/yannickYamo/pomeranian/actions/workflows/ci.yml/badge.svg)](https://github.com/yannickYamo/pomeranian/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -15,7 +11,28 @@ It's open source and works with any coding agent that reads skills. It is meant 
 
 <p align="center"><a href="assets/before-after.mp4"><img src="assets/before-after.jpg" alt="Two landing pages for the same bike repair service: the one a plain agent made from one prompt, behind, and the one built with Pomeranian, in front" width="820"></a></p>
 
-<p align="center"><b>The same product, with and without it.</b> Pomeranian builds a front end from nothing, or improves one that already exists: the journey first, then the look. <a href="assets/before-after.mp4">Watch the 20-second film.</a></p>
+<p align="center"><b>The same product, with and without it.</b> The journey first, then the look. <a href="assets/before-after.mp4">Watch the 20-second film.</a></p>
+
+<p align="center"><a href="#install">Install</a> · <a href="#use-it">Use it</a> · <a href="#whats-shown-so-far">What it has shown</a> · <a href="EVALS.md">How it was measured</a></p>
+
+## Ask for what you want
+
+> Build the booking screen for a team that shares expensive equipment.
+
+Or point it at what you have already built:
+
+> Our onboarding loses people at step two. Improve it.
+
+That is the whole request. It decides who the screen is for, what leads and what is folded away, builds it, measures it, and tells you what it assumed. What to hand it for the best result is in [Use it](#use-it).
+
+In Claude Code, install it in two lines:
+
+```
+/plugin marketplace add yannickYamo/pomeranian
+/plugin install pomeranian@pomeranian
+```
+
+Codex, Cursor and other agents: see [Install](#install).
 
 ## What the people using your product get
 
@@ -215,7 +232,7 @@ The fresh judge still said not yet, and said why: the turning bike crosses the h
 
 ## Plugging it in
 
-Pomeranian is one small agent with one job, so a writing tool or another agent can hand it the front end. Called by another agent, it never waits on a person.
+It is meant to be wired into your development system (the coding agent, the pipeline or the CI that builds your front end) as its design and UX layer. Your system does the making. Pomeranian tells it which tool, library and skill to use for each part, what to check, what to measure in a browser and who judges the result, and hands back a result your system can check against its receipts. Called by another agent, it never waits on a person.
 
 **In:** `PRODUCT.md`, `DESIGN.md`, the brief, and a Copy line naming the file of words from your writing tool. Your writing tool owns the voice and the words. Pomeranian owns the design, the build, the measure and the review. Supplied words are final: they are placed, never rewritten, and a length that doesn't fit comes back as a decision.
 
@@ -249,6 +266,8 @@ It follows `skills/pomeranian/assets/result.schema.json`. `scripts/result-check.
 Not yet shown: a real eval of its tool choices. That comes from real runs labeled by people. How each result was measured is in [EVALS](EVALS.md).
 
 ## Why we built it
+
+Agents will soon build most of the world's software. The products people keep will be the ones where someone cared about the person using them. Pomeranian makes that care repeatable, on a new product or on one that already exists.
 
 Coding agents build front ends in minutes, and they miss the moments people feel: the answer behind a form, the choice nobody needed, the press with no sign it worked. The decisions behind those moments are rarely written down. We wrote them down, handed the art to the tools that do it best, and check the result in a browser instead of trusting the code.
 
