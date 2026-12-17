@@ -17,6 +17,7 @@
 //
 // Exit: 0; 1 when the page still fails a check or could not be measured; 2 on a usage error.
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -36,40 +37,50 @@ const READER = path.join(".pomeranian", "reader.md");
 const CHECKED = path.join(".pomeranian", "check.txt");
 const SHOTS = path.join(".pomeranian", "shots");
 const VERDICT = path.join(".pomeranian", "judge-walk.md");
-const USAGE = "usage: node improve.mjs <folder | page.html | url> [--check | --done]";
+const DIRECTION = path.join(".pomeranian", "direction.md");
+const SEAL = path.join(".pomeranian", "seal.json");
+const USAGE = "usage: node improve.mjs <folder | page.html | url> [--check | --seal | --done]";
 
 /** The steps of the run, with the project's own commands written out. */
 export const steps = (target) => {
   const self = `node ${path.join(HERE, "improve.mjs")} ${target}`;
   return `
 THE RUN, whole. Read nothing more from the guide unless a line above leaves a question.
-1. Decide, in ${DECISIONS}, in a dozen lines: who it is for and the moment; what hurts; each
-   step they take today and whether it goes, is answered from what the product already has, is
-   done for them with an undo, or is proposed with its reason; what works and is kept (keys,
-   names, saved choices); the look (a screen worked in all day is sleek; the faces and colours
-   it ships are kept). A default people have learned (the order of a list, what opens first,
-   what a key does) is not changed for them: the better one is offered a press away, and said.
-2. Change the product in place with edits: the stylesheet first, then the markup, then the
-   lines of script the journey needs. Do not write a file that exists out again whole: it
-   re-types what works, for minutes. A rewrite is a choice, written in the decisions with its reason.
-3. Write the walk of the main journey as ${WALK}, then:
+1. Decide, in ${DECISIONS}, in a dozen lines: who it is for, where they are and the moment;
+   what hurts; each step they take today and whether it goes, is answered from what the
+   product already has, is done for them with an undo, or is proposed with its reason; what
+   works and is kept (keys, names, saved choices, a brand the product ships on purpose: a
+   design system, a logo, its tokens; a scaffold's defaults are not a brand). A default
+   people have learned (the order of a list, what opens first, what a key does) is not
+   changed for them: the better one is offered a press away, and said.
+2. The direction, from a design tool, before any edit. Load impeccable (shape) for a screen
+   people work in, design-taste-frontend for a public page, and brief it from ${DECISIONS}:
+   the customer, their place and moment, the job, what must stay. Name no style (no colour,
+   face, "quiet" or "sleek"): the tool decides the type, the colour, the composition and the
+   one idea that makes this product itself, from the customer's world. Write what it
+   decided in ${DIRECTION}, its first line "Direction by: <tool>". The look is its call;
+   legibility, contrast and the journey stay yours.
+3. Build the direction and the journey in place, with edits: the stylesheet first, then the
+   markup, then the lines of script the journey needs. Do not write a file that exists out
+   again whole unless the direction changes most of it; then say so in the decisions.
+4. Write the walk of the main journey as ${WALK}, then:
      ${self} --check
    The walk presses the main action twice in a row once, and checks it acted once. The check
    measures what the change needs and saves pictures in ${SHOTS}. Look at two or three,
    fix everything it names and everything you see in one batch, and check again. Three
    checks carry most runs; no other measure command is needed.
-4. One reader who did not build it, and who changes no file. Start one agent
+5. One reader who did not build it, and who changes no file. Start one agent
    (pomeranian-judge where there is one) with this prompt and nothing more:
      Read ${path.join(target, READER)} and do what it says.
-5. Apply its corrections in one batch and check. If it said "not yet", ask the same reader
+6. Apply its corrections in one batch and check. If it said "not yet", ask the same reader
    once whether its blockers are closed; it answers from the changed lines.
-6. ${self} --done
+7. ${self} --done
    It measures the final page, and writes the proof and ${HANDOVER}. Report from that file.
 `.trim();
 };
 
 /** The reader's brief: what to read, the four questions, and the form of the answer. */
-export const readerBrief = () =>
+export const readerBrief = (target = "<folder>") =>
   `
 You are the one reader of an improvement you did not build. Change no file of the product;
 your only write is ${VERDICT}. Everything you need is named here: read no guide file.
@@ -86,16 +97,20 @@ key, a state it skipped), in one script.
 Answer four questions, each from what you saw:
 1. Is the customer's problem really easier? Count the presses of the main task before and now.
 2. Was anything useful lost: a key, an order, a default, a name, a saved choice, a fact on screen?
-3. Does the look reach its bar? Load the impeccable skill once, with critique, and read the two
-   as-loaded pictures with it. A screen worked in all day is sleek and plain.
+3. Does the look reach the bar? Load the impeccable skill once, with critique, on the two
+   as-loaded pictures. Then answer plainly: could this screen belong to any product of its
+   kind? Does its look come from the customer's world and from ${DIRECTION}? Is the main
+   working element designed, or only listed? On a request to make the experience better, a
+   look that could belong to any product is a blocker.
 4. Which corrections are worth most? Three at most, each with where it is and what to do.
 
 Write ${VERDICT} in under 300 words. Its first line is "Verdict: ship" or "Verdict: not yet";
 "not yet" is for a blocker only (the main task fails, something useful was lost, a fault a
-customer would meet). Then the blockers, then the corrections.
+customer would meet, a look that could belong to any product). Then the blockers, then the
+corrections. When the file is written, seal it: node ${path.join(HERE, "improve.mjs")} ${target} --seal. A verdict changed after its seal does not count.
 
 Asked again after fixes: answer only whether each earlier blocker is closed, from the changed
-lines and the newest ${CHECKED}, and rewrite the first line.
+lines and the newest ${CHECKED}, rewrite the first line, and seal it again.
 `.trim();
 
 /** The project folder a target belongs to: its own for a folder or a page, this one for an address. */
@@ -109,6 +124,35 @@ const readJson = (file) => {
   }
 };
 const mtime = (file) => (existsSync(file) ? statSync(file).mtimeMs : 0);
+
+const digest = (file) => createHash("sha256").update(readFileSync(file)).digest("hex");
+
+/** The reader's verdict file, sealed: its name and a hash of its text, so a later edit shows. */
+export function seal(project) {
+  const judgeFile = readdirSync(path.join(project, ".pomeranian")).find((name) => /^judge.*\.md$/.test(name));
+  if (!judgeFile) return null;
+  const record = { file: judgeFile, sha256: digest(path.join(project, ".pomeranian", judgeFile)), at: new Date().toISOString() };
+  writeFileSync(path.join(project, SEAL), `${JSON.stringify(record, null, 1)}\n`);
+  return record;
+}
+
+/** "sealed", "changed after its seal" or "not sealed", for the verdict file `judgeFile`. */
+export function sealState(project, judgeFile) {
+  const record = readJson(path.join(project, SEAL));
+  if (!record || record.file !== judgeFile) return "not sealed";
+  return record.sha256 === digest(path.join(project, ".pomeranian", judgeFile)) ? "sealed" : "changed after its seal";
+}
+
+/** The first line of the direction file ("Direction by: <tool>"), or null when none was written. */
+export function directionBy(project) {
+  const file = path.join(project, DIRECTION);
+  if (!existsSync(file)) return null;
+  return (
+    readFileSync(file, "utf8")
+      .match(/^Direction by:\s*(.+)$/im)?.[1]
+      .trim() ?? "a direction without its tool named"
+  );
+}
 
 /** The newest change to a file of the product itself: the run's own folder and written notes (DESIGN.md, a README) left out. */
 function lastChange(project) {
@@ -138,6 +182,13 @@ export function handover(project, now = new Date(), measuredNow = true) {
         .trim() ?? "no verdict line")
     : null;
   const walked = existsSync(path.join(project, WALK));
+  const sealed = judge ? sealState(project, judgeFile) : null;
+  const direction = directionBy(project);
+  const directionLate =
+    direction &&
+    was &&
+    mtime(path.join(project, DIRECTION)) > mtime(path.join(project, BEFORE_DIR, "report.json")) &&
+    mtime(path.join(project, DIRECTION)) >= lastChange(project);
   const open = [
     !is &&
       "the final page could not be measured by this command: the numbers after the arrow are missing, and nothing here says the page passes",
@@ -148,6 +199,9 @@ export function handover(project, now = new Date(), measuredNow = true) {
       lastChange(project) > mtime(judge) &&
       "the product changed after the reader's answer: the verdict is on the page before those changes",
     !existsSync(path.join(project, DECISIONS)) && `no decisions were written (${DECISIONS})`,
+    !direction && `no design tool set the direction (${DIRECTION}): the look is the builder's own`,
+    directionLate && `the direction was written after the last change to the product: it did not shape the build`,
+    sealed && sealed !== "sealed" && `the reader's verdict is ${sealed}: it does not count`,
   ].filter(Boolean);
   return [
     `# Hand-over, ${now.toISOString().slice(0, 16).replace("T", " ")} UTC`,
@@ -157,7 +211,8 @@ export function handover(project, now = new Date(), measuredNow = true) {
     row("warnings", "warn"),
     row("borrowed parts", "borrowed"),
     "",
-    `The reader: ${verdict ? `${verdict} (${path.relative(project, judge)})` : "none"}`,
+    `The reader: ${verdict ? `${verdict} (${path.relative(project, judge)}, ${sealed})` : "none"}`,
+    `The direction: ${direction ? `by ${direction} (${DIRECTION})` : "none from a design tool"}`,
     `The decisions: ${existsSync(path.join(project, DECISIONS)) ? DECISIONS : "none written"}`,
     `The proof, to open or share: ${is && existsSync(path.join(project, AFTER_DIR, "proof.html")) ? path.join(AFTER_DIR, "proof.html") : "not written"}`,
     "",
@@ -183,7 +238,7 @@ function begin(target, named, project) {
   const since = Date.now() - 1000;
   const before = measured(named, ["--before"]);
   mkdirSync(path.join(project, ".pomeranian"), { recursive: true });
-  writeFileSync(path.join(project, READER), `${readerBrief()}\n`);
+  writeFileSync(path.join(project, READER), `${readerBrief(named)}\n`);
   const read = fresh(path.join(project, BEFORE_DIR, "report.json"), since);
   const head = read
     ? before.text
@@ -218,7 +273,15 @@ export function close(named, project, log = console.log) {
   const text = handover(project, new Date(), measuredNow);
   writeFileSync(path.join(project, HANDOVER), `${text}\n`);
   log(`${ran.text}\n\n${text}`);
-  return measuredNow && !counts(readJson(report).report).fail ? 0 : 1;
+  // Done means measured clean and a sealed "ship" from the reader on the page as it is now.
+  const judgeFile = readdirSync(path.join(project, ".pomeranian")).find((name) => /^judge.*\.md$/.test(name));
+  const judge = judgeFile && path.join(project, ".pomeranian", judgeFile);
+  const shipped =
+    judge &&
+    /^Verdict:\s*ship\b/im.test(readFileSync(judge, "utf8")) &&
+    sealState(project, judgeFile) === "sealed" &&
+    lastChange(project) <= mtime(judge);
+  return measuredNow && !counts(readJson(report).report).fail && shipped ? 0 : 1;
 }
 
 /** The shell commands a transcript line ran: a file read, or the guide's own text, is not one. */
@@ -279,6 +342,11 @@ function main(argv) {
   const named = onDisk(target) ? path.resolve(target) : target;
   const project = projectOf(target);
   if (!startCheck(project)) return 2;
+  if (argv.includes("--seal")) {
+    const record = seal(project);
+    console.log(record ? `Sealed ${record.file} (${record.sha256.slice(0, 12)}).` : "No judge file in .pomeranian to seal.");
+    return record ? 0 : 1;
+  }
   if (argv.includes("--done")) return close(named, project);
   if (argv.includes("--check")) return check(named, project);
   return begin(target, named, project);

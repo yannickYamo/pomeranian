@@ -129,7 +129,8 @@ paid template libraries. An MCP loads only for its job.
 
 ## Briefing each tool
 
-Translate the brief into each tool's format; never paste it whole. The world sentence and
+Translate the brief into each tool's format; never paste it whole. Never a style word
+("quiet", "sleek", a colour): the tool decides the look. The world sentence and
 the bar travel with every brief; the tool's questions are answered from the brief. **With
 nobody to answer, each tool runs its unattended path, never skipped:** Impeccable
 code-first (`"buildPath": "code"`), Taste's `draw.mjs` (one direction, written into the

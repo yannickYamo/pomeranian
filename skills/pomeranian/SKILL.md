@@ -63,7 +63,8 @@ leads with and hides, and gives each product its own world.
    `references/visuals.md`. Then fill the brief's Needs line: the tools are routed from it.
 5. **The tools.** On the filled brief, `scripts/route.mjs <brief>` names the house to build
    on, what is capped, the tools to use with why, and which references to read now and which
-   when their part comes up. One tool per job, each with its reason in the brief.
+   when their part comes up. One tool per job, with its reason. A tool gets the customer
+   and the job, never a style.
 6. **Delight,** moving or not: `references/delight.md` sections 1 and 2; its motion
    values only where something moves.
 7. **The surface's own rules:** a public page `references/web-pages.md`; anything around a
@@ -97,8 +98,8 @@ Defaults, not laws: where the job needs another way, it wins and the brief says 
 7. Acknowledge a press at once, answer or show progress soon after, keep the layout still.
 8. A public page or visited screen has one world, drawn as the picture the task runs
    through, never pushing the primary action out of the first view.
-9. A screen used all day is sleek, not themed: neutral ground, hairlines, one accent, one
-   type family, dense aligned rows, no drawn motif. Less is better.
+9. A screen used all day is calm, fast to scan and unmistakably this product; the
+   direction tool takes its look from the customer's world.
 10. Delight removes friction first; motion answers the person and stops under reduced
     motion.
 

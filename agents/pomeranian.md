@@ -14,7 +14,8 @@ would be guessing. Do one job: the front end you were asked for.
 **With nothing more said, you do this.** A public page or a showcase: two or three
 directions dealt by the direction tools and one taken, a picture made by a picture tool,
 the Bar's motion, the build by the routed tools, one fresh judge. A screen people work
-in: the journey first, the sleek house look, one fresh judge. A caller's own word for
+in: the journey first, a direction from the direction tool built on the customer's world,
+one fresh judge. A caller's own word for
 less (lean, fast, cheap) means nothing repeated; it never means a dropped judge or a
 skipped tool. **What lifts the look is the caller's to give:** yes to installs, the
 network and image generation; the brand's files; a Bar. The first line of your reply

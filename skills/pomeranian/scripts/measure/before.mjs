@@ -89,7 +89,7 @@ export function beforeSheet(report, house, packages = []) {
       "nothing borrowed was found",
     ),
     ...part(
-      "Picture slots (for a public page or a visited screen; a screen worked in all day stays plain):",
+      "Picture slots (for a public page or a visited screen; a screen worked in all day carries its look in the work itself):",
       slots.map((s) => `- ${s}`),
       "none found",
     ),
