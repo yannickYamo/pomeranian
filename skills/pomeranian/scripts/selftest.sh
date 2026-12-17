@@ -735,7 +735,7 @@ expect "reach.html --summary" "**3 failing check(s)"
 expect "reach.html --summary" "| 390 | as loaded | the viewport meta blocks zoom"
 use reach-good
 expect "reach.html?good" "0 failing check(s)"
-expect "reach.html?good --axe absent" "WARN axe was asked for and not run"
+refuse "reach.html?good --axe, read from the skill's own copy" "axe was asked for and not run"
 out="$work/reach-good.md"
 expect "reach.html?good --summary" "No measurable law is broken at 1280 and 390 px."
 use axe
@@ -1064,8 +1064,9 @@ select_eval "$work/picks-unknown.json"
 site="$work/site"
 mkdir -p "$site" && cp "$here/fixtures/borrowed.html" "$site/index.html"
 pack="$(cd "$work" && node "$here/improve.mjs" "$site" 2>&1)"
-echo "$pack" | grep -q "^Before: http://127.0.0.1:[0-9]*/index.html" || { echo "improve: the folder was not served and read"; status=1; }
-echo "$pack" | grep -q "THE RULES THAT APPLY" || { echo "improve: the card was not printed"; status=1; }
+grep -q "^Before: http://127.0.0.1:[0-9]*/index.html" "$site/.pomeranian/baseline.txt" || { echo "improve: the folder was not served and read"; status=1; }
+[ -s "$site/.pomeranian/rules.md" ] || { echo "improve: the rules that apply were not written"; status=1; }
+[ "$(echo "$pack" | wc -l)" -lt 60 ] || { echo "improve: the first answer is long enough to be read in part"; status=1; }
 echo "$pack" | grep -q "improve.mjs $site --done" || { echo "improve: the steps do not name the closing command"; status=1; }
 [ -f "$site/.pomeranian/before/sheet.md" ] || { echo "improve: the baseline was not kept in the project"; status=1; }
 [ -f "$site/.pomeranian/reader.md" ] || { echo "improve: the reader's brief was not written"; status=1; }

@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- **The design lead gets the whole assignment.** Improving a product routes its lead and the specialists its parts call for (`improve.mjs --lead`), writes the product's context into the lead's own `PRODUCT.md`, and gives the lead the whole redesign to run its own way: its discovery and alternatives, the direction, the build and its review. Pomeranian keeps the person, the journey and the proof. A `PRODUCT.md` the owner wrote is kept.
+- **The look is the lead's, never a house style.** The work-screen recipe (neutral ground, hairlines, one accent) is gone. A screen worked in all day is calm, fast to scan and unmistakably this product; tools are briefed with the customer and the job, never a style word.
+- **The journey bar is less work, not no more work.** The decisions name each action of the frequent journey that can disappear, be answered from what the product has, or be done for the person with an undo, and why each one left stays.
+- **What the lead did is read from the session.** The hand-over says whether the lead was given the whole assignment before the build, or only asked to plan, critique or refine; a redesign it did not shape is not done. A redesign edited before its lead is commissioned is told so once; a fix says so in its decisions and goes on.
+- **Accessibility is checked on every improvement.** The baseline, each check and the final measure run axe, from the project's copy or the one the skill now ships; a page axe could not read is said to be unverified.
+- **The reader judges the outcome and seals its verdict.** A look that could belong to any product, or that slows the main task, blocks a redesign. A verdict changed after its seal, or older than the last change, does not count; done needs a sealed ship on the final page.
+- **The first answer is short.** `improve.mjs` prints the steps; the findings and the guide's sections that apply go to `.pomeranian/baseline.txt` and `.pomeranian/rules.md`. A walk saved under another name is found and used.
+
 ## 3.4.0
 
 - **A page that scrolls is always scrolled.** Any page taller than a screen and a half is swept top to end with no flag, on a new build and on an improvement alike. `--page` and `--sweep` now add only the timing checks.

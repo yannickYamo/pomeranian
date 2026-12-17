@@ -16,6 +16,9 @@ import path from "node:path";
 import { isMain } from "./measure/main.mjs";
 import { readLines } from "./measure/tool-use.mjs";
 import { commands } from "./run-gate.mjs";
+import { callsOf, commissionOf } from "./measure/commission.mjs";
+import { improving, scopeOf } from "./improve.mjs";
+import { located, onDisk } from "./measure/serve.mjs";
 
 export const ROUTE_FIRST = "Pomeranian: a build starts from its routed brief";
 /** Fresh judges a build gets: one, and one more after a fix; twice that when the brief asks for a thorough run. */
@@ -26,6 +29,7 @@ const ROUTED = /\broute\.mjs\s+(?!--(?:effects|tool|table|help)\b)[^\s|;&]/;
 const BRIEF = /brief[^/]*\.md$/i;
 // An existing product improved through improve.mjs has its steps from that command: no brief is routed.
 const IMPROVES = /\bimprove\.mjs\b/;
+export const LEAD_FIRST = "Pomeranian: a redesign's look comes from its commissioned design lead";
 // A shell command that builds or measures: a front-end file written by a redirect, or the measure run on an address.
 const BUILDS = />\s*["']?[^\s"'|;&<>]+\.(html?|css|jsx?|tsx?|vue|svelte)\b|\bmeasure\.mjs\s+["']?https?:/i;
 
@@ -107,7 +111,7 @@ export function note(input, lines) {
     if (!BUILDS.test(String(call.command ?? ""))) return null;
   } else if (!/^(Write|Edit)$/.test(input.tool_name) || BRIEF.test(file) || file.includes(`${path.sep}.pomeranian${path.sep}`)) return null;
   const runs = commands(lines);
-  if (runs.some((run) => IMPROVES.test(run.command))) return null;
+  if (runs.some((run) => IMPROVES.test(run.command))) return improveNote(input, lines, file);
   const brief = runs.findLast((run) => run.brief)?.brief;
   if (!brief && !skillLoaded(lines)) return null;
   const said = (text) => lines.some((line) => line.includes(text));
@@ -120,6 +124,26 @@ export function note(input, lines) {
     ? `node <pomeranian>/skills/pomeranian/scripts/route.mjs ${brief}`
     : "the brief (assets/BRIEF.md is its shape) goes to .pomeranian/BRIEF.md, then node <pomeranian>/skills/pomeranian/scripts/route.mjs .pomeranian/BRIEF.md";
   return `${ROUTE_FIRST}, and this one is not routed yet: ${how}\nIt names the house to build on, the tools for each part and what ends the run, so nothing is run afterwards only to fill the record. Said once; this call went through.`;
+}
+
+/**
+ * An improve run's note, once: a redesign's product is being changed and no design lead has
+ * been given the whole assignment yet. A fix, the run's notes and PRODUCT.md are let be.
+ */
+export function improveNote(input, lines, file) {
+  if (/\.md$/i.test(file) || lines.some((line) => line.includes(LEAD_FIRST))) return null;
+  const target = improving(lines);
+  if (!target) return null;
+  const named = path.resolve(input.cwd ?? ".", target);
+  const project = onDisk(named) ? located(named).root : path.resolve(input.cwd ?? ".");
+  if (!existsSync(path.join(project, ".pomeranian", "decisions.md")) || scopeOf(project) === "fix") return null;
+  const found = commissionOf(callsOf(lines));
+  if (found.kind === "commission") return null;
+  const asked =
+    found.kind === "none"
+      ? "no design lead has been commissioned"
+      : `${found.lead} was asked only for a ${found.kind === "planning" ? "plan" : found.kind}`;
+  return `${LEAD_FIRST}, and ${asked}: node <pomeranian>/skills/pomeranian/scripts/improve.mjs ${target} --lead prints its whole assignment. A fix says "Scope: fix" in the decisions and goes on. Said once; this call went through.`;
 }
 
 function main() {

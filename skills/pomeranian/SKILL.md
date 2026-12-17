@@ -44,7 +44,7 @@ leads with and hides, and gives each product its own world.
    `DESIGN.md`: its Patterns and Corrections are the product's memory, and a new screen
    follows them. What it ships (`scripts/house.mjs`) is the brand, never a tell.
    **A product that exists:** `node scripts/improve.mjs <folder or url>` reads it and
-   prints the whole run (findings, the rules that apply, six steps to a hand-over).
+   prints six steps to a hand-over; a redesign's look goes to the design lead it routes.
    Follow what it prints, not the path below: name the kind of problem before the look
    changes, keep what customers have learned, change it in place.
 2. **The customer.** `references/customer.md`: six questions, each with your suggested

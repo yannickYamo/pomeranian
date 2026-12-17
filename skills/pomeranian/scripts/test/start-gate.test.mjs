@@ -95,3 +95,24 @@ test("an existing product improved through improve.mjs is not told to route a br
   assert.match(note(write, [skill]) ?? "", /routed brief/);
   assert.equal(note(write, [skill, improving]), null);
 });
+
+test("a redesign edited before its lead is commissioned is told once; a fix and a commissioned lead are let be", async () => {
+  const { mkdirSync, mkdtempSync, writeFileSync } = await import("node:fs");
+  const os = await import("node:os");
+  const path = await import("node:path");
+  const { LEAD_FIRST } = await import("../start-gate.mjs");
+  const root = mkdtempSync(path.join(os.tmpdir(), "gate-"));
+  mkdirSync(path.join(root, ".pomeranian"));
+  writeFileSync(path.join(root, "index.html"), "<p>page</p>");
+  writeFileSync(path.join(root, ".pomeranian", "decisions.md"), "Scope: redesign\n");
+  const started = use("Bash", { command: `node /x/skills/pomeranian/scripts/improve.mjs ${root}` });
+  const edit = { tool_name: "Edit", tool_input: { file_path: path.join(root, "styles.css") } };
+  assert.match(note(edit, [started]) ?? "", /no design lead has been commissioned: .*improve\.mjs .* --lead/);
+  const planned = use("Skill", { skill: "impeccable", args: "shape a direction, no code" });
+  assert.match(note(edit, [started, planned]) ?? "", /impeccable was asked only for a plan/);
+  assert.equal(note(edit, [started, told(`${LEAD_FIRST}, and`)]), null);
+  assert.equal(note({ tool_name: "Write", tool_input: { file_path: path.join(root, "PRODUCT.md") } }, [started]), null);
+  assert.equal(note(edit, [started, use("Skill", { skill: "impeccable", args: "Redesign it for the people in PRODUCT.md." })]), null);
+  writeFileSync(path.join(root, ".pomeranian", "decisions.md"), "- **Scope:** fix\n");
+  assert.equal(note(edit, [started]), null);
+});
