@@ -2,7 +2,7 @@
 // pomeranian: improve a product that already exists, in a handful of steps.
 //
 //   node improve.mjs <folder | page.html | url>           read it, and print the steps (the findings and rules go to files)
-//   node improve.mjs <folder | page.html | url> --lead    run by the design lead: write PRODUCT.md, name the specialists
+//   node improve.mjs <folder | page.html | url> --lead    after the decisions: route the design lead once, write its brief, print the agent to start
 //   node improve.mjs <folder | page.html | url> --check   measure the change so far, axe included: what still fails, and pictures
 //   node improve.mjs <folder | page.html | url> --seal    seal the reader's verdict
 //   node improve.mjs <folder | page.html | url> --done    measure the result, write the proof and the hand-over
@@ -26,7 +26,7 @@ import { fileURLToPath } from "node:url";
 import { card, markupOf } from "./card.mjs";
 import { commissionLine, commissionOf, sessionCalls, sessionRecord } from "./measure/commission.mjs";
 import { route } from "./measure/routing.mjs";
-import { LEAD_AGENTS, LEAD_BRIEF, PRODUCT, chosenOf, commission, leadBrief, productFile, startLead, team } from "./measure/lead.mjs";
+import { LEAD_AGENTS, PRODUCT, beforeOf, commission, handOver, productFile, team } from "./measure/lead.mjs";
 import { counts, gathered } from "./measure/before.mjs";
 import { isMain } from "./measure/main.mjs";
 import { readLines } from "./measure/tool-use.mjs";
@@ -34,7 +34,7 @@ import { AFTER_DIR, BEFORE_DIR } from "./measure/options.mjs";
 import { located, onDisk } from "./measure/serve.mjs";
 import { startCheck } from "./version.mjs";
 
-export { LEAD_AGENTS, commission, leadBrief, productFile, team };
+export { LEAD_AGENTS, commission, productFile, team };
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WALK = path.join(".pomeranian", "walk.mjs");
@@ -50,10 +50,13 @@ const CARD = path.join(".pomeranian", "rules.md");
 const USAGE = "usage: node improve.mjs <folder | page.html | url> [--lead | --check | --seal | --done]";
 
 /** The steps of the run, with the project's own commands written out. */
-export const steps = (target, chosen = { tool: "impeccable", agent: LEAD_AGENTS.impeccable }) => {
+export const steps = (target) => {
   const self = `node ${path.join(HERE, "improve.mjs")} ${target}`;
-  const second = `2. A redesign: the design lead builds it. ${startLead(target, chosen)}
-   A fix: make it directly, with edits.`;
+  const second = `2. A redesign: run ${self} --lead
+   It routes the design lead from your decisions and the product as measured, writes
+   ${PRODUCT} and the lead's brief, and prints the agent to start: start it. The lead builds
+   the look; you check that the journey in the decisions is the one built. A fix: make it
+   directly, with edits.`;
   return `
 THE RUN, whole. What the page fails is in ${BASELINE}; the guide's sections that apply are in
 ${CARD}: open them when a step needs them.
@@ -253,26 +256,13 @@ function begin(target, named, project) {
   // The findings and the rules go to files: a long answer is read in part, and the steps are what must be read.
   writeFileSync(path.join(project, BASELINE), `${head}\n`);
   writeFileSync(path.join(project, CARD), `${card(markupOf(target))}\n`);
-  const chosen = leadFor(markupOf(target));
-  writeFileSync(path.join(project, LEAD_BRIEF), `${leadBrief(named, chosen?.tool)}\n`);
   const failing = read ? counts(readJson(path.join(project, BEFORE_DIR, "report.json")).report).fail : null;
   const summary = read ? `The page as it is: ${failing} failing check${failing === 1 ? "" : "s"} (${BASELINE}).` : head.split("\n")[0];
-  console.log([summary, "", steps(named, chosen)].join("\n"));
+  console.log([summary, "", steps(named)].join("\n"));
   return read ? 0 : 1;
 }
 
-/** The router's design lead for an existing product, from what its markup shows; its agent when it has one. */
-export function leadFor(markup = "") {
-  const needs = [
-    /<form\b|<input\b/i.test(markup) && "form",
-    /<table\b/i.test(markup) && "table",
-    /<canvas\b|<svg\b[^>]*chart/i.test(markup) && "chart",
-    /<dialog\b/i.test(markup) && "dialog",
-  ].filter(Boolean);
-  return chosenOf(team(route(`- **Needs:** ${needs.join(", ")}\nAn existing product, redesigned.`).tools).lead);
-}
-
-/** --lead, run by the lead: PRODUCT.md written from the decisions, the specialists for this product named. */
+/** --lead, once the decisions are written: the one routing of the lead, its brief written, the agent to start printed. */
 function lead(named, project) {
   const file = path.join(project, DECISIONS);
   if (!existsSync(file)) {
@@ -284,18 +274,9 @@ function lead(named, project) {
     return 0;
   }
   const decisions = readFileSync(file, "utf8");
-  const { missing, contributors, covered } = team(route(`${decisions}\nAn existing product, redesigned.`).tools);
-  const productPath = path.join(project, PRODUCT);
-  writeFileSync(productPath, productFile(existsSync(productPath) ? readFileSync(productPath, "utf8") : "", decisions));
-  const lines = [`${PRODUCT} now carries the decisions; an owner's own text in it is kept.`, ""];
-  if (missing) lines.push(`No design lead is installed (the router names ${missing.tool}; install: route.mjs --tool ${missing.tool}).`);
-  if (contributors.length) {
-    lines.push("", "SPECIALISTS, each when its part comes up and the lead has not already covered it:");
-    for (const c of contributors) lines.push(`- ${c.part}: ${c.tool} — ${String(c.why).split(" | ")[0]}`);
-  }
-  if (covered.length)
-    lines.push("", `The lead's own process covers ${covered.join(", ")}: call one only for a finding its review left open.`);
-  console.log(lines.join("\n"));
+  // An existing product, said to the router as a fact: its baseline, or an empty one when it was not read.
+  const before = beforeOf(project) ?? { counts: { fail: 0, warn: 0, borrowed: 0, slots: 0 }, findings: [] };
+  console.log(handOver(route(decisions, undefined, "", before), project, file, decisions, false));
   return 0;
 }
 

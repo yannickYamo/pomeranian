@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.5.1
+
+- **The design lead is routed once, when the decisions exist.** Improving a product no longer picks a lead from the page's markup at the first call: `improve.mjs --lead`, run after the decisions, routes it from them and the measured product, writes its brief and prints the agent to start, the same hand-off a new build gets from `route.mjs`. A public page with a form could be given one lead first and another later; now there is one answer.
+- **An existing product is told to the router as a fact.** The improvement passes its baseline (or an empty one when the page could not be read), so a Needs line can no longer hide that the product exists.
+- **Everyday words find their piece.** "Pulls toward the cursor" finds the magnetic button, "scrolling logos" the logo marquee, and colours for several categories the dataviz palette: 33 of 35 requests now have an accepted piece in the first three.
+
 ## 3.5.0
 
 - **The design lead runs as an agent with its tool as its method.** Two new agents, `pomeranian-lead-impeccable` and `pomeranian-lead-taste`, start with Impeccable or Taste preloaded as their whole instructions. Improving a product routes its lead at the first call, writes its brief to `.pomeranian/lead.md`, and starts that agent: the lead writes the product's context into its own `PRODUCT.md` (`improve.mjs --lead`, which also names the specialists the product's parts call for) and runs its own process, examples and alternatives included. Pomeranian keeps the person, the journey and the proof; an owner's own `PRODUCT.md` is kept.

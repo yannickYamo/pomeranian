@@ -2,8 +2,10 @@
 // the person, the screens, the journey and the proof; the look is the lead's, made by one agent
 // that has its tool (Impeccable or Taste) preloaded and runs it whole. This module routes the
 // lead, writes its brief and the product's context, and says how to start it.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { gathered } from "./before.mjs";
 import { registryTool } from "./routing.mjs";
 
 const SCRIPTS = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -69,26 +71,16 @@ const specialists = ({ contributors = [], covered = [] }) => [
 ];
 
 /**
- * The lead's brief. On an existing product its first step writes PRODUCT.md from the decisions
- * (improve.mjs --lead); on a new build PRODUCT.md is already written from the brief, and the
- * specialists come with it.
+ * The lead's brief: what to read (the brief or the decisions, which PRODUCT.md now carries), the
+ * specialists the product's parts call for, and the whole assignment in its own way.
  */
-export function leadBrief(target, tool, build = null) {
-  const first = build
-    ? [
-        `1. Read ${build.brief}: who it is for, the screens, what each leads with and hides, and the`,
-        `   journey; ${PRODUCT} carries it. The specialists its parts call for:`,
-        ...specialists(build),
-      ]
-    : [
-        `1. Run: node ${path.join(SCRIPTS, "improve.mjs")} ${target} --lead`,
-        `   It writes the product's context, from Pomeranian's decisions, into ${PRODUCT}, and names`,
-        "   the specialists this product's parts call for.",
-      ];
+export function leadBrief(target, tool, { brief, contributors = [], covered = [], build = false } = {}) {
   return [
     `You are the design lead for ${target}${tool ? `, and ${tool} is your method` : ""}.`,
-    ...first,
-    `2. ${commission(tool, target, Boolean(build))}`,
+    `1. Read ${brief}: who it is for, ${build ? "the screens, what each leads with and hides, " : "what stays, "}and the`,
+    `   journey; ${PRODUCT} carries it. The specialists its parts call for:`,
+    ...specialists({ contributors, covered }),
+    `2. ${commission(tool, target, build)}`,
     "   Use your method's own examples and its dealing step; never settle on the first idea.",
     `3. Each effect, motion or component you choose: node ${path.join(SCRIPTS, "route.mjs")} --find "<it, in plain words>"`,
     "   names the exact piece in the installed tools, with how to use it; build from that piece,",
@@ -97,6 +89,33 @@ export function leadBrief(target, tool, build = null) {
     "4. Return in under 200 words: the direction and the alternatives it beat, the files you",
     `   ${build ? "made" : "changed"}, and anything in the journey you did not build.`,
   ].join("\n");
+}
+
+/**
+ * The one hand-off, on both paths, made once the customer and the journey are written: the
+ * routing's lead and specialists, PRODUCT.md and the lead's brief written, and the lines that
+ * start the lead. `briefFile` is the brief (a new build) or the decisions (an existing product).
+ */
+export function handOver(routing, project, briefFile, text, build) {
+  const crew = team(routing.tools, routing.surface);
+  const missing = crew.missing ? ` (the router names ${crew.missing.tool}; install: route.mjs --tool ${crew.missing.tool})` : "";
+  if (!crew.lead) return `THE LOOK: ${startLead(project, null, build)}${missing}`;
+  mkdirSync(path.join(project, ".pomeranian"), { recursive: true });
+  const product = path.join(project, PRODUCT);
+  writeFileSync(product, productFile(existsSync(product) ? readFileSync(product, "utf8") : "", text));
+  const brief = { brief: path.resolve(briefFile), contributors: crew.contributors, covered: crew.covered, build };
+  writeFileSync(path.join(project, LEAD_BRIEF), `${leadBrief(project, crew.lead.tool, brief)}\n`);
+  return `THE LOOK: the design lead builds it.\n${startLead(project, chosenOf(crew.lead), build)}`;
+}
+
+/** An existing product's baseline as the router takes it, from its --before measure; null when it was never read. */
+export function beforeOf(project) {
+  try {
+    const { counts, report } = JSON.parse(readFileSync(path.join(project, ".pomeranian", "before", "report.json"), "utf8"));
+    return { counts, findings: [...gathered(report, "fail"), ...gathered(report, "warn")].map(({ key }) => key) };
+  } catch {
+    return null;
+  }
 }
 
 /** How the session hands the look to the lead: the agent and its one-line prompt, or what stands in. */

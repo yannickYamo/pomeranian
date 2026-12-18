@@ -341,7 +341,7 @@
     {
       "name": "magnetic button",
       "kind": "pointer",
-      "words": ["magnetic button", "magnetic"],
+      "words": ["magnetic button", "magnetic", "pulls toward the cursor", "follows the pointer"],
       "tool": "animate",
       "skill": "animate",
       "practice": "a few pixels toward the pointer, spring back, none on touch",
@@ -417,7 +417,7 @@
     {
       "name": "logo marquee",
       "kind": "layout",
-      "words": ["marquee", "logo wall", "logo carousel"],
+      "words": ["marquee", "logo wall", "logo carousel", "logo strip", "scrolling logos"],
       "tool": "floor",
       "practice": "real customers only, paused on hover and under reduced motion",
       "not": "invented logos"
