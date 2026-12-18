@@ -1,7 +1,7 @@
 // Tool routing from the brief, the ledger result-check holds a run to, and the report across runs.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -396,12 +396,17 @@ test("a named pattern is drawn on the floor, with the connected pattern tool as 
 
 test("the router's answer stays short: it is read again on every turn after it", () => {
   const script = path.join(path.dirname(fileURLToPath(import.meta.url)), "../route.mjs");
-  const out = execFileSync(process.execPath, [script, fixture("brief-app.md")], {
+  // Routing writes the lead's brief beside the brief: a copy keeps the fixtures clean.
+  const dir = mkdtempSync(path.join(tmpdir(), "route-"));
+  copyFileSync(fixture("brief-app.md"), path.join(dir, "brief-app.md"));
+  const out = execFileSync(process.execPath, [script, path.join(dir, "brief-app.md")], {
     encoding: "utf8",
     env: { ...process.env, POMERANIAN_TOOLS: tools[0] },
   });
   assert.ok(out.split(/\s+/).length < 450, `${out.split(/\s+/).length} words`);
   assert.match(out, /^Required \(\d+\)/m);
+  assert.match(out, /^THE LOOK: /m);
+  assert.ok(existsSync(path.join(dir, ".pomeranian", "lead.md")) || /No design lead is installed/.test(out));
   assert.match(out, /^ {2}read now: references\/customer\.md, references\/screens\.md, references\/look\.md/m);
   assert.match(out, /read when you reach it: .*tools\.md/);
   // What the last check holds the run to is said here, at the start, with the command that drafts the record.

@@ -6,7 +6,7 @@ asks of their work and how it judges it. Who the product is for is in `customer.
 what each screen must answer is in `screens.md`. The look never moves the answer: it
 stays first and readable, and the screen around it is art.
 
-Type, spacing and layout craft belong to the tools: Impeccable `typeset` and `layout`,
+Type, spacing and layout craft belong to the tools: Impeccable's process,
 Taste's `type.md`, `layout.md`, `colour.md` and `imagery.md`. This file does not
 restate them.
 
@@ -40,9 +40,8 @@ Before any screen, write it in the brief:
 **The world is the picture.** On a public page or a visited screen it leads the first
 screen, roughly 35 to 55% of it at both widths, and the main task runs through it: people
 pay by tapping their plate on a drawn table. A world shown as a column, a thin line per
-row or a tag beside the headline was written, not drawn. This craft is Pomeranian's own:
-one idea from the subject, drawn large, in committed colour and type; the tools then
-polish it.
+row or a tag beside the headline was written, not drawn. Pomeranian asks for it in the brief: one
+idea from the subject, drawn large, in committed colour and type; the tool makes it.
 
 Find it in the customer card, in this order: the object already in their hands (a jar of
 coins, a paper ticket, a key); the place where the moment happens (a track, a market
@@ -50,13 +49,11 @@ stall, a workshop bench); the craft or tradition of the field (a timetable, a le
 map, a type specimen); the feeling after success (calm, pride, relief), which sets the
 tempo and the temperature of the palette.
 
-A screen worked in all day takes no drawn world. Its look is restraint, the way the
-best work tools look (Linear, Stripe): a neutral ground, hairlines instead of boxes, one
-accent kept for the primary action and the selected state, one type family in few
-sizes, tabular figures, dense aligned rows, status as a dot and a word. Its own is the
-working element showing real data precisely (the queue, the ledger, the map), never a
-themed object, a display face or a texture. Less is better; a drawn world only when the
-brief asks. On any surface the answer and the primary
+A screen worked in all day takes its look from the customer's world, carried by the
+work itself (a swim school's classes read like the timetable by the pool). It is calm,
+fast to scan and unmistakably this product. The direction tool chooses type, colour and
+composition; the working element shows real data precisely, colour means something, and
+nothing decorates against the task. On any surface the answer and the primary
 action (a queue's reply box) are on the first screen at every width, picture or not; on
 a phone the task comes before or inside the picture, never after a screenful of it.
 
@@ -116,7 +113,7 @@ pictures what is bought. Write it in `DESIGN.md` and offer it as an open decisio
 
 In order: the project's `DESIGN.md` or brand file, inside which the product still gets a
 world; a reference the owner names (`from-a-reference.md`), followed faithfully, with the
-brand file still winning on colour, face and voice; else directions dealt by the tools
+brand file still winning on colour, face and voice; else directions dealt by the design lead
 from the brief, one kept and written into `DESIGN.md`, the brand from then on.
 Never the first palette, face or layout that comes to mind.
 
@@ -134,8 +131,8 @@ Two surfaces use one recipe at two volumes and one tokens file.
 
 - **Ground first.** White is a choice. Pick lightness before hue, and test the smallest
   text and the primary button on it before committing. A consumer product with one job
-  per screen may take a flat saturated ground; a tool keeps it calm and puts colour on
-  state.
+  per screen may take a flat saturated ground; a tool stays calm to scan, its colour chosen
+  from the customer's world.
 - **One accent, one role** (the next action, or what is live). Danger and success never
   double as it.
 - **OKLCH, in semantic slots:** ground, surface, raised, line, text, text-quiet, accent,

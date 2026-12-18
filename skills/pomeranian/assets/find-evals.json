@@ -1,0 +1,498 @@
+{
+  "about": "Requests in a person's words, each with the pieces a designer would accept. scripts/find-eval.mjs scores how often one is in the first three answers of route.mjs --find. A piece is matched by its tool and a word of its title; `online` marks those answered from the online registries and the effect catalogue alone, which a copy with no tools installed must still answer.",
+  "cases": [
+    {
+      "want": "dithering animation on text",
+      "accept": [
+        [
+          "react-bits",
+          "dither"
+        ],
+        [
+          "react-bits",
+          "ascii"
+        ],
+        [
+          "*",
+          "effect: dithering"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "a number that ticks up when it changes",
+      "accept": [
+        [
+          "transitions-dev",
+          "number"
+        ],
+        [
+          "numberflow",
+          "rolling number"
+        ],
+        [
+          "react-bits",
+          "count"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "count up statistics when they scroll into view",
+      "accept": [
+        [
+          "react-bits",
+          "countup"
+        ],
+        [
+          "numberflow",
+          "rolling number"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "text that scrambles then decrypts",
+      "accept": [
+        [
+          "react-bits",
+          "decrypted"
+        ],
+        [
+          "react-bits",
+          "scrambled"
+        ],
+        [
+          "*",
+          "text scramble"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "animated gradient headline text",
+      "accept": [
+        [
+          "react-bits",
+          "gradient"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "button that pulls toward the cursor",
+      "accept": [
+        [
+          "react-bits",
+          "magnet"
+        ],
+        [
+          "*",
+          "magnetic button"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "card that tilts in 3d on hover",
+      "accept": [
+        [
+          "react-bits",
+          "tilted"
+        ],
+        [
+          "transitions-dev",
+          "tilt"
+        ],
+        [
+          "*",
+          "tilt card"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "infinite scrolling logo strip",
+      "accept": [
+        [
+          "react-bits",
+          "logoloop"
+        ],
+        [
+          "*",
+          "logo marquee"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "cursor trail effect",
+      "accept": [
+        [
+          "react-bits",
+          "cursor"
+        ],
+        [
+          "*",
+          "pointer trail"
+        ],
+        [
+          "*",
+          "fluid cursor"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "particles background behind the hero",
+      "accept": [
+        [
+          "react-bits",
+          "particles"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "split text reveal letter by letter",
+      "accept": [
+        [
+          "react-bits",
+          "splittext"
+        ],
+        [
+          "gsap-plugins",
+          "text"
+        ],
+        [
+          "epic-design",
+          "text"
+        ],
+        [
+          "transitions-dev",
+          "texts reveal"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "confetti when the order is placed",
+      "accept": [
+        [
+          "*",
+          "confetti"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "frosted glass card",
+      "accept": [
+        [
+          "*",
+          "glassmorphism"
+        ],
+        [
+          "liquid-glass-design",
+          "glass"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "hand-drawn underline under a word",
+      "accept": [
+        [
+          "*",
+          "hand-drawn"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "pin a section while the page scrolls",
+      "accept": [
+        [
+          "gsap-scrolltrigger",
+          "pin"
+        ],
+        [
+          "*",
+          "pinned scene"
+        ],
+        [
+          "design-taste-frontend",
+          "pinned"
+        ],
+        [
+          "epic-design",
+          "pinned"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "modal open and close animation",
+      "accept": [
+        [
+          "transitions-dev",
+          "modal"
+        ]
+      ]
+    },
+    {
+      "want": "dropdown menu opening",
+      "accept": [
+        [
+          "transitions-dev",
+          "dropdown"
+        ],
+        [
+          "transitions-dev",
+          "menu"
+        ]
+      ]
+    },
+    {
+      "want": "toast notification with undo",
+      "accept": [
+        [
+          "transitions-dev",
+          "toast"
+        ],
+        [
+          "ask-sonner",
+          "*"
+        ],
+        [
+          "modern-web-guidance",
+          "toast"
+        ]
+      ]
+    },
+    {
+      "want": "checkmark after saving succeeds",
+      "accept": [
+        [
+          "transitions-dev",
+          "success"
+        ],
+        [
+          "transitions-dev",
+          "checkbox"
+        ]
+      ]
+    },
+    {
+      "want": "shake the field on an invalid entry",
+      "accept": [
+        [
+          "transitions-dev",
+          "error"
+        ]
+      ]
+    },
+    {
+      "want": "skeleton loading shimmer",
+      "accept": [
+        [
+          "transitions-dev",
+          "skeleton"
+        ],
+        [
+          "transitions-dev",
+          "shimmer"
+        ],
+        [
+          "transitions-ui-generation",
+          "skeleton"
+        ]
+      ]
+    },
+    {
+      "want": "sliding tab indicator",
+      "accept": [
+        [
+          "transitions-dev",
+          "tabs"
+        ]
+      ]
+    },
+    {
+      "want": "accordion expand and collapse",
+      "accept": [
+        [
+          "transitions-dev",
+          "accordion"
+        ]
+      ]
+    },
+    {
+      "want": "like button heart animation",
+      "accept": [
+        [
+          "transitions-dev",
+          "like"
+        ]
+      ]
+    },
+    {
+      "want": "toggle switch animation",
+      "accept": [
+        [
+          "transitions-dev",
+          "toggle"
+        ]
+      ]
+    },
+    {
+      "want": "AI thinking indicator while the model works",
+      "accept": [
+        [
+          "transitions-dev",
+          "thinking"
+        ],
+        [
+          "transitions-dev",
+          "reasoning"
+        ]
+      ]
+    },
+    {
+      "want": "streaming text for a chat reply",
+      "accept": [
+        [
+          "transitions-dev",
+          "streaming"
+        ]
+      ]
+    },
+    {
+      "want": "isometric line figure that follows the pointer",
+      "accept": [
+        [
+          "hairline-create",
+          "*"
+        ],
+        [
+          "*",
+          "isometric scene"
+        ]
+      ]
+    },
+    {
+      "want": "drag down to dismiss a bottom sheet",
+      "accept": [
+        [
+          "gestures",
+          "*"
+        ],
+        [
+          "apple-design",
+          "*"
+        ],
+        [
+          "emil-design-eng",
+          "*"
+        ],
+        [
+          "animate",
+          "*"
+        ]
+      ]
+    },
+    {
+      "want": "stagger a list as it enters",
+      "accept": [
+        [
+          "choreograph",
+          "*"
+        ],
+        [
+          "transitions-dev",
+          "reveal"
+        ],
+        [
+          "emil-design-eng",
+          "stagger"
+        ],
+        [
+          "gsap-performance",
+          "stagger"
+        ],
+        [
+          "epic-design",
+          "stagger"
+        ]
+      ]
+    },
+    {
+      "want": "chart colours for several categories",
+      "accept": [
+        [
+          "dataviz",
+          "*"
+        ],
+        [
+          "design-taste-frontend",
+          "charts"
+        ]
+      ]
+    },
+    {
+      "want": "view transition between two pages",
+      "accept": [
+        [
+          "*",
+          "view transition"
+        ],
+        [
+          "modern-web-guidance",
+          "view transition"
+        ],
+        [
+          "transitions-dev",
+          "page"
+        ],
+        [
+          "modern-web-guidance",
+          "transitions"
+        ]
+      ]
+    },
+    {
+      "want": "a serif font for headings",
+      "accept": [
+        [
+          "fontshare",
+          "serif"
+        ],
+        [
+          "design-taste-frontend",
+          "serif"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "a handwritten font for a note",
+      "accept": [
+        [
+          "fontshare",
+          "handwritten"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "display typeface for a poster headline",
+      "accept": [
+        [
+          "fontshare",
+          "display"
+        ]
+      ],
+      "online": true
+    }
+  ]
+}

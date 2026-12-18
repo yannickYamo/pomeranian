@@ -20,7 +20,7 @@ const PIN = path.join(".pomeranian", "version");
 const PARTS = [
   ["the pomeranian skill", "SKILL.md"],
   ["the pomeranian-review skill", "../pomeranian-review/SKILL.md"],
-  ...["pomeranian", "pomeranian-builder", "pomeranian-direction", "pomeranian-judge"].map((name) => [
+  ...["pomeranian", "pomeranian-judge", "pomeranian-lead-impeccable", "pomeranian-lead-taste"].map((name) => [
     `the ${name} agent`,
     `../../agents/${name}.md`,
   ]),

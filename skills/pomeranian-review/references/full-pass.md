@@ -48,8 +48,8 @@ thin rules that a chosen direction may use on purpose); the chosen world wins.
    of the direction contract.
 7. **motion.** `transitions-polish` to the project's timing tokens.
 8. **verdict.** One fresh reader, `pomeranian-judge`, given the direction contract when a
-   tool gave the direction. A tool's own closing review (Impeccable's finish reviewer) is
-   this step, never a second verdict beside it. A reviewer without a browser gets the
+   tool gave the direction. A design lead's own review belongs to its build; this is the
+   one verdict after it. A reviewer without a browser gets the
    pictures handed to it: one raw frame per screen at each width, at exactly the
    viewport size and device pixel ratio 1, never a scaled side-by-side.
 

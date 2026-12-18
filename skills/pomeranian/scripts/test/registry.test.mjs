@@ -121,7 +121,7 @@ test("aliases name one tool each", () => {
     }
 });
 
-test("a skill's commands are routed by context; the review's own must be run or skipped with a reason", () => {
+test("a skill's commands are routed by context, for the tool's own use; none is required one by one", () => {
   const app = route("- **Register:** worked in all day\n- **Job:** settle invoices\n- **Needs:** forms\n", []);
   const imp = app.tools.find((t) => t.tool === "impeccable");
   assert.ok(
@@ -133,7 +133,7 @@ test("a skill's commands are routed by context; the review's own must be run or 
   const ran = (extra) =>
     toolProblems({ tools: [{ tool: "impeccable", part: imp.part, why: "w", ran: true, receipt: "r", ...extra }] }, routing);
   assert.deepEqual(ran({ commands: imp.commands }), []);
-  assert.match(ran({ commands: ["shape"] }).join(), /command polish not run/);
+  assert.deepEqual(ran({ commands: ["shape"] }), []);
   assert.deepEqual(ran({ commands: ["layout", "typeset", "critique", "polish"] }), []);
 });
 

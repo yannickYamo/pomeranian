@@ -59,8 +59,7 @@ makes a figure clearer ("peak" alone at the edge of a chart becomes "peak
   a phone, or iOS zooms the page.
 - Radius: one small, one medium, one full. Nested corners: inner radius is the outer
   minus the gap.
-- Elevation: in a tool, hairlines and one tone step for structure (a public page takes
-  its structure from its art direction). A shadow only on what floats
+- Elevation: structure comes from the direction; a shadow only on what floats
   (menu, dialog, toast), and one shadow recipe for each level, all lit from one source:
   vertical offset twice the horizontal, two layers at least, tinted with the ground's
   hue, never black (`--shadow-float`). A border over a varied ground is

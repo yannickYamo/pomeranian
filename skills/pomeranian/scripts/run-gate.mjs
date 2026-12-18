@@ -110,9 +110,9 @@ export function held(runs, used = null, claims = () => [], verify = (run) => run
     return [
       "Pomeranian: the record says these ran, and nothing in this session or the build shows it:",
       ...missing.map((m) => `- ${m.skill} (${m.why}${m.proof ? `; shown by ${proofText(m.proof)}` : ""})`),
-      'Do each now on the build. A skill: call the Skill tool with it and its command as args (skill "impeccable",',
-      'args "layout"; then "typeset", "critique", "polish"), follow what it loads, fix what it finds, log the step.',
-      "A library, connected tool or command: use it in the build by its card (route.mjs --tool <id>): import it, call it, run it.",
+      "A tool is used because it shapes the build, never run now only to fill the record: a tool that did not",
+      "shape it comes out of the ledger, its part told truly. One that still should (a library, a check) is used in the",
+      "build by its card (route.mjs --tool <id>), and the step that changed is measured again.",
       "A name the registry does not know: record it by its id in assets/tools.json or its skill folder. Scripts, a line naming",
       'a tool, or "skipped" for an installed tool do not count. A tool not really used comes out of the ledger, its part told truly.',
       `Then check the result again with --brief ${brief}.`,

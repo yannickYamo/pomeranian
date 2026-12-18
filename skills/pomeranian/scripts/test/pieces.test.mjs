@@ -1,0 +1,107 @@
+// The pieces inside the tools, and finding the one someone asked for.
+import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { test } from "node:test";
+import { fontshare, reactBits } from "../index-remote.mjs";
+import { CASES, evaluate } from "../find-eval.mjs";
+import { find, libraryPieces, markdownPieces, pieces, words } from "../measure/pieces.mjs";
+
+const bare = () => pieces([]);
+
+test("words meet across endings and joined names", () => {
+  assert.deepEqual(words("DitherVeil dithering"), ["dither", "veil", "dither"]);
+  assert.deepEqual(words("pinning pin scrolls scroll"), ["pin", "pin", "scrol", "scrol"]);
+  assert.deepEqual(words("ASCIIText"), ["ascii", "text"]);
+});
+
+test("a recipe file is one piece per section, the contents and setup left out", () => {
+  const found = markdownPieces(
+    "# Modal\n\n## Table of contents\n- a\n\n## When to use\n\nOpening a dialog over the page.\n\n## Setup\nnpm i\n",
+    "/t/06-modal.md",
+  );
+  assert.deepEqual(
+    found.map((p) => p.title),
+    ["Modal: When to use"],
+  );
+  assert.equal(found[0].summary, "Opening a dialog over the page.");
+  assert.equal(markdownPieces("# One idea\n\nThe whole file.", "/t/a.md")[0].title, "One idea");
+});
+
+test("a library is one piece per named entry", () => {
+  const found = libraryPieces(
+    JSON.stringify([{ id: "fan", name: "Four cards dealt into a fan", tones: ["bold"] }, { x: 1 }]),
+    "/t/library/sections.json",
+  );
+  assert.deepEqual(
+    found.map((p) => p.title),
+    ["sections: Four cards dealt into a fan"],
+  );
+});
+
+test("an installed skill's own files become pieces, found by what they do", () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), "tools-"));
+  mkdirSync(path.join(dir, "transitions-dev"));
+  writeFileSync(path.join(dir, "transitions-dev", "SKILL.md"), "---\nname: transitions-dev\n---\n# Transitions\n");
+  writeFileSync(path.join(dir, "transitions-dev", "22-toast.md"), "# Toast\n\n## When to use\n\nA toast that slides in with an undo.\n");
+  const [top] = find("toast with undo", pieces([dir]), 1);
+  assert.equal(top.tool, "transitions-dev");
+  assert.match(top.use, /load the transitions-dev skill and read .*22-toast\.md/);
+});
+
+test("React Bits' variants are one piece, its TypeScript and Tailwind form first", () => {
+  const rows = reactBits({
+    items: [
+      { name: "Dither-JS-CSS", title: "Dither", description: "Retro dithered waves." },
+      { name: "Dither-TS-TW", title: "Dither" },
+      { name: "SoundCounter-JS" },
+      { name: "SoundCounter-TS" },
+    ],
+  });
+  assert.equal(rows.length, 2);
+  assert.match(rows[0].use, /reactbits\.dev\/r\/Dither-TS-TW \(also JS-CSS\)/);
+  assert.match(rows[1].use, /SoundCounter-TS \(also JS\)/);
+});
+
+test("dithered text points at the pieces that make it, the tool's own warning beside each", () => {
+  const top = find("dithering animation on text", bare(), 3);
+  assert.ok(top.some((h) => h.tool === "react-bits" && /Dither/.test(h.title)));
+  const shader = top.find((h) => h.title === "effect: dithering");
+  assert.ok(shader);
+  assert.match(shader.not, /small text/);
+});
+
+test("a tool with no files to read is still found by what it is for", () => {
+  assert.ok(find("bar chart for a dashboard", bare(), 5).some((h) => h.tool === "recharts" || h.tool === "dataviz" || h.tool === "shadcn"));
+});
+
+test("with no tools installed, the online requests still find an accepted piece", () => {
+  const { rate, rows } = evaluate(
+    CASES.filter((c) => c.online),
+    bare(),
+  );
+  assert.ok(rows.length >= 10);
+  assert.ok(rate >= 0.7, `only ${Math.round(rate * 100)}% of the online requests found an accepted piece`);
+});
+
+test("a Fontshare face is one piece: what it is for, its stylesheet line and its licence", () => {
+  const [face] = fontshare({
+    fonts: [
+      {
+        name: "Satoshi",
+        slug: "satoshi",
+        category: "Sans",
+        license_type: "itf_ffl",
+        story: "<div>Satoshi is a modernist sans serif.&nbsp;It suits branding. More.</div>",
+        font_tags: [{ name: "Branding" }],
+        styles: [{ weight: { number: 700 } }, { weight: { number: 400 } }, { weight: { number: 400 } }],
+      },
+    ],
+  });
+  assert.equal(face.title, "Fontshare Satoshi (sans typeface)");
+  assert.match(face.use, /api\.fontshare\.com\/v2\/css\?f\[\]=satoshi@400,700&display=swap/);
+  assert.match(face.use, /free for commercial use/);
+  assert.match(face.summary, /^Satoshi is a modernist sans serif\. It suits branding\. For: Branding\.$/);
+  assert.ok(find("a sans typeface for branding", bare(), 3).some((h) => h.tool === "fontshare"));
+});

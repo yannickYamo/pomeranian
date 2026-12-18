@@ -1,0 +1,193 @@
+// Every piece inside every tool: the sections of a skill's own files, the entries of its
+// libraries, the components of a registry, and the effect catalogue. `find` names the exact
+// piece for what someone asked for (dithered text, a number that ticks up, a sheet that drags),
+// with where it is and how to use it, so any agent is pointed at the example, not
+// only at the tool. The pieces are read from the tools as installed: nothing here is written by hand.
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { EFFECTS, REGISTRY, registryTool, toolDirs } from "./routing.mjs";
+
+const ASSETS = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../assets");
+/** Components of registries that live online, written by scripts/index-remote.mjs and kept with the skill. */
+export const REMOTE = JSON.parse(readFileSync(path.join(ASSETS, "pieces-remote.json"), "utf8"));
+
+const SKIP = new Set(["node_modules", ".git", "evals", "tests", "test", "__pycache__", "dist", "build"]);
+const MAX_FILES = 400;
+const clip = (text, n = 220) => {
+  const flat = String(text ?? "")
+    .replace(/\s+/g, " ")
+    .trim();
+  return flat.length > n ? `${flat.slice(0, n - 1)}…` : flat;
+};
+
+/** The folder of an installed skill, or null. */
+export function skillFolder(id, dirs = toolDirs()) {
+  for (const dir of dirs) if (existsSync(path.join(dir, id, "SKILL.md"))) return path.join(dir, id);
+  return null;
+}
+
+/** The files of a folder worth reading for pieces: its Markdown and its library JSON, bounded. */
+function filesOf(root) {
+  const out = [];
+  const walk = (dir, depth) => {
+    let entries;
+    try {
+      entries = readdirSync(dir, { withFileTypes: true });
+    } catch {
+      return;
+    }
+    for (const entry of entries) {
+      if (out.length >= MAX_FILES || SKIP.has(entry.name) || entry.name.startsWith(".")) continue;
+      const at = path.join(dir, entry.name);
+      const isDir = entry.isDirectory() || (entry.isSymbolicLink() && statSync(at, { throwIfNoEntry: false })?.isDirectory());
+      if (isDir) {
+        if (depth < 3) walk(at, depth + 1);
+      } else if (/\.md$/i.test(entry.name) && !/^(readme|license|changelog)/i.test(entry.name)) out.push(at);
+      else if (/\.json$/i.test(entry.name) && /[\\/](library|catalog)[\\/]/i.test(at)) out.push(at);
+    }
+  };
+  walk(root, 0);
+  return out;
+}
+
+/** The pieces of one Markdown file: one per second-level section, or the whole file when it has none. */
+export function markdownPieces(text, file) {
+  const body = text.replace(/^---[\s\S]*?\n---\s*\n/, "");
+  const title = body.match(/^#\s+(.+)$/m)?.[1]?.trim() ?? path.basename(file, ".md");
+  const sections = body.split(/^##\s+/m).slice(1);
+  const lead = (chunk) =>
+    chunk
+      .split("\n")
+      .slice(1)
+      .find((line) => line.trim() && !/^(#|```|\||-{3})/.test(line.trim())) ?? "";
+  if (!sections.length) return [{ title, where: file, summary: clip(lead(`x\n${body.replace(/^#.*$/m, "")}`)) }];
+  // A section that only lists or sets up the others is not a piece.
+  const kept = sections.filter((chunk) => !/^(table of )?contents\b|^setup\b|^install/i.test(chunk.trim()));
+  return kept.map((chunk) => {
+    const heading = chunk.split("\n")[0].trim();
+    return { title: `${title}: ${heading}`, where: `${file}#${heading}`, summary: clip(lead(chunk)) };
+  });
+}
+
+/** The pieces of a library file: one per entry that has a name or an id. */
+export function libraryPieces(text, file) {
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    return [];
+  }
+  const list = Array.isArray(data) ? data : Object.values(data).find(Array.isArray);
+  if (!Array.isArray(list)) return [];
+  return list
+    .filter((entry) => entry && typeof entry === "object" && (entry.name || entry.id || entry.title))
+    .map((entry) => {
+      const name = entry.name ?? entry.title ?? entry.id;
+      const words = Object.entries(entry)
+        .filter(([key, value]) => key !== "name" && key !== "id" && (typeof value === "string" || Array.isArray(value)))
+        .map(([, value]) => (Array.isArray(value) ? value.filter((v) => typeof v === "string").join(" ") : value))
+        .join(" · ");
+      return { title: `${path.basename(file, ".json")}: ${name}`, where: `${file}#${entry.id ?? name}`, summary: clip(words) };
+    });
+}
+
+/** How a piece is used: the skill loaded and the file read, or the registry's install line. */
+const useOf = (tool, where) =>
+  `load the ${tool.id} skill and read ${where.split("#")[0]}${where.includes("#") ? ` (${where.split("#")[1]})` : ""}`;
+
+/** Every piece of every installed skill in the registry, the online registries' components, and the effect catalogue. */
+export function pieces(dirs = toolDirs()) {
+  const out = [];
+  for (const tool of REGISTRY) {
+    if (tool.kind !== "skill") continue;
+    const root = skillFolder(tool.id, dirs);
+    if (!root) continue;
+    for (const file of filesOf(root)) {
+      const text = readFileSync(file, "utf8");
+      const found = file.endsWith(".json") ? libraryPieces(text, file) : markdownPieces(text, file);
+      for (const piece of found) out.push({ tool: tool.id, ...piece, use: useOf(tool, piece.where) });
+    }
+  }
+  // Every registry tool is a piece of its own, and so is each part it lists: a tool whose files
+  // cannot be read (built into the agent, a package, a server) is still found by what it is for.
+  for (const tool of REGISTRY) {
+    const install = tool.install ? `; ${tool.install}` : "";
+    out.push({
+      tool: tool.id,
+      title: tool.label,
+      where: "assets/tools.json",
+      summary: clip(`${tool.part}. ${tool.practice}`, 300),
+      use: `the ${tool.id} card: route.mjs --tool ${tool.id}${install}`,
+    });
+    for (const section of tool.sections ?? [])
+      out.push({
+        tool: tool.id,
+        title: `${tool.label}: ${section.name}`,
+        where: "assets/tools.json",
+        summary: clip(section.action),
+        use: `the ${tool.id} card, its ${section.name}: route.mjs --tool ${tool.id}${install}`,
+      });
+  }
+  for (const piece of REMOTE.pieces) out.push(piece);
+  for (const effect of EFFECTS)
+    out.push({
+      tool: registryTool(effect.tool)?.id ?? effect.tool,
+      title: `effect: ${effect.name}`,
+      where: "assets/effects.json",
+      summary: clip(`${effect.words.join(", ")}. ${effect.practice}`, 300),
+      use: `the ${effect.tool} practice for ${effect.name}${effect.also ? `; or ${clip(effect.also, 160)}` : ""}`,
+      not: effect.not,
+    });
+  return out;
+}
+
+/** A word without its plural or verb ending, a doubled last letter made single ("pinning" and "pin" meet). */
+const stem = (word) => {
+  const cut = word.length > 4 ? word.replace(/(ing|ed|es|s)$/, "") : word;
+  return (cut.length > 2 ? cut : word).replace(/([b-df-hj-np-tv-z])\1$/, "$1");
+};
+
+const STOP = new Set("a an the of on in to for and or with my our your it its is be that this as at by from".split(" "));
+/** The words of a text, lower case, a plural or a verb ending taken off. */
+export const words = (text) =>
+  String(text ?? "")
+    .replace(/([a-z])([A-Z])/g, "$1 $2")
+    .replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2")
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter((w) => w.length > 1 && !STOP.has(w))
+    .map(stem);
+
+/** A filter keeping the best piece of each file: a recipe's sections are one answer, not five. */
+const onePerFile = () => {
+  const seen = new Set();
+  return (hit) => {
+    const file = hit.where.split("#")[0] + (hit.where.startsWith("assets/") ? hit.title : "");
+    return !seen.has(file) && seen.add(file);
+  };
+};
+
+/**
+ * The pieces that best answer `want`, best first, one per file: each query word scores by how
+ * rare it is across all pieces. The tool's own "not" travels with each answer, for the reader
+ * to weigh: the agent chooses, this only finds.
+ */
+export function find(want, all = pieces(), count = 5) {
+  const query = [...new Set(words(want))];
+  if (!query.length) return [];
+  const docs = all.map((piece) => ({ piece, title: new Set(words(piece.title)), body: new Set(words(`${piece.summary} ${piece.tool}`)) }));
+  const df = new Map(query.map((w) => [w, docs.filter((d) => d.title.has(w) || d.body.has(w)).length]));
+  const idf = (w) => Math.log(1 + docs.length / (1 + df.get(w)));
+  return docs
+    .map(({ piece, title, body }) => {
+      // A rare word weighs far more than a common one (squared), twice in a title: "dither" in a
+      // name beats "text" and "animation" in a summary.
+      const score = query.filter((w) => title.has(w) || body.has(w)).reduce((sum, w) => sum + idf(w) ** 2 * (title.has(w) ? 2 : 1), 0);
+      return { ...piece, not: piece.not ?? registryTool(piece.tool)?.not ?? "", score: Math.round(score * 100) / 100 };
+    })
+    .filter((hit) => hit.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .filter(onePerFile())
+    .slice(0, count);
+}

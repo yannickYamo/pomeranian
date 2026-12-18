@@ -4,6 +4,7 @@
 //   node route.mjs <BRIEF.md> [--ask "<the user's words>"] [--json]
 //   node route.mjs --effects [picture|surface|motion|type|pointer|layout|film]
 //   node route.mjs --table      every registry tool: stage, role, when, action, principles, takes and gives, tree
+//   node route.mjs --find "<what someone wants>" [--json]   the exact pieces inside the tools that make it
 //
 // Reads the filled brief's Register, Job, World, Delight moment and Needs lines (labels with or
 // without bold), and prints every tool the context routes (references/tools.md),
@@ -17,6 +18,9 @@
 // in the output and as "guessed": true in --json. An effect the user's words (--ask) or the
 // brief's Direction, Delight moment, World, Visuals or Tools lines name (assets/effects.json:
 // glassmorphism, an exploded view, a scroll story...) routes its tool with its practice.
+// --find names the piece, not only the tool: a section of an installed skill, an entry of its
+// library, a React Bits component, an effect of the catalogue, with where it is, how to use it
+// and the tool's own "not" (measure/pieces.mjs); the agent reads the one that fits and builds from it.
 // --tool prints a registry tool's card (or every card of a part): when, not, practice, install,
 // the tools always used with it, its tree, and what shows it was used. With a brief it also prints each
 // row's sections, the UX principles the context calls (and any no routed tool serves), and the
@@ -26,7 +30,7 @@
 // --brief passes on its result.
 // Exit 0, or 2 when the brief cannot be read.
 
-import { readFileSync, statSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { required } from "./measure/result-rules.mjs";
 import path from "node:path";
 import { houseOf } from "./house.mjs";
@@ -34,9 +38,11 @@ import { startCheck } from "./version.mjs";
 import { gathered } from "./measure/before.mjs";
 import { EFFECTS, PRINCIPLES, readBrief, REGISTRY, route, STAGES, toolCard } from "./measure/routing.mjs";
 import { budgetNote, startNotes } from "./measure/start.mjs";
+import { find } from "./measure/pieces.mjs";
+import { LEAD_BRIEF, PRODUCT, briefProject, chosenOf, leadBrief, productFile, startLead, team } from "./measure/lead.mjs";
 
 const USAGE =
-  'usage: route.mjs <BRIEF.md> [--ask "<words>"] [--json] | route.mjs --effects [kind] | route.mjs --tool <id|part> | route.mjs --table';
+  'usage: route.mjs <BRIEF.md> [--ask "<words>"] [--json] | route.mjs --find "<words>" [--json] | route.mjs --effects [kind] | route.mjs --tool <id|part> | route.mjs --table';
 
 /** The registry as one markdown table, by stage: what each tool is called for, does and carries out. */
 function table() {
@@ -51,7 +57,26 @@ function table() {
     );
 }
 
-function main(argv) {
+/** One answer of --find, in a line or three. */
+const pieceLine = (hit) =>
+  `${hit.tool}: ${hit.title}\n    use: ${hit.use}${hit.summary ? `\n    is: ${hit.summary}` : ""}${hit.not ? `\n    not: ${hit.not}` : ""}`;
+
+/** The catalogue commands (--find, --tool, --table, --effects): their exit status, or null for a brief. */
+function catalogue(argv) {
+  if (argv[0] === "--find") {
+    const want = argv
+      .slice(1)
+      .filter((arg) => arg !== "--json")
+      .join(" ");
+    if (!want) {
+      console.error(USAGE);
+      return 2;
+    }
+    const hits = find(want);
+    if (argv.includes("--json")) console.log(JSON.stringify(hits, null, 2));
+    else console.log(hits.length ? hits.map(pieceLine).join("\n") : `route: nothing in the tools answers "${want}"; say it in other words`);
+    return 0;
+  }
   if (argv[0] === "--tool") {
     const cards = REGISTRY.filter((t) => !argv[1] || t.id === argv[1] || t.part === argv[1]);
     if (!cards.length) {
@@ -71,6 +96,12 @@ function main(argv) {
       console.log(`${e.kind.padEnd(8)} ${e.name.padEnd(19)} ${e.tool}${e.also ? ` (or ${e.also})` : ""}: ${e.practice}. Not: ${e.not}`);
     return 0;
   }
+  return null;
+}
+
+function main(argv) {
+  const listed = catalogue(argv);
+  if (listed !== null) return listed;
   const json = argv.includes("--json");
   const at = argv.indexOf("--ask");
   const ask = at >= 0 ? (argv[at + 1] ?? "") : "";
@@ -102,12 +133,13 @@ function main(argv) {
   if (routing.baseline) console.log(routing.baseline);
   console.log(budgetNote(BUDGETS, ...soFar(rest[0])));
   printTools(routing);
+  console.log(handLead(routing, rest[0], text));
   for (const c of routing.clashes) console.log(`  Clash: ${c.a} and ${c.b}: ${c.why}`);
   const unserved = routing.principles.filter((p) => !p.servedBy.length).map((p) => p.id);
   console.log(
     `  principles: ${routing.principles.map((p) => p.id).join(", ")}${unserved.length ? ` (no tool serves: ${unserved.join(", ")})` : ""}`,
   );
-  for (const l of routing.graph.layers) console.log(`  ${l.stage}: ${l.steps.map((x) => x.join(" + ")).join(" → ")}`);
+  // The stages and their steps stay in --json: printed, a tool's commands by stage would read as calls to make one by one.
   // Read as each part comes up, a reference is not carried through every turn before it is needed.
   const later = new Set(routing.readLater.map((r) => r.file));
   console.log(
@@ -119,6 +151,9 @@ function main(argv) {
   console.log(`  read when you reach it: ${routing.readLater.map((r) => `${r.file} (${r.when})`).join("; ")}`);
   if (routing.asked.length) console.log(`  (asked for: ${routing.asked.join(", ")})`);
   if (routing.briefed.length) console.log(`  (the brief names: ${routing.briefed.join(", ")})`);
+  // What the person or the brief named, pointed at the piece that makes it.
+  for (const name of [...new Set([...routing.asked, ...routing.briefed])])
+    for (const hit of find(name).slice(0, 2)) console.log(`  piece for ${name}: ${hit.tool}: ${hit.title}; ${hit.use}`);
   if (routing.surface === "unknown") console.log("  (the brief's Register is not filled: read as an app screen)");
   if (routing.guessed) console.log("  (needs guessed from the brief's words; fill the Needs line)");
   for (const line of doneWhen(routing, rest[0])) console.log(line);
@@ -140,6 +175,25 @@ const said = (t) => {
 };
 
 /**
+ * The look goes to the design lead, on a new build as on an existing product: its brief and the
+ * product's context are written beside the brief, and the line that starts it is printed.
+ */
+function handLead(routing, briefFile, text) {
+  const project = projectOf(briefFile);
+  const crew = team(routing.tools, routing.surface);
+  const missing = crew.missing ? ` (the router names ${crew.missing.tool}; install: route.mjs --tool ${crew.missing.tool})` : "";
+  if (!crew.lead) return `THE LOOK: ${startLead(project, null, true)}${missing}`;
+  mkdirSync(path.join(project, ".pomeranian"), { recursive: true });
+  const product = path.join(project, PRODUCT);
+  writeFileSync(product, productFile(existsSync(product) ? readFileSync(product, "utf8") : "", text));
+  writeFileSync(
+    path.join(project, LEAD_BRIEF),
+    `${leadBrief(project, crew.lead?.tool, { brief: path.resolve(briefFile), contributors: crew.contributors, covered: crew.covered })}\n`,
+  );
+  return `THE LOOK: the design lead builds it.\n${startLead(project, chosenOf(crew.lead), true)}`;
+}
+
+/**
  * The tools of a routing, in two lists. Those that make and judge the look are printed with
  * why; the others by name under their part, since one is loaded only when the work calls
  * for it and its card (route.mjs --tool <id>) says the rest. A short answer is read on
@@ -151,7 +205,7 @@ function printTools(routing) {
   const width = Math.max(...needed.map((t) => t.tool.length), 4);
   const partWidth = Math.max(...needed.map((t) => t.part.length), 4);
   console.log(
-    `Required (${needed.length}): these make and judge the look. Use each on the build: the result is drafted from what the session saw run. "Lean" or "fast" drops none: a skip needs the Means or Reference line.`,
+    `Required (${needed.length}): the lead runs the direction tool whole; the others shape or judge the build. "Lean" or "fast" drops none: a skip needs the Means or Reference line.`,
   );
   for (const t of needed)
     console.log(`  ${t.part.padEnd(partWidth)}  ${t.tool.padEnd(width)}  ${t.installed ? "" : "not installed: "}${said(t)}`);
@@ -177,13 +231,11 @@ function printTools(routing) {
  * these is done late, on the longest context of the run.
  */
 function doneWhen(routing, briefFile) {
-  const commands = routing.tools.find((t) => t.tool === "impeccable" && required(t))?.commands ?? [];
-  const core = ["layout", "typeset", "critique", "polish"].filter((cmd) => commands.includes(cmd));
   return [
     `Done when this says valid: node scripts/result-check.mjs .pomeranian/result.json --draft --brief ${briefFile}`,
     "  It writes the record itself. Plan what it holds the run to into the build:",
     `  - the last measure exits 0${routing.surface === "public page" ? ", run with --page" : ""};`,
-    `  - each Required tool was used on the build, called as a skill where it is one${core.length ? ` (impeccable with ${core.join(", ")})` : ""}, or is left out with "brief: <the brief's words>" or "not installed";`,
+    `  - each Required tool shaped the build (the lead's by the lead), or is left out with "brief: <the brief's words>" or "not installed";`,
     "  - the review ran after the last change: the pomeranian-review skill, whose fresh judge saves .pomeranian/judge-<lens>.md.",
   ];
 }
@@ -213,9 +265,6 @@ function baselineOf(project) {
 }
 
 /** The project a brief belongs to: the folder that holds it, or the one above its .pomeranian folder. */
-function projectOf(brief) {
-  const dir = path.dirname(path.resolve(brief));
-  return path.basename(dir) === ".pomeranian" ? path.dirname(dir) : dir;
-}
+const projectOf = briefProject;
 
 process.exitCode = main(process.argv.slice(2));

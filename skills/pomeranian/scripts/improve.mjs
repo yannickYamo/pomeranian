@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 // pomeranian: improve a product that already exists, in a handful of steps.
 //
-//   node improve.mjs <folder | page.html | url>           read it: the findings, the rules that apply, the steps
-//   node improve.mjs <folder | page.html | url> --check   measure the change so far: what still fails, and pictures
+//   node improve.mjs <folder | page.html | url>           read it, and print the steps (the findings and rules go to files)
+//   node improve.mjs <folder | page.html | url> --lead    run by the design lead: write PRODUCT.md, name the specialists
+//   node improve.mjs <folder | page.html | url> --check   measure the change so far, axe included: what still fails, and pictures
+//   node improve.mjs <folder | page.html | url> --seal    seal the reader's verdict
 //   node improve.mjs <folder | page.html | url> --done    measure the result, write the proof and the hand-over
 //
 // The work a run does not need a model for is done here. The first call serves the project,
@@ -17,16 +19,22 @@
 //
 // Exit: 0; 1 when the page still fails a check or could not be measured; 2 on a usage error.
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { card, markupOf } from "./card.mjs";
+import { commissionLine, commissionOf, sessionCalls, sessionRecord } from "./measure/commission.mjs";
+import { route } from "./measure/routing.mjs";
+import { LEAD_AGENTS, LEAD_BRIEF, PRODUCT, chosenOf, commission, leadBrief, productFile, startLead, team } from "./measure/lead.mjs";
 import { counts, gathered } from "./measure/before.mjs";
 import { isMain } from "./measure/main.mjs";
 import { readLines } from "./measure/tool-use.mjs";
 import { AFTER_DIR, BEFORE_DIR } from "./measure/options.mjs";
 import { located, onDisk } from "./measure/serve.mjs";
 import { startCheck } from "./version.mjs";
+
+export { LEAD_AGENTS, commission, leadBrief, productFile, team };
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WALK = path.join(".pomeranian", "walk.mjs");
@@ -36,46 +44,54 @@ const READER = path.join(".pomeranian", "reader.md");
 const CHECKED = path.join(".pomeranian", "check.txt");
 const SHOTS = path.join(".pomeranian", "shots");
 const VERDICT = path.join(".pomeranian", "judge-walk.md");
-const USAGE = "usage: node improve.mjs <folder | page.html | url> [--check | --done]";
+const SEAL = path.join(".pomeranian", "seal.json");
+const BASELINE = path.join(".pomeranian", "baseline.txt");
+const CARD = path.join(".pomeranian", "rules.md");
+const USAGE = "usage: node improve.mjs <folder | page.html | url> [--lead | --check | --seal | --done]";
 
 /** The steps of the run, with the project's own commands written out. */
-export const steps = (target) => {
+export const steps = (target, chosen = { tool: "impeccable", agent: LEAD_AGENTS.impeccable }) => {
   const self = `node ${path.join(HERE, "improve.mjs")} ${target}`;
+  const second = `2. A redesign: the design lead builds it. ${startLead(target, chosen)}
+   A fix: make it directly, with edits.`;
   return `
-THE RUN, whole. Read nothing more from the guide unless a line above leaves a question.
-1. Decide, in ${DECISIONS}, in a dozen lines: who it is for and the moment; what hurts; each
-   step they take today and whether it goes, is answered from what the product already has, is
-   done for them with an undo, or is proposed with its reason; what works and is kept (keys,
-   names, saved choices); the look (a screen worked in all day is sleek; the faces and colours
-   it ships are kept). A default people have learned (the order of a list, what opens first,
-   what a key does) is not changed for them: the better one is offered a press away, and said.
-2. Change the product in place with edits: the stylesheet first, then the markup, then the
-   lines of script the journey needs. Do not write a file that exists out again whole: it
-   re-types what works, for minutes. A rewrite is a choice, written in the decisions with its reason.
-3. Write the walk of the main journey as ${WALK}, then:
+THE RUN, whole. What the page fails is in ${BASELINE}; the guide's sections that apply are in
+${CARD}: open them when a step needs them.
+1. Decide, in ${DECISIONS}, in a dozen lines. First these lines, which route the run:
+     Scope: redesign, or fix (the owner asked for one specific change, or it is a correction)
+     Register: worked in all day, visited, or a public page
+     Job: what the person came to do, in their words
+     Needs: the parts the page has (form, table, chart, dialog, map...)
+   Then: who it is for, where they are, the moment. The frequent journey, action by action:
+   which can disappear, be answered from what the product already has, or be done for them
+   with an undo; each that remains, and why no reasonable alternative removes it. What
+   works and stays: keys, names, saved choices, defaults people learned, and an owner's own
+   brand, design system or PRODUCT.md.
+${second}
+3. Write the walk of the main journey as ${WALK} (that name), then:
      ${self} --check
    The walk presses the main action twice in a row once, and checks it acted once. The check
-   measures what the change needs and saves pictures in ${SHOTS}. Look at two or three,
-   fix everything it names and everything you see in one batch, and check again. Three
-   checks carry most runs; no other measure command is needed.
+   measures the page with axe and saves pictures in ${SHOTS}. Look at two or three, fix
+   everything it names and you see in one batch, and check again.
 4. One reader who did not build it, and who changes no file. Start one agent
    (pomeranian-judge where there is one) with this prompt and nothing more:
      Read ${path.join(target, READER)} and do what it says.
 5. Apply its corrections in one batch and check. If it said "not yet", ask the same reader
    once whether its blockers are closed; it answers from the changed lines.
 6. ${self} --done
-   It measures the final page, and writes the proof and ${HANDOVER}. Report from that file.
+   It measures the final page, reads what the session did, and writes the proof and
+   ${HANDOVER}. Report from that file.
 `.trim();
 };
 
 /** The reader's brief: what to read, the four questions, and the form of the answer. */
-export const readerBrief = () =>
+export const readerBrief = (target = "<folder>") =>
   `
 You are the one reader of an improvement you did not build. Change no file of the product;
 your only write is ${VERDICT}. Everything you need is named here: read no guide file.
 
 Read, in this order: ${DECISIONS} (what was meant); the product's page as it is now;
-${CHECKED} (what the measure found on its walk); the pictures, before in ${BEFORE_DIR} and
+${CHECKED} (what the measure found on its walk, axe included); the pictures, before in ${BEFORE_DIR} and
 now in ${SHOTS}: as loaded at each width, then the two or three states that carry the main
 journey, not every picture.
 
@@ -84,18 +100,22 @@ browser yourself only to prove a fault you suspect and it did not walk (a double
 key, a state it skipped), in one script.
 
 Answer four questions, each from what you saw:
-1. Is the customer's problem really easier? Count the presses of the main task before and now.
+1. Is the customer's problem really easier? Count the actions of the main task before and now,
+   and name any action a reasonable alternative would remove.
 2. Was anything useful lost: a key, an order, a default, a name, a saved choice, a fact on screen?
-3. Does the look reach its bar? Load the impeccable skill once, with critique, and read the two
-   as-loaded pictures with it. A screen worked in all day is sleek and plain.
+3. Does the look serve this person and belong to this product? The design lead's own review
+   judged its craft; you judge the outcome. A look that could belong to any product of its
+   kind is a blocker on a redesign; so is one that makes the main task slower, hides what
+   the person needs, or is harder to read.
 4. Which corrections are worth most? Three at most, each with where it is and what to do.
 
 Write ${VERDICT} in under 300 words. Its first line is "Verdict: ship" or "Verdict: not yet";
 "not yet" is for a blocker only (the main task fails, something useful was lost, a fault a
-customer would meet). Then the blockers, then the corrections.
+customer would meet, a look that could belong to any product or that slows the task). Then the blockers, then the
+corrections. When the file is written, seal it: node ${path.join(HERE, "improve.mjs")} ${target} --seal. A verdict changed after its seal does not count.
 
 Asked again after fixes: answer only whether each earlier blocker is closed, from the changed
-lines and the newest ${CHECKED}, and rewrite the first line.
+lines and the newest ${CHECKED}, rewrite the first line, and seal it again.
 `.trim();
 
 /** The project folder a target belongs to: its own for a folder or a page, this one for an address. */
@@ -110,6 +130,24 @@ const readJson = (file) => {
 };
 const mtime = (file) => (existsSync(file) ? statSync(file).mtimeMs : 0);
 
+const digest = (file) => createHash("sha256").update(readFileSync(file)).digest("hex");
+
+/** The reader's verdict file, sealed: its name and a hash of its text, so a later edit shows. */
+export function seal(project) {
+  const judgeFile = readdirSync(path.join(project, ".pomeranian")).find((name) => /^judge.*\.md$/.test(name));
+  if (!judgeFile) return null;
+  const record = { file: judgeFile, sha256: digest(path.join(project, ".pomeranian", judgeFile)), at: new Date().toISOString() };
+  writeFileSync(path.join(project, SEAL), `${JSON.stringify(record, null, 1)}\n`);
+  return record;
+}
+
+/** "sealed", "changed after its seal" or "not sealed", for the verdict file `judgeFile`. */
+export function sealState(project, judgeFile) {
+  const record = readJson(path.join(project, SEAL));
+  if (!record || record.file !== judgeFile) return "not sealed";
+  return record.sha256 === digest(path.join(project, ".pomeranian", judgeFile)) ? "sealed" : "changed after its seal";
+}
+
 /** The newest change to a file of the product itself: the run's own folder and written notes (DESIGN.md, a README) left out. */
 function lastChange(project) {
   let newest = 0;
@@ -121,11 +159,26 @@ function lastChange(project) {
   return newest;
 }
 
+/** The walk the run wrote: ${WALK}, or one written under another name in .pomeranian; null when none. */
+export function walkOf(project) {
+  if (existsSync(path.join(project, WALK))) return WALK;
+  const dir = path.join(project, ".pomeranian");
+  const other = existsSync(dir) ? readdirSync(dir).find((name) => /walk.*\.mjs$|\.walk\.mjs$/.test(name)) : null;
+  return other ? path.join(".pomeranian", other) : null;
+}
+
+/** "fix" when the decisions say the run is a fix, else "redesign". */
+export function scopeOf(project) {
+  const file = path.join(project, DECISIONS);
+  const line = existsSync(file) ? readFileSync(file, "utf8").match(/^\W*Scope:?\**\s*(\w+)/im)?.[1] : null;
+  return /^fix/i.test(line ?? "") ? "fix" : "redesign";
+}
+
 /**
  * The hand-over as text, from what the run left in `project`: the two measures, the reader's
  * answer and the decisions. What was not done is said, never left out.
  */
-export function handover(project, now = new Date(), measuredNow = true) {
+export function handover(project, now = new Date(), measuredNow = true, found = undefined) {
   const [was, final] = [BEFORE_DIR, AFTER_DIR].map((dir) => readJson(path.join(project, dir, "report.json")));
   // A report left by an earlier run says nothing about the page as it is now.
   const is = measuredNow ? final : null;
@@ -137,17 +190,25 @@ export function handover(project, now = new Date(), measuredNow = true) {
         .match(/^Verdict:\s*(.+)$/im)?.[1]
         .trim() ?? "no verdict line")
     : null;
-  const walked = existsSync(path.join(project, WALK));
+  const walked = walkOf(project);
+  const sealed = judge ? sealState(project, judgeFile) : null;
+  // What the session did with its design lead; undefined when no one asked (a unit's own call).
+  const lead = found === undefined ? null : commissionLine(found, scopeOf(project));
+  const axeUnread = is && gathered(is.report, "warn").some(({ key }) => key === "axe was asked for and not run");
   const open = [
     !is &&
       "the final page could not be measured by this command: the numbers after the arrow are missing, and nothing here says the page passes",
     !was && "no baseline was taken, so there is no before to compare with",
     !walked && `no walk was written (${WALK}): only the page as loaded was measured`,
+    walked && walked !== WALK && `the walk was written as ${walked}, not ${WALK}: it was found and used`,
     !judge && "no independent reader read it",
     judge &&
       lastChange(project) > mtime(judge) &&
       "the product changed after the reader's answer: the verdict is on the page before those changes",
     !existsSync(path.join(project, DECISIONS)) && `no decisions were written (${DECISIONS})`,
+    lead?.gap && lead.line,
+    axeUnread && "axe could not run on the final page: its accessibility is unverified",
+    sealed && sealed !== "sealed" && `the reader's verdict is ${sealed}: it does not count`,
   ].filter(Boolean);
   return [
     `# Hand-over, ${now.toISOString().slice(0, 16).replace("T", " ")} UTC`,
@@ -157,7 +218,8 @@ export function handover(project, now = new Date(), measuredNow = true) {
     row("warnings", "warn"),
     row("borrowed parts", "borrowed"),
     "",
-    `The reader: ${verdict ? `${verdict} (${path.relative(project, judge)})` : "none"}`,
+    `The reader: ${verdict ? `${verdict} (${path.relative(project, judge)}, ${sealed})` : "none"}`,
+    ...(lead ? [`The design lead: ${lead.line}`] : []),
     `The decisions: ${existsSync(path.join(project, DECISIONS)) ? DECISIONS : "none written"}`,
     `The proof, to open or share: ${is && existsSync(path.join(project, AFTER_DIR, "proof.html")) ? path.join(AFTER_DIR, "proof.html") : "not written"}`,
     "",
@@ -181,21 +243,66 @@ const fresh = (file, since) => mtime(file) >= since;
 /** The first call: the baseline, the card, the steps, and the reader's brief on disk. */
 function begin(target, named, project) {
   const since = Date.now() - 1000;
-  const before = measured(named, ["--before"]);
+  const before = measured(named, ["--before", "--axe"]);
   mkdirSync(path.join(project, ".pomeranian"), { recursive: true });
-  writeFileSync(path.join(project, READER), `${readerBrief()}\n`);
+  writeFileSync(path.join(project, READER), `${readerBrief(named)}\n`);
   const read = fresh(path.join(project, BEFORE_DIR, "report.json"), since);
   const head = read
     ? before.text
     : `The product could not be read in a browser (measure exit ${before.status ?? "none"}); there is no baseline, and the hand-over will say so.\n${before.text}`;
-  console.log([head, "", "THE RULES THAT APPLY (the guide's own sections):", card(markupOf(target)), "", steps(named)].join("\n"));
+  // The findings and the rules go to files: a long answer is read in part, and the steps are what must be read.
+  writeFileSync(path.join(project, BASELINE), `${head}\n`);
+  writeFileSync(path.join(project, CARD), `${card(markupOf(target))}\n`);
+  const chosen = leadFor(markupOf(target));
+  writeFileSync(path.join(project, LEAD_BRIEF), `${leadBrief(named, chosen?.tool)}\n`);
+  const failing = read ? counts(readJson(path.join(project, BEFORE_DIR, "report.json")).report).fail : null;
+  const summary = read ? `The page as it is: ${failing} failing check${failing === 1 ? "" : "s"} (${BASELINE}).` : head.split("\n")[0];
+  console.log([summary, "", steps(named, chosen)].join("\n"));
   return read ? 0 : 1;
+}
+
+/** The router's design lead for an existing product, from what its markup shows; its agent when it has one. */
+export function leadFor(markup = "") {
+  const needs = [
+    /<form\b|<input\b/i.test(markup) && "form",
+    /<table\b/i.test(markup) && "table",
+    /<canvas\b|<svg\b[^>]*chart/i.test(markup) && "chart",
+    /<dialog\b/i.test(markup) && "dialog",
+  ].filter(Boolean);
+  return chosenOf(team(route(`- **Needs:** ${needs.join(", ")}\nAn existing product, redesigned.`).tools).lead);
+}
+
+/** --lead, run by the lead: PRODUCT.md written from the decisions, the specialists for this product named. */
+function lead(named, project) {
+  const file = path.join(project, DECISIONS);
+  if (!existsSync(file)) {
+    console.log(`Write ${DECISIONS} first (step 1): the lead is routed from it.`);
+    return 1;
+  }
+  if (scopeOf(project) === "fix") {
+    console.log("The decisions say this run is a fix: make it directly, with edits. No lead is commissioned.");
+    return 0;
+  }
+  const decisions = readFileSync(file, "utf8");
+  const { missing, contributors, covered } = team(route(`${decisions}\nAn existing product, redesigned.`).tools);
+  const productPath = path.join(project, PRODUCT);
+  writeFileSync(productPath, productFile(existsSync(productPath) ? readFileSync(productPath, "utf8") : "", decisions));
+  const lines = [`${PRODUCT} now carries the decisions; an owner's own text in it is kept.`, ""];
+  if (missing) lines.push(`No design lead is installed (the router names ${missing.tool}; install: route.mjs --tool ${missing.tool}).`);
+  if (contributors.length) {
+    lines.push("", "SPECIALISTS, each when its part comes up and the lead has not already covered it:");
+    for (const c of contributors) lines.push(`- ${c.part}: ${c.tool} — ${String(c.why).split(" | ")[0]}`);
+  }
+  if (covered.length)
+    lines.push("", `The lead's own process covers ${covered.join(", ")}: call one only for a finding its review left open.`);
+  console.log(lines.join("\n"));
+  return 0;
 }
 
 /** A check during the work: the walk when there is one, pictures kept, the answer kept for the reader. */
 function check(named, project) {
-  const walk = existsSync(path.join(project, WALK)) ? ["--steps", WALK] : [];
-  const ran = measured(named, [...walk, "--shots", SHOTS]);
+  const walk = walkOf(project) ? ["--steps", walkOf(project)] : [];
+  const ran = measured(named, [...walk, "--axe", "--shots", SHOTS]);
   const note = walk.length ? "" : `\nNo walk yet (${WALK}): only the page as loaded was measured.`;
   const text = `${ran.text}${note}\nPictures: ${SHOTS}/`;
   mkdirSync(path.join(project, ".pomeranian"), { recursive: true });
@@ -205,20 +312,32 @@ function check(named, project) {
 }
 
 /** The closing call: the final measure, the proof and the hand-over. Returns 1 when the page fails or was not measured. */
-export function close(named, project, log = console.log) {
+export function close(named, project, log = console.log, transcript = sessionRecord(process.cwd())) {
   const since = Date.now() - 1000;
-  const walk = existsSync(path.join(project, WALK)) ? ["--steps", WALK] : [];
-  const ran = measured(named, ["--after", ...walk]);
+  const walk = walkOf(project) ? ["--steps", walkOf(project)] : [];
+  const ran = measured(named, ["--after", "--axe", ...walk]);
   const report = path.join(project, AFTER_DIR, "report.json");
   // Measured means this run wrote the report and the page answered: a page that did not load
   // fails one check and warns of nothing, which would read as an improvement.
   const loaded = (file) => !gathered(readJson(file)?.report ?? {}, "fail").some(({ key }) => key === "page did not load");
   const measuredNow = ran.status !== null && ran.status < 2 && fresh(report, since) && loaded(report);
   mkdirSync(path.join(project, ".pomeranian"), { recursive: true });
-  const text = handover(project, new Date(), measuredNow);
+  const calls = sessionCalls(transcript);
+  const found = calls ? commissionOf(calls) : null;
+  const text = handover(project, new Date(), measuredNow, found);
   writeFileSync(path.join(project, HANDOVER), `${text}\n`);
   log(`${ran.text}\n\n${text}`);
-  return measuredNow && !counts(readJson(report).report).fail ? 0 : 1;
+  // Done means measured clean and a sealed "ship" from the reader on the page as it is now.
+  const judgeFile = readdirSync(path.join(project, ".pomeranian")).find((name) => /^judge.*\.md$/.test(name));
+  const judge = judgeFile && path.join(project, ".pomeranian", judgeFile);
+  const shipped =
+    judge &&
+    /^Verdict:\s*ship\b/im.test(readFileSync(judge, "utf8")) &&
+    sealState(project, judgeFile) === "sealed" &&
+    lastChange(project) <= mtime(judge);
+  // A known gap in the lead's part fails the run; a record that could not be found is said, not failed.
+  const leadGap = scopeOf(project) === "redesign" && found && commissionLine(found).gap;
+  return measuredNow && !counts(readJson(report).report).fail && shipped && !leadGap ? 0 : 1;
 }
 
 /** The shell commands a transcript line ran: a file read, or the guide's own text, is not one. */
@@ -262,7 +381,7 @@ function hook() {
   const project = onDisk(named) ? located(named).root : path.resolve(input.cwd ?? ".");
   if (!existsSync(path.join(project, BEFORE_DIR)) || mtime(path.join(project, HANDOVER)) >= lastChange(project)) return 0;
   let text = "";
-  close(named, project, (line) => (text = line));
+  close(named, project, (line) => (text = line), input.transcript_path);
   const reason = `Pomeranian closed the run: ${HANDOVER} was written just now, from a measure of the page as it is. Report from it, in a few lines, and stop.\n\n${text.slice(text.indexOf("# Hand-over"))}`;
   console.log(JSON.stringify({ decision: "block", reason }));
   return 0;
@@ -279,7 +398,13 @@ function main(argv) {
   const named = onDisk(target) ? path.resolve(target) : target;
   const project = projectOf(target);
   if (!startCheck(project)) return 2;
+  if (argv.includes("--seal")) {
+    const record = seal(project);
+    console.log(record ? `Sealed ${record.file} (${record.sha256.slice(0, 12)}).` : "No judge file in .pomeranian to seal.");
+    return record ? 0 : 1;
+  }
   if (argv.includes("--done")) return close(named, project);
+  if (argv.includes("--lead")) return lead(named, project);
   if (argv.includes("--check")) return check(named, project);
   return begin(target, named, project);
 }

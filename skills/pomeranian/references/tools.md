@@ -73,7 +73,7 @@ Each pick is a Tools line entry, keyed by the part names in
 | Google Fonts, Fontshare, Velvetyne | Real faces, self-hosted | A new direction | The brand fixes the face | Download | Each face's licence read |
 | Utopia | One fluid `clamp()` scale | A public page | A work screen | None | Two widths |
 | **Layout** (`layout`) | | | | | |
-| Impeccable `layout`, `typeset` | Regroups an existing screen's order, rhythm and type | An existing screen's composition or type is off | A new build (the direction owns it) | As Impeccable | The brief's placement |
+| Impeccable `layout`, `typeset` | Regroups an existing screen's order, rhythm and type | A fix to an existing screen's composition or type (Scope: fix) | A new build or a redesign (the lead owns it) | As Impeccable | The brief's placement |
 | **Components** (`components`, `drawer`, `chart`) | | | | | |
 | The floor | Accessible controls on the system | Always first | | Installed, or `npx shadcn@4.24.1` | Component, states, tokens |
 | Base UI | Swipe drawer, combobox, one-time code | A drawer or sheet in React | Plain HTML: native `<dialog>` | npm | Tokens |
@@ -129,7 +129,8 @@ paid template libraries. An MCP loads only for its job.
 
 ## Briefing each tool
 
-Translate the brief into each tool's format; never paste it whole. The world sentence and
+Translate the brief into each tool's format; never paste it whole. Never a style word
+("quiet", "sleek", a colour): the tool decides the look. The world sentence and
 the bar travel with every brief; the tool's questions are answered from the brief. **With
 nobody to answer, each tool runs its unattended path, never skipped:** Impeccable
 code-first (`"buildPath": "code"`), Taste's `draw.mjs` (one direction, written into the
@@ -138,9 +139,9 @@ brief's Direction; a finding this guide's task rules overrule is named as overru
 tool. The result's ledger marks each required tool as run, or why not (not installed; a person needed and no unattended
 path; the brief's own words), and `result-check.mjs --brief` refuses the rest.
 
-- **Impeccable.** Its `PRODUCT.md`, surface brief and direction modes, filled from the
-  brief as its own docs say: product truth only, inferred lines marked.
-- **Taste.** Its deal, filled from the brief as its own docs say: one taken, the brand's
+- **Impeccable or Taste, the design lead.** Started as its agent with the one-line prompt
+  `route.mjs` or `improve.mjs` prints; `PRODUCT.md` and `.pomeranian/lead.md` carry the
+  brief, and its own process (Impeccable's modes, Taste's deal) does the rest, the brand's
   palette and type kept when it fixes them.
 - **Motion tools.** One line per delight-plan moment: what happens, why it moves, how long
   the user waits, the register. A signature moment may take its own curve; the rest move

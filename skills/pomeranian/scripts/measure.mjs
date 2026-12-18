@@ -58,9 +58,9 @@
 //          the file its own page reads (on GitHub, "$GITHUB_STEP_SUMMARY").
 // --config  a project's own limits and loading words, as JSON; measure/limits.mjs lists them.
 //          A limit taken from a standard can be made stricter, never looser.
-// --axe    also run axe-core at every state, if the project measure.mjs is run from has
-//          it installed: serious and critical findings fail, the others warn. It is never
-//          installed here; without it the report says axe was not run.
+// --axe    also run axe-core at every state, the project's own copy or else the one this skill
+//          ships: serious and critical findings fail, the others warn. When neither can be
+//          read, the report says axe was not run.
 // --before  the baseline of an existing product, before any change: every state is read,
 //          pictured and inventoried into .pomeranian/before/, with what any product could
 //          have (emoji or stock icons, a gradient for a picture, cards alike, borrowed
@@ -124,14 +124,17 @@ function checkRecording(file) {
   if (!Array.isArray(entries)) throw new Error(`--har: ${file} is not a HAR recording (no log.entries)`);
 }
 
-// axe-core as the project has it, or null: the project chose its version, and nothing is
-// installed to get one.
+// axe-core as the project has it (the project chose its version), else the copy this skill
+// ships with, or null when neither can be read.
 function projectAxe() {
-  try {
-    return readFileSync(createRequire(path.join(process.cwd(), "package.json")).resolve("axe-core/axe.min.js"), "utf8");
-  } catch {
-    return null;
+  for (const from of [path.join(process.cwd(), "package.json"), import.meta.url]) {
+    try {
+      return readFileSync(createRequire(from).resolve("axe-core/axe.min.js"), "utf8");
+    } catch {
+      // the next place, or none
+    }
   }
+  return null;
 }
 
 // Everything that can be wrong with the command is found before the browser starts.
@@ -310,7 +313,11 @@ async function measure(options) {
     await browser.close();
   }
   if (options.axe && !options.axeSource)
-    push(report.widths[0].states["as loaded"].warn, "axe was asked for and not run", "axe-core is not installed in this project");
+    push(
+      report.widths[0].states["as loaded"].warn,
+      "axe was asked for and not run",
+      "axe-core could not be read from the project or the skill",
+    );
   oneLookPerAction(report, run);
   if (before) compareInventories(report, before, run.inventory);
   if (steps && !run.unready) keepStepsCumulative(report, path.resolve(options.steps), run.walked);

@@ -117,8 +117,8 @@ You see the finished front end. Behind it:
 
 1. **The customer.** Who it's for, what hurts, what they came to do, how you will know they got value. Each question comes with a suggested answer; press Enter and it stands.
 2. **The screens.** Each screen's jobs are ranked by who comes and how often. That decides what users see first, what stays within reach and what can go.
-3. **The look.** Pomeranian sets the visual direction and picks the right design tool for each screen, with the main action always in view.
-4. **Built from proven parts.** Your components first, then the kit's blocks, themed by your tokens.
+3. **The look, by a design lead.** Impeccable for a product screen, Taste for a public page, started as its own agent with the customer and the journey. It runs its whole process: its own alternatives, the direction and the build. Pomeranian checks that the journey it built is the one decided, with the main action always in view.
+4. **Built from exact pieces.** Your components first. For each effect, motion or face, Pomeranian names the piece inside the tools that makes it: a React Bits component, a transitions.dev recipe, a Fontshare typeface, with the line that brings it in.
 5. **Measured in a browser.** The journey at desktop and phone width, state by state, and the presses and seconds to the outcome. On a redesign, no figure, word or test hook may go missing.
 6. **Reviewed.** The design tools' own critics polish the built screens. Then a fresh agent gives the verdict: ship, or not yet with at most three blockers.
 7. **Handed over.** What it changed and how to undo each change, what it assumed, and the decisions that still need your input. Each new screen's patterns go into your `DESIGN.md`, so the next feature starts from them.
@@ -127,7 +127,7 @@ A one-line fix gets the fix, the measure and the review, not the whole path. Ask
 
 ### Who does what
 
-**You bring what only you know. Pomeranian drives the rest:** the journey, where every feature goes, which tools run, the build, the measure and the review. An agent that builds the page itself and calls Pomeranian only at the end gets a review, but not the design.
+**You bring what only you know. Pomeranian drives the rest:** the journey, where every feature goes, which design lead and tools run, the measure and the review. An agent that builds the page itself and calls Pomeranian only at the end gets a review, but not the design.
 
 - **What it is for and who uses it,** rather than build steps.
 - **What must stay:** your design system, brand, components or `DESIGN.md`.
@@ -144,6 +144,7 @@ What your product says (a figure, a status, a claim) stays yours. It never remov
 | Your controls | Your own components first; else shadcn on Base UI and the kit's blocks |
 | A product screen's direction and polish | [Impeccable](https://github.com/pbakaus/impeccable) |
 | A public page's direction | [Taste](https://github.com/Leonxlnx/taste-skill) |
+| Type | [Fontshare](https://www.fontshare.com) and Google Fonts, the exact face named with its licence |
 | Motion | [Motion skills](https://github.com/emilkowalski/skills), [Motion](https://motion.dev), [GSAP](https://github.com/greensock/gsap-skills), only where motion helps the person |
 | A signature moment | Paper Shaders, React Three Fiber, GSAP scroll scenes |
 | How the browser does it now | [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance), before each dialog, menu, form or scroll effect |
@@ -169,6 +170,17 @@ route: showcase public page; 12 tools routed
 One build from that request. The 3D bike turns with the pointer and the scroll. The mechanic's round draws itself across the map. "How a visit works" stays pinned while the bike turns to each part being fixed.
 
 **The reviewer still said not yet, and said why:** the bike crosses the headline mid-scroll, and the page promises text messages while it only asks for an email. The next round starts from those two fixes. `route.mjs --effects` lists every effect it knows by name.
+
+**Ask for the thing, get the piece.** `route.mjs --find` answers plain words with the exact piece inside the tools:
+
+```
+$ route.mjs --find dithering animation on text
+react-bits: React Bits DitherVeil
+    use: npx shadcn@4.24.1 add https://reactbits.dev/r/DitherVeil-TS-TW
+    is: A 1-bit dithered photo the cursor burns through to full colour, knitting back cell by cell.
+paper-shaders: effect: dithering
+    not: under small text
+```
 
 ## Measure any page
 

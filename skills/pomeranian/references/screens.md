@@ -192,8 +192,8 @@ the markup, in a modern format, lazy below the fold.
 - One picture of the thing, the world's (`look.md` section 2), stays through every step
   and carries the result on itself, drawn as its people already read it: a calendar, a
   map, a receipt.
-- One accent, for the next action and the quantity that costs. Never for selection.
-- Hairlines and one tone step for structure. No nested frames.
+- The accent goes to the next action and the quantity that costs, never to selection.
+- Structure stays quiet: no nested frames.
 - A chart gets its own panel, a minimum size, axis titles with units, and two inks
   with fixed meanings across all charts. Dashed means a limit or a what-if.
 - Marks answer the keyboard as well as the pointer. Charts sharing time share an axis;
