@@ -691,6 +691,110 @@
       "ux": "effects-and-trends.md"
     },
     {
+      "id": "getlayers",
+      "label": "GetLayers tools (connected or copied)",
+      "role": "maker",
+      "stage": "picture",
+      "part": "ground",
+      "kind": "mcp",
+      "when": ["showcase", "picture"],
+      "serves": ["picture-by-tools", "world"],
+      "takes": ["tokens", "picture"],
+      "gives": ["scene"],
+      "practice": "One effect as a tuned build prompt: the tool whose look serves the world sentence, tuned to the tokens on its page, its exact build prompt taken (getlayers_tool_look through its MCP, or Copy prompt at getlayers.ai/tools/<tool>) and built as the one part of the screen the journey placed. Never its agent mode or a whole template: the screens and the journey stay Pomeranian's.",
+      "not": "a work screen; under text people read; the whole site or a template in place of the journey",
+      "install": "the GetLayers MCP (https://mcp.getlayers.ai/mcp, its Full Stack plan) when the owner connects it; else its free tools at getlayers.ai/tools, copied as prompts",
+      "proof": {
+        "mcp": "^mcp__.*getlayers.*__"
+      },
+      "ux": "effects-and-trends.md",
+      "aliases": ["GetLayers", "getlayers.ai"],
+      "sections": [
+        {
+          "name": "print treatments",
+          "kind": "component",
+          "action": "Dither Art, Dither Reveal, Halftone Pulse, Grain, Sketchify.",
+          "if": "a picture or ground is treated as print, dither or a sketch"
+        },
+        {
+          "name": "type",
+          "kind": "component",
+          "action": "Kinetic Type, Particle Type, ASCII Type, ASCII Studio, Cut-out Type, Text Animations.",
+          "if": "the headline itself is the signature of a public page"
+        },
+        {
+          "name": "pictures as particles",
+          "kind": "component",
+          "action": "Depth Swarm, Particle Forms, Physics Drop, Image Motion.",
+          "if": "a photograph or a mark becomes the hero scene"
+        },
+        {
+          "name": "moving grounds",
+          "kind": "component",
+          "action": "Shader Backgrounds, Liquid Colour, Light Veils, Fluid, Ocean, Sky Clouds, Light Trails, Stained Glass, Refract, Holographic Cloth, Live Wire, Orb Studio.",
+          "if": "a moving ground behind a public page's first screen"
+        },
+        {
+          "name": "objects",
+          "kind": "component",
+          "action": "Dot Globe, Holo Card, SVG to 3D.",
+          "if": "the world's object is a globe, a card or the brand mark in 3D"
+        },
+        {
+          "name": "cursors",
+          "kind": "component",
+          "action": "Custom Cursors.",
+          "if": "a showcase where the pointer is part of the play"
+        }
+      ]
+    },
+    {
+      "id": "horizonx",
+      "label": "HorizonX editors (connected)",
+      "role": "maker",
+      "stage": "picture",
+      "part": "ground",
+      "kind": "mcp",
+      "when": ["showcase", "picture"],
+      "serves": ["picture-by-tools", "world"],
+      "takes": ["tokens", "picture"],
+      "gives": ["scene"],
+      "practice": "One piece from its editors, set to the world and the tokens: a shader, a texture over the product's own photograph or video, a device mockup or an interactive piece, exported through its MCP or plugin, or as the prompt Copy prompt writes with every setting. Built as the one part of the screen the journey placed; never a template in place of the journey.",
+      "not": "a work screen; a whole template in place of the journey; no membership given (exports need one)",
+      "install": "the HorizonX MCP or Claude Code plugin when the owner has a membership; its editors can be set without an account, export cannot",
+      "proof": {
+        "mcp": "^mcp__.*horizonx.*__"
+      },
+      "ux": "effects-and-trends.md",
+      "aliases": ["HorizonX", "horizonx.so"],
+      "sections": [
+        {
+          "name": "shaders",
+          "kind": "component",
+          "action": "Real-time animated grounds, exported as HTML, Svelte or React.",
+          "if": "a moving ground behind a public page's first screen"
+        },
+        {
+          "name": "textures",
+          "kind": "component",
+          "action": "Effects over the product's own images or video (PNG, MP4, sequences).",
+          "if": "the owner's photograph or film is the picture, treated"
+        },
+        {
+          "name": "mockups",
+          "kind": "component",
+          "action": "3D device scenes as a picture, a film or an HTML embed.",
+          "if": "the product's own screens are shown on a device"
+        },
+        {
+          "name": "interactive pieces",
+          "kind": "component",
+          "action": "Carousels, sliders, orbs, set in the browser and exported as code.",
+          "if": "a signature interaction on a public page"
+        }
+      ]
+    },
+    {
       "id": "webgl-fluid",
       "label": "WebGL fluid",
       "role": "maker",
