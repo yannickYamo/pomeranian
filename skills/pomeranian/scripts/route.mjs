@@ -30,7 +30,7 @@
 // --brief passes on its result.
 // Exit 0, or 2 when the brief cannot be read.
 
-import { readFileSync, statSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { required } from "./measure/result-rules.mjs";
 import path from "node:path";
 import { houseOf } from "./house.mjs";
@@ -39,6 +39,7 @@ import { gathered } from "./measure/before.mjs";
 import { EFFECTS, PRINCIPLES, readBrief, REGISTRY, route, STAGES, toolCard } from "./measure/routing.mjs";
 import { budgetNote, startNotes } from "./measure/start.mjs";
 import { find } from "./measure/pieces.mjs";
+import { LEAD_BRIEF, PRODUCT, briefProject, chosenOf, leadBrief, productFile, startLead, team } from "./measure/lead.mjs";
 
 const USAGE =
   'usage: route.mjs <BRIEF.md> [--ask "<words>"] [--json] | route.mjs --find "<words>" [--json] | route.mjs --effects [kind] | route.mjs --tool <id|part> | route.mjs --table';
@@ -132,12 +133,13 @@ function main(argv) {
   if (routing.baseline) console.log(routing.baseline);
   console.log(budgetNote(BUDGETS, ...soFar(rest[0])));
   printTools(routing);
+  console.log(handLead(routing, rest[0], text));
   for (const c of routing.clashes) console.log(`  Clash: ${c.a} and ${c.b}: ${c.why}`);
   const unserved = routing.principles.filter((p) => !p.servedBy.length).map((p) => p.id);
   console.log(
     `  principles: ${routing.principles.map((p) => p.id).join(", ")}${unserved.length ? ` (no tool serves: ${unserved.join(", ")})` : ""}`,
   );
-  for (const l of routing.graph.layers) console.log(`  ${l.stage}: ${l.steps.map((x) => x.join(" + ")).join(" → ")}`);
+  // The stages and their steps stay in --json: printed, a tool's commands by stage would read as calls to make one by one.
   // Read as each part comes up, a reference is not carried through every turn before it is needed.
   const later = new Set(routing.readLater.map((r) => r.file));
   console.log(
@@ -173,6 +175,25 @@ const said = (t) => {
 };
 
 /**
+ * The look goes to the design lead, on a new build as on an existing product: its brief and the
+ * product's context are written beside the brief, and the line that starts it is printed.
+ */
+function handLead(routing, briefFile, text) {
+  const project = projectOf(briefFile);
+  const crew = team(routing.tools, routing.surface);
+  const missing = crew.missing ? ` (the router names ${crew.missing.tool}; install: route.mjs --tool ${crew.missing.tool})` : "";
+  if (!crew.lead) return `THE LOOK: ${startLead(project, null, true)}${missing}`;
+  mkdirSync(path.join(project, ".pomeranian"), { recursive: true });
+  const product = path.join(project, PRODUCT);
+  writeFileSync(product, productFile(existsSync(product) ? readFileSync(product, "utf8") : "", text));
+  writeFileSync(
+    path.join(project, LEAD_BRIEF),
+    `${leadBrief(project, crew.lead?.tool, { brief: path.resolve(briefFile), contributors: crew.contributors, covered: crew.covered })}\n`,
+  );
+  return `THE LOOK: the design lead builds it.\n${startLead(project, chosenOf(crew.lead), true)}`;
+}
+
+/**
  * The tools of a routing, in two lists. Those that make and judge the look are printed with
  * why; the others by name under their part, since one is loaded only when the work calls
  * for it and its card (route.mjs --tool <id>) says the rest. A short answer is read on
@@ -184,7 +205,7 @@ function printTools(routing) {
   const width = Math.max(...needed.map((t) => t.tool.length), 4);
   const partWidth = Math.max(...needed.map((t) => t.part.length), 4);
   console.log(
-    `Required (${needed.length}): these make and judge the look. Use each on the build: the result is drafted from what the session saw run. "Lean" or "fast" drops none: a skip needs the Means or Reference line.`,
+    `Required (${needed.length}): the lead runs the direction tool whole; the others shape or judge the build. "Lean" or "fast" drops none: a skip needs the Means or Reference line.`,
   );
   for (const t of needed)
     console.log(`  ${t.part.padEnd(partWidth)}  ${t.tool.padEnd(width)}  ${t.installed ? "" : "not installed: "}${said(t)}`);
@@ -210,13 +231,11 @@ function printTools(routing) {
  * these is done late, on the longest context of the run.
  */
 function doneWhen(routing, briefFile) {
-  const commands = routing.tools.find((t) => t.tool === "impeccable" && required(t))?.commands ?? [];
-  const core = ["layout", "typeset", "critique", "polish"].filter((cmd) => commands.includes(cmd));
   return [
     `Done when this says valid: node scripts/result-check.mjs .pomeranian/result.json --draft --brief ${briefFile}`,
     "  It writes the record itself. Plan what it holds the run to into the build:",
     `  - the last measure exits 0${routing.surface === "public page" ? ", run with --page" : ""};`,
-    `  - each Required tool was used on the build, called as a skill where it is one${core.length ? ` (impeccable with ${core.join(", ")})` : ""}, or is left out with "brief: <the brief's words>" or "not installed";`,
+    `  - each Required tool shaped the build (the lead's by the lead), or is left out with "brief: <the brief's words>" or "not installed";`,
     "  - the review ran after the last change: the pomeranian-review skill, whose fresh judge saves .pomeranian/judge-<lens>.md.",
   ];
 }
@@ -246,9 +265,6 @@ function baselineOf(project) {
 }
 
 /** The project a brief belongs to: the folder that holds it, or the one above its .pomeranian folder. */
-function projectOf(brief) {
-  const dir = path.dirname(path.resolve(brief));
-  return path.basename(dir) === ".pomeranian" ? path.dirname(dir) : dir;
-}
+const projectOf = briefProject;
 
 process.exitCode = main(process.argv.slice(2));

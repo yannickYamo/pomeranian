@@ -44,8 +44,7 @@ leads with and hides, and gives each product its own world.
    `DESIGN.md`: its Patterns and Corrections are the product's memory, and a new screen
    follows them. What it ships (`scripts/house.mjs`) is the brand, never a tell.
    **A product that exists:** `node scripts/improve.mjs <folder or url>` reads it and
-   prints six steps to a hand-over; a redesign's look goes to the design lead it routes.
-   Follow what it prints, not the path below.
+   prints six steps to a hand-over. Follow what it prints, not the path below.
 2. **The customer.** `references/customer.md`: six questions, each with your suggested
    answer, asked once; no answer keeps the suggestion. Where the product
    takes money or asks for consent: section 11.
@@ -54,8 +53,8 @@ leads with and hides, and gives each product its own world.
    with its reason; only then made faster. Two or three ways to the goal, one taken with
    why, and the delight moment. A fix beyond the front end is an open decision. Then `references/screens.md`: the job decides the first screen; per
    screen, jobs ranked, what leads, what is folded and what is cut.
-4. **The look.** `references/look.md`: the bar, the world in one sentence and the
-   picture that draws it, with the main task running through it and its primary action
+4. **What the look must do.** `references/look.md`: the bar, the world in one sentence and
+   the picture that draws it, with the main task running through it and its primary action
    in the first view.
    From a link, screenshot or named style: `references/from-a-reference.md`. A named
    effect or trend: `references/effects-and-trends.md`. An illustration, scene or picture:
@@ -70,12 +69,11 @@ leads with and hides, and gives each product its own world.
    model `references/ai-ux.md`; a form or a table `references/forms-and-tables.md`; a
    terminal, an API or agents as users `references/beyond-the-screen.md`; stack,
    tokens and build order `references/defaults.md`.
-8. **Fill the brief** (`assets/BRIEF.md`), route it, call the direction tool the route
-   names, then build, in that order.
+8. **Fill the brief** (`assets/BRIEF.md`) and route it. Start the design lead the route
+   prints under THE LOOK: it runs its tool whole and builds. You check the journey.
 9. **Review:** the `pomeranian-review` skill, sized to the change, run by a fresh agent
    where one can start (given the brief, address, shots and run record), so its
-   critics never replay the build. It is the one closing review; a design lead's own
-   review is part of its build. Not done until every step it needs has run.
+   critics never replay the build. It is the one closing review. Not done until every step it needs has run.
 10. **Remember:** each new screen's patterns go into `DESIGN.md` under "Patterns": where
    the primary action sits, how a list, a detail and an edit work, what an empty state
    says, each action's one label. The next feature starts from them.

@@ -4,8 +4,8 @@
 // - A build is judged by a fixed number of fresh judges. A further judge is refused: the
 //   hand-over carries the last verdict, and another round is the owner's call. So are a judge
 //   started in the background and a loop that waits on a task's output file.
-// - A build written before its brief is routed, or before the routed direction tool was
-//   called, is told so once. The call goes through: refusing a write throws its content away,
+// - A build written before its brief is routed, or before its design lead was commissioned,
+//   is told so once. The call goes through: refusing a write throws its content away,
 //   and the content costs more than the note.
 //
 // Usage (hooks/hooks.json): node start-gate.mjs   with the hook's JSON on stdin.
@@ -18,6 +18,7 @@ import { readLines } from "./measure/tool-use.mjs";
 import { commands } from "./run-gate.mjs";
 import { callsOf, commissionOf } from "./measure/commission.mjs";
 import { improving, scopeOf } from "./improve.mjs";
+import { LEAD_BRIEF, briefProject } from "./measure/lead.mjs";
 import { located, onDisk } from "./measure/serve.mjs";
 
 export const ROUTE_FIRST = "Pomeranian: a build starts from its routed brief";
@@ -29,7 +30,7 @@ const ROUTED = /\broute\.mjs\s+(?!--(?:effects|tool|table|help)\b)[^\s|;&]/;
 const BRIEF = /brief[^/]*\.md$/i;
 // An existing product improved through improve.mjs has its steps from that command: no brief is routed.
 const IMPROVES = /\bimprove\.mjs\b/;
-export const LEAD_FIRST = "Pomeranian: a redesign's look comes from its commissioned design lead";
+export const LEAD_FIRST = "Pomeranian: the look comes from its commissioned design lead";
 // A shell command that builds or measures: a front-end file written by a redirect, or the measure run on an address.
 const BUILDS = />\s*["']?[^\s"'|;&<>]+\.(html?|css|jsx?|tsx?|vue|svelte)\b|\bmeasure\.mjs\s+["']?https?:/i;
 
@@ -57,23 +58,6 @@ export function skillLoaded(lines) {
     try {
       return (JSON.parse(line).message?.content ?? []).some(
         (part) => part.type === "tool_use" && part.name === "Skill" && /(^|:)pomeranian$/.test(String(part.input?.skill ?? "")),
-      );
-    } catch {
-      return false;
-    }
-  });
-}
-
-export const DIRECTION_FIRST = "Pomeranian: the look comes from the routed direction tool";
-const DIRECTION = /(^|:)(impeccable|design-taste-frontend)$/;
-
-/** True when the session has loaded a direction tool's skill. */
-function directionDealt(lines) {
-  return lines.some((line) => {
-    if (!line.includes('"Skill"')) return false;
-    try {
-      return (JSON.parse(line).message?.content ?? []).some(
-        (part) => part.type === "tool_use" && part.name === "Skill" && DIRECTION.test(String(part.input?.skill ?? "")),
       );
     } catch {
       return false;
@@ -115,10 +99,8 @@ export function note(input, lines) {
   const brief = runs.findLast((run) => run.brief)?.brief;
   if (!brief && !skillLoaded(lines)) return null;
   const said = (text) => lines.some((line) => line.includes(text));
-  if (runs.some((run) => ROUTED.test(run.command))) {
-    if (directionDealt(lines) || said(DIRECTION_FIRST)) return null;
-    return `${DIRECTION_FIRST}, and none has been called yet in this session. The Skill tool with the tool route.mjs lists under "directions" (impeccable; on a public page design-taste-frontend too) deals it; the review at the end runs the same tools. Said once; this call went through.`;
-  }
+  if (runs.some((run) => ROUTED.test(run.command)))
+    return brief ? leadNote(lines, briefProject(path.resolve(input.cwd ?? ".", brief)), "route.mjs printed it under THE LOOK") : null;
   if (said(ROUTE_FIRST)) return null;
   const how = brief
     ? `node <pomeranian>/skills/pomeranian/scripts/route.mjs ${brief}`
@@ -131,19 +113,32 @@ export function note(input, lines) {
  * been given the whole assignment yet. A fix, the run's notes and PRODUCT.md are let be.
  */
 export function improveNote(input, lines, file) {
-  if (/\.md$/i.test(file) || lines.some((line) => line.includes(LEAD_FIRST))) return null;
+  if (/\.md$/i.test(file)) return null;
   const target = improving(lines);
   if (!target) return null;
   const named = path.resolve(input.cwd ?? ".", target);
   const project = onDisk(named) ? located(named).root : path.resolve(input.cwd ?? ".");
   if (!existsSync(path.join(project, ".pomeranian", "decisions.md")) || scopeOf(project) === "fix") return null;
+  return leadNote(
+    lines,
+    project,
+    `node <pomeranian>/skills/pomeranian/scripts/improve.mjs ${target} prints it; a fix says "Scope: fix" in the decisions and goes on`,
+  );
+}
+
+/**
+ * Once per session: the product is being changed and no design lead has been given the whole
+ * assignment yet. Null when there is no lead to start (none installed), or it was commissioned.
+ */
+export function leadNote(lines, project, where) {
+  if (lines.some((line) => line.includes(LEAD_FIRST)) || !existsSync(path.join(project, LEAD_BRIEF))) return null;
   const found = commissionOf(callsOf(lines));
   if (found.kind === "commission") return null;
   const asked =
     found.kind === "none"
       ? "no design lead has been commissioned"
       : `${found.lead} was asked only for a ${found.kind === "planning" ? "plan" : found.kind}`;
-  return `${LEAD_FIRST}, and ${asked}: node <pomeranian>/skills/pomeranian/scripts/improve.mjs ${target} prints the steps: start the design lead agent they name. A fix says "Scope: fix" in the decisions and goes on. Said once; this call went through.`;
+  return `${LEAD_FIRST}, and ${asked}: start the design lead agent with its one-line prompt (${where}). Said once; this call went through.`;
 }
 
 function main() {

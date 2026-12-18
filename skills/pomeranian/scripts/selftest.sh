@@ -801,7 +801,7 @@ yes "word" | head -1300 | tr '\n' ' ' >> "$copy/skills/pomeranian-review/SKILL.m
 # A description a strict YAML reader stops inside, and an agent with no description at all.
 node -e 'const fs = require("fs"); const [judge, builder] = process.argv.slice(1);
   fs.writeFileSync(judge, fs.readFileSync(judge, "utf8").replace(/^description: .*$/m, "description: Reviews a screen: every state, at two widths."));
-  fs.writeFileSync(builder, fs.readFileSync(builder, "utf8").replace(/^description: .*\n/m, ""));' "$copy/agents/pomeranian-judge.md" "$copy/agents/pomeranian-builder.md"
+  fs.writeFileSync(builder, fs.readFileSync(builder, "utf8").replace(/^description: .*\n/m, ""));' "$copy/agents/pomeranian-judge.md" "$copy/agents/pomeranian-lead-taste.md"
 if node "$here/structure.mjs" "$copy" >"$out" 2>&1; then echo "structure: planted faults passed"; status=1; fi
 expect structure "names references/gone.md, which does not exist"
 expect structure "cites screens.md section 40, which it does not have"
@@ -810,7 +810,7 @@ expect structure "skills/pomeranian-review/SKILL.md body is"
 expect structure "it is frozen under 25,000, so cut a rule for each one added"
 expect structure "cites a person, [Jane Doe]"
 expect structure 'agents/pomeranian-judge.md frontmatter "description" needs quotes'
-expect structure "agents/pomeranian-builder.md frontmatter has no description"
+expect structure "agents/pomeranian-lead-taste.md frontmatter has no description"
 expect structure "names run.md bare"
 expect structure "names references/missing.md, which does not exist"
 expect structure "cites a section of tool.md"
@@ -972,14 +972,16 @@ node "$work/scripts-link/result-check.mjs" "$here/fixtures/result-bad.json" >"$o
 # every routed tool passes with its summary, one skipped for time or left out is named, and
 # every check left a line that report.mjs reads.
 tools_env="POMERANIAN_TOOLS_DIR=$here/fixtures/tools"
-env "$tools_env" node "$here/route.mjs" "$here/fixtures/brief-public.md" >"$out" 2>&1 || { echo "route: the public brief did not exit 0"; status=1; }
+# Routing writes the lead's brief beside the brief: the briefs are routed from copies.
+mkdir -p "$work/briefs" && cp "$here"/fixtures/brief-*.md "$work/briefs/"
+env "$tools_env" node "$here/route.mjs" "$work/briefs/brief-public.md" >"$out" 2>&1 || { echo "route: the public brief did not exit 0"; status=1; }
 expect "route public" "design-taste-frontend"
 expect "route public" "not installed: every finish, after make-interfaces-feel-better"
-env "$tools_env" node "$here/route.mjs" "$here/fixtures/brief-app.md" >"$out" 2>&1
+env "$tools_env" node "$here/route.mjs" "$work/briefs/brief-app.md" >"$out" 2>&1
 expect "route app" "its app run (references/app-screens.md) advises beside Impeccable"
 expect "route app" "hostile content: break-ui"
 refuse "route app" "around a model"
-env "$tools_env" node "$here/route.mjs" "$here/fixtures/brief-loose.md" >"$out" 2>&1
+env "$tools_env" node "$here/route.mjs" "$work/briefs/brief-loose.md" >"$out" 2>&1
 expect "route loose" "route: visited, job see now"
 expect "route loose" "(needs guessed from the brief's words; fill the Needs line)"
 # Started through a symlinked folder whose name has a space, a script still runs its main code

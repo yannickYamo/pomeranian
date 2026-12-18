@@ -209,7 +209,7 @@ test("the steps and the commission give the lead the whole assignment and name n
   const text = steps("/p");
   assert.match(
     text,
-    /Start one agent, pomeranian-lead-impeccable \(from the plugin: pomeranian:pomeranian-lead-impeccable\),\s+with this prompt/,
+    /Start one agent, pomeranian:pomeranian-lead-impeccable \(pomeranian-lead-impeccable if installed bare\), with only this prompt/,
   );
   assert.match(text, /Read \/p\/\.pomeranian\/lead\.md and do what it says\./);
   assert.match(text, /do\s+not\s+build the look yourself/i);
@@ -236,5 +236,5 @@ test("the lead is routed at the first call, and its brief starts by writing PROD
   assert.match(brief, /its dealing step; never settle on the first idea/);
   // A lead without an agent here is loaded as a skill; none installed is said.
   assert.match(steps("/p", { tool: "some-lead", agent: null }), /load it with the Skill tool/);
-  assert.match(steps("/p", null), /no design lead is installed/);
+  assert.match(steps("/p", null), /No design lead is installed/);
 });

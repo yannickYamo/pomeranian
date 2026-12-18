@@ -113,7 +113,7 @@ pictures what is bought. Write it in `DESIGN.md` and offer it as an open decisio
 
 In order: the project's `DESIGN.md` or brand file, inside which the product still gets a
 world; a reference the owner names (`from-a-reference.md`), followed faithfully, with the
-brand file still winning on colour, face and voice; else directions dealt by the tools
+brand file still winning on colour, face and voice; else directions dealt by the design lead
 from the brief, one kept and written into `DESIGN.md`, the brand from then on.
 Never the first palette, face or layout that comes to mind.
 

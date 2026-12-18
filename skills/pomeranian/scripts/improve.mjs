@@ -25,13 +25,16 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { card, markupOf } from "./card.mjs";
 import { commissionLine, commissionOf, sessionCalls, sessionRecord } from "./measure/commission.mjs";
-import { registryTool, route } from "./measure/routing.mjs";
+import { route } from "./measure/routing.mjs";
+import { LEAD_AGENTS, LEAD_BRIEF, PRODUCT, chosenOf, commission, leadBrief, productFile, startLead, team } from "./measure/lead.mjs";
 import { counts, gathered } from "./measure/before.mjs";
 import { isMain } from "./measure/main.mjs";
 import { readLines } from "./measure/tool-use.mjs";
 import { AFTER_DIR, BEFORE_DIR } from "./measure/options.mjs";
 import { located, onDisk } from "./measure/serve.mjs";
 import { startCheck } from "./version.mjs";
+
+export { LEAD_AGENTS, commission, leadBrief, productFile, team };
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WALK = path.join(".pomeranian", "walk.mjs");
@@ -44,23 +47,13 @@ const VERDICT = path.join(".pomeranian", "judge-walk.md");
 const SEAL = path.join(".pomeranian", "seal.json");
 const BASELINE = path.join(".pomeranian", "baseline.txt");
 const CARD = path.join(".pomeranian", "rules.md");
-const PRODUCT = "PRODUCT.md";
-const LEAD_BRIEF = path.join(".pomeranian", "lead.md");
-/** The agent that runs each design lead as its whole method (agents/pomeranian-lead-*.md). */
-export const LEAD_AGENTS = { impeccable: "pomeranian-lead-impeccable", "design-taste-frontend": "pomeranian-lead-taste" };
 const USAGE = "usage: node improve.mjs <folder | page.html | url> [--lead | --check | --seal | --done]";
 
 /** The steps of the run, with the project's own commands written out. */
 export const steps = (target, chosen = { tool: "impeccable", agent: LEAD_AGENTS.impeccable }) => {
   const self = `node ${path.join(HERE, "improve.mjs")} ${target}`;
-  const second = chosen?.agent
-    ? `2. A redesign: the design lead builds it. Start one agent, ${chosen.agent} (from the plugin: pomeranian:${chosen.agent}), with this prompt
-   and nothing more:
-     Read ${path.join(target, LEAD_BRIEF)} and do what it says.
-   It runs ${chosen.tool}'s whole process with its own examples, and the look is its call. Do
-   not build the look yourself. When it returns, check that the journey in the decisions is
-   the one built, and fix only that. A fix: make it directly, with edits.`
-    : `2. A redesign: ${chosen?.tool ? `the design lead (${chosen.tool}) has no agent here: load it with the Skill tool and give it the brief in ${LEAD_BRIEF} as its arguments` : "no design lead is installed: build the look yourself; the hand-over will say so"}. A fix: make it directly, with edits.`;
+  const second = `2. A redesign: the design lead builds it. ${startLead(target, chosen)}
+   A fix: make it directly, with edits.`;
   return `
 THE RUN, whole. What the page fails is in ${BASELINE}; the guide's sections that apply are in
 ${CARD}: open them when a step needs them.
@@ -268,43 +261,6 @@ function begin(target, named, project) {
   return read ? 0 : 1;
 }
 
-const MARK = "<!-- pomeranian: this product's context for its design lead, from .pomeranian/decisions.md -->";
-const [START, END] = ["<!-- pomeranian:start -->", "<!-- pomeranian:end -->"];
-
-/**
- * PRODUCT.md with the run's decisions in it. One the owner wrote is kept: the decisions go in a
- * marked section of their own, replaced on a later run. One this command wrote is rewritten.
- */
-export function productFile(existing, decisions) {
-  if (!existing || existing.startsWith(MARK)) return `${MARK}\n# Product\n\n${decisions.trim()}\n`;
-  const section = `${START}\n## This change (from the run's decisions; the rest of this file is the owner's)\n\n${decisions.trim()}\n${END}`;
-  const at = existing.indexOf(START);
-  const end = existing.indexOf(END);
-  if (at >= 0 && end > at) return `${existing.slice(0, at)}${section}${existing.slice(end + END.length)}`;
-  return `${existing.trimEnd()}\n\n${section}\n`;
-}
-
-/** The lead, the contributors and what the lead's own process covers, from the router's rows. */
-export function team(rows) {
-  const card = (row) => registryTool(row.tool) ?? {};
-  const covered = (row) => card(row).role === "refine" || /^every /.test(String(row.why));
-  const leadRow = rows.find((row) => card(row).stage === "direction" && row.installed && !/critique/i.test(row.part));
-  const missing = rows.find((row) => card(row).stage === "direction" && !row.installed);
-  const byPart = new Map();
-  for (const row of rows)
-    if (row.installed && card(row).stage !== "direction" && !covered(row) && !byPart.has(row.part)) byPart.set(row.part, row);
-  return {
-    lead: leadRow ?? null,
-    missing: leadRow ? null : (missing ?? null),
-    contributors: [...byPart.values()],
-    covered: rows.filter((row) => row.installed && covered(row)).map((row) => row.tool),
-  };
-}
-
-/** The commission: the whole assignment, in words that leave the lead its own process and its own look. */
-export const commission = (lead, target) =>
-  `Redesign ${target} for the people in ${PRODUCT}. The whole assignment is yours, run your own way: your own discovery and alternatives, the direction, the build in place, and your own refinement and review. Nobody is here to answer: take your unattended path and decide. Keep what ${PRODUCT} says stays, and the journey it sets; the look, the type, the colour and the composition are yours.`;
-
 /** The router's design lead for an existing product, from what its markup shows; its agent when it has one. */
 export function leadFor(markup = "") {
   const needs = [
@@ -313,26 +269,8 @@ export function leadFor(markup = "") {
     /<canvas\b|<svg\b[^>]*chart/i.test(markup) && "chart",
     /<dialog\b/i.test(markup) && "dialog",
   ].filter(Boolean);
-  const { lead: row } = team(route(`- **Needs:** ${needs.join(", ")}\nAn existing product, redesigned.`).tools);
-  return row ? { tool: row.tool, agent: LEAD_AGENTS[row.tool] ?? null } : null;
+  return chosenOf(team(route(`- **Needs:** ${needs.join(", ")}\nAn existing product, redesigned.`).tools).lead);
 }
-
-/** The lead's brief: PRODUCT.md written first, then the whole assignment in the lead's own way. */
-export const leadBrief = (target, tool) =>
-  `
-You are the design lead for ${target}${tool ? `, and ${tool} is your method` : ""}.
-1. Run: node ${path.join(HERE, "improve.mjs")} ${target} --lead
-   It writes the product's context, from Pomeranian's decisions, into ${PRODUCT}, and names
-   the specialists this product's parts call for.
-2. ${commission(tool, target)}
-   Use your method's own examples and its dealing step; never settle on the first idea.
-3. Each effect, motion or component you choose: node ${path.join(HERE, "route.mjs")} --find "<it, in plain words>"
-   names the exact piece in the installed tools, with how to use it; build from that piece,
-   restyled to your direction. A specialist --lead named is loaded with the Skill tool when
-   its part comes up and your method has not covered it.
-4. Return in under 200 words: the direction and the alternatives it beat, the files you
-   changed, and anything in the journey you did not build.
-`.trim();
 
 /** --lead, run by the lead: PRODUCT.md written from the decisions, the specialists for this product named. */
 function lead(named, project) {

@@ -139,9 +139,9 @@ brief's Direction; a finding this guide's task rules overrule is named as overru
 tool. The result's ledger marks each required tool as run, or why not (not installed; a person needed and no unattended
 path; the brief's own words), and `result-check.mjs --brief` refuses the rest.
 
-- **Impeccable.** Its `PRODUCT.md`, surface brief and direction modes, filled from the
-  brief as its own docs say: product truth only, inferred lines marked.
-- **Taste.** Its deal, filled from the brief as its own docs say: one taken, the brand's
+- **Impeccable or Taste, the design lead.** Started as its agent with the one-line prompt
+  `route.mjs` or `improve.mjs` prints; `PRODUCT.md` and `.pomeranian/lead.md` carry the
+  brief, and its own process (Impeccable's modes, Taste's deal) does the rest, the brand's
   palette and type kept when it fixes them.
 - **Motion tools.** One line per delight-plan moment: what happens, why it moves, how long
   the user waits, the register. A signature moment may take its own curve; the rest move

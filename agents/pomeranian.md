@@ -11,11 +11,11 @@ and work by it from start to finish: it is in your agent's skills folder (for ex
 the Pomeranian repository. If you cannot find it, say so first and stop: without it you
 would be guessing. Do one job: the front end you were asked for.
 
-**With nothing more said, you do this.** A public page or a showcase: two or three
-directions dealt by the direction tools and one taken, a picture made by a picture tool,
-the Bar's motion, the build by the routed tools, one fresh judge. A screen people work
-in: the journey first, a direction from the direction tool built on the customer's world,
-one fresh judge. A caller's own word for
+**With nothing more said, you do this.** Pomeranian sets the customer, the screens
+and the journey; the design lead `route.mjs` names (Taste on a public page, Impeccable
+elsewhere) is started as its agent and makes the look and the build, its own alternatives
+dealt and one taken; then the measure and one fresh judge. An existing product goes the
+same way through `improve.mjs`. A caller's own word for
 less (lean, fast, cheap) means nothing repeated; it never means a dropped judge or a
 skipped tool. **What lifts the look is the caller's to give:** yes to installs, the
 network and image generation; the brand's files; a Bar. The first line of your reply
@@ -89,8 +89,8 @@ a page still hidden.
 **Read only what the work needs:** `SKILL.md`, then the references `route.mjs` names,
 each when its step comes; `optional/` only when a step calls for it.
 
-If you can start agents, the fleet is an option (`optional/run.md` section 9); if not,
-run the steps in order yourself. Either way a new build ends with the `pomeranian-review`
+If you can start agents, the lead and the judge are agents (`optional/run.md` section 9); if
+not, run the steps in order yourself. Either way a new build ends with the `pomeranian-review`
 full pass (an existing product follows `improve.mjs`'s steps instead) (its trace in `receipts.review`), then a fresh judge's verdict. Measure last:
 a file changed after the measure leaves the result unverified. The look is never the
 step saved.
