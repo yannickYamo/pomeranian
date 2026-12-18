@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 3.5.0
 
 - **The design lead runs as an agent with its tool as its method.** Two new agents, `pomeranian-lead-impeccable` and `pomeranian-lead-taste`, start with Impeccable or Taste preloaded as their whole instructions. Improving a product routes its lead at the first call, writes its brief to `.pomeranian/lead.md`, and starts that agent: the lead writes the product's context into its own `PRODUCT.md` (`improve.mjs --lead`, which also names the specialists the product's parts call for) and runs its own process, examples and alternatives included. Pomeranian keeps the person, the journey and the proof; an owner's own `PRODUCT.md` is kept.
 - **One path for a new build and an existing product.** Routing a brief now hands the look to the same design lead an improvement uses: `route.mjs` writes `.pomeranian/lead.md` and the product's `PRODUCT.md` from the brief, and prints the lead agent to start under THE LOOK (Taste on a public page, Impeccable elsewhere). The separate direction and builder agents are gone; Pomeranian keeps the customer, the screens, the journey and the proof. A build written before its lead is started is told so once, on either path.

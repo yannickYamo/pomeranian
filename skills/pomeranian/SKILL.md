@@ -4,7 +4,7 @@ description: 'Best practice for building a front end people love to use, and whi
 license: MIT
 compatibility: Any agent that reads skills. The measure needs Node 22 or later and Chrome or Playwright's Chromium.
 metadata:
-  version: "3.4.0"
+  version: "3.5.0"
 ---
 
 # Pomeranian
