@@ -73,7 +73,7 @@ Each pick is a Tools line entry, keyed by the part names in
 | Google Fonts, Fontshare, Velvetyne | Real faces, self-hosted | A new direction | The brand fixes the face | Download | Each face's licence read |
 | Utopia | One fluid `clamp()` scale | A public page | A work screen | None | Two widths |
 | **Layout** (`layout`) | | | | | |
-| Impeccable `layout`, `typeset` | Regroups an existing screen's order, rhythm and type | An existing screen's composition or type is off | A new build (the direction owns it) | As Impeccable | The brief's placement |
+| Impeccable `layout`, `typeset` | Regroups an existing screen's order, rhythm and type | A fix to an existing screen's composition or type (Scope: fix) | A new build or a redesign (the lead owns it) | As Impeccable | The brief's placement |
 | **Components** (`components`, `drawer`, `chart`) | | | | | |
 | The floor | Accessible controls on the system | Always first | | Installed, or `npx shadcn@4.24.1` | Component, states, tokens |
 | Base UI | Swipe drawer, combobox, one-time code | A drawer or sheet in React | Plain HTML: native `<dialog>` | npm | Tokens |

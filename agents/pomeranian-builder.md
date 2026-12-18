@@ -35,16 +35,17 @@ The skill is in your agent's skills folder (for example `~/.agents/skills/pomera
    listed As needed is loaded only when the work calls for it.
    - **A tool counts as used when the build shows it:** a library imported in the source, a
      connected tool called, a command run, or its skill loaded. A routed tool runs as its
-     skill: one Skill call per command with the command as args (skill `impeccable`, args
-     `layout`); Taste runs by its scripts. Running a skill's scripts alone is a scan.
+     skill, whole, given the customer and the job; Taste runs by its scripts. Running a
+     skill's scripts alone is a scan.
    - **A row marked `one of:`** is a part chosen from the registry: read each option's card
      (`route.mjs --tool <id>`), pick the one that fits the world and the job, and use it by
      its practice with what its card and its `optionTrees` entry bring with it. Record it in
      the ledger by its id, with why it beats the floor and the before and after pictures of
      what it changed. A library goes in only where it clearly beats the floor; what a few
      lines of CSS do is the floor, recorded as skipped with `floor: <why>`.
-   - **A row with `commands:`** (Impeccable, Taste) runs each command when its stage calls
-     for it; the entry's `commands` lists those that ran.
+   - **A row with `commands:`** (Impeccable, Taste) names the commands this context calls;
+     the tool runs those it needs, and the entry's `commands` lists those that ran. Each
+     effect, motion or component: `route.mjs --find "<plain words>"` names the piece to build from.
    - **Each row's `sections`** name the part of the tool for this job; `onCondition` ones
      apply when their condition holds; one marked `(fine pointer only)` ships behind
      `@media (hover: hover) and (pointer: fine)` with a focus equivalent.

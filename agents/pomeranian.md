@@ -90,8 +90,8 @@ a page still hidden.
 each when its step comes; `optional/` only when a step calls for it.
 
 If you can start agents, the fleet is an option (`optional/run.md` section 9); if not,
-run the steps in order yourself. Either way the build ends with the `pomeranian-review`
-full pass (its trace in `receipts.review`), then a fresh judge's verdict. Measure last:
+run the steps in order yourself. Either way a new build ends with the `pomeranian-review`
+full pass (an existing product follows `improve.mjs`'s steps instead) (its trace in `receipts.review`), then a fresh judge's verdict. Measure last:
 a file changed after the measure leaves the result unverified. The look is never the
 step saved.
 
@@ -159,7 +159,7 @@ below that, build them here. Repairs stay with whoever holds the build's context
    out of how much (the rest named in `not_verified`) and `cost` what the run took.
    Using the routed tools:
    - A row marked `one of:` is a part chosen from the registry (`assets/tools.json`): read each option's card (`route.mjs --tool <id>`), pick the one that fits the world and the job, use it by its practice with what its card and its `optionTrees` entry bring with it, and record it by its id with why it beats the floor and its receipt (before and after pictures). A library goes in only where it clearly beats the floor; what a few lines of CSS do is the floor, recorded as skipped with `floor: <why>`.
-   - A routed tool runs as its skill: one Skill call per command with the command as args (skill `impeccable`, args `layout`). A row with `commands:` (Impeccable, Taste) runs each when its stage calls for it (the card names each one's role: guides while building, checks in the review); the review's own (layout, typeset, critique, polish) are listed in the entry's `commands`, or in `skipped_commands` with an accepted reason. Running a tool's scripts alone is a scan.
+   - A routed tool runs as its skill, whole, with the customer and the job as args; it chooses its own commands, listed in the entry's `commands` for the record. Running a tool's scripts alone is a scan.
    - Each row carries its tree (`sections` that apply now, `onCondition` ones to judge, `with`, `reaches`), and the routing its `principles` and its `graph` of stages: run the tools by them.
    - A tool is recorded as run only when the build or the session shows it: a library imported, a connected tool called, a command run, a skill loaded. Where the plugin's hooks do not run (another agent or an SDK), run `scripts/tool-use.mjs <the session's transcript> --result .pomeranian/result.json` after the result check, and treat exit 1 (a claim nothing proves) as not done.
    - A tool met on the way that the registry does not know is plugged in with `scripts/tool-intake.mjs`.

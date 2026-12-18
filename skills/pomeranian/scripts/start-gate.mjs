@@ -143,7 +143,7 @@ export function improveNote(input, lines, file) {
     found.kind === "none"
       ? "no design lead has been commissioned"
       : `${found.lead} was asked only for a ${found.kind === "planning" ? "plan" : found.kind}`;
-  return `${LEAD_FIRST}, and ${asked}: node <pomeranian>/skills/pomeranian/scripts/improve.mjs ${target} --lead prints its whole assignment. A fix says "Scope: fix" in the decisions and goes on. Said once; this call went through.`;
+  return `${LEAD_FIRST}, and ${asked}: node <pomeranian>/skills/pomeranian/scripts/improve.mjs ${target} prints the steps: start the design lead agent they name. A fix says "Scope: fix" in the decisions and goes on. Said once; this call went through.`;
 }
 
 function main() {

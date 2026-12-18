@@ -2,7 +2,7 @@
 // pomeranian: improve a product that already exists, in a handful of steps.
 //
 //   node improve.mjs <folder | page.html | url>           read it, and print the steps (the findings and rules go to files)
-//   node improve.mjs <folder | page.html | url> --lead    route the design lead and its contributors, write PRODUCT.md, print the commission
+//   node improve.mjs <folder | page.html | url> --lead    run by the design lead: write PRODUCT.md, name the specialists
 //   node improve.mjs <folder | page.html | url> --check   measure the change so far, axe included: what still fails, and pictures
 //   node improve.mjs <folder | page.html | url> --seal    seal the reader's verdict
 //   node improve.mjs <folder | page.html | url> --done    measure the result, write the proof and the hand-over
@@ -326,8 +326,10 @@ You are the design lead for ${target}${tool ? `, and ${tool} is your method` : "
    the specialists this product's parts call for.
 2. ${commission(tool, target)}
    Use your method's own examples and its dealing step; never settle on the first idea.
-3. A specialist it named: load it with the Skill tool when its part comes up and your method
-   has not covered it.
+3. Each effect, motion or component you choose: node ${path.join(HERE, "route.mjs")} --find "<it, in plain words>"
+   names the exact piece in the installed tools, with how to use it; build from that piece,
+   restyled to your direction. A specialist --lead named is loaded with the Skill tool when
+   its part comes up and your method has not covered it.
 4. Return in under 200 words: the direction and the alternatives it beat, the files you
    changed, and anything in the journey you did not build.
 `.trim();

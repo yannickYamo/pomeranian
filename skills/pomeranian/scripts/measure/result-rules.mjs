@@ -204,9 +204,6 @@ const LENIENT = new Set(["quick", "layout"]);
 const CORE = new Set(["critique", "directions", "picture", "polish", "asked"]);
 /** True when a routed tool must be accounted for in the result: a part that makes or judges the look, or one asked for. */
 export const required = (routed) => CORE.has(routed.part);
-// Of a required tool's commands, these are the review itself; its others are run when the
-// work calls for them, and need no line.
-const CORE_COMMANDS = new Set(["layout", "typeset", "critique", "polish"]);
 // The brief's effort stands over the result's: a run cannot declare itself a lighter one.
 const briefSays = (briefText, effort) => new RegExp(`effort\\W+${effort}\\b`, "i").test(briefText ?? "");
 const words = (text) =>
@@ -275,16 +272,8 @@ export function toolProblems(result, routing, briefText, resultFile) {
       const pick = registryTool(entry.tool);
       if (routed.options && !(pick && routed.options.includes(pick.id)))
         found.push(`${routed.label}: ${entry.tool} is not one of its options here (${routed.options.join(", ")})`);
-      // On a public page the deal of a direction is the tool's first job: its critic alone is not the tool having run.
-      const deals = (c) => routing.surface === "public page" && routed.card?.commands?.find((m) => m.name === c)?.stage === "direction";
-      const core = (c) => CORE_COMMANDS.has(c) || deals(c);
-      for (const cmd of (routed.commands ?? []).filter((c) => core(c) && !entry.commands?.includes(c))) {
-        const skip = entry.skipped_commands?.[cmd];
-        const why = skip?.trim()
-          ? refused({ skipped_why: skip }, effort, briefText, routed, result.mode)
-          : `routed: ${routed.card?.commands?.find((m) => m.name === cmd)?.practice ?? cmd}`;
-        if (why) found.push(`${routed.label}: command ${cmd} not run (${why})`);
-      }
+      // A tool runs as its whole process: which of its commands it called is its own choice,
+      // listed in the entry for the record, never required one by one.
       if (!entry.receipt?.trim()) found.push(`${routed.label} ${entry.tool} has no receipt: ${RECEIPT(routed)}`);
       else if (locate && !locate(entry.receipt)) found.push(`${routed.label} ${entry.tool}: receipt ${entry.receipt} does not exist`);
     } else if (entry.skipped_why?.trim()) {

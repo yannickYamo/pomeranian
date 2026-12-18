@@ -6,7 +6,7 @@ asks of their work and how it judges it. Who the product is for is in `customer.
 what each screen must answer is in `screens.md`. The look never moves the answer: it
 stays first and readable, and the screen around it is art.
 
-Type, spacing and layout craft belong to the tools: Impeccable `typeset` and `layout`,
+Type, spacing and layout craft belong to the tools: Impeccable's process,
 Taste's `type.md`, `layout.md`, `colour.md` and `imagery.md`. This file does not
 restate them.
 
@@ -40,9 +40,8 @@ Before any screen, write it in the brief:
 **The world is the picture.** On a public page or a visited screen it leads the first
 screen, roughly 35 to 55% of it at both widths, and the main task runs through it: people
 pay by tapping their plate on a drawn table. A world shown as a column, a thin line per
-row or a tag beside the headline was written, not drawn. This craft is Pomeranian's own:
-one idea from the subject, drawn large, in committed colour and type; the tools then
-polish it.
+row or a tag beside the headline was written, not drawn. Pomeranian asks for it in the brief: one
+idea from the subject, drawn large, in committed colour and type; the tool makes it.
 
 Find it in the customer card, in this order: the object already in their hands (a jar of
 coins, a paper ticket, a key); the place where the moment happens (a track, a market
@@ -132,8 +131,8 @@ Two surfaces use one recipe at two volumes and one tokens file.
 
 - **Ground first.** White is a choice. Pick lightness before hue, and test the smallest
   text and the primary button on it before committing. A consumer product with one job
-  per screen may take a flat saturated ground; a tool keeps it calm and puts colour on
-  state.
+  per screen may take a flat saturated ground; a tool stays calm to scan, its colour chosen
+  from the customer's world.
 - **One accent, one role** (the next action, or what is live). Danger and success never
   double as it.
 - **OKLCH, in semantic slots:** ground, surface, raised, line, text, text-quiet, accent,
