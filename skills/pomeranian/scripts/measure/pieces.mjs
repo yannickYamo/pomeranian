@@ -1,7 +1,7 @@
 // Every piece inside every tool: the sections of a skill's own files, the entries of its
 // libraries, the components of a registry, and the effect catalogue. `find` names the exact
 // piece for what someone asked for (dithered text, a number that ticks up, a sheet that drags),
-// with where it is and how to use it, so an agent or a factory is pointed at the example, not
+// with where it is and how to use it, so any agent is pointed at the example, not
 // only at the tool. The pieces are read from the tools as installed: nothing here is written by hand.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";

@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { reactBits } from "../index-remote.mjs";
+import { fontshare, reactBits } from "../index-remote.mjs";
 import { CASES, evaluate } from "../find-eval.mjs";
 import { find, libraryPieces, markdownPieces, pieces, words } from "../measure/pieces.mjs";
 
@@ -83,4 +83,25 @@ test("with no tools installed, the online requests still find an accepted piece"
   );
   assert.ok(rows.length >= 10);
   assert.ok(rate >= 0.7, `only ${Math.round(rate * 100)}% of the online requests found an accepted piece`);
+});
+
+test("a Fontshare face is one piece: what it is for, its stylesheet line and its licence", () => {
+  const [face] = fontshare({
+    fonts: [
+      {
+        name: "Satoshi",
+        slug: "satoshi",
+        category: "Sans",
+        license_type: "itf_ffl",
+        story: "<div>Satoshi is a modernist sans serif.&nbsp;It suits branding. More.</div>",
+        font_tags: [{ name: "Branding" }],
+        styles: [{ weight: { number: 700 } }, { weight: { number: 400 } }, { weight: { number: 400 } }],
+      },
+    ],
+  });
+  assert.equal(face.title, "Fontshare Satoshi (sans typeface)");
+  assert.match(face.use, /api\.fontshare\.com\/v2\/css\?f\[\]=satoshi@400,700&display=swap/);
+  assert.match(face.use, /free for commercial use/);
+  assert.match(face.summary, /^Satoshi is a modernist sans serif\. It suits branding\. For: Branding\.$/);
+  assert.ok(find("a sans typeface for branding", bare(), 3).some((h) => h.tool === "fontshare"));
 });

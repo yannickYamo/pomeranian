@@ -1,10 +1,12 @@
 {
  "read": "2026-12-18",
  "from": [
-  "https://reactbits.dev/r/registry.json"
+  "https://reactbits.dev/r/registry.json",
+  "https://api.fontshare.com/v2/fonts"
  ],
  "licence": {
-  "react-bits": "MIT with Commons Clause"
+  "react-bits": "MIT with Commons Clause: only names, descriptions and links are kept here",
+  "fontshare": "each face's own, named in its row"
  },
  "pieces": [
   {
@@ -3093,6 +3095,706 @@
    "where": "https://reactbits.dev/r/SoundCountdown-TS",
    "summary": "Three beeps and a go.",
    "use": "npx shadcn@4.24.1 add https://reactbits.dev/r/SoundCountdown-TS (also JS)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Kihim (display typeface)",
+   "where": "https://www.fontshare.com/fonts/kihim",
+   "summary": "Kihim in a single-weight display typeface. It is grid-based design – and a very decorative one at that. For: Posters, Magazines, Experimental, Banners.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=kihim@400&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Rowan (serif typeface)",
+   "where": "https://www.fontshare.com/fonts/rowan",
+   "summary": "Rowan is a family of serif fonts intended for setting long passages of text for immersive reading. It can be used in both normal text sizes, and really small sizes, too. For: Books, Text, Reading, Editorial.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=rowan@1,2,300,301,400,401,500,501,600,601,700,701&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Gambarino (serif typeface)",
+   "where": "https://www.fontshare.com/fonts/gambarino",
+   "summary": "Gambarino is a condensed, single-weight serif face for headlines. The font is designed by Théo Guillard. For: Magazines, Posters, Books, Editorial.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=gambarino@400&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Synonym (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/synonym",
+   "summary": "Synonym is a family of six humanist sans serif fonts. The typeface is perfect for use in Branding and in Editorial Design projects – anywhere you need a sans that combines personality with clear, open, and instantly legible forms. For: Posters, Editorial, Books, Branding, Magazines.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=synonym@1,200,300,400,500,600,700&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Gambetta (serif typeface)",
+   "where": "https://www.fontshare.com/fonts/gambetta",
+   "summary": "Gambetta is a family of serif fonts designed for use in text. Its ten styles are spread across five weights, ranging from Light to Bold; each weight has an upright and a companion italic font on offer. For: Newspapers, Text, Books, Magazines.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=gambetta@1,2,300,301,400,401,500,501,600,601,700,701&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Comico (handwritten typeface)",
+   "where": "https://www.fontshare.com/fonts/comico",
+   "summary": "Comico is an informal handwriting font. Its letterforms are all-caps, and these appear as if they had been written with a slight left-lean. For: Handwriting, Comic, Editorial, Funny, Books.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=comico@400&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare General Sans (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/general-sans",
+   "summary": "General Sans is a rationalist sans serif typeface. Its letterforms feel like the France of the 1950s; they are very orderly, but also a bit spritely. For: Branding, Logos, Poster, Websites.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=general-sans@1,2,200,201,300,301,400,401,500,501,600,601,700,701&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Technor (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/technor",
+   "summary": "Technor is a seven-weight family of constructed sans serif fonts. The sides of each letter in Technor are flat. For: Books, Poster, Magazines, Logos.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=technor@1,200,300,400,500,600,700,900&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Sentient (serif typeface)",
+   "where": "https://www.fontshare.com/fonts/sentient",
+   "summary": "Sentient is a serif family for texts intended for immersive reading. It is great for things you want people to sink their teeth into. For: Poster, Newspapers, Books, Magazines.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=sentient@1,2,200,201,300,301,400,401,500,501,700,701&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Boska (serif, display typeface)",
+   "where": "https://www.fontshare.com/fonts/boska",
+   "summary": "Boska is a high-contrast ‘modern’, or Didone-style font family, with a calligraphic flourish. It is intended for typesetting headlines in editorial design settings, as well as signage, the larger texts in exhibition graphics, or any other place where you need big, elegant-looking type. For: Magazines, Poster, Websites, Books, Logo, Screen.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=boska@1,2,200,201,300,301,400,401,500,501,700,701,900,901&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Switzer (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/switzer",
+   "summary": "Switzer is a Latin-script typeface with 18 styles; nine of those are italics. The family is a neo-grotesk design. For: Websites, Books, Logo, Magazines, Poster, Screen.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=switzer@1,2,100,101,200,201,300,301,400,401,500,501,600,601,700,701,800,801,900,901&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Tabular (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/tabular",
+   "summary": "Tabular is a family of ten monospace sans serif fonts; there are five weights, each with a companion italic. Every glyph in Tabular family shares the same advance width, meaning that line-wrap isn’t affected by emboldening or italicising text. For: Code, Websites, Posters, Magazines.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=tabular@1,2,300,301,400,401,500,501,600,601,700,701&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Tanker (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/tanker",
+   "summary": "Tanker is a single-weight, uppercase-only, condensed sans serif. The ‘caps’ saved onto the font’s lowercase keys are of a different design that those you’ll get when you press the uppercase keys. For: Books, Banners, Editorial, Logos, Poster.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=tanker@400&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Expose (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/expose",
+   "summary": "Expose is a constructed sans typeface for headlines and general editorial work. It looks like it has taken letterforms drafted by engineers and crossed these with avant-garde remixes of typewriter faces. For: Magazines, Branding, Banners, Apps, Websites.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=expose@1,400,500,700,900&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Boxing (display typeface)",
+   "where": "https://www.fontshare.com/fonts/boxing",
+   "summary": "Boxing is an extended ‘western’ font. All of its letters are wide. For: Editorial, Poster, Books.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=boxing@400&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Striper (display typeface)",
+   "where": "https://www.fontshare.com/fonts/striper",
+   "summary": "Striper is a decorative sans serif font. In almost every letter or numeral in the font whose form contains a straight line (a horizontal, vertical, or diagonal stroke), that line has been replaced with a zebra-striped pattern. For: Poster, Fun, Branding, Experimental, Logos.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=striper@400&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Pilcrow Rounded (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/pilcrow-rounded",
+   "summary": "Pilcrow Rounded's design is simple and utilitarian, similar to forms found on street and highway signs around the world – or in-use on cast-metal lettering for industrial products. Pilcrow Rounded include five weights: Regular through Heavy. For: Logos, Magazines, Branding, Books.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=pilcrow-rounded@1,400,500,600,700,900&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Melodrama (sans, display typeface)",
+   "where": "https://www.fontshare.com/fonts/melodrama",
+   "summary": "Melodrama is a family of five sans serif fonts whose letterforms feature very high contrast. Its weights range from Light to Bold. For: Websites, Magazines, Branding, Banners, Posters.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=melodrama@1,300,400,500,600,700&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Kohinoor Zerone (display typeface)",
+   "where": "https://www.fontshare.com/fonts/kohinoor-zerone",
+   "summary": "Kohinoor One is the world’s thinnest font ever produced. The strokes of its glyphs are just one-unit thick. For: Beauty, Headlines, Posters, Lettering, Cosmetic.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=kohinoor-zerone@100,200&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare New Title (sans, display typeface)",
+   "where": "https://www.fontshare.com/fonts/new-title",
+   "summary": "New Title is a typeface family for film titles and credits sequences. Its design is narrow and utilitarian. For: Magazines, Branding, Titles, Films, Credits, Logos.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=new-title@1,200,300,400,500,700&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Aktura (serif,  blackletter, display typeface)",
+   "where": "https://www.fontshare.com/fonts/aktura",
+   "summary": "Aktura is a medieval-style blackletter font. Its lowercase letters are a new digital/calligraphic take on traditional ‘gothic’ or textura-style forms. For: Websites, Poster, Magazines.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=aktura@400&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Alpino (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/alpino",
+   "summary": "Alpino is humanist sans with a small x-height optimised for magazine design and other editorial applications. The strokes of the letters have slightly rounded corners; this rounding is more apparent in the heavier weights. For: Magazines, Posters, Branding, Books.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=alpino@1,100,300,400,500,700,900&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Amulya (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/amulya",
+   "summary": "Joana Correia’s Amulya is a friendly-looking typeface and an outstanding humanistic sans. Its letterforms appear both playful and nice. For: Books, Logos, Posters, Magazines.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=amulya@1,2,300,301,400,401,500,501,700,701&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Array (display typeface)",
+   "where": "https://www.fontshare.com/fonts/array",
+   "summary": "Array is a small family of electronic display style fonts. All of the design’s letterforms are made up of dots on a grid. For: Branding, Magazines, Signage, Posters.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=array@400,401,600,601,700,701&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Author (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/author",
+   "summary": "Author is a family of humanist sans serif fonts. They are optimised for use in modern publications – hence the the name ‘Author.’ Its letterforms are slightly expanded, which gives the counterforms inside of them enough space to breathe, thus increasing their legibility and helps with their on-screen rendering, too. For: Branding, Books, Logos, Magazines.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=author@1,2,200,201,300,301,400,401,500,501,600,601,700,701&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Bespoke Sans (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/bespoke-sans",
+   "summary": "Bespoke Sans is family of humanist sans serif fonts. They feature large, open counterforms, which hep maximise the typeface’s legibility in text. For: Poster, Websites, Logos, Magazines.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=bespoke-sans@1,2,300,301,400,401,500,501,700,701,800,801&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Bespoke Serif (serif typeface)",
+   "where": "https://www.fontshare.com/fonts/bespoke-serif",
+   "summary": "Bespoke Serif is family of serif fonts intended for use in text sizes: this is a typeface designed for reading. The serifs at the end of the letterforms’ strokes are wedge-shaped. For: Magazines, Posters, Books, Branding, Editorial.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=bespoke-serif@1,2,300,301,400,401,500,501,700,701,800,801&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Bespoke Slab (slab typeface)",
+   "where": "https://www.fontshare.com/fonts/bespoke-slab",
+   "summary": "Bespoke Slab is family of humanist slab serif fonts. They feature large, open counterforms, which hep maximise the typeface’s legibility in text. For: Poster, Magazines, Websites, Logos.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=bespoke-slab@1,2,300,301,400,401,500,501,700,701,800,801&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Bespoke Stencil (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/bespoke-stencil",
+   "summary": "Bespoke Sans Stencil is family of humanist sans serif fonts that look like stencil letters. Each stroke in the fonts’ letterforms breaks at the place where a writer might pause, if they were written with a broad pen. For: Magazines, Poster, Logos, Websites.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=bespoke-stencil@1,2,300,301,400,401,500,501,700,701,800,801&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Clash Grotesk (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/clash-grotesk",
+   "summary": "Clash Grotesk is a family of sans serif fonts, with a twist. While the design of the family’s six styles is generally neo-grotesk in style, one feature immediately sets it from other typefaces in that genre: Its letterforms have very small ‘apertures’. For: Text, Editorial, Magazines, Reading.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=clash-grotesk@1,200,300,400,500,600,700&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Clash Display (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/clash-display",
+   "summary": "Clash Grotesk Display is a family of sans serif fonts for use in large sizes. While the design of the family’s six styles – ranging in weight from Extralight through Bold – is generally neo-grotesk in style, one feature immediately sets them apart from other typefaces of that genre: The letterforms have very small ‘apertures’. For: Banners, Editorial, Magazines.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=clash-display@1,200,300,400,500,600,700&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Chubbo (display typeface)",
+   "where": "https://www.fontshare.com/fonts/chubbo",
+   "summary": "Chubbo is a family of expressive slab serif fonts. It can lend a unique voice to the larger-sized texts in posters, brochures, website headlines and apps. For: Logos, Magazines, Poster, Banners, Books.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=chubbo@1,2,200,201,300,301,400,401,500,501,700,701&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Chillax (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/chillax",
+   "summary": "A new geometric sans for larger-size type in display applications, Chillax is a design bringing a 1920s modernist vibe to contemporary editorial design projects. Set headlines with it online or in print. For: Magazines, Logos, Books, Banners, Poster.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=chillax@1,200,300,400,500,600,700&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Cabinet Grotesk (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/cabinet-grotesk",
+   "summary": "Cabinet Grotesk is a family of contemporary fonts. In terms of design, Cabinet Grotesk is a sans; however, its letters feature of kind of stroke-contrast that set them apart from other sans serifs. For: Books, Magazines, Editorial, Posters.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@1,100,200,300,400,500,700,800,900&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Britney (script typeface)",
+   "where": "https://www.fontshare.com/fonts/britney",
+   "summary": "Britney is a quirky display family with very high contrast and double strokes on the stems. It lives on the border between sans serif, cursive, and script typeface. For: Packaging, Poster, Screen, Websites, Album Covers, Books, Headlines, Logo, Magazines.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=britney@1,300,400,700,1000&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Bonny (serif typeface)",
+   "where": "https://www.fontshare.com/fonts/bonny",
+   "summary": "Bonny is a family of decorative serif fonts, designed for display typography. The letterforms are very condensed. For: Banners, Books, Logos, Magazines, Poster.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=bonny@1,100,300,400,500,700&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Bevellier (display typeface)",
+   "where": "https://www.fontshare.com/fonts/bevellier",
+   "summary": "Bevellier is a family of condensed and simplified sans serif fonts. The the most immediately-noticeable characteristics of the typeface are its narrow letters at its rounded-off corners. For: Logos, Poster, Magazines, Websites.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=bevellier@1,2,100,101,200,201,300,301,400,401,500,501,600,601,700,701,900,901&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Archivo (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/archivo",
+   "summary": "Archivo is a grotesque sans serif typeface family originally designed for highlights and headlines. This family is reminiscent of late nineteenth century American typefaces. For: Legible, Banners, Clean, Websites, Screen.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=archivo@1,2,100,101,200,201,300,301,400,401,500,501,600,601,700,701,800,801,900,901&display=swap\"> (SIL Open Font License; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Poppins (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/poppins",
+   "summary": "Geometric sans serif typefaces have been a popular design tool ever since these actors took to the world’s stage. Poppins is one of the new comers to this long tradition. For: Apps, Corporate, Poppins, Broadcast, Banners.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=poppins@1,2,100,101,200,201,300,301,400,401,500,501,600,601,700,701,800,801,900,901&display=swap\"> (SIL Open Font License; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Anton (sans, display typeface)",
+   "where": "https://www.fontshare.com/fonts/anton",
+   "summary": "Anton is a reworking of a traditional advertising sans serif typeface. The letter forms have been digitised and then reshaped for use as a web-font, the counters have been opened up a little and the stems optimised for use as bold display font in modern web browsers. For: Headlines, Banners, Books, Apps, Tight.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=anton@400&display=swap\"> (SIL Open Font License; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Dancing Script (script typeface)",
+   "where": "https://www.fontshare.com/fonts/dancing-script",
+   "summary": "Dancing Script is a lively casual script where the letters bounce and change size slightly. Caps are big, and goes below the baseline. For: Packaging, Banners, luxury, Posters, Beauty.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=dancing-script@1,400,700&display=swap\"> (SIL Open Font License; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Bebas Neue (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/bebas-neue",
+   "summary": "Bebas Neue is a display font for headlines, captions, and titling designed by Ryoichi Tsunekawa of Dharma Type. Bebas Neue is licensed under the SIL Open Font License. For: Credits, Websites, Packaging, Menus.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=bebas-neue@400&display=swap\"> (SIL Open Font License; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Be Vietnam Pro (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/beVietnam-pro",
+   "summary": "A while ago, Be Vietnam was made to compliment the essence of our beloved Tiếng Việt and was lucky enough to be adopted by many millions of users around the globe. But we still want to push our limits further by challenging ourselves to craft an even better typeface that embraces Vietnamese beauty and excellent in functionality usability, and we call it Be Vietnam Pro. For: Websites, Apps, Banners",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=beVietnam-pro@1,2,100,101,200,201,300,301,400,401,500,501,600,601,700,701,800,801,900,901&display=swap\"> (SIL Open Font License; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Public Sans (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/public-sans",
+   "summary": "Public Sans is a strong, neutral typeface for interfaces, text, and headings. Developed by the United States Web Design System. For: Headlines, Reading, Clean, Logos.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=public-sans@1,2,100,101,200,201,300,301,400,401,500,501,600,601,700,701,800,801,900,901&display=swap\"> (SIL Open Font License; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Plus Jakarta Sans (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/plus-jakarta-sans",
+   "summary": "Plus Jakarta Sans is a font family that takes geometric sans serif styles, designed by Gumpita Rahayu from Tokotype, the fonts were originally commissioned by 6616 Studio for Jakarta Provincial Government program's +Jakarta City of Collaboration identity in 2020. Taking part of inspiration such as Neuzit Grotesk, Futura, and 1930s grotesque sans serif with almost monoline contrast and pointy curve",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=plus-jakarta-sans@1,2,200,201,300,301,400,401,500,501,600,601,700,701,800,801&display=swap\"> (SIL Open Font License; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Montserrat (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/montserrat",
+   "summary": "Julieta Ulanovsky began this project in 2010 while a post-graduate student of typeface design at the FADU, University of Buenos Aires. She launched it as a Kickstarter project in 2011, in order to complete the first public release and share it with the world through Google Fonts. For: Banners, Packaging, General, Posters, Websites.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=montserrat@1,2,100,101,200,201,300,301,400,401,500,501,600,601,700,701,800,801,900,901&display=swap\"> (SIL Open Font License; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Manrope (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/manrope",
+   "summary": "Manrope is a modern sans-serif font family designed by Mikhail Sharanda in 2018-2021. http://manropefont.com/ Manrope is licensed under the SIL Open Font License. For: Logos, Websites, Banners, Apps.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=manrope@1,200,300,400,500,600,700,800&display=swap\"> (SIL Open Font License; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare JetBrains Mono (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/jet-brains-mono",
+   "summary": "JetBrains Mono is a typeface family designed for developers. JetBrains Mono is available as a standalone download, and is also bundled in all JetBrains IDEs. For: Monospaced, Display, Code, Programming.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=jet-brains-mono@1,2,100,101,200,201,300,301,400,401,500,501,600,601,700,701,800,801&display=swap\"> (SIL Open Font License; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Outfit (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/outfit",
+   "summary": "Outfit is the official typeface for brand automation company outfit.io . Inspired by the ligature-rich outfit wordmark, Outfit.io is delighted to release it's own type family. For: Screen, Headline, Magazines, Websites, Packaging.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=outfit@1,100,200,300,400,500,600,700,800,900&display=swap\"> (SIL Open Font License; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Work Sans (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/work-sans",
+   "summary": "Work Sans is a typeface family based loosely on early Grotesques, such as those by Stephenson Blake , Miller Richard and Bauerschen Giesserei . The Regular weight and others in the middle of the family are optimised for on-screen text usage at medium-sizes (14px-48px) and can also be used in print design. For: News, Headline, workhorse, Corporate.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=work-sans@1,2,100,101,200,201,300,301,400,401,500,501,600,601,700,701,800,801,900,901&display=swap\"> (SIL Open Font License; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Lora (serif typeface)",
+   "where": "https://www.fontshare.com/fonts/lora",
+   "summary": "Lora is a well-balanced contemporary serif with roots in calligraphy. It is a text typeface with moderate contrast well suited for body text. For: Publishing, Legible, Websites, Clean.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=lora@1,2,400,401,500,501,600,601,700,701&display=swap\"> (SIL Open Font License; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Asap (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/asap",
+   "summary": "Asap is a contemporary sans-serif family with subtle rounded corners. Designed by Pablo Cosgaya, Asap (\"as soon as possible\") there are 8 styles: Regular, Italic, Medium, Medium Italic, Semibold, Semibold Italic, Bold, and Bold Italic. For: friendly, Packaging, Soft, Posters.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=asap@1,2,400,401,500,501,600,601,700,701&display=swap\"> (SIL Open Font License; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Crimson Pro (serif typeface)",
+   "where": "https://www.fontshare.com/fonts/crimson-pro",
+   "summary": "Crimson Pro a professionally produced redesign of Crimson by Jacques Le Bailly (@Fonthausen), commissioned by Google. This new Crimson is a fresh take on the original version and the result of months of painstaking work to perfect colour, glyph balance and legibility. For: Magazines, Publishing, Editorial.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=crimson-pro@1,2,200,201,300,301,400,401,500,501,600,601,700,701,800,801,900,901&display=swap\"> (SIL Open Font License; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Nunito (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/nunito",
+   "summary": "Nunito is a well balanced Sans Serif with rounded terminals. Nunito has been designed mainly to be used as a display font but is useable as a text font too. For: Invitation, Films, friendly, Headline.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=nunito@1,2,200,201,300,301,400,401,500,501,600,601,700,701,800,801,900,901&display=swap\"> (SIL Open Font License; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Spline Sans (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/spline-sans",
+   "summary": "Spline Sans is a Grotesque purpose-built for UI interfaces, checkout processes, and paragraphs of text. Space efficiency is accomplished by condensing traditional grotesque proportions. For: Apps, workhorse, Headlines.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=spline-sans@1,300,400,500,600,700&display=swap\"> (SIL Open Font License; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Azeret Mono (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/azeret-mono",
+   "summary": "Azeret Mono is a monospaced typeface with a mono-linear character. The story of the typeface began with a draft that was driven by an exploration of OCR fonts, past and futuristic operating systems, various interfaces and the nineties. For: Programming, coding, Apps.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=azeret-mono@1,2,100,101,200,201,300,301,400,401,500,501,600,601,700,701,800,801,900,901&display=swap\"> (SIL Open Font License; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Epilogue (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/epilogue",
+   "summary": "Epilogue is a sans serif typeface family in 18 styles (9 Uprights + 9 Italics). It also has a variable style with weight axis. For: Headline, Banners, Logo, Websites, Products.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=epilogue@1,2,100,101,200,201,300,301,400,401,500,501,600,601,700,701,800,801,900,901&display=swap\"> (SIL Open Font License; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Oswald (sans, display typeface)",
+   "where": "https://www.fontshare.com/fonts/oswald",
+   "summary": "Oswald is a reworking of the classic gothic typeface style historically represented by designs such as 'Alternate Gothic'. The characters of Oswald have been re-drawn and reformed to better fit the pixel grid of standard digital screens. For: Compact, Magazines, Posters, Headlines.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=oswald@1,200,300,400,500,600,700&display=swap\"> (SIL Open Font License; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Fira Sans (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/fira-sans",
+   "summary": "Designed to integrate with the character of the Mozilla FirefoxOS, the Fira typefaces also aim to cover the legibility needs for a large range of handsets varying in screen quality and rendering. This project is led by Carrois , a type foundry based in Berlin. For: Apps, Magazines, Screen, Branding.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=fira-sans@1,2,100,101,200,201,300,301,400,401,500,501,600,601,700,701,800,801,900,901&display=swap\"> (SIL Open Font License; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Familjen Grotesk (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/familjen-grotesk",
+   "summary": "Familjen Grotesk is a sans serif typeface with a contemporary appearance intended for both text and display. Large notches, known as “ink traps”, add style to headlines and clarity to captions. For: Headline, Websites, Packaging, General, Banners.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=familjen-grotesk@1,2,400,401,500,501,600,601,700,701&display=swap\"> (SIL Open Font License; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Kalam (handwritten typeface)",
+   "where": "https://www.fontshare.com/fonts/kalam",
+   "summary": "Kalam is a handwriting-style font family designed for personal communication. Even though Kalam’s letterforms derive from handwriting, the fonts have each been optimised for text on screen. For: handwritten, Comic, Children.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=kalam@1,300,400,700&display=swap\"> (SIL Open Font License; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Panchang (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/panchang",
+   "summary": "Ranging in weight from Light through ExtraBold, the Panchang family has six wide sans serif fonts on offer. The typeface features letters so wide that they are almost panoramic. For: Editorial, Magazines, Posters, Books.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=panchang@1,200,300,400,500,600,700,800&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Roundo (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/roundo",
+   "summary": "Roundo is a geometric sans serif typeface, optimized for headlines and other on-screen display-sized text. Roundo’s character set is made up of top-heavy letters; this reverse contrast is particularly visible in Roundo’s lowercase letters. For: App, Websites, Headline, Editorial.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=roundo@1,200,300,400,500,600,700&display=swap\"> (SIL Open Font License; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Pally (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/pally",
+   "summary": "Pally is a highly-informal sans serif design. Its three weights were designed by Jean-Baptiste Morizot. For: Books, Comics, Editorial, Funny, Informal, Kids, Poster.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=pally@1,400,500,700&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Pencerio (script typeface)",
+   "where": "https://www.fontshare.com/fonts/pencerio",
+   "summary": "Pencerio is a new take on a formal style of handwriting. Unlike a traditional Spencerian-script fonts, Pencerio’s letterforms are made from thin, monolinear strokes. For: Wedding, Titles, Signboards, Packaging, Fashion, Calligraphy.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=pencerio@50&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Erode (serif typeface)",
+   "where": "https://www.fontshare.com/fonts/erode",
+   "summary": "Named after a city in Tamil Nadu, Erode is a serif typeface for the Latin script. Its family includes five font weights, and all of them have clear stroke contrast. For: Magazines, Posters, Books, Branding.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=erode@1,2,300,301,400,401,500,501,600,601,700,701&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Excon (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/excon",
+   "summary": "Alisa Nowak’s Excon is a versatile six-weight family of sans serif fonts; it is also a tribute to the work of the master French designer Roger Excoffon (1910–1983). Excon’s letters are top-heavy, a rarely-explored idea in type design Excoffon himself experimented with decades ago. For: Books, Editorial, Logos.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=excon@1,100,300,400,500,700,900&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Kola (display typeface)",
+   "where": "https://www.fontshare.com/fonts/kola",
+   "summary": "Kola is a technoid stencil-style sans serif font. All of the stroke endings in Kola’s glyphs are rounded, and the overall effect of Paris-based type designer Jean-Baptiste Morizot’s stencilling is a bit reminiscent of the kind of lettering used on LED displays. For: Editorial, Poster, Books.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=kola@400&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Hoover (slab typeface)",
+   "where": "https://www.fontshare.com/fonts/hoover",
+   "summary": "Hoover is a family of five monolinear slab serif fonts. Their most striking feature is that their letterforms do not included any curved or rounded parts at all. For: Logo, Magazines, Poster, Banners, Editorial, Logotype.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=hoover@1,100,300,400,500,700&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Neco (serif typeface)",
+   "where": "https://www.fontshare.com/fonts/neco",
+   "summary": "Neco is a family of serif fonts, designed for use in headlines as well as smaller-sized texts of short and medium length. The fonts’ serifs have been designed with chunky, prominent wedge-shaped forms. For: Reading, Menus, Magazines, Books.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=neco@1,2,400,401,500,501,700,701,900,901&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Nippo (display typeface)",
+   "where": "https://www.fontshare.com/fonts/nippo",
+   "summary": "Nippo is a sans with an instantly-recognisable source of inspiration from the world of athletics. That’s right: this is a display typeface designed for sports jerseys! All the letterforms’ curves have been straightened out into horizontal and vertical lines, held together by some diagonal elements. For: Jerseys, Magazines, Sports, Posters, Websites, Banners.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=nippo@1,200,300,400,500,700&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Hind (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/hind",
+   "summary": "Hind is an open source typeface family developed explicitly for use in User Interface design. The Hind font family includes five styles. For: Broadcast, Books, Banners, Beauty, Branding.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=hind@1,300,400,500,600,700&display=swap\"> (SIL Open Font License; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Space Grotesk (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/space-grotesk",
+   "summary": "Space Grotesk is a proportional sans-serif typeface variant based on Colophon Foundry's fixed-width Space Mono family (2016). Originally designed by Florian Karsten in 2018, Space Grotesk retains the monospace's idiosyncratic details while optimising for improved readability at non-display sizes. For: Modern, Corporate, Banners, Apps.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=space-grotesk@1,300,400,500,600,700&display=swap\"> (SIL Open Font License; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Quilon (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/quilon",
+   "summary": "Quilon is a high-contrast sans serif family. It’s design features also transcend the centuries – elements of both 19th century English grotesques and 1990s postmodernism are present in its letterforms. For: Websites, Banners, Magazines, Posters.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=quilon@1,400,500,600,700&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Pramukh Rounded (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/pramukh-rounded",
+   "summary": "Pramukh Rounded is a very condensed sans serif typeface in which all strokes end in round semicircular curves. As a family of fonts, it is particularly large; its 16 styles include a range of eight weights: ExtraLight, Light, SemiLight, Regular, SemiBold, Bold, ExtraBold, and Black. For: Headlines, Books, Editorial, Text, Posters.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=pramukh-rounded@1,2,200,201,300,301,350,351,400,401,600,601,700,701,800,801,900,901&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare RX100 (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/rx-100",
+   "summary": "RX100 is a monospaced sans serif font. Its letterforms are quite condensed, even for a fixed-width typeface. For: Signage, Monospaced, Editorial, Programming.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=rx-100@400&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Sharpie (display typeface)",
+   "where": "https://www.fontshare.com/fonts/sharpie",
+   "summary": "Sharpie is an informal family of script fonts. It includes five different styles, ranging in weight from Light to Black. For: Posters, Magazines, Lettering, Calligraphy, Pen.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=sharpie@1,300,400,700,800,900&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Telma (script typeface)",
+   "where": "https://www.fontshare.com/fonts/telma",
+   "summary": "Telma is a family of informal script fonts. Their letterforms are drawn with a good degree of contrast between the thick and thick strokes. For: Invitation, Logos, Poster, Banners.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=telma@1,300,400,500,700,900&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Plein (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/plein",
+   "summary": "Plein is a family of humanist-style sans serif fonts. The typeface’s clear and open forms are very legible and pleasant to read, too. For: Poster, Books, Magazines, Newspapers.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=plein@1,2,300,301,400,401,500,501,700,701,900,901&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Paquito (serif, slab typeface)",
+   "where": "https://www.fontshare.com/fonts/paquito",
+   "summary": "Paquito is a small family of serif fonts for use in display sizes. Its three weights have been quite whimsically drawn by type designer Juanjo Lopez. For: Funny, Books, Comics, Informal, Kids, Poster.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=paquito@1,400,500,700&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Rosaline (script typeface)",
+   "where": "https://www.fontshare.com/fonts/rosaline",
+   "summary": "Rosaline is a casual script face, inspired by brush-lettering. Its letterforms are wide and have high stroke contrast. For: Fashion, Editorial.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=rosaline@400&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Supreme (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/supreme",
+   "summary": "Supreme is a large family of constructed-style sans serif fonts. These fonts feature forms that look like those that have been favored by engineers for over a century. For: Poster, Magazines, Books, Logo, Websites, Screen.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=supreme@1,2,100,101,200,201,300,301,400,401,500,501,700,701,800,801&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Styro (display typeface)",
+   "where": "https://www.fontshare.com/fonts/styro",
+   "summary": "Styro is a family of modernist-style stencil fonts. There are eight weights available, ranging in color from Thin through Black. For: Posters, Headlines, Logos.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=styro@1,200,300,400,500,600,700,800,900&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Zina (display typeface)",
+   "where": "https://www.fontshare.com/fonts/zina",
+   "summary": "Zina is a stately and elegant inline serif face for display use. At its heart, this is actually an early-nineteenth century Didone-style design. For: Bold, Readable, Display, Grunge, Posters.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=zina@400&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Rajdhani (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/rajdhani",
+   "summary": "Rajdhani is an open source typeface designed for use in headlines and other display-sized text on screen. Its initial release includes five fonts. For: Headlines, Tech, Websites, Branding, Broadcast.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=rajdhani@1,300,400,500,600,700&display=swap\"> (SIL Open Font License; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Segment (display typeface)",
+   "where": "https://www.fontshare.com/fonts/segment",
+   "summary": "Segment is an LCD-style display font from Frode Helland, an Oslo based designer. True to its name, all of the letterforms in the font are constructed out of segments. For: Posters, Magazines, Branding, Packaging.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=segment@400&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Trench Slab (slab typeface)",
+   "where": "https://www.fontshare.com/fonts/trench-slab",
+   "summary": "Trench Slab is part of the Trench superfamily, which also includes Trench Round, and a special series of fonts designed to print text is very small point sizes – Trench Sans. All of the Trench fonts include large, prominent ink-traps. For: Magazines, Logos, Headlines, Publishing, Books, Posters.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=trench-slab@1,300,400,500,600,700&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Stardom (display typeface)",
+   "where": "https://www.fontshare.com/fonts/stardom",
+   "summary": "Stardom is a singe weight serif display typeface designed to be used at extreme large sizes. For: Branding, Fun, Poster, Experimental, Logos.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=stardom@400&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Recia (serif typeface)",
+   "where": "https://www.fontshare.com/fonts/recia",
+   "summary": "Recia is Carlos De Toro’s debut typeface with ITF. Recia is a contemporary-style serif. For: Code, Posters, Websites, Magazines.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=recia@1,2,300,301,400,401,500,501,600,601,700,701&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Zodiak (serif typeface)",
+   "where": "https://www.fontshare.com/fonts/zodiak",
+   "summary": "Zodiak is a family of fonts with sturdy serifs. Several of the weights in the family are optimal for setting large amounts of running texts; the extreme light and heavy fonts, on the other hand, work great together in display applications. For: Editorial, Magazines, Books.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=zodiak@1,2,100,101,300,301,400,401,700,701,800,801,900,901&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Khand (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/khand",
+   "summary": "Khand is a family of compact mono-linear fonts with very open counter forms. Developed for display typography, the family is primarily intended for headline usage. For: Banners, Broadcast, Display, Logotype.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=khand@1,300,400,500,600,700&display=swap\"> (SIL Open Font License; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Ranade (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/ranade",
+   "summary": "Ranade is a family of sans serif fonts designed in the neo-grotesk style. It also includes a little kick, separating it from other typefaces in that genre: its diagonal letters feature stark contrast. For: Magazines, Books, Editorial, Posters.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=ranade@1,2,100,101,300,301,400,401,500,501,700,701&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Satoshi (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/satoshi",
+   "summary": "Satoshi is a modernist sans serif typeface. Its design combines typically grotesk-style letterforms, with some characters that are quite geometrically-designed. For: Logos, Magazines, Branding.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=satoshi@1,2,300,301,400,401,500,501,700,701,900,901&display=swap\"> (ITF Free Font License, free for commercial use; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Red Hat Display (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/red-hat-display",
+   "summary": "The Red Hat typeface is a superfamily of Display, Text, and Mono styles, each with a range of weights in roman and italic. The fonts were originally commissioned by Paula Scher (of Pentagram ) and designed by Jeremy Mickel (of MCKL ) for the new Red Hat identity. For: Magazines, Banners, Corporate, Websites.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=red-hat-display@1,2,300,301,400,401,500,501,600,601,700,701,800,801,900,901&display=swap\"> (SIL Open Font License; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Sora (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/sora",
+   "summary": "SORA is a typeface family commissioned for the SORA decentralised autonomous economy as a custom solution for branding and interface design. SORAMITSU, the developer of SORA, is a boutique Japanese technology company specialising in developing blockchain technologies and well-known for creating the first central bank digital currency using Hyperledger Iroha for the central bank of Cambodia. For: L",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=sora@1,2,100,101,200,201,300,301,400,401,500,501,600,601,700,701,800,801&display=swap\"> (SIL Open Font License; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Literata (serif typeface)",
+   "where": "https://www.fontshare.com/fonts/literata",
+   "summary": "Literata is designed by TypeTogether . It was commissioned for Google Play Books . For: Legible, Clean, Books.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=literata@1,2,200,201,300,301,400,401,500,501,600,601,700,701,800,801,900,901&display=swap\"> (SIL Open Font License; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Merriweather Sans (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/merriweather-sans",
+   "summary": "Merriweather Sans is a low-contrast semi-condensed sans-serif typeface family designed to be readable at very small sizes. Merriweather Sans is traditional in feeling despite the modern shapes it has adopted for screens.It's a Unicode typeface family that supports languages that use the Latin script and its variants, and could be expanded to support other scripts. For: Branding, Legible, Readable.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=merriweather-sans@1,2,300,301,400,401,500,501,600,601,700,701,800,801&display=swap\"> (SIL Open Font License; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Quicksand (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/quicksand",
+   "summary": "Quicksand is a sans serif typeface designed by Andrew Paglinawan in 2008 using geometric shapes as its core foundation. It is designed for display purposes but legible enough to use in small sizes as well. For: Headlines, Branding, Fashion, Poster.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=quicksand@1,300,400,500,600,700&display=swap\"> (SIL Open Font License; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Teko (sans typeface)",
+   "where": "https://www.fontshare.com/fonts/teko",
+   "summary": "Teko is an open source typeface created for use in headlines and other display-sized text on screen. Display families with extensive character sets are rare for any script. For: Banners, Headlines, Credits.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=teko@1,300,400,500,600,700&display=swap\"> (SIL Open Font License; self-host the files for production)"
+  },
+  {
+   "tool": "fontshare",
+   "title": "Fontshare Karma (serif typeface)",
+   "where": "https://www.fontshare.com/fonts/karma",
+   "summary": "Karma was developed for use in body text on screen. The characters feature a construction style that tends toward the monolinear. For: Banners, Editorial.",
+   "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=karma@1,300,400,500,600,700&display=swap\"> (SIL Open Font License; self-host the files for production)"
   }
  ]
 }

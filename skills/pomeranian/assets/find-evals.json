@@ -459,6 +459,40 @@
           "transitions"
         ]
       ]
+    },
+    {
+      "want": "a serif font for headings",
+      "accept": [
+        [
+          "fontshare",
+          "serif"
+        ],
+        [
+          "design-taste-frontend",
+          "serif"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "a handwritten font for a note",
+      "accept": [
+        [
+          "fontshare",
+          "handwritten"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "display typeface for a poster headline",
+      "accept": [
+        [
+          "fontshare",
+          "display"
+        ]
+      ],
+      "online": true
     }
   ]
 }
