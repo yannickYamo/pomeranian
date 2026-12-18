@@ -45,11 +45,22 @@ const SEAL = path.join(".pomeranian", "seal.json");
 const BASELINE = path.join(".pomeranian", "baseline.txt");
 const CARD = path.join(".pomeranian", "rules.md");
 const PRODUCT = "PRODUCT.md";
+const LEAD_BRIEF = path.join(".pomeranian", "lead.md");
+/** The agent that runs each design lead as its whole method (agents/pomeranian-lead-*.md). */
+export const LEAD_AGENTS = { impeccable: "pomeranian-lead-impeccable", "design-taste-frontend": "pomeranian-lead-taste" };
 const USAGE = "usage: node improve.mjs <folder | page.html | url> [--lead | --check | --seal | --done]";
 
 /** The steps of the run, with the project's own commands written out. */
-export const steps = (target) => {
+export const steps = (target, chosen = { tool: "impeccable", agent: LEAD_AGENTS.impeccable }) => {
   const self = `node ${path.join(HERE, "improve.mjs")} ${target}`;
+  const second = chosen?.agent
+    ? `2. A redesign: the design lead builds it. Start one agent, ${chosen.agent} (from the plugin: pomeranian:${chosen.agent}), with this prompt
+   and nothing more:
+     Read ${path.join(target, LEAD_BRIEF)} and do what it says.
+   It runs ${chosen.tool}'s whole process with its own examples, and the look is its call. Do
+   not build the look yourself. When it returns, check that the journey in the decisions is
+   the one built, and fix only that. A fix: make it directly, with edits.`
+    : `2. A redesign: ${chosen?.tool ? `the design lead (${chosen.tool}) has no agent here: load it with the Skill tool and give it the brief in ${LEAD_BRIEF} as its arguments` : "no design lead is installed: build the look yourself; the hand-over will say so"}. A fix: make it directly, with edits.`;
   return `
 THE RUN, whole. What the page fails is in ${BASELINE}; the guide's sections that apply are in
 ${CARD}: open them when a step needs them.
@@ -63,12 +74,7 @@ ${CARD}: open them when a step needs them.
    with an undo; each that remains, and why no reasonable alternative removes it. What
    works and stays: keys, names, saved choices, defaults people learned, and an owner's own
    brand, design system or PRODUCT.md.
-2. A redesign: ${self} --lead
-   It routes the design lead and the specialists for this product, writes the product's
-   context into ${PRODUCT}, and prints the commission. Give the lead the whole assignment
-   as printed: it runs its own process, from its own discovery to a built, refined screen.
-   The look is the lead's; the person and the journey are yours: when it is done, check that
-   the journey in the decisions is the one built. A fix: make it directly, with edits.
+${second}
 3. Write the walk of the main journey as ${WALK} (that name), then:
      ${self} --check
    The walk presses the main action twice in a row once, and checks it acted once. The check
@@ -254,9 +260,11 @@ function begin(target, named, project) {
   // The findings and the rules go to files: a long answer is read in part, and the steps are what must be read.
   writeFileSync(path.join(project, BASELINE), `${head}\n`);
   writeFileSync(path.join(project, CARD), `${card(markupOf(target))}\n`);
+  const chosen = leadFor(markupOf(target));
+  writeFileSync(path.join(project, LEAD_BRIEF), `${leadBrief(named, chosen?.tool)}\n`);
   const failing = read ? counts(readJson(path.join(project, BEFORE_DIR, "report.json")).report).fail : null;
   const summary = read ? `The page as it is: ${failing} failing check${failing === 1 ? "" : "s"} (${BASELINE}).` : head.split("\n")[0];
-  console.log([summary, "", steps(named)].join("\n"));
+  console.log([summary, "", steps(named, chosen)].join("\n"));
   return read ? 0 : 1;
 }
 
@@ -297,7 +305,34 @@ export function team(rows) {
 export const commission = (lead, target) =>
   `Redesign ${target} for the people in ${PRODUCT}. The whole assignment is yours, run your own way: your own discovery and alternatives, the direction, the build in place, and your own refinement and review. Nobody is here to answer: take your unattended path and decide. Keep what ${PRODUCT} says stays, and the journey it sets; the look, the type, the colour and the composition are yours.`;
 
-/** --lead: the router's lead and contributors for these decisions, PRODUCT.md written, the commission printed. */
+/** The router's design lead for an existing product, from what its markup shows; its agent when it has one. */
+export function leadFor(markup = "") {
+  const needs = [
+    /<form\b|<input\b/i.test(markup) && "form",
+    /<table\b/i.test(markup) && "table",
+    /<canvas\b|<svg\b[^>]*chart/i.test(markup) && "chart",
+    /<dialog\b/i.test(markup) && "dialog",
+  ].filter(Boolean);
+  const { lead: row } = team(route(`- **Needs:** ${needs.join(", ")}\nAn existing product, redesigned.`).tools);
+  return row ? { tool: row.tool, agent: LEAD_AGENTS[row.tool] ?? null } : null;
+}
+
+/** The lead's brief: PRODUCT.md written first, then the whole assignment in the lead's own way. */
+export const leadBrief = (target, tool) =>
+  `
+You are the design lead for ${target}${tool ? `, and ${tool} is your method` : ""}.
+1. Run: node ${path.join(HERE, "improve.mjs")} ${target} --lead
+   It writes the product's context, from Pomeranian's decisions, into ${PRODUCT}, and names
+   the specialists this product's parts call for.
+2. ${commission(tool, target)}
+   Use your method's own examples and its dealing step; never settle on the first idea.
+3. A specialist it named: load it with the Skill tool when its part comes up and your method
+   has not covered it.
+4. Return in under 200 words: the direction and the alternatives it beat, the files you
+   changed, and anything in the journey you did not build.
+`.trim();
+
+/** --lead, run by the lead: PRODUCT.md written from the decisions, the specialists for this product named. */
 function lead(named, project) {
   const file = path.join(project, DECISIONS);
   if (!existsSync(file)) {
@@ -309,24 +344,11 @@ function lead(named, project) {
     return 0;
   }
   const decisions = readFileSync(file, "utf8");
-  const { lead: row, missing, contributors, covered } = team(route(`${decisions}\nAn existing product, redesigned.`).tools);
+  const { missing, contributors, covered } = team(route(`${decisions}\nAn existing product, redesigned.`).tools);
   const productPath = path.join(project, PRODUCT);
   writeFileSync(productPath, productFile(existsSync(productPath) ? readFileSync(productPath, "utf8") : "", decisions));
   const lines = [`${PRODUCT} now carries the decisions; an owner's own text in it is kept.`, ""];
-  if (!row) {
-    lines.push(
-      missing
-        ? `No design lead is installed (the router names ${missing.tool}; install: route.mjs --tool ${missing.tool}). Build the look yourself; the hand-over will say the look is the builder's own.`
-        : "The router names no design lead for this product. Build the look yourself; the hand-over will say so.",
-    );
-  } else {
-    const name = row.tool;
-    lines.push(
-      `THE LEAD: ${name}. Load it with the Skill tool, skill "${name}", with these words as its arguments, and nothing narrower:`,
-      `  ${commission(name, named)}`,
-      "Do not split it into its commands (a plan, a layout, a polish) or ask it for a direction only: its strength is its whole process.",
-    );
-  }
+  if (missing) lines.push(`No design lead is installed (the router names ${missing.tool}; install: route.mjs --tool ${missing.tool}).`);
   if (contributors.length) {
     lines.push("", "SPECIALISTS, each when its part comes up and the lead has not already covered it:");
     for (const c of contributors) lines.push(`- ${c.part}: ${c.tool} — ${String(c.why).split(" | ")[0]}`);

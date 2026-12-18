@@ -169,6 +169,8 @@ for (const file of [...skills, ...agents]) {
   for (const line of front.split("\n")) {
     // A value nested one level under a key that opens a map (metadata) is that key's own.
     if (/^ {2}[A-Za-z][\w-]*: +\S/.test(line) && opened) continue;
+    // So is a list item under a key that opens a list (an agent's skills).
+    if (/^ {2}- +\S/.test(line) && opened) continue;
     const [, key, value = ""] = /^([A-Za-z][\w-]*):(?: +(.*))?$/.exec(line) ?? [];
     opened = Boolean(key) && !value;
     if (!key) findings.push(`${rel(file)} frontmatter has a line that is not "key: value": ${line.slice(0, 40)}`);

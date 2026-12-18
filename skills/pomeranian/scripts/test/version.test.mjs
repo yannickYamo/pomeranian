@@ -28,7 +28,7 @@ test("every part of this repository is on the scripts' version", () => {
 test("an install from the clone is whole; an agent replaced by an older one is named", () => {
   const to = temp();
   const written = install(to, repo);
-  assert.equal(written.length, 6);
+  assert.equal(written.length, 8);
   const skill = path.join(to, "skills", "pomeranian");
   assert.deepEqual(mixed(skill), []);
   // Another installer puts back an agent from before versions were carried, and an older review skill.

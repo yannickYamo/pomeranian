@@ -20,10 +20,14 @@ const PIN = path.join(".pomeranian", "version");
 const PARTS = [
   ["the pomeranian skill", "SKILL.md"],
   ["the pomeranian-review skill", "../pomeranian-review/SKILL.md"],
-  ...["pomeranian", "pomeranian-builder", "pomeranian-direction", "pomeranian-judge"].map((name) => [
-    `the ${name} agent`,
-    `../../agents/${name}.md`,
-  ]),
+  ...[
+    "pomeranian",
+    "pomeranian-builder",
+    "pomeranian-direction",
+    "pomeranian-judge",
+    "pomeranian-lead-impeccable",
+    "pomeranian-lead-taste",
+  ].map((name) => [`the ${name} agent`, `../../agents/${name}.md`]),
 ];
 
 /** The version a skill or agent file carries in its frontmatter, or null when it has none. */

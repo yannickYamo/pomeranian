@@ -3,7 +3,7 @@
 //
 //   node install.mjs [--to <folder>]      (default: ~/.claude)
 //
-// Copies the two skills into <folder>/skills and the four agents into <folder>/agents,
+// Copies the two skills into <folder>/skills and the agents into <folder>/agents,
 // all from this clone, so the parts never end up on different versions. The installed
 // skill's node_modules are kept; everything else in the two skill folders is replaced.
 // Run it again after `git pull` to update. Nothing else is touched and nothing is fetched.

@@ -7,6 +7,9 @@ import { test } from "node:test";
 import {
   commission,
   handover,
+  leadBrief,
+  leadFor,
+  LEAD_AGENTS,
   improving,
   productFile,
   projectOf,
@@ -204,7 +207,12 @@ test("the router's rows give one lead, the specialists for this product's gaps, 
 
 test("the steps and the commission give the lead the whole assignment and name no style", () => {
   const text = steps("/p");
-  assert.match(text, /improve\.mjs \/p --lead/);
+  assert.match(
+    text,
+    /Start one agent, pomeranian-lead-impeccable \(from the plugin: pomeranian:pomeranian-lead-impeccable\),\s+with this prompt/,
+  );
+  assert.match(text, /Read \/p\/\.pomeranian\/lead\.md and do what it says\./);
+  assert.match(text, /do\s+not\s+build the look yourself/i);
   assert.match(text, /Scope: redesign, or fix/);
   assert.match(text, /which can disappear, be answered from what the product already has/);
   assert.doesNotMatch(text, /sleek|neutral ground|hairlines|one accent|shape/);
@@ -216,4 +224,17 @@ test("the steps and the commission give the lead the whole assignment and name n
   assert.match(brief, /name any action a reasonable alternative would remove/);
   assert.match(brief, /--seal/);
   assert.doesNotMatch(brief, /sleek and plain|Load the impeccable skill/);
+});
+
+test("the lead is routed at the first call, and its brief starts by writing PRODUCT.md, then gives the whole assignment", () => {
+  const chosen = leadFor("<form><input></form><table></table>");
+  assert.equal(chosen.tool, "impeccable");
+  assert.equal(chosen.agent, LEAD_AGENTS.impeccable);
+  const brief = leadBrief("/p", "impeccable");
+  assert.match(brief, /improve\.mjs \/p --lead/);
+  assert.match(brief, /The whole assignment is yours/);
+  assert.match(brief, /its dealing step; never settle on the first idea/);
+  // A lead without an agent here is loaded as a skill; none installed is said.
+  assert.match(steps("/p", { tool: "some-lead", agent: null }), /load it with the Skill tool/);
+  assert.match(steps("/p", null), /no design lead is installed/);
 });

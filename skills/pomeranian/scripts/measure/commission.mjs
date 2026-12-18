@@ -17,6 +17,9 @@ const REFINEMENT =
 const SHELL_WRITE =
   /(>\s*["']?[^\s"'|;&<>]+\.(html?|css|jsx?|tsx?|vue|svelte)\b|\bsed\s+-i\b|\bperl\s+-p?i\b|open\([^)]*\.(html?|css|jsx?|tsx?)[^)]*['"]w['"])/i;
 
+// The tool each lead agent runs (agents/pomeranian-lead-*.md).
+const LEAD_TOOLS = { impeccable: "impeccable", taste: "design-taste-frontend" };
+
 /** The kind of a design-lead call, from the words it was given. */
 export function kindOf(args) {
   const words = String(args ?? "");
@@ -81,9 +84,14 @@ export function sessionCalls(transcript) {
  * changed after the commission (a commission after the last change shaped nothing).
  */
 export function commissionOf(calls) {
-  const leads = calls
-    .filter((call) => call.name === "Skill" && isLead(call.input.skill))
-    .map((call) => ({ ...call, kind: kindOf(call.input.args) }));
+  const leads = calls.flatMap((call) => {
+    if (call.name === "Skill" && isLead(call.input.skill)) return [{ ...call, kind: kindOf(call.input.args) }];
+    // A lead agent runs its tool as its whole method: starting it is the commission.
+    const agent = String(call.input.subagent_type ?? "").match(/pomeranian-lead-(\w+)$/)?.[1];
+    if ((call.name === "Agent" || call.name === "Task") && agent)
+      return [{ ...call, input: { skill: LEAD_TOOLS[agent] ?? agent, args: call.input.prompt }, kind: "commission" }];
+    return [];
+  });
   const commission = leads.find((call) => call.kind === "commission");
   const lastChange = calls.findLast((call) => changesProduct(call.name, call.input));
   const order = ["planning", "refinement", "critique"];
