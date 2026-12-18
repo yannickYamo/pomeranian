@@ -2472,7 +2472,7 @@
       "serves": ["first-screen", "gestalt"],
       "takes": ["direction", "tokens"],
       "gives": ["chart"],
-      "practice": "The form heuristic, palette formula, mark specs and interaction rules for any chart.",
+      "practice": "The form heuristic, palette formula (colours for several categories, sequential and diverging scales), mark specs and interaction rules for any chart.",
       "not": "one figure",
       "install": "built into Claude; a skills folder elsewhere",
       "proof": {

@@ -1,6 +1,6 @@
 // The hand-over of an improved product: written from the files, with what was not done said.
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, utimesSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, utimesSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
@@ -8,8 +8,6 @@ import { fileURLToPath } from "node:url";
 import {
   commission,
   handover,
-  leadBrief,
-  leadFor,
   LEAD_AGENTS,
   improving,
   productFile,
@@ -22,6 +20,8 @@ import {
   team,
   walkOf,
 } from "../improve.mjs";
+import { handOver, startLead } from "../measure/lead.mjs";
+import { route } from "../measure/routing.mjs";
 
 const found = (fail = {}, warn = {}) => ({ fail, warn, info: {} });
 const report = (fail, warn) => ({
@@ -208,12 +208,8 @@ test("the router's rows give one lead, the specialists for this product's gaps, 
 
 test("the steps and the commission give the lead the whole assignment and name no style", () => {
   const text = steps("/p");
-  assert.match(
-    text,
-    /Start one agent, pomeranian:pomeranian-lead-impeccable \(pomeranian-lead-impeccable if installed bare\), with only this prompt/,
-  );
-  assert.match(text, /Read \/p\/\.pomeranian\/lead\.md and do what it says\./);
-  assert.match(text, /do\s+not\s+build the look yourself/i);
+  assert.match(text, /2\. A redesign: run node .*improve\.mjs \/p --lead\n\s+It routes the design lead from your decisions/);
+  assert.match(text, /The lead builds\s+the look/);
   assert.match(text, /Scope: redesign, or fix/);
   assert.match(text, /which can disappear, be answered from what the product already has/);
   assert.doesNotMatch(text, /sleek|neutral ground|hairlines|one accent|shape/);
@@ -227,20 +223,26 @@ test("the steps and the commission give the lead the whole assignment and name n
   assert.doesNotMatch(brief, /sleek and plain|Load the impeccable skill/);
 });
 
-test("the lead is routed at the first call, and its brief starts by writing PRODUCT.md, then gives the whole assignment", () => {
-  // The installed tools are the fixture's, so the machine's own never decide the lead.
-  const before = process.env.POMERANIAN_TOOLS_DIR;
-  process.env.POMERANIAN_TOOLS_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), "../fixtures/tools");
-  const chosen = leadFor("<form><input></form><table></table>");
-  if (before === undefined) delete process.env.POMERANIAN_TOOLS_DIR;
-  else process.env.POMERANIAN_TOOLS_DIR = before;
-  assert.equal(chosen.tool, "impeccable");
-  assert.equal(chosen.agent, LEAD_AGENTS.impeccable);
-  const brief = leadBrief("/p", "impeccable");
-  assert.match(brief, /improve\.mjs \/p --lead/);
-  assert.match(brief, /The whole assignment is yours/);
+test("the lead is routed once, after the decisions, with the product said to exist; its brief and agent follow", () => {
+  const tools = [path.join(path.dirname(fileURLToPath(import.meta.url)), "../fixtures/tools")];
+  const empty = { counts: { fail: 0, warn: 0, borrowed: 0, slots: 0 }, findings: [] };
+  // A public page with a form: a new one is led by Taste, an existing one is edited by Impeccable.
+  const decisions = "Scope: redesign\n- **Register:** public page\n- **Needs:** form\n";
+  assert.equal(team(route(decisions, tools).tools, "public page").lead.tool, "design-taste-frontend");
+  const routing = route(decisions, tools, "", empty);
+  assert.ok(routing.baseline);
+  const project = mkdtempSync(path.join(os.tmpdir(), "lead-"));
+  const said = handOver(routing, project, path.join(project, ".pomeranian", "decisions.md"), decisions, false);
+  assert.match(said, /Start one agent, pomeranian:pomeranian-lead-impeccable/);
+  assert.match(said, /check that the journey in the decisions is the one built/);
+  const brief = readFileSync(path.join(project, ".pomeranian", "lead.md"), "utf8");
+  assert.match(brief, /impeccable is your method/);
+  assert.match(brief, /Read .*decisions\.md: who it is for, what stays/);
+  assert.match(brief, /^2\. Redesign .*The whole assignment is yours/m);
   assert.match(brief, /its dealing step; never settle on the first idea/);
+  assert.match(readFileSync(path.join(project, "PRODUCT.md"), "utf8"), /Register:\*\* public page/);
   // A lead without an agent here is loaded as a skill; none installed is said.
-  assert.match(steps("/p", { tool: "some-lead", agent: null }), /load it with the Skill tool/);
-  assert.match(steps("/p", null), /No design lead is installed/);
+  assert.match(startLead("/p", { tool: "some-lead", agent: null }), /load it with the Skill tool/);
+  assert.match(startLead("/p", null), /No design lead is installed/);
+  assert.equal(LEAD_AGENTS.impeccable, "pomeranian-lead-impeccable");
 });

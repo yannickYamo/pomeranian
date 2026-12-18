@@ -30,16 +30,15 @@
 // --brief passes on its result.
 // Exit 0, or 2 when the brief cannot be read.
 
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { required } from "./measure/result-rules.mjs";
 import path from "node:path";
 import { houseOf } from "./house.mjs";
 import { startCheck } from "./version.mjs";
-import { gathered } from "./measure/before.mjs";
 import { EFFECTS, PRINCIPLES, readBrief, REGISTRY, route, STAGES, toolCard } from "./measure/routing.mjs";
 import { budgetNote, startNotes } from "./measure/start.mjs";
 import { find } from "./measure/pieces.mjs";
-import { LEAD_BRIEF, PRODUCT, briefProject, chosenOf, leadBrief, productFile, startLead, team } from "./measure/lead.mjs";
+import { beforeOf, briefProject, handOver } from "./measure/lead.mjs";
 
 const USAGE =
   'usage: route.mjs <BRIEF.md> [--ask "<words>"] [--json] | route.mjs --find "<words>" [--json] | route.mjs --effects [kind] | route.mjs --tool <id|part> | route.mjs --table';
@@ -133,7 +132,7 @@ function main(argv) {
   if (routing.baseline) console.log(routing.baseline);
   console.log(budgetNote(BUDGETS, ...soFar(rest[0])));
   printTools(routing);
-  console.log(handLead(routing, rest[0], text));
+  console.log(handOver(routing, projectOf(rest[0]), rest[0], text, !routing.baseline));
   for (const c of routing.clashes) console.log(`  Clash: ${c.a} and ${c.b}: ${c.why}`);
   const unserved = routing.principles.filter((p) => !p.servedBy.length).map((p) => p.id);
   console.log(
@@ -173,25 +172,6 @@ const said = (t) => {
   const why = t.part === "asked" || /^(asked for|the brief names)/.test(own) ? own : brief(own);
   return t.options ? `${why} | one of: ${t.options.join(", ")}, or the floor with why` : why;
 };
-
-/**
- * The look goes to the design lead, on a new build as on an existing product: its brief and the
- * product's context are written beside the brief, and the line that starts it is printed.
- */
-function handLead(routing, briefFile, text) {
-  const project = projectOf(briefFile);
-  const crew = team(routing.tools, routing.surface);
-  const missing = crew.missing ? ` (the router names ${crew.missing.tool}; install: route.mjs --tool ${crew.missing.tool})` : "";
-  if (!crew.lead) return `THE LOOK: ${startLead(project, null, true)}${missing}`;
-  mkdirSync(path.join(project, ".pomeranian"), { recursive: true });
-  const product = path.join(project, PRODUCT);
-  writeFileSync(product, productFile(existsSync(product) ? readFileSync(product, "utf8") : "", text));
-  writeFileSync(
-    path.join(project, LEAD_BRIEF),
-    `${leadBrief(project, crew.lead?.tool, { brief: path.resolve(briefFile), contributors: crew.contributors, covered: crew.covered })}\n`,
-  );
-  return `THE LOOK: the design lead builds it.\n${startLead(project, chosenOf(crew.lead), true)}`;
-}
 
 /**
  * The tools of a routing, in two lists. Those that make and judge the look are printed with
@@ -255,14 +235,7 @@ function soFar(brief) {
 }
 
 /** The project's baseline (measure.mjs --before), as its counts and the checks that failed or warned; null without one. */
-function baselineOf(project) {
-  try {
-    const { counts, report } = JSON.parse(readFileSync(path.join(project, ".pomeranian", "before", "report.json"), "utf8"));
-    return { counts, findings: [...gathered(report, "fail"), ...gathered(report, "warn")].map(({ key }) => key) };
-  } catch {
-    return null;
-  }
-}
+const baselineOf = beforeOf;
 
 /** The project a brief belongs to: the folder that holds it, or the one above its .pomeranian folder. */
 const projectOf = briefProject;

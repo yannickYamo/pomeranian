@@ -118,12 +118,11 @@ test("a redesign edited before its lead is commissioned is told once; a fix and 
   mkdirSync(path.join(root, ".pomeranian"));
   writeFileSync(path.join(root, "index.html"), "<p>page</p>");
   writeFileSync(path.join(root, ".pomeranian", "decisions.md"), "Scope: redesign\n");
-  writeFileSync(path.join(root, ".pomeranian", "lead.md"), "You are the design lead");
   const started = use("Bash", { command: `node /x/skills/pomeranian/scripts/improve.mjs ${root}` });
   const edit = { tool_name: "Edit", tool_input: { file_path: path.join(root, "styles.css") } };
   assert.match(
     note(edit, [started]) ?? "",
-    /no design lead has been commissioned: start the design lead agent .*improve\.mjs .* prints it/,
+    /no design lead has been commissioned: start the design lead agent .*improve\.mjs .* --lead prints it/,
   );
   const planned = use("Skill", { skill: "impeccable", args: "shape a direction, no code" });
   assert.match(note(edit, [started, planned]) ?? "", /impeccable was asked only for a plan/);

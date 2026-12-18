@@ -122,16 +122,18 @@ export function improveNote(input, lines, file) {
   return leadNote(
     lines,
     project,
-    `node <pomeranian>/skills/pomeranian/scripts/improve.mjs ${target} prints it; a fix says "Scope: fix" in the decisions and goes on`,
+    `node <pomeranian>/skills/pomeranian/scripts/improve.mjs ${target} --lead prints it; a fix says "Scope: fix" in the decisions and goes on`,
+    false,
   );
 }
 
 /**
  * Once per session: the product is being changed and no design lead has been given the whole
- * assignment yet. Null when there is no lead to start (none installed), or it was commissioned.
+ * assignment yet. Null when it was commissioned, or, on a routed brief (`briefed`), when no lead
+ * brief was written because none is installed.
  */
-export function leadNote(lines, project, where) {
-  if (lines.some((line) => line.includes(LEAD_FIRST)) || !existsSync(path.join(project, LEAD_BRIEF))) return null;
+export function leadNote(lines, project, where, briefed = true) {
+  if (lines.some((line) => line.includes(LEAD_FIRST)) || (briefed && !existsSync(path.join(project, LEAD_BRIEF)))) return null;
   const found = commissionOf(callsOf(lines));
   if (found.kind === "commission") return null;
   const asked =
