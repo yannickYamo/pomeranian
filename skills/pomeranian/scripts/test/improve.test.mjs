@@ -4,6 +4,7 @@ import { mkdirSync, mkdtempSync, utimesSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 import {
   commission,
   handover,
@@ -227,7 +228,12 @@ test("the steps and the commission give the lead the whole assignment and name n
 });
 
 test("the lead is routed at the first call, and its brief starts by writing PRODUCT.md, then gives the whole assignment", () => {
+  // The installed tools are the fixture's, so the machine's own never decide the lead.
+  const before = process.env.POMERANIAN_TOOLS_DIR;
+  process.env.POMERANIAN_TOOLS_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), "../fixtures/tools");
   const chosen = leadFor("<form><input></form><table></table>");
+  if (before === undefined) delete process.env.POMERANIAN_TOOLS_DIR;
+  else process.env.POMERANIAN_TOOLS_DIR = before;
   assert.equal(chosen.tool, "impeccable");
   assert.equal(chosen.agent, LEAD_AGENTS.impeccable);
   const brief = leadBrief("/p", "impeccable");
