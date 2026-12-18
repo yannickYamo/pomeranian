@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.5.2
+
+- **GetLayers and HorizonX are routed, in context only.** Both join the ground options of a showcase page beside Paper Shaders, with their parts named by when they fit: GetLayers' print treatments, type, pictures as particles, moving grounds, objects and cursors; HorizonX's shaders, textures over the owner's own pictures, device mockups and interactive pieces. Each builds one part of the screen the journey placed, never a template or an agent mode in place of the journey, and never on a work screen. They are used through their MCP when the owner connects one (HorizonX's exports need a membership); GetLayers' free tools can be copied as prompts. `route.mjs --find` names them ("3d device mockup of the app" finds HorizonX's mockups).
+
 ## 3.5.1
 
 - **The design lead is routed once, when the decisions exist.** Improving a product no longer picks a lead from the page's markup at the first call: `improve.mjs --lead`, run after the decisions, routes it from them and the measured product, writes its brief and prints the agent to start, the same hand-off a new build gets from `route.mjs`. A public page with a form could be given one lead first and another later; now there is one answer.

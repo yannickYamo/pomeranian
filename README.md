@@ -146,7 +146,7 @@ What your product says (a figure, a status, a claim) stays yours. It never remov
 | A public page's direction | [Taste](https://github.com/Leonxlnx/taste-skill) |
 | Type | [Fontshare](https://www.fontshare.com) and Google Fonts, the exact face named with its licence |
 | Motion | [Motion skills](https://github.com/emilkowalski/skills), [Motion](https://motion.dev), [GSAP](https://github.com/greensock/gsap-skills), only where motion helps the person |
-| A signature moment | Paper Shaders, React Three Fiber, GSAP scroll scenes |
+| A signature moment | Paper Shaders, React Three Fiber, GSAP scroll scenes; [GetLayers](https://www.getlayers.ai) and [HorizonX](https://horizonx.so) when you connect them |
 | How the browser does it now | [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance), before each dialog, menu, form or scroll effect |
 | The last 10% | make-interfaces-feel-better |
 | Proof | `measure.mjs` in a real browser, scrolled like a visitor, first load timed on a slow phone |
