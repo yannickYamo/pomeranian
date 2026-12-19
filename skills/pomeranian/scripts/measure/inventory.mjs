@@ -11,6 +11,7 @@ import { push } from "./report.mjs";
 // block, so a unit restyled inline still reads "4.2 kg" and text hidden for screen readers
 // only is left out. Whole page, not only the first screen. Runs inside the page.
 function inventoryText(h) {
+  const CONTROLS = 'a[href], button, input:not([type=hidden]), select, textarea, [role="button"], [role="tab"]';
   const skipTags = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE", "TEXTAREA"]);
   const unseen = new Map();
   // Hidden for everyone, or only for screen readers (the usual 1 px clipped box).
@@ -34,24 +35,69 @@ function inventoryText(h) {
     return node || document.body;
   };
   const lines = [];
+  const blocks = [];
   let block = null;
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     const parent = node.parentElement;
-    if (!parent || !node.textContent.trim() || hidden(parent)) continue;
+    if (!parent || hidden(parent)) continue;
     const here = blockOf(parent);
-    if (here === block && lines.length) lines[lines.length - 1] += node.textContent;
-    else lines.push(node.textContent);
+    // Space between two inline pieces keeps their words apart ("Replay Reset", not "ReplayReset").
+    const blank = !node.textContent.trim();
+    if (here === block && lines.length) lines[lines.length - 1] += blank ? " " : node.textContent;
+    else if (blank) continue;
+    else {
+      lines.push(node.textContent);
+      blocks.push(here);
+    }
     block = here;
   }
+  // The label a line of figures sits beside, read from the page's structure: its row's
+  // heading and its column's in a table, its term in a definition list, else the short text
+  // just before it in the same group. A line that carries its own words needs none.
+  const text = (el) => (el?.textContent || "").replace(/\s+/g, " ").trim();
+  const short = (t) => (t && t.length <= 40 && /\p{L}/u.test(t.replace(/[\p{Nd},.:%-]+/gu, "")) ? t : "");
+  const labelOf = (el) => {
+    const cell = el.closest("td, th");
+    if (cell) {
+      const row = [...(cell.parentElement?.children || [])].filter((c) => c !== cell);
+      const column = cell.closest("table")?.tHead?.rows[0]?.children[cell.cellIndex];
+      return [short(text(row.find((c) => c.tagName === "TH") || row[0])), short(text(column))].filter(Boolean).join(" / ");
+    }
+    const dd = el.closest("dd");
+    if (dd) {
+      let dt = dd.previousElementSibling;
+      while (dt && dt.tagName !== "DT") dt = dt.previousElementSibling;
+      return short(text(dt));
+    }
+    const named = el.closest("[aria-label]");
+    if (named && named !== document.body && short(named.getAttribute("aria-label"))) return named.getAttribute("aria-label").trim();
+    // Up through wrappers only: an element first among siblings (a list's first item, a
+    // card that leads with its value) has no label before it, never the heading above.
+    // A label holds no figure: text with one is another item, not its label.
+    for (let node = el; node && node !== document.body; node = node.parentElement) {
+      const before = node.previousElementSibling;
+      if (before) return hidden(before) || /\p{Nd}/u.test(text(before)) ? "" : short(text(before));
+      if ((node.parentElement?.children.length ?? 1) > 1) return "";
+    }
+    return "";
+  };
+  const labels = blocks.map((el) => (/\p{Nd}/u.test(text(el)) ? labelOf(el) : ""));
   const hooks = [...document.querySelectorAll("[data-testid], [data-test-id], [data-test], [data-cy]")].map(
     (el) => el.getAttribute("data-testid") ?? el.getAttribute("data-test-id") ?? el.getAttribute("data-test") ?? el.getAttribute("data-cy"),
   );
-  const names = [...document.querySelectorAll('a[href], button, input:not([type=hidden]), select, textarea, [role="button"], [role="tab"]')]
-    .filter((el) => !hidden(el))
-    .map((el) => (el.getAttribute("aria-label") || el.textContent || el.getAttribute("placeholder") || "").replace(/\s+/g, " ").trim())
-    .filter(Boolean);
-  return { lines, hooks, names };
+  const usable = (el) => !el.disabled && el.getAttribute("aria-disabled") !== "true";
+  const nameOf = (el) =>
+    (el.getAttribute("aria-label") || el.textContent || el.getAttribute("placeholder") || "").replace(/\s+/g, " ").trim();
+  // Each control by name: shown or hidden, and of the shown, the ones disabled.
+  const said = { names: [], off: [], unseen: [] };
+  for (const el of document.querySelectorAll(CONTROLS)) {
+    const name = nameOf(el);
+    if (!name) continue;
+    if (hidden(el)) said.unseen.push(name);
+    else (said.names.push(name), usable(el) || said.off.push(name));
+  }
+  return { lines, labels, hooks, ...said };
 }
 
 // Dates and times are taken whole first ("2026-12-01", "6:05 PM", "18:29 UTC"), then
@@ -64,20 +110,29 @@ const NUMBER = /(?:(?<![\p{L}\p{N}])[-−+])?\p{Nd}[\p{Nd},.]*(?:\s?(%|[\p{L}µ�
 // The number of a figure without its unit: "4.2 kg" is 4.2.
 const valueOf = (text) => text.replace(/\s?(%|[^\p{Nd},.−+-].*)$/u, "").trim();
 
+// The way a state is read. An earlier inventory read another way is compared on its
+// figures, hooks and control names only: its labels, units and control states were read
+// differently, and would be reported as changes no one made.
+const FORMAT = 2;
+
 /** Every figure, time and short label of a state, with its test hooks and control names. */
 export async function readInventory(page) {
-  const { lines, hooks, names } = await inPage(page, inventoryText);
-  const said = { figures: [], values: [], clocks: [], words: [], hooks, names };
-  for (const raw of lines) {
+  const { lines, labels = [], hooks, names, off = [], unseen = [] } = await inPage(page, inventoryText);
+  const said = { format: FORMAT, figures: [], values: [], clocks: [], words: [], pairs: [], hooks, names, off, unseen };
+  for (const [at, raw] of lines.entries()) {
     const line = raw.replace(/\s+/g, " ").trim();
     if (!line) continue;
     const rest = line.replace(CLOCK, (match) => {
       said.clocks.push(match.trim());
       return " ";
     });
+    // Each figure with its label: the line's own words, else the one the structure gives.
+    const own = rest.replace(NUMBER, " ").replace(/\s+/g, " ").trim();
+    const beside = (/\p{L}/u.test(own) && own.length <= 40 ? own : labels[at] || "").toLowerCase();
     for (const [match] of rest.matchAll(NUMBER)) {
       said.figures.push(match.trim());
       said.values.push(valueOf(match));
+      if (beside) said.pairs.push([beside, valueOf(match)]);
     }
     // A short label with letters may carry meaning (a status, a unit, a name). Prose is
     // left out: it is reworded on purpose. Read with its dates and times taken out, so a
@@ -113,7 +168,34 @@ const MISSING = {
   words:
     "labels missing since the earlier inventory: reworded on purpose is your call (list it as decided); a status word or a unit dropped is the owner's",
   names: "controls whose names changed or went missing since the earlier inventory",
+  hidden:
+    "controls hidden since the earlier inventory: hidden on purpose is your call (list it as decided); a step the journey needs is not",
+  off: "controls usable before and disabled now: disabled on purpose (loading, nothing left to take) is your call; an action the journey needs is not",
 };
+const MOVED = "figures beside a different label since the earlier inventory: on the same data a figure keeps its label";
+
+// Figures that changed label on the same data: a figure gone from a label that is still
+// there, now beside another label both inventories have. Two readings exchanged show
+// here; a figure added beside a label, or a label reworded, does not.
+function movedPairs(was = [], now = []) {
+  const byLabel = (pairs) => {
+    const map = new Map();
+    for (const [label, value] of pairs) map.set(label, [...(map.get(label) || []), value]);
+    return map;
+  };
+  const before = byLabel(was);
+  const after = byLabel(now);
+  const moved = [];
+  for (const [label, values] of before) {
+    const nowValues = after.get(label);
+    if (!nowValues) continue;
+    const left = missingFrom(values, nowValues).filter((value) =>
+      [...after].some(([other, there]) => other !== label && before.has(other) && missingFrom(there, before.get(other)).includes(value)),
+    );
+    if (left.length) moved.push(`${label}: was ${[...values].sort().join(", ")}, now ${[...nowValues].sort().join(", ")}`);
+  }
+  return moved;
+}
 
 // One state against its earlier self. A number that went missing fails: figures are
 // folded, never deleted. A figure whose number stayed but whose unit changed or moved
@@ -134,8 +216,26 @@ function compareState(result, was, now) {
     words: [...new Set(missingFrom(was.words, now.words))].filter((word) => !keptInside(word, now.words)),
     names: [...new Set(missingFrom(was.names, now.names))],
   };
+  // A control still in the page but hidden is said as hidden, not as gone.
+  const unseen = new Set(now.unseen || []);
+  lost.hidden = lost.names.filter((name) => unseen.has(name));
+  lost.names = lost.names.filter((name) => !unseen.has(name));
+  const usable = new Set((now.names || []).filter((name) => !(now.off || []).includes(name)));
+  lost.off = [
+    ...new Set((now.off || []).filter((name) => (was.names || []).includes(name) && !(was.off || []).includes(name) && !usable.has(name))),
+  ];
+  const moved = movedPairs(was.pairs, now.pairs);
+  if (moved.length) result.fail[MOVED] = moved;
+  if (was.format !== FORMAT) {
+    lost.units = lost.words = lost.off = [];
+    push(
+      result.info,
+      "against the earlier inventory",
+      "recorded by an earlier version: labels, units and control states not compared; record it again to compare them",
+    );
+  }
   for (const [kind, items] of Object.entries(lost)) if (items.length) result.warn[MISSING[kind]] = items;
-  if (!values.length && !Object.values(lost).some((items) => items.length))
+  if (!values.length && !moved.length && !Object.values(lost).some((items) => items.length))
     push(result.info, "against the earlier inventory", "nothing went missing");
 }
 

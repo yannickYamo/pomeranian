@@ -56,6 +56,12 @@ export default async function steps({ page, check, phone }) {
 - **End on the outcome with the brief's budget:** `check(name, { presses, seconds })`
   fails a state reached over budget, presses counted from the walk's start; a see-now job ends `check("answer", { presses: 0 })`
   before any press.
+- **Each moment ends in what it must show:** every moment of the brief is a `check`, then
+  `await shows(<selector or locator>, ["4.48 s"], { current })`, which fails that state when
+  the element is missing or hidden, holds other values, or (with `current`) is not marked
+  as the chosen one. The values come from the product's own data, tests or `--before`
+  inventory, never from what the build shows. A walk that presses and asserts nothing is
+  warned. A press on a disabled control fails as that.
 - **Name the answer:** `await answer("#zone")` after a `check` fails that state when the
   element the customer came for is outside the first view at that width, or covered by
   anything painted over it (a stamp, a badge, a bar), even one the pointer passes through.
@@ -131,7 +137,9 @@ node <this skill>/scripts/report.mjs                                 # across ru
   any caught mid-load. The builder and every reviewer judge from these.
 - **A redesign** records what every state says before the first change (`--inventory`)
   and compares after every round on the same data (`--compare`). A missing figure or
-  test hook fails. A missing label is checked: reworded on purpose is decided and
+  test hook fails, and so does a figure now beside a different label (two readings
+  exchanged). A control usable before and now disabled or hidden is named: on purpose
+  is decided and listed; an action the journey needs is put back. A missing label is checked: reworded on purpose is decided and
   listed; a status word or a unit dropped is put back and proposed to the owner with a
   recommendation (SKILL.md, "Who decides what"). A live screen changes in steps, each
   measured and compared, never all at once: most changes fail, and a step that fails is

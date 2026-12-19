@@ -81,6 +81,14 @@ lane_inventory() {
 }
 
 # Declared loading states, pictures, an inventory without a compare, and recordings.
+# What each reading sits beside and which controls are usable, then a redesign that keeps
+# every meaning and one that breaks it; and the walk that asserts each moment's outcome.
+lane_relations() {
+  run rel-before "$base/relations.html" --widths 1280 --inventory "$work/relations.json"
+  run rel-moved "$base/relations.html?moved" --widths 1280 --compare "$work/relations.json"
+  run rel-swap "$base/relations.html?swap" --widths 1280 --compare "$work/relations.json"
+}
+
 lane_recorded() {
   run slow-declared "$base/slow.html" --widths 1280 --ready "#ready" --steps "$here/fixtures/slow.walk.mjs"
   run slow-twice "$base/slow.html" --widths 1280 --ready "#ready" --steps "$here/fixtures/twice.walk.mjs" --shots "$work/twice"
@@ -148,6 +156,10 @@ echo "not a recording" >"$work/bad.har"
 spawn lane_loading
 spawn lane_inventory
 spawn lane_recorded
+spawn lane_relations
+spawn run rel-walk "$base/relations.html" --widths 1280 --steps "$here/fixtures/relations.walk.mjs"
+spawn run rel-wrong "$base/relations.html?wrong" --widths 1280 --steps "$here/fixtures/relations.walk.mjs"
+spawn run rel-disabled "$base/relations.html?swap" --widths 1280 --steps "$here/fixtures/relations.walk.mjs"
 spawn lane_history
 spawn lane_recheck
 spawn run bad "$base/bad.html" --widths 1280 --max 12
@@ -398,6 +410,26 @@ expect "slow.html?after --compare" "WARN figures whose unit changed or moved to 
 expect "slow.html?after --compare" "- 7.5 kg"
 awk '/^FAIL figures missing/{on=1; next} on && !/^ +- /{on=0} on' "$out" | grep -q "7.5" && { echo "slow.html?after: a unit moved to its own element was failed as a missing figure"; status=1; }
 awk '/^FAIL figures missing/{on=1; next} on && !/^ +- /{on=0} on' "$out" | grep -q "09:14" && { echo "slow.html?after: a ticking time was failed as a missing figure"; status=1; }
+use rel-moved
+refuse "relations.html?moved --compare" "FAIL"
+refuse "relations.html?moved --compare" "controls usable before and disabled now"
+use rel-swap
+expect "relations.html?swap --compare" "FAIL figures beside a different label since the earlier inventory"
+expect "relations.html?swap --compare" "- recorded run / time: was 2.02, now 4.48"
+expect "relations.html?swap --compare" "- first divergence: was 12.4, now 150.5"
+expect "relations.html?swap --compare" "WARN controls usable before and disabled now"
+expect "relations.html?swap --compare" "- Replay"
+expect "relations.html?swap --compare" "WARN controls hidden since the earlier inventory"
+expect "relations.html?swap --compare" "- Reset"
+use rel-walk
+refuse "relations.html walk" "FAIL"
+refuse "relations.html walk" "asserts no outcome"
+use rel-wrong
+expect "relations.html?wrong walk" "FAIL a moment shows other values than the product's data"
+expect "relations.html?wrong walk" "expected 4.48 s; shows \"Replay stood at 2.02 s\""
+use rel-disabled
+expect "relations.html?swap walk" "FAIL the steps pressed a control that is disabled"
+expect "relations.html?swap walk" "FAIL a moment shows other values than the product's data"
 # Recording what a state says must not change the page: the next state would show it.
 use after-inventory
 expect "slow.html?after --inventory" "0 failing check(s), 0 warning(s)"

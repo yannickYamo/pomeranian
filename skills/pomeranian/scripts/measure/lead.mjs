@@ -126,7 +126,8 @@ export function startLead(project, chosen, build = false) {
       `Start one agent, pomeranian:${chosen.agent} (${chosen.agent} if installed bare), with only this prompt:`,
       `  Read ${path.join(project, LEAD_BRIEF)} and do what it says.`,
       `It runs ${chosen.tool} whole and the look is its call: do not build the look yourself. When it`,
-      `returns, check that ${journey} built, and fix only that.`,
+      `returns, check that ${journey} built, with a walk whose every moment ends in shows()`,
+      `(optional/verify.md), and fix only that.`,
     ].join("\n");
   if (chosen?.tool)
     return `The design lead (${chosen.tool}) has no agent here: load it with the Skill tool and give it ${LEAD_BRIEF} as its arguments.`;

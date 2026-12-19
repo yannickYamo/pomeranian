@@ -119,7 +119,7 @@ You see the finished front end. Behind it:
 2. **The screens.** Each screen's jobs are ranked by who comes and how often. That decides what users see first, what stays within reach and what can go.
 3. **The look, by a design lead.** Impeccable for a product screen, Taste for a public page, started as its own agent with the customer and the journey. It runs its whole process: its own alternatives, the direction and the build. Pomeranian checks that the journey it built is the one decided, with the main action always in view.
 4. **Built from exact pieces.** Your components first. For each effect, motion or face, Pomeranian names the piece inside the tools that makes it: a React Bits component, a transitions.dev recipe, a Fontshare typeface, with the line that brings it in.
-5. **Measured in a browser.** The journey at desktop and phone width, state by state, and the presses and seconds to the outcome. On a redesign, no figure, word or test hook may go missing.
+5. **Measured in a browser.** The journey at desktop and phone width, state by state, and the presses and seconds to the outcome. Each moment proves it shows what the product's data says, not only that something appeared. On a redesign, no figure, word, test hook or working control may go missing, and no figure may end up beside another label.
 6. **Reviewed.** The design tools' own critics polish the built screens. Then a fresh agent gives the verdict: ship, or not yet with at most three blockers.
 7. **Handed over.** What it changed and how to undo each change, what it assumed, and the decisions that still need your input. Each new screen's patterns go into your `DESIGN.md`, so the next feature starts from them.
 

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Relations fixture</title>
+<style>
+  body { font: 16px/1.5 system-ui; margin: 24px; background: #fff; color: #111; max-width: 60ch; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #c4c4c4; }
+  dl { display: grid; grid-template-columns: auto auto; gap: 4px 16px; }
+  .card { display: flex; flex-direction: column; }
+  button { min-height: 44px; min-width: 44px; padding: 8px 16px; font: inherit; }
+</style>
+</head>
+<body>
+<!-- Readings beside their labels, and the controls that act on them.
+     ?moved is a redesign that keeps every meaning: rows reordered, the list turned into
+     cards, the controls in another order. ?swap keeps every figure and every name but
+     breaks what they mean: two readings exchanged in the table, two in the list, one
+     control disabled and one hidden. ?wrong keeps the page and makes Replay report the
+     recorded run's time. -->
+<main>
+<h1>Run comparison</h1>
+<script>
+  const query = new URLSearchParams(location.search);
+  const moved = query.has("moved");
+  const swap = query.has("swap");
+  const rows = [
+    ["Recorded run", swap ? "4.48 s" : "2.02 s", "Fell"],
+    ["Replay", swap ? "2.02 s" : "4.48 s", "Stood"],
+  ];
+  const row = ([name, time, end]) => `<tr><th scope="row">${name}</th><td>${time}</td><td>${end}</td></tr>`;
+  document.write(
+    `<table><thead><tr><th>Run</th><th>Time</th><th>Outcome</th></tr></thead>` +
+      `<tbody>${(moved ? [...rows].reverse() : rows).map(row).join("")}</tbody></table>`,
+  );
+  const readings = [
+    ["First divergence", swap ? "150.5°" : "12.4°"],
+    ["Largest gap", swap ? "12.4°" : "150.5°"],
+  ];
+  document.write(
+    moved
+      ? readings.map(([term, value]) => `<div class="card"><span>${term}</span><span>${value}</span></div>`).join("")
+      : `<dl>${readings.map(([term, value]) => `<dt>${term}</dt><dd>${value}</dd>`).join("")}</dl>`,
+  );
+  const controls = [
+    `<button type="button"${swap ? " disabled" : ""}>Replay</button>`,
+    `<button type="button"${swap ? " hidden" : ""}>Reset</button>`,
+  ];
+  document.write(`<p>${(moved ? [...controls].reverse() : controls).join(" ")}</p><p role="status" id="status">Recorded run shown</p>`);
+  // Replay shows the replay's time; ?wrong shows the recorded one: a result beside the wrong run.
+  for (const button of document.querySelectorAll("button"))
+    button.onclick = () => {
+      document.getElementById("status").textContent = button.textContent === "Replay" ? `Replay stood at ${query.has("wrong") ? "2.02" : "4.48"} s` : "Recorded run shown";
+    };
+</script>
+</main>
+</body>
+</html>

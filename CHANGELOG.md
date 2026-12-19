@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.6.0
+
+- **Each moment of the journey proves what it shows.** A steps file now ends every moment in `shows(<selector or locator>, [values], { current })`: the element seen, holding the values the product's own data gives, and marked as the chosen one when it should be. A result reported for the wrong run, a reading beside the wrong label or a marker on the wrong moment fails there. The values come from the product's data, never from what the build shows. A walk that presses and asserts nothing is warned, and a press on a disabled control fails as that instead of a bare timeout. The design lead's hand-off and the judge's walk check ask for it.
+- **A redesign keeps what each figure means, not only that it is there.** The inventory pairs every figure with the label it sits beside, read from the page's structure (a table's row and column headings, a definition list's term, the text just before it), so two readings exchanged on the same data fail. Rows reordered, a list turned into cards or a label reworded still pass.
+- **Controls keep their state.** The inventory records which controls are usable and which are in the page but hidden. One usable before and disabled or hidden after is named, to be decided on purpose or put back when the journey needs it.
+- **A machine that refuses a local server is said plainly.** Measuring a folder told a port in use apart from no port at all only by trying them: a sandbox that refuses any local server now says so at once and measures the page as a file, with what that cannot load named.
+
 ## 3.5.2
 
 - **GetLayers and HorizonX are routed, in context only.** Both join the ground options of a showcase page beside Paper Shaders, with their parts named by when they fit: GetLayers' print treatments, type, pictures as particles, moving grounds, objects and cursors; HorizonX's shaders, textures over the owner's own pictures, device mockups and interactive pieces. Each builds one part of the screen the journey placed, never a template or an agent mode in place of the journey, and never on a work screen. They are used through their MCP when the owner connects one (HorizonX's exports need a membership); GetLayers' free tools can be copied as prompts. `route.mjs --find` names them ("3d device mockup of the app" finds HorizonX's mockups).
