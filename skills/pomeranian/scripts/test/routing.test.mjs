@@ -481,3 +481,18 @@ test("a skill reserved for a person's own command is, to a run, not installed", 
   assert.equal(installedSkill("open-skill", [dir]), true);
   assert.equal(installedSkill("person-only", [dir]), false);
 });
+
+test("an explainer is asked for, never guessed from a work screen's what-if; a direction guide works under the lead", async () => {
+  const { allInstalled } = await import("../measure/registry.mjs");
+  const { team } = await import("../measure/lead.mjs");
+  const dir = allInstalled();
+  const has = (routing, id) => routing.tools.some((t) => t.tool === id || (t.options ?? []).includes(id));
+  const work = route("- **Register:** worked in all day\n- **Job:** run what-if scenarios on the budget; they know how it works\n", [dir]);
+  assert.equal(has(work, "visualize"), false);
+  const asked = route("- **Register:** public page\n- **Job:** see how the pump works\n- **Needs:** an explainer\n", [dir]);
+  assert.equal(has(asked, "visualize"), true);
+  const page = route("- **Register:** public page\n- **Job:** book a table\n- **Needs:** picture\n", [dir]);
+  const crew = team(page.tools, "public page");
+  assert.equal(crew.lead.tool, "design-taste-frontend");
+  assert.ok(crew.contributors.some((row) => row.tool === "antialgorithm"));
+});

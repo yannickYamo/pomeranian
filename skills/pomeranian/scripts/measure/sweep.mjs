@@ -464,8 +464,15 @@ function pinnedStages() {
     const box = el.getBoundingClientRect();
     const track = el.parentElement?.getBoundingClientRect();
     if (!track || box.height < innerHeight * 0.8 || track.height < innerHeight * 1.5) continue;
-    if (Math.abs(box.top) > 2 || track.bottom < innerHeight + 2) continue;
-    stages.push({ index, x: Math.max(0, box.left), width: Math.min(box.width, innerWidth), height: Math.min(box.height, innerHeight) });
+    // Pinned where its own top puts it (under a sticky header too), and as wide as most of
+    // the screen: a full-height sidebar or an element off the side is no stage.
+    const pinnedAt = parseFloat(getComputedStyle(el).top) || 0;
+    if (Math.abs(box.top - pinnedAt) > 2 || track.bottom < innerHeight + 2) continue;
+    const left = Math.max(0, box.left);
+    const right = Math.min(innerWidth, box.right);
+    const bottom = Math.min(innerHeight, box.bottom);
+    if (right - left < innerWidth * 0.5 || bottom - box.top <= 0) continue;
+    stages.push({ index, x: left, y: Math.max(0, box.top), width: right - left, height: bottom - Math.max(0, box.top) });
   }
   return stages;
 }
@@ -482,7 +489,7 @@ async function stageAt(page, stages) {
   const now = await page.evaluate(pinnedStages);
   const y = await page.evaluate(() => Math.round(scrollY));
   for (const stage of now) {
-    const shot = await page.screenshot({ clip: { x: stage.x, y: 0, width: stage.width, height: stage.height } });
+    const shot = await page.screenshot({ clip: { x: stage.x, y: stage.y, width: stage.width, height: stage.height } });
     const track = stages.get(stage.index) ?? { moved: false, still: 0, from: y };
     if (track.shot) {
       if (changed(track.shot, shot) > STILL) Object.assign(track, { moved: true, still: 0, from: y });

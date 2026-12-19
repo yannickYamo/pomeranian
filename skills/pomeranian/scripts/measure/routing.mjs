@@ -64,7 +64,7 @@ const GUESS = {
   cinematic: /\b(cinematic|scroll(?:ytelling| story| scenes?)|parallax)\b/i,
   demo: /\b(demo|product (?:shot|tour|is the picture))\b/i,
   film: /\b(film|video|launch reel)\b/i,
-  explainer: /\b(explainer|how (?:it|this|they) works?|what[- ]if|walkthrough of how)\b/i,
+  explainer: /\b(explainer|walkthrough of how|shows? how (?:it|this|they) works?)\b/i,
   figures: /\b(live figures?|counters?|totals? (?:that )?(?:update|tick|change)s?)\b/i,
   firstRun: /\b(first run|onboarding|first[- ]time)\b/i,
 };
@@ -414,7 +414,7 @@ const CHOICES = [
   { part: "figures", parts: ["figures"], need: (c) => c.figures },
   { part: "reference", parts: ["reference"], need: (c) => c.reference },
   { part: "film", parts: ["film"], need: (c) => c.film },
-  { part: "explainer", parts: ["explainer"], need: (c) => c.explainer },
+  { part: "explainer", parts: ["explainer"], need: (c) => c.explainer && c.surface !== "app screen" },
 ];
 
 // A part's options: the registry tools of its parts, and any named beside them (GSAP drives a scroll story too).

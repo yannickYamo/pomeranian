@@ -37,12 +37,16 @@ export function productFile(existing, decisions) {
 export function team(rows, surface = "") {
   const card = (row) => registryTool(row.tool) ?? {};
   const covered = (row) => card(row).role === "refine" || /^every /.test(String(row.why));
-  const leads = rows.filter((row) => card(row).stage === "direction" && row.installed && !/critique/i.test(row.part));
+  // Only a tool that sets the system can lead; another direction guide (a reference, open
+  // names and ideas) is one of the lead's specialists.
+  // A system tool critiquing instead (Taste on a product) runs in the review, not here.
+  const system = (row) => card(row).stage === "direction" && card(row).part === "system";
+  const leading = (row) => system(row) && !/critique/i.test(row.part);
+  const leads = rows.filter((row) => leading(row) && row.installed);
   const leadRow = (surface === "public page" && leads.find((row) => row.tool === "design-taste-frontend")) || leads[0];
-  const missing = rows.find((row) => card(row).stage === "direction" && !row.installed);
+  const missing = rows.find((row) => leading(row) && !row.installed);
   const byPart = new Map();
-  for (const row of rows)
-    if (row.installed && card(row).stage !== "direction" && !covered(row) && !byPart.has(row.part)) byPart.set(row.part, row);
+  for (const row of rows) if (row.installed && !system(row) && !covered(row) && !byPart.has(row.part)) byPart.set(row.part, row);
   return {
     lead: leadRow ?? null,
     missing: leadRow ? null : (missing ?? null),

@@ -224,7 +224,7 @@ function compareState(result, was, now) {
   lost.off = [
     ...new Set((now.off || []).filter((name) => (was.names || []).includes(name) && !(was.off || []).includes(name) && !usable.has(name))),
   ];
-  const moved = movedPairs(was.pairs, now.pairs);
+  const moved = was.format === FORMAT ? movedPairs(was.pairs, now.pairs) : [];
   if (moved.length) result.fail[MOVED] = moved;
   if (was.format !== FORMAT) {
     lost.units = lost.words = lost.off = [];
