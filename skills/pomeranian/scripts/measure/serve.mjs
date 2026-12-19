@@ -90,9 +90,11 @@ export function fileFor(root, requested) {
   return existsSync(file) && statSync(file).isFile() ? file : null;
 }
 
-const listen = (server, port) =>
-  new Promise((resolve) => {
-    server.once("error", () => resolve(false));
+// A port in use is false, to try the next. Any other refusal (EPERM, EACCES: this machine
+// allows no local server at all) is thrown with its code, since no other port will do.
+export const listen = (server, port) =>
+  new Promise((resolve, reject) => {
+    server.once("error", (error) => (error.code === "EADDRINUSE" ? resolve(false) : reject(error)));
     server.listen(port, "127.0.0.1", () => resolve(true));
   });
 
@@ -101,6 +103,8 @@ const listen = (server, port) =>
  * a `close` to call when the command is done. A port in use is skipped for the next one.
  * A project a bundler builds is served from its build (`built` says which, and if it is stale).
  */
+const firstWord = (error) => String(error?.message ?? error).split(/\s/)[0];
+
 export async function serveFolder(target) {
   const { root: project, page } = located(target);
   // The project's folder stays the run's home (its record, its pictures); its build is what is read.
@@ -123,7 +127,16 @@ export async function serveFolder(target) {
   for (let n = 0; n < TRIES; n++) {
     const server = http.createServer(handler);
     const port = portOf(project) + n;
-    if (await listen(server, port))
+    let open;
+    try {
+      open = await listen(server, port);
+    } catch (error) {
+      const refused = new Error(`this machine refuses a local server (${error.code ?? firstWord(error)}), so ${root} cannot be served`);
+      refused.code = "SERVE_REFUSED";
+      refused.page = path.join(root, page);
+      throw refused;
+    }
+    if (open)
       return { url: `http://127.0.0.1:${port}/${page}`, root: project, built, close: () => new Promise((done) => server.close(done)) };
   }
   throw new Error(`no free port to serve ${root} on`);

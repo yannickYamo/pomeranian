@@ -1,4 +1,4 @@
-// The steps walk: the `check`, `assert`, `firstErrorFocused`, `answer` and `seen` a steps file is given,
+// The steps walk: the `check`, `assert`, `firstErrorFocused`, `answer`, `seen` and `shows` a steps file is given,
 // the presses and seconds of the walk to each state against its budget, and the history
 // that keeps steps files cumulative.
 
@@ -70,6 +70,59 @@ async function passedBefore(page, loading) {
   return { fail: {}, warn: {}, info: {}, passedBefore: true };
 }
 
+// A press on a control that is disabled waits out its timeout: said as what it is.
+const stoppedBy = (error) =>
+  /not enabled|element is disabled/i.test(String(error?.message))
+    ? "the steps pressed a control that is disabled"
+    : "the steps file stopped";
+const NO_OUTCOME =
+  "the walk presses but asserts no outcome: each moment of the journey ends in shows() with what it must show, taken from the product's data";
+
+// The first element a selector or locator names: found, seen, its text, and whether it is
+// marked as the chosen one.
+async function shownAt(page, target) {
+  const all = typeof target === "string" ? page.locator(target) : target;
+  if (!(await all.count())) return { found: false };
+  const el = all.first();
+  if (!(await el.isVisible())) return { found: true, hidden: true };
+  const text = (await el.innerText()).replace(/\s+/g, " ").trim();
+  const current = await el.evaluate((node) =>
+    ["aria-current", "aria-selected", "aria-pressed", "aria-checked"].some((name) => {
+      const value = node.getAttribute(name);
+      return value && value !== "false";
+    }),
+  );
+  return { found: true, text, current };
+}
+
+// What a moment of the journey must show, on the state measured last: the element (a
+// selector or a locator) seen, its text holding each expected value (taken from the
+// product's data, never from what the build shows), and with `current`, marked as the one
+// chosen (aria-current, -selected, -pressed or -checked). A figure beside the wrong label
+// or a marker on the wrong moment fails here.
+function showsOf(page, walked, failOfLatest) {
+  return async (selector, expected = [], { current = false } = {}) => {
+    const wanted = [].concat(expected).map(String);
+    walked.assertions.add(`shows ${selector}${wanted.length ? ` ${wanted.join(", ")}` : ""}${current ? " current" : ""}`);
+    const got = await shownAt(page, selector);
+    const fail = failOfLatest();
+    const name = `shows ${selector}`;
+    if (!got.found) push(fail, "a moment's outcome the steps name is not on the page", String(selector));
+    else if (got.hidden) push(fail, "a moment's outcome is hidden", String(selector));
+    else {
+      const absent = wanted.filter((value) => !got.text.includes(value.replace(/\s+/g, " ").trim()));
+      if (absent.length)
+        push(
+          fail,
+          "a moment shows other values than the product's data",
+          `${name}: expected ${absent.join(", ")}; shows "${got.text.slice(0, 80)}"`,
+        );
+      if (current && !got.current)
+        push(fail, "a moment's chosen item is not marked as chosen", `${name}: no aria-current, -selected, -pressed or -checked`);
+    }
+  };
+}
+
 // A warning, not a failure: a headless browser drawing a live scene answers later than a device.
 const SLOW_PRESS = (ms) => `a press took over ${ms} ms to its first change (Doherty; headless is slower than a device: try it on one)`;
 const SCRIPTED = "the walk reached this state by a click no person made (a script's)";
@@ -98,7 +151,6 @@ function judgeWalk(result, presses, seconds, { presses: pressBudget, seconds: se
  */
 export async function walkSteps(steps, { page, options, run, width, phone, states, pressed }) {
   const walked = (run.walked[width] = { checks: new Set(), assertions: new Set() });
-  // Seconds of the walk do not count the time spent measuring.
   const started = Date.now();
   let measuring = 0;
   let latest = "as loaded";
@@ -174,13 +226,16 @@ export async function walkSteps(steps, { page, options, run, width, phone, state
       if (at.covered) push(fail, "the result of the press is covered by another element", at.covered);
     }
   };
+  const shows = showsOf(page, walked, () => states[latest].fail);
   const loaded = states["as loaded"];
   try {
     const by = options.agentWalk ? asAgent(page) : page;
-    await steps({ page: by, check, assert, firstErrorFocused, answer, seen, width, phone });
+    await steps({ page: by, check, assert, firstErrorFocused, answer, seen, shows, width, phone });
     if (Object.keys(states).length === 1) push(loaded.fail, "the steps file measured no state", "it never called check()");
+    else if (!walked.assertions.size && pressed.count > before)
+      push(loaded.warn, NO_OUTCOME, `${Object.keys(states).length - 1} state(s) walked`);
   } catch (error) {
-    push(loaded.fail, "the steps file stopped", firstLine(error));
+    push(loaded.fail, stoppedBy(error), firstLine(error));
   }
   return latest;
 }

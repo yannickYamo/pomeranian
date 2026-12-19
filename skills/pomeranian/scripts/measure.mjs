@@ -238,7 +238,20 @@ async function main() {
   for (const problem of versionProblems(onDisk(options.url) ? located(options.url).root : process.cwd())) console.error(problem);
   // A folder, or a page in one, is served here for the length of the run.
   if (!onDisk(options.url)) return run(options);
-  const served = await serveFolder(options.url);
+  let served;
+  try {
+    served = await serveFolder(options.url);
+  } catch (error) {
+    if (error.code !== "SERVE_REFUSED") throw error;
+    // No local server here: the page is read as a file, which serves a page that needs no
+    // server (its data in the page, no module scripts); one that does says so as it fails.
+    console.error(
+      `${error.message}: measuring ${error.page} as a file. A page that fetches its data or loads module scripts fails this way; measure it where a local server is allowed, or at its dev server's address.`,
+    );
+    const typed = Object.fromEntries(["steps", "config", "compare"].map((key) => [key, options[key] && path.resolve(options[key])]));
+    process.chdir(located(options.url).root);
+    return run({ ...options, ...typed, url: pathToFileURL(error.page).href });
+  }
   if (served.built)
     console.error(
       `Measuring the build in ${path.relative(served.root, served.built.dir)}/, as a bundler builds this project.${served.built.stale ? " The source has changed since it was built: run the build, or this measures the page as it was." : ""}`,

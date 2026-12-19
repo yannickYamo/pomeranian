@@ -98,3 +98,73 @@ test("a width that was not ready is not compared", () => {
   compareInventories(run, { widths: { 1280: { "as loaded": said(["12"]) } } }, { 1280: { "as loaded": said([]) } });
   assert.deepEqual(run.widths[0].states["as loaded"].fail, {});
 });
+
+const MOVED = "figures beside a different label since the earlier inventory: on the same data a figure keeps its label";
+const OFF =
+  "controls usable before and disabled now: disabled on purpose (loading, nothing left to take) is your call; an action the journey needs is not";
+const HIDDEN =
+  "controls hidden since the earlier inventory: hidden on purpose is your call (list it as decided); a step the journey needs is not";
+const pairs = (list) => list.map(([label, value]) => [label, value]);
+
+test("two readings exchanged on the same data fail, each named with what it was", () => {
+  const was = said(["2.02 s", "4.48 s"], {
+    pairs: pairs([
+      ["first divergence", "2.02"],
+      ["largest gap", "4.48"],
+    ]),
+  });
+  const now = said(["4.48 s", "2.02 s"], {
+    pairs: pairs([
+      ["first divergence", "4.48"],
+      ["largest gap", "2.02"],
+    ]),
+  });
+  assert.deepEqual(compare(was, now).fail[MOVED], ["first divergence: was 2.02, now 4.48", "largest gap: was 4.48, now 2.02"]);
+});
+
+test("figures that only moved with their labels, or whose label was reworded, pass", () => {
+  const was = said(["2.02 s", "4.48 s"], {
+    pairs: pairs([
+      ["first divergence", "2.02"],
+      ["largest gap", "4.48"],
+    ]),
+  });
+  const reordered = said(["4.48 s", "2.02 s"], {
+    pairs: pairs([
+      ["largest gap", "4.48"],
+      ["first divergence", "2.02"],
+    ]),
+  });
+  assert.equal(compare(was, reordered).fail[MOVED], undefined);
+  const reworded = said(["2.02 s", "4.48 s"], {
+    pairs: pairs([
+      ["first difference", "2.02"],
+      ["biggest gap", "4.48"],
+    ]),
+  });
+  assert.equal(compare(was, reworded).fail[MOVED], undefined);
+});
+
+test("a figure gone fails once, as missing, not also as moved", () => {
+  const was = said(["2.02 s", "4.48 s"], {
+    pairs: pairs([
+      ["first divergence", "2.02"],
+      ["largest gap", "4.48"],
+    ]),
+  });
+  const now = said(["4.48 s"], { pairs: pairs([["first divergence", "4.48"]]) });
+  const result = compare(was, now);
+  assert.deepEqual(result.fail[FIGURES], ["2.02 s"]);
+  assert.equal(result.fail[MOVED], undefined);
+});
+
+test("a control disabled or hidden since is warned by name; one disabled before, or an earlier inventory without state, is not", () => {
+  const was = said([], { names: ["Replay", "Reset", "Export"], off: ["Export"] });
+  const now = said([], { names: ["Replay", "Export"], off: ["Replay", "Export"], unseen: ["Reset"] });
+  const result = compare(was, now);
+  assert.deepEqual(result.warn[OFF], ["Replay"]);
+  assert.deepEqual(result.warn[HIDDEN], ["Reset"]);
+  assert.equal(result.warn["controls whose names changed or went missing since the earlier inventory"], undefined);
+  const old = compare(said([], { names: ["Replay"] }), said([], { names: ["Replay"] }));
+  assert.deepEqual(old.warn, {});
+});

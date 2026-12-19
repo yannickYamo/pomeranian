@@ -4,7 +4,8 @@ import { mkdirSync, mkdtempSync, utimesSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { builtOf, fileFor, located, onDisk, portOf, serveFolder } from "../measure/serve.mjs";
+import http from "node:http";
+import { builtOf, fileFor, listen, located, onDisk, portOf, serveFolder } from "../measure/serve.mjs";
 
 const folder = () => {
   const root = mkdtempSync(path.join(os.tmpdir(), "serve-"));
@@ -70,4 +71,14 @@ test("a project a bundler builds is served from its build, never from its source
   const later = new Date(Date.now() + 60000);
   utimesSync(path.join(root, "index.html"), later, later);
   assert.equal(builtOf(root).stale, true);
+});
+
+test("a port in use is skipped; a machine that refuses a server is said, not searched past", async () => {
+  const taken = http.createServer();
+  assert.equal(await listen(taken, 0), true);
+  const port = taken.address().port;
+  assert.equal(await listen(http.createServer(), port), false);
+  taken.close();
+  // A port below 1024 is refused to an ordinary user (EACCES), as a sandbox refuses any.
+  if (process.getuid?.() !== 0) await assert.rejects(listen(http.createServer(), 1), (error) => error.code === "EACCES");
 });
