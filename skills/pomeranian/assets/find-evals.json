@@ -493,6 +493,78 @@
         ]
       ],
       "online": true
+    },
+    {
+      "want": "the scrollbar plays a camera move through the product",
+      "accept": [
+        [
+          "scrolltide-ai-studio",
+          "scroll film"
+        ],
+        [
+          "gsap-scrolltrigger",
+          "camera"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "a route that draws itself as you scroll",
+      "accept": [
+        [
+          "scrolltide-ai-studio",
+          "drawn path"
+        ],
+        [
+          "gsap",
+          "self-drawing"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "explain how the engine works in 3d",
+      "accept": [
+        [
+          "visualize",
+          "machine"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "what happens if the customer changes the input",
+      "accept": [
+        [
+          "visualize",
+          "what-if"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "launch film of our app",
+      "accept": [
+        [
+          "lemo-opuscar",
+          ""
+        ],
+        [
+          "hyperframes",
+          "product film"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "a name for the product",
+      "accept": [
+        [
+          "antialgorithm",
+          "name"
+        ]
+      ],
+      "online": true
     }
   ]
 }

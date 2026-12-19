@@ -109,6 +109,10 @@
     {
       "id": "loading",
       "means": "a moment waits for data (a list, a chart, live figures or a model imply it)"
+    },
+    {
+      "id": "explainer",
+      "means": "Needs: an explainer (how something works, a what-if)"
     }
   ],
   "principles": [
@@ -367,6 +371,16 @@
       "id": "film",
       "is": "a rendered video",
       "at": "the build's assets"
+    },
+    {
+      "id": "explainer",
+      "is": "an offline page that shows how something works, with a running model and its sources",
+      "at": "the build's assets"
+    },
+    {
+      "id": "ideas",
+      "is": "names and ideas for the choices the brief left open, each with the default it moved from and why",
+      "at": "the brief"
     },
     {
       "id": "build",
@@ -1378,6 +1392,63 @@
       "ux": "beyond-the-screen.md"
     },
     {
+      "id": "lemo-opuscar",
+      "label": "Lemo-Opuscar",
+      "role": "maker",
+      "stage": "film",
+      "part": "film",
+      "kind": "skill",
+      "when": ["film"],
+      "serves": ["world", "peak-end"],
+      "takes": ["direction", "picture"],
+      "gives": ["film"],
+      "practice": "A short film made in code in one of its 99 styles, for the film the journey places (a launch, a feature, how the product works). Its questions are answered in the hand-off, so it asks none: the language, the style by its folder name, the story from the customer and the job (what they see first, the moment the product helps, how it ends), the length and the narrator. The style is the one whose look agrees with the direction's world, its STYLE.md kept whole; the story is the product's. It delivers the film, its poster and subtitles into the project.",
+      "not": "a work screen; a film nobody in the journey watches; a style chosen for itself, against the direction; the product's own UI faked as a screencast when a real capture exists (stageshow)",
+      "install": "the lemo-opuscar plugin (claude plugin install lemo-opuscar@lemolab); its setup clones the library to ~/lemo-opuscar and installs Node, ffmpeg and Python packages: only with the owner's yes",
+      "proof": {
+        "skill": "lemo-opuscar"
+      },
+      "ux": "visuals.md",
+      "aliases": ["Opuscar", "opuscar"],
+      "sections": [
+        {
+          "name": "the product on screen",
+          "kind": "reference",
+          "action": "Dark Tech Keynote, Tabletop App Flythrough, Glass Product Render: the product shown as a launch shows it.",
+          "if": "a launch or feature film of a software or device product",
+          "at": "styles/README.md"
+        },
+        {
+          "name": "how it works",
+          "kind": "reference",
+          "action": "Exploded Teardown, Line-Art Cutaway, Blueprint, Color-Coded Mechanism, Whiteboard Explainer: a mechanism or a method explained in order.",
+          "if": "the film explains how the product or its idea works",
+          "at": "styles/README.md"
+        },
+        {
+          "name": "the evidence",
+          "kind": "reference",
+          "action": "Data Storytelling, Engineering Briefing Board, Satellite Briefing, 3D Map Explainer: figures, maps and proof as the story.",
+          "if": "the film argues from data, a place or a measurement",
+          "at": "styles/README.md"
+        },
+        {
+          "name": "the world",
+          "kind": "reference",
+          "action": "Painting, crafts, print, cartoon and miniature styles, for a brand whose world is made by hand.",
+          "if": "the direction's world is illustrated, printed or crafted",
+          "at": "styles/README.md"
+        },
+        {
+          "name": "treatment",
+          "kind": "reference",
+          "action": "Three candidate structures and the choice, written before any demo is opened; the demo is read for technique only.",
+          "if": "every film",
+          "at": "DIRECTOR.md"
+        }
+      ]
+    },
+    {
       "id": "icons",
       "label": "one icon set (Lucide, Phosphor, Tabler)",
       "role": "maker",
@@ -2354,6 +2425,98 @@
       "ux": "web-pages.md"
     },
     {
+      "id": "scrolltide-ai-studio",
+      "label": "Scrolltide AI Studio",
+      "role": "maker",
+      "stage": "motion",
+      "part": "scroll",
+      "kind": "skill",
+      "when": ["cinematic", "showcase"],
+      "serves": ["world", "peak-end", "aesthetic-usability"],
+      "takes": ["direction", "tokens", "picture"],
+      "gives": ["motion"],
+      "practice": "The one moment the scroll performs, named in one sentence from the journey (\"scrolling flies the camera from the shopfront to the watch on the counter\"), built from its pattern or, when a shipped build's moment and shape fit, from that build's full source: run it first, then every word from the brief and every token from the direction. One scroll loop for the page; the sections below it read plainly. Checked at five points down the scroll at both widths. Its own steps 1 and 6 (brief, hand-over) are Pomeranian's here, and its house style gives way to the direction.",
+      "not": "a work screen; a page whose journey has no scroll moment; its house-style.md in place of the direction; a credit line in the product's files",
+      "install": "the scrolltide-ai-studio skill (/plugin install ai-studio@scrolltide); scripts/scrollshot.mjs needs playwright",
+      "proof": {
+        "skill": "scrolltide-ai-studio"
+      },
+      "ux": "web-pages.md",
+      "aliases": ["Scrolltide", "scrolltide"],
+      "sections": [
+        {
+          "name": "one loop",
+          "kind": "reference",
+          "action": "One scroll loop, pinned stages, beats as windows: read first, under every other pattern.",
+          "if": "anything the scroll drives",
+          "at": "patterns/engine.md"
+        },
+        {
+          "name": "scroll film",
+          "kind": "reference",
+          "action": "A frame sequence the scrollbar plays, with speed ramps: a camera move, a turn or a reveal of the product.",
+          "if": "the visitor should play a camera move through the product or place",
+          "at": "patterns/film.md"
+        },
+        {
+          "name": "layered stage",
+          "kind": "reference",
+          "action": "Depth from one render cut into layers that part as you scroll.",
+          "if": "a scene should open up from stills (a hero that parts)",
+          "at": "patterns/layers.md"
+        },
+        {
+          "name": "drawn path",
+          "kind": "reference",
+          "action": "A path that draws itself as you scroll, with a rider and a counter: a route, a timeline.",
+          "if": "the content has an order: a route, a timeline, a process in steps",
+          "at": "patterns/drawn.md"
+        },
+        {
+          "name": "sideways reel",
+          "kind": "reference",
+          "action": "Three to six stills or cards passed through on a focus line.",
+          "if": "a short sequence of cases, places or products to pass through",
+          "at": "patterns/reel.md"
+        },
+        {
+          "name": "type moves",
+          "kind": "reference",
+          "action": "A fit-to-width wordmark, a resolving title, live readouts, a nav over changing grounds.",
+          "if": "the headline or the brand mark carries the scroll moment",
+          "at": "patterns/type.md"
+        },
+        {
+          "name": "reveals",
+          "kind": "reference",
+          "action": "Reveals that never leave a blank page, for every section below the stages.",
+          "if": "sections between and below a pinned stage",
+          "at": "patterns/reveals.md"
+        },
+        {
+          "name": "video hero",
+          "kind": "reference",
+          "action": "A looping film behind a single first screen, with a CSS entrance.",
+          "if": "the first screen is one ambient film, not a scroll story",
+          "at": "patterns/video-hero.md"
+        },
+        {
+          "name": "starting build",
+          "kind": "reference",
+          "action": "The shipped build whose scroll moment and shape fit (NAÏADE, SELENE, Visor and the rest), rebuilt verbatim first, then re-dressed with the brief and the direction. Used for the site, never redistributed.",
+          "if": "a free build's moment and page shape match the journey's",
+          "at": "library/INDEX.md"
+        },
+        {
+          "name": "scroll checkpoints",
+          "kind": "script",
+          "action": "Screenshots at 0, 25, 50, 75 and 100 % of the scroll on desktop and phone, flagging a pinned stage that stops moving.",
+          "if": "a pinned or scroll-driven stage is built",
+          "at": "scripts/scrollshot.mjs"
+        }
+      ]
+    },
+    {
       "id": "gsap-scrolltrigger",
       "label": "gsap-scrolltrigger",
       "role": "guide",
@@ -3204,6 +3367,113 @@
         "skill": "debug-optimize-lcp"
       },
       "ux": "web-pages.md"
+    },
+    {
+      "id": "visualize",
+      "label": "Visualize",
+      "role": "maker",
+      "stage": "picture",
+      "part": "explainer",
+      "kind": "skill",
+      "when": ["explainer"],
+      "serves": ["recognition", "progressive-disclosure", "goal-gradient"],
+      "takes": ["direction"],
+      "gives": ["explainer"],
+      "practice": "How something works, as one offline page with a running model: Interactive when the customer should try a what-if (controls ready, the result labelled beside the subject), Studio when they should follow a guided lesson in five to seven steps. Engine A for a physical machine or device (a 3D cutaway), Engine C for an idea, an algorithm or a system (a tactile diagram). Every claim sourced, the model tested, two fresh reviewers. Built in its own look and embedded or linked where the journey places the explanation, its first step answering the question the customer arrived with.",
+      "not": "a work screen's controls; a decoration with nothing to explain; publishing to its commons (only when the owner asks)",
+      "install": "the visualize skill (Node 24 or later, npm install in its folder)",
+      "proof": {
+        "skill": "visualize"
+      },
+      "ux": "screens.md",
+      "aliases": ["Visualize"],
+      "sections": [
+        {
+          "name": "what-if",
+          "kind": "command",
+          "action": "Interactive mode: the customer moves an input and sees the result change beside the subject.",
+          "if": "the customer should compare inputs or ask what happens if",
+          "at": "SKILL.md"
+        },
+        {
+          "name": "guided lesson",
+          "kind": "command",
+          "action": "Studio mode: five to seven steps telling a causal story, a voice only when asked.",
+          "if": "the customer should follow how it works from start to end",
+          "at": "SKILL.md"
+        },
+        {
+          "name": "machine",
+          "kind": "reference",
+          "action": "Engine A: explain how a real machine or device works in 3D, as a cutaway (an engine, a pump, a turbine, a phone), its layout and numbers verified.",
+          "if": "the subject is a physical machine, vehicle, instrument or device",
+          "at": "references/studio-engines.md"
+        },
+        {
+          "name": "idea or system",
+          "kind": "reference",
+          "action": "Engine C: explain how an idea works as a tactile diagram: an algorithm, a protocol, a model, a process.",
+          "if": "the subject is abstract: an algorithm, a system, money, a method",
+          "at": "references/studio-engines.md"
+        },
+        {
+          "name": "evidence",
+          "kind": "reference",
+          "action": "Every material claim from a primary source, pinned and one click away.",
+          "if": "every lesson",
+          "at": "references/evidence.md"
+        }
+      ]
+    },
+    {
+      "id": "antialgorithm",
+      "label": "antialgorithm",
+      "role": "guide",
+      "stage": "direction",
+      "part": "ideas",
+      "kind": "skill",
+      "when": ["new public page"],
+      "serves": ["von-restorff", "world"],
+      "takes": ["direction"],
+      "gives": ["ideas"],
+      "practice": "For a choice the brief leaves open that is not the screen's look: the product or feature name, the headline's idea, the delight moment's idea, the picture's subject. Say the default in one line, then move from it for a reason taken from this customer and job (its real context, never a rolled seed). One recommendation with its reason. The look of the screen stays the design lead's.",
+      "not": "the screen's look, palette or layout (the design lead's); a work screen; a choice the brief or the owner already made; its visuals.md over the direction",
+      "install": "the antialgorithm skill (npx skills add mankidev/antialgorithm); its scripts need Python 3",
+      "proof": {
+        "skill": "antialgorithm"
+      },
+      "ux": "delight.md",
+      "aliases": ["antialgorithm"],
+      "sections": [
+        {
+          "name": "product or feature name",
+          "kind": "command",
+          "action": "A name for the product, a feature or a plan that could only belong here, moved from the obvious two-word name.",
+          "if": "the brief leaves a name open",
+          "at": "SKILL.md"
+        },
+        {
+          "name": "the headline's idea",
+          "kind": "command",
+          "action": "The angle of the first line, found from the customer's own situation; the words stay the copy's.",
+          "if": "the headline's idea is left open",
+          "at": "SKILL.md"
+        },
+        {
+          "name": "delight idea",
+          "kind": "command",
+          "action": "The delight moment's idea, moved away from the first one any product would have.",
+          "if": "the Delight moment line is open or generic",
+          "at": "SKILL.md"
+        },
+        {
+          "name": "picture subject",
+          "kind": "command",
+          "action": "What the main picture shows, taken from this place, product or people.",
+          "if": "the picture's subject is left open",
+          "at": "SKILL.md"
+        }
+      ]
     }
   ],
   "excluded": [

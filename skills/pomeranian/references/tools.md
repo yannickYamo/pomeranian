@@ -125,7 +125,9 @@ Each pick is a Tools line entry, keyed by the part names in
 | `browser-qa` | Ship or not, after deploy | A deployed build | Local only | Browser | Address |
 
 Also **(yes)**: Inspo MCP, the Figma MCP, the awwwards `/jury` (observations only),
-paid template libraries. An MCP loads only for its job.
+paid template libraries. An MCP loads only for its job. Routed by part, each card naming
+what to open and when (`route.mjs --tool <id>`): Scrolltide AI Studio (scroll moment),
+Lemo-Opuscar (film), Visualize (explainer), antialgorithm (open names and ideas).
 
 ## Briefing each tool
 

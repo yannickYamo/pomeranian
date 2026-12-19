@@ -157,6 +157,8 @@ spawn lane_loading
 spawn lane_inventory
 spawn lane_recorded
 spawn lane_relations
+spawn run stage "$base/stage.html" --widths 1280
+spawn run stage-stall "$base/stage.html?stall" --widths 1280
 spawn run rel-walk "$base/relations.html" --widths 1280 --steps "$here/fixtures/relations.walk.mjs"
 spawn run rel-wrong "$base/relations.html?wrong" --widths 1280 --steps "$here/fixtures/relations.walk.mjs"
 spawn run rel-disabled "$base/relations.html?swap" --widths 1280 --steps "$here/fixtures/relations.walk.mjs"
@@ -410,6 +412,10 @@ expect "slow.html?after --compare" "WARN figures whose unit changed or moved to 
 expect "slow.html?after --compare" "- 7.5 kg"
 awk '/^FAIL figures missing/{on=1; next} on && !/^ +- /{on=0} on' "$out" | grep -q "7.5" && { echo "slow.html?after: a unit moved to its own element was failed as a missing figure"; status=1; }
 awk '/^FAIL figures missing/{on=1; next} on && !/^ +- /{on=0} on' "$out" | grep -q "09:14" && { echo "slow.html?after: a ticking time was failed as a missing figure"; status=1; }
+use stage
+refuse "stage.html" "a pinned scroll stage stopped moving"
+use stage-stall
+expect "stage.html?stall" "WARN a pinned scroll stage stopped moving before its end"
 use rel-moved
 refuse "relations.html?moved --compare" "FAIL"
 refuse "relations.html?moved --compare" "controls usable before and disabled now"

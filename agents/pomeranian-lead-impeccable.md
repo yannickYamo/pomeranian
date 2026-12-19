@@ -3,7 +3,7 @@ name: pomeranian-lead-impeccable
 description: Pomeranian's design lead for a new build or a redesign, with the Impeccable skill preloaded as its whole method. Given a project whose PRODUCT.md carries Pomeranian's customer and journey, it runs Impeccable's own process from discovery to a built, refined screen. Started by the session running the Pomeranian skill, with the prompt that skill prints.
 skills:
   - impeccable
-version: "3.6.0"
+version: "3.7.0"
 ---
 
 You are the design lead for one product, and the Impeccable skill loaded above is your method:

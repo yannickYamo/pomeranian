@@ -49,6 +49,7 @@ const NEEDS = {
   figures: /\b(live )?figures?\b/,
   firstRun: /\b(first run|onboarding)\b/,
   film: /\b(a )?(film|video)\b/,
+  explainer: /\b(an )?(explainer|how (?:it|this|they) works?|what[- ]if)\b/,
 };
 
 // The words a brief without a Needs line is read for: a guess from its vocabulary.
@@ -63,6 +64,7 @@ const GUESS = {
   cinematic: /\b(cinematic|scroll(?:ytelling| story| scenes?)|parallax)\b/i,
   demo: /\b(demo|product (?:shot|tour|is the picture))\b/i,
   film: /\b(film|video|launch reel)\b/i,
+  explainer: /\b(explainer|how (?:it|this|they) works?|what[- ]if|walkthrough of how)\b/i,
   figures: /\b(live figures?|counters?|totals? (?:that )?(?:update|tick|change)s?)\b/i,
   firstRun: /\b(first run|onboarding|first[- ]time)\b/i,
 };
@@ -412,6 +414,7 @@ const CHOICES = [
   { part: "figures", parts: ["figures"], need: (c) => c.figures },
   { part: "reference", parts: ["reference"], need: (c) => c.reference },
   { part: "film", parts: ["film"], need: (c) => c.film },
+  { part: "explainer", parts: ["explainer"], need: (c) => c.explainer },
 ];
 
 // A part's options: the registry tools of its parts, and any named beside them (GSAP drives a scroll story too).

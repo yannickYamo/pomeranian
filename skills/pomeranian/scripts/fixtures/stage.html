@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0d12">
+<meta name="color-scheme" content="dark">
+<title>Stage fixture</title>
+<style>
+  body { margin: 0; font: 18px/1.5 system-ui; background: #0b0d12; color: #f2f2f2; }
+  section { padding: 48px 24px; max-width: 60ch; }
+  .track { height: 600vh; }
+  .stage { position: sticky; top: 0; height: 100vh; display: grid; place-items: center; overflow: hidden; }
+  .disc { width: 40vmin; height: 40vmin; border-radius: 50%; background: #f2b33d; }
+  h1 { font-size: 40px; margin: 0 0 12px; }
+</style>
+</head>
+<body>
+<!-- A pinned scroll stage: a disc crosses the screen as the visitor scrolls through a track
+     six screens long. ?stall stops it a third of the way in, as a scene whose frames ran out. -->
+<section><h1>The crossing</h1><p>Scroll to move the disc from one side to the other.</p></section>
+<div class="track"><div class="stage"><div class="disc" id="disc"></div></div></div>
+<section><p>The disc has crossed. Below the stage the page reads plainly.</p></section>
+<script>
+  const stall = new URLSearchParams(location.search).has("stall");
+  const track = document.querySelector(".track");
+  const disc = document.getElementById("disc");
+  const move = () => {
+    const box = track.getBoundingClientRect();
+    let progress = Math.min(1, Math.max(0, -box.top / (box.height - innerHeight)));
+    if (stall) progress = Math.min(progress, 0.3);
+    disc.style.transform = `translateX(${(progress - 0.5) * 80}vw)`;
+  };
+  addEventListener("scroll", move, { passive: true });
+  move();
+</script>
+</body>
+</html>
