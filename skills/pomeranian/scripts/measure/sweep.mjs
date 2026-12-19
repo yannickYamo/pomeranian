@@ -455,6 +455,61 @@ async function motionAt(page, loaded, seen) {
   await page.evaluate(() => document.querySelectorAll("[data-pomeranian-ink]").forEach((el) => el.removeAttribute("data-pomeranian-ink")));
 }
 
+// A pinned stage: a sticky element at least most of a screen tall, inside a section the
+// page scrolls through for over a screen and a half, pinned at the top now. Runs inside the page.
+function pinnedStages() {
+  const stages = [];
+  for (const [index, el] of [...document.querySelectorAll("body *")].entries()) {
+    if (getComputedStyle(el).position !== "sticky") continue;
+    const box = el.getBoundingClientRect();
+    const track = el.parentElement?.getBoundingClientRect();
+    if (!track || box.height < innerHeight * 0.8 || track.height < innerHeight * 1.5) continue;
+    // Pinned where its own top puts it (under a sticky header too), and as wide as most of
+    // the screen: a full-height sidebar or an element off the side is no stage.
+    const pinnedAt = parseFloat(getComputedStyle(el).top) || 0;
+    if (Math.abs(box.top - pinnedAt) > 2 || track.bottom < innerHeight + 2) continue;
+    const left = Math.max(0, box.left);
+    const right = Math.min(innerWidth, box.right);
+    const bottom = Math.min(innerHeight, box.bottom);
+    if (right - left < innerWidth * 0.5 || bottom - box.top <= 0) continue;
+    stages.push({ index, x: left, y: Math.max(0, box.top), width: right - left, height: bottom - Math.max(0, box.top) });
+  }
+  return stages;
+}
+
+const STILL = 0.002;
+
+/**
+ * One stop of each pinned stage: a picture of it, against the stop before. A stage that moved
+ * with the scroll and then shows the same picture for three steps or more, to the end of its
+ * pin, has stopped (its frames ran out, its timeline ended early). A hold shorter than a
+ * screen and a half is not this.
+ */
+async function stageAt(page, stages) {
+  const now = await page.evaluate(pinnedStages);
+  const y = await page.evaluate(() => Math.round(scrollY));
+  for (const stage of now) {
+    const shot = await page.screenshot({ clip: { x: stage.x, y: stage.y, width: stage.width, height: stage.height } });
+    const track = stages.get(stage.index) ?? { moved: false, still: 0, from: y };
+    if (track.shot) {
+      if (changed(track.shot, shot) > STILL) Object.assign(track, { moved: true, still: 0, from: y });
+      else track.still++;
+    }
+    Object.assign(track, { shot, at: y });
+    stages.set(stage.index, track);
+  }
+}
+
+function judgeStages(loaded, stages) {
+  for (const track of stages.values())
+    if (track.moved && track.still >= 3)
+      push(
+        loaded.warn,
+        "a pinned scroll stage stopped moving before its end: the same picture from one point to the end of its pin",
+        `from ${track.from} px to ${track.at} px down`,
+      );
+}
+
 /** True when the page scrolls far enough to be swept unasked: more than a screen and a half. */
 export const tallPage = (page) => page.evaluate(() => document.documentElement.scrollHeight > innerHeight * 1.5);
 
@@ -471,6 +526,7 @@ export async function scrollSweep(page, loaded, options) {
   await page.evaluate(() => window.scrollTo(0, 0));
   if (whole && viewport.width >= 600) await pointerFrames(page, loaded);
   const seen = new Set();
+  const stages = new Map();
   const height = await page.evaluate(() => document.documentElement.scrollHeight);
   const stops = reach(loaded, height, viewport.height);
   await page.mouse.move(viewport.width / 2, viewport.height / 2);
@@ -490,9 +546,11 @@ export async function scrollSweep(page, loaded, options) {
     await underBarAt(page, loaded, seen);
     await bandAt(page, loaded, seen, viewport);
     if (whole) await motionAt(page, loaded, seen);
+    await stageAt(page, stages);
     const end = await page.evaluate(() => scrollY + innerHeight >= document.documentElement.scrollHeight - 2);
     if (end) break;
   }
+  judgeStages(loaded, stages);
   if (whole) judgeFrames(loaded, await takeFrames(page), "while scrolling");
   await page.evaluate(() => window.scrollTo(0, 0));
 }

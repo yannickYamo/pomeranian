@@ -89,7 +89,7 @@ export function registryProblems(file) {
 /** One brief per register, need (alone, and all together), reference case and delight: the routing's sample. */
 export function sampleBriefs() {
   const needs = ["picture", "motion", "gestures", "forms", "charts", "dialogs or tables", "live figures", "a model", "a scroll story"];
-  const more = ["a product demo", "existing product", "a film", "first run", "none"];
+  const more = ["a product demo", "existing product", "a film", "an explainer", "first run", "none"];
   const briefs = [];
   for (const register of ["showcase", "public page", "visited", "worked in all day"])
     for (const need of [...needs, ...more, needs.join(", "), `existing product, ${needs.join(", ")}`])

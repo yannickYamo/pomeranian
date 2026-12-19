@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.7.0
+
+- **Four tools are routed by part, each told when and which part.** Every card names its parts with the condition each serves and the file to open inside the tool (`route.mjs --tool <id>`), and `--find` reaches them in plain words.
+  - **Scrolltide AI Studio** is a scroll option on a showcase or a scroll story: one loop first, then the scroll film, layered stage, drawn path, sideways reel, type moves, reveals or video hero the journey's moment calls for, or a shipped build whose moment and shape fit, rebuilt and then re-dressed with the brief and the direction. Its brief and hand-over stay Pomeranian's, its house style gives way to the direction, and its credit never goes into the product.
+  - **Visualize** answers a new need, an explainer (how something works, a what-if): Interactive for a what-if, Studio for a guided lesson; a 3D cutaway for a machine, a tactile diagram for an idea or a system; every claim sourced.
+  - **Lemo-Opuscar** is a film option: the hand-off answers its questions (language, style by folder, the story from the customer and the job, length, narrator), and the style is the one whose look agrees with the direction. Its install waits for the owner's yes.
+  - **antialgorithm** guides the choices a new public page leaves open that are not its look: a product or feature name, the headline's idea, the delight idea, the picture's subject. The look stays the design lead's.
+- **A pinned scroll stage that stops moving is warned.** The scroll sweep pictures every pinned stage at each step; one that moved with the scroll and then shows the same picture for a screen and a half or more, to the end of its pin, is named with where it stopped, pinned at the top or under a sticky header. A shorter hold passes, and a full-height sidebar or an element off the side of the screen is not taken for a stage.
+- **The brief's Needs line takes "an explainer".** It is set by that word or by "shows how it works", never guessed from a work screen's what-if.
+- **A direction guide works under the lead.** Only a tool that sets the design system can lead; a guide like antialgorithm is one of the lead's specialists in its brief.
+- **An inventory recorded by an earlier version no longer compares labels** either, only figures, test hooks and control names.
+
 ## 3.6.0
 
 - **Each moment of the journey proves what it shows.** A steps file now ends every moment in `shows(<selector or locator>, [values], { current })`: the element seen, holding the values the product's own data gives, and marked as the chosen one when it should be. A result reported for the wrong run, a reading beside the wrong label or a marker on the wrong moment fails there. The values come from the product's data, never from what the build shows. A walk that presses and asserts nothing is warned, and a press on a disabled control fails as that instead of a bare timeout. The design lead's hand-off and the judge's walk check ask for it.
