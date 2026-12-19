@@ -110,7 +110,8 @@ function showsOf(page, walked, failOfLatest) {
     if (!got.found) push(fail, "a moment's outcome the steps name is not on the page", String(selector));
     else if (got.hidden) push(fail, "a moment's outcome is hidden", String(selector));
     else {
-      const absent = wanted.filter((value) => !got.text.includes(value.replace(/\s+/g, " ").trim()));
+      // Compared without case: a style that shows text in capitals does not change it.
+      const absent = wanted.filter((value) => !got.text.toLowerCase().includes(value.replace(/\s+/g, " ").trim().toLowerCase()));
       if (absent.length)
         push(
           fail,

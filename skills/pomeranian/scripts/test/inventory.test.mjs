@@ -12,6 +12,7 @@ const report = (widths = { 1280: ["as loaded"] }) => ({
   })),
 });
 const said = (figures = [], more = {}) => ({
+  format: 2,
   figures,
   values: figures.map((text) => text.replace(/\s?(%|[^\d,.−+-].*)$/u, "").trim()),
   clocks: [],
@@ -167,4 +168,23 @@ test("a control disabled or hidden since is warned by name; one disabled before,
   assert.equal(result.warn["controls whose names changed or went missing since the earlier inventory"], undefined);
   const old = compare(said([], { names: ["Replay"] }), said([], { names: ["Replay"] }));
   assert.deepEqual(old.warn, {});
+});
+
+test("a figure added beside a label, or a value-first list resorted, is no swap", () => {
+  const was = said(["4.2"], { pairs: pairs([["revenue", "4.2"]]) });
+  const now = said(["4.2", "+12 %"], {
+    pairs: pairs([
+      ["revenue", "4.2"],
+      ["revenue", "+12"],
+    ]),
+  });
+  assert.equal(compare(was, now).fail[MOVED], undefined);
+});
+
+test("an inventory recorded by an earlier version is compared on figures, hooks and names only", () => {
+  const was = { ...said(["4.2kg"], { words: ["total42"], names: ["Send"] }), format: undefined };
+  const now = said(["4.2 kg"], { words: ["total 42"], names: ["Send"], off: ["Send"] });
+  const result = compare(was, now);
+  assert.deepEqual(result.warn, {});
+  assert.match(result.info["against the earlier inventory"].join(" "), /earlier version/);
 });

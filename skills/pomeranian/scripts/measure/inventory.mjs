@@ -72,9 +72,13 @@ function inventoryText(h) {
     }
     const named = el.closest("[aria-label]");
     if (named && named !== document.body && short(named.getAttribute("aria-label"))) return named.getAttribute("aria-label").trim();
+    // Up through wrappers only: an element first among siblings (a list's first item, a
+    // card that leads with its value) has no label before it, never the heading above.
+    // A label holds no figure: text with one is another item, not its label.
     for (let node = el; node && node !== document.body; node = node.parentElement) {
       const before = node.previousElementSibling;
-      if (before && !hidden(before)) return short(text(before));
+      if (before) return hidden(before) || /\p{Nd}/u.test(text(before)) ? "" : short(text(before));
+      if ((node.parentElement?.children.length ?? 1) > 1) return "";
     }
     return "";
   };
@@ -106,10 +110,15 @@ const NUMBER = /(?:(?<![\p{L}\p{N}])[-−+])?\p{Nd}[\p{Nd},.]*(?:\s?(%|[\p{L}µ�
 // The number of a figure without its unit: "4.2 kg" is 4.2.
 const valueOf = (text) => text.replace(/\s?(%|[^\p{Nd},.−+-].*)$/u, "").trim();
 
+// The way a state is read. An earlier inventory read another way is compared on its
+// figures, hooks and control names only: its labels, units and control states were read
+// differently, and would be reported as changes no one made.
+const FORMAT = 2;
+
 /** Every figure, time and short label of a state, with its test hooks and control names. */
 export async function readInventory(page) {
   const { lines, labels = [], hooks, names, off = [], unseen = [] } = await inPage(page, inventoryText);
-  const said = { figures: [], values: [], clocks: [], words: [], pairs: [], hooks, names, off, unseen };
+  const said = { format: FORMAT, figures: [], values: [], clocks: [], words: [], pairs: [], hooks, names, off, unseen };
   for (const [at, raw] of lines.entries()) {
     const line = raw.replace(/\s+/g, " ").trim();
     if (!line) continue;
@@ -165,9 +174,10 @@ const MISSING = {
 };
 const MOVED = "figures beside a different label since the earlier inventory: on the same data a figure keeps its label";
 
-// Figures that changed label on the same data: a label that is still there, whose figures
-// are still on the page, now beside other figures. Two readings exchanged show here.
-function movedPairs(was = [], now = [], valuesNow = []) {
+// Figures that changed label on the same data: a figure gone from a label that is still
+// there, now beside another label both inventories have. Two readings exchanged show
+// here; a figure added beside a label, or a label reworded, does not.
+function movedPairs(was = [], now = []) {
   const byLabel = (pairs) => {
     const map = new Map();
     for (const [label, value] of pairs) map.set(label, [...(map.get(label) || []), value]);
@@ -175,14 +185,14 @@ function movedPairs(was = [], now = [], valuesNow = []) {
   };
   const before = byLabel(was);
   const after = byLabel(now);
-  const present = new Set(valuesNow);
   const moved = [];
   for (const [label, values] of before) {
     const nowValues = after.get(label);
-    if (!nowValues || !values.every((value) => present.has(value))) continue;
-    const a = [...values].sort().join(", ");
-    const b = [...nowValues].sort().join(", ");
-    if (a !== b) moved.push(`${label}: was ${a}, now ${b}`);
+    if (!nowValues) continue;
+    const left = missingFrom(values, nowValues).filter((value) =>
+      [...after].some(([other, there]) => other !== label && before.has(other) && missingFrom(there, before.get(other)).includes(value)),
+    );
+    if (left.length) moved.push(`${label}: was ${[...values].sort().join(", ")}, now ${[...nowValues].sort().join(", ")}`);
   }
   return moved;
 }
@@ -214,8 +224,16 @@ function compareState(result, was, now) {
   lost.off = [
     ...new Set((now.off || []).filter((name) => (was.names || []).includes(name) && !(was.off || []).includes(name) && !usable.has(name))),
   ];
-  const moved = movedPairs(was.pairs, now.pairs, now.values ?? []);
+  const moved = movedPairs(was.pairs, now.pairs);
   if (moved.length) result.fail[MOVED] = moved;
+  if (was.format !== FORMAT) {
+    lost.units = lost.words = lost.off = [];
+    push(
+      result.info,
+      "against the earlier inventory",
+      "recorded by an earlier version: labels, units and control states not compared; record it again to compare them",
+    );
+  }
   for (const [kind, items] of Object.entries(lost)) if (items.length) result.warn[MISSING[kind]] = items;
   if (!values.length && !moved.length && !Object.values(lost).some((items) => items.length))
     push(result.info, "against the earlier inventory", "nothing went missing");
