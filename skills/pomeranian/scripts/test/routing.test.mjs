@@ -496,3 +496,47 @@ test("an explainer is asked for, never guessed from a work screen's what-if; a d
   assert.equal(crew.lead.tool, "design-taste-frontend");
   assert.ok(crew.contributors.some((row) => row.tool === "antialgorithm"));
 });
+
+test("each tool comes in with the work that needs it, beside the ones it works with, and a missing one is named", async () => {
+  const { allInstalled } = await import("../measure/registry.mjs");
+  const { reachedIds } = await import("../measure/routing.mjs");
+  const dir = allInstalled();
+  const ids = (brief) => reachedIds(route(brief, [dir]));
+  const agents = route(
+    "- **Register:** worked in all day\n- **Job:** act: approve what the agent did\n- **Needs:** a model, dialogs or tables\n",
+    [dir],
+  );
+  for (const id of ["affect-ui", "libraries-dev", "shadcn"]) assert.ok(reachedIds(agents).has(id), id);
+  assert.ok(agents.clashes.some((c) => [c.a, c.b].includes("affect-ui")));
+  const charts = ids("- **Register:** worked in all day\n- **Job:** analyse\n- **Needs:** charts\n");
+  for (const id of ["evil-charts", "recharts", "dataviz"]) assert.ok(charts.has(id), id);
+  const native = ids("- **Register:** visited\n- **Job:** log a set\n- **Needs:** a native app, gestures, forms\n");
+  for (const id of ["beui-native", "animate-expo"]) assert.ok(native.has(id), id);
+  for (const id of ["shadcn", "modern-web-guidance", "web-design-guidelines"]) assert.equal(native.has(id), false, id);
+  const web = ids("- **Register:** worked in all day\n- **Job:** fill\n- **Needs:** forms\n");
+  for (const id of ["shadcn", "web-design-guidelines", "react-best-practices"]) assert.ok(web.has(id), id);
+  assert.equal(web.has("beui-native"), false);
+  // With nothing installed, the explainer's skill is named with its part instead of vanishing.
+  const bare = route("- **Register:** public page\n- **Job:** learn\n- **Needs:** an explainer\n", [
+    mkdtempSync(path.join(tmpdir(), "none-")),
+  ]);
+  assert.ok(bare.notInstalled.some((t) => t.tool === "visualize" && t.part === "explainer"));
+  assert.deepEqual(route("- **Register:** public page\n- **Job:** learn\n- **Needs:** an explainer\n", [dir]).notInstalled, []);
+});
+
+test("an effect turned down is not asked for, and the start says what the record will hold the run to", async () => {
+  const { namedEffects } = await import("../measure/routing.mjs");
+  const names = (text) => namedEffects(text).map((e) => e.name);
+  assert.deepEqual(names("no dithering please"), []);
+  assert.deepEqual(names("without any dithering or glow"), []);
+  assert.ok(names("the hero with a dithering effect").includes("dithering"));
+  assert.ok(names("dithering on the hero; no glassmorphism").includes("dithering"));
+  const routing = route(
+    "- **Asked:** the hero picture done with a dithering effect\n- **Register:** public page\n- **Job:** order\n",
+    tools,
+  );
+  assert.deepEqual(routing.askedInBrief, ["dithering"]);
+  const spoken = route("- **Register:** public page\n- **Job:** order\n", tools, "make the hero dithered");
+  assert.ok(spoken.asked.includes("dithering"));
+  assert.deepEqual(spoken.askedInBrief, []);
+});

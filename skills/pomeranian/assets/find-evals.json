@@ -565,6 +565,89 @@
         ]
       ],
       "online": true
+    },
+    {
+      "want": "I want this part of the website done with a dithering effect",
+      "accept": [
+        [
+          "paper-shaders",
+          "dithering"
+        ],
+        [
+          "react-bits",
+          "dither"
+        ]
+      ]
+    },
+    {
+      "want": "an animated area chart with a brush",
+      "accept": [
+        [
+          "evil-charts",
+          "*"
+        ]
+      ]
+    },
+    {
+      "want": "show the agent tool call with its arguments",
+      "accept": [
+        [
+          "affect-ui",
+          "tool call"
+        ]
+      ]
+    },
+    {
+      "want": "a loading state while the model is thinking",
+      "accept": [
+        [
+          "libraries-dev",
+          "*"
+        ],
+        [
+          "transitions-dev",
+          "thinking"
+        ],
+        [
+          "affect-ui",
+          "thinking"
+        ]
+      ]
+    },
+    {
+      "want": "a bottom sheet in our expo app",
+      "accept": [
+        [
+          "animate-expo",
+          "*"
+        ],
+        [
+          "beui-native",
+          "*"
+        ]
+      ]
+    },
+    {
+      "want": "audit the UI code against web interface guidelines",
+      "accept": [
+        [
+          "web-design-guidelines",
+          "*"
+        ]
+      ]
+    },
+    {
+      "want": "like button",
+      "accept": [
+        [
+          "transitions-dev",
+          "like button"
+        ],
+        [
+          "react-bits",
+          "*"
+        ]
+      ]
     }
   ]
 }

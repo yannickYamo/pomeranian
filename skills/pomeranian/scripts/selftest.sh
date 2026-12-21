@@ -89,6 +89,16 @@ lane_relations() {
   run rel-swap "$base/relations.html?swap" --widths 1280 --compare "$work/relations.json"
 }
 
+# An effect the person asked for, read from the pixels of the part they named.
+lane_effect() {
+  local dir="$work/effect"
+  mkdir -p "$dir"
+  for q in dither smooth grain text stripes cell; do
+    local u="$base/dither.html"; [ "$q" = dither ] || u="$u?$q"; [ "$q" = cell ] && u="$base/dither.html?cell=4"
+    (cd "$dir" && node "$here/effect-check.mjs" "$u" --effect dithering --part "#hero" --wait 300 >"$outs/effect-$q.out" 2>&1; echo "$?" >"$outs/effect-$q.code")
+  done
+}
+
 lane_recorded() {
   run slow-declared "$base/slow.html" --widths 1280 --ready "#ready" --steps "$here/fixtures/slow.walk.mjs"
   run slow-twice "$base/slow.html" --widths 1280 --ready "#ready" --steps "$here/fixtures/twice.walk.mjs" --shots "$work/twice"
@@ -157,6 +167,7 @@ spawn lane_loading
 spawn lane_inventory
 spawn lane_recorded
 spawn lane_relations
+spawn lane_effect
 spawn run stage "$base/stage.html" --widths 1280
 spawn run stage-stall "$base/stage.html?stall" --widths 1280
 spawn run rel-walk "$base/relations.html" --widths 1280 --steps "$here/fixtures/relations.walk.mjs"
@@ -412,6 +423,20 @@ expect "slow.html?after --compare" "WARN figures whose unit changed or moved to 
 expect "slow.html?after --compare" "- 7.5 kg"
 awk '/^FAIL figures missing/{on=1; next} on && !/^ +- /{on=0} on' "$out" | grep -q "7.5" && { echo "slow.html?after: a unit moved to its own element was failed as a missing figure"; status=1; }
 awk '/^FAIL figures missing/{on=1; next} on && !/^ +- /{on=0} on' "$out" | grep -q "09:14" && { echo "slow.html?after: a ticking time was failed as a missing figure"; status=1; }
+use effect-dither
+expect "dither.html effect-check" "effect-check: dithering on #hero: yes"
+[ "$code" = 0 ] || { echo "dither.html effect-check exited $code"; status=1; }
+use effect-smooth
+expect "dither.html?smooth effect-check" "not there"
+[ "$code" = 1 ] || { echo "dither.html?smooth effect-check exited $code"; status=1; }
+use effect-grain
+expect "dither.html?grain effect-check" "grain or noise, not inks repeated"
+use effect-text
+expect "dither.html?text effect-check" "anti-aliased text or a photograph"
+use effect-stripes
+expect "dither.html?stripes effect-check" "its pattern runs one way"
+use effect-cell
+expect "dither.html?cell=4 effect-check" "effect-check: dithering on #hero: yes"
 use stage
 refuse "stage.html" "a pinned scroll stage stopped moving"
 use stage-stall

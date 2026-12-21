@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Roast</title>
+    <style>
+      body {
+        margin: 0;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #f3efe6;
+        color: #1d1a16;
+      }
+      main {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 32px 24px;
+      }
+      h1 {
+        font-size: 40px;
+        line-height: 1.1;
+        margin: 0 0 16px;
+      }
+      canvas {
+        display: block;
+        width: 480px;
+        height: 300px;
+        image-rendering: pixelated;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Roasted on Tuesday, at your door on Friday</h1>
+      <canvas id="hero" width="480" height="300" aria-label="A coffee bean, lit from the left"></canvas>
+      <p>Pick a roast and we ship it the week it is roasted.</p>
+    </main>
+    <script>
+      // By default the picture is dithered with a 4×4 Bayer matrix in two inks. ?duo dithers in
+      // two close greys, ?jpeg serves it as a JPEG, ?cell=4 draws it in 4 px cells.
+      // Not dithers: ?smooth (plain tones), ?flat (two flat shapes), ?grain (a grainy two-tone
+      // print), ?text (a paragraph), ?stripes (1 px lines), ?dots (a repeated dot grid).
+      const q = new URLSearchParams(location.search);
+      const mode = ["smooth", "flat", "grain", "text", "stripes", "dots"].find((m) => q.has(m)) ?? "dither";
+      const cell = Number(q.get("cell") ?? 1);
+      const hero = document.getElementById("hero");
+      if (mode === "text" || mode === "stripes" || mode === "dots") {
+        const part = document.createElement("div");
+        part.id = "hero";
+        part.style.cssText = "width:480px;height:300px;font-size:12px;line-height:1.4;color:#000;background:#fff;overflow:hidden";
+        if (mode === "text")
+          part.textContent = "Every roast is cupped twice before it ships: once on the day, once the morning after, by two of us. ".repeat(
+            30,
+          );
+        if (mode === "stripes") part.style.background = "repeating-linear-gradient(90deg, #000 0 1px, #fff 1px 2px)";
+        if (mode === "dots") part.style.background = "radial-gradient(#000 0 1px, transparent 1.5px) 0 0 / 4px 4px, #fff";
+        hero.replaceWith(part);
+      } else {
+        const ctx = hero.getContext("2d");
+        const { width: w, height: h } = hero;
+        const img = ctx.createImageData(w, h);
+        const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+        const dark = q.has("duo") ? [30, 30, 30] : [29, 26, 22];
+        const light = q.has("duo") ? [56, 56, 56] : [243, 239, 230];
+        let seed = 11;
+        for (let y = 0; y < h; y++)
+          for (let x = 0; x < w; x++) {
+            // One key light from the upper left over an oval: a full ramp across the form.
+            const dx = (x - w / 2) / (w * 0.32);
+            const dy = (y - h / 2) / (h * 0.42);
+            const inside = dx * dx + dy * dy <= 1;
+            const tone = inside ? Math.max(0, Math.min(1, 0.85 - 0.45 * dx - 0.35 * dy)) * 0.9 : 0.97;
+            let c;
+            if (mode === "smooth")
+              c = [0, 1, 2].map(
+                (i) => Math.round(dark[i] + (light[i] - dark[i]) * tone * (0.6 + 0.4 * (x / w))) + (i === 2 ? Math.round(30 * (y / h)) : 0),
+              );
+            else if (mode === "flat") c = inside ? dark : light;
+            else if (mode === "grain") {
+              const v = (tone > 0.5 ? 225 : 40) + (((seed = (seed * 16807) % 2147483647) % 37) - 18);
+              c = [v, v - 4, v - 9];
+            } else {
+              const [cx, cy] = [Math.floor(x / cell), Math.floor(y / cell)];
+              c = tone > (bayer[(cy % 4) * 4 + (cx % 4)] + 0.5) / 16 ? light : dark;
+            }
+            img.data.set([...c, 255], (y * w + x) * 4);
+          }
+        ctx.putImageData(img, 0, 0);
+        if (q.has("jpeg")) {
+          const photo = new Image();
+          photo.onload = () => ctx.drawImage(photo, 0, 0);
+          photo.src = hero.toDataURL("image/jpeg", 0.85);
+        }
+      }
+    </script>
+  </body>
+</html>

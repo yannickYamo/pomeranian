@@ -50,6 +50,7 @@ const NEEDS = {
   firstRun: /\b(first run|onboarding)\b/,
   film: /\b(a )?(film|video)\b/,
   explainer: /\b(an )?(explainer|how (?:it|this|they) works?|what[- ]if)\b/,
+  native: /\b(a )?native app\b|\breact native\b|\bexpo\b/,
 };
 
 // The words a brief without a Needs line is read for: a guess from its vocabulary.
@@ -65,6 +66,7 @@ const GUESS = {
   demo: /\b(demo|product (?:shot|tour|is the picture))\b/i,
   film: /\b(film|video|launch reel)\b/i,
   explainer: /\b(explainer|walkthrough of how|shows? how (?:it|this|they) works?)\b/i,
+  native: /\b(react native|expo|native (?:ios|android) app|ios and android app)\b/i,
   figures: /\b(live figures?|counters?|totals? (?:that )?(?:update|tick|change)s?)\b/i,
   firstRun: /\b(first run|onboarding|first[- ]time)\b/i,
 };
@@ -155,13 +157,21 @@ export const TABLE = [
   {
     tool: "transitions-dev",
     label: "transitions-dev",
+    // Web motion: a native app's is Animate Expo's.
     when: (c) =>
-      c.ai ? ["motion", "thinking and streaming states around a model"] : c.motion ? ["motion", "component and view transitions"] : null,
+      c.native
+        ? null
+        : c.ai
+          ? ["motion", "thinking and streaming states around a model"]
+          : c.motion
+            ? ["motion", "component and view transitions"]
+            : null,
   },
   {
     tool: "animate",
     label: "animate",
-    when: (c) => (c.motion ? ["motion", c.delight ? `the delight moment: ${short(c.delight)}` : "the brief names motion"] : null),
+    when: (c) =>
+      c.motion && !c.native ? ["motion", c.delight ? `the delight moment: ${short(c.delight)}` : "the brief names motion"] : null,
   },
   {
     tool: "choreograph",
@@ -176,7 +186,7 @@ export const TABLE = [
           ? ["motion", "the world's picture and the first screen enter as one"]
           : null,
   },
-  { tool: "gestures", label: "gestures", when: (c) => (c.gestures ? ["motion", "a drag, swipe or sheet"] : null) },
+  { tool: "gestures", label: "gestures", when: (c) => (c.gestures && !c.native ? ["motion", "a drag, swipe or sheet"] : null) },
   {
     tool: "epic-design",
     label: "epic-design",
@@ -221,12 +231,14 @@ export const TABLE = [
     // The browser makers' current platform practice: models learned older patterns.
     tool: "modern-web-guidance",
     label: "Modern Web Guidance",
-    when: (c) => [
-      "platform",
-      c.existing
-        ? "what exists: its search for each failed or hand-rolled pattern; legacy-scan on the source when there is one"
-        : "every build: its search before each pattern is written (dialog, menu, form, scroll, images), then checked against it",
-    ],
+    // The web platform's guide: a native app has no HTML or CSS to check.
+    when: (c) =>
+      !c.native && [
+        "platform",
+        c.existing
+          ? "what exists: its search for each failed or hand-rolled pattern; legacy-scan on the source when there is one"
+          : "every build: its search before each pattern is written (dialog, menu, form, scroll, images), then checked against it",
+      ],
   },
   {
     tool: "make-interfaces-feel-better",
@@ -362,6 +374,8 @@ export const ROLES = ["guide", "maker", "check", "refine"];
 export function signal(w, c) {
   // Signals joined by + must all hold ("existing+motion").
   if (w.includes("+")) return w.split("+").every((part) => signal(part, c));
+  // A signal after "!" must not hold ("always+!native": every build but a native app's).
+  if (w.startsWith("!")) return !signal(w.slice(1), c);
   if (w === "always") return true;
   if (w === "new public page") return Boolean(c.newPublic);
   if (w === "public page" || w === "app screen" || w === "visited")
@@ -405,7 +419,9 @@ export function toolCard(t) {
 const CHOICES = [
   { part: "picture", parts: ["picture"], need: (c) => c.picture },
   { part: "type", parts: ["type"], need: (c) => c.newPublic },
-  { part: "components", parts: ["components"], need: (c) => c.forms || c.widget || c.gestures },
+  { part: "components", parts: ["components"], need: (c) => (c.forms || c.widget || c.gestures) && !c.native },
+  { part: "native components", parts: ["native components"], need: (c) => c.native },
+  { part: "ai states", parts: ["ai states"], need: (c) => c.ai },
   { part: "motion library", parts: ["motion library"], need: (c) => c.showcase || (c.motion && c.delight && c.surface !== "app screen") },
   { part: "scroll", parts: ["scroll"], ids: ["gsap"], need: (c) => c.cinematic || c.showcase },
   { part: "ground", parts: ["ground"], need: (c) => c.showcase },
@@ -440,7 +456,10 @@ const escape = (word) => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 /** The catalogue's effects named in these words, each once. */
 export function namedEffects(words) {
   const text = String(words).toLowerCase();
-  return EFFECTS.filter((e) => e.words.some((w) => new RegExp(`(^|[^a-z0-9])${escape(w)}([^a-z0-9]|$)`).test(text)));
+  // "No dithering", "without a glow": a word turned down in its own clause is not an ask.
+  const refused = (at) => /\b(no|not|without|never|avoid|don't|dont|nothing)\b[^.,;:!?\n]*$/.test(text.slice(Math.max(0, at - 40), at));
+  const named = (w) => [...text.matchAll(new RegExp(`(^|[^a-z0-9])${escape(w)}(?=[^a-z0-9]|$)`, "g"))].some((m) => !refused(m.index));
+  return EFFECTS.filter((e) => e.words.some(named));
 }
 
 const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
@@ -632,7 +651,42 @@ export function withBaseline(context, before) {
   return `Before: ${fail} failing and ${warn} warning check(s), ${borrowed} borrowed part(s), ${slots} picture slot(s) (.pomeranian/before/sheet.md). An existing product, improved in place: the journey first, then what is borrowed. Its findings call: ${calls.join(", ") || "no picture, form or motion tool"}.`;
 }
 
-export function route(text, dirs = toolDirs(), words = "", before = null) {
+/** The effects named (other than pictures) on the tool that makes each: a row of their own, or the reason on one routed. */
+function withAsked(tools, asked, by, has) {
+  for (const e of asked.filter((x) => x.kind !== "picture")) {
+    const tool = e.skill ?? (e.tool === "floor" ? slug(e.name) : e.tool);
+    const why = `${by(e)} ${e.name}: ${e.tool === "floor" ? "the floor" : e.tool}${e.also ? ` (or ${e.also})` : ""}; ${e.practice}; not ${e.not}`;
+    const routed = tools.find((t) => t.tool === tool);
+    if (routed) routed.why += ` | ${why}`;
+    else tools.push({ tool, label: e.tool === "floor" ? e.name : e.tool, part: "asked", why, installed: e.skill ? has(e.skill) : true });
+  }
+}
+
+/** Every tool a routing reaches: its rows, their options, and what their trees reach. */
+export function reachedIds(routing) {
+  const ids = new Set();
+  for (const row of routing.tools) {
+    const trees = [row, ...Object.values(row.optionTrees ?? {})];
+    for (const id of [row.tool, ...(row.options ?? []), ...trees.flatMap((x) => x.reaches ?? [])]) ids.add(id);
+  }
+  return ids;
+}
+
+/**
+ * The skills this context calls that are not installed here: what the routing would reach
+ * with every skill installed and does not reach now. A part with no tool installed would
+ * otherwise disappear, and nobody would know there was one to install.
+ */
+function notInstalled(routing, full) {
+  const now = reachedIds(routing);
+  return [...reachedIds(full)]
+    .filter((id) => !now.has(id))
+    .map(registryTool)
+    .filter((t) => t?.kind === "skill")
+    .map((t) => ({ tool: t.id, part: t.part, install: t.install, why: t.practice.split(/(?<=\.)\s/)[0] }));
+}
+
+export function route(text, dirs = toolDirs(), words = "", before = null, everything = false) {
   const context = contextOf(text);
   const baseline = withBaseline(context, before);
   const f = readBrief(text);
@@ -643,7 +697,7 @@ export function route(text, dirs = toolDirs(), words = "", before = null) {
   const by = (e) => (theirs.has(e.name) ? "asked for" : "the brief names");
   const pictures = asked.filter((e) => e.kind === "picture");
   if (pictures.length) context.picture = true;
-  const has = (folder) => installedSkill(folder, dirs);
+  const has = everything ? () => true : (folder) => installedSkill(folder, dirs);
   context.newPublic = context.surface === "public page" && !context.existing;
   // A public page or a visited app is opened on a phone browser.
   context.phone = context.surface === "public page" || context.surface === "visited";
@@ -690,15 +744,9 @@ export function route(text, dirs = toolDirs(), words = "", before = null) {
       });
   }
   tools.push(...ownRows(tools, context, has).map((row) => ({ ...row, ...tree(row.card, context, has) })));
-  for (const e of asked.filter((x) => x.kind !== "picture")) {
-    const tool = e.skill ?? (e.tool === "floor" ? slug(e.name) : e.tool);
-    const why = `${by(e)} ${e.name}: ${e.tool === "floor" ? "the floor" : e.tool}${e.also ? ` (or ${e.also})` : ""}; ${e.practice}; not ${e.not}`;
-    const routed = tools.find((t) => t.tool === tool);
-    if (routed) routed.why += ` | ${why}`;
-    else tools.push({ tool, label: e.tool === "floor" ? e.name : e.tool, part: "asked", why, installed: e.skill ? has(e.skill) : true });
-  }
+  withAsked(tools, asked, by, has);
   const principles = principlesOf(tools, context);
-  return {
+  const routing = {
     context,
     read: readingList(context, asked.length > 0),
     readLater: readLater(context, asked.length > 0),
@@ -711,9 +759,13 @@ export function route(text, dirs = toolDirs(), words = "", before = null) {
     guessed: context.guessed && !before,
     baseline,
     asked: asked.filter((e) => theirs.has(e.name)).map((e) => e.name),
+    // What the brief's Asked line records: what result-check, reading the brief alone, holds the run to.
+    askedInBrief: namedEffects(f.asked ?? "").map((e) => e.name),
     briefed: asked.filter((e) => !theirs.has(e.name)).map((e) => e.name),
     tools,
   };
+  routing.notInstalled = everything ? [] : notInstalled(routing, route(text, dirs, words, before, true));
+  return routing;
 }
 
 /**

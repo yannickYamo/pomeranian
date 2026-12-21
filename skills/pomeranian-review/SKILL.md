@@ -4,7 +4,7 @@ description: The end-of-build review of a front end. The best design tools' crit
 license: MIT
 compatibility: Any agent that reads skills. Used with the pomeranian skill, which holds the scripts.
 metadata:
-  version: "3.7.0"
+  version: "3.8.0"
 ---
 
 # The end-of-build review

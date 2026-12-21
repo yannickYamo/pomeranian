@@ -20,7 +20,7 @@ function entryProblems(t, file, ids) {
   const artifacts = new Set(file.artifacts.map((a) => a.id));
   const at = (what) => `${t.id}: ${what}`;
   // A signal is the registry's, or several joined by + that must all hold.
-  const known = (w) => w.split("+").every((part) => signals.has(part));
+  const known = (w) => w.split("+").every((part) => signals.has(part.replace(/^!/, "")));
   const found = [
     ...Object.keys(t)
       .filter((k) => !FIELDS.includes(k))
@@ -89,7 +89,7 @@ export function registryProblems(file) {
 /** One brief per register, need (alone, and all together), reference case and delight: the routing's sample. */
 export function sampleBriefs() {
   const needs = ["picture", "motion", "gestures", "forms", "charts", "dialogs or tables", "live figures", "a model", "a scroll story"];
-  const more = ["a product demo", "existing product", "a film", "an explainer", "first run", "none"];
+  const more = ["a product demo", "existing product", "a film", "an explainer", "a native app", "first run", "none"];
   const briefs = [];
   for (const register of ["showcase", "public page", "visited", "worked in all day"])
     for (const need of [...needs, ...more, needs.join(", "), `existing product, ${needs.join(", ")}`])

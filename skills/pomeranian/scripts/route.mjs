@@ -38,6 +38,7 @@ import { startCheck } from "./version.mjs";
 import { EFFECTS, PRINCIPLES, readBrief, REGISTRY, route, STAGES, toolCard } from "./measure/routing.mjs";
 import { budgetNote, startNotes } from "./measure/start.mjs";
 import { find } from "./measure/pieces.mjs";
+import { CHECKS } from "./measure/effect-reading.mjs";
 import { beforeOf, briefProject, handOver } from "./measure/lead.mjs";
 
 const USAGE =
@@ -123,7 +124,7 @@ function main(argv) {
     console.log(JSON.stringify(routing, null, 2));
     return 0;
   }
-  const missing = routing.tools.filter((t) => !t.installed).length;
+  const missing = routing.tools.filter((t) => !t.installed).length + routing.notInstalled.length;
   console.log(
     `route: ${routing.showcase ? "showcase " : ""}${routing.surface}, job ${routing.job}; ${routing.tools.length} tools routed, ${missing} not installed`,
   );
@@ -132,6 +133,7 @@ function main(argv) {
   if (routing.baseline) console.log(routing.baseline);
   console.log(budgetNote(BUDGETS, ...soFar(rest[0])));
   printTools(routing);
+  printNotInstalled(routing.notInstalled);
   console.log(handOver(routing, projectOf(rest[0]), rest[0], text, !routing.baseline));
   for (const c of routing.clashes) console.log(`  Clash: ${c.a} and ${c.b}: ${c.why}`);
   const unserved = routing.principles.filter((p) => !p.servedBy.length).map((p) => p.id);
@@ -195,7 +197,7 @@ function printTools(routing) {
     );
   if (!optional.length) return;
   console.log(
-    `As needed (${optional.length}): load one only when the work calls for it; its card is route.mjs --tool <id>. Nothing to record for one left out.`,
+    `As needed (${optional.length}): load one when the work calls for it (its card: route.mjs --tool <id>); nothing to record for one left out.`,
   );
   const byPart = new Map();
   for (const t of optional)
@@ -204,6 +206,18 @@ function printTools(routing) {
       ...(t.options ?? [t.tool]).map((id) => (t.installed ? id : `${id} (not installed)`)),
     ]);
   for (const [part, names] of byPart) console.log(`  ${part}: ${names.join(", ")}`);
+}
+
+/**
+ * The skills this brief calls that are not installed, each with its install line: installed
+ * (when the Means allows), each is used where its part comes up; left out, the hand-over
+ * names it among what was capped.
+ */
+function printNotInstalled(list) {
+  if (!list.length) return;
+  console.log(
+    `Not installed: ${list.map((t) => `${t.tool} (${t.part})`).join(", ")}: install each (its card has the line) or name it capped.`,
+  );
 }
 
 /**
@@ -217,6 +231,13 @@ function doneWhen(routing, briefFile) {
     `  - the last measure exits 0${routing.surface === "public page" ? ", run with --page" : ""};`,
     `  - each Required tool shaped the build (the lead's by the lead), or is left out with "brief: <the brief's words>" or "not installed";`,
     "  - the review ran after the last change: the pomeranian-review skill, whose fresh judge saves .pomeranian/judge-<lens>.md.",
+    ...routing.asked
+      .filter((name) => CHECKS[name])
+      .map((name) =>
+        routing.askedInBrief.includes(name)
+          ? `  - the ${name} asked for is on its part: node scripts/effect-check.mjs <url> --effect ${name} --part <selector> exits 0.`
+          : `  - the ${name} asked for: write it in the brief's Asked line, so the record is held to node scripts/effect-check.mjs <url> --effect ${name} --part <selector>.`,
+      ),
   ];
 }
 
