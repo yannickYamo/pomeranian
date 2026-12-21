@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.8.0
+
+- **A tool the brief calls is never silently missing.** A skill the context calls that is not installed (an explainer's Visualize, a showcase's Scrolltide) used to drop out of the routing without a word, and the router said "0 not installed". The router now names each, with its part, on one line: installed when the Means allows, otherwise said in the hand-over as what was capped.
+- **An effect the person asked for is shown on the part they named.** `effect-check.mjs <url> --effect dithering --part <selector> [--project <folder>]` reads the part's pixels: a few inks of distinct tones, their own colours repeated, laid in a pattern that runs both ways and whose mix changes across the part to draw its tones, at any cell size and through JPEG compression. A photograph, grain, anti-aliased text, stripes, a repeated dot grid, a flat shape or an empty box is not. It keeps the crop and the reading in the project; the router says the check at the start when the brief's Asked line names dithering, and the result is not valid without a passing one. "No dithering" is not an ask.
+- **Seven more tools, each where its work is:**
+  - **Evil Charts** is a chart option beside Recharts, with the dataviz guide: animated charts in the shadcn theme, motion once on entry and on a change.
+  - **affect UI** gives a screen where an agent works its free pieces: a tool call that folds open, an approval decided in one place, what the agent changed.
+  - **libraries.dev** shows a model's wait as what it is doing (thinking-orbs), and a beam on the card being worked on; one wait indicator per product, said as a clash with affect UI's.
+  - **beUI Native** and **Animate Expo** come with a new need, a native app (React Native or Expo). The web's components, motion, transitions and phone-browser fixes stay out of it; React Best Practices stays for its re-render rules.
+  - **Web Interface Guidelines** (Vercel) reads the changed files against its rules in every web build's review; **React Best Practices** (Vercel) comes with Modern Web Guidance on a React or Next build.
+- **A registry signal can be negated** ("always+!native"), so a web-only tool stays off a native app.
+- **A request's own words no longer find pieces.** "I want this on the website, done with…" names the ask and its surface: those words are left out of a query that has others, so a dithering request finds the dithers and not a gaming website example, while "website" alone still searches. 46 of 48 search requests find an accepted piece in the first three.
+
 ## 3.7.0
 
 - **Four tools are routed by part, each told when and which part.** Every card names its parts with the condition each serves and the file to open inside the tool (`route.mjs --tool <id>`), and `--find` reaches them in plain words.

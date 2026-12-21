@@ -54,6 +54,7 @@ import {
   unbacked,
 } from "./measure/result-rules.mjs";
 import { evidenceProblems } from "./measure/evidence.mjs";
+import { effectProblems } from "./measure/effect-reading.mjs";
 import { route } from "./measure/routing.mjs";
 
 const RANK = { blocked: 0, evaluated: 0, unverified: 1, provisional: 2, verified: 3 };
@@ -173,6 +174,8 @@ function main(argv) {
         ...(briefText === undefined ? [] : checkpointProblems(result, briefText, Boolean(routing?.context.existing))),
         // At a checkpoint the first screens are shown before the review; the review ends the build.
         ...(result.stopped_by === "checkpoint" ? [] : reviewProblems(result, routing, options.file)),
+        // An effect the person asked for by name is shown on the part they named.
+        ...(result.stopped_by === "checkpoint" ? [] : effectProblems(routing, options.file)),
         ...evidenceProblems(result, routing?.context.moments, options.file),
         ...sweepProblems(result, routing, options.file),
       ];

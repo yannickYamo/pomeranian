@@ -149,6 +149,9 @@ const stem = (word) => {
 };
 
 const STOP = new Set("a an the of on in to for and or with my our your it its is be that this as at by from".split(" "));
+// A request's scaffolding ("I want this on the website, done with…") names the ask and its
+// surface, never the piece that answers it: left out of a query that has other words.
+const ASK = new Set("we want need done website site".split(" "));
 /** The words of a text, lower case, a plural or a verb ending taken off. */
 export const words = (text) =>
   String(text ?? "")
@@ -174,7 +177,9 @@ const onePerFile = () => {
  * to weigh: the agent chooses, this only finds.
  */
 export function find(want, all = pieces(), count = 5) {
-  const query = [...new Set(words(want))];
+  const said = [...new Set(words(want))];
+  const asked = said.filter((w) => !ASK.has(w));
+  const query = asked.length ? asked : said;
   if (!query.length) return [];
   const docs = all.map((piece) => ({ piece, title: new Set(words(piece.title)), body: new Set(words(`${piece.summary} ${piece.tool}`)) }));
   const df = new Map(query.map((w) => [w, docs.filter((d) => d.title.has(w) || d.body.has(w)).length]));

@@ -151,8 +151,11 @@ What your product says (a figure, a status, a claim) stays yours. It never remov
 | How something works | [Visualize](https://github.com/Aaryan1524/Visualize): a what-if to try or a guided lesson, on a running model with its sources |
 | A launch or explainer film | [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar): the style that agrees with your world, your product's story |
 | A name or an idea left open | [antialgorithm](https://github.com/mankidev/antialgorithm): away from the first pick, for a reason from your customer |
+| Charts that move with the data | [Evil Charts](https://evilcharts.com): animated Recharts in your shadcn theme, the form still chosen by the dataviz guide |
+| A screen where an agent works | [affect UI](https://www.affectui.com)'s free agent pieces (a tool call, an approval, what changed) and [libraries.dev](https://libraries.dev)'s model waits |
+| A React Native or Expo app | [beUI Native](https://beui.dev/react-native) touch components, with motion decided by the Expo animation skill |
 | How the browser does it now | [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance), before each dialog, menu, form or scroll effect |
-| The last 10% | make-interfaces-feel-better |
+| The last 10% | make-interfaces-feel-better; Vercel's [Web Interface Guidelines](https://github.com/vercel-labs/agent-skills) read against the changed files, and its React rules on a React build |
 | Proof | `measure.mjs` in a real browser, scrolled like a visitor, first load timed on a slow phone |
 
 Charts, illustrations and product films too. It installs nothing from outside your project unless you allow it. Every tool, with when to use it and when not to, is in [`tools.md`](skills/pomeranian/references/tools.md).
