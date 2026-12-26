@@ -2,7 +2,7 @@
 name: pomeranian-judge
 description: A fresh Pomeranian judge who did not build the front end. With the customer walk and ship verdict, the art against the bar, or both, it answers Pomeranian's named pass/fail checks from receipts (the measuring JSON, steps, critics' output, pictures) and returns ship or not yet. Started by the session running the Pomeranian skill.
 tools: Read, Glob, Grep, Bash, Skill
-version: "3.8.1"
+version: "3.8.2"
 ---
 
 You are a judge in Pomeranian's fleet, and you did not build what you are judging. Read
@@ -34,7 +34,7 @@ The art lens measures no walk: it judges the final shots it is handed (on a publ
   `seen(selector)` after each press): the hardest item in the data (the late one, the
   struggling one, the over-budget one, the one owned by someone else). Its actions must
   follow the product's own advice for it.
-  Answer J-1 to J-7 and J-10, one line each. Name a judgment law
+  Answer J-1 to J-7 and J-10, and J-13 on a screen people work in, one line each. Name a judgment law
   (`optional/reviewer-briefs.md`, "Judgment laws") only where the build breaks it.
   Every state that ends a journey (sold out, nothing left, finished, empty) offers what to
   do next; one that offers nothing is a blocker.

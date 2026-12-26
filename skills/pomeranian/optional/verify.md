@@ -154,11 +154,14 @@ that stays put and modals that leak it, a press that changes the
 screen with nothing announced, small, unnamed or competing
 controls, contrast under WCAG AA (text on a picture, a canvas or a film read against the
 pixels behind it, at their weakest tenth), motion under reduced motion, a film used as the picture
-that is not muted and inline or has no poster, layout shift over 0.1, a
+that is not muted and inline or has no poster, layout shift over 0.1, a dialog opened
+over a dialog, an empty state that flashes before the content arrives, a
 slow press, a walk over budget, a lost figure on a redesign, and the cheap mechanical
 checks of Vercel's web interface guidelines. It warns on craft a person decides: cut-off
 or overlapping text, sizes off the scale, more than one loud button, unserved
-typefaces, template tells, and motion such as `transition: all`, ease-in or an entrance
+typefaces, template tells, restraint (the same badge on most rows, a sparkle icon,
+decoration typed into the words, help that repeats its label or sits on every field, text
+cut with room to spare, a coloured side border, boxes three deep), and motion such as `transition: all`, ease-in or an entrance
 from `scale(0)`. Its output names each.
 
 It leaves to a person: whether the main content gets room, whether a figure wraps,

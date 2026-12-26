@@ -3,7 +3,7 @@
 // touch. The Allow keeps its few seconds of undo: undo over a confirm.
 import { motion, useReducedMotion } from "motion/react";
 import { type ComponentPropsWithoutRef, type ReactNode, type RefObject, useEffect, useId, useRef, useState } from "react";
-import { CircleCheckIcon, CircleMinusIcon, SparkleIcon } from "lucide-react";
+import { BotIcon, CircleCheckIcon, CircleMinusIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { FADE, INSTANT, SPRING_DEFAULT, SWAP } from "@/lib/motion";
@@ -96,9 +96,9 @@ function AskFace({ titleId, action, details, allowButton, onDecide }: { titleId:
       </p>
       {details && <div className="rounded-lg bg-muted px-3 py-2 text-xs leading-5 text-muted-foreground [overflow-wrap:anywhere]">{details}</div>}
       <div className="flex flex-wrap items-center justify-end gap-x-2 gap-y-3">
-        {/* The spark and these words mark the request as the assistant's, not the person's own. */}
+        {/* The icon and these words mark the request as the assistant's, not the person's own. */}
         <p className="mr-auto flex items-center gap-1.5 text-xs text-muted-foreground">
-          <SparkleIcon aria-hidden="true" className="size-3.5" />
+          <BotIcon aria-hidden="true" className="size-3.5" />
           Asked by the assistant
         </p>
         {/* The two choices wrap as a pair, so a narrow card never strands Allow on a line of its own. */}

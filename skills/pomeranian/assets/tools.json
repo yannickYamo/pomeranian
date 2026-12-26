@@ -877,7 +877,7 @@
       ],
       "practice": "Sketchy shapes and hand-drawn underlines for a whiteboard explainer or an idea shown as not final.",
       "not": "a chart; a public page's hero",
-      "install": "npm i roughjs rough-notation",
+      "install": "npm i roughjs rough-notation (sources: github.com/rough-stuff/rough, github.com/rough-stuff/rough-notation)",
       "proof": {
         "packages": [
           "roughjs",
@@ -1108,7 +1108,7 @@
       ],
       "practice": "Ink that swirls behind the pointer, for a world of ink or liquid only; low resolution, paused off screen.",
       "not": "behind reading; a work screen",
-      "install": "npm i webgl-fluid-enhanced",
+      "install": "npm i webgl-fluid-enhanced (source: github.com/michaelbrusegard/WebGL-Fluid-Enhanced)",
       "proof": {
         "packages": [
           "webgl-fluid-enhanced"
@@ -1310,7 +1310,7 @@
       ],
       "practice": "Timelines and scroll scenes: ScrollTrigger pin and scrub with Lenis smooth scroll, SplitText for type that fills, gsap.matchMedia for reduced motion; the gsap-* skills for each.",
       "not": "one enter or hover",
-      "install": "npm i gsap lenis",
+      "install": "npm i gsap lenis (source: github.com/greensock/gsap-skills)",
       "proof": {
         "packages": [
           "gsap"
@@ -2017,7 +2017,7 @@
       ],
       "practice": "A product film from plain HTML scenes: one scene per beat on one timeline, real text for captions, the product’s own tokens and type, rendered headless at the page’s size; 15 to 45 seconds, the first frame able to stand as a still.",
       "not": "a still; a scored film",
-      "install": "npm i -E hyperframes@0.10.15",
+      "install": "npm i -E hyperframes@0.10.15 (source: github.com/heygen-com/hyperframes)",
       "proof": {
         "packages": [
           "hyperframes"
@@ -2052,7 +2052,7 @@
       ],
       "practice": "A product film in React by the remotion-best-practices skill, or the remotion connector's create_video.",
       "not": "the project does not already use Remotion (HyperFrames)",
-      "install": "npm i remotion",
+      "install": "npm i remotion (source: github.com/remotion-dev/remotion)",
       "proof": {
         "packages": [
           "remotion"
@@ -2224,6 +2224,43 @@
         "Phosphor",
         "Tabler",
         "One icon set"
+      ],
+      "with": [
+        "simple-icons"
+      ]
+    },
+    {
+      "id": "simple-icons",
+      "label": "Simple Icons",
+      "role": "maker",
+      "stage": "system",
+      "part": "brand marks",
+      "kind": "npm",
+      "when": [],
+      "serves": [
+        "recognition",
+        "jakob"
+      ],
+      "takes": [
+        "direction"
+      ],
+      "gives": [
+        "components"
+      ],
+      "practice": "A brand, dependency or integration the person already knows, shown by its real mark with its name beside it or as its accessible name, in one ink at the icon size. Only brands the product truly works with.",
+      "not": "a customer logo used as proof (the owner's own file); a mark drawn by hand or a stand-in; a brand whose guidelines forbid the use",
+      "install": "npm i simple-icons (CC0 for the set; each mark is its owner's trademark, so its brand guidelines are read first)",
+      "proof": {
+        "packages": [
+          "simple-icons",
+          "@icons-pack/react-simple-icons"
+        ]
+      },
+      "ux": "defaults.md",
+      "aliases": [
+        "simpleicons",
+        "brand icons",
+        "brand logos"
       ]
     },
     {
@@ -2318,7 +2355,7 @@
       ],
       "practice": "Draws one isometric line figure of the product's own object that answers the pointer, on the hairline engine; hairline-adopt turns an existing SVG into one.",
       "not": "photographs or renders fit the world better",
-      "install": "the hairline-create skill",
+      "install": "the hairline-create skill (source: github.com/lucasmarkes/hairline)",
       "proof": {
         "skill": "hairline-create"
       },
@@ -2388,7 +2425,7 @@
       ],
       "practice": "Phone width feels installed: no sticky hover, no tap flash, dvh not 100vh, 16 px inputs, safe areas, touch-action on gestures; walked at 390 px.",
       "not": "a native app (animate-expo)",
-      "install": "the mobile-native skill",
+      "install": "the mobile-native skill (source: github.com/emilkowalski/skills)",
       "proof": {
         "skill": "mobile-native"
       },
@@ -2484,7 +2521,7 @@
       ],
       "practice": "Composite-only properties, the canvas paused off screen, a dropped-frame trace of the scroll scene and the pointer; fix the cause, never lower the effect first.",
       "not": "a page with only CSS transitions",
-      "install": "the animation-performance skill",
+      "install": "the animation-performance skill (source: github.com/emilkowalski/skills)",
       "proof": {
         "skill": "animation-performance"
       },
@@ -2522,7 +2559,7 @@
       ],
       "practice": "Its commands are the build and check practice for any screen: shape before code on an app screen, clarify the words, harden forms, adapt to the phone, then critique, layout, typeset, audit and polish in the review; delight, bolder or overdrive for the signature. One Skill call per command, the command as args.",
       "not": "a native app (its native references only)",
-      "install": "the impeccable skill",
+      "install": "the impeccable skill (source: github.com/pbakaus/impeccable)",
       "proof": {
         "skill": "impeccable"
       },
@@ -2766,7 +2803,7 @@
       ],
       "practice": "On a public page its art direction and house rules: its direction dealt from the researched library, its section blueprints, its copy arithmetic, real pictures of the subject's world with credits, its scroll scenes, then its gate and its critique. On an app screen, its app run advises.",
       "not": "an app screen people work in (its app run only when asked)",
-      "install": "the design-taste-frontend skill",
+      "install": "the design-taste-frontend skill (source: github.com/Leonxlnx/taste-skill)",
       "proof": {
         "skill": "design-taste-frontend"
       },
@@ -2976,7 +3013,7 @@
       ],
       "practice": "Its search before each pattern is written (dialog, menu, form, scroll, images, view transitions), then the code checked against it; legacy-scan on an existing source.",
       "not": "backend or tooling work",
-      "install": "the modern-web-guidance skill",
+      "install": "the modern-web-guidance skill (source: github.com/GoogleChrome/modern-web-guidance)",
       "proof": {
         "skill": "modern-web-guidance"
       },
@@ -3039,6 +3076,41 @@
       "aliases": [
         "Vercel web design guidelines",
         "web interface guidelines"
+      ]
+    },
+    {
+      "id": "deslop-ui",
+      "label": "Deslop UI (Grant Evans)",
+      "role": "check",
+      "stage": "review",
+      "part": "restraint",
+      "kind": "skill",
+      "when": [
+        "app screen+!native",
+        "visited+!native"
+      ],
+      "serves": [
+        "von-restorff",
+        "gestalt",
+        "hick"
+      ],
+      "takes": [
+        "build"
+      ],
+      "gives": [
+        "findings"
+      ],
+      "practice": "After the build of a screen people work in, its list read against each screen (text, less UI, layout, behaviour, consistency): every line a person could act without is deleted, every badge, border, icon and colour that marks no exception goes, then it is read once more to delete more. measure.mjs already catches the counted ones (a dialog over a dialog, the same badge on most rows, a sparkle, typed decoration, help repeating its label); this reads the rest.",
+      "not": "a showcase or a public page's signature (its no-gradient, minimal rules are for work screens); its one-label rule where help changes what is typed (forms-and-tables.md keeps that line); a native app",
+      "install": "the deslop-ui skill (gwevans/skills, MIT): npx skills add gwevans/skills --skill deslop-ui",
+      "proof": {
+        "skill": "deslop-ui"
+      },
+      "ux": "forms-and-tables.md",
+      "aliases": [
+        "deslop",
+        "unslop",
+        "deslop-ui"
       ]
     },
     {
@@ -3124,7 +3196,7 @@
       ],
       "practice": "Interaction details after make-interfaces-feel-better: press and hover states, popover origin, tooltip timing, clip-path reveals.",
       "not": "a static document",
-      "install": "the emil-design-eng skill",
+      "install": "the emil-design-eng skill (source: github.com/emilkowalski/skills)",
       "proof": {
         "skill": "emil-design-eng"
       },
@@ -3216,7 +3288,7 @@
       ],
       "practice": "Worst-case data walked through the screens (long names, zero, huge counts, non-Latin), each break fixed; never a shipped toggle.",
       "not": "a page with no user content",
-      "install": "the break-ui skill",
+      "install": "the break-ui skill (source: github.com/emilkowalski/skills)",
       "proof": {
         "skill": "break-ui"
       },
@@ -3570,7 +3642,7 @@
       ],
       "practice": "Each animation decided in order: whether, purpose, tool, properties, curve and duration, interruption, exit.",
       "not": "nothing moves",
-      "install": "the animate skill",
+      "install": "the animate skill (source: github.com/emilkowalski/skills)",
       "proof": {
         "skill": "animate"
       },
@@ -3604,7 +3676,7 @@
       ],
       "practice": "Several parts moving as one: order, overlap, what stays still; view swaps and entrances.",
       "not": "one element moving",
-      "install": "the choreograph skill",
+      "install": "the choreograph skill (source: github.com/emilkowalski/skills)",
       "proof": {
         "skill": "choreograph"
       },
@@ -3634,7 +3706,7 @@
       ],
       "practice": "Drag, swipe and sheets that track the finger 1:1 and stay interruptible.",
       "not": "no direct manipulation",
-      "install": "the gestures skill",
+      "install": "the gestures skill (source: github.com/emilkowalski/skills)",
       "proof": {
         "skill": "gestures"
       },
@@ -3664,7 +3736,7 @@
       ],
       "practice": "Springs, momentum and materials of Apple-style gesture UI translated for the web.",
       "not": "a page with no gestures",
-      "install": "the apple-design skill",
+      "install": "the apple-design skill (source: github.com/emilkowalski/skills)",
       "proof": {
         "skill": "apple-design"
       },
@@ -3693,7 +3765,7 @@
       ],
       "practice": "Each motion row critiqued against its purpose and values; the review's motion step.",
       "not": "no motion changed",
-      "install": "the review-animations skill",
+      "install": "the review-animations skill (source: github.com/emilkowalski/skills)",
       "proof": {
         "skill": "review-animations"
       },
@@ -3721,7 +3793,7 @@
       ],
       "practice": "An existing codebase's motion audited: what to fix, remove or add.",
       "not": "a new build (review-animations)",
-      "install": "the improve-animations skill",
+      "install": "the improve-animations skill (source: github.com/emilkowalski/skills)",
       "proof": {
         "skill": "improve-animations"
       },
@@ -3757,7 +3829,7 @@
       ],
       "practice": "Where an existing product should move and where it must not, with exact values.",
       "not": "a new build with a delight plan",
-      "install": "the find-animation-opportunities skill",
+      "install": "the find-animation-opportunities skill (source: github.com/emilkowalski/skills)",
       "proof": {
         "skill": "find-animation-opportunities"
       },
@@ -3784,7 +3856,7 @@
       ],
       "practice": "Too much motion cut back to what serves the task.",
       "not": "motion already earned",
-      "install": "the remove-animations skill",
+      "install": "the remove-animations skill (source: github.com/emilkowalski/skills)",
       "proof": {
         "skill": "remove-animations"
       },
@@ -3953,7 +4025,7 @@
       ],
       "practice": "Pinned and scrubbed scenes, text that fills as it scrolls, cleaned up on unmount.",
       "not": "one enter or hover",
-      "install": "the gsap-scrolltrigger skill",
+      "install": "the gsap-scrolltrigger skill (source: github.com/greensock/gsap-skills)",
       "proof": {
         "skill": "gsap-scrolltrigger"
       },
@@ -3983,7 +4055,7 @@
       ],
       "practice": "Tweens, easing, stagger and gsap.matchMedia for reduced motion; loaded with GSAP.",
       "not": "GSAP not picked",
-      "install": "the gsap-core skill",
+      "install": "the gsap-core skill (source: github.com/greensock/gsap-skills)",
       "proof": {
         "skill": "gsap-core"
       },
@@ -4010,7 +4082,7 @@
       ],
       "practice": "Sequencing with labels and position parameters; loaded with GSAP.",
       "not": "GSAP not picked",
-      "install": "the gsap-timeline skill",
+      "install": "the gsap-timeline skill (source: github.com/greensock/gsap-skills)",
       "proof": {
         "skill": "gsap-timeline"
       },
@@ -4037,7 +4109,7 @@
       ],
       "practice": "Flip, SplitText, DrawSVG, MorphSVG and the rest; loaded with GSAP.",
       "not": "GSAP not picked",
-      "install": "the gsap-plugins skill",
+      "install": "the gsap-plugins skill (source: github.com/greensock/gsap-skills)",
       "proof": {
         "skill": "gsap-plugins"
       },
@@ -4068,7 +4140,7 @@
       ],
       "practice": "useGSAP, context and cleanup in React; loaded with GSAP in React.",
       "not": "not React",
-      "install": "the gsap-react skill",
+      "install": "the gsap-react skill (source: github.com/greensock/gsap-skills)",
       "proof": {
         "skill": "gsap-react"
       },
@@ -4094,7 +4166,7 @@
       ],
       "practice": "Transforms only, batching, no layout thrash in GSAP scenes.",
       "not": "GSAP not picked",
-      "install": "the gsap-performance skill",
+      "install": "the gsap-performance skill (source: github.com/greensock/gsap-skills)",
       "proof": {
         "skill": "gsap-performance"
       },
@@ -4121,7 +4193,7 @@
       ],
       "practice": "clamp, mapRange, wrap and the rest of gsap.utils.",
       "not": "GSAP not picked",
-      "install": "the gsap-utils skill",
+      "install": "the gsap-utils skill (source: github.com/greensock/gsap-skills)",
       "proof": {
         "skill": "gsap-utils"
       },
@@ -4148,7 +4220,7 @@
       ],
       "practice": "GSAP in Vue and Svelte: tweens created when the component mounts and scoped to its root, every tween and ScrollTrigger killed when it unmounts, refs or bound elements as targets, never a selector that reaches outside the component.",
       "not": "React or plain HTML",
-      "install": "the gsap-frameworks skill",
+      "install": "the gsap-frameworks skill (source: github.com/greensock/gsap-skills)",
       "proof": {
         "skill": "gsap-frameworks"
       },
@@ -4177,7 +4249,7 @@
       ],
       "practice": "The product's own UI as the picture: faux screens, cursor demos, product shots.",
       "not": "a screenshot is enough",
-      "install": "the stageshow skill",
+      "install": "the stageshow skill (source: github.com/benjitaylor/skills)",
       "proof": {
         "skill": "stageshow"
       },
@@ -4232,7 +4304,7 @@
       ],
       "practice": "An existing SVG line figure made interactive on the hairline engine.",
       "not": "no figure to adopt",
-      "install": "the hairline-adopt skill",
+      "install": "the hairline-adopt skill (source: github.com/lucasmarkes/hairline)",
       "proof": {
         "skill": "hairline-adopt"
       },
@@ -4651,7 +4723,7 @@
       ],
       "practice": "The written DESIGN.md of a named product as the reference.",
       "not": "no product named as the reference",
-      "install": "the owner's yes",
+      "install": "the owner's yes (source: github.com/VoltAgent/awesome-design-md)",
       "proof": {
         "command": "awesome-design-md"
       },
@@ -4703,7 +4775,7 @@
       ],
       "practice": "Templates to pick from, with sloplint before and after.",
       "not": "the person did not ask to pick a template",
-      "install": "the owner's yes",
+      "install": "the owner's yes (source: github.com/nutlope/hallmark)",
       "proof": {
         "skill": "hallmark",
         "command": "sloplint"
@@ -4733,7 +4805,7 @@
       ],
       "practice": "A control that reacts like hand-drawn animation, then rests plain: the one confirm the delight plan names.",
       "not": "a work screen",
-      "install": "the owner's yes",
+      "install": "the owner's yes (source: github.com/finktheartist/sakuga-vfx)",
       "proof": {
         "skill": "sakuga-vfx"
       },
@@ -4761,7 +4833,7 @@
       ],
       "practice": "Frames from a video driven by scroll, pointer or drag.",
       "not": "no footage",
-      "install": "the owner's yes; Python, ffmpeg",
+      "install": "the owner's yes; Python, ffmpeg (source: github.com/oil-oil/oil-motion)",
       "proof": {
         "command": "oil-motion|oilmotion"
       },
@@ -4822,7 +4894,7 @@
       ],
       "practice": "Headless Blender to GLB to three.js for an object that must be modelled.",
       "not": "a primitive or CC0 model will do",
-      "install": "the owner's yes; Blender",
+      "install": "the owner's yes; Blender (source: github.com/czlonkowski/blender-web-3d-skill)",
       "proof": {
         "skill": "blender-web-3d-skill",
         "command": "blender .*--background"
@@ -4853,7 +4925,7 @@
       ],
       "practice": "A launch film an agent directs, with a score, steered frame by frame.",
       "not": "the built screens filmed as they are",
-      "install": "the owner's yes",
+      "install": "the owner's yes (source: github.com/alchaincyf/huashu-motion)",
       "proof": {
         "skill": "huashu-motion"
       },
@@ -5377,6 +5449,34 @@
     {
       "id": "playground",
       "why": "an explorer a person drives; no unattended path"
+    },
+    {
+      "id": "Vaul",
+      "why": "unmaintained; Base UI Drawer"
+    },
+    {
+      "id": "Typetura",
+      "why": "stale"
+    },
+    {
+      "id": "Huetone",
+      "why": "stale"
+    },
+    {
+      "id": "Theatre.js",
+      "why": "stale"
+    },
+    {
+      "id": "@tremor/react",
+      "why": "stale"
+    },
+    {
+      "id": "gltfjsx",
+      "why": "stale"
+    },
+    {
+      "id": "huashu-art-motion",
+      "why": "it copies named shows and clones voices"
     }
   ]
 }
