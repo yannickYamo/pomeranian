@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.8.2
+
+- **Restraint is measured.** `measure.mjs` reads the marks a screen carries that no one needs in order to act. Two fail, because they cost the person their place: a dialog opened over a dialog, and an empty state that flashes as the page loads, before the content arrives. The rest advise: the same badge on most rows, a sparkle icon, decoration typed into the words (`§`, "01" and "02", `word · word`, small spaced capitals), help text that repeats its label or sits on every field, text cut while there is room for it, a coloured side border, and bordered boxes three deep.
+- **The guide says where the rest goes.** Each control sits on the thing it changes. Help on a field stays only where it changes what is typed or decided. A pressable row shows it before hover. A brand or integration is its real mark with its name. Siblings are spaced by the parent's gap. A change inside an existing product reaches the sibling screens sharing the pattern and removes a cut part's state, styles and tests.
+- **Each tool's source is on its card** (the registry's install line), no longer listed in the guide. **Two tools.** Deslop UI (Grant Evans, MIT) is the restraint read on screens people work in, never on a showcase. Simple Icons comes with the icon set for real brand marks.
+- **The judge reads restraint on a work screen** (J-13, advice): controls on what they change, each fact once, a badge or a colour only for an exception, and what it would delete first.
+- **The kit** names its agent steps with icons that say what the step does.
+
 ## 3.8.1
 
 - **A screen's reveal clip is a film option.** UI Wireframe Reveal joins the film choices beside Lemo-Opuscar: one screen's wireframe draws itself, its first pieces rise as glass, and the clip ends on the real UI, made from the built screen or its Figma frame. Its card says to stop its dial panel after tuning, and how to run it where Linux refuses Chrome's sandbox.

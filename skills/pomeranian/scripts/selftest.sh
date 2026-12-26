@@ -169,6 +169,10 @@ spawn lane_recorded
 spawn lane_relations
 spawn lane_effect
 spawn run stage "$base/stage.html" --widths 1280
+for q in clean dialogs badges sparkle typed help cut stripe boxes flash held; do
+  u="$base/restraint.html"; [ "$q" = clean ] || u="$u?$q"
+  spawn run "restraint-$q" "$u" --widths 1280
+done
 spawn run stage-stall "$base/stage.html?stall" --widths 1280
 spawn run rel-walk "$base/relations.html" --widths 1280 --steps "$here/fixtures/relations.walk.mjs"
 spawn run rel-wrong "$base/relations.html?wrong" --widths 1280 --steps "$here/fixtures/relations.walk.mjs"
@@ -515,6 +519,33 @@ expect "generic.html --page" "controls in more than two accent hues"
 expect "generic.html --page" "WARN color-scheme not set"
 refuse "generic.html --page" "WARN transition longer than 500 ms"
 # Borrowed parts are read only for a baseline.
+# Restraint: each mark no one needs is raised on its own mode and on no other; the held
+# loading state and the plain page raise none.
+restraint_all="a dialog open over a dialog|an empty state flashed|the same badge on most rows|a sparkle icon|a decorative character|numbering padded with a zero|words joined by a separator|small spaced capitals|help text that says its label again|every field carries help text|text cut while there is room|a coloured side border|a bordered box inside two more"
+restraint_only() { # <mode> <expected lines, |-separated, or none>
+  use "restraint-$1"
+  local IFS='|'
+  for line in $restraint_all; do
+    case "|$2|" in
+      *"|$line|"*) expect "restraint.html?$1" "$line" ;;
+      *) refuse "restraint.html?$1" "$line" ;;
+    esac
+  done
+}
+restraint_only clean none
+restraint_only held none
+restraint_only dialogs "a dialog open over a dialog"
+restraint_only flash "an empty state flashed"
+restraint_only badges "the same badge on most rows"
+restraint_only sparkle "a sparkle icon"
+restraint_only typed "a decorative character|numbering padded with a zero|words joined by a separator|small spaced capitals"
+restraint_only help "help text that says its label again|every field carries help text"
+restraint_only cut "text cut while there is room"
+restraint_only stripe "a coloured side border"
+restraint_only boxes "a bordered box inside two more"
+for q in clean held; do use "restraint-$q"; [ "$code" -eq 0 ] || { echo "restraint.html?$q: a restrained page exits 0, not $code"; status=1; }; done
+for q in dialogs flash; do use "restraint-$q"; [ "$code" -ne 0 ] || { echo "restraint.html?$q: must fail"; status=1; }; done
+for q in badges sparkle typed help cut stripe boxes; do use "restraint-$q"; refuse "restraint.html?$q" "FAIL"; done
 refuse "generic.html --page" "borrowed:"
 use borrowed
 [ "$code" -eq 0 ] || { echo "borrowed.html --before: a baseline exits 0, not $code"; status=1; }

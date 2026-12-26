@@ -13,6 +13,7 @@ import { announceScript } from "./probes/announce.mjs";
 import { keyboardPass, pasteBlocked, pressTracker } from "./probes/focus.mjs";
 import { inPage, pageHelpers } from "./probes/helpers.mjs";
 import { motionProbe } from "./probes/motion.mjs";
+import { watchEmptyFlash } from "./probes/restraint.mjs";
 import { pressToChange, watchLayoutShift } from "./probes/speed.mjs";
 import { untriedControls } from "./probes/targets.mjs";
 import { firstLine, push } from "./report.mjs";
@@ -89,6 +90,7 @@ async function openContext(browser, options, { viewport, phone, steps, pressed }
   });
   if (options.har) await context.routeFromHAR(options.har, { notFound: "fallback" });
   await context.addInitScript(watchLayoutShift);
+  await context.addInitScript(watchEmptyFlash);
   await context.exposeBinding("__pomeranianPress", (source, landed) => {
     pressed.count++;
     if (landed) pressed.landed.push(landed);

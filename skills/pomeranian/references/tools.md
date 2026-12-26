@@ -63,7 +63,7 @@ Each pick is a Tools line entry, keyed by the part names in
 | Tool | The job only it does | Use when | Not when | Cost | Needs from us |
 |---|---|---|---|---|---|
 | **Direction** (`directions`: one pick, a second direction is the user's call, or a `thorough` run's; `system` is the winner's, except from a reference site, where designlang's extraction is the `system` pick) | | | | | |
-| Impeccable | Directions from the audience's world; live variants in place | An existing product or site; a screen people work in; a personal site (experience mode) | A change inside an existing look | Skill, a fetched binary, model calls | `PRODUCT.md`, surface brief |
+| Impeccable (`impeccable`) | Directions from the audience's world; live variants in place | An existing product or site; a screen people work in; a personal site (experience mode) | A change inside an existing look | Skill, a fetched binary, model calls | `PRODUCT.md`, surface brief |
 | Taste (`design-taste-frontend`) | Researched directions with section blueprints | A new public page, art- or image-led; its app run advises app screens | Editing an existing site (Impeccable leads) | Skill; node | World sentence, job, the brief's order |
 | designlang **(yes, unless installed)** | A site's tokens and `DESIGN.md`, extracted | The owner gave a reference site (`from-a-reference.md`) | No reference | `npm i -g -E designlang@13.4.1`, MIT; network, browser | The address |
 | awesome-design-md **(yes)** | Written design systems of well-known products, one `DESIGN.md` each | The owner named a product as the reference (`from-a-reference.md`) | No named product | One file from `VoltAgent/awesome-design-md` (commit `dd50aa8`), MIT, for orientation; designlang's capture is the `system` pick | The product named |
@@ -155,21 +155,9 @@ path; the brief's own words), and `result-check.mjs --brief` refuses the rest.
 
 A library goes into the project like any dependency, at an exact version, its source read
 first. Nothing is installed or downloaded to run without the owner's yes (a caller's, given up front, counts): a missing tool is
-named in the hand-over with its source below, and the work goes on with what is installed,
+named in the hand-over with its source, and the work goes on with what is installed,
 then `look.md`'s recipes; a critic runs only when installed. The component and transition
 CLIs (`npx shadcn`, `npx transitions-dev`, a registry `add`) copy pinned source into the
 project as the build's own work, each listed with its licence. A licence that limits
 selling or use (Commons Clause, non-commercial, none) waits for the owner's yes. A page the
-owner named is read as the task; a page found by a search is named in the hand-over.
-Without that yes, a missing tool is an open decision, never a fetch. Sources on GitHub: Impeccable
-`pbakaus/impeccable`, Taste `Leonxlnx/taste-skill`, the motion skills `emilkowalski/skills`,
-GSAP `greensock/gsap-skills`, stageshow `benjitaylor/skills`, hairline
-`lucasmarkes/hairline`, Hallmark `nutlope/hallmark`, awwwards `juliobsz/skills`,
-oil-motion `oil-oil/oil-motion`, `czlonkowski/blender-web-3d-skill`, HyperFrames
-`heygen-com/hyperframes`, `VoltAgent/awesome-design-md`, Remotion `remotion-dev/remotion`,
-rough.js `rough-stuff/rough`, rough-notation `rough-stuff/rough-notation`, sakuga-vfx
-`finktheartist/sakuga-vfx`, WebGL fluid `michaelbrusegard/WebGL-Fluid-Enhanced`, pixelfx
-`patch-gg/pixelfx`, huashu-motion `alchaincyf/huashu-motion`, Modern Web Guidance `GoogleChrome/modern-web-guidance`.
-
-Stale, never chosen: Vaul,
-Typetura, Huetone, Theatre.js, `@tremor/react`, gltfjsx. Never routed: huashu-art-motion (it copies named shows and clones voices).
+owner named is read as the task; a page found by a search is named in the hand-over.  Each tool's source is on its card (`route.mjs`).

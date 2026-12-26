@@ -39,7 +39,8 @@ makes a figure clearer ("peak" alone at the edge of a chart becomes "peak
   combobox, a drawer, a toast carry focus and keyboard behaviour that takes weeks to get
   right (`pick-ui-library`). Toasts: Sonner. Drawers and sheets: Base UI Drawer
   (`@base-ui/react`); Vaul is unmaintained.
-- One icon set per project, at one stroke and one size, taking the text colour.
+- One icon set per project, at one stroke and one size, taking the text colour. A brand
+  or integration is its real mark (Simple Icons) with its name, never drawn or a stand-in.
 - Motion libraries: `delight.md` section 8.
 
 ## 3. Tokens are the record
@@ -54,7 +55,8 @@ makes a figure clearer ("peak" alone at the edge of a chart becomes "peak
 
 ## 4. Scales
 - Space: a 4 px base (4, 8, 12, 16, 24, 32, 48, 64, 96). A group has more air around it
-  than inside it. Nothing off the scale.
+  than inside it. Nothing off the scale. Siblings are spaced by the parent's gap; a
+  project's page container is used as it is.
 - Type: `look.md` section 7, and the tools' type guidance it names. Inputs are 16 px on
   a phone, or iOS zooms the page.
 - Radius: one small, one medium, one full. Nested corners: inner radius is the outer

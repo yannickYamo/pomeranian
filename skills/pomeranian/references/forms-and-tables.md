@@ -13,7 +13,9 @@ table (`blocks/data-table`) and a settings page with every failed save
 
 ## 2. Forms
 - One column, in the order the person thinks. A label above each field, always in view;
-  a placeholder is never the label. Help sits between the label and the field.
+  a placeholder is never the label. Help sits between the label and the field, only where
+  it changes what is typed or decided (a format, a limit, what happens next); it never
+  repeats the label.
 - Ask only what the job needs now. Mark the optional field, not the required one. What
   the product can work out is not a field.
 - A field's width, keyboard and `autocomplete` say what goes in it: a short box for a
@@ -55,7 +57,7 @@ table (`blocks/data-table`) and a settings page with every failed save
 - Selection is a box on each row and one for all. The bulk actions appear with the
   count. A bulk action is undone, not confirmed, unless it cannot be undone.
 - One action per row in view, the others in a menu at the row's end. The whole row is
-  pressable only when pressing opens it.
+  pressable only when pressing opens it, shown before hover (a chevron).
 - Loading holds the rows' final height. Empty says what belongs here. An error keeps the
   rows already on screen.
 - Pages when the total is known ("1–10 of 48"), "Show more" for a feed, and never an

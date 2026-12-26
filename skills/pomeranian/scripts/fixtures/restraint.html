@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<title>Shipments</title>
+<!-- A work screen held with restraint: plain words for the usual state, one badge on the
+     exception, one dialog, help only where it changes what is typed. Each fault is a mode:
+     ?dialogs ?badges ?sparkle ?typed ?help ?cut ?stripe ?boxes ?flash. ?held is the answer
+     to ?flash (the loading state held until the rows are known). -->
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 0; padding: 24px; color: #111; background: #fff; }
+  main { max-width: 720px; }
+  h1 { font-size: 24px; margin: 0 0 16px; }
+  ul { list-style: none; margin: 0 0 24px; padding: 0; min-height: 440px; }
+  li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid #ddd; }
+  .late { background: #fbe3e1; color: #8a1c12; border-radius: 6px; padding: 2px 8px; font-size: 13px; }
+  .ok { background: #e2f4e6; color: #17602b; border-radius: 6px; padding: 2px 8px; font-size: 13px; }
+  label { display: block; margin-top: 12px; }
+  input { display: block; font: inherit; min-height: 44px; padding: 8px 10px; border: 1px solid #555; border-radius: 6px; width: 280px; }
+  .hint { color: #444; font-size: 14px; margin: 4px 0 0; }
+  button { font: inherit; min-height: 44px; padding: 10px 14px; border: 1px solid #111; border-radius: 6px; background: #111; color: #fff; margin-top: 16px; }
+  button:active { transform: scale(0.98); }
+  :focus-visible { outline: 2px solid #1a4fd6; outline-offset: 2px; }
+  [role="dialog"] { position: fixed; background: #fff; border: 1px solid #555; padding: 24px; border-radius: 8px; }
+  .caps { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #444; }
+  .cut { display: block; max-width: 160px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stripe { border-left: 4px solid #1a4fd6; padding-left: 12px; }
+  .box { border: 1px solid #999; border-radius: 8px; padding: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">Shipments</h1>
+  <ul id="rows"></ul>
+  <form id="form">
+    <label for="ref">Reference</label>
+    <input id="ref" name="ref" autocomplete="off">
+    <label for="day">Delivery date</label>
+    <input id="day" name="day" autocomplete="off" aria-describedby="day-hint">
+    <p class="hint" id="day-hint">Day, month, year: 14 02 2026.</p>
+    <label for="note">Note to the carrier</label>
+    <input id="note" name="note" autocomplete="off">
+    <button type="submit">Add shipment</button>
+  </form>
+</main>
+<script>
+  const mode = (name) => new URLSearchParams(location.search).has(name);
+  const rows = [["Rotterdam to Oslo", "Delivered Dec 18"], ["Porto to Dublin", "Arrives Dec 23"], ["Hamburg to Gdansk", "Arrives Dec 24"],
+    ["Antwerp to Bergen", "Arrives Dec 29, was Dec 24", "Delayed"], ["Malmo to Tallinn", "Arrives Dec 27"], ["Lisbon to Cork", "Delivered Dec 17"]];
+  const list = document.getElementById("rows");
+  const draw = () => {
+    list.innerHTML = "";
+    for (const [route, when, late] of rows) {
+      const li = document.createElement("li");
+      li.innerHTML = `<span><b>${route}</b><br>${when}</span>` +
+        (late ? `<span class="late">${late}</span>` : mode("badges") ? `<span class="ok">On time</span>` : "");
+      list.append(li);
+    }
+  };
+  if (mode("flash") || mode("held")) {
+    list.innerHTML = mode("flash") ? "<li><span>No shipments yet</span></li>" : '<li aria-busy="true"><span>Loading shipments…</span></li>';
+    setTimeout(draw, 350);
+  } else draw();
+  const main = document.querySelector("main");
+  if (mode("dialogs")) {
+    for (const [id, text, inset] of [["one", "New shipment", "10% 20% auto"], ["two", "Discard this shipment?", "25% 30% auto"]]) {
+      const d = document.createElement("div");
+      d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-labelledby", `${id}-t`);
+      d.id = id; d.style.inset = inset;
+      d.innerHTML = `<h2 id="${id}-t">${text}</h2><button type="button" id="${id}-b">Close</button>`;
+      document.body.append(d);
+    }
+    document.getElementById("two-b").focus();
+  }
+  if (mode("sparkle")) document.querySelector("button").insertAdjacentHTML("afterbegin", '<svg class="lucide lucide-sparkles" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor"/></svg> ');
+  if (mode("typed")) main.insertAdjacentHTML("afterbegin",
+    '<p class="caps">Operations overview</p><h2>§ Carriers</h2><p><span>01</span> Book <span>02</span> Track</p><p>Rotterdam · 6 shipments</p>');
+  if (mode("help")) {
+    document.getElementById("day-hint").textContent = "The delivery date.";
+    for (const id of ["ref", "note"]) {
+      document.getElementById(id).setAttribute("aria-describedby", `${id}-hint`);
+      document.getElementById(id).insertAdjacentHTML("afterend", `<p class="hint" id="${id}-hint">Enter the ${id === "ref" ? "reference" : "note"} here.</p>`);
+    }
+  }
+  if (mode("cut")) main.insertAdjacentHTML("beforeend", '<p><span class="cut">Antwerp to Bergen by the northern coastal route</span></p>');
+  if (mode("stripe")) list.classList.add("stripe");
+  if (mode("boxes")) { const form = document.getElementById("form"); form.classList.add("box"); const inner = document.createElement("div"); inner.className = "box"; inner.append(...form.childNodes); const mid = document.createElement("div"); mid.className = "box"; mid.append(inner); form.append(mid); }
+</script>
+</body>
+</html>

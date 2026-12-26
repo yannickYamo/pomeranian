@@ -9,7 +9,7 @@
 
 Pomeranian works out what your users came to do, **puts the answer on the first screen** and cuts the steps in between. Then it has your coding agent build an interface that is easy to use and looks like your product, not like every other one.
 
-It **works with the design tools you already use**, like Taste and Impeccable. It **measures the result in a real browser**, at desktop and phone width. And it **brings in a second agent that did not build it** to decide whether it ships, when your coding agent supports subagents.
+It **works with the design tools you already use**, like Taste and Impeccable. It **measures the result in a real browser**, at desktop and phone width, and **flags what gives a screen away as AI-built**: a dialog on top of a dialog, a badge on every row, sparkle icons, labels explained twice. And it **brings in a second agent that did not build it** to decide whether it ships, when your coding agent supports subagents.
 
 It is open source and works with Claude Code, Codex, Cursor and any coding agent that reads skills.
 
@@ -41,6 +41,7 @@ Taste, Impeccable, frontend-design and the motion skills are very good at the lo
 | Screen and component design | **What users see first, based on who uses each screen and how often** |
 | Specialist skills for each part | **The right tool for each part, with the reason** |
 | Visual refinement | **Browser measurements across the whole journey** |
+| A polished first draft | **The clutter no one needs, found and removed** |
 | Their own critique | **An independent review, when your agent supports subagents** |
 | Generated interfaces | **A structured result your CI can verify** |
 
@@ -156,8 +157,8 @@ What your product says (a figure, a status, a claim) stays yours. It never remov
 | A screen where an agent works | [affect UI](https://www.affectui.com)'s free agent pieces (a tool call, an approval, what changed) and [libraries.dev](https://libraries.dev)'s model waits |
 | A React Native or Expo app | [beUI Native](https://beui.dev/react-native) touch components, with motion decided by the Expo animation skill |
 | How the browser does it now | [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance), before each dialog, menu, form or scroll effect |
-| The last 10% | make-interfaces-feel-better; Vercel's [Web Interface Guidelines](https://github.com/vercel-labs/agent-skills) read against the changed files, and its React rules on a React build |
-| Proof | `measure.mjs` in a real browser, scrolled like a visitor, first load timed on a slow phone |
+| The last 10% | make-interfaces-feel-better; Vercel's [Web Interface Guidelines](https://github.com/vercel-labs/agent-skills) read against the changed files, and its React rules on a React build; on a screen people work in, Grant Evans's [deslop-ui](https://github.com/gwevans/skills) list: delete what no one needs in order to act |
+| Proof | `measure.mjs` in a real browser, scrolled like a visitor, first load timed on a slow phone, the usual marks of a generated screen counted |
 
 Charts, illustrations and product films too. It installs nothing from outside your project unless you allow it. Every tool, with when to use it and when not to, is in [`tools.md`](skills/pomeranian/references/tools.md).
 

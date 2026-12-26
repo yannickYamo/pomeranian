@@ -10,6 +10,7 @@ import { pageHelpers } from "./helpers.mjs";
 import { aboveTopLaw, anchorLaw, documentLaws, edgeLaws, pastEdge, sidewaysLaw } from "./layout.mjs";
 import { hoverWeightLaw, loopLaws, mediaLaws, resolveVars, sheetLaws, styleRuleLaws, transitionOf, walkRules } from "./motion.mjs";
 import { boxHelpers, colourHelpers, paintHelpers } from "./paint.mjs";
+import { badgeLaw, boxLaws, cutTextLaw, dialogLaws, helpTextLaw, ownWords, sparkleLaw, typedDecorationLaw } from "./restraint.mjs";
 import { accentLaw, faceLaws, gradientLaw, vividHue } from "./public-page.mjs";
 import { accessibleName, firstScreenLaws, hitArea, overlapLaw, phoneNavLaw, targetLaws, touchLaw } from "./targets.mjs";
 import { contentCounts, cutBy, headingRows, pictured, readElement, readRun, textLaws, textOnTextLaw, typeScaleLaw } from "./text.mjs";
@@ -18,7 +19,7 @@ import { contentCounts, cutBy, headingRows, pictured, readElement, readRun, text
 const HELPERS = [
   ...[pageHelpers, paintHelpers, colourHelpers, boxHelpers],
   ...[pastEdge, hitArea, accessibleName, cutBy, readRun, readElement, pictured],
-  ...[resolveVars, transitionOf, styleRuleLaws, walkRules, vividHue],
+  ...[resolveVars, transitionOf, styleRuleLaws, walkRules, vividHue, ownWords],
 ];
 const LAWS = [
   // First, before a law changes how the page is hit.
@@ -48,6 +49,7 @@ const LAWS = [
   gradientLaw,
   accentLaw,
   controlLooks,
+  ...[dialogLaws, badgeLaw, sparkleLaw, typedDecorationLaw, helpTextLaw, cutTextLaw, boxLaws],
   borrowedLaw,
 ];
 

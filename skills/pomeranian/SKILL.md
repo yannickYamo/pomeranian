@@ -4,7 +4,7 @@ description: 'Best practice for building a front end people love to use, and whi
 license: MIT
 compatibility: Any agent that reads skills. The measure needs Node 22 or later and Chrome or Playwright's Chromium.
 metadata:
-  version: "3.8.1"
+  version: "3.8.2"
 ---
 
 # Pomeranian
@@ -79,7 +79,8 @@ leads with and hides, and gives each product its own world.
    says, each action's one label. The next feature starts from them.
 
 A one-line fix is fixed and reviewed, not put through the path. A change
-inside an existing product also walks the screens next to it.
+inside an existing product walks the screens next to it, reaches siblings sharing
+the pattern, and removes a cut part's state, styles and tests.
 
 ## The ten that matter most
 

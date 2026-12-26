@@ -552,3 +552,15 @@ test("a UI reveal clip is a film option and Meng To's recipes a signature piece,
   assert.ok(ids("- **Register:** showcase\n- **Job:** explore\n- **Needs:** picture\n").has("mengto-skills"));
   assert.equal(ids("- **Register:** worked in all day\n- **Job:** act\n- **Needs:** forms\n").has("mengto-skills"), false);
 });
+
+test("restraint is read on a work screen and never on a showcase; a brand's real mark comes with the icon set", async () => {
+  const { allInstalled } = await import("../measure/registry.mjs");
+  const { reachedIds } = await import("../measure/routing.mjs");
+  const dir = allInstalled();
+  const ids = (brief) => reachedIds(route(brief, [dir]));
+  const work = ids("- **Register:** worked in all day\n- **Job:** act\n- **Needs:** forms\n");
+  assert.ok(work.has("deslop-ui"));
+  assert.ok(work.has("simple-icons"));
+  assert.equal(ids("- **Register:** showcase\n- **Job:** explore\n- **Needs:** picture\n").has("deslop-ui"), false);
+  assert.equal(ids("- **Register:** worked in all day\n- **Job:** act\n- **Needs:** a native app\n").has("deslop-ui"), false);
+});

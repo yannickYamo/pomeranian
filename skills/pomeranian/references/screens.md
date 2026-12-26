@@ -45,7 +45,8 @@ Four lines go in the brief before a screen is built:
 - **What is folded, and why**: each fold names its job and how rarely it is needed.
 - **What is cut**: a job no one on the card does.
 
-One primary action per screen; everything else is quiet. A route of steps has five at
+One primary action per screen, filled; everything else is quiet. Each control sits on
+the thing it changes (the filter on its table). A route of steps has five at
 most, stays visible, and each step ends in one primary action. A choice that changes
 what a step asks is a visible press, never a dropdown.
 
@@ -193,7 +194,7 @@ the markup, in a modern format, lazy below the fold.
   and carries the result on itself, drawn as its people already read it: a calendar, a
   map, a receipt.
 - The accent goes to the next action and the quantity that costs, never to selection.
-- Structure stays quiet: no nested frames.
+- Structure stays quiet: no nested frames. A point with no neighbour is still drawn.
 - A chart gets its own panel, a minimum size, axis titles with units, and two inks
   with fixed meanings across all charts. Dashed means a limit or a what-if.
 - Marks answer the keyboard as well as the pointer. Charts sharing time share an axis;

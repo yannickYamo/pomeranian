@@ -197,7 +197,7 @@ function printTools(routing) {
     );
   if (!optional.length) return;
   console.log(
-    `As needed (${optional.length}): load one when the work calls for it (its card: route.mjs --tool <id>); nothing to record for one left out.`,
+    `As needed (${optional.length}): load one when the work calls for it (its card: route.mjs --tool <id>); none recorded if left out.`,
   );
   const byPart = new Map();
   for (const t of optional)

@@ -2,7 +2,7 @@
 // with a taller span inside it, the verb crossfade on --dur-press, theme inks only.
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useId } from "react";
-import { CheckIcon, ChevronDownIcon, FileTextIcon, PencilIcon, SearchIcon, SparklesIcon, SquareTerminalIcon, XIcon, type LucideIcon } from "lucide-react";
+import { CheckIcon, ChevronDownIcon, FileTextIcon, PencilIcon, SearchIcon, ListChecksIcon, SquareTerminalIcon, XIcon, type LucideIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { FADE, SWAP } from "@/lib/motion";
@@ -12,7 +12,7 @@ import { ShimmerText } from "../shared/shimmer-text";
 import type { RunStep, StepKind } from "./data";
 
 const KIND_ICON = {
-  plan: SparklesIcon,
+  plan: ListChecksIcon,
   read: FileTextIcon,
   search: SearchIcon,
   edit: PencilIcon,

@@ -168,15 +168,13 @@ summary.
 | Tell | The fix |
 |---|---|
 | A figure in body size inside a card | Designed and large, at least 1.5 times the body, units smaller |
-| Two facts joined by a middot as equals | The one a person acts on leads; the rest recede |
 | Filler numbers, a wall of big invented figures | Only the product's own figures, each with its source |
 | A fake dashboard of red, amber and green tiles | The real interface, or the device drawn from a real value |
 | A device showing a typical value | The drawing computed from the figure |
 | A chart read through a legend, no value under the pointer | Labels on the lines, the value under the pointer (`screens.md`) |
 | One headline word in its own colour | One ink, unless that word is the world's device |
 | A headline still true with a competitor's name in it | Fix the positioning, not the wording |
-| Labels in tiny spaced capitals | Sentence case at the system's label size |
-| A selected state shown by a bar down the left edge | A fill, a weight or a colour |
+| Decoration for meaning: facts joined by a middot, spaced capitals, §, 01, a sparkle, a bar down one edge | The fact a person acts on leads; sentence case; the icon that names the press; a fill |
 | A consumer or public first view with over three major regions or five visible actions | One main task; simplify the rest away |
 
 A tell is fixed toward the world, never toward neutral: grey and a safe face are the
