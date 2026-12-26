@@ -2,11 +2,13 @@
  "read": "2026-12-18",
  "from": [
   "https://reactbits.dev/r/registry.json",
-  "https://api.fontshare.com/v2/fonts"
+  "https://api.fontshare.com/v2/fonts",
+  "https://github.com/MengTo/Skills"
  ],
  "licence": {
   "react-bits": "MIT with Commons Clause: only names, descriptions and links are kept here",
-  "fontshare": "each face's own, named in its row"
+  "fontshare": "each face's own, named in its row",
+  "mengto-skills": "MIT: names, one-line descriptions and links are kept here"
  },
  "pieces": [
   {
@@ -3795,6 +3797,825 @@
    "where": "https://www.fontshare.com/fonts/karma",
    "summary": "Karma was developed for use in body text on screen. The characters feature a construction style that tends toward the monolinear. For: Banners, Editorial.",
    "use": "<link rel=\"stylesheet\" href=\"https://api.fontshare.com/v2/css?f[]=karma@1,300,400,500,600,700&display=swap\"> (SIL Open Font License; self-host the files for production)"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To add mouse driven orbit",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/add-mouse-driven-orbit",
+   "summary": "Add restrained mouse-driven orbit and parallax depth to a Three.js hero by damping one pointer target and splitting it across camera translation, look-at, and small object rotations. Use for passive cinematic 3D heroes, pointer-responsive scenes, organic model parallax, and interactive depth where OrbitControls would feel like a product viewer.",
+   "use": "npx skills add MengTo/Skills --skill add-mouse-driven-orbit (or copy agent-skills/web-design/add-mouse-driven-orbit); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To add shader cursor trail",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/add-shader-cursor-trail",
+   "summary": "Add the Shaders WebGPU mouse effect used for the Tidal Commons hero: a white twinkling halftone cursor trail driven by ChromaFlow, masked through a DotGrid, finished with chromatic ripples and film grain, and protected by static, touch, accessibility, SSR, and performance fallbacks. Use when a user asks for this shader mouse effect, a halftone cursor trail, an interactive WebGPU hero/contact backg",
+   "use": "npx skills add MengTo/Skills --skill add-shader-cursor-trail (or copy agent-skills/web-design/add-shader-cursor-trail); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To align diagonal guides",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/align-diagonal-guides",
+   "summary": "Align vertical guide lines to responsive content edges. Join them with mirrored SVG diagonals, precisely centered outline squares and unobtrusive line entrances.",
+   "use": "npx skills add MengTo/Skills --skill align-diagonal-guides (or copy agent-skills/web-design/align-diagonal-guides); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To ambient section particles",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/ambient-section-particles",
+   "summary": "Add a restrained particle atmosphere inside one section with configurable shapes, density, gravity, wind, sway, rotation, recycling or settling, pointer disturbance, visibility pausing, responsive limits, and reduced-motion fallbacks. Use for petals, leaves, snow, sparks, confetti, dots, paper, icons, or brand fragments that support a section's mood without obscuring content.",
+   "use": "npx skills add MengTo/Skills --skill ambient-section-particles (or copy agent-skills/web-design/ambient-section-particles); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To animate ink landscapes",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/animate-ink-landscapes",
+   "summary": "Reveal a landscape drawing in irregular brush passes on scroll, then settle into the finished wash. Use for illustrated hero and footer backgrounds.",
+   "use": "npx skills add MengTo/Skills --skill animate-ink-landscapes (or copy agent-skills/web-design/animate-ink-landscapes); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To animation on scroll",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/animation-on-scroll",
+   "summary": "Create an on-scroll animation trigger using IntersectionObserver with Tailwind-friendly animation classes and keyframes. Use when asked for scroll-reveal, animate-on-scroll, or sequencing element animations when they enter the viewport.",
+   "use": "npx skills add MengTo/Skills --skill animation-on-scroll (or copy agent-skills/web-design/animation-on-scroll); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To atmosphere background",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/atmosphere-background",
+   "summary": "Create a dark atmospheric background with drifting vertical light folds, screen-blended glow, and a concentrated luminous corner or lower-edge bloom.",
+   "use": "npx skills add MengTo/Skills --skill atmosphere-background (or copy agent-skills/web-design/atmosphere-background); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To background grid webgl",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/background-grid-webgl",
+   "summary": "Create a perspective WebGL background grid with fading lines, subtle particle haze, slow forward drift, and gentle camera parallax.",
+   "use": "npx skills add MengTo/Skills --skill background-grid-webgl (or copy agent-skills/web-design/background-grid-webgl); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To beam glow states",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/beam-glow-states",
+   "summary": "Create React loading, processing, selected, current, focus, and pressed states with the border-beam package's animated edge glow. Use when a card, button, input, tab, option, task panel, or agent surface needs a restrained traveling or breathing beam; includes installation, imports, prop selection, state wiring, reduced motion, accessibility, and performance and layout guardrails.",
+   "use": "npx skills add MengTo/Skills --skill beam-glow-states (or copy agent-skills/web-design/beam-glow-states); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To beautiful shadows",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/beautiful-shadows",
+   "summary": "Apply exact Tailwind arbitrary shadow utilities for polished, layered neutral elevation. Use when compact cards, controls, panels, popovers, hero media, feature callouts, or modal-like containers need refined shadows without default Tailwind shadow scales or colored tinting.",
+   "use": "npx skills add MengTo/Skills --skill beautiful-shadows (or copy agent-skills/web-design/beautiful-shadows); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To build interactive particle trail",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/build-interactive-particle-trail",
+   "summary": "Build a cursor or touch particle interaction that emits by distance along the traveled segment into a recycled GPU point pool, with optional keyboard-triggered bursts. Use for interactive particle trails, pollen lifted from a surface, dust disturbed by a pointer, hover particle bursts, and discrete motes whose spacing must stay consistent at different gesture speeds.",
+   "use": "npx skills add MengTo/Skills --skill build-interactive-particle-trail (or copy agent-skills/web-design/build-interactive-particle-trail); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To build threejs scroll worlds",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/build-threejs-scroll-worlds",
+   "summary": "Build rich, scroll-controlled real-time Three.js experiences as one persistent 3D world whose camera, lighting, atmosphere, materials, objects, DOM story, and interactions evolve across authored chapters. Use for 3D scrollytelling, scroll-driven WebGL worlds, camera journeys, interactive portfolios, product stories, exhibitions, explainers, game or film microsites, spatial narratives, and multi-sc",
+   "use": "npx skills add MengTo/Skills --skill build-threejs-scroll-worlds (or copy agent-skills/web-design/build-threejs-scroll-worlds); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To build wireframe scan reveal",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/build-wireframe-scan-reveal",
+   "summary": "Reveal Three.js geometry with an expanding world-space scan whose wire cage leads the solid surface, then burns away. Use for wireframe scanning, radial mesh reveals, survey pulses, holographic assembly, topology intros, and 3D model entrances where a plain opacity wipe does not explain the form.",
+   "use": "npx skills add MengTo/Skills --skill build-wireframe-scan-reveal (or copy agent-skills/web-design/build-wireframe-scan-reveal); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To cobejs",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/cobejs",
+   "summary": "Use when adding a lightweight interactive globe with cobe (canvas setup, markers, interaction, performance, integration with React/Next.js).",
+   "use": "npx skills add MengTo/Skills --skill cobejs (or copy agent-skills/web-design/cobejs); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To company logos",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/company-logos",
+   "summary": "Use Iconify Simple Icons logos (64x64) instead of text logos.",
+   "use": "npx skills add MengTo/Skills --skill company-logos (or copy agent-skills/web-design/company-logos); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To container lines",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/container-lines",
+   "summary": "Add vertical container-size guide lines with mini corner squares for precise, structured web layouts. Use when asked for container lines, measured layout guides, vertical boundary lines, editorial grid markers, or small corner-square frame details.",
+   "use": "npx skills add MengTo/Skills --skill container-lines (or copy agent-skills/web-design/container-lines); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To corner diagonals",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/corner-diagonals",
+   "summary": "Apply diagonal-cut corners and chamfered edges to buttons, cards, panels, and container shells. Use when a design needs precise geometric framing, sci-fi UI surfaces, clipped-corner controls, or engineered sharp containers instead of rounded pills or plain rectangles.",
+   "use": "npx skills add MengTo/Skills --skill corner-diagonals (or copy agent-skills/web-design/corner-diagonals); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To corner lasers",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/corner-lasers",
+   "summary": "Create a corner-anchored laser composition with thin beams, a bright emitter node, bloom, and atmospheric glow or fog.",
+   "use": "npx skills add MengTo/Skills --skill corner-lasers (or copy agent-skills/web-design/corner-lasers); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To create photo grid ripples",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/create-photo-grid-ripples",
+   "summary": "Give a flat photograph a 3D appearance using a depth-warped triangular grid, hover highlights and a click or tap that scatters dots and refracts the photograph. Use for image interactions without a 3D model.",
+   "use": "npx skills add MengTo/Skills --skill create-photo-grid-ripples (or copy agent-skills/web-design/create-photo-grid-ripples); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To css alpha masking",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/css-alpha-masking",
+   "summary": "Apply CSS alpha masking with linear-gradient for horizontal or vertical edge fades (mask-image and -webkit-mask-image). Use when asked for alpha masks, fade edges, or CSS mask gradients.",
+   "use": "npx skills add MengTo/Skills --skill css-alpha-masking (or copy agent-skills/web-design/css-alpha-masking); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To css border gradient",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/css-border-gradient",
+   "summary": "Apply subtle gradient-border treatments for premium web surfaces. Use when cards, pricing panels, nav bars, modals, buttons, or hero surfaces need a refined edge highlight without a loud glow.",
+   "use": "npx skills add MengTo/Skills --skill css-border-gradient (or copy agent-skills/web-design/css-border-gradient); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To dither ascii ink hover",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/dither-ascii-ink-hover",
+   "summary": "Reveal warm dither dots and ASCII marks beneath the pointer on an illustration using intersecting CSS masks. Use for a printed, holographic inspection effect with a one-pass scan.",
+   "use": "npx skills add MengTo/Skills --skill dither-ascii-ink-hover (or copy agent-skills/web-design/dither-ascii-ink-hover); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To dither background",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/dither-background",
+   "summary": "Create a dark monochrome procedural background with enlarged square pixels and visible Bayer-style ordered dithering. Use when a page needs an atmospheric near-black dither field, broad organic waves or cloud masses, and restrained gray-white highlights behind framed UI, hero content, or data overlays.",
+   "use": "npx skills add MengTo/Skills --skill dither-background (or copy agent-skills/web-design/dither-background); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To falling leaves",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/falling-leaves",
+   "summary": "Build falling leaves that read as leaves, with each one tumbling on its own axis so it presents a face, thins to an edge, and opens out again, and with its sideways slip driven by that same tumble. Covers the 2-D canvas build and the instanced-3-D variant, where leaves are recycled from, density-versus-count maths, depth layering, colour under a tone-mapped composite, reduced motion, and visibilit",
+   "use": "npx skills add MengTo/Skills --skill falling-leaves (or copy agent-skills/web-design/falling-leaves); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To fire paper loader",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/fire-paper-loader",
+   "summary": "Build a burning-paper ring loader whose GLSL flame is drawn by a Worker on an OffscreenCanvas started from the head, so a main thread blocked by the page build cannot freeze it, with a progress count, an even-paced run into the hand-off, and a clean fade to the page. Covers the ember thread and ember gradient, porous char, worker start-up, parallel shader compile with a waited 1-px warm-up draw, h",
+   "use": "npx skills add MengTo/Skills --skill fire-paper-loader (or copy agent-skills/web-design/fire-paper-loader); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To fold origami lettering",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/fold-origami-lettering",
+   "summary": "Turn a supplied hero title into folded-paper lettering and animate selected facets around real creases. Use for a custom origami wordmark, a single accent fold, or a paper title that travels with a 3D emblem.",
+   "use": "npx skills add MengTo/Skills --skill fold-origami-lettering (or copy agent-skills/web-design/fold-origami-lettering); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To generate ledger logo register",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/generate-ledger-logo-register",
+   "summary": "Generate a family of original fictional wordmarks on a Seedream contact sheet, extract transparent assets, and present them as a partner or studio logo register.",
+   "use": "npx skills add MengTo/Skills --skill generate-ledger-logo-register (or copy agent-skills/web-design/generate-ledger-logo-register); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To globe gl",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/globe-gl",
+   "summary": "Use when implementing globe.gl (Globe.GL) for 3D globe data visualization with WebGL/ThreeJS, including setup, data layers (points, arcs, polygons, labels), and integration patterns in plain HTML or React.",
+   "use": "npx skills add MengTo/Skills --skill globe-gl (or copy agent-skills/web-design/globe-gl); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To globe particles",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/globe-particles",
+   "summary": "Create a globe-like 3D particle visualization with a dense luminous spherical core and thinner orbital ring or flattened disc. Use when a design needs a premium planetary, orbital, synthesized data-globe effect rendered with real WebGL/Three.js particles, not generic starfields or full page layout changes.",
+   "use": "npx skills add MengTo/Skills --skill globe-particles (or copy agent-skills/web-design/globe-particles); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To gooey blob system",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/gooey-blob-system",
+   "summary": "Create a gooey blob system using SVG filters where multiple shapes merge into a single fluid form. Use overlapping circles combined with a Gaussian blur and color matrix filter to produce a continuous, organic mass. The forms should visually fuse and separate based on proximity. Focus on filter-driven merging (blur + threshold effect), soft organic boundaries with no hard edges, multiple independe",
+   "use": "npx skills add MengTo/Skills --skill gooey-blob-system (or copy agent-skills/web-design/gooey-blob-system); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To gradient border flashlight",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/gradient-border-flashlight",
+   "summary": "Add a pointer-driven flashlight across card groups that lights both the surface and the nearest segment of each gradient border, including adjacent cards across gutters. Use for subtle page-wide hover interactions.",
+   "use": "npx skills add MengTo/Skills --skill gradient-border-flashlight (or copy agent-skills/web-design/gradient-border-flashlight); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To gsap scrolltrigger storytelling",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/gsap-scrolltrigger-storytelling",
+   "summary": "Build cinematic sticky product storytelling with GSAP ScrollTrigger, progressive UI reveals, scroll-synced animation, smooth interpolation, and immersive section transitions.",
+   "use": "npx skills add MengTo/Skills --skill gsap-scrolltrigger-storytelling (or copy agent-skills/web-design/gsap-scrolltrigger-storytelling); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To horizontal scroll scenes",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/horizontal-scroll-scenes",
+   "summary": "Build scene-by-scene chapters that advance left to right on one fixed stage while the user scrolls vertically, with native scroll as the only input. One pure function turns scrollY into scene, dwell and move, so forward, reverse, scrollbar drags, fast skips and reload at depth all land on the right frame. Covers dwell versus transition budgets, a burn-wipe or pan between scenes, chapter index and ",
+   "use": "npx skills add MengTo/Skills --skill horizontal-scroll-scenes (or copy agent-skills/web-design/horizontal-scroll-scenes); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To ink brush heading",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/ink-brush-heading",
+   "summary": ">-",
+   "use": "npx skills add MengTo/Skills --skill ink-brush-heading (or copy agent-skills/web-design/ink-brush-heading); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To light threejs backgrounds",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/light-threejs-backgrounds",
+   "summary": "Build a real Three.js background with directional light, atmospheric depth and restrained pointer parallax while keeping live foreground headings and controls readable. Use for cinematic landing page backgrounds.",
+   "use": "npx skills add MengTo/Skills --skill light-threejs-backgrounds (or copy agent-skills/web-design/light-threejs-backgrounds); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To liquid metal border",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/liquid-metal-border",
+   "summary": "Add and tune animated liquid-metal WebGL borders with the React `metal-fx` package. Use when buttons, icon controls, chips, tabs, cards, or selected surfaces need a metallic active, selected, hover, focus, or premium border; when implementing the MetalFx component from metal.jakubantalik.com; or when troubleshooting its presets, themes, strength, glow, reflections, sizing, radius, animation, acces",
+   "use": "npx skills add MengTo/Skills --skill liquid-metal-border (or copy agent-skills/web-design/liquid-metal-border); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To marquee loop",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/marquee-loop",
+   "summary": "Apply seamless infinite marquee loops using duplicated items.",
+   "use": "npx skills add MengTo/Skills --skill marquee-loop (or copy agent-skills/web-design/marquee-loop); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To masked reveal",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/masked-reveal",
+   "summary": "Create masked staggered word reveals on scroll with GSAP ScrollTrigger. Use when headings, hero copy, section titles, or editorial text should reveal word-by-word through an overflow mask as they enter the viewport.",
+   "use": "npx skills add MengTo/Skills --skill masked-reveal (or copy agent-skills/web-design/masked-reveal); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To matterjs",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/matterjs",
+   "summary": "Use when implementing 2D physics interactions with Matter.js, including Engine/World setup, Render/Runner configuration, adding bodies and constraints, and scroll/interaction-friendly canvas scenes.",
+   "use": "npx skills add MengTo/Skills --skill matterjs (or copy agent-skills/web-design/matterjs); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To nested container frames",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/nested-container-frames",
+   "summary": "Create a container-in-container layout system using nested frames. Use an outer centered container with visible vertical boundary lines and corner markers. Inside, place inner containers inset from the edges, each with its own background and rounded frame. Technique: outer container defines global bounds, inner containers use padding to create inset spacing, layered frames (border + background) to",
+   "use": "npx skills add MengTo/Skills --skill nested-container-frames (or copy agent-skills/web-design/nested-container-frames); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To number details",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/number-details",
+   "summary": "Add decorative 01, 02, 03 numeric detail markers.",
+   "use": "npx skills add MengTo/Skills --skill number-details (or copy agent-skills/web-design/number-details); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To paint ink on scroll",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/paint-ink-on-scroll",
+   "summary": "Animate a transparent background drawing as it first enters the viewport. Use a subject-specific brush path, irregular bristles and wet-to-dry ink for maps, architecture and illustrations on scroll.",
+   "use": "npx skills add MengTo/Skills --skill paint-ink-on-scroll (or copy agent-skills/web-design/paint-ink-on-scroll); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To painted product showcase",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/painted-product-showcase",
+   "summary": "Build interactive HTML product demos over expansive painted landscapes, with translucent neutral panels, sample data, and stateful charts, invoices or budgets.",
+   "use": "npx skills add MengTo/Skills --skill painted-product-showcase (or copy agent-skills/web-design/painted-product-showcase); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To paper cinder transition",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/paper-cinder-transition",
+   "summary": "Change between pages, chapters or scenes with a paper-burn transition, a ragged ember line that sweeps across the frame, chars the old page ahead of it and reveals the next scene live behind it, written as one WebGL composite pass over a frozen frame and a scissored live scene. Covers the front's silhouette, the luminous ember gradient with a beading gold thread, torn porous charcoal that is alpha",
+   "use": "npx skills add MengTo/Skills --skill paper-cinder-transition (or copy agent-skills/web-design/paper-cinder-transition); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To pointer trail emitter",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/pointer-trail-emitter",
+   "summary": "Build a cursor trail whose spacing stays constant at any hand speed, by emitting motes per unit of distance travelled rather than on a timer, so a flick draws the same continuous ribbon as a crawl instead of breaking into scattered dots. Covers sub-segment placement, the ring-buffer ordering trap, the idle breath a distance emitter needs, anchoring the trail to the screen in a 3-D scene, scaling s",
+   "use": "npx skills add MengTo/Skills --skill pointer-trail-emitter (or copy agent-skills/web-design/pointer-trail-emitter); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To pollen pointer trail",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/pollen-pointer-trail",
+   "summary": "Emit a sparse, distance-spaced trail of airborne pollen from the pointer over a woodland scene, with depth drift, short lives and bounded particles.",
+   "use": "npx skills add MengTo/Skills --skill pollen-pointer-trail (or copy agent-skills/web-design/pollen-pointer-trail); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To progressive blur",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/progressive-blur",
+   "summary": "Create a layered CSS progressive blur (top or bottom) using multiple backdrop-filter masks for depth and softness. Use when asked for “progressive blur”, “gradient blur overlay”, or stepped blur masks that fade from an edge of the viewport.",
+   "use": "npx skills add MengTo/Skills --skill progressive-blur (or copy agent-skills/web-design/progressive-blur); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To project scan ui",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/project-scan-ui",
+   "summary": "Animate a laser-like optical scan from a Three.js subject into a glass UI, with a shared reveal edge, directional motion blur, timed words and rules, and a usable held state.",
+   "use": "npx skills add MengTo/Skills --skill project-scan-ui (or copy agent-skills/web-design/project-scan-ui); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To rain on controls",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/rain-on-controls",
+   "summary": "Make rain visibly hit buttons, pills and navigation, gather on curved edges and release as moving drops. Use for contact with UI geometry, including opaque controls.",
+   "use": "npx skills add MengTo/Skills --skill rain-on-controls (or copy agent-skills/web-design/rain-on-controls); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To refract rain glass",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/refract-rain-glass",
+   "summary": "Build liquid glass buttons and panels over a moving scene with wet edges, chromatic refraction, press response and legible HTML labels. Use when the glass must distort real background detail.",
+   "use": "npx skills add MengTo/Skills --skill refract-rain-glass (or copy agent-skills/web-design/refract-rain-glass); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To relight windblown portraits",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/relight-windblown-portraits",
+   "summary": "Create a portrait with Seedream 5.5, isolate a true transparent PNG, relight it on pointer movement and animate windblown strands with anchored roots. Use for interactive photo heroes and still character art.",
+   "use": "npx skills add MengTo/Skills --skill relight-windblown-portraits (or copy agent-skills/web-design/relight-windblown-portraits); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To render depth snow",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/render-depth-snow",
+   "summary": "Build small, windblown Three.js snow with optical depth, irregular translucent ice, bokeh and shutter trails. Use for snowfall that looks flat, oversized, round or streaky.",
+   "use": "npx skills add MengTo/Skills --skill render-depth-snow (or copy agent-skills/web-design/render-depth-snow); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To reveal hover effect",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/reveal-hover-effect",
+   "summary": "Build cursor-following spotlight reveals that expose a second aligned image through a soft radial mask. Use for hover-to-color, before-and-after, x-ray, material, texture, product-detail, and illustrated hero effects where a desaturated or embossed base image should remain visible while another treatment follows an eased pointer.",
+   "use": "npx skills add MengTo/Skills --skill reveal-hover-effect (or copy agent-skills/web-design/reveal-hover-effect); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To reveal ink on hover",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/reveal-ink-on-hover",
+   "summary": "Build a local ink-proof reveal under the pointer on a painting or transparent cutout, with aligned artwork, soft brush edges, touch interaction and a keyboard alternative.",
+   "use": "npx skills add MengTo/Skills --skill reveal-ink-on-hover (or copy agent-skills/web-design/reveal-ink-on-hover); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To scroll mesh survey",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/scroll-mesh-survey",
+   "summary": "Scrub a narrow topology scan across a visible 3D object and its companion editorial figures. Use when a scroll gesture should disclose surface structure in both directions.",
+   "use": "npx skills add MengTo/Skills --skill scroll-mesh-survey (or copy agent-skills/web-design/scroll-mesh-survey); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To scroll progress timeline",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/scroll-progress-timeline",
+   "summary": "Turn any ordered process into a data-driven vertical or horizontal scroll story with a base line, progress fill, active step states, responsive collapse, semantic fallback, and reduced-motion behavior. Use for onboarding, checkout, roadmaps, recipes, case studies, service processes, histories, or narratives where progress through the sequence should become visible while scrolling.",
+   "use": "npx skills add MengTo/Skills --skill scroll-progress-timeline (or copy agent-skills/web-design/scroll-progress-timeline); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To scroll scrubbed object handoff",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/scroll-scrubbed-object-handoff",
+   "summary": "Choreograph a reversible scroll handoff between layered illustrations, transforming a held object into multiple moving pieces that land in a second scene.",
+   "use": "npx skills add MengTo/Skills --skill scroll-scrubbed-object-handoff (or copy agent-skills/web-design/scroll-scrubbed-object-handoff); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To scroll scrubbed visual sequence",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/scroll-scrubbed-visual-sequence",
+   "summary": "Build reversible scroll-controlled visual transformations with a pinned or sticky stage, normalized progress, and video, image-sequence, canvas, SVG, or DOM renderers. Use for hero transformations, product assembly, interface state walkthroughs, object rotation, diagrams, or photo sequences that must move forward and backward with native scrolling.",
+   "use": "npx skills add MengTo/Skills --skill scroll-scrubbed-visual-sequence (or copy agent-skills/web-design/scroll-scrubbed-visual-sequence); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To scroll scrubbed word reveal",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/scroll-scrubbed-word-reveal",
+   "summary": "Reveal marked-up text word by word as scroll progress advances, while preserving semantic inline links, emphasis, responsive line wrapping, and reduced-motion readability. Use for headlines, quotes, manifestos, product statements, onboarding messages, or editorial passages where scrolling should pace comprehension rather than simulate typing.",
+   "use": "npx skills add MengTo/Skills --skill scroll-scrubbed-word-reveal (or copy agent-skills/web-design/scroll-scrubbed-word-reveal); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To shaders cursor ripples",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/shaders-cursor-ripples",
+   "summary": "Add cursor-following fluid WebGPU distortion over an existing image with the Shaders library's ImageTexture and CursorRipples components. Use when a hero, gallery, or media panel needs a water-ripple mouse effect; when replacing a drifting CSS spotlight or flashlight reveal; or when a prompt says to borrow only the shader interaction from a Shaders.com reference while preserving the current brand,",
+   "use": "npx skills add MengTo/Skills --skill shaders-cursor-ripples (or copy agent-skills/web-design/shaders-cursor-ripples); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To staggered word reveal",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/staggered-word-reveal",
+   "summary": "Create subtle editorial word-by-word text reveal animations where each word fades and rises into place once it enters the viewport. Use for premium portfolio headlines, hero copy, section intros, and short marketing text that needs a cinematic staggered reveal with IntersectionObserver or in-view detection.",
+   "use": "npx skills add MengTo/Skills --skill staggered-word-reveal (or copy agent-skills/web-design/staggered-word-reveal); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To threejs landscape",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/threejs-landscape",
+   "summary": "Build a live Three.js landscape that stays quiet behind a subject — a noise heightfield on a polar grid so resolution follows the lens, ground coloured by slope and moisture rather than by texture, instanced GPU grass whose wind costs nothing on the CPU, scattered stones, a gradient sky dome, a star field you can actually see, and a time-of-day system that cross-fades instead of cutting. Use for h",
+   "use": "npx skills add MengTo/Skills --skill threejs-landscape (or copy agent-skills/web-design/threejs-landscape); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To threejs towers",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/threejs-towers",
+   "summary": "Generate architecture procedurally in Three.js and film it assembling — a small geometry vocabulary that builds pagodas, castles, domes and spires from parameters instead of mesh files, hip roofs with flying eaves driven by a single profile function, and a clipping-plane build animation where everything below a rising line is finished work and scaffolding stands above it. Use for construction stud",
+   "use": "npx skills add MengTo/Skills --skill threejs-towers (or copy agent-skills/web-design/threejs-towers); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To threejs weather",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/threejs-weather",
+   "summary": "Put weather into a Three.js scene that reads as weather — rain anchored inside the frustum, a storm that is the rain leaned on rather than a second system, lightning on its own light with thunder scheduled by distance, snow that blows up into blizzards and keeps settling until the ground goes white, wet ground with puddles and splashes, and looping ambience that has no seam. Use for scene atmosphe",
+   "use": "npx skills add MengTo/Skills --skill threejs-weather (or copy agent-skills/web-design/threejs-weather); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To unicorn studio",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/unicorn-studio",
+   "summary": "Use when embedding and customizing Unicorn Studio interactive animations on the web (embed, responsive sizing, performance, layering with UI, fallbacks).",
+   "use": "npx skills add MengTo/Skills --skill unicorn-studio (or copy agent-skills/web-design/unicorn-studio); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To vantajs",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/vantajs",
+   "summary": "Use when adding animated WebGL background effects with Vanta.js (setup, parameters, resizing, performance, integration in React/Next.js).",
+   "use": "npx skills add MengTo/Skills --skill vantajs (or copy agent-skills/web-design/vantajs); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To webgl 3d object",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/webgl-3d-object",
+   "summary": "Create a real 3D WebGL object with geometric mesh depth, physically based material, directional and ambient lighting, perspective camera, subtle rotation, and floating motion. Use when a page needs a faceted 3D hero object or product-like visual with real lighting instead of CSS transform tricks.",
+   "use": "npx skills add MengTo/Skills --skill webgl-3d-object (or copy agent-skills/web-design/webgl-3d-object); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To webgl laser",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/webgl-laser",
+   "summary": "Create a fixed full-screen WebGL laser background effect with a thin white-hot vertical core, restrained brand-colored halo, and soft smoky fog around the beam. Use only for laser background effects, not full page layout, copy, generic hero scenes, particles, or unrelated motion systems.",
+   "use": "npx skills add MengTo/Skills --skill webgl-laser (or copy agent-skills/web-design/webgl-laser); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To black liquid glass",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/ui/black-liquid-glass",
+   "summary": "Build near-black, scene-refracting buttons and popovers over a live WebGL hero. Use for white-label glass controls with locally lit borders and viscous ink that collects, merges and drips from their rims.",
+   "use": "npx skills add MengTo/Skills --skill black-liquid-glass (or copy agent-skills/ui/black-liquid-glass); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To moss glass controls",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/ui/moss-glass-controls",
+   "summary": "Build Sylva-style dark glass action pills and woodland cards with an inset rim, pale icon well and a gradient that travels around the edge on hover.",
+   "use": "npx skills add MengTo/Skills --skill moss-glass-controls (or copy agent-skills/ui/moss-glass-controls); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To refract liquid glass",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/ui/refract-liquid-glass",
+   "summary": "Build sharp, draggable liquid-glass panels that bend a live backdrop through a rounded glass lip. Use for scene-aware refraction, responsive rim reflections, and elastic panel motion.",
+   "use": "npx skills add MengTo/Skills --skill refract-liquid-glass (or copy agent-skills/ui/refract-liquid-glass); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To shade glass button press",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/ui/shade-glass-button-press",
+   "summary": "Add fingertip-local press deformation and a refractive release wave to a glass button. Use for taps, held presses, rim shimmer, and synchronized icon or text response.",
+   "use": "npx skills add MengTo/Skills --skill shade-glass-button-press (or copy agent-skills/ui/shade-glass-button-press); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To slipstream captions",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/ui/slipstream-captions",
+   "summary": "Recreate the Slipstream cyberpunk caption UI for video lower thirds, Blender breakdowns, or compact web annotations. Use for JetBrains Mono captions with an acid-yellow section label, clipped dark plate, subtle wear, and a short typewriter reveal.",
+   "use": "npx skills add MengTo/Skills --skill slipstream-captions (or copy agent-skills/ui/slipstream-captions); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To 3d cloth material",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/3d-cloth-material",
+   "summary": "Build convincing woven cloth in Three.js, with a thread-level weave normal map, sheen and anisotropic highlights, folds that never stretch the texture, hems with thickness, stitches, seams, frayed edges, fold occlusion, dye and wear variation, and light passing through thin fabric. Use for linen, silk, wool, canvas, curtains, banners, cloaks, tablecloths, tapestries or any 3D drape that currently ",
+   "use": "npx skills add MengTo/Skills --skill 3d-cloth-material (or copy agent-skills/3d/3d-cloth-material); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To 3d construction sequence",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/3d-construction-sequence",
+   "summary": "Animate existing Three.js architecture or equipment assembling from a structural wireframe into finished solids. Use for a replayable 3D build, fabrication sequence or staged reconstruction with rigid parts and synchronized shadows.",
+   "use": "npx skills add MengTo/Skills --skill 3d-construction-sequence (or copy agent-skills/3d/3d-construction-sequence); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To 3d falling leaves",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/3d-falling-leaves",
+   "summary": "Build recognizable falling leaves in world space using instanced geometry, independent tumble, coupled sideways drift, shared wind, scene occlusion, and camera-aware recycling. Use for 3D autumn leaves or drifting foliage in Three.js and similar scenes; use falling-leaves for a 2D canvas overlay.",
+   "use": "npx skills add MengTo/Skills --skill 3d-falling-leaves (or copy agent-skills/3d/3d-falling-leaves); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To 3d feature objects",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/3d-feature-objects",
+   "summary": "Build a responsive feature grid with individual lit 3D objects that turn on hover and ease back into their composed poses. Use for product instruments, tools, or other small interactive illustrations inside HTML cards.",
+   "use": "npx skills add MengTo/Skills --skill 3d-feature-objects (or copy agent-skills/3d/3d-feature-objects); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To 3d floorplan intro",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/3d-floorplan-intro",
+   "summary": ">-",
+   "use": "npx skills add MengTo/Skills --skill 3d-floorplan-intro (or copy agent-skills/3d/3d-floorplan-intro); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To 3d four seasons",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/3d-four-seasons",
+   "summary": "Add coordinated spring, summer, fall, and winter states to a 3D scene, blending foliage, sunlight, sky, ground materials, snow, and particles without rebuilding the world. Use for seasonal controls, architectural walkthroughs, and outdoor scenes with four-season transitions.",
+   "use": "npx skills add MengTo/Skills --skill 3d-four-seasons (or copy agent-skills/3d/3d-four-seasons); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To 3d harbour water",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/3d-harbour-water",
+   "summary": "Build sheltered waterfronts in Three.js with depth-aware reflections of docks and signs, rain rings, boats that ride the swell, and wakes that follow turns. Use for night harbours, canals, urban quays, or a game boat whose reflection slides away from the hull.",
+   "use": "npx skills add MengTo/Skills --skill 3d-harbour-water (or copy agent-skills/3d/3d-harbour-water); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To 3d high poly models",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/3d-high-poly-models",
+   "summary": "Create or integrate highly detailed 3D models with smooth silhouettes, shaped surfaces, believable bevels, and close-up geometry, then prepare suitable runtime LODs and loading. Use when a user requests high polygon counts, ultra-realistic models, detailed architectural assets, or removal of visibly faceted geometry.",
+   "use": "npx skills add MengTo/Skills --skill 3d-high-poly-models (or copy agent-skills/3d/3d-high-poly-models); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To 3d high resolution textures",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/3d-high-resolution-textures",
+   "summary": "Build sharp, physically coherent high-resolution materials for 3D rendering with appropriate PBR maps, texel density, UV direction, mipmaps, anisotropic filtering, and progressive asset delivery. Use for detailed wood, stone, fabric, foliage, and architectural close-ups without excessive download or GPU memory costs.",
+   "use": "npx skills add MengTo/Skills --skill 3d-high-resolution-textures (or copy agent-skills/3d/3d-high-resolution-textures); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To 3d kasumidera ultra realism",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/3d-kasumidera-ultra-realism",
+   "summary": "Build or art-direct walkable Three.js environments in Kasumidera’s painterly ultra-realism style. Use for warm weathered architecture, layered mountain scenery, volumetric light, and close-up materials that hold up at player height and 200% optical zoom.",
+   "use": "npx skills add MengTo/Skills --skill 3d-kasumidera-ultra-realism (or copy agent-skills/3d/3d-kasumidera-ultra-realism); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To 3d metal material",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/3d-metal-material",
+   "summary": "Build hyperrealistic PBR metal in Three.js: steel, brass, gold, copper and iron as true conductors (metalness 1, measured F0 tint, no albedo) with roughness-varied finishes (polished, brushed anisotropic, aged with patina and worn edges) lit by a dark HDR studio of real bright window cards prefiltered with PMREM. Use when metal looks like grey plastic, a dull blur, or a black hole; when blades, to",
+   "use": "npx skills add MengTo/Skills --skill 3d-metal-material (or copy agent-skills/3d/3d-metal-material); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To 3d modular buildings",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/3d-modular-buildings",
+   "summary": "Model human-scale buildings for a real-time 3D environment. Use for believable streets, waterfront districts, modular facades, entrances and rooftops that need to work from a distant approach and a walk-up camera.",
+   "use": "npx skills add MengTo/Skills --skill 3d-modular-buildings (or copy agent-skills/3d/3d-modular-buildings); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To 3d orbit inspect demo",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/3d-orbit-inspect-demo",
+   "summary": "Make a 3D object lean around on hover and open a full inspect view on click. Hover is a damped, bounded camera lean; click lifts the piece off its bench into the hand, where you drag to turn it, coast, dolly with wheel or pinch, and put it back with Esc, click-away or a Close button. Use for product, object, joinery and portfolio pieces in Three.js where a hover orbit and click-to-full-view must n",
+   "use": "npx skills add MengTo/Skills --skill 3d-orbit-inspect-demo (or copy agent-skills/3d/3d-orbit-inspect-demo); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To 3d paper material",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/3d-paper-material",
+   "summary": "Build a paper sheet in Three.js that reads as paper up close — washi, cotton rag or kraft with baked fibre and tooth relief, laid and chain lines, a torn deckle edge with frayed fibres, four-layer thickness, a rolled corner and crease, ink that wicks along the fibres, toasted aged edges, contact shadows and back-lit translucency. Use for a hung sheet, scroll, page, label, shoji pane or card that m",
+   "use": "npx skills add MengTo/Skills --skill 3d-paper-material (or copy agent-skills/3d/3d-paper-material); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To 3d retina resolution",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/3d-retina-resolution",
+   "summary": "Render a 3D canvas sharply on Retina and HiDPI displays, including explicit 200 percent resolution, synchronized renderer and post-processing sizes, correct pointer coordinates, and measured quality fallbacks. Use for blurry WebGL output, 2x rendering, high-resolution previews, and display-density changes.",
+   "use": "npx skills add MengTo/Skills --skill 3d-retina-resolution (or copy agent-skills/3d/3d-retina-resolution); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To 3d sky background",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/3d-sky-background",
+   "summary": "Create a camera-correct sky background for a 3D scene with a procedural atmosphere or panorama, horizon haze, aligned sunlight, and coherent environment lighting. Use for architectural skies, outdoor 3D backgrounds, golden hour, and day-to-night sky transitions.",
+   "use": "npx skills add MengTo/Skills --skill 3d-sky-background (or copy agent-skills/3d/3d-sky-background); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To 3d sky rays",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/3d-sky-rays",
+   "summary": "Add sun shafts and crepuscular rays to a Three.js or equivalent 3D scene, using scene occlusion, a projected sun position, controlled foreground spill, and scalable post-processing. Use for rays of light from the sky, sunlight through trees or roofs, and golden-hour architectural scenes.",
+   "use": "npx skills add MengTo/Skills --skill 3d-sky-rays (or copy agent-skills/3d/3d-sky-rays); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To 3d survey scan",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/3d-survey-scan",
+   "summary": "Add a replayable world-space survey pulse to an existing Three.js scene. Use for a cyan scanner that briefly traces mesh edges and passes over solid architecture, terrain or water while the camera and gameplay stay live.",
+   "use": "npx skills add MengTo/Skills --skill 3d-survey-scan (or copy agent-skills/3d/3d-survey-scan); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To 3d ultra realistic water",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/3d-ultra-realistic-water",
+   "summary": "Build an ultra-realistic open ocean in Three.js with a deep-water Gerstner spectrum shaded per pixel from analytic derivatives, each wave faded at its own pixel footprint, plus Fresnel sky-cube and planar reflections, subsurface light through the crests, HDR sun glitter, Jacobian lace foam, a Kelvin wake, hull foam, buoyancy queries and aerial perspective into the sky's horizon haze. Use for shall",
+   "use": "npx skills add MengTo/Skills --skill 3d-ultra-realistic-water (or copy agent-skills/3d/3d-ultra-realistic-water); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To 3d underwater god rays",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/3d-underwater-god-rays",
+   "summary": "Add volumetric underwater god rays to a Three.js scene, marching one drifting swell field along every view ray at half resolution so the light shafts converge on the sun, parallax with the camera and carry rippling caustic streaks, with a shimmering surface underside, a sun that wobbles through the ripples, and the same light dappling fish as they swim through the beams. Use for underwater scenes,",
+   "use": "npx skills add MengTo/Skills --skill 3d-underwater-god-rays (or copy agent-skills/3d/3d-underwater-god-rays); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To 3d virtual tour",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/3d-virtual-tour",
+   "summary": "Build guided and interactive virtual tours through a 3D environment with authored camera paths, room and floor-plan navigation, orbit inspection, smooth mode handoffs, and progressive loading. Use for architectural walkthroughs, real-estate tours, museums, showrooms, and explorable spaces built with Three.js or a similar renderer.",
+   "use": "npx skills add MengTo/Skills --skill 3d-virtual-tour (or copy agent-skills/3d/3d-virtual-tour); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To 3d wood lighting scorecard",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/3d-wood-lighting-scorecard",
+   "summary": "Light carved wood in a dark room in three.js, with procedural grain and pores, one warm key through a window, soft shadows that touch, light shafts, background rays and dust, then score the render out of 10 on an anchored rubric with a runnable headless scorecard and iterate until each item reaches the target. Use for oiled timber, kumiko, joinery and workshop scenes; wood that reads flat, plastic",
+   "use": "npx skills add MengTo/Skills --skill 3d-wood-lighting-scorecard (or copy agent-skills/3d/3d-wood-lighting-scorecard); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To 3d wood material",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/3d-wood-material",
+   "summary": "Build convincing timber for Three.js as one procedural MeshPhysicalMaterial with growth rings, cathedral figure, pores, medullary rays, checks, tool marks, end grain, and oil, wax, or lacquer finishes, so the grain follows the form and survives macro close-ups without image textures. Use for wood boards, benches, carved panels, tool handles, joinery, floors, and any request to make 3D wood look re",
+   "use": "npx skills add MengTo/Skills --skill 3d-wood-material (or copy agent-skills/3d/3d-wood-material); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To animate a station sign",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/animate-a-station-sign",
+   "summary": "Build an illuminated station sign in a Three.js room with a Japanese title, sweeping text changes, cached weather and air quality. Use for the lightbox or room moniker above a door or bed.",
+   "use": "npx skills add MengTo/Skills --skill animate-a-station-sign (or copy agent-skills/3d/animate-a-station-sign); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To animate procedural birds",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/animate-procedural-birds",
+   "summary": "Build and animate a small bird in Three.js with a recognizable species silhouette, folding wings, independent head and tail motion, grounded toes and a shadow that holds up in close shots. Use for perching, takeoff, flight and landing in wildlife scenes.",
+   "use": "npx skills add MengTo/Skills --skill animate-procedural-birds (or copy agent-skills/3d/animate-procedural-birds); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To build readable 3d books",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/build-readable-3d-books",
+   "summary": "Build an interactive bookshelf in a 3D scene. Use when a visitor should be able to lift a physical book, read illustrated spreads, turn leaves, switch volumes and return it to the shelf.",
+   "use": "npx skills add MengTo/Skills --skill build-readable-3d-books (or copy agent-skills/3d/build-readable-3d-books); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To control camera lenses",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/control-camera-lenses",
+   "summary": "Add photographic focal length, sensor fit, subject tracking and depth-aware shallow focus to a Three.js scene. Use for lens selectors, dolly and zoom shots, eye focus, and sharp deterministic film exports.",
+   "use": "npx skills add MengTo/Skills --skill control-camera-lenses (or copy agent-skills/3d/control-camera-lenses); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To endless riding parallax",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/endless-riding-parallax",
+   "summary": "Use for motorcycle rides and endless runners that need nearby ground to pass quickly while a distant castle or mountain range moves slowly.",
+   "use": "npx skills add MengTo/Skills --skill endless-riding-parallax (or copy agent-skills/3d/endless-riding-parallax); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To forest floor specimen",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/forest-floor-specimen",
+   "summary": "Model an animated 3D botanical study with fern fronds, folded pinnae, a moss cushion and grounded stones for a light editorial Journey section.",
+   "use": "npx skills add MengTo/Skills --skill forest-floor-specimen (or copy agent-skills/3d/forest-floor-specimen); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To hover particle dissolve",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/hover-particle-dissolve",
+   "summary": "Make a hovered 3D surface break into grains around the actual pointer hit and reassemble when the pointer leaves. Use for interactive product models, hero sculptures, or specimen viewers.",
+   "use": "npx skills add MengTo/Skills --skill hover-particle-dissolve (or copy agent-skills/3d/hover-particle-dissolve); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To interactive topography",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/interactive-topography",
+   "summary": "Create thin elevation contours for a historical map and a raised relief view with interactive years, localized hover highlights and a press-triggered seismic particle wave. Use for timeline atlases and topographic section backgrounds.",
+   "use": "npx skills add MengTo/Skills --skill interactive-topography (or copy agent-skills/3d/interactive-topography); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To light a threejs workspace",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/light-a-threejs-workspace",
+   "summary": "Construct a procedural Three.js desk interior with textured furniture, a window and blinds, shadowed volumetric daylight, and coupled lighting presets.",
+   "use": "npx skills add MengTo/Skills --skill light-a-threejs-workspace (or copy agent-skills/3d/light-a-threejs-workspace); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To light shallow focus groves",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/light-shallow-focus-groves",
+   "summary": "Compose a three-dimensional woodland behind a portrait or product hero. Use for sunlit leaves, canopy-cut god rays in morning mist, layered parallax and shallow focus that follows the subject.",
+   "use": "npx skills add MengTo/Skills --skill light-shallow-focus-groves (or copy agent-skills/3d/light-shallow-focus-groves); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To model threejs control icons",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/model-threejs-control-icons",
+   "summary": "Model and light detailed Three.js icons for small interface controls. Use for miniature objects, physically based materials, and a reusable high-density icon atlas.",
+   "use": "npx skills add MengTo/Skills --skill model-threejs-control-icons (or copy agent-skills/3d/model-threejs-control-icons); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To perching butterfly",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/perching-butterfly",
+   "summary": "Animate a small 3D butterfly that banks in flight, approaches an actual plant surface, settles with hinged wings and takes off when disturbed.",
+   "use": "npx skills add MengTo/Skills --skill perching-butterfly (or copy agent-skills/3d/perching-butterfly); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To project depth mapped layers",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/project-depth-mapped-layers",
+   "summary": "Build a camera-projected 2.5D scene from a still and registered depth, normals, roughness and subject mattes. Use for image-to-Blender scenes with foreground subjects, occlusion, parallax and camera-matched material passes.",
+   "use": "npx skills add MengTo/Skills --skill project-depth-mapped-layers (or copy agent-skills/3d/project-depth-mapped-layers); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To relight layers in blender",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/relight-layers-in-blender",
+   "summary": "Light and animate camera-projected scene layers in Blender with a moving raking key, mouse-driven cast shadows, wet reflections and a matching clay or dotted-scan breakdown. Use after a scene has registered materials and depth geometry.",
+   "use": "npx skills add MengTo/Skills --skill relight-layers-in-blender (or copy agent-skills/3d/relight-layers-in-blender); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To relight painted surfaces",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/relight-painted-surfaces",
+   "summary": "Add pointer-driven lighting to a 2D painting, sprite, or holographic card using separate depth, normal, and roughness maps. Use for moving highlights on illustrated metal, skin, cloth, or paper while the painted silhouette stays registered.",
+   "use": "npx skills add MengTo/Skills --skill relight-painted-surfaces (or copy agent-skills/3d/relight-painted-surfaces); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To ride particles and clouds",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/ride-particles-and-clouds",
+   "summary": "Use for forward motion through pollen, seeds or rain below moving 3D cloud layers. Tie the atmosphere to the terrain and the light.",
+   "use": "npx skills add MengTo/Skills --skill ride-particles-and-clouds (or copy agent-skills/3d/ride-particles-and-clouds); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To scroll 3d scene tour",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/scroll-3d-scene-tour",
+   "summary": ">-",
+   "use": "npx skills add MengTo/Skills --skill scroll-3d-scene-tour (or copy agent-skills/3d/scroll-3d-scene-tour); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To scroll fisheye dolly zoom",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/scroll-fisheye-dolly-zoom",
+   "summary": "Use for a scroll or pinch camera that widens from a normal lens into a mild fisheye while the rider, vehicle or portrait stays framed.",
+   "use": "npx skills add MengTo/Skills --skill scroll-fisheye-dolly-zoom (or copy agent-skills/3d/scroll-fisheye-dolly-zoom); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To sculpt wax seals",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/sculpt-wax-seals",
+   "summary": "Make a floating, hand-pressed wax logo in Three.js with an incised mark, rolled edges, subtle morphs and thickness-dependent sunlight. Use when a hero emblem needs to hold up under orbit and changing light.",
+   "use": "npx skills add MengTo/Skills --skill sculpt-wax-seals (or copy agent-skills/3d/sculpt-wax-seals); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To stage 3d portraits",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/stage-3d-portraits",
+   "summary": "Fit and light an interactive, shoulder-cropped 3D portrait in Blender and Three.js. Use when eyes, separate fingers and accessories must survive close inspection, natural blinking, limited orbit and pointer-driven lighting.",
+   "use": "npx skills add MengTo/Skills --skill stage-3d-portraits (or copy agent-skills/3d/stage-3d-portraits); its recipe, in the direction's type, palette and motion"
+  },
+  {
+   "tool": "mengto-skills",
+   "title": "Meng To woodland chapter cameras",
+   "where": "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/woodland-chapter-cameras",
+   "summary": "Stage a live Three.js valley with a creek, instanced trees and layered fog across a hero, story chapter and footer using distinct scroll-driven camera poses.",
+   "use": "npx skills add MengTo/Skills --skill woodland-chapter-cameras (or copy agent-skills/3d/woodland-chapter-cameras); its recipe, in the direction's type, palette and motion"
   }
  ]
 }

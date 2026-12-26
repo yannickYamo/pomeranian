@@ -648,6 +648,62 @@
           "*"
         ]
       ]
+    },
+    {
+      "want": "a reveal clip of our panel for the launch post",
+      "accept": [
+        [
+          "ui-wireframe-reveal",
+          "*"
+        ]
+      ]
+    },
+    {
+      "want": "a wireframe that draws itself then the UI appears",
+      "accept": [
+        [
+          "ui-wireframe-reveal",
+          "*"
+        ],
+        [
+          "mengto-skills",
+          "wireframe"
+        ]
+      ]
+    },
+    {
+      "want": "ink that paints in on scroll",
+      "accept": [
+        [
+          "mengto-skills",
+          "ink"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "progressive blur at the top of a list",
+      "accept": [
+        [
+          "mengto-skills",
+          "blur"
+        ],
+        [
+          "react-bits",
+          "blur"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "a sky with god rays behind the hero",
+      "accept": [
+        [
+          "mengto-skills",
+          "rays"
+        ]
+      ],
+      "online": true
     }
   ]
 }

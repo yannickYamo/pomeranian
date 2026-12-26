@@ -146,9 +146,10 @@ What your product says (a figure, a status, a claim) stays yours. It never remov
 | A public page's direction | [Taste](https://github.com/Leonxlnx/taste-skill) |
 | Type | [Fontshare](https://www.fontshare.com) and Google Fonts, the exact face named with its licence |
 | Motion | [Motion skills](https://github.com/emilkowalski/skills), [Motion](https://motion.dev), [GSAP](https://github.com/greensock/gsap-skills), only where motion helps the person |
-| A signature moment | Paper Shaders, React Three Fiber, GSAP scroll scenes; [GetLayers](https://www.getlayers.ai) and [HorizonX](https://horizonx.so) when you connect them |
+| A signature moment | Paper Shaders, React Three Fiber, GSAP scroll scenes, [Meng To's effect recipes](https://github.com/MengTo/Skills) found by what the moment needs; [GetLayers](https://www.getlayers.ai) and [HorizonX](https://horizonx.so) when you connect them |
 | The scroll moment of a showcase | [Scrolltide AI Studio](https://github.com/scrolltide/ai-studio-skill): the one pattern or shipped build the journey's moment needs, in your direction |
 | How something works | [Visualize](https://github.com/Aaryan1524/Visualize): a what-if to try or a guided lesson, on a running model with its sources |
+| A teaser of one screen | [UI Wireframe Reveal](https://github.com/willdphan/willphan-skills): the screen's wireframe draws itself, its pieces rise as glass, and it ends on the real UI |
 | A launch or explainer film | [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar): the style that agrees with your world, your product's story |
 | A name or an idea left open | [antialgorithm](https://github.com/mankidev/antialgorithm): away from the first pick, for a reason from your customer |
 | Charts that move with the data | [Evil Charts](https://evilcharts.com): animated Recharts in your shadcn theme, the form still chosen by the dataviz guide |

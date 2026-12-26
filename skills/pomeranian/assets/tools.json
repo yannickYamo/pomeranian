@@ -1690,6 +1690,43 @@
       ]
     },
     {
+      "id": "mengto-skills",
+      "label": "Meng To's skills",
+      "role": "maker",
+      "stage": "build",
+      "part": "signature piece",
+      "kind": "practice",
+      "when": [
+        "showcase",
+        "delight"
+      ],
+      "serves": [
+        "aesthetic-usability",
+        "von-restorff",
+        "peak-end"
+      ],
+      "takes": [
+        "direction",
+        "tokens"
+      ],
+      "gives": [
+        "motion",
+        "picture"
+      ],
+      "practice": "Effect recipes for one moment, each a skill of its own (dithered backgrounds and hovers, wireframe scan reveals, ink and paint on scroll, border lights, progressive blur, pointer trails, Three.js skies, water and materials, scroll tours): found by what the moment needs (route.mjs --find), taken alone, and built in the direction's type, palette and motion.",
+      "not": "its house styles, a whole page's look (the design lead's); a second signature piece; a work screen",
+      "install": "npx skills add MengTo/Skills --skill <name> (MIT), or copy agent-skills/<category>/<name>; only the one the moment needs",
+      "proof": {
+        "command": "MengTo/Skills|mengto"
+      },
+      "ux": "delight.md",
+      "aliases": [
+        "MengTo",
+        "Meng To",
+        "MengTo/Skills"
+      ]
+    },
+    {
       "id": "magic-ui",
       "label": "Magic UI (animated pieces, device frames, backgrounds)",
       "role": "maker",
@@ -2091,6 +2128,62 @@
           "action": "Three candidate structures and the choice, written before any demo is opened; the demo is read for technique only.",
           "if": "every film",
           "at": "DIRECTOR.md"
+        }
+      ]
+    },
+    {
+      "id": "ui-wireframe-reveal",
+      "label": "UI Wireframe Reveal",
+      "role": "maker",
+      "stage": "film",
+      "part": "film",
+      "kind": "skill",
+      "when": [
+        "film"
+      ],
+      "serves": [
+        "peak-end",
+        "aesthetic-usability"
+      ],
+      "takes": [
+        "build",
+        "screens"
+      ],
+      "gives": [
+        "film"
+      ],
+      "practice": "One UI (a panel, a modal, a card, a window) as an 8-second reveal clip for a launch post or a teaser: its wireframe draws itself, the pieces a person would press or read first rise as glass and land, and the finished UI holds, still moving. Made from the built screen or its Figma frame, so the clip ends on the real product; tuned on its dial panel, checked on stills.",
+      "not": "a multi-shot product film (Lemo-Opuscar, Remotion); a screen nobody in the journey sees; its dial panel left running (it serves on 127.0.0.1:4748 until stopped)",
+      "install": "the ui-wireframe-reveal skill (willdphan/willphan-skills, MIT): npx skills add willdphan/willphan-skills, or copy skills/ui-wireframe-reveal; needs ffmpeg and Playwright's chromium headless shell. Where Linux refuses Chrome's sandbox (Ubuntu 23.10 and later), point CHROME_HEADLESS_SHELL at a two-line script that runs the shell with --no-sandbox",
+      "proof": {
+        "skill": "ui-wireframe-reveal"
+      },
+      "ux": "beyond-the-screen.md",
+      "aliases": [
+        "wireframe reveal",
+        "reveal clip"
+      ],
+      "sections": [
+        {
+          "name": "from a Figma frame",
+          "kind": "script",
+          "action": "scripts/figma-export.js, then scripts/new-clip.sh --from: the same frame always gives the same clip.",
+          "if": "the UI is a Figma frame",
+          "at": "SKILL.md"
+        },
+        {
+          "name": "from the built screen",
+          "kind": "script",
+          "action": "scripts/new-clip.sh, then the UI rebuilt from a screenshot of the built screen in the clip's build files.",
+          "if": "the UI is built or only a still exists",
+          "at": "references/rebuilding-a-ui.md"
+        },
+        {
+          "name": "tune",
+          "kind": "reference",
+          "action": "the clip's dial panel and timeline for how much and when (tilt, blur, a beat's timing); stop its server after.",
+          "if": "a clip exists and its timing or depth is off",
+          "at": "references/tuning.md"
         }
       ]
     },

@@ -4,9 +4,9 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { fontshare, reactBits } from "../index-remote.mjs";
+import { fontshare, frontMatter, mengto, reactBits } from "../index-remote.mjs";
 import { CASES, evaluate } from "../find-eval.mjs";
-import { find, libraryPieces, markdownPieces, pieces, words } from "../measure/pieces.mjs";
+import { find, libraryPieces, markdownPieces, pieces, REMOTE, words } from "../measure/pieces.mjs";
 
 const bare = () => pieces([]);
 
@@ -104,4 +104,27 @@ test("a Fontshare face is one piece: what it is for, its stylesheet line and its
   assert.match(face.use, /free for commercial use/);
   assert.match(face.summary, /^Satoshi is a modernist sans serif\. It suits branding\. For: Branding\.$/);
   assert.ok(find("a sans typeface for branding", bare(), 3).some((h) => h.tool === "fontshare"));
+});
+
+test("Meng To's effect recipes are pieces; its house styles and what other tools already give are not", () => {
+  const skills = [
+    { category: "web-design", name: "dither-background", description: "A dithered background in two inks." },
+    { category: "web-design", name: "blue-cloudy-clean-modern", description: "A whole page's look." },
+    { category: "web-design", name: "gsap", description: "GSAP basics." },
+    { category: "3d", name: "3d-sky-rays", description: "Light shafts behind a scene." },
+    { category: "game-combat", name: "combo-system", description: "A game's combat." },
+  ];
+  const rows = mengto(skills);
+  assert.deepEqual(
+    rows.map((r) => r.title),
+    ["Meng To dither background", "Meng To 3d sky rays"],
+  );
+  assert.match(rows[0].use, /^npx skills add MengTo\/Skills --skill dither-background/);
+  assert.match(rows[0].where, /agent-skills\/web-design\/dither-background$/);
+  assert.deepEqual(frontMatter('---\nname: x\ndescription: "Does a thing."\n---\n# X'), { name: "x", description: "Does a thing." });
+  // The kept rows carry no house style.
+  assert.ok(!REMOTE.pieces.some((p) => p.tool === "mengto-skills" && /blue cloudy|landing page$/.test(p.title)));
+  // One library never fills the top three alone.
+  const top = find("dither", undefined, 5);
+  for (const tool of new Set(top.map((h) => h.tool))) assert.ok(top.filter((h) => h.tool === tool).length <= 2, tool);
 });
