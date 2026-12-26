@@ -540,3 +540,15 @@ test("an effect turned down is not asked for, and the start says what the record
   assert.ok(spoken.asked.includes("dithering"));
   assert.deepEqual(spoken.askedInBrief, []);
 });
+
+test("a UI reveal clip is a film option and Meng To's recipes a signature piece, never on a work screen", async () => {
+  const { allInstalled } = await import("../measure/registry.mjs");
+  const { reachedIds } = await import("../measure/routing.mjs");
+  const dir = allInstalled();
+  const ids = (brief) => reachedIds(route(brief, [dir]));
+  const film = route("- **Register:** public page\n- **Job:** choose to start\n- **Needs:** a film\n", [dir]);
+  const filmRow = film.tools.find((t) => t.part === "film");
+  for (const id of ["ui-wireframe-reveal", "lemo-opuscar"]) assert.ok(filmRow.options.includes(id), id);
+  assert.ok(ids("- **Register:** showcase\n- **Job:** explore\n- **Needs:** picture\n").has("mengto-skills"));
+  assert.equal(ids("- **Register:** worked in all day\n- **Job:** act\n- **Needs:** forms\n").has("mengto-skills"), false);
+});

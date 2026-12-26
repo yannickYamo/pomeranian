@@ -171,6 +171,17 @@ const onePerFile = () => {
   };
 };
 
+// At most two answers from one tool: a library of a hundred recipes never fills the top alone,
+// so the tools that also make it are seen beside it.
+const twoPerTool = () => {
+  const count = new Map();
+  return (hit) => {
+    const n = (count.get(hit.tool) ?? 0) + 1;
+    count.set(hit.tool, n);
+    return n <= 2;
+  };
+};
+
 /**
  * The pieces that best answer `want`, best first, one per file: each query word scores by how
  * rare it is across all pieces. The tool's own "not" travels with each answer, for the reader
@@ -184,15 +195,19 @@ export function find(want, all = pieces(), count = 5) {
   const docs = all.map((piece) => ({ piece, title: new Set(words(piece.title)), body: new Set(words(`${piece.summary} ${piece.tool}`)) }));
   const df = new Map(query.map((w) => [w, docs.filter((d) => d.title.has(w) || d.body.has(w)).length]));
   const idf = (w) => Math.log(1 + docs.length / (1 + df.get(w)));
-  return docs
-    .map(({ piece, title, body }) => {
-      // A rare word weighs far more than a common one (squared), twice in a title: "dither" in a
-      // name beats "text" and "animation" in a summary.
-      const score = query.filter((w) => title.has(w) || body.has(w)).reduce((sum, w) => sum + idf(w) ** 2 * (title.has(w) ? 2 : 1), 0);
-      return { ...piece, not: piece.not ?? registryTool(piece.tool)?.not ?? "", score: Math.round(score * 100) / 100 };
-    })
-    .filter((hit) => hit.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .filter(onePerFile())
-    .slice(0, count);
+  return (
+    docs
+      .map(({ piece, title, body }) => {
+        // A rare word weighs far more than a common one (squared), twice in a title: "dither" in a
+        // name beats "text" and "animation" in a summary.
+        const score = query.filter((w) => title.has(w) || body.has(w)).reduce((sum, w) => sum + idf(w) ** 2 * (title.has(w) ? 2 : 1), 0);
+        return { ...piece, not: piece.not ?? registryTool(piece.tool)?.not ?? "", score: Math.round(score * 100) / 100 };
+      })
+      .filter((hit) => hit.score > 0)
+      // A tie goes to the effect catalogue and installed tools' own files before an online catalogue's row.
+      .sort((a, b) => b.score - a.score || Number(/^https?:/.test(a.where)) - Number(/^https?:/.test(b.where)))
+      .filter(onePerFile())
+      .filter(twoPerTool())
+      .slice(0, count)
+  );
 }

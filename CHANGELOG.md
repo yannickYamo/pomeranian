@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.8.1
+
+- **A screen's reveal clip is a film option.** UI Wireframe Reveal joins the film choices beside Lemo-Opuscar: one screen's wireframe draws itself, its first pieces rise as glass, and the clip ends on the real UI, made from the built screen or its Figma frame. Its card says to stop its dial panel after tuning, and how to run it where Linux refuses Chrome's sandbox.
+- **Meng To's effect recipes are found by what a moment needs.** 117 of his skills (dithered backgrounds and hovers, wireframe scan reveals, ink and paint on scroll, border lights, progressive blur, pointer trails, Three.js skies, water and materials) are indexed by name, description and install line, and offered as a signature piece. His house styles (a whole page's look, the design lead's), the basics other routed tools give, and his game characters are left out. `index-remote.mjs` reads them again with React Bits and Fontshare.
+- **One tool never fills the top of a search.** At most two answers come from one tool, and a tie goes to the effect catalogue and installed tools' own files before an online catalogue's row, so a dithering request shows Paper Shaders, Meng To's dither and React Bits together. 51 of 53 search requests find an accepted piece in the first three.
+
 ## 3.8.0
 
 - **A tool the brief calls is never silently missing.** A skill the context calls that is not installed (an explainer's Visualize, a showcase's Scrolltide) used to drop out of the routing without a word, and the router said "0 not installed". The router now names each, with its part, on one line: installed when the Means allows, otherwise said in the hand-over as what was capped.
