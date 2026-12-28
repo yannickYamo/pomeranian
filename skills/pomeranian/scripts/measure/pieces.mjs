@@ -198,9 +198,9 @@ export function find(want, all = pieces(), count = 5) {
   return (
     docs
       .map(({ piece, title, body }) => {
-        // A rare word weighs far more than a common one (squared), twice in a title: "dither" in a
+        // A rare word weighs far more than a common one (cubed), twice in a title: "dither" in a
         // name beats "text" and "animation" in a summary.
-        const score = query.filter((w) => title.has(w) || body.has(w)).reduce((sum, w) => sum + idf(w) ** 2 * (title.has(w) ? 2 : 1), 0);
+        const score = query.filter((w) => title.has(w) || body.has(w)).reduce((sum, w) => sum + idf(w) ** 3 * (title.has(w) ? 2 : 1), 0);
         return { ...piece, not: piece.not ?? registryTool(piece.tool)?.not ?? "", score: Math.round(score * 100) / 100 };
       })
       .filter((hit) => hit.score > 0)

@@ -168,12 +168,6 @@ export const TABLE = [
             : null,
   },
   {
-    tool: "animate",
-    label: "animate",
-    when: (c) =>
-      c.motion && !c.native ? ["motion", c.delight ? `the delight moment: ${short(c.delight)}` : "the brief names motion"] : null,
-  },
-  {
     tool: "choreograph",
     label: "choreograph",
     // A screen worked in all day has no entrance: only its view swaps and sheets move together.
@@ -248,7 +242,15 @@ export const TABLE = [
   {
     tool: "emil-design-eng",
     label: "emil-design-eng",
-    when: () => ["polish", "every finish, after make-interfaces-feel-better: interaction details"],
+    // It builds each animation too (Emil's animate skill is part of it now).
+    when: (c) => [
+      "polish",
+      `every finish, after make-interfaces-feel-better: interaction details${
+        c.motion && !c.native
+          ? `, and first each animation decided in order (${c.delight ? `the delight moment: ${short(c.delight)}` : "the brief names motion"})`
+          : ""
+      }`,
+    ],
   },
 ];
 
@@ -743,7 +745,10 @@ export function route(text, dirs = toolDirs(), words = "", before = null, everyt
         optionTrees,
       });
   }
-  tools.push(...ownRows(tools, context, has).map((row) => ({ ...row, ...tree(row.card, context, has) })));
+  // A tool with ways of its own (improve-animations) gets the ones this context calls, as Impeccable does.
+  const own = ownRows(tools, context, has);
+  for (const row of own) withCard(row, context, has);
+  tools.push(...own);
   withAsked(tools, asked, by, has);
   const principles = principlesOf(tools, context);
   const routing = {

@@ -126,11 +126,11 @@ One table, held by the tokens in `assets/tokens.css` and by `scripts/measure.mjs
 
 The rules of feel (press scale, never from `scale(0)`, origin at the trigger, tooltip
 warm-up, hover on what stands still, interruptible transitions over keyframes, a leaving
-thing giving up its room) belong to the motion skills: `emil-design-eng` for the details,
-`animate` for one animation, `choreograph` for several, `gestures` for drag and sheets.
+thing giving up its room) belong to the motion skills: `emil-design-eng` for one animation
+and the details, `choreograph` for several, `gestures` for drag and sheets.
 House rules on top:
 - Move `transform` and `opacity` only; never `width`, `top`, `margin` or `transition: all`
-  (`animation-performance`).
+  (`improve-animations performance`).
 - Blur, masks and animated shadows only as a public page's one signature move, and only
   if the frames hold on a throttled processor; never in a tool.
 - A number changing rolls to its new value in place (NumberFlow). Motion happens once: a

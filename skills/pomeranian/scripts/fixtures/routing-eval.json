@@ -11,10 +11,12 @@
         "epic-design",
         "gsap-scrolltrigger",
         "mobile-native",
-        "animation-performance",
-        "frontend-design",
-        "review-animations"
+        "improve-animations",
+        "frontend-design"
       ],
+      "commands": {
+        "improve-animations": ["review", "performance"]
+      },
       "includes": {
         "picture": ["image-generator", "react-three-fiber", "hairline-create", "cc0-models"],
         "scroll": ["gsap", "lenis"],
@@ -63,13 +65,14 @@
       "id": "redesign of an existing site",
       "brief": "- **Job:** decide: pick a plan; budget 2 presses\n- **Register:** public page\n- **Needs:** existing product, motion, forms\n- **Reference:** none\n",
       "parts": ["components"],
-      "rows": ["improve-animations", "find-animation-opportunities", "design-system", "mobile-native", "frontend-design"],
-      "absentRows": ["remove-animations"],
+      "rows": ["improve-animations", "design-system", "mobile-native", "frontend-design"],
       "absent": ["type"],
       "commands": {
-        "impeccable": ["shape", "harden"]
+        "impeccable": ["shape", "harden"],
+        "improve-animations": ["review", "audit", "find"]
       },
       "notCommands": {
+        "improve-animations": ["performance"],
         "design-taste-frontend": ["draw"]
       }
     },
@@ -124,7 +127,7 @@
       "excludes": {
         "signature piece": ["matter-js"]
       },
-      "rows": ["animate", "mobile-native"]
+      "rows": ["emil-design-eng", "improve-animations", "mobile-native"]
     }
   ]
 }

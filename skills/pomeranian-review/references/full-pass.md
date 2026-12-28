@@ -40,7 +40,7 @@ thin rules that a chosen direction may use on purpose); the chosen world wins.
    empty bands inside a card. With a reference, the main picture's finish beside its
    frame, both cropped and zoomed: tonal ramp, inks, noise, edges, where the accent falls; a miss is retuned with
    `scripts/tune.mjs`, never by hand. Every finding so far (scan, layout, type, critique,
-   break-ui, `review-animations`) joins one repair list, the customer's worst moment first.
+   break-ui, `improve-animations review`) joins one repair list, the customer's worst moment first.
 5. **polish.** On a new public page, Impeccable `bolder` first, so the critique's safe
    choices are pushed before they are polished. Then Impeccable `polish` fixes the repair
    list, in its order.
