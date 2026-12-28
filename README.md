@@ -33,7 +33,7 @@ The automated checks caught accessibility issues, but they didn’t tell us how 
 
 ## Already using a design skill? Keep it.
 
-Pomeranian tells design skills such as Taste, Impeccable and frontend-design who will use the page and what they need to do. It then checks whether users can complete that task in the finished interface.
+Pomeranian tells design skills such as [Taste](https://github.com/Leonxlnx/taste-skill), [Impeccable](https://github.com/pbakaus/impeccable) and [frontend-design](https://github.com/anthropics/claude-code/tree/main/plugins/frontend-design) who will use the page and what they need to do. It then checks whether users can complete that task in the finished interface.
 
 | Your design tools bring | What Pomeranian adds |
 |---|---|
@@ -138,52 +138,88 @@ A one-line fix gets the fix, the measure and the review, not the whole path. Ask
 
 What your product says (a figure, a status, a claim) stays yours. It never removes or rewords one without asking.
 
-## The tools it briefs
+<a id="the-tools-it-briefs"></a>
 
-| The job | The tool it reaches for |
+## How Pomeranian chooses tools
+
+A customer wants to book a bike repair. The shop manager wants to compare how many repairs the team completed each week. Which tools would Pomeranian use for each screen?
+
+Pomeranian records each task in a [design brief](skills/pomeranian/assets/BRIEF.md). The [router](skills/pomeranian/scripts/route.mjs) reads the type of screen (`Register`), the features it needs (`Needs`) and any design reference you supply. Here’s how those choices affect the two screens.
+
+```mermaid
+flowchart TD
+    A["Bike repair service"] --> B["New public booking page"]
+    A --> C["Existing staff dashboard"]
+    B --> D["Taste leads the design"]
+    C --> E["Impeccable leads the design"]
+    D --> F["Booking form"]
+    E --> G["Weekly repair chart"]
+    F --> H["Options: shadcn/ui or Base UI"]
+    G --> I["Options: Recharts or Evil Charts"]
+    H --> J["Test both tasks in a browser"]
+    I --> J
+```
+
+Two changes to the brief would change the selection.
+
+- **The shop has a reference page to match.** That page sets the visual direction. Taste reviews the booking page against the reference.
+- **The manager only needs this week’s total.** A single number will do. Leave `charts` out of the dashboard’s `Needs` list and the router skips the chart libraries.
+
+The router labels tools **Required** or **As needed** and flags missing skills. When several tools can do the same job, the agent chooses one or uses what the project already provides. It needs your permission to install external tools.
+
+### Tools by task
+
+| Task | Tools and when to use them |
 |---|---|
-| Your controls | Your own components first; else shadcn on Base UI and the kit's blocks |
-| A product screen's direction and polish | [Impeccable](https://github.com/pbakaus/impeccable) |
-| A public page's direction | [Taste](https://github.com/Leonxlnx/taste-skill) |
-| Type | [Fontshare](https://www.fontshare.com) and Google Fonts, the exact face named with its licence |
-| Motion | [Motion skills](https://github.com/emilkowalski/skills), [Motion](https://motion.dev), [GSAP](https://github.com/greensock/gsap-skills), only where motion helps the person |
-| A signature moment | Paper Shaders, React Three Fiber, GSAP scroll scenes, [Meng To's effect recipes](https://github.com/MengTo/Skills) found by what the moment needs; [GetLayers](https://www.getlayers.ai) and [HorizonX](https://horizonx.so) when you connect them |
-| The scroll moment of a showcase | [Scrolltide AI Studio](https://github.com/scrolltide/ai-studio-skill): the one pattern or shipped build the journey's moment needs, in your direction |
-| How something works | [Visualize](https://github.com/Aaryan1524/Visualize): a what-if to try or a guided lesson, on a running model with its sources |
-| A teaser of one screen | [UI Wireframe Reveal](https://github.com/willdphan/willphan-skills): the screen's wireframe draws itself, its pieces rise as glass, and it ends on the real UI |
-| A launch or explainer film | [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar): the style that agrees with your world, your product's story |
-| A name or an idea left open | [antialgorithm](https://github.com/mankidev/antialgorithm): away from the first pick, for a reason from your customer |
-| Charts that move with the data | [Evil Charts](https://evilcharts.com): animated Recharts in your shadcn theme, the form still chosen by the dataviz guide |
-| A screen where an agent works | [affect UI](https://www.affectui.com)'s free agent pieces (a tool call, an approval, what changed) and [libraries.dev](https://libraries.dev)'s model waits |
-| A React Native or Expo app | [beUI Native](https://beui.dev/react-native) touch components, with motion decided by the Expo animation skill |
-| How the browser does it now | [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance), before each dialog, menu, form or scroll effect |
-| The last 10% | make-interfaces-feel-better; Vercel's [Web Interface Guidelines](https://github.com/vercel-labs/agent-skills) read against the changed files, and its React rules on a React build; on a screen people work in, Grant Evans's [deslop-ui](https://github.com/gwevans/skills) list: delete what no one needs in order to act |
-| Proof | `measure.mjs` in a real browser, scrolled like a visitor, first load timed on a slow phone, the usual marks of a generated screen counted |
+| Form controls and dialogs | Your existing components, [shadcn/ui](https://ui.shadcn.com/), [Base UI](https://base-ui.com/) or the [Pomeranian kit](kit/README.md) |
+| App screens and existing products | [Impeccable](https://github.com/pbakaus/impeccable) leads the design. Taste reviews it. |
+| New public pages | [Taste](https://github.com/Leonxlnx/taste-skill) leads when there’s no reference to match. Impeccable reviews the result. |
+| Typography | [Fontshare](https://www.fontshare.com) and [Google Fonts](https://fonts.google.com/) for typefaces and licence details |
+| Icons | [Lucide](https://lucide.dev/) for interface controls and [Simple Icons](https://simpleicons.org/) for brand marks |
+| Animation | [Motion skills](https://github.com/emilkowalski/skills) for interaction design, [Motion](https://motion.dev) for animation and [GSAP skills](https://github.com/greensock/gsap-skills) for sequences |
+| Visual effects and 3D | [Paper Shaders](https://shaders.paper.design/) for textures, [React Bits](https://reactbits.dev/) for animated components, [React Three Fiber](https://r3f.docs.pmnd.rs/) for 3D scenes and [Meng To’s recipes](https://github.com/MengTo/Skills) for effects. [GetLayers](https://www.getlayers.ai) and [HorizonX](https://horizonx.so) are available when connected. |
+| Scrolling | [ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) for pinned sections, [Lenis](https://lenis.dev/) for smooth scrolling and [Scrolltide AI Studio](https://github.com/scrolltide/ai-studio-skill) for scroll-driven page examples |
+| Interactive explanations | [Visualize](https://github.com/Aaryan1524/Visualize) lets readers change inputs and explore how a model responds. |
+| Single-screen demos | [UI Wireframe Reveal](https://github.com/willdphan/willphan-skills) animates the transition from a wireframe to the finished interface. |
+| Launch videos and explainers | [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) for the visual style, [Remotion](https://www.remotion.dev/) or [HyperFrames](https://github.com/heygen-com/hyperframes) for video production |
+| Naming and concepts | [antialgorithm](https://github.com/mankidev/antialgorithm) explores alternatives when the brief leaves a name or concept open. |
+| Charts | [Recharts](https://recharts.github.io/) for React charts or [Evil Charts](https://evilcharts.com) for animated Recharts components in a shadcn theme |
+| Agent interfaces | [affect UI](https://www.affectui.com) for tool calls and approvals, [libraries.dev](https://libraries.dev) for indicators while a model responds |
+| React Native and Expo | [beUI Native](https://beui.dev/react-native) for touch controls and [Animate Expo](https://github.com/emilkowalski/skills/tree/main/skills/animate-expo) for motion |
+| Browser features | [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) helps the agent choose native browser features for dialogs, menus, forms and scrolling. |
+| Interface review | [Make Interfaces Feel Better](https://github.com/jakubkrehel/make-interfaces-feel-better) for spacing and alignment, Vercel’s [Web Interface Guidelines](https://github.com/vercel-labs/agent-skills) for code review and [deslop-ui](https://github.com/gwevans/skills) for unnecessary elements on work screens |
+| Browser testing | [measure.mjs](skills/pomeranian/scripts/measure.mjs) checks the page at desktop and phone widths and measures load time on a simulated slow phone. |
 
-Charts, illustrations and product films too. It installs nothing from outside your project unless you allow it. Every tool, with when to use it and when not to, is in [`tools.md`](skills/pomeranian/references/tools.md).
+See the [tool guide](skills/pomeranian/references/tools.md) for selection criteria and the [registry](skills/pomeranian/assets/tools.json) for each tool’s inputs, outputs and installation instructions.
 
-**Your words pick the tools.** The more precisely you describe what you want to see, the more of the right tools it calls:
+### How a specific request changes the selection
+
+Here’s the request behind the bike repair example below.
 
 > Make it feel like the site I sent: smooth scroll, pinned sections, a 3D street, bent image strips, a line that draws itself, words that light up as you scroll.
 
-```
-route: showcase public page; 12 tools routed
-  picture     picture tool            3D model: React Three Fiber
-  signature   epic-design             smooth scroll: Lenis driving GSAP's ticker, native under reduced motion
-  signature   gsap-scrolltrigger      pinned scene: one act pinned while its parts build, then released
-  ...
-```
+The router suggests [React Three Fiber](https://r3f.docs.pmnd.rs/) for the bike model, [ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) to hold a section in place and [Lenis](https://lenis.dev/) for smooth scrolling.
 
 <p align="center"><img src="assets/example-showcase.jpg" alt="Four frames of a bike repair subscription page: a 3D city bike on a red cycle lane beside the headline, a delivery round drawn across a map of ten districts, a pinned section where the bike turns while the visit steps are read, and a strip of close-ups that bends as it scrolls" width="800"></p>
 
-One build from that request. The 3D bike turns with the pointer and the scroll. The mechanic's round draws itself across the map. "How a visit works" stays pinned while the bike turns to each part being fixed.
+In this version, the bike turns as you move the pointer or scroll. The map traces the mechanic’s route. The “How a visit works” section stays in place while the bike rotates to show each part being repaired.
 
-**The reviewer still said not yet, and said why:** the bike crosses the headline mid-scroll, and the page promises text messages while it only asks for an email. The next round starts from those two fixes. `route.mjs --effects` lists every effect it knows by name.
+The reviewer flagged two issues. The bike covered the headline as the page scrolled, and the booking form promised text updates but collected only an email address.
 
-Use `route.mjs --find` to search for a component or effect by description.
+### Inspect the routing decisions
+
+From `skills/pomeranian`, try the [sample brief for a pottery studio](skills/pomeranian/scripts/fixtures/brief-public.md). Use `--json` to inspect the plan without writing project files.
+
+```sh
+node scripts/route.mjs scripts/fixtures/brief-public.md --json
+```
+
+The `tools` list explains each selection. The dependency graph shows the tools and steps (`graph.nodes`), what they pass to one another (`graph.edges`) and how they’re grouped by stage (`graph.layers`). Replace the sample path with your own brief to see how the plan changes.
+
+Use `--effects` to list supported effects or `--find` to search by description. Here are two matches from a longer result.
 
 ```
-$ route.mjs --find dithering animation on text
+$ node scripts/route.mjs --find "dithering animation on text"
 react-bits: React Bits DitherVeil
     use: npx shadcn@4.24.1 add https://reactbits.dev/r/DitherVeil-TS-TW
     is: A 1-bit dithered photo the cursor burns through to full colour, knitting back cell by cell.
