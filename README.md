@@ -5,11 +5,11 @@
 [![CI](https://github.com/yannickYamo/pomeranian/actions/workflows/ci.yml/badge.svg)](https://github.com/yannickYamo/pomeranian/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-**AI can build an app in minutes that looks polished and is still frustrating to use.**
+**Pomeranian is a product design skill for coding agents.**
 
-Pomeranian works out what your users came to do, **puts the answer on the first screen** and cuts the steps in between. Then it has your coding agent build an interface that is easy to use and looks like your product, not like every other one.
+It identifies what people need to do in your app and helps your agent design the interface around that task. For example, someone booking equipment can see the next available time and reserve it without filling out a form first.
 
-It **works with the design tools you already use**, like Taste and Impeccable. It **measures the result in a real browser**, at desktop and phone width, and **flags what gives a screen away as AI-built**: a dialog on top of a dialog, a badge on every row, sparkle icons, labels explained twice. And it **brings in a second agent that did not build it** to decide whether it ships, when your coding agent supports subagents.
+Pomeranian works with design skills such as Taste and Impeccable. It tests the interface in a browser at desktop and phone widths and flags problems such as overlapping dialogs and repeated labels. If your coding agent supports subagents, a second agent reviews the result independently.
 
 It is open source and works with Claude Code, Codex, Cursor and any coding agent that reads skills.
 
@@ -21,19 +21,19 @@ It is open source and works with Claude Code, Codex, Cursor and any coding agent
 
 <p align="center"><a href="assets/before-after.mp4"><b>Watch the 20-second film</b></a> · <a href="#install">Install</a> · <a href="#ask-for-what-you-want">Examples</a> · <a href="#how-it-works">How it works</a> · <a href="#results">Results</a></p>
 
-## Every check passed. The person still lost.
+## Why we changed the equipment booking form
 
-In an equipment-booking experiment, an early Pomeranian built a page that **passed every automated check across twelve states**. A plain agent on the same one-line request failed five checks: targets too small, a contrast failure, fields with no visible focus.
+We gave two coding agents the same one-line request for an equipment booking page. The version built with an early version of Pomeranian passed every automated check across 12 interface states. The version built without it failed five checks involving target size, contrast and keyboard focus.
 
-The plain agent's page was still easier to use. It opened on the next free slot and a Book button. Ours hid that answer behind a three-step form.
+Yet it was easier to book equipment on the second page. You could see the next available time and select **Book** immediately. On our page, you had to complete a three-step form just to find out when the equipment was free.
 
-So we changed how Pomeranian decides what belongs on the first screen: **from the person's job, before anything is drawn.** The next run opened on the slot, where it is, a countdown and one Book button. **Booking took one press**, with no failures in light and dark, at desktop and phone width.
+We changed Pomeranian to identify what users need to know before they can act. On the next run, the page showed the next available time, the location and a countdown alongside **Book**. Booking took one click, and the page passed the checks in both light and dark mode at desktop and phone widths.
 
-That is what Pomeranian is for. The checks catch mistakes. What the person came to do decides the screen. ([See the experiment](EVALS.md#one-line-in-a-page-out))
+The automated checks caught accessibility issues, but they didn’t tell us how much work it took to make a reservation. [See the experiment](EVALS.md#one-line-in-a-page-out).
 
 ## Already using a design skill? Keep it.
 
-Taste, Impeccable, frontend-design and the motion skills are very good at the look. **Pomeranian is the product designer who briefs them.** It tells them who the screen is for and what it has to do, picks the right one for each part, and checks what they made.
+Pomeranian tells design skills such as Taste, Impeccable and frontend-design who will use the page and what they need to do. It then checks whether users can complete that task in the finished interface.
 
 | Your design tools bring | What Pomeranian adds |
 |---|---|
@@ -90,23 +90,23 @@ Talk to your agent the way you would talk to a designer. **Say what is wrong, an
 | **Start from nothing** | "Build a booking app for a team that shares expensive equipment. Make finding the next free slot effortless." |
 | **Find what is wrong first** | "Walk through our app at https://example.com as a first-time customer. Where do you get stuck, and what would you fix first? Don't change anything." |
 
-When it changes something, it ends with what it changed and how to undo each change, what it assumed, and the decisions that still need your input.
+After making changes, Pomeranian explains how to undo them and lists any assumptions or decisions it needs you to confirm.
 
 ## What the people using your product get
 
-- **The answer on the first screen, in their words.** "You owe €78." "Arrives 9:46." Nobody fills in a form to earn an answer.
+- **Key information at a glance.** For example, a billing page shows “You owe €78” and a transit app shows “Arrives 9:46.”
 - **One clear action per screen.** What they rarely need is folded away, never deleted.
 - **No blank start and no tour.** They see their data, or a ready example they can change.
-- **Speed they can feel.** Every press shows that it registered, and nothing jumps while they read.
-- **No screen left to chance.** The empty page, the slow load, the error, the long name and the phone each get a design.
+- **Immediate feedback.** Controls respond visibly when pressed, and the layout stays in place as data loads.
+- **Layouts for common problems.** The design accounts for empty results, slow connections, errors, long names and small screens.
 - **Checked for accessibility.** Contrast, target sizes and keyboard focus are checked against WCAG 2.2 AA.
 - **A product that looks like itself.** Cover the logo and it's still yours. The tenth screen follows the first.
 - **Usable by agents too.** Every main action has a route in code, and an agent can reach every state by role and name.
-- **Delight where it is earned.** Mostly friction removed. Then a figure that rolls to its new value, an undo when something goes, proof that the press worked.
+- **Feedback on changes.** Users can see when a value changes and undo actions such as deleting an item.
 
 ## Why your agent needs a designer
 
-Ask an agent for something "clean, modern and delightful" and you get the average of every app it has seen. The same rounded cards and soft gradient. A form where the answer should be. Ten options where one would do. Put ten of them side by side and they are one product.
+Asking an agent for a “clean, modern” interface leaves an important question open. Should someone booking equipment see a form first, or should they see when the equipment is available?
 
 What makes a product good is a set of decisions nobody writes down: what comes first for this customer, what the product decides on their behalf, and when to stop adding. The teams people love make them on purpose. Linear asks before you close an issue you have just started. Wise shows the money arriving. Square tuned one animation until servers in a busy restaurant stopped hesitating before their next tap.
 
@@ -180,7 +180,7 @@ One build from that request. The 3D bike turns with the pointer and the scroll. 
 
 **The reviewer still said not yet, and said why:** the bike crosses the headline mid-scroll, and the page promises text messages while it only asks for an email. The next round starts from those two fixes. `route.mjs --effects` lists every effect it knows by name.
 
-**Ask for the thing, get the piece.** `route.mjs --find` answers plain words with the exact piece inside the tools:
+Use `route.mjs --find` to search for a component or effect by description.
 
 ```
 $ route.mjs --find dithering animation on text
@@ -201,7 +201,7 @@ cd pomeranian/skills/pomeranian && npm install
 node scripts/measure.mjs https://your-site.example
 ```
 
-It checks the page at desktop and phone width, **exits 1 on a broken law**, and ends with the one thing to do next. `--steps <file>` walks a journey state by state; `--agent-walk` proves an agent can use it by role and name alone. To run it on every pull request, see [`ci.md`](skills/pomeranian/optional/ci.md).
+It checks the page at desktop and phone width, exits with status 1 if a check fails, and ends with the one thing to do next. `--steps <file>` walks a journey state by state; `--agent-walk` proves an agent can use it by role and name alone. To run it on every pull request, see [`ci.md`](skills/pomeranian/optional/ci.md).
 
 **The kit.** 20 proven React pieces on top of the basic controls: a figure that rolls, a submit that shows progress then a check, an undo with a draining ring, a streaming AI reply, a tool approval, a data table, a settings page that survives a dropped connection. Each has every state designed and is measured in CI in light and dark. See the [kit's README](kit/README.md).
 
@@ -221,9 +221,9 @@ Every number, how it was taken, who judged and what is not yet established is in
 
 ## Why we built it
 
-Agents will soon build most of the world's software. The products people keep will be the ones where someone cared about the person using them.
+We built Pomeranian after seeing how often a polished interface made a routine task harder than it needed to be.
 
-Coding agents build front ends in minutes, and they miss the moments people feel: the answer behind a form, the choice nobody needed, the press with no sign it worked. The decisions behind those moments are rarely written down. We wrote them down, handed the art to the tools that do it best, and check the result in a browser instead of trusting the code.
+A form can hide the information someone needs to make a decision. A button that gives no feedback can leave them wondering whether to press it again. We wrote down how we review those interactions and gave coding agents a way to test them in a browser.
 
 **Pomeranian gives AI product design judgment**, on a new product or on one that already exists.
 
