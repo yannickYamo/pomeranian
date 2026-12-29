@@ -57,9 +57,10 @@ test("a tool that is not installed is listed as such, never an error", () => {
 
 test("motion is routed when the Needs line names motion or a picture, not on a quiet work screen", () => {
   const pub = route(publicBrief, tools);
-  assert.ok(["animate", "choreograph", "transitions-dev"].every((t) => names(pub).includes(t)));
-  assert.match(pub.tools.find((t) => t.tool === "animate").why, /kiln glows/);
-  assert.ok(!names(route(appBrief, tools)).some((t) => ["animate", "choreograph"].includes(t)));
+  assert.ok(["emil-design-eng", "choreograph", "transitions-dev"].every((t) => names(pub).includes(t)));
+  assert.match(pub.tools.find((t) => t.tool === "emil-design-eng").why, /kiln glows/);
+  assert.ok(!names(route(appBrief, tools)).some((t) => ["improve-animations", "choreograph"].includes(t)));
+  assert.doesNotMatch(route(appBrief, tools).tools.find((t) => t.tool === "emil-design-eng").why, /animation/);
 });
 
 test("choreograph enters a public page or a visited screen, and on a screen worked in all day only swaps views", () => {
@@ -162,7 +163,7 @@ test("a label without bold or a list marker reads the same", () => {
   const loose = route(readFileSync(fixture("brief-loose.md"), "utf8"), tools);
   assert.equal(loose.surface, "visited");
   assert.equal(loose.job, "see now");
-  assert.ok(names(loose).includes("animate"));
+  assert.match(loose.tools.find((t) => t.tool === "emil-design-eng").why, /each animation decided in order/);
   assert.equal(route("Register: public page\nJob: learn\nNeeds: none\n", tools).surface, "public page");
 });
 

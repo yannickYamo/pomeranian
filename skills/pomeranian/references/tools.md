@@ -82,7 +82,7 @@ Each pick is a Tools line entry, keyed by the part names in
 | `dataviz` with Recharts | A chart that reads right | Any chart | One figure | With shadcn | Units, `screens.md` §12 |
 | **Motion** (`motion`, `figures`, `frame animation`; values and library in `delight.md`) | | | | | |
 | transitions-dev, then transitions-polish | Ready CSS transitions for components and thinking states | Component motion; a quiet screen's view transition | Motion the plan doesn't name | `npx transitions-dev@0.3.0 add`, free ones need no account | Timing tokens |
-| Motion skills (`animate`, `choreograph`, `gestures`) | One animation decided in order; several together; drag and sheets | A delight moment no recipe covers | A standard transition | Skill | The moment |
+| Motion skills (`emil-design-eng`, `choreograph`, `gestures`) | One animation decided in order; several together; drag and sheets | A delight moment no recipe covers | A standard transition | Skill | The moment |
 | GSAP (`gsap-*` skills; `gsap-scrolltrigger` for scroll) | Timelines and scroll scrubbing | A sequence or scroll scene; a showcase | One enter or hover | npm | The moment |
 | NumberFlow | A figure that rolls to its new value | A figure changes in place | Static figures | `npm i -E @number-flow/react@0.6.2` | The format |
 | sakuga-vfx | A control that reacts like hand-drawn animation, then rests plain | A playful product: the one confirm the delight plan names | A work screen; a form; money, health or errors; a second moment | `npx shadcn@4.24.1 add finktheartist/sakuga-vfx/<control>` (commit `58e1fae`), MIT, calm under reduced motion | `--sk-*` colours from the tokens; the moment |

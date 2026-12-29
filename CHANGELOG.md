@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.8.3
+
+- **The motion skills follow their new shape.** Emil Kowalski merged six of his skills into two. The router now calls `emil-design-eng` to build each animation as well as for the interaction details, and `improve-animations` with the way the context calls: `review` in the review's motion step, `audit` and `find` on an existing product, `performance` on a scroll scene, `interrupt` and `remove` on their conditions. The old names (`animate`, `review-animations`, `find-animation-opportunities`, `remove-animations`, `animation-performance`) are still understood in a result. An older copy of his skills is brought up to date with `npx skills@latest update`.
+- **A tool with ways of its own gets them from the router**, as Impeccable's commands always were, and a way's file read counts as the way run.
+- **A rare word leads a search more firmly**, so a dithering request still finds the dithers first. 51 of 53 search requests find an accepted piece in the first three.
+
 ## 3.8.2
 
 - **Restraint is measured.** `measure.mjs` reads the marks a screen carries that no one needs in order to act. Two fail, because they cost the person their place: a dialog opened over a dialog, and an empty state that flashes as the page loads, before the content arrives. The rest advise: the same badge on most rows, a sparkle icon, decoration typed into the words (`§`, "01" and "02", `word · word`, small spaced capitals), help text that repeats its label or sits on every field, text cut while there is room for it, a coloured side border, and bordered boxes three deep.

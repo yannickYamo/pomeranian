@@ -305,7 +305,7 @@ const STEP_TOOL = {
   critique: "impeccable",
   polish: "impeccable",
   finish: "make-interfaces-feel-better",
-  motion: "review-animations",
+  motion: "improve-animations",
 };
 const hasSkill = (tool) => installedSkill(tool);
 

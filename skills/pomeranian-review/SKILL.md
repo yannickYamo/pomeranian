@@ -4,7 +4,7 @@ description: The end-of-build review of a front end. The best design tools' crit
 license: MIT
 compatibility: Any agent that reads skills. Used with the pomeranian skill, which holds the scripts.
 metadata:
-  version: "3.8.2"
+  version: "3.8.3"
 ---
 
 # The end-of-build review
@@ -50,7 +50,7 @@ the detectors do not.
 6. **finish.** `make-interfaces-feel-better`: optical alignment, concentric radii, text
    wrapping (`balance`, `pretty`), tabular numbers, hit areas 44 px on touch (24 px
    with a pointer), consistent shadows and borders.
-7. **motion**, only when motion changed: `review-animations`, then `transitions-polish`.
+7. **motion**, only when motion changed: `improve-animations review`, then `transitions-polish`.
 8. **verdict.** Someone who did not polish it, with one walk of the top job as the
    customer. Where an agent can be started, that reader is `pomeranian-judge`; its word is
    final, and no effort level drops it. Fix the top three findings, look once more, stop.

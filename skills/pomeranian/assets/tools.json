@@ -1239,9 +1239,9 @@
         "motion"
       ],
       "with": [
-        "animate"
+        "emil-design-eng"
       ],
-      "practice": "React state-driven motion: springs for presses and layout (layout, layoutId, AnimatePresence), interruptible, values from delight.md; the animate and choreograph skills decide each one.",
+      "practice": "React state-driven motion: springs for presses and layout (layout, layoutId, AnimatePresence), interruptible, values from delight.md; emil-design-eng and choreograph decide each one.",
       "not": "a recipe transitions-dev already has in CSS",
       "install": "npm i motion",
       "proof": {
@@ -2491,39 +2491,10 @@
         "motion"
       ],
       "practice": "Motion in a React Native app decided in order: whether it animates, on which thread, spring or timing, how a gesture hands off, how it degrades; Reanimated, Gesture Handler, Expo Router and expo-haptics.",
-      "not": "web animation (use animate)",
+      "not": "web animation (use emil-design-eng)",
       "install": "the animate-expo skill",
       "proof": {
         "skill": "animate-expo"
-      },
-      "ux": "delight.md"
-    },
-    {
-      "id": "animation-performance",
-      "label": "animation-performance",
-      "role": "check",
-      "stage": "motion",
-      "part": "frame budget",
-      "kind": "skill",
-      "when": [
-        "showcase",
-        "cinematic"
-      ],
-      "serves": [
-        "doherty"
-      ],
-      "takes": [
-        "build",
-        "screens"
-      ],
-      "gives": [
-        "findings"
-      ],
-      "practice": "Composite-only properties, the canvas paused off screen, a dropped-frame trace of the scroll scene and the pointer; fix the cause, never lower the effect first.",
-      "not": "a page with only CSS transitions",
-      "install": "the animation-performance skill (source: github.com/emilkowalski/skills)",
-      "proof": {
-        "skill": "animation-performance"
       },
       "ux": "delight.md"
     },
@@ -3185,7 +3156,8 @@
       ],
       "serves": [
         "fitts",
-        "motion-earned"
+        "motion-earned",
+        "reduced-motion"
       ],
       "takes": [
         "build",
@@ -3194,13 +3166,17 @@
       "gives": [
         "build"
       ],
-      "practice": "Interaction details after make-interfaces-feel-better: press and hover states, popover origin, tooltip timing, clip-path reveals.",
+      "practice": "Each animation decided in order (whether, purpose, tool, properties, curve and duration, interruption, exit); then the interaction details after make-interfaces-feel-better: press and hover states, popover origin, tooltip timing, clip-path reveals.",
       "not": "a static document",
       "install": "the emil-design-eng skill (source: github.com/emilkowalski/skills)",
       "proof": {
         "skill": "emil-design-eng"
       },
-      "ux": "delight.md"
+      "ux": "delight.md",
+      "aliases": [
+        "Motion skills",
+        "animate"
+      ]
     },
     {
       "id": "accessibility",
@@ -3458,7 +3434,7 @@
       "gives": [
         "motion"
       ],
-      "practice": "Timing and easing tuned to the project's motion tokens after review-animations.",
+      "practice": "Timing and easing tuned to the project's motion tokens after the motion review.",
       "not": "no motion changed",
       "install": "the transitions-polish skill",
       "proof": {
@@ -3618,40 +3594,6 @@
       ]
     },
     {
-      "id": "animate",
-      "label": "animate",
-      "role": "guide",
-      "stage": "motion",
-      "part": "motion",
-      "kind": "skill",
-      "when": [
-        "motion+!native",
-        "delight+!native"
-      ],
-      "serves": [
-        "motion-earned",
-        "reduced-motion"
-      ],
-      "takes": [
-        "direction",
-        "tokens",
-        "components"
-      ],
-      "gives": [
-        "motion"
-      ],
-      "practice": "Each animation decided in order: whether, purpose, tool, properties, curve and duration, interruption, exit.",
-      "not": "nothing moves",
-      "install": "the animate skill (source: github.com/emilkowalski/skills)",
-      "proof": {
-        "skill": "animate"
-      },
-      "ux": "delight.md",
-      "aliases": [
-        "Motion skills"
-      ]
-    },
-    {
       "id": "choreograph",
       "label": "choreograph",
       "role": "guide",
@@ -3743,35 +3685,6 @@
       "ux": "delight.md"
     },
     {
-      "id": "review-animations",
-      "label": "review-animations",
-      "role": "check",
-      "stage": "review",
-      "part": "motion",
-      "kind": "skill",
-      "when": [
-        "motion"
-      ],
-      "serves": [
-        "motion-earned",
-        "reduced-motion"
-      ],
-      "takes": [
-        "build",
-        "screens"
-      ],
-      "gives": [
-        "findings"
-      ],
-      "practice": "Each motion row critiqued against its purpose and values; the review's motion step.",
-      "not": "no motion changed",
-      "install": "the review-animations skill (source: github.com/emilkowalski/skills)",
-      "proof": {
-        "skill": "review-animations"
-      },
-      "ux": "delight.md"
-    },
-    {
       "id": "improve-animations",
       "label": "improve-animations",
       "role": "check",
@@ -3779,88 +3692,90 @@
       "part": "motion",
       "kind": "skill",
       "when": [
-        "existing+motion"
+        "motion",
+        "showcase",
+        "cinematic"
       ],
       "serves": [
-        "motion-earned"
+        "motion-earned",
+        "reduced-motion",
+        "doherty"
       ],
       "takes": [
         "project",
-        "build"
+        "build",
+        "screens"
       ],
       "gives": [
         "findings"
       ],
-      "practice": "An existing codebase's motion audited: what to fix, remove or add.",
-      "not": "a new build (review-animations)",
+      "practice": "The motion that exists, by its six ways: review is the review's motion step; audit and find on an existing product; performance on a scroll scene; interrupt and remove on their conditions. One Skill call per way, the way as args.",
+      "not": "nothing moves",
       "install": "the improve-animations skill (source: github.com/emilkowalski/skills)",
       "proof": {
         "skill": "improve-animations"
       },
       "ux": "delight.md",
-      "sections": [
+      "aliases": [
+        "review-animations",
+        "find-animation-opportunities",
+        "remove-animations",
+        "animation-performance",
+        "interrupt-ui"
+      ],
+      "commands": [
         {
-          "name": "too much motion",
-          "kind": "skill",
-          "action": "Cut motion back to what serves the task.",
-          "if": "the audit finds more motion than the job earns",
-          "tool": "remove-animations"
+          "name": "review",
+          "role": "check",
+          "stage": "review",
+          "when": [
+            "motion"
+          ],
+          "practice": "Each motion row critiqued against its purpose and values; ends in block or approve."
+        },
+        {
+          "name": "audit",
+          "role": "check",
+          "stage": "review",
+          "when": [
+            "existing+motion"
+          ],
+          "practice": "An existing codebase's motion audited: what to fix first, as plans."
+        },
+        {
+          "name": "find",
+          "role": "guide",
+          "stage": "direction",
+          "when": [
+            "existing+motion"
+          ],
+          "practice": "Where an existing product should move and where it must not, with exact values."
+        },
+        {
+          "name": "performance",
+          "role": "check",
+          "stage": "motion",
+          "when": [
+            "showcase",
+            "cinematic"
+          ],
+          "practice": "Composite-only properties, the canvas paused off screen, a dropped-frame trace of the scroll scene and the pointer; fix the cause, never lower the effect first."
+        },
+        {
+          "name": "interrupt",
+          "role": "refine",
+          "stage": "review",
+          "if": "a transition can be pressed, reversed or closed halfway",
+          "practice": "Every animation interrupted halfway; what jumps, restarts or ignores the press is fixed."
+        },
+        {
+          "name": "remove",
+          "role": "refine",
+          "stage": "review",
+          "if": "the review or audit finds more motion than the job earns",
+          "practice": "Too much motion cut back to what serves the task."
         }
       ]
-    },
-    {
-      "id": "find-animation-opportunities",
-      "label": "find-animation-opportunities",
-      "role": "guide",
-      "stage": "direction",
-      "part": "motion",
-      "kind": "skill",
-      "when": [
-        "existing+motion"
-      ],
-      "serves": [
-        "motion-earned"
-      ],
-      "takes": [
-        "project"
-      ],
-      "gives": [
-        "direction"
-      ],
-      "practice": "Where an existing product should move and where it must not, with exact values.",
-      "not": "a new build with a delight plan",
-      "install": "the find-animation-opportunities skill (source: github.com/emilkowalski/skills)",
-      "proof": {
-        "skill": "find-animation-opportunities"
-      },
-      "ux": "delight.md"
-    },
-    {
-      "id": "remove-animations",
-      "label": "remove-animations",
-      "role": "refine",
-      "stage": "review",
-      "part": "motion",
-      "kind": "skill",
-      "when": [],
-      "serves": [
-        "motion-earned",
-        "reduced-motion"
-      ],
-      "takes": [
-        "build",
-        "findings"
-      ],
-      "gives": [
-        "build"
-      ],
-      "practice": "Too much motion cut back to what serves the task.",
-      "not": "motion already earned",
-      "install": "the remove-animations skill (source: github.com/emilkowalski/skills)",
-      "proof": {
-        "skill": "remove-animations"
-      },
-      "ux": "delight.md"
     },
     {
       "id": "epic-design",

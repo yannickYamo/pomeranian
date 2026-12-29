@@ -253,8 +253,8 @@
       "name": "alive",
       "kind": "motion",
       "words": ["feels alive", "feel alive", "come alive", "comes alive", "alive", "lively"],
-      "tool": "animate",
-      "skill": "animate",
+      "tool": "emil-design-eng",
+      "skill": "emil-design-eng",
       "also": "choreograph for several parts",
       "practice": "one signature motion in the picture that acts out the promise, micro-interactions where earned, paused off screen",
       "not": "a page of entrances or a loop behind reading"
@@ -342,8 +342,8 @@
       "name": "magnetic button",
       "kind": "pointer",
       "words": ["magnetic button", "magnetic", "pulls toward the cursor", "follows the pointer"],
-      "tool": "animate",
-      "skill": "animate",
+      "tool": "emil-design-eng",
+      "skill": "emil-design-eng",
       "practice": "a few pixels toward the pointer, spring back, none on touch",
       "not": "every button"
     },
@@ -368,8 +368,8 @@
       "name": "confetti",
       "kind": "pointer",
       "words": ["confetti", "celebration", "burst"],
-      "tool": "animate",
-      "skill": "animate",
+      "tool": "emil-design-eng",
+      "skill": "emil-design-eng",
       "practice": "once, on the one completion the delight plan names",
       "not": "money, health or an error",
       "also": "canvas-confetti (ISC), fired once from the pressed control"

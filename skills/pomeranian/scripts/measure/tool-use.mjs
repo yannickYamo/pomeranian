@@ -66,7 +66,8 @@ export function skillsUsed(lines) {
     if (skill) used.add(skill[1]);
     // A section file read, in its references folder or at the skill's root (transitions-dev's families).
     const ref = file.match(/\/skills\/([^/]+)\/(?:references?\/)?([\w-]+)\.md$/);
-    if (ref && ref[2] !== "SKILL") used.add(ref[1]).add(`${ref[1]} ${ref[2]}`);
+    // A way's file is its command read (improve-animations/REVIEW.md is "improve-animations review").
+    if (ref && ref[2] !== "SKILL") used.add(ref[1]).add(`${ref[1]} ${ref[2]}`).add(`${ref[1]} ${ref[2].toLowerCase()}`);
   }
   return used;
 }
@@ -153,7 +154,7 @@ const STEP_SKILL = {
   critique: ["impeccable critique"],
   polish: ["impeccable polish"],
   finish: ["make-interfaces-feel-better"],
-  motion: ["review-animations"],
+  motion: ["improve-animations review"],
 };
 
 /**

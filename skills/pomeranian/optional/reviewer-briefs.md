@@ -148,7 +148,7 @@ it, or a state has no design.
 
 ## Motion
 You are reviewing the motion of <screen> at <url>. Follow
-the `review-animations` skill if installed. Read this skill's `references/delight.md`
+the `improve-animations` skill (`review`) if installed. Read this skill's `references/delight.md`
 for the house values. Watch each
 animation at a fifth of its speed, interrupt each half-way, repeat each twenty times,
 then turn on reduced motion. Report: anything that should not move at all given how
