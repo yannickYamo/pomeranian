@@ -6,10 +6,15 @@ import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import {
+  changedSince,
   commission,
   handover,
   LEAD_AGENTS,
   improving,
+  judgeOf,
+  quoted,
+  verdictOf,
+  picturesLine,
   productFile,
   projectOf,
   readerBrief,
@@ -19,6 +24,7 @@ import {
   steps,
   team,
   walkOf,
+  whyNot,
 } from "../improve.mjs";
 import { handOver, startLead } from "../measure/lead.mjs";
 import { route } from "../measure/routing.mjs";
@@ -137,7 +143,13 @@ test("the hand-over says what the design lead did, from the session's own record
   );
   assert.match(
     handover(root, new Date(), true, null),
-    /- the session's record was not found: whether a design lead was commissioned is unverified/,
+    /- no design lead was routed, and the session's record was not found: whether one was commissioned is unverified/,
+  );
+  // A lead that was routed and briefed left its own record: a missing transcript is not a skipped lead.
+  writeFileSync(path.join(root, ".pomeranian", "lead.json"), JSON.stringify({ at: "2026-01-02T03:04:05.000Z", lead: "impeccable" }));
+  assert.match(
+    handover(root, new Date(), true, null),
+    /- impeccable was routed and briefed \(2026-01-02 03:04 UTC\); the session's record was not found, so whether it built the look is unverified/,
   );
   // A fix needs no lead.
   writeFileSync(path.join(root, ".pomeranian", "decisions.md"), "**Scope:** fix\nwho: the desk");
@@ -245,4 +257,127 @@ test("the lead is routed once, after the decisions, with the product said to exi
   assert.match(startLead("/p", { tool: "some-lead", agent: null }), /load it with the Skill tool/);
   assert.match(startLead("/p", null), /No design lead is installed/);
   assert.equal(LEAD_AGENTS.impeccable, "pomeranian-lead-impeccable");
+});
+
+test("the product is compared with what the reader read by content, and what changed is named", () => {
+  const root = project({ judge: "Verdict: ship\n", decisions: true, walk: true });
+  mkdirSync(path.join(root, "old"));
+  writeFileSync(path.join(root, "old", "v0.html"), "<p>kept</p>");
+  writeFileSync(path.join(root, "app.js"), "let a = 1;");
+  seal(root);
+  const judge = path.join(root, ".pomeranian", "judge-walk.md");
+  // Files written again with the same text (an archive unpacked, a checkout) are not a change.
+  const later = new Date(Date.now() + 3_600_000);
+  for (const file of ["index.html", "app.js", path.join("old", "v0.html")]) utimesSync(path.join(root, file), later, later);
+  assert.deepEqual(changedSince(root, judge), []);
+  assert.doesNotMatch(handover(root), /the product changed after the reader's answer/);
+  // A change of content is one, as is a new file and a removed one; the notes of the run are not.
+  writeFileSync(path.join(root, "app.js"), "let a = 2;");
+  writeFileSync(path.join(root, "extra.css"), "a{}");
+  writeFileSync(path.join(root, "NOTES.md"), "later");
+  assert.deepEqual(changedSince(root, judge), ["app.js", "extra.css"]);
+  assert.match(
+    handover(root),
+    /- the product changed after the reader's answer \(app\.js, extra\.css\): the verdict is on the page before those changes/,
+  );
+});
+
+test("a seal without the product's content falls back to the time of change", () => {
+  const root = project({ judge: "Verdict: ship\n", decisions: true, walk: true });
+  const judge = path.join(root, ".pomeranian", "judge-walk.md");
+  writeFileSync(path.join(root, ".pomeranian", "seal.json"), JSON.stringify({ file: "judge-walk.md", sha256: "x" }));
+  const before = new Date(Date.now() - 60_000);
+  utimesSync(path.join(root, "index.html"), before, before);
+  assert.deepEqual(changedSince(root, judge), []);
+  const later = new Date(Date.now() + 60_000);
+  utimesSync(path.join(root, "index.html"), later, later);
+  assert.deepEqual(changedSince(root, judge), ["index.html"]);
+});
+
+test("the address of a file on this machine belongs to that file's folder", () => {
+  const root = project();
+  mkdirSync(path.join(root, "app"));
+  writeFileSync(path.join(root, "app", "index.html"), "<p>x</p>");
+  assert.equal(projectOf(`file://${path.join(root, "app", "index.html")}`), path.join(root, "app"));
+  assert.equal(projectOf("http://127.0.0.1:1/x"), process.cwd());
+  assert.equal(projectOf("file:///no/such/page.html"), process.cwd());
+});
+
+test("a measure that measured nothing says why: its process, and what the measure itself recorded", () => {
+  const root = project();
+  const since = Date.now() - 1000;
+  assert.equal(whyNot(root, since, { text: "" }), "");
+  const refused = "the measure's own process could not be started (EPERM)";
+  assert.equal(whyNot(root, since, { text: "", refused }), refused);
+  const record = path.join(root, ".pomeranian", "measure-last.json");
+  writeFileSync(
+    record,
+    JSON.stringify({
+      at: new Date().toISOString(),
+      exit: 2,
+      states: 0,
+      stopped: "A browser is installed and could not be started here: EPERM",
+    }),
+  );
+  assert.equal(whyNot(root, since, { text: "", refused }), `${refused}; A browser is installed and could not be started here: EPERM`);
+  // What the measure already printed is not said twice, and a record of an earlier run says nothing of this one.
+  assert.equal(whyNot(root, since, { text: "A browser is installed and could not be started here: EPERM" }), "");
+  assert.equal(whyNot(root, Date.now() + 60_000, { text: "" }), "");
+  assert.match(
+    handover(root, new Date(), false, undefined, refused),
+    /- the final page could not be measured by this command \(the measure's own process could not be started \(EPERM\)\): the numbers/,
+  );
+});
+
+test("a check names the pictures it took, and none is said, never a path to an empty folder", () => {
+  const root = project();
+  const since = Date.now() - 1000;
+  assert.equal(picturesLine(root, since), "No picture was taken by this check.");
+  mkdirSync(path.join(root, ".pomeranian", "shots"), { recursive: true });
+  const shot = path.join(root, ".pomeranian", "shots", "1280-as-loaded.png");
+  writeFileSync(shot, "");
+  writeFileSync(path.join(root, ".pomeranian", "shots", "shots.json"), "{}");
+  assert.equal(picturesLine(root, since), "Pictures: 1 in .pomeranian/shots/");
+  const old = new Date(Date.now() - 3_600_000);
+  utimesSync(shot, old, old);
+  assert.equal(picturesLine(root, since), "No picture was taken by this check: the 1 in .pomeranian/shots/ show an earlier page.");
+});
+
+test("the reader tries what a walk from empty to done does not, and does not ship a page it did not see", () => {
+  const brief = readerBrief("/p");
+  assert.match(brief, /change something\s+already saved and save again/);
+  assert.match(brief, /one undo, the whole edit/);
+  assert.match(brief, /remove the last item/);
+  assert.match(brief, /compare what is exported or shared\s+with what was chosen/);
+  assert.match(brief, /you did not see the page: the\s+verdict is "not yet"/);
+});
+
+test("the verdict read is the reader's own file, and a verdict that is not ship is said open", () => {
+  const root = project({ judge: "Verdict: not yet\nThe save loses the notes.", decisions: true, walk: true });
+  // Another judge file beside it never stands in for the one the reader was asked to write.
+  writeFileSync(path.join(root, ".pomeranian", "judge-art.md"), "Verdict: ship\n");
+  assert.equal(judgeOf(root), "judge-walk.md");
+  assert.equal(seal(root).file, "judge-walk.md");
+  const text = handover(root);
+  assert.match(text, /The reader: not yet/);
+  assert.match(text, /- the reader's verdict is "not yet", not ship: what it names is still open/);
+  assert.doesNotMatch(text, /Nothing was left unverified/);
+  assert.equal(verdictOf("**Verdict: ship**\n"), "ship");
+  assert.equal(verdictOf("# Verdict: not yet\n"), "not yet");
+  assert.equal(verdictOf("It looks fine.\n"), null);
+  writeFileSync(path.join(root, ".pomeranian", "judge-walk.md"), "It looks fine.\n");
+  assert.match(handover(root), /judge-walk\.md has no "Verdict:" line, so it gives no verdict/);
+});
+
+test("the commands printed run as printed: a path with a space is quoted, and the reader's file is in the project", () => {
+  assert.equal(quoted("/p/shop"), "/p/shop");
+  assert.equal(quoted("/p/my shop"), "'/p/my shop'");
+  assert.equal(quoted("/p/it's"), "'/p/it'\\''s'");
+  const text = steps("/p/my shop/index.html", "/p/my shop");
+  assert.match(text, /improve\.mjs '\/p\/my shop\/index\.html' --check/);
+  assert.match(text, /Read \/p\/my shop\/\.pomeranian\/reader\.md and do what it says/);
+  assert.match(readerBrief("/p/my shop", "/p/my shop"), /improve\.mjs '\/p\/my shop' --seal/);
+  const bash = (command) => JSON.stringify({ message: { content: [{ type: "tool_use", name: "Bash", input: { command } }] } });
+  assert.equal(improving([bash("node /s/improve.mjs '/p/my shop' --done")]), "/p/my shop");
+  assert.equal(improving([bash('node "/s dir/improve.mjs" /p/shop --check')]), "/p/shop");
 });

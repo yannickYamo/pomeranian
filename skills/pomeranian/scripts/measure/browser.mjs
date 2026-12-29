@@ -37,6 +37,14 @@ export function loadPlaywright() {
   throw new Error("Playwright not found. Run `npm install` in this skill's folder.");
 }
 
+/** Why no browser started, and what to do: one that is not installed, or one this machine will not let run. */
+export function launchFailure(error) {
+  const said = String(error?.message ?? error);
+  if (/Executable doesn't exist|playwright install/i.test(said))
+    return `No browser is installed for the measure: run \`npx playwright install chromium\` in ${SKILL_DIR}, then measure again.`;
+  return `A browser is installed and could not be started here: ${firstLine(error)}. A sandbox that forbids starting processes gives this: measure where a browser can run.`;
+}
+
 export async function launch(chromium) {
   let lastError;
   for (const options of [{}, { channel: "chrome" }, { channel: "chromium" }]) {
@@ -47,7 +55,7 @@ export async function launch(chromium) {
       lastError = error;
     }
   }
-  throw new Error(`No browser could be started: ${firstLine(lastError)}`);
+  throw new Error(launchFailure(lastError));
 }
 
 const favicon = (address) => /\/favicon\.ico(\?|$)/.test(address || "");

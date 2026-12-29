@@ -40,9 +40,33 @@ export function install(to, repo = REPO) {
   return written;
 }
 
-function main(argv) {
+const USAGE = "usage: node install.mjs [--to <folder>]   (default: ~/.claude)";
+
+/**
+ * Where an install goes, from its arguments, or why it does not go. Installing replaces what
+ * is in the target, so an argument that is not understood stops it: never the default folder instead.
+ */
+export function targetOf(argv, repo = REPO) {
   const at = argv.indexOf("--to");
-  const to = path.resolve(at >= 0 && argv[at + 1] ? argv[at + 1] : path.join(os.homedir(), ".claude"));
+  const odd = argv.filter((arg, i) => arg !== "--to" && !(at >= 0 && i === at + 1));
+  if (odd.length) return { problem: `not understood: ${odd.join(" ")}` };
+  if (at >= 0 && (!argv[at + 1] || argv[at + 1].startsWith("-"))) return { problem: "--to needs a folder" };
+  const to = path.resolve(at >= 0 ? argv[at + 1] : path.join(os.homedir(), ".claude"));
+  return to === repo ? { problem: `${to} is this clone itself: installing into it would replace its own skills` } : { to };
+}
+
+function main(argv) {
+  if (argv.includes("--help") || argv.includes("-h")) {
+    console.log(USAGE);
+    return 0;
+  }
+  const { to, problem } = targetOf(argv);
+  if (problem) {
+    console.error(
+      `install: ${problem}. Nothing was installed.${problem.startsWith("not understood") || problem.startsWith("--to") ? `\n${USAGE}` : ""}`,
+    );
+    return 2;
+  }
   try {
     const written = install(to);
     console.log(`pomeranian ${VERSION} installed in ${to}: ${written.length} parts, all on one version.`);

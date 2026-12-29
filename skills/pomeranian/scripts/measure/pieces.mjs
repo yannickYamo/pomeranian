@@ -6,7 +6,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { EFFECTS, REGISTRY, registryTool, toolDirs } from "./routing.mjs";
+import { EFFECTS, REGISTRY, registryTool, signal, toolDirs } from "./routing.mjs";
 
 const ASSETS = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../assets");
 /** Components of registries that live online, written by scripts/index-remote.mjs and kept with the skill. */
@@ -92,6 +92,70 @@ export function libraryPieces(text, file) {
     });
 }
 
+const GUIDE = path.join(ASSETS, "../references");
+/** The id the guide's own rules are found under. */
+export const OWN = "pomeranian";
+
+/**
+ * The guide's own rules as pieces: every rule of every section of `dir` (a line of a list,
+ * named by the words it leads with in bold, else by its section). A question about what the
+ * person does (the unit of an undo, what leaves the device on an export) is answered by a
+ * rule, not by a component: without these the search could only offer an effect.
+ */
+export function guidePieces(dir = GUIDE) {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((name) => name.endsWith(".md"))
+    .flatMap((name) => {
+      const file = path.join(dir, name);
+      const body = readFileSync(file, "utf8").replace(/^---[\s\S]*?\n---\s*\n/, "");
+      const doc = body.match(/^#\s+(.+)$/m)?.[1]?.trim() ?? path.basename(name, ".md");
+      return body
+        .split(/^##\s+/m)
+        .slice(1)
+        .flatMap((chunk) => {
+          const heading = chunk.split("\n")[0].trim();
+          const use = `read ${file} (${heading})`;
+          return chunk
+            .split(/^- /m)
+            .slice(1)
+            .map((rule) =>
+              rule
+                .split(/\n(?=\S)/)[0]
+                .replace(/\s+/g, " ")
+                .trim(),
+            )
+            .map((rule) => {
+              const lead = rule.match(/^\*\*(.+?)[.:,]?\*\*/)?.[1];
+              return {
+                tool: OWN,
+                title: `${doc}: ${lead ?? heading}`,
+                where: `${file}#${heading}/${rule.slice(0, 40)}`,
+                summary: clip(rule.replace(/\*\*/g, ""), 300),
+                use,
+              };
+            });
+        });
+    });
+}
+
+/** The registry tools that offer `tool` as a part of their own. */
+const parentsOf = (tool) => REGISTRY.filter((p) => p.with?.includes(tool.id) || p.sections?.some((x) => x.tool === tool.id));
+
+/**
+ * False when the registry routes `id` only on signals that this brief does not set (a
+ * showcase component on a screen people work in, a film tool where nothing is filmed). A tool
+ * with no signals of its own goes where the tools that offer it go; the guide always applies.
+ */
+export function fits(id, context, seen = new Set()) {
+  const tool = registryTool(id);
+  if (!tool || seen.has(tool.id)) return true;
+  seen.add(tool.id);
+  if (tool.when?.length) return tool.when.some((w) => signal(w, context));
+  const parents = parentsOf(tool);
+  return !parents.length || parents.some((p) => fits(p.id, context, seen));
+}
+
 /** How a piece is used: the skill loaded and the file read, or the registry's install line. */
 const useOf = (tool, where) =>
   `load the ${tool.id} skill and read ${where.split("#")[0]}${where.includes("#") ? ` (${where.split("#")[1]})` : ""}`;
@@ -129,6 +193,7 @@ export function pieces(dirs = toolDirs()) {
         use: `the ${tool.id} card, its ${section.name}: route.mjs --tool ${tool.id}${install}`,
       });
   }
+  out.push(...guidePieces());
   for (const piece of REMOTE.pieces) out.push(piece);
   for (const effect of EFFECTS)
     out.push({
@@ -148,7 +213,7 @@ const stem = (word) => {
   return (cut.length > 2 ? cut : word).replace(/([b-df-hj-np-tv-z])\1$/, "$1");
 };
 
-const STOP = new Set("a an the of on in to for and or with my our your it its is be that this as at by from".split(" "));
+const STOP = new Set("a an the of on in to for and or with my our your it its is are be that this which what as at by from".split(" "));
 // A request's scaffolding ("I want this on the website, done with…") names the ask and its
 // surface, never the piece that answers it: left out of a query that has other words.
 const ASK = new Set("we want need done website site".split(" "));
@@ -166,7 +231,11 @@ export const words = (text) =>
 const onePerFile = () => {
   const seen = new Set();
   return (hit) => {
-    const file = hit.where.split("#")[0] + (hit.where.startsWith("assets/") ? hit.title : "");
+    // A section of the guide is one answer too: two rules of one section say one thing.
+    const file =
+      hit.tool === OWN
+        ? hit.where.split("/").slice(0, -1).join("/")
+        : hit.where.split("#")[0] + (hit.where.startsWith("assets/") ? hit.title : "");
     return !seen.has(file) && seen.add(file);
   };
 };
@@ -185,12 +254,19 @@ const twoPerTool = () => {
 /**
  * The pieces that best answer `want`, best first, one per file: each query word scores by how
  * rare it is across all pieces. The tool's own "not" travels with each answer, for the reader
- * to weigh: the agent chooses, this only finds.
+ * to weigh: the agent chooses, this only finds. Each answer carries `met`, the words of the
+ * request it shares, so a caller can say which words nothing answered. With a brief's
+ * `context`, a piece of a tool the registry does not route for that brief is left out.
  */
-export function find(want, all = pieces(), count = 5) {
+/** The words of a request that are searched for: its scaffolding left out when other words remain. */
+export function asked(want) {
   const said = [...new Set(words(want))];
-  const asked = said.filter((w) => !ASK.has(w));
-  const query = asked.length ? asked : said;
+  const kept = said.filter((w) => !ASK.has(w));
+  return kept.length ? kept : said;
+}
+
+export function find(want, all = pieces(), count = 5, context = null) {
+  const query = asked(want);
   if (!query.length) return [];
   const docs = all.map((piece) => ({ piece, title: new Set(words(piece.title)), body: new Set(words(`${piece.summary} ${piece.tool}`)) }));
   const df = new Map(query.map((w) => [w, docs.filter((d) => d.title.has(w) || d.body.has(w)).length]));
@@ -200,10 +276,12 @@ export function find(want, all = pieces(), count = 5) {
       .map(({ piece, title, body }) => {
         // A rare word weighs far more than a common one (cubed), twice in a title: "dither" in a
         // name beats "text" and "animation" in a summary.
-        const score = query.filter((w) => title.has(w) || body.has(w)).reduce((sum, w) => sum + idf(w) ** 3 * (title.has(w) ? 2 : 1), 0);
-        return { ...piece, not: piece.not ?? registryTool(piece.tool)?.not ?? "", score: Math.round(score * 100) / 100 };
+        const met = query.filter((w) => title.has(w) || body.has(w));
+        const score = met.reduce((sum, w) => sum + idf(w) ** 3 * (title.has(w) ? 2 : 1), 0);
+        return { ...piece, not: piece.not ?? registryTool(piece.tool)?.not ?? "", score: Math.round(score * 100) / 100, met };
       })
       .filter((hit) => hit.score > 0)
+      .filter((hit) => !context || fits(hit.tool, context))
       // A tie goes to the effect catalogue and installed tools' own files before an online catalogue's row.
       .sort((a, b) => b.score - a.score || Number(/^https?:/.test(a.where)) - Number(/^https?:/.test(b.where)))
       .filter(onePerFile())

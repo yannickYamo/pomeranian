@@ -116,7 +116,7 @@ insides; do things that look alike behave alike; are hover, focus, pressed, disa
 loading, empty and error states all there; does any text overflow, wrap badly or crowd
 a neighbour. Run every tool critic installed (`impeccable detect`; the full critique is the review pass's, not yours;
 Taste's `scripts/inspect.mjs` on a public page) and read what they found against the
-pictures. Capture the bar products the brief names yourself (`measure.mjs <bar url> --shots`),
+pictures. Capture the bar products the brief names yourself (`measure.mjs <bar url> --shots <dir>`),
 never from memory, put the build's pictures beside them at both widths, and
 answer J-1 and J-6 to J-9 against them, not against the average. On a screen people
 work in all day there is no drawn world to look for: judge it against the bar for calm,

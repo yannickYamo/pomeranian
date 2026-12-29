@@ -74,7 +74,12 @@ function parse(argv) {
     } else if (arg.startsWith("-") || options.file) return null;
     else options.file = arg;
   }
-  if (options.draft && !options.brief) return null;
+  // A draft is written from the brief: the one named, else the one where a run keeps it.
+  // Looked for in the project the result belongs to (the folder above its own), then where the check was typed.
+  const above = options.file ? path.resolve(path.dirname(options.file), "..") : ".";
+  if (options.draft && !options.brief)
+    options.brief = [path.join(above, "BRIEF.md"), "BRIEF.md", path.join(".pomeranian", "BRIEF.md")].find((name) => fs.existsSync(name));
+  if (options.draft && !options.brief) return { problem: "--draft needs the brief it is drafted from: --brief <BRIEF.md>" };
   if (!options.file || (options.require && !(options.require in RANK && RANK[options.require] >= RANK.provisional))) return null;
   return options;
 }
@@ -93,7 +98,8 @@ const briefOf = (result, options) =>
     ? readText(options.brief)
     : [result?.receipts?.brief]
         .filter((b) => typeof b === "string" && b.trim())
-        .flatMap((b) => [b, path.resolve(path.dirname(options.file), b)])
+        // As the draft writes it (from the project, the folder above the result's), then from here, then beside the result.
+        .flatMap((b) => [path.resolve(path.dirname(options.file), "..", b), b, path.resolve(path.dirname(options.file), b)])
         .map(readText)
         .find((t) => t !== undefined);
 
@@ -130,9 +136,12 @@ function log(result, options, status, found, ledger, routing) {
       : {}),
     ...(Array.isArray(failing) ? { failing } : {}),
   };
+  // Kept with the result it checks (the run's own folder), from wherever the check was typed.
+  const beside = path.dirname(path.resolve(options.file));
+  const runs = path.basename(beside) === ".pomeranian" ? beside : ".pomeranian";
   try {
-    fs.mkdirSync(".pomeranian", { recursive: true });
-    fs.appendFileSync(path.join(".pomeranian", "runs.jsonl"), `${JSON.stringify(line)}\n`);
+    fs.mkdirSync(runs, { recursive: true });
+    fs.appendFileSync(path.join(runs, "runs.jsonl"), `${JSON.stringify(line)}\n`);
   } catch (error) {
     console.error(`result-check: .pomeranian/runs.jsonl not written (${error.code ?? error.message})`);
   }
@@ -140,8 +149,8 @@ function log(result, options, status, found, ledger, routing) {
 
 function main(argv) {
   const options = parse(argv);
-  if (!options) {
-    console.error(USAGE);
+  if (!options || options.problem) {
+    console.error(options?.problem ? `result-check: ${options.problem}\n${USAGE}` : USAGE);
     return 2;
   }
   if (options.brief && readText(options.brief) === undefined) {

@@ -4,7 +4,7 @@ description: 'Best practice for building a front end people love to use, and whi
 license: MIT
 compatibility: Any agent that reads skills. The measure needs Node 22 or later and Chrome or Playwright's Chromium.
 metadata:
-  version: "3.8.3"
+  version: "3.8.4"
 ---
 
 # Pomeranian
@@ -44,7 +44,7 @@ leads with and hides, and gives each product its own world.
    `DESIGN.md`: its Patterns and Corrections are the product's memory, and a new screen
    follows them. What it ships (`scripts/house.mjs`) is the brand, never a tell.
    **A product that exists:** `node scripts/improve.mjs <folder or url>` reads it and
-   prints six steps to a hand-over. Follow what it prints, not the path below.
+   prints six steps to a hand-over. Follow it, not the path below.
 2. **The customer.** `references/customer.md`: six questions, each with your suggested
    answer, asked once; no answer keeps the suggestion. Where the product
    takes money or asks for consent: section 11.
@@ -58,8 +58,8 @@ leads with and hides, and gives each product its own world.
    in the first view.
    From a link, screenshot or named style: `references/from-a-reference.md`. A named
    effect or trend: `references/effects-and-trends.md`. An illustration, scene or picture:
-   `references/visuals.md`. Then fill the brief's Needs line: the tools are routed from it.
-5. **The tools.** On the filled brief, `scripts/route.mjs <brief>` names the house to build
+   `references/visuals.md`. Then fill the Needs line of the project's `BRIEF.md` (copied from `assets/BRIEF.md`): the tools are routed from it.
+5. **The tools.** `scripts/route.mjs BRIEF.md` names the house to build
    on, what is capped, the tools to use with why, and which references to read now and which
    when their part comes up. One tool per job; it gets the customer and the job, never a
    style. `scripts/route.mjs --find "<plain words>"` names the exact piece to build from.
@@ -69,7 +69,7 @@ leads with and hides, and gives each product its own world.
    model `references/ai-ux.md`; a form or a table `references/forms-and-tables.md`; a
    terminal, an API or agents as users `references/beyond-the-screen.md`; stack,
    tokens and build order `references/defaults.md`.
-8. **Fill the brief** (`assets/BRIEF.md`) and route it. Start the design lead the route
+8. **Finish the brief** and route it again. Start the design lead the route
    prints under THE LOOK: it runs its tool whole and builds. You check the journey.
 9. **Review:** the `pomeranian-review` skill, sized to the change, run by a fresh agent
    where one can start (given the brief, address, shots and run record), so its

@@ -103,7 +103,7 @@ import { withConfig } from "./measure/limits.mjs";
 import { AFTER_DIR, BEFORE_DIR, parseArgs, USAGE } from "./measure/options.mjs";
 import { keepProof } from "./measure/proof.mjs";
 import { lastFailed, measuredTimes, recordRun, recordStopped, unchanged } from "./measure/record.mjs";
-import { located, onDisk, serveFolder } from "./measure/serve.mjs";
+import { addressOf, homeOf, located, onDisk, serveFolder } from "./measure/serve.mjs";
 import { versionProblems } from "./version.mjs";
 import { briefNotes } from "./measure/start.mjs";
 import { firstLine, packet, print, push, summary, tally } from "./measure/report.mjs";
@@ -142,7 +142,12 @@ async function prepare(options) {
   options.axeSource = options.axe ? projectAxe() : null;
   let steps = null;
   if (options.steps) {
-    steps = (await import(pathToFileURL(path.resolve(options.steps)).href)).default;
+    try {
+      steps = (await import(pathToFileURL(path.resolve(options.steps)).href)).default;
+    } catch (error) {
+      // The loader's own words name no file ("Unexpected token ')'"): say which one could not be read.
+      throw new Error(`${options.steps} could not be loaded: ${error.message.split("\n")[0]}`, { cause: error });
+    }
     if (typeof steps !== "function") throw new Error(`${options.steps} must export a default async function`);
   }
   const before = options.compare ? JSON.parse(readFileSync(options.compare, "utf8")) : null;
@@ -191,6 +196,8 @@ function writeFiles(options, run) {
 
 // The report as printed, kept beside the run's record.
 const REPORT_FILE = path.join(".pomeranian", "measure-last.txt");
+// Where the command was typed: a run kept in another folder says which.
+const TYPED = process.cwd();
 
 /**
  * Prints what `write` logs and keeps it in REPORT_FILE, named on the last line: a reader
@@ -208,7 +215,7 @@ function sayAndKeep(write) {
   }
   try {
     writeFileSync(REPORT_FILE, `${lines.join("\n")}\n`);
-    console.log(`This report, whole: ${REPORT_FILE}`);
+    console.log(`This report, whole: ${REPORT_FILE}${process.cwd() === TYPED ? "" : ` (in ${process.cwd()})`}`);
   } catch {
     // A folder that cannot be written keeps the printed report only.
   }
@@ -236,6 +243,11 @@ async function main() {
   }
   // A mixed or replaced install is said at once; the measure still runs, since it stands alone in a build.
   for (const problem of versionProblems(onDisk(options.url) ? located(options.url).root : process.cwd())) console.error(problem);
+  options.url = addressOf(options.url);
+  if (!onDisk(options.url) && !/^[a-z][a-z0-9+.-]*:/i.test(options.url)) {
+    console.error(`measure: ${options.url} is not a folder or a page on this machine, nor an address (http://...). Nothing was measured.`);
+    return 2;
+  }
   // A folder, or a page in one, is served here for the length of the run.
   if (!onDisk(options.url)) return run(options);
   let served;
@@ -249,7 +261,7 @@ async function main() {
       `${error.message}: measuring ${error.page} as a file. A page that fetches its data or loads module scripts fails this way; measure it where a local server is allowed, or at its dev server's address.`,
     );
     const typed = Object.fromEntries(["steps", "config", "compare"].map((key) => [key, options[key] && path.resolve(options[key])]));
-    process.chdir(located(options.url).root);
+    process.chdir(homeOf(located(options.url).root));
     return run({ ...options, ...typed, url: pathToFileURL(error.page).href });
   }
   if (served.built)
@@ -259,7 +271,7 @@ async function main() {
   // The record, the pictures and the baseline belong with the project: the run works from its
   // folder, with the files it was handed still found from where the command was typed.
   const typed = Object.fromEntries(["steps", "config", "compare"].map((key) => [key, options[key] && path.resolve(options[key])]));
-  process.chdir(served.root);
+  process.chdir(homeOf(served.root));
   try {
     return await run({ ...options, ...typed, url: served.url });
   } finally {
@@ -337,6 +349,12 @@ async function measure(options) {
   tally(report);
   run.report = report;
   writeFiles(options, run);
+  // A page that did not load is not a baseline and proves nothing: what an earlier run kept stands.
+  if (options.before && run.unready) {
+    print(report, options.maxShown);
+    console.log(`The page did not load, so no ${options.after ? "proof" : "baseline"} was written.`);
+    return 1;
+  }
   // A baseline is read, never judged: it is not a round of the build, so it is not recorded as one.
   if (options.before) {
     const sheet = keepBefore(report, process.cwd(), options.after ? AFTER_DIR : BEFORE_DIR);

@@ -19,24 +19,45 @@ const ROWS = [
 /** The checks of a report that fail or warn, by name. */
 const named = (report) => new Set([...gathered(report, "fail"), ...gathered(report, "warn")].map(({ key }) => key));
 
-/** What changed between two reports: the counts, and the checks fixed, still open and new. */
+/** The states of a report in which the check `key` fails or warns. */
+const statesWith = (report, key) =>
+  report.widths.flatMap(({ states }) =>
+    Object.entries(states)
+      .filter(([, result]) => key in (result.fail ?? {}) || key in (result.warn ?? {}))
+      .map(([state]) => state),
+  );
+
+/**
+ * What changed between two reports: the counts, and the checks fixed, still open and new. A
+ * check found only in states the baseline never read (those behind a press, walked since) is
+ * `unread`, not new: nothing says the work brought it.
+ */
 export function compared(before, after) {
   const [was, now] = [named(before), named(after)];
+  const read = new Set(before.widths.flatMap(({ states }) => Object.keys(states)));
+  const fresh = [...now].filter((key) => !was.has(key));
+  const unread = fresh.filter((key) => statesWith(after, key).every((state) => !read.has(state)));
   return {
     counts: ROWS.map(([key, label]) => ({ label, before: counts(before)[key], after: counts(after)[key] })),
     fixed: [...was].filter((key) => !now.has(key)),
     open: [...now].filter((key) => was.has(key)),
-    added: [...now].filter((key) => !was.has(key)),
+    added: fresh.filter((key) => !unread.includes(key)),
+    unread,
   };
 }
 
 /** The comparison in a few lines, for the terminal and the hand-over. */
-export function comparedText({ counts: rows, fixed, open, added }) {
+export function comparedText({ counts: rows, fixed, open, added, unread = [] }) {
   return [
     `After: ${rows.map((r) => `${r.label.toLowerCase()} ${r.before} → ${r.after}`).join("; ")}.`,
     `Fixed (${fixed.length}): ${fixed.join(" | ") || "none"}`,
     `Still open (${open.length}): ${open.join(" | ") || "none"}`,
     ...(added.length ? [`New since the baseline (${added.length}), each to fix or to answer for: ${added.join(" | ")}`] : []),
+    ...(unread.length
+      ? [
+          `In states the baseline did not read (${unread.length}), there before or not is unknown, and in the counts above: ${unread.join(" | ")}`,
+        ]
+      : []),
   ].join("\n");
 }
 
@@ -77,7 +98,7 @@ td.better { color: var(--good); font-weight: 600; } ul { margin: 0; padding-left
 <header><h1>${esc(title)}: before and after</h1><p>The same product, measured the same way before and after the work.</p></header>
 ${slider ? `<div class="pair"><img src="${shots.before}" alt="The first screen before"><img class="after" src="${shots.after}" alt="The first screen after"><span class="edge"></span><span class="tag b">Before</span><span class="tag a">After</span><input type="range" min="0" max="100" value="50" aria-label="Show more of before or after" oninput="this.parentElement.style.setProperty('--cut', this.value + '%')"></div>` : ""}
 <section><h2>Measured</h2><table><thead><tr><th></th><th>Before</th><th>After</th></tr></thead><tbody>${rows}</tbody></table></section>
-<section>${list("Fixed", change.fixed)}${list("Still open", change.open)}${list("New since the baseline", change.added)}</section>
+<section>${list("Fixed", change.fixed)}${list("Still open", change.open)}${list("New since the baseline", change.added)}${list("In states the baseline did not read", change.unread ?? [])}</section>
 </main></body></html>
 `;
 }

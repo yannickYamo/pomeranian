@@ -7,10 +7,12 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { gathered } from "./before.mjs";
 import { registryTool } from "./routing.mjs";
+import { VERSION } from "../version.mjs";
 
 const SCRIPTS = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const LEAD_AGENTS = { impeccable: "pomeranian-lead-impeccable", "design-taste-frontend": "pomeranian-lead-taste" };
 export const LEAD_BRIEF = path.join(".pomeranian", "lead.md");
+export const LEAD_RECORD = path.join(".pomeranian", "lead.json");
 export const PRODUCT = "PRODUCT.md";
 
 const MARK = "<!-- pomeranian: this product's context for its design lead, from the run's brief or decisions -->";
@@ -70,7 +72,12 @@ export const commission = (lead, target, build = false) =>
 
 /** The specialists a team names, one line each. */
 const specialists = ({ contributors = [], covered = [] }) => [
-  ...contributors.map((c) => `   - ${c.part}: ${c.tool} (${String(c.why).split(" | ")[0]})`),
+  // A part with a choice names every option: the first alone would read as the one to use.
+  ...contributors.map((c) =>
+    c.options?.length
+      ? `   - ${c.part}: one of ${c.options.join(", ")}, the one this product's world calls for (its card: route.mjs --tool <id>)`
+      : `   - ${c.part}: ${c.tool} (${String(c.why).split(" | ")[0]})`,
+  ),
   ...(covered.length ? [`   Your own process covers ${covered.join(", ")}: call one only for a finding your review left open.`] : []),
 ];
 
@@ -109,6 +116,11 @@ export function handOver(routing, project, briefFile, text, build) {
   writeFileSync(product, productFile(existsSync(product) ? readFileSync(product, "utf8") : "", text));
   const brief = { brief: path.resolve(briefFile), contributors: crew.contributors, covered: crew.covered, build };
   writeFileSync(path.join(project, LEAD_BRIEF), `${leadBrief(project, crew.lead.tool, brief)}\n`);
+  // Which lead was routed and when, and nothing of the run's content: read when the session's own record is not there.
+  writeFileSync(
+    path.join(project, LEAD_RECORD),
+    `${JSON.stringify({ at: new Date().toISOString(), lead: crew.lead.tool, version: VERSION }, null, 1)}\n`,
+  );
   return `THE LOOK: the design lead builds it.\n${startLead(project, chosenOf(crew.lead), build)}`;
 }
 

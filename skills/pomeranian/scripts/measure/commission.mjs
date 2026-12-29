@@ -106,12 +106,18 @@ export function commissionOf(calls) {
   };
 }
 
-/** One line for the hand-over, and whether it is a gap, from `commissionOf`'s answer (null: no record was found). */
-export function commissionLine(found, scope = "redesign") {
+/**
+ * One line for the hand-over, and whether it is a gap, from `commissionOf`'s answer (null: no
+ * record was found). Without a record, `routed` (what the routing of the lead left on disk)
+ * tells a lead that was briefed from one that was never routed.
+ */
+export function commissionLine(found, scope = "redesign", routed = null) {
   if (scope === "fix") return { line: "a fix, not a redesign: no design lead was needed", gap: false };
   if (!found)
     return {
-      line: "the session's record was not found: whether a design lead was commissioned is unverified",
+      line: routed?.lead
+        ? `${routed.lead} was routed and briefed (${String(routed.at).slice(0, 16).replace("T", " ")} UTC); the session's record was not found, so whether it built the look is unverified`
+        : "no design lead was routed, and the session's record was not found: whether one was commissioned is unverified",
       gap: true,
       unverified: true,
     };

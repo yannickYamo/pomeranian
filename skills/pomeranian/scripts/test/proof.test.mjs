@@ -40,3 +40,23 @@ test("the page escapes what it is given and holds a slider only with both pictur
   assert.doesNotMatch(page, /type="range"/);
   assert.match(proofPage("shop", change, { before: "data:a", after: "data:b" }), /type="range"/);
 });
+
+test("a check found only in states the baseline never read is not charged to the work", () => {
+  const was = report({}, {});
+  const now = {
+    url: "http://x/",
+    widths: [
+      {
+        width: 1280,
+        states: {
+          "as loaded": { fail: { "a new fault": ["a"] }, warn: {}, info: {} },
+          "after save": { fail: { "text contrast": ["b"], "a new fault": ["c"] }, warn: {}, info: {} },
+        },
+      },
+    ],
+  };
+  const change = compared(was, now);
+  assert.deepEqual(change.added, ["a new fault"]);
+  assert.deepEqual(change.unread, ["text contrast"]);
+  assert.match(comparedText(change), /In states the baseline did not read \(1\), there before or not is unknown.*: text contrast/);
+});

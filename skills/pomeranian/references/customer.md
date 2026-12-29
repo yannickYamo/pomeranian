@@ -187,13 +187,14 @@ For anything automated or model-driven; `ai-ux.md` has the surfaces.
   them, and the result that would change the design.
 
 ## 11. Money and consent, said straight
-Where a product could gain by confusing the person is where trust is won or lost.
-- **A choice.** No is as easy as yes: both quiet or both alike, never a loud yes beside
+- **A choice.** No is as easy as yes: never a loud yes beside
   a faint no, the same number of presses, in
   plain words that never shame ("No thanks", never "No, I like paying more"). A no is
   remembered, not asked again on the next screen.
 - **Consent.** Nothing is ticked for the person. Each purpose is asked by itself, when
   it is needed, and is withdrawn where it was given, as easily.
+- **Preview before an export,** a share or a publish: exactly what goes, chosen by
+  the person; nothing unchosen fills a gap.
 - **The price.** The whole price is shown before the first step, fees and tax rule
   included, and it does not grow at the checkout. Nothing paid is put in a basket for
   them.

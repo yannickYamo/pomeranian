@@ -411,7 +411,7 @@ test("the router's answer stays short: it is read again on every turn after it",
   assert.match(out, /^ {2}read now: references\/customer\.md, references\/screens\.md, references\/look\.md/m);
   assert.match(out, /read when you reach it: .*tools\.md/);
   // What the last check holds the run to is said here, at the start, with the command that drafts the record.
-  assert.match(out, /^Done when this says valid: node scripts\/result-check\.mjs \.pomeranian\/result\.json --draft --brief /m);
+  assert.match(out, /^Done when this says valid: node \/\S*scripts\/result-check\.mjs \/\S*\.pomeranian\/result\.json --draft --brief \//m);
   assert.match(out, /the review ran after the last change/);
   // A part chosen from the registry names its options by id: no line carries their cards.
   assert.ok(Math.max(...out.split("\n").map((line) => line.length)) < 700);
@@ -564,4 +564,26 @@ test("restraint is read on a work screen and never on a showcase; a brand's real
   assert.ok(work.has("simple-icons"));
   assert.equal(ids("- **Register:** showcase\n- **Job:** explore\n- **Needs:** picture\n").has("deslop-ui"), false);
   assert.equal(ids("- **Register:** worked in all day\n- **Job:** act\n- **Needs:** a native app\n").has("deslop-ui"), false);
+});
+
+test("a ledger entry under a name a tool had before meets the tool it became", async () => {
+  const { sameTool } = await import("../measure/routing.mjs");
+  assert.equal(sameTool("animate", { tool: "emil-design-eng", label: "Motion skills" }), true);
+  assert.equal(sameTool("review-animations", { tool: "improve-animations", label: "improve-animations" }), true);
+  assert.equal(sameTool("animate", { tool: "impeccable", label: "Impeccable" }), false);
+  assert.equal(sameTool("no-such-tool", { tool: "impeccable", label: "Impeccable" }), false);
+  assert.equal(sameTool("no-such-tool", { tool: "another-unknown", label: "Unknown" }), false);
+});
+
+test("the lead's brief names every option of a part with a choice, never the first alone", async () => {
+  const { leadBrief } = await import("../measure/lead.mjs");
+  const brief = leadBrief("/p", "impeccable", {
+    brief: "/p/BRIEF.md",
+    contributors: [
+      { part: "signature piece", tool: "signature piece", why: "one of: pixelfx (x) | paper (y)", options: ["pixelfx", "paper-shaders"] },
+      { part: "platform", tool: "modern-web-guidance", why: "the platform's own way | more" },
+    ],
+  });
+  assert.match(brief, /- signature piece: one of pixelfx, paper-shaders, /);
+  assert.match(brief, /- platform: modern-web-guidance \(the platform's own way\)/);
 });

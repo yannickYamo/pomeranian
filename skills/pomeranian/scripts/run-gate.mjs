@@ -40,9 +40,10 @@ export { skillsUsed };
 const HOLDS = 2;
 
 // route.mjs run by node on a brief file. Reading the script, finding it (find -name route.mjs
-// -path …) or asking it for a card or its table (--effects, --tool) routes nothing.
+// -path …), asking it for a card, its table or a piece (--effects, --tool, --find) routes
+// nothing; the words after --ask, and the brief after --for, are not the brief routed.
 const ROUTED =
-  /\bnode\s+(?:"[^"]*|'[^']*|[^\s;&|]*)route\.mjs["']?\s+(?!--(?:effects|tool|table|help)\b)(?:--[\w-]+\s+)*("[^"]+"|'[^']+'|[^\s|;&-][^\s|;&]*)/;
+  /\bnode\s+(?:"[^"]*|'[^']*|[^\s;&|]*)route\.mjs["']?\s+(?!--(?:effects|tool|table|help|find)\b)(?:--(?:ask|for)\s+(?:"[^"]*"|'[^']*'|[^\s|;&]+)\s+|--[\w-]+\s+)*("[^"]+"|'[^']+'|[^\s|;&-][^\s|;&]*)/;
 
 /** The agent's shell commands in order, each with its output. */
 export function commands(lines) {
@@ -88,7 +89,7 @@ export function held(runs, used = null, claims = () => [], verify = (run) => run
   // Routing a brief, or writing one, starts a run; measured or not, it ends on a checked result.
   const routedAt = runs.findLastIndex((r) => r.brief || ROUTED.test(r.command));
   if (routedAt < 0) return null;
-  const brief = runs[routedAt].brief ?? runs[routedAt].command.match(ROUTED)?.[1] ?? "<brief>";
+  const brief = (runs[routedAt].brief ?? runs[routedAt].command.match(ROUTED)?.[1] ?? "<brief>").replace(/^["']|["']$/g, "");
   // Only a check of this brief counts: a result checked against another brief says nothing of this run.
   const named = (command) => (command.match(/--brief[=\s]+("[^"]+"|'[^']+'|\S+)/)?.[1] ?? "").replace(/^["']|["']$/g, "");
   const tail = (file) => path.resolve("/", file).toLowerCase();

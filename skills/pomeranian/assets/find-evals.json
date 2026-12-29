@@ -700,6 +700,26 @@
         ]
       ],
       "online": true
+    },
+    {
+      "want": "undo an edit to a group of evidence in a form",
+      "accept": [
+        [
+          "pomeranian",
+          "undo over confirm"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "preview which fields are public before exporting a profile",
+      "accept": [
+        [
+          "pomeranian",
+          "preview before an export"
+        ]
+      ],
+      "online": true
     }
   ]
 }

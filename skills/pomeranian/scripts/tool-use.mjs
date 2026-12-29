@@ -11,9 +11,11 @@ import path from "node:path";
 import { installedSkill, toolDirs } from "./measure/routing.mjs";
 import { proofOf, readLines, sessionFiles, toolUse } from "./measure/tool-use.mjs";
 
-const [file, flag] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const file = args.find((arg, i) => !arg.startsWith("--") && args[i - 1] !== "--result");
+const flag = args.includes("--json") ? "--json" : "";
 if (!file) {
-  console.error("usage: tool-use.mjs <transcript.jsonl> [--json]");
+  console.error("usage: tool-use.mjs <transcript.jsonl> [--result <result.json>] [--json]");
   process.exit(2);
 }
 const files = sessionFiles(file);

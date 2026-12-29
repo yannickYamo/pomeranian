@@ -4,7 +4,7 @@
 //   node route.mjs <BRIEF.md> [--ask "<the user's words>"] [--json]
 //   node route.mjs --effects [picture|surface|motion|type|pointer|layout|film]
 //   node route.mjs --table      every registry tool: stage, role, when, action, principles, takes and gives, tree
-//   node route.mjs --find "<what someone wants>" [--json]   the exact pieces inside the tools that make it
+//   node route.mjs --find "<what someone wants>" [--for <BRIEF.md>] [--json]   the exact pieces inside the tools and the guide that answer it
 //
 // Reads the filled brief's Register, Job, World, Delight moment and Needs lines (labels with or
 // without bold), and prints every tool the context routes (references/tools.md),
@@ -30,19 +30,21 @@
 // --brief passes on its result.
 // Exit 0, or 2 when the brief cannot be read.
 
-import { readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { required } from "./measure/result-rules.mjs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { houseOf } from "./house.mjs";
+import { quoted } from "./measure/main.mjs";
 import { startCheck } from "./version.mjs";
-import { EFFECTS, PRINCIPLES, readBrief, REGISTRY, route, STAGES, toolCard } from "./measure/routing.mjs";
+import { contextOf, EFFECTS, PRINCIPLES, readBrief, REGISTRY, registryTool, route, STAGES, toolCard } from "./measure/routing.mjs";
 import { budgetNote, startNotes } from "./measure/start.mjs";
-import { find } from "./measure/pieces.mjs";
+import { asked, find, fits, pieces } from "./measure/pieces.mjs";
 import { CHECKS } from "./measure/effect-reading.mjs";
 import { beforeOf, briefProject, handOver } from "./measure/lead.mjs";
 
 const USAGE =
-  'usage: route.mjs <BRIEF.md> [--ask "<words>"] [--json] | route.mjs --find "<words>" [--json] | route.mjs --effects [kind] | route.mjs --tool <id|part> | route.mjs --table';
+  'usage: route.mjs <BRIEF.md> [--ask "<words>"] [--json] | route.mjs --find "<words>" [--for <BRIEF.md>] [--json] | route.mjs --effects [kind] | route.mjs --tool <id|part> | route.mjs --table';
 
 /** The registry as one markdown table, by stage: what each tool is called for, does and carries out. */
 function table() {
@@ -57,28 +59,77 @@ function table() {
     );
 }
 
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+
 /** One answer of --find, in a line or three. */
 const pieceLine = (hit) =>
-  `${hit.tool}: ${hit.title}\n    use: ${hit.use}${hit.summary ? `\n    is: ${hit.summary}` : ""}${hit.not ? `\n    not: ${hit.not}` : ""}`;
+  `${hit.tool}: ${hit.title}\n    has: ${hit.met.join(", ")}\n    use: ${hit.use}${hit.summary ? `\n    is: ${hit.summary}` : ""}${hit.not ? `\n    not: ${hit.not}` : ""}`;
+
+/** True for a brief nothing can be read from: an empty file, or the template with none of its first lines filled. */
+function saysNothing(text) {
+  const fields = readBrief(text);
+  const blank = ["asked", "who and the moment before", "register", "needs"].every((key) => !String(fields[key] ?? "").trim());
+  return !text.trim() || (Object.keys(fields).length >= 10 && blank);
+}
+
+// Where a run keeps what it is building for: the brief of a build, the decisions of an improvement.
+const BRIEFS = ["BRIEF.md", path.join(".pomeranian", "BRIEF.md"), path.join(".pomeranian", "decisions.md")];
+
+/**
+ * --find: the pieces for the words asked. With the run's brief (--for <file>, else the one in
+ * this folder), a piece of a tool the registry does not route for that brief is left out and
+ * named, so a work screen is not offered a showcase effect. The words no answer has are said:
+ * a search by words cannot tell an answer from a namesake, and the reader should know.
+ */
+function found(args) {
+  const at = args.indexOf("--for");
+  const given = at >= 0 ? args[at + 1] : BRIEFS.find((name) => existsSync(name));
+  const want = args.filter((arg, i) => arg !== "--json" && (at < 0 || (i !== at && i !== at + 1))).join(" ");
+  if (!want) {
+    console.error(USAGE);
+    return 2;
+  }
+  if (at >= 0 && (!given || !existsSync(given))) {
+    console.error(`route: no brief at ${given ?? "--for"}; searching without one`);
+  }
+  // A brief that says nothing yet narrows nothing: read as a brief, it would pass for a work screen.
+  const brief = given && existsSync(given) ? readFileSync(given, "utf8") : "";
+  const context = brief && !saysNothing(brief) ? contextOf(brief) : null;
+  const all = pieces();
+  const hits = find(want, all, 5, context);
+  const out = context
+    ? [
+        ...new Set(
+          find(want, all, 5)
+            .filter((hit) => !fits(hit.tool, context))
+            .map((hit) => hit.tool),
+        ),
+      ]
+    : [];
+  if (args.includes("--json")) {
+    console.log(JSON.stringify(hits, null, 2));
+    return 0;
+  }
+  const unmet = asked(want).filter((word) => !hits.some((hit) => hit.met.includes(word)));
+  const notes = [
+    out.length && `Left out, not routed for this brief (${given}): ${out.join(", ")}.`,
+    hits.length && unmet.length && `No answer above has: ${unmet.join(", ")}. If that is the point, ask for it alone.`,
+  ].filter(Boolean);
+  console.log(
+    hits.length
+      ? [...hits.map(pieceLine), ...notes].join("\n")
+      : `route: nothing in the tools or the guide answers "${want}"; say it in other words`,
+  );
+  return 0;
+}
 
 /** The catalogue commands (--find, --tool, --table, --effects): their exit status, or null for a brief. */
 function catalogue(argv) {
-  if (argv[0] === "--find") {
-    const want = argv
-      .slice(1)
-      .filter((arg) => arg !== "--json")
-      .join(" ");
-    if (!want) {
-      console.error(USAGE);
-      return 2;
-    }
-    const hits = find(want);
-    if (argv.includes("--json")) console.log(JSON.stringify(hits, null, 2));
-    else console.log(hits.length ? hits.map(pieceLine).join("\n") : `route: nothing in the tools answers "${want}"; say it in other words`);
-    return 0;
-  }
+  if (argv[0] === "--find") return found(argv.slice(1));
   if (argv[0] === "--tool") {
-    const cards = REGISTRY.filter((t) => !argv[1] || t.id === argv[1] || t.part === argv[1]);
+    // A name a tool had before (a skill since merged into another) finds the tool it became.
+    const known = argv[1] && (registryTool(argv[1])?.id ?? argv[1]);
+    const cards = REGISTRY.filter((t) => !known || t.id === known || t.part === known);
     if (!cards.length) {
       console.error(`route: no tool or part ${argv[1]} in assets/tools.json`);
       return 2;
@@ -92,6 +143,11 @@ function catalogue(argv) {
   }
   if (argv[0] === "--effects") {
     const kind = argv[1];
+    const kinds = [...new Set(EFFECTS.map((x) => x.kind))];
+    if (kind && !kinds.includes(kind)) {
+      console.error(`route: no effects of kind ${kind}; the kinds are ${kinds.join(", ")}`);
+      return 2;
+    }
     for (const e of EFFECTS.filter((x) => !kind || x.kind === kind))
       console.log(`${e.kind.padEnd(8)} ${e.name.padEnd(19)} ${e.tool}${e.also ? ` (or ${e.also})` : ""}: ${e.practice}. Not: ${e.not}`);
     return 0;
@@ -115,6 +171,13 @@ function main(argv) {
     text = readFileSync(rest[0], "utf8");
   } catch (error) {
     console.error(`route: ${rest[0]} cannot be read (${error.message})`);
+    return 2;
+  }
+  // Nothing is routed, and no lead is briefed, from a brief that says nothing yet.
+  if (saysNothing(text)) {
+    console.error(
+      `route: ${rest[0]} is ${text.trim() ? "still the template, no line filled" : "empty"}: nothing can be routed from it. Fill what is known (Asked, who it is for, Register, Needs), then route it.`,
+    );
     return 2;
   }
   // The version first, and a mixed or replaced install stops here, before anything is built on it.
@@ -226,7 +289,8 @@ function printNotInstalled(list) {
  */
 function doneWhen(routing, briefFile) {
   return [
-    `Done when this says valid: node scripts/result-check.mjs .pomeranian/result.json --draft --brief ${briefFile}`,
+    // Whole paths, quoted: the line runs as printed, from any folder.
+    `Done when this says valid: node ${quoted(path.join(HERE, "result-check.mjs"))} ${quoted(path.join(briefProject(briefFile), ".pomeranian", "result.json"))} --draft --brief ${quoted(path.resolve(briefFile))}`,
     "  It writes the record itself. Plan what it holds the run to into the build:",
     `  - the last measure exits 0${routing.surface === "public page" ? ", run with --page" : ""};`,
     `  - each Required tool shaped the build (the lead's by the lead), or is left out with "brief: <the brief's words>" or "not installed";`,

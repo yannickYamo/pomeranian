@@ -5,6 +5,9 @@ import { realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 /** True when the module at `url` (its import.meta.url) is the script node was started with. */
+/** `text` as one word of a shell command: as it is when plain, in single quotes when it has a space or a sign. */
+export const quoted = (text) => (/^[\w@%+=:,./-]+$/.test(text) ? text : `'${String(text).replace(/'/g, `'\\''`)}'`);
+
 export function isMain(url) {
   if (!process.argv[1]) return false;
   try {

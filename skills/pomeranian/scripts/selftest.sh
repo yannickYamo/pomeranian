@@ -1167,7 +1167,7 @@ echo "$pack" | grep -q "improve.mjs $site --done" || { echo "improve: the steps 
 [ -f "$site/.pomeranian/before/sheet.md" ] || { echo "improve: the baseline was not kept in the project"; status=1; }
 [ -f "$site/.pomeranian/reader.md" ] || { echo "improve: the reader's brief was not written"; status=1; }
 (cd "$work" && node "$here/improve.mjs" "$site" --check >"$outs/improve-check.out" 2>&1)
-grep -q "^Pictures: .pomeranian/shots/" "$outs/improve-check.out" && [ -f "$site/.pomeranian/check.txt" ] && ls "$site/.pomeranian/shots" | grep -q "png$" || { echo "improve --check: the check, its record or its pictures are missing"; status=1; }
+grep -q "^Pictures: [1-9][0-9]* in .pomeranian/shots/" "$outs/improve-check.out" && [ -f "$site/.pomeranian/check.txt" ] && ls "$site/.pomeranian/shots" | grep -q "png$" || { echo "improve --check: the check, its record or its pictures are missing"; status=1; }
 # A page that cannot be reached is not a measured page: the hand-over says so and the command fails.
 dead="$(cd "$site" && node "$here/improve.mjs" http://127.0.0.1:9/ --done 2>&1; echo "exit $?")"
 echo "$dead" | grep -q "The final page was NOT measured" && echo "$dead" | grep -q "^exit 1" || { echo "improve --done: an unreachable page was handed over as measured"; status=1; }

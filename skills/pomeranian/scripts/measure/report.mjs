@@ -46,8 +46,13 @@ function closing(report) {
     console.log(`\nOnly the page as loaded was measured. ${untried} button(s) open states that were not: add --steps to walk them.`);
   }
   const unseen = report.stepped ? "wrong destinations, copy" : "states behind a press, wrong destinations, copy";
+  // The totals count a check once for each width and state it fails in; a baseline counts it once.
+  const distinct = (level) =>
+    new Set(report.widths.flatMap(({ states }) => Object.values(states).flatMap((result) => Object.keys(result[level])))).size;
+  const once = distinct("fail") < report.fail || distinct("warn") < report.warn;
+  const each = once ? ` (counted at each width and state: ${distinct("fail")} and ${distinct("warn")} distinct)` : "";
   console.log(
-    `\n${report.fail} failing check(s), ${report.warn} warning(s). Not measured here: ${unseen}, the outcome vocabulary, taste. See optional/verify.md.`,
+    `\n${report.fail} failing check(s), ${report.warn} warning(s)${each}. Not measured here: ${unseen}, the outcome vocabulary, taste. See optional/verify.md.`,
   );
 }
 
