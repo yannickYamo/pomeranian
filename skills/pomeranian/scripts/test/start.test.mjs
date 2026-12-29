@@ -88,3 +88,13 @@ test("a named bar is weighed in kind, and a showcase leads edge to edge", () => 
   assert.match(bar, /come from this subject's own world/);
   assert.match(showcase, /^Showcase: the first screen leads with the world edge to edge/);
 });
+
+test("a tool the brief's Tools line names that the router does not know is said", async () => {
+  const { toolNotes } = await import("../measure/start.mjs");
+  assert.deepEqual(toolNotes({ tools: "motion: gsap-core (the scroll story); charts: floor (two bars)" }), []);
+  assert.deepEqual(toolNotes({ tools: "" }), []);
+  assert.deepEqual(toolNotes({ tools: "whatever fits the page best" }), []);
+  const [note] = toolNotes({ tools: "motion: framer-wizardry (it looked good); look: Taste" });
+  assert.match(note, /names "framer-wizardry": no tool this router knows/);
+  assert.doesNotMatch(note, /Taste/);
+});

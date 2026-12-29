@@ -20,7 +20,7 @@
 // Exit: 0; 1 when the page still fails a check or could not be measured; 2 on a usage error.
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { card, markupOf } from "./card.mjs";
@@ -452,6 +452,9 @@ function lead(named, project) {
 function check(named, project) {
   const since = Date.now() - 1000;
   const walk = walkOf(project) ? ["--steps", walkOf(project)] : [];
+  // The pictures of an earlier check show an earlier page: only this check's are kept.
+  const shots = path.join(project, SHOTS);
+  if (existsSync(shots)) for (const name of readdirSync(shots)) if (/\.png$/i.test(name)) rmSync(path.join(shots, name), { force: true });
   const ran = measured(named, [...walk, "--axe", "--shots", SHOTS]);
   // A page that did not answer was not measured either: the one finding is that it did not load.
   const unloaded = /^FAIL page did not load\b/m.test(ran.text);

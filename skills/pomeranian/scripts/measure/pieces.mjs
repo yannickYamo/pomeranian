@@ -214,7 +214,9 @@ const stem = (word) => {
 };
 
 const STOP = new Set(
-  "a an the of on in to for and or with my our your it its is are be that this which what as at by from without see sees".split(" "),
+  "a an the of on in to for and or with my our your it its is are be that this which what as at by from without see sees was were not".split(
+    " ",
+  ),
 );
 // A request's scaffolding ("I want this on the website, done with…") names the ask and its
 // surface, never the piece that answers it: left out of a query that has other words.

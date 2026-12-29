@@ -1,7 +1,7 @@
 # Effects and trends: what the words mean
 
 Written in late 2026; trends date quickly. Use this to recognise an effect when the owner or a reference names
-it. The definitions are standard. A public page or a new product's identity ships one signature effect; a screen used all day takes only motion that serves the task (`tools.md`, "Signature");
+it. A public page or a new product's identity ships one signature effect; a screen used all day takes only motion that serves the task (`tools.md`, "Signature");
 which effect it is, is decided by the five questions at the end, for this subject, and
 by the owner where it matters. For the name of a motion effect, use `animation-vocabulary`.
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.8.6
+
+- **Two new rules.** A table of hundreds or thousands of rows draws only the rows in view, and search and filter still cover all. A search across the whole product opens from one key, takes names, ids and actions, and lands on the thing itself.
+- **A tool the brief names that the router does not know is said.** A name on the brief's Tools line that is no tool in the registry was passed over in silence; the router now names it, since such a choice is neither routed nor checked.
+- **Only this check's pictures are kept.** `improve.mjs --check` clears the pictures of the check before it, so the folder never shows an earlier page beside the current one.
+- **Searches that missed.** "Not found" finds the rule for it, a logo strip that loops is found as a marquee, and a text reveal letter by letter is found as kinetic type.
+
 ## 3.8.5
 
 - **Taste 2.6 is understood, and so is the Taste before it.** Taste 2.6 renamed its scripts and folded most of its references into its skill file. A tool's card now names each step by the file the installed copy has: `style.mjs` and `look.mjs` on 2.6, `draw.mjs` and `inspect.mjs` before. The scan runs whichever check is there, and a result made with one layout is read correctly on a machine with the other. The guide says "Taste's deal" and "Taste's check", and the router names the file.

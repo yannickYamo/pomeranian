@@ -2,8 +2,7 @@
 
 A visual earns its place when it explains something faster than words: how the product
 works, where it sits among a team's tools, what changes for the customer.
-Decoration is not a reason. This file picks the visual from that job, starts it
-from a proven block or a tool in `tools.md`, and checks it.
+Decoration is not a reason.
 
 ## 1. Start from the sentence
 

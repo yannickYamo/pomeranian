@@ -6,7 +6,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { draftHouse, hasHouse, houseOf } from "../house.mjs";
-import { readBrief } from "./routing.mjs";
+import { readBrief, registryTool } from "./routing.mjs";
 
 const COUNT = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
 // Past this many screens, the system and the first few are shown before the rest is built.
@@ -89,8 +89,24 @@ export function budgetNote({ page, component }, minutes, measures) {
 }
 
 /** The lines a run reads first, from the brief's fields and the project's house. */
+/**
+ * The names on the brief's Tools line ("motion: gsap-core (the scroll story); charts: floor")
+ * that are no tool the router knows: said, since such a choice is neither routed nor checked.
+ */
+export function toolNotes(fields) {
+  const unknown = String(fields.tools ?? "")
+    .split(/[;\n]/)
+    .map((part) => /^[^:]+:\s*([^(,]+)/.exec(part)?.[1]?.trim() ?? "")
+    .filter((name) => name && name.split(/\s+/).length <= 3 && !/^(the )?floor$|^none$/i.test(name) && !registryTool(name));
+  return unknown.length
+    ? [
+        `  The brief's Tools line names ${unknown.map((name) => `"${name}"`).join(", ")}: no tool this router knows, so not routed or checked. Use the registry's name (route.mjs --tool <part> lists them), or say in the hand-over why it was used.`,
+      ]
+    : [];
+}
+
 export function startNotes(fields, house) {
-  return [houseNote(house, fields), ...capNotes(fields), ...barNotes(fields), ...checkpointNote(fields)];
+  return [houseNote(house, fields), ...capNotes(fields), ...barNotes(fields), ...checkpointNote(fields), ...toolNotes(fields)];
 }
 
 const BRIEFS = [".pomeranian/BRIEF.md", ".pomeranian/brief.md", "BRIEF.md", "brief.md"];
