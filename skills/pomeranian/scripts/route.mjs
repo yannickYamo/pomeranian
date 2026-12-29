@@ -37,8 +37,8 @@ import { fileURLToPath } from "node:url";
 import { houseOf } from "./house.mjs";
 import { quoted } from "./measure/main.mjs";
 import { startCheck } from "./version.mjs";
-import { contextOf, EFFECTS, PRINCIPLES, readBrief, REGISTRY, registryTool, route, STAGES, toolCard } from "./measure/routing.mjs";
-import { budgetNote, startNotes } from "./measure/start.mjs";
+import { BRIEFS, contextOf, EFFECTS, PRINCIPLES, readBrief, REGISTRY, registryTool, route, STAGES, toolCard } from "./measure/routing.mjs";
+import { budgetNote, startNotes, toolNotes } from "./measure/start.mjs";
 import { asked, find, fits, pieces } from "./measure/pieces.mjs";
 import { CHECKS } from "./measure/effect-reading.mjs";
 import { noted } from "./measure/journal.mjs";
@@ -74,7 +74,7 @@ function saysNothing(text) {
 }
 
 // Where a run keeps what it is building for: the brief of a build, the decisions of an improvement.
-const BRIEFS = ["BRIEF.md", path.join(".pomeranian", "BRIEF.md"), path.join(".pomeranian", "decisions.md")];
+const HELD = [...BRIEFS, path.join(".pomeranian", "decisions.md")];
 
 /**
  * --find: the pieces for the words asked. With the run's brief (--for <file>, else the one in
@@ -87,7 +87,7 @@ const SEVERAL = 5;
 
 function found(args) {
   const at = args.indexOf("--for");
-  const given = at >= 0 ? args[at + 1] : BRIEFS.find((name) => existsSync(name));
+  const given = at >= 0 ? args[at + 1] : HELD.find((name) => existsSync(name));
   const want = args.filter((arg, i) => arg !== "--json" && (at < 0 || (i !== at && i !== at + 1))).join(" ");
   if (!want) {
     console.error(USAGE);
@@ -192,7 +192,8 @@ function main(argv) {
   if (!json && !startCheck(projectOf(rest[0]))) return 2;
   const routing = route(text, undefined, ask, baselineOf(projectOf(rest[0])));
   if (json) {
-    console.log(JSON.stringify(routing, null, 2));
+    // What the brief names that the router cannot act on is part of the plan, as in the text.
+    console.log(JSON.stringify({ ...routing, notes: toolNotes(readBrief(text)).map((note) => note.trim()) }, null, 2));
     return 0;
   }
   const missing = routing.tools.filter((t) => !t.installed).length + routing.notInstalled.length;

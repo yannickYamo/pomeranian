@@ -218,7 +218,7 @@
     {
       "name": "kinetic type",
       "kind": "type",
-      "words": ["kinetic type", "kinetic typography", "moving type", "animated headline", "text animation", "split text"],
+      "words": ["kinetic type", "kinetic typography", "moving type", "animated headline", "text animation", "split text", "text reveal", "letter by letter"],
       "tool": "GSAP",
       "skill": "gsap-plugins",
       "practice": "the words move as the message, once; readable at every frame; still under reduced motion",
@@ -417,7 +417,7 @@
     {
       "name": "logo marquee",
       "kind": "layout",
-      "words": ["marquee", "logo wall", "logo carousel", "logo strip", "scrolling logos"],
+      "words": ["marquee", "logo wall", "logo carousel", "logo strip", "scrolling logos", "infinite logo loop"],
       "tool": "floor",
       "practice": "real customers only, paused on hover and under reduced motion",
       "not": "invented logos"

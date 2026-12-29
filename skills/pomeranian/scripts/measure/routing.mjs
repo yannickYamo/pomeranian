@@ -13,6 +13,12 @@ import { momentsServed, withMoments } from "./moments.mjs";
  * dropped. A label without bold or without a list marker ("- Job: …", "Register: …") reads
  * the same, so a brief filled loosely still routes.
  */
+// Where a project's brief is, in the order looked: the project's own BRIEF.md, then the run's folder, then the names used before.
+export const BRIEFS = ["BRIEF.md", path.join(".pomeranian", "BRIEF.md"), path.join(".pomeranian", "brief.md"), "brief.md"];
+
+/** The brief of the project in `folder`, or null. */
+export const briefIn = (folder) => BRIEFS.map((name) => path.join(folder, name)).find((file) => existsSync(file)) ?? null;
+
 export function readBrief(text) {
   const fields = {};
   let key = null;
@@ -332,7 +338,6 @@ export const REGISTRY = REGISTRY_FILE.tools.map((card) =>
 );
 export const PRINCIPLES = REGISTRY_FILE.principles;
 export const ARTIFACTS = REGISTRY_FILE.artifacts;
-export const SIGNALS = REGISTRY_FILE.signals.map((x) => x.id);
 
 const norm = (name) =>
   String(name)
@@ -367,7 +372,6 @@ function callable(file) {
 }
 
 /** Installed tools deliberately not conducted, each with why (assets/tools.json). */
-export const EXCLUDED = REGISTRY_FILE.excluded;
 
 // Every field a registry entry may have; the card shows each, so none is declared and unread.
 export const FIELDS = [

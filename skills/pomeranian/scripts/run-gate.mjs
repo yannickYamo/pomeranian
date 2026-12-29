@@ -214,8 +214,9 @@ function record(files, cwd, released = null) {
       path.join(dir, "tool-use.json"),
       `${JSON.stringify({ at: new Date().toISOString(), ...(released && { released_unproven: released }), cost: costSoFar(files), proof, agents }, null, 1)}\n`,
     );
-  } catch {
-    // the record is a convenience; the gate never fails on it
+  } catch (error) {
+    // The gate never fails on its record, and says so: a result read later would call the tool use unproven.
+    console.error(`run-gate: ${path.join(dir, "tool-use.json")} was not written (${error.code ?? error.message})`);
   }
 }
 

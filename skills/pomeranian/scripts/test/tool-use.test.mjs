@@ -107,7 +107,7 @@ test("a tool call whose result is an error proves nothing", () => {
 test("a section the routing applies to a skill that ran is a claim, proven by a read of any one of its files", () => {
   const dir = mkdtempSync(path.join(os.tmpdir(), "pomeranian-sections-"));
   mkdirSync(path.join(dir, ".pomeranian"));
-  writeFileSync(path.join(dir, ".pomeranian/brief.md"), "- **Register:** public page\n- **Needs:** picture\n");
+  writeFileSync(path.join(dir, "BRIEF.md"), "- **Register:** public page\n- **Needs:** picture\n");
   const file = path.join(dir, ".pomeranian/result.json");
   const need = claimed({ tools: [{ tool: "design-taste-frontend", ran: true }] }, file, () => true);
   // Whichever layout of the tool this machine has, a routed section in a file of its own is a claim,

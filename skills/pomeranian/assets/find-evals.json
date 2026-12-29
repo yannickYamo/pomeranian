@@ -171,6 +171,10 @@
         [
           "transitions-dev",
           "texts reveal"
+        ],
+        [
+          "*",
+          "effect: kinetic type"
         ]
       ],
       "online": true
@@ -205,6 +209,10 @@
         [
           "*",
           "hand-drawn"
+        ],
+        [
+          "design-taste-frontend",
+          "brush-underline"
         ]
       ],
       "online": true
@@ -995,6 +1003,26 @@
         [
           "pomeranian",
           "notifications"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "a table with thousands of rows",
+      "accept": [
+        [
+          "pomeranian",
+          "3. tables"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "search across the whole product",
+      "accept": [
+        [
+          "pomeranian",
+          "a search across the whole product"
         ]
       ],
       "online": true

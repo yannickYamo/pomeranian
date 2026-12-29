@@ -64,6 +64,8 @@ table (`blocks/data-table`) and a settings page with every failed save
   infinite scroll above a footer.
 - Narrow: each row restacks as a labelled card, or the table scrolls in its own frame
   with the first column held.
+- A table of hundreds or thousands of rows draws only the rows in view (virtualised);
+  search and filter still cover all.
 - Long text is cut in the cell with the whole text reachable, and the header stays in
   view while the rows scroll.
 

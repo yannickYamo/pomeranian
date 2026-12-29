@@ -59,4 +59,9 @@ test("a check found only in states the baseline never read is not charged to the
   assert.deepEqual(change.added, ["a new fault"]);
   assert.deepEqual(change.unread, ["text contrast"]);
   assert.match(comparedText(change), /In states the baseline did not read \(1\), there before or not is unknown.*: text contrast/);
+  // The count says how much of it is in the states both read: like is compared with like.
+  const failing = change.counts.find((row) => row.label === "Failing checks");
+  assert.deepEqual([failing.before, failing.after, failing.alike], [0, 2, 1]);
+  assert.match(comparedText(change), /failing checks 0 → 2 \(1 in the states the baseline read\)/);
+  assert.doesNotMatch(comparedText(compared(was, was)), /in the states the baseline read/);
 });

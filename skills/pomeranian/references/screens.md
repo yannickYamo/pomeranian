@@ -81,8 +81,10 @@ On a screen reached by a deep link, a newcomer can say within seconds:
 A page changed without a load (a route in a single-page app) sets its own title and
 moves focus to its heading.
 
-Navigation labels are in the customer's words. The frequent destination is one level
-deep. Past about 50 items, search leads and browsing follows.
+- Navigation labels are in the customer's words. The frequent destination is one level
+  deep. Past about 50 items, search leads and browsing follows.
+- **A search across the whole product** opens from one key, takes names, ids and
+  actions, and lands on the thing itself.
 
 ## 6. The answer and the report
 - One headline, said once: icon, word, and the count of things to act on, with what it
@@ -127,7 +129,7 @@ Built with the component, not after. A design with only its happy state is not d
 - **Empty** says what belongs here and offers one action. **Error** says what happened,
   what was kept and the next step, at the place. **Success** is said once, where it happened.
   The walk forces them on each screen's data (`scripts/fragments/failure-states.mjs`).
-- **No permission** and **not found** each say which it is, who can open it and the
+- **No permission, not found:** each says which it is, who can open it and the
   way back.
 - **Stale**, **held** (an earlier moment, never rewritten by a control) and **stopped**
   (with how long ago) are states too.

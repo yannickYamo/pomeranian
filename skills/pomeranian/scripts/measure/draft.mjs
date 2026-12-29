@@ -3,6 +3,7 @@
 // skills loaded. Writing these by hand cost more turns than the judgment the result is for,
 // so only that is left to the agent: the verdict's words, the open items, each tool's receipt.
 
+import { readJson } from "./main.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { required, verdictOf } from "./result-rules.mjs";
@@ -20,14 +21,6 @@ export const YOURS = [
 ].join("; ");
 // The run gate's record of the skills and commands a session loaded: the receipt of a tool it saw run.
 const SEEN = path.join(".pomeranian", "tool-use.json");
-
-const readJson = (file) => {
-  try {
-    return JSON.parse(fs.readFileSync(file, "utf8"));
-  } catch {
-    return null;
-  }
-};
 
 /**
  * What the agent already wrote in `file`. A result that is there but does not parse (a

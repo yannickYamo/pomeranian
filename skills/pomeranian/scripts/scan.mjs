@@ -146,6 +146,16 @@ async function main(argv) {
   const flags = new Set(["--widths", "--out"]);
   const target = argv.find((arg, at) => !arg.startsWith("--") && !flags.has(argv[at - 1]));
   const widths = argv.includes("--widths") ? argv[argv.indexOf("--widths") + 1] : "1440,390";
+  const known = new Set([...flags, "--page"]);
+  const odd = argv.filter((arg) => arg.startsWith("--") && !known.has(arg));
+  if (argv.includes("--help") || argv.includes("-h")) {
+    console.log(USAGE);
+    return 0;
+  }
+  if (odd.length) {
+    console.error(`scan: no such flag: ${odd.join(", ")}.\n${USAGE}`);
+    return 2;
+  }
   const lacking = [...flags].find((name) => argv.includes(name) && !argv[argv.indexOf(name) + 1]);
   if (lacking || !/^\d+(,\d+)*$/.test(widths)) {
     console.error(`scan: ${lacking ? `${lacking} needs a value` : `--widths takes sizes in px, as 1440,390: not ${widths}`}.\n${USAGE}`);

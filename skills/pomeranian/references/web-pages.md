@@ -1,8 +1,7 @@
 # Public pages: landing, marketing, pricing, first run
 
 For a page whose reader has not chosen the product yet, and for the first minutes after
-they have. `screens.md` is for the tool itself. The look comes from the
-project's brand, else from `look.md`; this file is what the page must say and
+they have. This file is what the page must say and
 do, whatever it looks like.
 
 A company in brackets is where a figure comes from; it is a reason to try the rule,

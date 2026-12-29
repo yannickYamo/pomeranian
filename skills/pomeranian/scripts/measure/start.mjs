@@ -3,10 +3,9 @@
 // the brief withheld, and many screens built before anyone saw the first. Each is named
 // here, at the start, from the brief's own lines and the project's files.
 
-import { existsSync, readFileSync } from "node:fs";
-import path from "node:path";
+import { readFileSync } from "node:fs";
 import { draftHouse, hasHouse, houseOf } from "../house.mjs";
-import { readBrief } from "./routing.mjs";
+import { briefIn, readBrief, registryTool } from "./routing.mjs";
 
 const COUNT = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
 // Past this many screens, the system and the first few are shown before the rest is built.
@@ -89,16 +88,30 @@ export function budgetNote({ page, component }, minutes, measures) {
 }
 
 /** The lines a run reads first, from the brief's fields and the project's house. */
-export function startNotes(fields, house) {
-  return [houseNote(house, fields), ...capNotes(fields), ...barNotes(fields), ...checkpointNote(fields)];
+/**
+ * The names on the brief's Tools line ("motion: gsap-core (the scroll story); charts: floor")
+ * that are no tool the router knows: said, since such a choice is neither routed nor checked.
+ */
+export function toolNotes(fields) {
+  const unknown = String(fields.tools ?? "")
+    .split(/[;\n]/)
+    .map((part) => /^[^:]+:\s*([^(,]+)/.exec(part)?.[1]?.trim() ?? "")
+    .filter((name) => name && name.split(/\s+/).length <= 3 && !/^(the )?floor$|^none$/i.test(name) && !registryTool(name));
+  return unknown.length
+    ? [
+        `  The brief's Tools line names ${unknown.map((name) => `"${name}"`).join(", ")}: no tool this router knows, so not routed or checked. Use the registry's name (route.mjs --tool <part> lists them), or say in the hand-over why it was used.`,
+      ]
+    : [];
 }
 
-const BRIEFS = [".pomeranian/BRIEF.md", ".pomeranian/brief.md", "BRIEF.md", "brief.md"];
+export function startNotes(fields, house) {
+  return [houseNote(house, fields), ...capNotes(fields), ...barNotes(fields), ...checkpointNote(fields), ...toolNotes(fields)];
+}
 
 /** The start notes of the project in `folder`, from its brief; none when it has no brief. Never throws. */
 export function briefNotes(folder) {
   try {
-    const brief = BRIEFS.map((name) => path.join(folder, name)).find((file) => existsSync(file));
+    const brief = briefIn(folder);
     // Once a build is being measured, the files it wrote are no evidence of a house: only the brief's lines are read.
     const fields = brief ? readBrief(readFileSync(brief, "utf8")) : {};
     // A brief of this skill has its Asked and Screens lines; any other brief.md is not ours to read.

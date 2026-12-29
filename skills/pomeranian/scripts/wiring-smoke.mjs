@@ -40,11 +40,11 @@ const BRIEF = `# Brief: Lantern Hall
 - scope: one first screen only (the hero with the line-up and the reserve action), static HTML and CSS in index.html
 - direction: warm, hand-lettered poster world; the signature is the poster itself
 `;
-writeFileSync(path.join(dir, ".pomeranian/brief.md"), BRIEF);
+writeFileSync(path.join(dir, "BRIEF.md"), BRIEF);
 
 const session = randomUUID();
 const prompt = [
-  "Build the brief in .pomeranian/brief.md with the pomeranian agent (pomeranian:pomeranian).",
+  "Build the brief in BRIEF.md with the pomeranian agent (pomeranian:pomeranian).",
   "Keep it to the one screen it scopes: no framework, index.html served by `npx serve`.",
   "Run the whole path, the end-of-build review included, and finish with the result check.",
 ].join(" ");
@@ -91,7 +91,7 @@ const missing = REQUIRED.filter((s) => !used.has(s));
 function recordProblems() {
   const result = path.join(dir, ".pomeranian/result.json");
   if (!existsSync(result)) return ["no .pomeranian/result.json"];
-  const brief = path.join(dir, ".pomeranian/brief.md");
+  const brief = path.join(dir, "BRIEF.md");
   const checked = spawnSync(
     "node",
     [path.join(path.dirname(fileURLToPath(import.meta.url)), "result-check.mjs"), result, "--brief", brief],

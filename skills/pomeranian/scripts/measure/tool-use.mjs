@@ -4,7 +4,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { lastSteps } from "./review-card.mjs";
-import { registryTool, route, sameTool } from "./routing.mjs";
+import { briefIn, registryTool, route, sameTool } from "./routing.mjs";
 
 const SCRIPTS = [
   "route.mjs",
@@ -172,8 +172,9 @@ const stem = (file) => path.basename(file.trim(), ".md");
  * A section that hands to another tool is that tool's to prove.
  */
 function sectionClaims(result, resultFile, installed) {
-  const brief = path.join(path.dirname(resultFile), "brief.md");
-  if (!existsSync(brief)) return [];
+  // The result is kept in the project's .pomeranian: the brief is the project's, wherever it keeps it.
+  const brief = briefIn(path.dirname(path.dirname(path.resolve(resultFile))));
+  if (!brief) return [];
   const ran = (result.tools ?? []).filter((t) => t.ran);
   return route(readFileSync(brief, "utf8")).tools.flatMap((row) => {
     const card = registryTool(row.tool);

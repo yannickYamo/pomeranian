@@ -23,6 +23,13 @@ import { stampOf, VERSION } from "./version.mjs";
 
 const here = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // A copy of the repository can be checked instead (the selftest plants faults in one).
+if (process.argv[2]?.startsWith("-") || (process.argv[2] && !existsSync(process.argv[2]))) {
+  const help = ["--help", "-h"].includes(process.argv[2]);
+  console[help ? "log" : "error"](
+    `${help ? "" : `structure: ${process.argv[2]} is not a folder. `}usage: node structure.mjs [<repo or skill folder>]   (POMERANIAN_WORDS=1 prints the guide's word count)`,
+  );
+  process.exit(help ? 0 : 2);
+}
 const repo = process.argv[2] ? path.resolve(process.argv[2]) : path.resolve(here, "../..");
 // The skill folder installed on its own (copied into an agent's skills folder) has no
 // repository around it: then only this skill is read, never the folders beside it.

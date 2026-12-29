@@ -1,6 +1,6 @@
 {
   "name": "pomeranian",
-  "version": "3.8.5",
+  "version": "3.8.6",
   "private": true,
   "description": "The measuring script of the Pomeranian design skill.",
   "license": "MIT",
@@ -11,7 +11,7 @@
   "scripts": {
     "measure": "node scripts/measure.mjs",
     "test": "npm run test:unit && bash scripts/selftest.sh",
-    "test:unit": "node --test \"scripts/test/*.test.mjs\"",
+    "test:unit": "node scripts/test/run.mjs",
     "lint": "eslint scripts && prettier --check \"scripts/**/*.mjs\""
   },
   "dependencies": {
