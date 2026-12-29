@@ -1192,5 +1192,7 @@ else
   echo "good.html failed:"; grep "^FAIL" "$out"; status=1
 fi
 
+# The README says how many faults are planted: a fault added or removed here is counted there too.
+[ "$count" -eq 70 ] || { echo "selftest: $count named lines are planted, and the README says 70: change both together"; status=1; }
 [ "$status" -eq 0 ] && echo "selftest: bad.html, rules.html and form.html trip $count named lines, the scale, empty-page, stepped-state, walk-budget, dark, answer, seen, look, edge, ready, loading, picture, inventory, recording, steps-history, flags, config, media, pixels, failure-states, one-look, fake-input, agent-walk, scripted-walk, reach, summary, axe, trace, receipts, result status, tool ledger, no-progress and selection checks fire, good.html raises nothing"
 exit "$status"

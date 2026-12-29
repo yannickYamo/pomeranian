@@ -56,8 +56,8 @@ To use a block or micro-interaction in another app, bring:
 
 ## Proven blocks and micro-interactions
 
-Seventeen pieces: thirteen adapted from better-design (MIT, credited in `THIRD_PARTY.md`),
-one original data table and three original scenes (`visuals.md` picks among them). For an app screen, start from the block
+Twenty-one pieces: thirteen adapted from better-design (MIT, credited in `THIRD_PARTY.md`),
+one original data table and seven original scenes (`visuals.md` picks among them). For an app screen, start from the block
 whose job matches before composing from controls. The only new dependency is `motion` at
 exactly 12.43.0, plus three.js for the diorama and the shapes, and `@react-three/rapier` for the shapes alone; every colour, radius, shadow and font
 comes from the theme, and every duration and spring from `src/lib/motion.ts`.

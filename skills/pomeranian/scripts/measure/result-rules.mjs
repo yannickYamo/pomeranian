@@ -2,6 +2,7 @@
 // fields that cannot be true together, and claims its receipts do not back. Kept apart
 // from the command so each rule is tested on its own.
 
+import { readJson, verdictOf as verdictIn } from "./main.mjs";
 import { lastSteps, reviewCard } from "./review-card.mjs";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
@@ -76,16 +77,9 @@ const isFile = (at) => {
 // Read from the folder the check runs in, else beside the result.
 const locator = (resultFile) => (file) =>
   typeof file === "string" && file.trim() ? [path.resolve(file), path.resolve(path.dirname(resultFile), file)].find(isFile) : undefined;
-const readJson = (at) => {
-  try {
-    return at && JSON.parse(fs.readFileSync(at, "utf8"));
-  } catch {
-    return null;
-  }
-};
 const sha256 = (at) => createHash("sha256").update(fs.readFileSync(at)).digest("hex");
 // The verdict a judge's report opens with: "Verdict: ship" or "Verdict: not yet".
-export const verdictOf = (at) => /^[\s*#>_]*verdict\W*(ship|not yet)\b/im.exec(fs.readFileSync(at, "utf8"))?.[1].toLowerCase();
+export const verdictOf = (at) => /^(ship|not yet)\b/i.exec(verdictIn(fs.readFileSync(at, "utf8")) ?? "")?.[1].toLowerCase();
 
 /** Claims the receipts do not back. `journey`, when the caller names one, is the steps file the measure must have walked. */
 export function unbacked(result, resultFile, journey) {

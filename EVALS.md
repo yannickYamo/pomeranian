@@ -70,7 +70,7 @@ Each comparison asks two questions, in this order: which serves you better (what
 
 ## Tool selection: a scorer self-check
 
-`scripts/selection-eval.mjs` scores picks against `skills/pomeranian/assets/routing-cases.json`: 16 cases, 10 labelled by the owner and 6 proposed; a proposed case is listed but not scored until it has a label. It fails on any over-selection or on accuracy under `--min` (0.8). The picks it is tested with, `scripts/fixtures/picks-good.json`, were written by hand from the same labels, so they pass by construction. No case is held out, and no agent writes picks. What it shows is that the scorer counts hits, misses and over-selection correctly; it says nothing yet about how well `references/tools.md` picks.
+`scripts/selection-eval.mjs` scores picks against `skills/pomeranian/assets/routing-cases.json`: 21 cases, 15 labelled by the owner and 6 proposed; a proposed case is listed but not scored until it has a label. It fails on any over-selection or on accuracy under `--min` (0.8). The picks it is tested with, `scripts/fixtures/picks-good.json`, were written by hand from the same labels, so they pass by construction. No case is held out, and no agent writes picks. What it shows is that the scorer counts hits, misses and over-selection correctly; it says nothing yet about how well `references/tools.md` picks.
 
 ## The real eval, after about 20 real runs
 

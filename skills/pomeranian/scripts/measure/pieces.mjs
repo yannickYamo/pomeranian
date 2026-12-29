@@ -220,7 +220,7 @@ const STOP = new Set(
 );
 // A request's scaffolding ("I want this on the website, done with…") names the ask and its
 // surface, never the piece that answers it: left out of a query that has other words.
-const ASK = new Set("we want need done website site".split(" "));
+const ASK = new Set("we want need done website site happen choos".split(" "));
 /** The words of a text, lower case, a plural or a verb ending taken off. */
 export const words = (text) =>
   String(text ?? "")
@@ -273,6 +273,10 @@ export function asked(want) {
 // put two plain words above the one rare word that names the thing.
 const SHARE = 0.2;
 
+// A name that is a sentence joined by hyphens ("brush-underline-draws-under-key-phrases") is the entry's
+// whole description, not a name: its words weigh as a summary's do.
+const SLUG = /(^|: )[a-z0-9]+(-[a-z0-9]+){3,}$/;
+
 export function find(want, all = pieces(), count = 5, context = null) {
   const query = asked(want);
   if (!query.length) return [];
@@ -286,7 +290,8 @@ export function find(want, all = pieces(), count = 5, context = null) {
         // name beats "text" and "animation" in a summary. An answer that has more of what was
         // asked weighs a little more (SHARE): one rare word alone does not beat three plain ones.
         const met = query.filter((w) => title.has(w) || body.has(w));
-        const score = met.reduce((sum, w) => sum + idf(w) ** 3 * (title.has(w) ? 2 : 1), 0) * (met.length / query.length) ** SHARE;
+        const bonus = SLUG.test(piece.title) ? 1 : 2;
+        const score = met.reduce((sum, w) => sum + idf(w) ** 3 * (title.has(w) ? bonus : 1), 0) * (met.length / query.length) ** SHARE;
         return { ...piece, not: piece.not ?? registryTool(piece.tool)?.not ?? "", score: Math.round(score * 100) / 100, met };
       })
       .filter((hit) => hit.score > 0)

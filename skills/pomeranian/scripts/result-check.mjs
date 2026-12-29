@@ -55,7 +55,7 @@ import {
 } from "./measure/result-rules.mjs";
 import { evidenceProblems } from "./measure/evidence.mjs";
 import { effectProblems } from "./measure/effect-reading.mjs";
-import { route } from "./measure/routing.mjs";
+import { briefIn, route } from "./measure/routing.mjs";
 
 const RANK = { blocked: 0, evaluated: 0, unverified: 1, provisional: 2, verified: 3 };
 const USAGE =
@@ -77,8 +77,7 @@ function parse(argv) {
   // A draft is written from the brief: the one named, else the one where a run keeps it.
   // Looked for in the project the result belongs to (the folder above its own), then where the check was typed.
   const above = options.file ? path.resolve(path.dirname(options.file), "..") : ".";
-  if (options.draft && !options.brief)
-    options.brief = [path.join(above, "BRIEF.md"), "BRIEF.md", path.join(".pomeranian", "BRIEF.md")].find((name) => fs.existsSync(name));
+  if (options.draft && !options.brief) options.brief = briefIn(above) ?? briefIn(".") ?? undefined;
   if (options.draft && !options.brief) return { problem: "--draft needs the brief it is drafted from: --brief <BRIEF.md>" };
   if (!options.file || (options.require && !(options.require in RANK && RANK[options.require] >= RANK.provisional))) return null;
   return options;

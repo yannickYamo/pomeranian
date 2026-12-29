@@ -48,6 +48,10 @@ export function parse(argv) {
 }
 
 async function main(argv) {
+  if (argv.includes("--help") || argv.includes("-h")) {
+    console.log(USAGE);
+    return 0;
+  }
   let o;
   try {
     o = parse(argv);

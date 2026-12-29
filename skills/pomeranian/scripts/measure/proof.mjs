@@ -36,9 +36,17 @@ export function compared(before, after) {
   const [was, now] = [named(before), named(after)];
   const read = new Set(before.widths.flatMap(({ states }) => Object.keys(states)));
   const fresh = [...now].filter((key) => !was.has(key));
+  const alike = {
+    ...after,
+    widths: after.widths.map((width) => ({
+      ...width,
+      states: Object.fromEntries(Object.entries(width.states).filter(([state]) => read.has(state))),
+    })),
+  };
   const unread = fresh.filter((key) => statesWith(after, key).every((state) => !read.has(state)));
   return {
-    counts: ROWS.map(([key, label]) => ({ label, before: counts(before)[key], after: counts(after)[key] })),
+    // Beside each count, the same count in the states the baseline read: like compared with like.
+    counts: ROWS.map(([key, label]) => ({ label, before: counts(before)[key], after: counts(after)[key], alike: counts(alike)[key] })),
     fixed: [...was].filter((key) => !now.has(key)),
     open: [...now].filter((key) => was.has(key)),
     added: fresh.filter((key) => !unread.includes(key)),
@@ -47,16 +55,17 @@ export function compared(before, after) {
 }
 
 /** The comparison in a few lines, for the terminal and the hand-over. */
+/** Said only when the walk read states the baseline did not: how many of the count are in the states both read. */
+const among = (row) => (row.alike !== undefined && row.alike !== row.after ? ` (${row.alike} in the states the baseline read)` : "");
+
 export function comparedText({ counts: rows, fixed, open, added, unread = [] }) {
   return [
-    `After: ${rows.map((r) => `${r.label.toLowerCase()} ${r.before} → ${r.after}`).join("; ")}.`,
+    `After: ${rows.map((r) => `${r.label.toLowerCase()} ${r.before} → ${r.after}${among(r)}`).join("; ")}.`,
     `Fixed (${fixed.length}): ${fixed.join(" | ") || "none"}`,
     `Still open (${open.length}): ${open.join(" | ") || "none"}`,
     ...(added.length ? [`New since the baseline (${added.length}), each to fix or to answer for: ${added.join(" | ")}`] : []),
     ...(unread.length
-      ? [
-          `In states the baseline did not read (${unread.length}), there before or not is unknown, and in the counts above: ${unread.join(" | ")}`,
-        ]
+      ? [`In states the baseline did not read (${unread.length}), there before or not is unknown: ${unread.join(" | ")}`]
       : []),
   ].join("\n");
 }
@@ -72,7 +81,7 @@ export function proofPage(title, change, shots) {
   const rows = change.counts
     .map(
       (r) =>
-        `<tr><th scope="row">${r.label}</th><td>${r.before}</td><td class="${r.after < r.before ? "better" : ""}">${r.after}</td></tr>`,
+        `<tr><th scope="row">${r.label}</th><td>${r.before}</td><td class="${r.after < r.before ? "better" : ""}">${r.after}${among(r)}</td></tr>`,
     )
     .join("");
   const slider = shots.before && shots.after;

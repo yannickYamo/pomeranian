@@ -1,7 +1,7 @@
 // The registry's own rules (assets/tools.json), one list for the tests and for a tool being
 // plugged in (scripts/tool-intake.mjs): every field known, every signal, principle and artifact
 // defined, every tool reachable, every artifact a tool takes made by some other.
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -109,6 +109,8 @@ export function sampleBriefs() {
 /** A skills folder where every registry skill is installed: routing judged apart from one machine. */
 export function allInstalled() {
   const dir = mkdtempSync(path.join(tmpdir(), "pomeranian-skills-"));
+  // A sample for one judgement: gone when the command ends.
+  process.once("exit", () => rmSync(dir, { recursive: true, force: true }));
   for (const t of REGISTRY.filter((x) => x.kind === "skill")) {
     mkdirSync(path.join(dir, t.id), { recursive: true });
     writeFileSync(path.join(dir, t.id, "SKILL.md"), `---\nname: ${t.id}\n---\n`);

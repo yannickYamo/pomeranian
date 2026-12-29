@@ -140,6 +140,8 @@ export function fileFor(root, requested) {
   } catch {
     return null;
   }
+  // A hidden file or folder (.env, .git) is never a page's own: not served, wherever the root is.
+  if (name.split("/").some((part) => part.startsWith(".") && part !== "." && part !== ".well-known")) return null;
   const file = path.join(root, name.endsWith("/") ? `${name}index.html` : name);
   if (file !== root && !file.startsWith(root + path.sep)) return null;
   return existsSync(file) && statSync(file).isFile() ? file : null;
@@ -153,13 +155,13 @@ export const listen = (server, port) =>
     server.listen(port, "127.0.0.1", () => resolve(true));
   });
 
+const firstWord = (error) => String(error?.message ?? error).split(/\s/)[0];
+
 /**
  * Serves the folder `target` names on this machine only. Resolves to the page's address and
  * a `close` to call when the command is done. A port in use is skipped for the next one.
  * A project a bundler builds is served from its build (`built` says which, and if it is stale).
  */
-const firstWord = (error) => String(error?.message ?? error).split(/\s/)[0];
-
 export async function serveFolder(target) {
   const { root: project, page } = located(target);
   // The project's folder stays the run's home (its record, its pictures); its build is what is read.

@@ -63,6 +63,8 @@ node pomeranian/skills/pomeranian/scripts/install.mjs --to ~/.agents
 
 Use `--to ~/.codex` for Codex only, or `--to ~/.claude` for Claude Code. Run it again after `git pull` to update.
 
+**The plugin adds three hooks.** Before a file is written it reminds a run that has not routed its brief, once, and it holds a build to a set number of judge agents. When a run stops, it asks for the result record of a routed build, and writes the hand-over of an improvement that was left without one (this one can measure the page, so it may take up to three minutes). A copy installed with `install.mjs` has no hooks.
+
 **Turn on browser measurement.** With Node 22 or later and Chrome, run `npm install` once in the installed `skills/pomeranian` folder. There is no account, and it never connects a service or uses a paid tool unless you ask.
 
 **Optional: use it for every front-end task.** Add two lines to your project's `CLAUDE.md` (Claude Code) or `AGENTS.md` (other agents):
@@ -216,14 +218,16 @@ node scripts/route.mjs scripts/fixtures/brief-public.md --json
 
 The `tools` list explains each selection. The dependency graph shows the tools and steps (`graph.nodes`), what they pass to one another (`graph.edges`) and how they’re grouped by stage (`graph.layers`). Replace the sample path with your own brief to see how the plan changes.
 
-Use `--effects` to list supported effects or `--find` to search by description. Here are two matches from a longer result.
+Use `--effects` to list supported effects or `--find` to search by description. Here are two matches from a longer result, shortened; the order depends on the tools installed.
 
 ```
 $ node scripts/route.mjs --find "dithering animation on text"
 react-bits: React Bits DitherVeil
+    has: dither
     use: npx shadcn@4.24.1 add https://reactbits.dev/r/DitherVeil-TS-TW
     is: A 1-bit dithered photo the cursor burns through to full colour, knitting back cell by cell.
 paper-shaders: effect: dithering
+    has: dither
     not: under small text
 ```
 
@@ -239,7 +243,7 @@ node scripts/measure.mjs https://your-site.example
 
 It checks the page at desktop and phone width, exits with status 1 if a check fails, and ends with the one thing to do next. `--steps <file>` walks a journey state by state; `--agent-walk` proves an agent can use it by role and name alone. To run it on every pull request, see [`ci.md`](skills/pomeranian/optional/ci.md).
 
-**The kit.** 20 proven React pieces on top of the basic controls: a figure that rolls, a submit that shows progress then a check, an undo with a draining ring, a streaming AI reply, a tool approval, a data table, a settings page that survives a dropped connection. Each has every state designed and is measured in CI in light and dark. See the [kit's README](kit/README.md).
+**The kit.** 21 proven React pieces on top of the basic controls: a figure that rolls, a submit that shows progress then a check, an undo with a draining ring, a streaming AI reply, a tool approval, a data table, a settings page that survives a dropped connection. Each has every state designed and is measured in CI in light and dark. See the [kit's README](kit/README.md).
 
 **Calling it from a pipeline or another agent?** It takes a seven-line hand-off, never waits on a person, and returns a verdict with receipts your system can check: [`integrate.md`](skills/pomeranian/optional/integrate.md).
 

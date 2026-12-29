@@ -170,16 +170,28 @@ export async function mengtoSkills(read) {
   const tree = await read(MENGTO_TREE);
   const files = tree.tree.map((t) => t.path).filter((p) => /^agent-skills\/[^/]+\/[^/]+\/SKILL\.md$/.test(p));
   const skills = [];
+  const dropped = [];
   for (const file of files) {
     const [, category, name] = file.split("/");
     if (!MENGTO_KEPT.includes(category)) continue;
     const response = await fetch(MENGTO_RAW + file);
     if (response.ok) skills.push({ category, name, description: frontMatter(await response.text()).description });
+    else dropped.push(`${name} (${response.status})`);
   }
+  // A catalogue read in part is not written as if it were whole.
+  if (dropped.length) throw new Error(`${dropped.length} skill(s) could not be read, so nothing was written: ${dropped.join(", ")}`);
   return skills;
 }
 
-async function main() {
+async function main(argv = []) {
+  // It reads three catalogues over the network and rewrites a file of the skill: never on a mistyped argument.
+  if (argv.length) {
+    const help = argv.includes("--help") || argv.includes("-h");
+    console[help ? "log" : "error"](
+      "usage: node index-remote.mjs   (no arguments: reads the online catalogues and rewrites assets/pieces-remote.json)",
+    );
+    return help ? 0 : 2;
+  }
   const read = async (url) => {
     const response = await fetch(url);
     if (!response.ok) throw new Error(`${url}: ${response.status}`);
@@ -202,6 +214,7 @@ async function main() {
   };
   writeFileSync(OUT, `${JSON.stringify(file, null, 1)}\n`);
   console.log(`${pieces.length} pieces written to assets/pieces-remote.json`);
+  return 0;
 }
 
-if (isMain(import.meta.url)) await main();
+if (isMain(import.meta.url)) process.exitCode = await main(process.argv.slice(2));

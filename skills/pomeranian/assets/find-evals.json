@@ -209,6 +209,10 @@
         [
           "*",
           "hand-drawn"
+        ],
+        [
+          "design-taste-frontend",
+          "brush-underline"
         ]
       ],
       "online": true

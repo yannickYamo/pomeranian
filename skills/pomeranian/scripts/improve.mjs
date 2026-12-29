@@ -28,9 +28,9 @@ import { commissionLine, commissionOf, sessionCalls, sessionRecord } from "./mea
 import { route } from "./measure/routing.mjs";
 import { LEAD_AGENTS, PRODUCT, beforeOf, commission, handOver, productFile, team } from "./measure/lead.mjs";
 import { counts, gathered } from "./measure/before.mjs";
-import { isMain, quoted } from "./measure/main.mjs";
+import { isMain, quoted, readJson, verdictOf, wantsHelp } from "./measure/main.mjs";
 
-export { quoted };
+export { quoted, verdictOf };
 import { readLines } from "./measure/tool-use.mjs";
 import { AFTER_DIR, BEFORE_DIR } from "./measure/options.mjs";
 import { journal, JOURNAL, noted, told } from "./measure/journal.mjs";
@@ -159,13 +159,6 @@ export const projectOf = (target) => {
   return file ? located(file).root : process.cwd();
 };
 
-const readJson = (file) => {
-  try {
-    return JSON.parse(readFileSync(file, "utf8"));
-  } catch {
-    return null;
-  }
-};
 const mtime = (file) => (existsSync(file) ? statSync(file).mtimeMs : 0);
 
 const digest = (file) => createHash("sha256").update(readFileSync(file)).digest("hex");
@@ -233,8 +226,6 @@ export function judgeOf(project) {
   return existsSync(path.join(dir, asked)) ? asked : (readdirSync(dir).find((name) => /^judge.*\.md$/.test(name)) ?? null);
 }
 
-/** The verdict a judge file gives: the words after "Verdict:" on its first such line, marks of emphasis left out; null when it has none. */
-export const verdictOf = (text) => String(text).match(/^[#*>\s]*Verdict\**:?\**\s*(.+?)[*\s]*$/im)?.[1] ?? null;
 const ships = (verdict) => /^ship\b/i.test(verdict ?? "");
 
 /** The reader's verdict file, sealed: its name and a hash of its text, so a later edit shows, and the product as it was read. */
@@ -563,6 +554,10 @@ function hook() {
 
 function main(argv) {
   if (argv.includes("--hook")) return hook();
+  if (wantsHelp(argv)) {
+    console.log(USAGE);
+    return 0;
+  }
   const places = argv.filter((arg) => !arg.startsWith("--"));
   const unknown = argv.filter((arg) => arg.startsWith("--") && !FLAGS.includes(arg));
   // A mistyped flag is not a first call: that would read the page again as its own baseline.

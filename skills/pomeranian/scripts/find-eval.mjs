@@ -33,6 +33,14 @@ export function evaluate(cases = CASES, all = pieces()) {
 }
 
 function main(argv) {
+  const odd = argv.filter((arg, at) => !["--online", "--min"].includes(arg) && argv[at - 1] !== "--min");
+  if (odd.length) {
+    const help = odd.some((arg) => arg === "--help" || arg === "-h");
+    console[help ? "log" : "error"](
+      `${help ? "" : `find-eval: not understood: ${odd.join(" ")}. `}usage: node find-eval.mjs [--online] [--min <rate, 0 to 1>]`,
+    );
+    return help ? 0 : 2;
+  }
   const online = argv.includes("--online");
   const min = Number(argv[argv.indexOf("--min") + 1]) || 0;
   const { rows, rate } = evaluate(online ? CASES.filter((c) => c.online) : CASES);

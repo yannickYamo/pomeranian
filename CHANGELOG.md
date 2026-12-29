@@ -5,6 +5,13 @@
 - **Two new rules.** A table of hundreds or thousands of rows draws only the rows in view, and search and filter still cover all. A search across the whole product opens from one key, takes names, ids and actions, and lands on the thing itself.
 - **A tool the brief names that the router does not know is said.** A name on the brief's Tools line that is no tool in the registry was passed over in silence; the router now names it, since such a choice is neither routed nor checked.
 - **Only this check's pictures are kept.** `improve.mjs --check` clears the pictures of the check before it, so the folder never shows an earlier page beside the current one.
+- **Like is compared with like.** When the closing walk reads states the baseline did not, each count in the proof says how much of it is in the states both read.
+- **A long hyphenated name is read as a description.** A library entry named by a sentence joined with hyphens no longer outranks a component by having every asked word in its "title".
+- **One place for the brief, in every script.** The router, the start notes, the result check and the proof of a routed section now look for the brief in the same places in the same order, the project's `BRIEF.md` first. The proof of a routed section had still looked only in `.pomeranian/brief.md`.
+- **Every script answers `--help` and stops on a flag it does not know.** `scan.mjs`, `find-eval.mjs`, `structure.mjs`, `improve.mjs`, `effect-check.mjs`, `tune.mjs` and `index-remote.mjs`, which before read three online catalogues and rewrote its file whatever it was given. A catalogue read in part is no longer written.
+- **The measure's server serves no hidden file.** A path with a part that starts with a dot (`.env`, `.git`) is not served, wherever the served folder is.
+- **`route.mjs --json` carries the brief's notes.** A tool the brief names that the router does not know is in the plan as well as in the text.
+- **Housekeeping.** The unit tests remove the scratch folders they make. One reader of a judge's verdict and one of a JSON file, where there were two and three. The README says what the plugin's hooks do, and the kit's count is the same everywhere.
 - **Searches that missed.** "Not found" finds the rule for it, a logo strip that loops is found as a marquee, and a text reveal letter by letter is found as kinetic type.
 
 ## 3.8.5
