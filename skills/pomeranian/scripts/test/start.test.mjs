@@ -27,7 +27,10 @@ test("the Means line is shown as written, and an empty one counts as refused", (
   assert.match(startNotes({}, none)[1], /^Capped: the brief's Means line is empty/);
   // Shown, never interpreted: "no image generation needed" and "no image generation" differ by a word.
   for (const line of ["installs allowed; no image generation", "fonts downloaded. No image generation needed.", "image generation: no"])
-    assert.match(startNotes({ means: line }, none)[1], new RegExp(`^Means: ${line.replace(/[.]/g, "\\.")} What it withholds`));
+    assert.match(
+      startNotes({ means: line }, none)[1],
+      new RegExp(`^Means: ${line.replace(/\.$/, "").replace(/[.]/g, "\\.")}\\. What it withholds`),
+    );
 });
 
 test("the screens line opens with its count: a number and its noun", () => {

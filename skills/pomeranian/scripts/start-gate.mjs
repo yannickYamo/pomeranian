@@ -26,7 +26,7 @@ export const ROUTE_FIRST = "Pomeranian: a build starts from its routed brief";
 export const JUDGES = { standard: 2, thorough: 4 };
 // A loop that waits on a background task's output file: the file stays empty until the task ends.
 const POLLS = /\b(for|while|until)\b[\s\S]*\/tasks\/[\w-]+\.output|\/tasks\/[\w-]+\.output[\s\S]*\b(for|while|until)\b/;
-const ROUTED = /\broute\.mjs\s+(?!--(?:effects|tool|table|help)\b)[^\s|;&]/;
+const ROUTED = /\broute\.mjs["']?\s+(?!--(?:effects|tool|table|help|find)\b)[^\s|;&]/;
 const BRIEF = /brief[^/]*\.md$/i;
 // An existing product improved through improve.mjs has its steps from that command: no brief is routed.
 const IMPROVES = /\bimprove\.mjs\b/;
@@ -104,7 +104,7 @@ export function note(input, lines) {
   if (said(ROUTE_FIRST)) return null;
   const how = brief
     ? `node <pomeranian>/skills/pomeranian/scripts/route.mjs ${brief}`
-    : "the brief (assets/BRIEF.md is its shape) goes to .pomeranian/BRIEF.md, then node <pomeranian>/skills/pomeranian/scripts/route.mjs .pomeranian/BRIEF.md";
+    : "the brief (assets/BRIEF.md is its shape) goes to BRIEF.md in the project, then node <pomeranian>/skills/pomeranian/scripts/route.mjs BRIEF.md";
   return `${ROUTE_FIRST}, and this one is not routed yet: ${how}\nIt names the house to build on, the tools for each part and what ends the run, so nothing is run afterwards only to fill the record. Said once; this call went through.`;
 }
 

@@ -16,6 +16,7 @@ import path from "node:path";
 import { houseOf } from "./house.mjs";
 import { isMain } from "./measure/main.mjs";
 import { toolDirs } from "./measure/routing.mjs";
+import { homeOf, onDisk, serveFolder } from "./measure/serve.mjs";
 
 const TOOLS = {
   impeccable: ["impeccable", "scripts", "impeccable"],
@@ -112,13 +113,48 @@ function facesOf(folder) {
   }
 }
 
+const USAGE = "usage: node scan.mjs <url | folder | page.html> [--widths 1440,390] [--page] [--out .pomeranian/review/scan.md]";
+
+/** A folder, or a page in one, is served for the length of the scan, as the measure does; an address is scanned as given. */
 async function main(argv) {
-  const url = argv.find((arg) => /^https?:/.test(arg));
-  const flag = (name, fallback) => (argv.includes(name) ? argv[argv.indexOf(name) + 1] : fallback);
-  if (!url) {
-    console.error("usage: node scan.mjs <url> [--widths 1440,390] [--page] [--out .pomeranian/review/scan.md]");
+  const flags = new Set(["--widths", "--out"]);
+  const target = argv.find((arg, at) => !arg.startsWith("--") && !flags.has(argv[at - 1]));
+  const widths = argv.includes("--widths") ? argv[argv.indexOf("--widths") + 1] : "1440,390";
+  const lacking = [...flags].find((name) => argv.includes(name) && !argv[argv.indexOf(name) + 1]);
+  if (lacking || !/^\d+(,\d+)*$/.test(widths)) {
+    console.error(`scan: ${lacking ? `${lacking} needs a value` : `--widths takes sizes in px, as 1440,390: not ${widths}`}.\n${USAGE}`);
     return 2;
   }
+  if (!target || (!/^https?:/.test(target) && !onDisk(target))) {
+    console.error(
+      target ? `scan: ${target} is not an address that answers over http, nor a folder or a page on this machine.\n${USAGE}` : USAGE,
+    );
+    return 2;
+  }
+  if (/^https?:/.test(target)) return scan(target, argv);
+  let served;
+  try {
+    served = await serveFolder(target);
+  } catch (error) {
+    const advice =
+      error.code === "SERVE_REFUSED"
+        ? " The detectors read a served page: scan where a local server is allowed, or give the address of one that runs."
+        : "";
+    console.error(`scan: ${error.message}.${advice}`);
+    return 2;
+  }
+  try {
+    // Kept with the project the page belongs to, as the measure keeps its record; a typed --out stays where it was typed.
+    const out = argv.includes("--out") ? ["--out", path.resolve(argv[argv.indexOf("--out") + 1])] : [];
+    process.chdir(homeOf(served.root));
+    return await scan(served.url, [...argv, ...out]);
+  } finally {
+    await served.close();
+  }
+}
+
+async function scan(url, argv) {
+  const flag = (name, fallback) => (argv.includes(name) ? argv[argv.lastIndexOf(name) + 1] : fallback);
   // A detector reads a page that does not answer as an empty one: that is no scan.
   const answers = await fetch(url, { signal: AbortSignal.timeout(15_000) }).then(
     (response) => response.ok,

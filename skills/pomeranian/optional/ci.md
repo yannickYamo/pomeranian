@@ -32,7 +32,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: yannickYamo/pomeranian
-          ref: v3.1.0
+          ref: v3.8.4
           path: .pomeranian-skill
       - uses: actions/setup-node@v4
         with:
@@ -71,10 +71,8 @@ with the problems named; a session with no result is left alone. Add it to the p
 - One steps file per screen, kept beside the code it walks, so a pull request that
   changes a screen changes its walk in the same diff.
 - The names each walk asserted are kept in `.pomeranian/steps-history.json`, in the folder
-  the measure runs from. Commit that file: a runner starts empty, and without it a build
-  cannot warn that a step walked before is gone.
-- `--axe` adds axe-core's findings when the project already has it as a dependency.
+  the measure runs from. Commit that file: without it a runner cannot warn that a step walked
+  before is gone.
 - A check that fails on a pull request is fixed or ruled on by the owner
   (`.pomeranian/rulings.md`). It is never skipped by loosening the command.
-- Pictures for a person to look at: add `--shots <dir>` and keep the folder as a build
-  artifact.
+- Pictures: `--shots <dir>`, kept as a build artifact.

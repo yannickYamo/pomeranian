@@ -57,7 +57,7 @@ function report(text) {
       if (t.ran) row.ran++;
       else {
         count(row.why, t.skipped_why ?? "no reason");
-        count(reasons, t.skipped_why ?? "no reason");
+        count(reasons, String(t.skipped_why ?? "").trim() || "no reason given");
       }
     }
     if (Array.isArray(run.failing)) {

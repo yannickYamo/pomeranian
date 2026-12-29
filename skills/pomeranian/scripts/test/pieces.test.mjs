@@ -6,7 +6,8 @@ import path from "node:path";
 import { test } from "node:test";
 import { fontshare, frontMatter, mengto, reactBits } from "../index-remote.mjs";
 import { CASES, evaluate } from "../find-eval.mjs";
-import { find, libraryPieces, markdownPieces, pieces, REMOTE, words } from "../measure/pieces.mjs";
+import { asked, find, fits, guidePieces, libraryPieces, markdownPieces, OWN, pieces, REMOTE, words } from "../measure/pieces.mjs";
+import { contextOf } from "../measure/routing.mjs";
 
 const bare = () => pieces([]);
 
@@ -127,4 +128,66 @@ test("Meng To's effect recipes are pieces; its house styles and what other tools
   // One library never fills the top three alone.
   const top = find("dither", undefined, 5);
   for (const tool of new Set(top.map((h) => h.tool))) assert.ok(top.filter((h) => h.tool === tool).length <= 2, tool);
+});
+
+test("the guide's own rules are pieces: a question about what the person does is answered by a rule", () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), "guide-"));
+  writeFileSync(
+    path.join(dir, "screens.md"),
+    "# Screens\n\n## 7. Flow\n- **Undo over confirm.** A reversible action gets a few seconds\n  of undo, not a dialog.\n- Every button lands on the box it names.\n",
+  );
+  const rules = guidePieces(dir);
+  assert.deepEqual(
+    rules.map((p) => p.title),
+    ["Screens: Undo over confirm", "Screens: 7. Flow"],
+  );
+  assert.equal(rules[0].tool, OWN);
+  assert.equal(rules[0].summary, "Undo over confirm. A reversible action gets a few seconds of undo, not a dialog.");
+  assert.match(rules[0].use, /read .*screens\.md \(7\. Flow\)/);
+  // The rule comes before an online component that only shares the word.
+  const sound = {
+    tool: "react-bits",
+    title: "React Bits SoundUndo",
+    where: "https://reactbits.dev/r/SoundUndo-TS",
+    summary: "A soft rewind for undo and revert.",
+    use: "npx",
+  };
+  const first = find("undo an edit to a group of evidence in a form", [sound, ...rules])[0];
+  assert.equal(first.tool, OWN);
+  assert.match(first.title, /Undo over confirm/);
+  assert.deepEqual(first.met, ["undo"]);
+});
+
+test("with a brief, a piece of a tool the registry does not route for it is left out", () => {
+  const work = contextOf("Register: worked in all day\nJob: review evidence and export a profile\nNeeds: form, table");
+  assert.equal(fits("react-bits", work), false);
+  assert.equal(fits("remotion-best-practices", work), false);
+  assert.equal(fits("modern-web-guidance", work), true);
+  assert.equal(fits(OWN, work), true);
+  const all = [
+    {
+      tool: "react-bits",
+      title: "React Bits SoundUndo",
+      where: "https://reactbits.dev/r/SoundUndo-TS",
+      summary: "A soft rewind for undo.",
+      use: "npx",
+    },
+    { tool: "modern-web-guidance", title: "Forms: undo a change", where: "/g/forms.md#undo", summary: "Undo for a form.", use: "read" },
+  ];
+  assert.deepEqual(
+    find("undo in a form", all)
+      .map((hit) => hit.tool)
+      .sort(),
+    ["modern-web-guidance", "react-bits"],
+  );
+  assert.deepEqual(
+    find("undo in a form", all, 5, work).map((hit) => hit.tool),
+    ["modern-web-guidance"],
+  );
+  // A brief that asks for a showcase still gets it.
+  assert.equal(fits("react-bits", { ...work, showcase: true }), true);
+});
+
+test("the words a request is searched by leave out its scaffolding and its questions", () => {
+  assert.deepEqual(asked("preview which fields are public"), ["preview", "field", "public"]);
 });

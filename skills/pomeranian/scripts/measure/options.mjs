@@ -45,8 +45,8 @@ export const AFTER_DIR = ".pomeranian/after";
 const DEFAULT_TIMEOUT_S = 30;
 const MAX_TIMEOUT_S = 3600;
 export const USAGE =
-  'usage: node measure.mjs <url | folder | page.html> [--widths 1280,390] [--steps <file.mjs>] [--scale 13,15,20] [--decision] [--press "<selector>"] [--dark] [--page] [--sweep] [--sample <hosts|none>] [--wait <ms>] [--max <n>] [--json] [--recheck] [--long] [--packet]\n' +
-  '                        [--ready "<selector>"] [--timeout <s>] [--shots <dir>] [--full-shots] [--agent-walk] [--inventory <file.json>] [--compare <before.json>] [--har <file.har>] [--summary <file.md>] [--axe] [--config <file.json>]\n' +
+  'usage: node measure.mjs <url | folder | page.html> [--widths 1280,390] [--steps <file.mjs>] [--scale 13,15,20] [--decision] [--press "<selector>"] [--dark] [--page] [--sweep] [--sample <hosts|none>] [--wait <ms>] [--max <n>] [--json] [--recheck] [--full] [--long] [--packet]\n' +
+  '                        [--ready "<selector>"] [--timeout <s>] [--shots <dir>] [--full-shots] [--agent-walk] [--inventory <file.json>] [--compare <before.json>] [--har <file.har>] [--summary <file.md>] [--axe] [--config <file.json>] [--before | --after]\n' +
   '                        [--film "<selector>"|scroll|pointer] [--film-fps 12] [--film-ms 1200]\n' +
   "See optional/verify.md for what it checks and how to write a steps file.";
 

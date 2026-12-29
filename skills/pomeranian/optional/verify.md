@@ -170,8 +170,7 @@ below the fold the steps did not reach, controls drawn in SVG, the inside of a w
 component or a frame, a part of the page that failed to appear, and anything about
 meaning. Focus under a bar is read on the page as loaded, at a desktop width, tabbing forward: a
 control hidden by a top header on the way back is a person's to check. `--axe`
-adds axe-core's own findings when the project has it installed, and says so when it
-does not; running the measure on every pull request is in `optional/ci.md`.
+adds axe-core's own findings (the project's copy, else the skill's); running the measure on every pull request is in `optional/ci.md`.
 `--config <file.json>` sets a project's own limits and adds its loading words in any
 language (`scripts/measure/limits.mjs` lists them); a limit taken from a standard can be
 made stricter, never looser. `npm test` proves the script on planted faults; run it after

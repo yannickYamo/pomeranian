@@ -6,6 +6,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import http from "node:http";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -36,10 +37,64 @@ const TRIES = 25;
 /** True when `target` names a folder or a file on disk rather than an address. */
 export const onDisk = (target) => Boolean(target) && !/^[a-z][a-z0-9+.-]*:\/\//i.test(target) && existsSync(target);
 
-/** The folder and the page inside it that `target` (a folder, or a file in one) names. */
+/**
+ * The folder a run on `root` keeps its record and pictures in. Typed from the project around
+ * it (the folder that holds the brief or the run's own folder), that project: its route and
+ * its last check read the record there. Typed from anywhere else, `root` itself.
+ */
+export function homeOf(root, typed = process.cwd()) {
+  const around = root === typed || root.startsWith(typed + path.sep);
+  return around && [".pomeranian", "BRIEF.md"].some((name) => existsSync(path.join(typed, name))) ? typed : root;
+}
+
+/**
+ * The target as it is measured: the address of a file on this machine is that file (served,
+ * so its styles and scripts load), and a local server typed without "http://" gets it.
+ */
+export function addressOf(target) {
+  if (/^file:/i.test(target)) {
+    try {
+      const file = fileURLToPath(target);
+      if (existsSync(file)) return file;
+    } catch {
+      // not a file's address: read as typed
+    }
+  }
+  return !onDisk(target) && /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?(\/|$)/i.test(target) ? `http://${target}` : target;
+}
+
+const pagesOf = (dir) => readdirSync(dir).filter((name) => /\.html?$/i.test(name));
+const bundled = (dir) => readdirSync(dir).some((name) => BUNDLERS.test(name));
+
+// How far above its own folder a page reaches for the files it loads ("../style.css"), up to this many folders.
+const CLIMB = 3;
+// A stylesheet, a script or a picture the page loads; a link to another page ("<a href>") is not one.
+const LOADED = /<(?:link|script|img|source)\b[^>]*?\b(?:href|src)\s*=\s*["']((?:\.\.\/)+)/gi;
+// The top of a project: nothing a page loads is above it.
+const TOP = [".pomeranian", ".git", "package.json"];
+const climbOf = (file) => {
+  const text = existsSync(file) ? readFileSync(file, "utf8") : "";
+  return Math.min(CLIMB, Math.max(0, ...[...text.matchAll(LOADED)].map((found) => found[1].length / 3)));
+};
+
+/**
+ * The folder and the page inside it that `target` (a folder, or a file in one) names. A folder
+ * with no index.html and one page is that page, unless a bundler builds it. A page that
+ * reaches above its own folder for its styles or scripts is served from the folder it
+ * reaches, never above the top of its project, so they load.
+ */
 export function located(target) {
   const full = path.resolve(target);
-  return statSync(full).isDirectory() ? { root: full, page: "index.html" } : { root: path.dirname(full), page: path.basename(full) };
+  if (statSync(full).isDirectory()) {
+    const pages = existsSync(path.join(full, "index.html")) || bundled(full) ? [] : pagesOf(full);
+    return { root: full, page: pages.length === 1 ? pages[0] : "index.html" };
+  }
+  let root = path.dirname(full);
+  for (let up = climbOf(full); up > 0 && path.dirname(root) !== root; up--) {
+    if (TOP.some((name) => existsSync(path.join(root, name)))) break;
+    root = path.dirname(root);
+  }
+  return { root, page: path.relative(root, full).split(path.sep).join("/") };
 }
 
 // A project a bundler builds is not what its visitors get: its source imports packages by
@@ -110,6 +165,12 @@ export async function serveFolder(target) {
   // The project's folder stays the run's home (its record, its pictures); its build is what is read.
   const built = page === "index.html" ? builtOf(project) : null;
   const root = built?.dir ?? project;
+  if (!existsSync(path.join(root, page))) {
+    const pages = pagesOf(root);
+    throw new Error(
+      `no ${page} in ${root}: ${pages.length ? `name the page to read (${pages.slice(0, 6).join(", ")})` : "it has no page to read, so nothing was measured"}`,
+    );
+  }
   const handler = (request, response) => {
     const file = fileFor(root, request.url ?? "/");
     if (!file) {
@@ -137,7 +198,12 @@ export async function serveFolder(target) {
       throw refused;
     }
     if (open)
-      return { url: `http://127.0.0.1:${port}/${page}`, root: project, built, close: () => new Promise((done) => server.close(done)) };
+      return {
+        url: `http://127.0.0.1:${port}/${encodeURI(page)}`,
+        root: project,
+        built,
+        close: () => new Promise((done) => server.close(done)),
+      };
   }
   throw new Error(`no free port to serve ${root} on`);
 }

@@ -817,8 +817,10 @@ function readingList(c, effects) {
     .map((r) => (typeof r === "string" ? r : r[1]));
 }
 
-/** A ledger entry's name read as the table's: the folder name or the tools.md name, any case. */
-export const sameTool = (name, row) => [row.tool, row.label].map(norm).includes(norm(name));
+/** A ledger entry's name read as the table's: the folder name, the tools.md name or a name the tool had before, any case. */
+export const sameTool = (name, row) =>
+  [row.tool, row.label].map(norm).includes(norm(name)) ||
+  (registryTool(name)?.id === registryTool(row.tool)?.id && Boolean(registryTool(name)));
 
 /** A ledger entry meets a routed row by its name, or, for a row any tool meets, by its part. */
 export const meets = (entry, row) =>

@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import http from "node:http";
-import { builtOf, fileFor, listen, located, onDisk, portOf, serveFolder } from "../measure/serve.mjs";
+import { builtOf, fileFor, homeOf, listen, located, onDisk, portOf, serveFolder } from "../measure/serve.mjs";
 
 const folder = () => {
   const root = mkdtempSync(path.join(os.tmpdir(), "serve-"));
@@ -81,4 +81,51 @@ test("a port in use is skipped; a machine that refuses a server is said, not sea
   taken.close();
   // A port below 1024 is refused to an ordinary user (EACCES), as a sandbox refuses any.
   if (process.getuid?.() !== 0) await assert.rejects(listen(http.createServer(), 1), (error) => error.code === "EACCES");
+});
+
+test("a folder with one page and no index.html is that page; with none, the measure says so and reads nothing", async () => {
+  const root = mkdtempSync(path.join(os.tmpdir(), "serve-"));
+  writeFileSync(path.join(root, "a.css"), "p{}");
+  await assert.rejects(serveFolder(root), /no index\.html in .*: it has no page to read/);
+  writeFileSync(path.join(root, "preview.html"), "<p>one</p>");
+  assert.deepEqual(located(root), { root, page: "preview.html" });
+  writeFileSync(path.join(root, "other.html"), "<p>two</p>");
+  assert.equal(located(root).page, "index.html");
+  await assert.rejects(serveFolder(root), /name the page to read \(other\.html, preview\.html\)/);
+});
+
+test("a page that reaches above its folder for its files is served from the folder it reaches", () => {
+  const root = mkdtempSync(path.join(os.tmpdir(), "serve-"));
+  mkdirSync(path.join(root, "pages"));
+  writeFileSync(path.join(root, "style.css"), "p{}");
+  writeFileSync(path.join(root, "pages", "about.html"), '<link rel="stylesheet" href="../style.css"><p>x</p>');
+  writeFileSync(path.join(root, "pages", "plain.html"), '<link rel="stylesheet" href="own.css"><p>x</p>');
+  assert.deepEqual(located(path.join(root, "pages", "about.html")), { root, page: "pages/about.html" });
+  assert.deepEqual(located(path.join(root, "pages", "plain.html")), { root: path.join(root, "pages"), page: "plain.html" });
+  // A link to another page is not a file the page loads, and nothing is served from above the project's top.
+  writeFileSync(path.join(root, "pages", "linked.html"), '<a href="../../../docs/">docs</a><p>x</p>');
+  assert.equal(located(path.join(root, "pages", "linked.html")).root, path.join(root, "pages"));
+  mkdirSync(path.join(root, "pages", "deep"));
+  writeFileSync(path.join(root, "package.json"), "{}");
+  writeFileSync(path.join(root, "pages", "deep", "far.html"), '<script src="../../../../../x.js"></script>');
+  assert.equal(located(path.join(root, "pages", "deep", "far.html")).root, root);
+});
+
+test("a run typed from the project around the page keeps its record there; from elsewhere, with the page", () => {
+  const project = mkdtempSync(path.join(os.tmpdir(), "home-"));
+  mkdirSync(path.join(project, "site"));
+  assert.equal(homeOf(path.join(project, "site"), project), path.join(project, "site"));
+  writeFileSync(path.join(project, "BRIEF.md"), "x");
+  assert.equal(homeOf(path.join(project, "site"), project), project);
+  // Typed from another project, which has a brief of its own, the record stays with the page.
+  const other = mkdtempSync(path.join(os.tmpdir(), "other-"));
+  writeFileSync(path.join(other, "BRIEF.md"), "y");
+  assert.equal(homeOf(path.join(project, "site"), other), path.join(project, "site"));
+});
+
+test("a folder a bundler builds is never read as its one stray page", () => {
+  const root = mkdtempSync(path.join(os.tmpdir(), "serve-"));
+  writeFileSync(path.join(root, "webpack.config.js"), "");
+  writeFileSync(path.join(root, "stats.html"), "<p>stats</p>");
+  assert.equal(located(root).page, "index.html");
 });

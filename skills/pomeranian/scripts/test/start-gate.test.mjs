@@ -42,8 +42,11 @@ test("a build gets a fixed number of judges, twice as many on a thorough brief; 
 
 test("a run that loaded the skill and wrote no brief is told to write and route one, once", () => {
   const skill = use("Skill", { skill: "pomeranian:pomeranian" });
-  assert.match(note(write, [skill]), /the brief .* then node .*route\.mjs \.pomeranian\/BRIEF\.md/);
+  assert.match(note(write, [skill]), /the brief .* then node .*route\.mjs BRIEF\.md/);
   assert.equal(note(write, [use("Skill", { skill: "pomeranian:pomeranian-review" })]), null);
+  // Asking the router for a piece is not routing a brief.
+  const asked = use("Bash", { command: 'node scripts/route.mjs --find "a booking calendar"' });
+  assert.match(note(write, [skill, asked]), /the brief .* then node .*route\.mjs BRIEF\.md/);
 });
 
 test("a judge started in the background is refused: its report is the call's answer", () => {

@@ -172,3 +172,10 @@ test("a stop while an agent the session started is still running is a wait, neve
   // A sub-agent's own stop is held as before: the tasks listed are its parent's, itself among them.
   assert.equal(waiting({ agent_id: "a1", background_tasks: [judge] }), false);
 });
+
+test("asking the router for a piece routes nothing, and the words asked are never taken for the brief", () => {
+  assert.equal(held(commands(ran('node scripts/route.mjs --find "a booking calendar"'))), null);
+  assert.equal(held(commands(ran('node scripts/route.mjs --find "undo" --for BRIEF.md --json'))), null);
+  assert.match(held(commands(ran('node scripts/route.mjs --ask "make it calmer" BRIEF.md'))), /routed or wrote BRIEF\.md,/);
+  assert.match(held(commands(ran("node scripts/route.mjs 'my project/BRIEF.md'"))), /routed or wrote my project\/BRIEF\.md,/);
+});

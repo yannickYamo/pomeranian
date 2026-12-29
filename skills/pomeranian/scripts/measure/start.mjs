@@ -51,7 +51,7 @@ function capNotes(fields) {
       "Capped: the brief's Means line is empty, so installs, network and image generation count as refused. Fill it, or say first in the hand-over what was capped.",
     ];
   return [
-    `Means: ${means} What it withholds (installs, network, image generation) caps the look: the hand-over opens with it. A withheld tool is never replaced by a picture or a scene written by hand: use the routed tool the Means still allows, and name the one that would lift the look.`,
+    `Means: ${String(means).replace(/[.\s]*$/, "")}. What it withholds (installs, network, image generation) caps the look: the hand-over opens with it. A withheld tool is never replaced by a picture or a scene written by hand: use the routed tool the Means still allows, and name the one that would lift the look.`,
   ];
 }
 
