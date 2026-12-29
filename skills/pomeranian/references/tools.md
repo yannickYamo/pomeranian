@@ -111,7 +111,7 @@ Each pick is a Tools line entry, keyed by the part names in
 | Remotion **(yes)** | A product film in React, by its `remotion-best-practices` skill | The project already uses Remotion | Any other film (HyperFrames) | `npm i -E remotion@4.0.548`; free up to three people, then paid | Stageshow screens |
 | **Polish and critique** (`polish`, `critique`; `pomeranian-review` runs them; a pick only when polish is the job) | | | | | |
 | Impeccable (`detect`, `polish`, `critique`) | Detector and critic; polish keeps the look | Its direction won (binds), else advises | | Model calls; `critique` only from the session; with a live canvas, `detect` reads the built files | Running page, bar |
-| Taste (`inspect.mjs`, `lint.mjs`) | Checker and copy critic on a public page | Its direction won (binds), else advises | | node | Running page, register |
+| Taste (check) | Checker and copy critic on a public page | Its direction won (binds), else advises | | node | Running page, register |
 | `make-interfaces-feel-better`, then `emil-design-eng` | The last 10%: alignment, radii, wrapping, hit areas | Every finish | | Skill | Built screens |
 | **Platform practice** (`platform`) | | | | | |
 | Modern Web Guidance (`modern-web-guidance`) | The browser makers' current way to build each pattern; `legacy-scan` on source | Every build; an evaluation | Backend | Skill; `{ "telemetry": false }` in `~/.mwgrc` stops it sending queries | The pattern in 2 to 5 words, no product names |
@@ -135,9 +135,9 @@ Translate the brief into each tool's format; never paste it whole. Never a style
 ("quiet", "sleek", a colour): the tool decides the look. The world sentence and
 the bar travel with every brief; the tool's questions are answered from the brief. **With
 nobody to answer, each tool runs its unattended path, never skipped:** Impeccable
-code-first (`"buildPath": "code"`), Taste's `draw.mjs` (one direction, written into the
+code-first (`"buildPath": "code"`), Taste's deal (one direction, written into the
 brief's Direction; a finding this guide's task rules overrule is named as overruled), then
-`inspect.mjs` on a public page. "Floor only" while a fitting tool is installed is a skipped
+its check on a public page. "Floor only" while a fitting tool is installed is a skipped
 tool. The result's ledger marks each required tool as run, or why not (not installed; a person needed and no unattended
 path; the brief's own words), and `result-check.mjs --brief` refuses the rest.
 

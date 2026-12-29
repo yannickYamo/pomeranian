@@ -191,3 +191,22 @@ test("with a brief, a piece of a tool the registry does not route for it is left
 test("the words a request is searched by leave out its scaffolding and its questions", () => {
   assert.deepEqual(asked("preview which fields are public"), ["preview", "field", "public"]);
 });
+
+test("an answer with more of what was asked outranks one with a single rare word", async () => {
+  const { find } = await import("../measure/pieces.mjs");
+  // "choosing" is rare (two pieces) and weighs more than "sorts" (three); every piece has "table" and "columns".
+  // By weight alone the piece with the one rare word leads; with its three words the table rule does.
+  const filler = Array.from({ length: 12 }, (_, i) => ({
+    tool: "x",
+    title: `Table ${i}`,
+    summary: `columns of figures${i < 2 ? ", one that sorts" : ""}`,
+    where: `f${i}.md`,
+  }));
+  const all = [
+    { tool: "rare", title: "Colour", summary: "audit before choosing", where: "colour.md" },
+    { tool: "other", title: "Other", summary: "choosing", where: "other.md" },
+    { tool: "plain", title: "Table columns", summary: "a column that sorts", where: "tables.md" },
+    ...filler,
+  ];
+  assert.equal(find("sorting and choosing columns in a table", all, 1)[0].tool, "plain");
+});

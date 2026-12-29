@@ -2,7 +2,7 @@
 // result-check.mjs holds a run's tool ledger to. The table mirrors references/tools.md; a
 // unit test keeps every name in it present there.
 
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -126,17 +126,17 @@ export const TABLE = [
     label: "Taste",
     when: (c) =>
       c.surface !== "public page"
-        ? ["critique", "an app screen, as the skill: its app run (references/app-screens.md) advises beside Impeccable"]
+        ? ["critique", "an app screen, as the skill: its app run advises beside Impeccable"]
         : c.existing || c.reference
           ? [
               "critique",
               c.reference
-                ? "a reference is the direction: as the skill, its critique (references/critique.md) of the build beside the reference; inspect and lint scan, no draw"
-                : "a public page, as the skill: its critique (references/critique.md) on the screenshots; inspect and lint scan",
+                ? "a reference is the direction: as the skill, its critique of the build beside the reference; its check scans, no deal"
+                : "a public page, as the skill: its critique on the screenshots; its check scans",
             ]
           : [
               "directions",
-              "a new public page, as the skill: draw.mjs deals the direction, its look-and-fix critique on the build; inspect.mjs scans",
+              "a new public page, as the skill: it deals the direction, its look-and-fix critique on the build; its check scans",
             ],
   },
   {
@@ -304,7 +304,32 @@ export const EFFECTS = JSON.parse(
 /** The registry (assets/tools.json): its tools, the signals, UX principles and artifacts they are defined by. */
 export const REGISTRY_PATH = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../assets/tools.json");
 export const REGISTRY_FILE = JSON.parse(readFileSync(REGISTRY_PATH, "utf8"));
-export const REGISTRY = REGISTRY_FILE.tools;
+
+/**
+ * A tool's card as its installed copy is laid out. A command or a section that names a
+ * `file` of the tool is for the versions that have that file: with the tool installed,
+ * those it lacks are left out; with none installed, the first of each name stands (the
+ * current layout). So a card never points a run at a file its copy does not have.
+ */
+export function fitted(card, folder) {
+  const fit = (list) => {
+    if (!list?.some((x) => x.file)) return list;
+    const has = (x) => !x.file || existsSync(path.join(folder, x.file));
+    const kept = folder ? list.filter(has) : list;
+    return kept.filter((x, at) => kept.findIndex((y) => y.name === x.name) === at);
+  };
+  const [commands, sections] = [fit(card.commands), fit(card.sections)];
+  return commands === card.commands && sections === card.sections ? card : { ...card, commands, sections };
+}
+
+export const REGISTRY = REGISTRY_FILE.tools.map((card) =>
+  fitted(
+    card,
+    toolDirs()
+      .map((dir) => path.join(dir, card.id))
+      .find((folder) => existsSync(path.join(folder, "SKILL.md"))) ?? null,
+  ),
+);
 export const PRINCIPLES = REGISTRY_FILE.principles;
 export const ARTIFACTS = REGISTRY_FILE.artifacts;
 export const SIGNALS = REGISTRY_FILE.signals.map((x) => x.id);

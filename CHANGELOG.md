@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.8.5
+
+- **Taste 2.6 is understood, and so is the Taste before it.** Taste 2.6 renamed its scripts and folded most of its references into its skill file. A tool's card now names each step by the file the installed copy has: `style.mjs` and `look.mjs` on 2.6, `draw.mjs` and `inspect.mjs` before. The scan runs whichever check is there, and a result made with one layout is read correctly on a machine with the other. The guide says "Taste's deal" and "Taste's check", and the router names the file.
+- **The run keeps its own record.** The router, the lead's brief, each check, the scan and the seal append one line to `.pomeranian/run.jsonl`: what ran and when, the tools routed and those asked for that are not installed, and nothing of the product's content. The hand-over lists the run from it, so what happened is known on any agent, with or without that agent's own session record.
+- **The guide uses the words people search by.** Validation, pagination, infinite scroll, checkbox, wizard and conflict are now in the rules that already covered them, so a search by the common name finds the rule.
+- **Three new rules.** A bulk action or an import that fails in part says which rows failed and why, keeps them selected and leaves the rest done. A time read across time zones names its zone. No permission and not found each say which it is, who can open it and the way back.
+- **An answer that has more of what was asked ranks higher.** One rare word no longer beats three plain ones.
+- **One idea a search.** A search with several ideas in it says so and asks for each alone. A search narrowed by the brief in the folder names what it left out and how to search past it (`--for none`).
+
 ## 3.8.4
 
 - **A measure that measured nothing says why.** `improve.mjs --check` and `--done` give the reason the page was not read (a browser that is not installed, one this machine will not let start, a walk file that could not be loaded, a process that was cut short), count the pictures the check took, and never point at an empty folder. The first call does the same, and a page that did not load is no longer kept as a baseline or written into a proof.

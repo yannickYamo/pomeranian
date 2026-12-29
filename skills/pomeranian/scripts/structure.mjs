@@ -53,6 +53,8 @@ const theirPaths = new Set([
   "scripts/lint.mjs",
   "scripts/draw.mjs",
   "scripts/assets.mjs",
+  "scripts/look.mjs",
+  "scripts/style.mjs",
   "scripts/impeccable",
 ]);
 const theirFolders = new Set(["design-taste-frontend", "<design-taste-frontend>", "impeccable", "<impeccable>"]);

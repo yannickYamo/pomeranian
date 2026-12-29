@@ -41,10 +41,11 @@ import { contextOf, EFFECTS, PRINCIPLES, readBrief, REGISTRY, registryTool, rout
 import { budgetNote, startNotes } from "./measure/start.mjs";
 import { asked, find, fits, pieces } from "./measure/pieces.mjs";
 import { CHECKS } from "./measure/effect-reading.mjs";
+import { noted } from "./measure/journal.mjs";
 import { beforeOf, briefProject, handOver } from "./measure/lead.mjs";
 
 const USAGE =
-  'usage: route.mjs <BRIEF.md> [--ask "<words>"] [--json] | route.mjs --find "<words>" [--for <BRIEF.md>] [--json] | route.mjs --effects [kind] | route.mjs --tool <id|part> | route.mjs --table';
+  'usage: route.mjs <BRIEF.md> [--ask "<words>"] [--json] | route.mjs --find "<words>" [--for <BRIEF.md> | --for none] [--json] | route.mjs --effects [kind] | route.mjs --tool <id|part> | route.mjs --table';
 
 /** The registry as one markdown table, by stage: what each tool is called for, does and carries out. */
 function table() {
@@ -81,6 +82,9 @@ const BRIEFS = ["BRIEF.md", path.join(".pomeranian", "BRIEF.md"), path.join(".po
  * named, so a work screen is not offered a showcase effect. The words no answer has are said:
  * a search by words cannot tell an answer from a namesake, and the reader should know.
  */
+// More words than this in one search is more than one idea.
+const SEVERAL = 5;
+
 function found(args) {
   const at = args.indexOf("--for");
   const given = at >= 0 ? args[at + 1] : BRIEFS.find((name) => existsSync(name));
@@ -89,7 +93,8 @@ function found(args) {
     console.error(USAGE);
     return 2;
   }
-  if (at >= 0 && (!given || !existsSync(given))) {
+  // "--for none" searches everything: the brief in the folder narrows only until the person says otherwise.
+  if (at >= 0 && given !== "none" && (!given || !existsSync(given))) {
     console.error(`route: no brief at ${given ?? "--for"}; searching without one`);
   }
   // A brief that says nothing yet narrows nothing: read as a brief, it would pass for a work screen.
@@ -112,7 +117,10 @@ function found(args) {
   }
   const unmet = asked(want).filter((word) => !hits.some((hit) => hit.met.includes(word)));
   const notes = [
-    out.length && `Left out, not routed for this brief (${given}): ${out.join(", ")}.`,
+    out.length && `Left out, not routed for this brief (${given}): ${out.join(", ")}. To search them too: --for none.`,
+    // One idea a search: several at once are answered by whichever word is rarest.
+    asked(want).length > SEVERAL &&
+      `This asks for several things at once (${asked(want).length} words). Ask for each alone: one idea a search finds more.`,
     hits.length && unmet.length && `No answer above has: ${unmet.join(", ")}. If that is the point, ask for it alone.`,
   ].filter(Boolean);
   console.log(
@@ -197,6 +205,13 @@ function main(argv) {
   console.log(budgetNote(BUDGETS, ...soFar(rest[0])));
   printTools(routing);
   printNotInstalled(routing.notInstalled);
+  // The routing as it was decided, kept with the run: which tools, and which it asked for that are not here.
+  noted(projectOf(rest[0]), "routed", {
+    brief: path.basename(rest[0]),
+    surface: routing.surface,
+    tools: routing.tools.filter((t) => t.installed).map((t) => t.tool),
+    absent: [...routing.tools.filter((t) => !t.installed).map((t) => t.tool), ...routing.notInstalled.map((t) => t.tool)],
+  });
   console.log(handOver(routing, projectOf(rest[0]), rest[0], text, !routing.baseline));
   for (const c of routing.clashes) console.log(`  Clash: ${c.a} and ${c.b}: ${c.why}`);
   const unserved = routing.principles.filter((p) => !p.servedBy.length).map((p) => p.id);

@@ -2,8 +2,7 @@
 
 A product people love looks like it belongs to its customers and to nothing else. The
 design tools make the look (`tools.md`); this file is what Pomeranian
-asks of their work and how it judges it. Who the product is for is in `customer.md`;
-what each screen must answer is in `screens.md`. The look never moves the answer: it
+asks of their work and how it judges it. The look never moves the answer: it
 stays first and readable, and the screen around it is art.
 
 Type, spacing and layout craft belong to the tools: Impeccable's process,
@@ -162,7 +161,7 @@ the value and trust moments only, following mute and reduced motion, off in one 
 
 Pomeranian's own list covers data, figures and a few counted tells. For every other tell (copy, gradients,
 cards, labels, icons, the cream-and-terracotta look), read the dated registries, Taste's
-`references/tells.md` and Impeccable's `reference/craft-floor.md`, rather than trusting a
+list of tells and Impeccable's `reference/craft-floor.md`, rather than trusting a
 summary.
 
 | Tell | The fix |

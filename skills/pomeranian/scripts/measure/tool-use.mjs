@@ -16,6 +16,8 @@ const SCRIPTS = [
   "inspect.mjs",
   "lint.mjs",
   "draw.mjs",
+  "look.mjs",
+  "style.mjs",
 ];
 
 const parsed = (line) => {
@@ -182,7 +184,8 @@ function sectionClaims(result, resultFile, installed) {
         section && !section.tool
           ? String(section.at ?? "")
               .split(",")
-              .filter((f) => f.trim().endsWith(".md"))
+              // A section in the skill's own file is read when the skill is loaded: the skill's claim covers it.
+              .filter((f) => f.trim().endsWith(".md") && f.trim() !== "SKILL.md")
           : [];
       return files.length
         ? [

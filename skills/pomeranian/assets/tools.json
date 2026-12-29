@@ -2772,7 +2772,7 @@
         "picture-spec",
         "tokens"
       ],
-      "practice": "On a public page its art direction and house rules: its direction dealt from the researched library, its section blueprints, its copy arithmetic, real pictures of the subject's world with credits, its scroll scenes, then its gate and its critique. On an app screen, its app run advises.",
+      "practice": "On a public page its art direction and house rules: its direction dealt from the researched library, its page plan, its plain words, real pictures of the subject's world with credits, its scroll moves, then its check and its critique. On an app screen, its app run advises.",
       "not": "an app screen people work in (its app run only when asked)",
       "install": "the design-taste-frontend skill (source: github.com/Leonxlnx/taste-skill)",
       "proof": {
@@ -2787,14 +2787,46 @@
           "when": [
             "new public page"
           ],
-          "practice": "scripts/draw.mjs deals the direction; its sheet binds type, palette, composition.",
+          "practice": "scripts/style.mjs <kind> \"<facts>\" deals the styles that fit; repeated once with --from <ids> --start --type it writes the opening, and --story plans a full page. The first viable draw binds its example, position, type and action.",
           "proof": {
-            "command": "draw\\.mjs"
+            "command": "style\\.mjs|draw\\.mjs"
           },
           "unless": [
             "reference",
             "existing"
-          ]
+          ],
+          "file": "scripts/style.mjs"
+        },
+        {
+          "name": "draw",
+          "role": "guide",
+          "stage": "direction",
+          "when": [
+            "new public page"
+          ],
+          "practice": "scripts/draw.mjs deals the direction; its sheet binds type, palette, composition.",
+          "proof": {
+            "command": "style\\.mjs|draw\\.mjs"
+          },
+          "unless": [
+            "reference",
+            "existing"
+          ],
+          "file": "scripts/draw.mjs"
+        },
+        {
+          "name": "app",
+          "role": "guide",
+          "stage": "build",
+          "when": [
+            "app screen",
+            "visited"
+          ],
+          "practice": "Its dashboard kind for screens people work in (style.mjs dashboard): start inside the task, pair answers with evidence and edits with effects, advising beside Impeccable.",
+          "proof": {
+            "command": "style\\.mjs[^\\n]*dashboard|rates\\.mjs"
+          },
+          "file": "scripts/rates.mjs"
         },
         {
           "name": "app",
@@ -2807,7 +2839,22 @@
           "practice": "Its app run for screens people work in: references/app-screens.md, its rules, tokens and checks, advising beside Impeccable.",
           "proof": {
             "skill": "design-taste-frontend app-screens"
-          }
+          },
+          "file": "references/app-screens.md"
+        },
+        {
+          "name": "assets",
+          "role": "maker",
+          "stage": "picture",
+          "when": [
+            "picture",
+            "public page"
+          ],
+          "practice": "scripts/photos.mjs search finds photographs of the subject's world free to use (Wikimedia Commons, public domain and CC0) and keeps the credit. Search one trade or phrase at a time with a count (--count 3): a result list is mostly addresses, and it stays in the conversation.",
+          "proof": {
+            "command": "photos\\.mjs|assets\\.mjs"
+          },
+          "file": "scripts/photos.mjs"
         },
         {
           "name": "assets",
@@ -2819,8 +2866,22 @@
           ],
           "practice": "scripts/assets.mjs finds real pictures of the subject's world in open collections, --get with the credit. Search one source at a time with a count (--source commons --limit 3): a result list is mostly addresses, and it stays in the conversation.",
           "proof": {
-            "command": "assets\\.mjs"
-          }
+            "command": "photos\\.mjs|assets\\.mjs"
+          },
+          "file": "scripts/assets.mjs"
+        },
+        {
+          "name": "scenes",
+          "role": "maker",
+          "stage": "motion",
+          "when": [
+            "cinematic"
+          ],
+          "practice": "scripts/story.mjs plans the page's one transition (--move) and a scroll path between two sections (--carry); look.mjs --motion checks it halfway and in reverse.",
+          "proof": {
+            "command": "story\\.mjs|scenes\\.mjs"
+          },
+          "file": "scripts/story.mjs"
         },
         {
           "name": "scenes",
@@ -2831,8 +2892,22 @@
           ],
           "practice": "Its scroll scenes library, checked by scripts/scenes.mjs at 0 to 100% of each hold, desktop and phone.",
           "proof": {
-            "command": "scenes\\.mjs"
-          }
+            "command": "story\\.mjs|scenes\\.mjs"
+          },
+          "file": "scripts/scenes.mjs"
+        },
+        {
+          "name": "inspect",
+          "role": "check",
+          "stage": "review",
+          "when": [
+            "public page"
+          ],
+          "practice": "scripts/look.mjs <page> --kind <kind> (--full for a whole site): the page at five widths with what to fix, pictures and report in .taste-skill/look/.",
+          "proof": {
+            "command": "look\\.mjs|inspect\\.mjs|scan\\.mjs[^\\n]*--page"
+          },
+          "file": "scripts/look.mjs"
         },
         {
           "name": "inspect",
@@ -2843,8 +2918,22 @@
           ],
           "practice": "scripts/lint.mjs and inspect.mjs: the house rules and the gate.",
           "proof": {
-            "command": "inspect\\.mjs|scan\\.mjs[^\\n]*--page"
-          }
+            "command": "look\\.mjs|inspect\\.mjs|scan\\.mjs[^\\n]*--page"
+          },
+          "file": "scripts/lint.mjs"
+        },
+        {
+          "name": "critique",
+          "role": "check",
+          "stage": "review",
+          "when": [
+            "public page"
+          ],
+          "practice": "Its finish read on look.mjs's pictures: scattered text regrouped at quarter size, type, crops and wording at full size, the weakest view set beside a peer and fixed.",
+          "proof": {
+            "command": "look\\.mjs"
+          },
+          "file": "scripts/look.mjs"
         },
         {
           "name": "critique",
@@ -2856,10 +2945,21 @@
           "practice": "references/critique.md: the fourteen looks on the screenshots, scored, fixed first by weight.",
           "proof": {
             "skill": "design-taste-frontend critique"
-          }
+          },
+          "file": "references/critique.md"
         }
       ],
       "sections": [
+        {
+          "name": "type",
+          "kind": "reference",
+          "action": "The type its style draw fixes (--type), its font.css linked, real words set.",
+          "when": [
+            "always"
+          ],
+          "at": "SKILL.md",
+          "file": "scripts/look.mjs"
+        },
         {
           "name": "type",
           "kind": "reference",
@@ -2867,7 +2967,18 @@
           "when": [
             "always"
           ],
-          "at": "references/type.md"
+          "at": "references/type.md",
+          "file": "references/type.md"
+        },
+        {
+          "name": "colour",
+          "kind": "reference",
+          "action": "Colour taken from the material or the light, by its Finish rules.",
+          "when": [
+            "always"
+          ],
+          "at": "SKILL.md",
+          "file": "scripts/look.mjs"
         },
         {
           "name": "colour",
@@ -2876,7 +2987,18 @@
           "when": [
             "always"
           ],
-          "at": "references/colour.md"
+          "at": "references/colour.md",
+          "file": "references/colour.md"
+        },
+        {
+          "name": "layout",
+          "kind": "reference",
+          "action": "Composition and the page's sections, by its Build rules.",
+          "when": [
+            "public page"
+          ],
+          "at": "SKILL.md",
+          "file": "scripts/look.mjs"
         },
         {
           "name": "layout",
@@ -2885,7 +3007,18 @@
           "when": [
             "public page"
           ],
-          "at": "references/layout.md"
+          "at": "references/layout.md",
+          "file": "references/layout.md"
+        },
+        {
+          "name": "imagery",
+          "kind": "reference",
+          "action": "Which picture, original or licensed, its lighting matched, by its Finish rules.",
+          "when": [
+            "picture"
+          ],
+          "at": "SKILL.md",
+          "file": "scripts/look.mjs"
         },
         {
           "name": "imagery",
@@ -2894,7 +3027,18 @@
           "when": [
             "picture"
           ],
-          "at": "references/imagery.md"
+          "at": "references/imagery.md",
+          "file": "references/imagery.md"
+        },
+        {
+          "name": "scenes",
+          "kind": "reference",
+          "action": "A scene the picture can be, by its Build rules: one subject carried between sections.",
+          "when": [
+            "picture"
+          ],
+          "at": "SKILL.md",
+          "file": "scripts/look.mjs"
         },
         {
           "name": "scenes",
@@ -2903,7 +3047,8 @@
           "when": [
             "picture"
           ],
-          "at": "references/scenes.md"
+          "at": "references/scenes.md",
+          "file": "scripts/scenes.mjs"
         },
         {
           "name": "motion",
@@ -2921,7 +3066,28 @@
           "when": [
             "public page"
           ],
-          "at": "references/copy.md"
+          "at": "references/writing.md",
+          "file": "scripts/look.mjs"
+        },
+        {
+          "name": "copy",
+          "kind": "reference",
+          "action": "Words in its house style.",
+          "when": [
+            "public page"
+          ],
+          "at": "references/copy.md",
+          "file": "references/copy.md"
+        },
+        {
+          "name": "tells",
+          "kind": "reference",
+          "action": "What reads as made by a machine, removed (its Finish list).",
+          "when": [
+            "always"
+          ],
+          "at": "SKILL.md",
+          "file": "scripts/look.mjs"
         },
         {
           "name": "tells",
@@ -2930,7 +3096,8 @@
           "when": [
             "always"
           ],
-          "at": "references/tells.md"
+          "at": "references/tells.md",
+          "file": "references/tells.md"
         },
         {
           "name": "second opinion",

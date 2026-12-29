@@ -121,7 +121,7 @@ These moments are built and checked like any other state.
 ## 6. Friction placed by consequence
 
 - Reversible: no confirmation; undo.
-- Irreversible, costly, or sent to other people: show what will happen, in their words,
+- Irreversible (a delete), costly, or sent to other people: show what will happen, in their words,
   then confirm.
 - Value first: identity, payment and setup come after they have seen it. The exception
   is a connection the value itself needs (their data, their account): it comes first

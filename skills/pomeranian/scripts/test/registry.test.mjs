@@ -189,3 +189,12 @@ test("a card too thin to act on is a registry problem", () => {
   thin.tools[0].practice = "Does things.";
   assert.ok(registryProblems(thin).some((line) => /too thin to act on/.test(line)));
 });
+
+test("a step named twice on a card says, each time, the file its layout has", async () => {
+  const { registryProblems } = await import("../measure/registry.mjs");
+  const { REGISTRY_FILE } = await import("../measure/routing.mjs");
+  const file = structuredClone(REGISTRY_FILE);
+  const card = file.tools.find((t) => t.id === "design-taste-frontend");
+  delete card.commands.find((c) => c.name === "draw").file;
+  assert.ok(registryProblems(file).some((problem) => /draw: named twice/.test(problem)));
+});
