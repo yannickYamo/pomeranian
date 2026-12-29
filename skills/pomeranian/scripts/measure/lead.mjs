@@ -2,6 +2,7 @@
 // the person, the screens, the journey and the proof; the look is the lead's, made by one agent
 // that has its tool (Impeccable or Taste) preloaded and runs it whole. This module routes the
 // lead, writes its brief and the product's context, and says how to start it.
+import { noted } from "./journal.mjs";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -121,6 +122,7 @@ export function handOver(routing, project, briefFile, text, build) {
     path.join(project, LEAD_RECORD),
     `${JSON.stringify({ at: new Date().toISOString(), lead: crew.lead.tool, version: VERSION }, null, 1)}\n`,
   );
+  noted(project, "lead", { lead: crew.lead.tool });
   return `THE LOOK: the design lead builds it.\n${startLead(project, chosenOf(crew.lead), build)}`;
 }
 

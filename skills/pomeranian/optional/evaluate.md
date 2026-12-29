@@ -7,7 +7,7 @@ reassign); name those as not tried. Fill the brief from the product as it is, it
 lines marked inferred; the register is what the page does now. Then: route it
 (`route.mjs`); measure its main journey at `--widths 1280,1366x768,390` (`--page` on a
 public page, which scrolls it and times its first load on a slow phone); run the critic
-of each routed tool that has one (`impeccable detect`, Taste's `inspect.mjs`,
+of each routed tool that has one (`impeccable detect`, Taste's `look.mjs`,
 `accessibility`, `break-ui`'s worst-case data typed in, never saved, Modern Web
 Guidance's search for each failed pattern and `legacy-scan` on source). A tool that only
 makes (motion, picture, polish) is skipped as `evaluating: it makes, it has no critic`;

@@ -213,7 +213,9 @@ const stem = (word) => {
   return (cut.length > 2 ? cut : word).replace(/([b-df-hj-np-tv-z])\1$/, "$1");
 };
 
-const STOP = new Set("a an the of on in to for and or with my our your it its is are be that this which what as at by from".split(" "));
+const STOP = new Set(
+  "a an the of on in to for and or with my our your it its is are be that this which what as at by from without see sees".split(" "),
+);
 // A request's scaffolding ("I want this on the website, done with…") names the ask and its
 // surface, never the piece that answers it: left out of a query that has other words.
 const ASK = new Set("we want need done website site".split(" "));
@@ -265,6 +267,10 @@ export function asked(want) {
   return kept.length ? kept : said;
 }
 
+// How much the share of the asked words an answer has counts: enough to break near ties, never enough to
+// put two plain words above the one rare word that names the thing.
+const SHARE = 0.2;
+
 export function find(want, all = pieces(), count = 5, context = null) {
   const query = asked(want);
   if (!query.length) return [];
@@ -275,9 +281,10 @@ export function find(want, all = pieces(), count = 5, context = null) {
     docs
       .map(({ piece, title, body }) => {
         // A rare word weighs far more than a common one (cubed), twice in a title: "dither" in a
-        // name beats "text" and "animation" in a summary.
+        // name beats "text" and "animation" in a summary. An answer that has more of what was
+        // asked weighs a little more (SHARE): one rare word alone does not beat three plain ones.
         const met = query.filter((w) => title.has(w) || body.has(w));
-        const score = met.reduce((sum, w) => sum + idf(w) ** 3 * (title.has(w) ? 2 : 1), 0);
+        const score = met.reduce((sum, w) => sum + idf(w) ** 3 * (title.has(w) ? 2 : 1), 0) * (met.length / query.length) ** SHARE;
         return { ...piece, not: piece.not ?? registryTool(piece.tool)?.not ?? "", score: Math.round(score * 100) / 100, met };
       })
       .filter((hit) => hit.score > 0)

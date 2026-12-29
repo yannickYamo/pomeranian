@@ -11,7 +11,7 @@ const REFS = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../refe
 export const PROOFS = ["skill", "packages", "mcp", "command", "source", "files"];
 const REQUIRED = ["id", "label", "role", "stage", "part", "kind", "practice", "not", "install", "ux", "proof"];
 const KINDS = ["command", "skill", "reference", "component", "script", "asset"];
-const BRANCH = ["name", "kind", "role", "stage", "when", "unless", "if", "practice", "action", "at", "tool", "proof", "input"];
+const BRANCH = ["name", "kind", "role", "stage", "when", "unless", "if", "practice", "action", "at", "tool", "proof", "input", "file"];
 
 /** Problems with one entry against the registry's vocabularies (`file` is the whole registry). */
 function entryProblems(t, file, ids) {
@@ -56,6 +56,11 @@ function entryProblems(t, file, ids) {
     for (const k of Object.keys(x)) if (!BRANCH.includes(k)) found.push(`${name}: unknown field ${k}`);
     if (!(x.practice ?? x.action)) found.push(`${name}: no practice or action`);
   }
+  // Two branches of one name are the same step in two layouts of the tool: each says the file its layout has.
+  for (const list of [t.commands ?? [], t.sections ?? []])
+    for (const x of list)
+      if (!x.file && list.filter((y) => y.name === x.name).length > 1)
+        found.push(`${at(x.name)}: named twice, and one names no file to tell its layout by`);
   for (const w of t.when ?? []) if (!known(w)) found.push(at(`unknown signal ${w}`));
   return found;
 }

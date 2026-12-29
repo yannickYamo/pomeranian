@@ -5,7 +5,7 @@
 //
 // The critics' detectors each run once per width and print long reports; read one by one
 // they cost a turn each. This runs the installed ones side by side on the running page
-// (Impeccable's `detect`; with --page, Taste's `inspect.mjs`), and writes one list: each
+// (Impeccable's `detect`; with --page, Taste's `look.mjs`, or `inspect.mjs` before its 2.6), and writes one list: each
 // finding once, with the widths it shows at. A finding that names a face the product
 // ships is marked as the product's choice. It judges nothing and changes nothing: the
 // list is what the critics and the polish read. A detector that is not installed is named.
@@ -14,13 +14,16 @@ import { execFile } from "node:child_process";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { houseOf } from "./house.mjs";
+import { noted } from "./measure/journal.mjs";
 import { isMain } from "./measure/main.mjs";
 import { toolDirs } from "./measure/routing.mjs";
 import { homeOf, onDisk, serveFolder } from "./measure/serve.mjs";
 
 const TOOLS = {
   impeccable: ["impeccable", "scripts", "impeccable"],
-  taste: ["design-taste-frontend", "scripts", "inspect.mjs"],
+  // Taste's check by its layout: look.mjs since 2.6, inspect.mjs before.
+  taste: ["design-taste-frontend", "scripts", "look.mjs"],
+  tasteBefore: ["design-taste-frontend", "scripts", "inspect.mjs"],
 };
 
 /** Where an installed tool's detector is, or null. */
@@ -60,6 +63,29 @@ async function impeccable(file, url, widths) {
   return Promise.all(widths.map(one));
 }
 
+/** Taste's look at one width: what it says to fix or to review, in its own words. */
+async function look(file, url, widths, out) {
+  // It keeps its pictures where it is run: beside the scan, never in the product.
+  const cwd = path.join(out, "taste");
+  mkdirSync(cwd, { recursive: true });
+  // It opens only a page on this machine: for any other address it is named, and the scan stands without it.
+  if (!/^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?(\/|$)/i.test(url))
+    return [{ note: "Taste did not run: its check reads a page on this machine only" }];
+  const one = async (width) => {
+    // A size, not a bare width: it takes any size, and only its five preset widths alone.
+    const size = `${width}x${width < 768 ? 844 : 900}`;
+    const { list, failed } = read(await ran("node", [file, url, "--at", size, "--json"], cwd), (json) =>
+      json.views?.flatMap((view) => view.findings),
+    );
+    if (failed) return { failed: `Taste at ${width} px did not run (${failed})` };
+    return { findings: list.map((f) => ({ tool: "Taste", id: f.code, level: f.level, what: `${f.what} (${f.where})`, width })) };
+  };
+  // One at a time: each run starts a browser of its own.
+  const results = [];
+  for (const width of widths) results.push(await one(width));
+  return results;
+}
+
 async function taste(file, url, widths, out) {
   const args = [file, url, "--widths", widths.join(","), "--json", "--out", path.join(out, "taste")];
   const { list, failed } = read(await ran("node", args), (json) => json.findings);
@@ -93,7 +119,7 @@ export function marked(findings, faces) {
 
 /** The list as text: failures first, one line each. */
 export function listed(findings, missing = []) {
-  const rank = (f) => (f.level === "fail" || f.level === "error" ? 0 : 1);
+  const rank = (f) => (["fail", "error", "fix"].includes(f.level) ? 0 : 1);
   const lines = [...findings]
     .sort((a, b) => rank(a) - rank(b))
     .map((f) => {
@@ -167,17 +193,25 @@ async function scan(url, argv) {
   const widths = flag("--widths", "1440,390").split(",").map(Number);
   const out = path.resolve(flag("--out", ".pomeranian/review/scan.md"));
   mkdirSync(path.dirname(out), { recursive: true });
-  const tools = { Impeccable: located("impeccable"), Taste: argv.includes("--page") ? located("taste") : undefined };
+  const tools = {
+    Impeccable: located("impeccable"),
+    Taste: argv.includes("--page") ? (located("taste") ?? located("tasteBefore")) : undefined,
+  };
   const missing = Object.keys(tools).filter((tool) => tools[tool] === null);
   const ranAll = (
     await Promise.all([
       tools.Impeccable ? impeccable(tools.Impeccable, url, widths) : [],
-      tools.Taste ? taste(tools.Taste, url, widths, path.dirname(out)) : [],
+      tools.Taste ? (path.basename(tools.Taste) === "look.mjs" ? look : taste)(tools.Taste, url, widths, path.dirname(out)) : [],
     ])
   ).flat();
   const failed = ranAll.filter((one) => one.failed).map((one) => one.failed);
-  const text = listed(marked(once(ranAll.flatMap((one) => one.findings ?? [])), facesOf(process.cwd())), [...missing, ...failed]);
+  const notes = ranAll.filter((one) => one.note).map((one) => one.note);
+  const text = listed(marked(once(ranAll.flatMap((one) => one.findings ?? [])), facesOf(process.cwd())), [...missing, ...notes, ...failed]);
   writeFileSync(out, `${text}\n`);
+  noted(process.cwd(), "scan", {
+    findings: (text.match(/^- \w+ \w+ \[/gm) ?? []).length,
+    absent: [...new Set([...missing, ...[...notes, ...failed].map((line) => line.split(" ")[0])])],
+  });
   console.log(`${text}\nWritten to ${path.relative(process.cwd(), out)}.`);
   // A detector that was there and did not run is a failed scan, not a clean one.
   return failed.length ? 1 : 0;

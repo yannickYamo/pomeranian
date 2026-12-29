@@ -720,6 +720,284 @@
         ]
       ],
       "online": true
+    },
+    {
+      "want": "bulk edit many rows at once",
+      "accept": [
+        [
+          "pomeranian",
+          "many times a day"
+        ],
+        [
+          "pomeranian",
+          "3. tables"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "a conflict when two people edit the same record",
+      "accept": [
+        [
+          "pomeranian",
+          "someone else changed"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "what a person without permission sees",
+      "accept": [
+        [
+          "pomeranian",
+          "no permission"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "an import where some rows fail",
+      "accept": [
+        [
+          "pomeranian",
+          "3. tables"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "unsaved changes when leaving the page",
+      "accept": [
+        [
+          "pomeranian",
+          "2. forms"
+        ],
+        [
+          "pomeranian",
+          "ask only when something would be lost"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "autosave or a save button",
+      "accept": [
+        [
+          "pomeranian",
+          "2. forms"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "empty state of a list",
+      "accept": [
+        [
+          "pomeranian",
+          "8. states"
+        ],
+        [
+          "pomeranian",
+          "3. tables"
+        ],
+        [
+          "impeccable",
+          "empty state"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "a filter with no results",
+      "accept": [
+        [
+          "pomeranian",
+          "3. tables"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "confirm before deleting an item",
+      "accept": [
+        [
+          "pomeranian",
+          "undo over confirm"
+        ],
+        [
+          "pomeranian",
+          "friction placed by consequence"
+        ],
+        [
+          "pomeranian",
+          "ask only when something would be lost"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "progress of a long running job",
+      "accept": [
+        [
+          "pomeranian",
+          "system status"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "a form with many fields",
+      "accept": [
+        [
+          "pomeranian",
+          "2. forms"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "validation message on a field",
+      "accept": [
+        [
+          "pomeranian",
+          "2. forms"
+        ],
+        [
+          "modern-web-guidance",
+          "validation"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "keyboard shortcuts for frequent actions",
+      "accept": [
+        [
+          "pomeranian",
+          "many times a day"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "session expired while filling a form",
+      "accept": [
+        [
+          "pomeranian",
+          "when a save cannot save"
+        ],
+        [
+          "pomeranian",
+          "signed out"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "sorting and choosing columns in a table",
+      "accept": [
+        [
+          "pomeranian",
+          "3. tables"
+        ],
+        [
+          "modern-web-guidance",
+          "sortable table"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "the save failed because the network dropped",
+      "accept": [
+        [
+          "pomeranian",
+          "offline"
+        ],
+        [
+          "pomeranian",
+          "timed out or failed"
+        ],
+        [
+          "pomeranian",
+          "when a save cannot save"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "a wizard with several steps",
+      "accept": [
+        [
+          "pomeranian",
+          "2. forms"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "pagination or infinite scroll",
+      "accept": [
+        [
+          "pomeranian",
+          "3. tables"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "selecting rows with checkboxes",
+      "accept": [
+        [
+          "pomeranian",
+          "3. tables"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "a page that was not found",
+      "accept": [
+        [
+          "pomeranian",
+          "no permission"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "dates across time zones",
+      "accept": [
+        [
+          "pomeranian",
+          "3. tables"
+        ],
+        [
+          "modern-web-guidance",
+          "temporal"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "a number that changed since the last visit",
+      "accept": [
+        [
+          "pomeranian",
+          "second visit"
+        ]
+      ],
+      "online": true
+    },
+    {
+      "want": "notifications that need an action",
+      "accept": [
+        [
+          "pomeranian",
+          "notifications"
+        ]
+      ],
+      "online": true
     }
   ]
 }

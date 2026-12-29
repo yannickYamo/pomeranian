@@ -587,3 +587,32 @@ test("the lead's brief names every option of a part with a choice, never the fir
   assert.match(brief, /- signature piece: one of pixelfx, paper-shaders, /);
   assert.match(brief, /- platform: modern-web-guidance \(the platform's own way\)/);
 });
+
+test("a card fits the layout of the installed copy: a step is named by the file that copy has", async () => {
+  const { fitted, REGISTRY_FILE } = await import("../measure/routing.mjs");
+  const { mkdirSync } = await import("node:fs");
+  const card = REGISTRY_FILE.tools.find((t) => t.id === "design-taste-frontend");
+  const copy = (files) => {
+    const folder = mkdtempSync(path.join(tmpdir(), "taste-"));
+    for (const file of files) {
+      mkdirSync(path.dirname(path.join(folder, file)), { recursive: true });
+      writeFileSync(path.join(folder, file), "");
+    }
+    return folder;
+  };
+  const deal = (folder) => fitted(card, folder).commands.find((c) => c.name === "draw");
+  assert.match(deal(copy(["scripts/style.mjs", "scripts/look.mjs"])).practice, /style\.mjs/);
+  assert.match(deal(copy(["scripts/draw.mjs", "scripts/lint.mjs"])).practice, /draw\.mjs/);
+  // Not installed: the current layout stands, each step once.
+  const none = fitted(card, null);
+  assert.match(none.commands.find((c) => c.name === "draw").practice, /style\.mjs/);
+  assert.equal(new Set(none.commands.map((c) => c.name)).size, none.commands.length);
+  assert.equal(new Set(none.sections.map((x) => x.name)).size, none.sections.length);
+  // A copy with neither file has no such step: nothing points at a file that is not there.
+  assert.equal(deal(copy(["SKILL.md"])), undefined);
+  // Either layout proves the step: a result made with one copy is read on a machine with the other, or none.
+  assert.match("node scripts/draw.mjs", new RegExp(none.commands.find((c) => c.name === "draw").proof.command));
+  // A card with no such steps is the card itself.
+  const plain = REGISTRY_FILE.tools.find((t) => t.id === "impeccable");
+  assert.equal(fitted(plain, null), plain);
+});

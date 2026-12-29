@@ -110,9 +110,12 @@ test("a section the routing applies to a skill that ran is a claim, proven by a 
   writeFileSync(path.join(dir, ".pomeranian/brief.md"), "- **Register:** public page\n- **Needs:** picture\n");
   const file = path.join(dir, ".pomeranian/result.json");
   const need = claimed({ tools: [{ tool: "design-taste-frontend", ran: true }] }, file, () => true);
-  const layout = need.find((n) => n.skill === "design-taste-frontend layout");
-  assert.ok(layout && need.some((n) => n.skill === "design-taste-frontend imagery"));
+  // Whichever layout of the tool this machine has, a routed section in a file of its own is a claim,
+  // and one in the skill's own file is not: loading the skill read it.
+  const layout = need.find((n) => n.anyOf && n.skill.startsWith("design-taste-frontend "));
+  assert.ok(layout);
+  assert.ok(!need.some((n) => n.skill === "design-taste-frontend SKILL"));
   assert.ok(unrun([layout], new Set()).length === 1);
-  assert.deepEqual(unrun([layout], new Set(["design-taste-frontend layout"])), []);
+  assert.deepEqual(unrun([layout], new Set([layout.skill])), []);
   assert.ok(!claimed({ tools: [{ tool: "design-taste-frontend", ran: false }] }, file, () => true).some((n) => n.anyOf));
 });

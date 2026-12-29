@@ -127,6 +127,8 @@ Built with the component, not after. A design with only its happy state is not d
 - **Empty** says what belongs here and offers one action. **Error** says what happened,
   what was kept and the next step, at the place. **Success** is said once, where it happened.
   The walk forces them on each screen's data (`scripts/fragments/failure-states.mjs`).
+- **No permission** and **not found** each say which it is, who can open it and the
+  way back.
 - **Stale**, **held** (an earlier moment, never rewritten by a control) and **stopped**
   (with how long ago) are states too.
 - **The hard case.** Name the hardest item in the data (the late one, the struggling one,

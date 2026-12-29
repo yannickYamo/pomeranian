@@ -37,7 +37,7 @@ The builder does steps 1, 3 and 7 to 10. Steps 2 and 4 to 6 are the reviewers' w
 9. **A public page:** the two detectors of what reads as generated, if installed, then
    Lighthouse through the chrome-devtools tools:
    ```
-   node <design-taste-frontend>/scripts/inspect.mjs <page> --widths 1440,390   # a public page
+   node <design-taste-frontend>/scripts/look.mjs <page> --kind site   # a public page (before Taste 2.6: inspect.mjs <page> --widths 1440,390)
    <impeccable>/scripts/impeccable detect <url>
    ```
 10. **A reference was given:** the build beside it, differences listed

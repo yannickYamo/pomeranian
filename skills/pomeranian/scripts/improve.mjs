@@ -33,6 +33,7 @@ import { isMain, quoted } from "./measure/main.mjs";
 export { quoted };
 import { readLines } from "./measure/tool-use.mjs";
 import { AFTER_DIR, BEFORE_DIR } from "./measure/options.mjs";
+import { journal, JOURNAL, noted, told } from "./measure/journal.mjs";
 import { addressOf, located, onDisk } from "./measure/serve.mjs";
 import { startCheck } from "./version.mjs";
 
@@ -321,6 +322,7 @@ export function handover(project, now = new Date(), measuredNow = true, found = 
       !ships(verdict) &&
       `the reader's verdict is "${verdict}", not ship: what it names is still open`,
   ].filter(Boolean);
+  const ran = told(journal(project));
   return [
     `# Hand-over, ${now.toISOString().slice(0, 16).replace("T", " ")} UTC`,
     "",
@@ -333,6 +335,7 @@ export function handover(project, now = new Date(), measuredNow = true, found = 
     ...(lead ? [`The design lead: ${lead.line}`] : []),
     `The decisions: ${existsSync(path.join(project, DECISIONS)) ? DECISIONS : "none written"}`,
     `The proof, to open or share: ${is && existsSync(path.join(project, AFTER_DIR, "proof.html")) ? path.join(AFTER_DIR, "proof.html") : "not written"}`,
+    ...(ran.length ? ["", `The run, from its own record (${JOURNAL}), times in UTC:`, ...ran] : []),
     "",
     open.length ? `Not done or not verified:\n${open.map((line) => `- ${line}`).join("\n")}` : "Nothing was left unverified.",
   ].join("\n");
@@ -415,6 +418,7 @@ function begin(target, named, project) {
   writeFileSync(path.join(project, CARD), `${card(markupOf(target))}\n`);
   const failing = read ? counts(readJson(path.join(project, BEFORE_DIR, "report.json")).report).fail : null;
   const summary = read ? `The page as it is: ${failing} failing check${failing === 1 ? "" : "s"} (${BASELINE}).` : head.split("\n")[0];
+  noted(project, "baseline", read ? { read, failing } : { read, why: whyNot(project, since, { ...before, text: "" }) });
   console.log([summary, "", steps(named, project)].join("\n"));
   return read ? 0 : 1;
 }
@@ -433,7 +437,14 @@ function lead(named, project) {
   const decisions = readFileSync(file, "utf8");
   // An existing product, said to the router as a fact: its baseline, or an empty one when it was not read.
   const before = beforeOf(project) ?? { counts: { fail: 0, warn: 0, borrowed: 0, slots: 0 }, findings: [] };
-  console.log(handOver(route(decisions, undefined, "", before), project, file, decisions, false));
+  const routing = route(decisions, undefined, "", before);
+  noted(project, "routed", {
+    brief: path.basename(file),
+    surface: routing.surface,
+    tools: routing.tools.filter((t) => t.installed).map((t) => t.tool),
+    absent: [...routing.tools.filter((t) => !t.installed).map((t) => t.tool), ...routing.notInstalled.map((t) => t.tool)],
+  });
+  console.log(handOver(routing, project, file, decisions, false));
   return 0;
 }
 
@@ -456,6 +467,7 @@ function check(named, project) {
     .join("\n");
   mkdirSync(path.join(project, ".pomeranian"), { recursive: true });
   writeFileSync(path.join(project, CHECKED), `${text}\n`);
+  noted(project, "check", unmeasured ? { measured: false, why } : { measured: true, clean: ran.status === 0 });
   console.log(text);
   return ran.status === 0 ? 0 : 1;
 }
@@ -471,6 +483,7 @@ export function close(named, project, log = console.log, transcript = sessionRec
   const loaded = (file) => !gathered(readJson(file)?.report ?? {}, "fail").some(({ key }) => key === "page did not load");
   const measuredNow = ran.status !== null && ran.status < 2 && fresh(report, since) && loaded(report);
   mkdirSync(path.join(project, ".pomeranian"), { recursive: true });
+  noted(project, "done", { measured: measuredNow, clean: measuredNow && !counts(readJson(report).report).fail });
   const calls = sessionCalls(transcript);
   const found = calls ? commissionOf(calls) : null;
   const text = handover(
@@ -574,6 +587,7 @@ function main(argv) {
   if (!startCheck(project)) return 2;
   if (argv.includes("--seal")) {
     const record = seal(project);
+    if (record) noted(project, "seal", { file: record.file });
     console.log(record ? `Sealed ${record.file} (${record.sha256.slice(0, 12)}).` : "No judge file in .pomeranian to seal.");
     return record ? 0 : 1;
   }

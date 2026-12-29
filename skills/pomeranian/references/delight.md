@@ -1,7 +1,6 @@
 # Delight and motion: what is earned, and the values
 
-This file is which moments are earned, what may move, at what values, and how it holds
-under reduced motion. The craft of a single animation belongs to the motion skills (section 6).
+The craft of a single animation belongs to the motion skills (section 6).
 
 ## 1. Motivators first
 

@@ -16,7 +16,7 @@ thin rules that a chosen direction may use on purpose); the chosen world wins.
 
 1. **scan.**
    - `node scripts/scan.mjs <url>` from the pomeranian skill (a public page adds
-     `--page`): the installed detectors (`impeccable detect`, Taste's `inspect.mjs`) at
+     `--page`): the installed detectors (`impeccable detect`, Taste's check) at
      each width, written as one list, each finding once. A page that never goes idle (a
      live canvas, polling) times a detector out: scan its still state (the address that
      pauses the canvas and the fetches), never skip the scan.
@@ -34,8 +34,8 @@ thin rules that a chosen direction may use on purpose); the chosen world wins.
    hierarchy, measure, figures).
 4. **critique.** Impeccable `critique`, read once in this context (its two assessments
    are one reading here, no agent started for either), its closing questions answered from the brief
-   (`Questions skipped: unattended`), its priorities handed to polish. On a public page, Taste `references/critique.md` section 1, looks 4
-   (edges), 5 (space and frame), 6 (type) and 13 (collisions); on a screen people work
+   (`Questions skipped: unattended`), its priorities handed to polish. On a public page, Taste's critique for edges, space
+   and frame, type and collisions; on a screen people work
    in, the same by eye on the pictures: one left edge and one right edge, ragged rows,
    empty bands inside a card. With a reference, the main picture's finish beside its
    frame, both cropped and zoomed: tonal ramp, inks, noise, edges, where the accent falls; a miss is retuned with
