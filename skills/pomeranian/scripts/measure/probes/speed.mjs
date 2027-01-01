@@ -4,11 +4,17 @@
 
 // A layout-shift total kept on the page, so a state reached by steps can be read too.
 // Installed as an init script.
+// A field filled in one go (paste, autofill, a steps file's fill) fires `input` but no key
+// press, so the browser does not mark the shift it causes as after input: an `input` event
+// opens the same 500 ms the browser gives a key press.
 export function watchLayoutShift() {
   window.__pomeranianShift = 0;
+  let lastInput = -Infinity;
+  addEventListener("input", (event) => (lastInput = event.timeStamp), true);
   try {
     new PerformanceObserver((list) => {
-      for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.__pomeranianShift += entry.value;
+      for (const entry of list.getEntries())
+        if (!entry.hadRecentInput && entry.startTime - lastInput > 500) window.__pomeranianShift += entry.value;
     }).observe({ type: "layout-shift", buffered: true });
   } catch {
     // layout-shift entries are not supported in this browser
