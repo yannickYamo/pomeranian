@@ -19,6 +19,15 @@ test("a Moments line reads as moments with their feelings, states and the peak",
   assert.deepEqual(readMoments(""), []);
 });
 
+test("a semicolon inside a moment's brackets does not start another moment", () => {
+  const moments = readMoments("gives name → forgiven (failure: said at its field; nothing entered is lost); booked → sure (success; peak)");
+  assert.deepEqual(
+    moments.map((m) => m.name),
+    ["gives name", "booked"],
+  );
+  assert.deepEqual(moments[1], { name: "booked", feeling: "sure", states: ["success"], peak: true });
+});
+
 test("needs imply states the brief does not name, and the peak is the delight when no line names one", () => {
   const context = withMoments({ widget: true }, "streak fills → proud (peak)");
   assert.equal(context.empty && context.loading, true);

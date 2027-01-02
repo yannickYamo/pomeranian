@@ -17,6 +17,7 @@ export const YOURS = [
   'open_decisions: [{"question", "default", "undo"}]',
   'decided: [{"what", "undo"}]',
   'coverage {"walked", "of"}: the states you walked, out of the states the journey has; name the rest in not_verified',
+  'a maker that ran: moment (one of the brief\'s, as named there), where {"file", "selector"}, checked_by (a check the last measure walked)',
   'a tool left out: skipped_why "brief: <four or more of the brief\'s own words>" or "not installed"',
 ].join("; ");
 // The run gate's record of the skills and commands a session loaded: the receipt of a tool it saw run.

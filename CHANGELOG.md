@@ -8,6 +8,11 @@
 - **The judge holds the build to the bar's basics.** Its check of the request now also asks that what every product on the brief's bar gives this customer is there, or cut in the brief with its reason.
 - **A walk budget raised after an earlier run is warned.** The steps history keeps the tightest budget each state was held to; a looser one is named with both figures.
 - **A field filled in one go is the customer's own input.** A paste, autofill or a steps file's fill fires `input` but no key press, so the layout shift it caused was counted as unprompted; an `input` event now opens the same 500 ms the browser gives a key press. A shift before the input, or later than 500 ms after it, is still counted.
+- A semicolon inside a moment's brackets on the brief's Moments line no longer starts
+  another moment.
+- The review's finish step names `emil-design-eng` after `make-interfaces-feel-better`,
+  as the route does.
+- The result draft's hint shows the shape of a maker's evidence (moment, where, checked_by).
 
 ## 3.8.6
 
