@@ -64,3 +64,17 @@ test("a project reached through a link keeps one history, under the same key", (
   assert.deepEqual(run.widths[0].states["as loaded"].warn[GONE], ['check "open"']);
   assert.deepEqual(Object.keys(history()), ["app.walk.mjs"]);
 });
+
+test("a walk budget raised after an earlier run is warned, and the tightest is kept", () => {
+  const file = path.join(folder, "app.walk.mjs");
+  const withBudget = (presses) => ({ 1280: { checks: new Set(["reply"]), assertions: new Set(), budgets: { reply: { presses } } } });
+  keepStepsCumulative(report(), file, withBudget(6));
+  const raised = report();
+  keepStepsCumulative(raised, file, withBudget(9));
+  const warned = Object.entries(raised.widths[0].states["as loaded"].warn).find(([law]) => law.startsWith("a walk budget is looser"));
+  assert.deepEqual(warned[1], ['check "reply": presses 6, now 9']);
+  const tighter = report();
+  keepStepsCumulative(tighter, file, withBudget(4));
+  assert.deepEqual(tighter.widths[0].states["as loaded"].warn, {});
+  assert.deepEqual(history()["app.walk.mjs"]["1280"].budgets, { reply: { presses: 4 } });
+});
