@@ -4,12 +4,13 @@ description: The end-of-build review of a front end. The best design tools' crit
 license: MIT
 compatibility: Any agent that reads skills. Used with the pomeranian skill, which holds the scripts.
 metadata:
-  version: "3.8.6"
+  version: "3.8.7"
 ---
 
 # The end-of-build review
 
 **Its size follows the change.**
+
 - **One component or a small fix:** three steps, **scan**, **finish** and **verdict**.
   Add layout or type only where the change touched them, motion only where motion changed.
 - **A new or redesigned screen:** the full pass, every step below. Read
@@ -28,8 +29,8 @@ the detectors do not.
   page, each overlay, and empty, loading, error and long content.
 - **Before pictures first:** one per state at each width (`measure.mjs --shots before/`,
   or the build's last shots copied aside).
-- **The tools:** Impeccable, Taste (`design-taste-frontend`, public pages) and
-  `make-interfaces-feel-better`. A missing tool is not improvised: its step is reported
+- **The tools:** Impeccable, Taste (`design-taste-frontend`, public pages),
+  `make-interfaces-feel-better` and `emil-design-eng`. A missing tool is not improvised: its step is reported
   as skipped, with why.
 - **The direction is known:** the tool whose direction was taken has the binding critic;
   the other tool's critic advises.
@@ -47,10 +48,10 @@ the detectors do not.
    tool's findings.
 5. **polish.** Impeccable `polish` on what steps 2 to 4 found. It keeps the chosen look;
    it does not redesign.
-6. **finish.** `make-interfaces-feel-better`: optical alignment, concentric radii, text
+6. **finish.** `make-interfaces-feel-better`, then `emil-design-eng`: optical alignment, concentric radii, text
    wrapping (`balance`, `pretty`), tabular numbers, hit areas 44 px on touch (24 px
    with a pointer), consistent shadows and borders.
-7. **motion**, only when motion changed: `improve-animations review`, then `transitions-polish`.
+7. **motion**, only when motion changed: `review-animations`, then `transitions-polish`.
 8. **verdict.** Someone who did not polish it, with one walk of the top job as the
    customer. Where an agent can be started, that reader is `pomeranian-judge`; its word is
    final, and no effort level drops it. Fix the top three findings, look once more, stop.

@@ -40,7 +40,7 @@ action below the fold.
 | J-2 | Every state the pack lists is reached by the steps and is right: each moment ends in `shows()` with values from the product's data, not from the build; every press shows its result where the person is looking (`seen()` after each press the walk makes); no press leaves focus on `<body>`, a stale panel or a dead control; on a sample build, no link leaves for an invented address (mail, phone, another site): it ends in the page, saying it is a sample | walk | yes |
 | J-3 | Every figure recomputes from its inputs and is said one way, and each state's words are true (a missed deadline says missed); the hardest item in the data (the late, struggling or over-budget one, or one someone else owns) is walked, and its actions follow the product's own advice for it | walk | yes |
 | J-4 | Every amount field passes the input-fuzz fragment and every name field the worst-case fragment; dates and addresses are walked by hand with a wrong, a pasted and an empty entry | walk | yes |
-| J-5 | Every verb of the request is delivered, or was an open decision before the build | walk | yes |
+| J-5 | Every verb of the request is delivered, or was an open decision before the build; what every product on the brief's bar gives this customer is there, or cut in the brief with its reason | walk | yes |
 | J-6 | No text touches a line, a mark or a neighbour; nothing passes the right edge; worst-case names at 320 never cut what the customer reads | both | yes |
 | J-7 | The brief's Screens line holds: the top job leads with no press, every control in the first view serves a listed job (`first-view.mjs`), the rest is folded with its reason; at the main width the job gets most of the screen (no empty half, no phone column) | both | yes |
 | J-8 | No cluster of tells (three of one family), nothing in the category's own look, and the decoration fits the register | art | advises |
@@ -148,7 +148,7 @@ it, or a state has no design.
 
 ## Motion
 You are reviewing the motion of <screen> at <url>. Follow
-the `improve-animations` skill (`review`) if installed. Read this skill's `references/delight.md`
+the `review-animations` skill if installed. Read this skill's `references/delight.md`
 for the house values. Watch each
 animation at a fifth of its speed, interrupt each half-way, repeat each twenty times,
 then turn on reduced motion. Report: anything that should not move at all given how

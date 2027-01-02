@@ -18,15 +18,18 @@ const IMPLIED = {
   firstRun: ["empty"],
 };
 
-/** The Moments line read as moments: "name → feeling (state, state, peak)" between semicolons. */
+/**
+ * The Moments line read as moments: "name → feeling (state, state, peak)" between semicolons.
+ * A semicolon inside the brackets belongs to the note there, not to the next moment.
+ */
 export function readMoments(line = "") {
   return String(line)
-    .split(";")
+    .split(/;(?![^(]*\))/)
     .map((part) => part.trim())
     .filter(Boolean)
     .map((part) => {
       const [name, rest = ""] = part.split(/\s*(?:→|->)\s*/);
-      const marks = (rest.match(/\(([^)]*)\)/)?.[1] ?? "").split(",").map((x) => x.trim().toLowerCase());
+      const marks = (rest.match(/\(([^)]*)\)/)?.[1] ?? "").split(/[,;]/).map((x) => x.trim().toLowerCase());
       return {
         name: name.trim(),
         feeling: rest.replace(/\(.*\)/, "").trim(),

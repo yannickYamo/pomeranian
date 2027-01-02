@@ -70,7 +70,7 @@ export default async function steps({ page, check, phone }) {
   covered: a row far down a list that updates a summary scrolled off above it.
 - **Only grows.** A fix round may add assertions, never drop or loosen one, so a
   regression fails at once. Names are kept per width, and one that goes missing is
-  warned; a step removed on purpose is retired by deleting its name from
+  warned, as is a walk budget raised above an earlier run's; a step removed on purpose is retired by deleting its name from
   `.pomeranian/steps-history.json`.
 - **Standing fragments:** every amount field runs `scripts/fragments/input-fuzz.mjs`,
   every name field `scripts/fragments/worst-case.mjs`, every screen's first view

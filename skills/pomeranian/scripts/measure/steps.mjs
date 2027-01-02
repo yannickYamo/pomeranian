@@ -146,12 +146,18 @@ function judgeWalk(result, presses, seconds, { presses: pressBudget, seconds: se
   else push(result.info, "the walk to this state", walk);
 }
 
+// The check's name, and its budget where it has one: both go into the steps history.
+function noteCheck(walked, name, budget) {
+  walked.checks.add(name);
+  if (budget.presses !== undefined || budget.seconds !== undefined) walked.budgets[name] = budget;
+}
+
 /**
  * Runs a steps file at one width, adding each state it checks to `states`.
  * @returns {Promise<string>} the name of the state the walk ended in
  */
 export async function walkSteps(steps, { page, options, run, width, phone, states, pressed }) {
-  const walked = (run.walked[width] = { checks: new Set(), assertions: new Set() });
+  const walked = (run.walked[width] = { checks: new Set(), assertions: new Set(), budgets: {} });
   const started = Date.now();
   let measuring = 0;
   let latest = "as loaded";
@@ -160,7 +166,7 @@ export async function walkSteps(steps, { page, options, run, width, phone, state
   pressed.scripted.length = 0;
   await page.evaluate(() => (window.__pomeranianFocusLost?.(), window.__pomeranianSilent?.()));
   const check = async (name, { presses: pressBudget, seconds: secondsBudget, loading = false } = {}) => {
-    walked.checks.add(String(name));
+    noteCheck(walked, String(name), { presses: pressBudget, seconds: secondsBudget });
     let key = String(name);
     for (let n = 2; Object.hasOwn(states, key); n++) key = `${name} (${n})`; // a name used twice keeps both
     // The customer waits for loading too, so the wait counts in the walk's seconds.
@@ -241,6 +247,8 @@ export async function walkSteps(steps, { page, options, run, width, phone, state
   return latest;
 }
 
+const RAISED = "a walk budget is looser than an earlier run held it to: shorten the walk, or say in the hand-over why the budget changed";
+
 function readHistory(historyFile, first) {
   if (!existsSync(historyFile)) return {};
   try {
@@ -257,7 +265,8 @@ function readHistory(historyFile, first) {
  * A build's steps only grow: a fix round may add checks and assertions, never drop them, or
  * the regression they caught comes back unseen. The names each width walked are kept in
  * .pomeranian/steps-history.json in the folder measure.mjs is run from (the project),
- * under the steps file's path; a name walked before and missing now is warned. To retire
+ * under the steps file's path; a name walked before and missing now is warned, and so is a
+ * walk budget looser than the tightest one the state has been held to. To retire
  * a step on purpose, delete its name from that file. A file that cannot be read is
  * warned and started afresh.
  */
@@ -286,6 +295,20 @@ export function keepStepsCumulative(report, file, walked) {
       ...before.assertions.filter((name) => !now.assertions.has(name)).map((name) => `assert "${name}"`),
     ];
     if (gone.length) states["as loaded"].warn["steps an earlier run had are gone (steps files are cumulative)"] = gone;
+    // A budget raised after a walk went over it hides the extra presses: the tightest is kept.
+    const held = before.budgets ?? {};
+    const raised = [];
+    for (const [name, budget] of Object.entries(now.budgets ?? {})) {
+      const tightest = (held[name] ||= {});
+      for (const unit of ["presses", "seconds"]) {
+        if (budget[unit] === undefined) continue;
+        if (tightest[unit] !== undefined && budget[unit] > tightest[unit])
+          raised.push(`check "${name}": ${unit} ${tightest[unit]}, now ${budget[unit]}`);
+        else tightest[unit] = budget[unit];
+      }
+    }
+    if (Object.keys(held).length) before.budgets = held;
+    if (raised.length) states["as loaded"].warn[RAISED] = raised;
     before.checks = [...new Set([...before.checks, ...now.checks])];
     before.assertions = [...new Set([...before.assertions, ...now.assertions])];
   }

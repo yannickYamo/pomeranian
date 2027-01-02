@@ -1,5 +1,22 @@
 # Changelog
 
+## 3.8.7
+
+- **A tool a team shares hands work from where it is read.** Each item says on its row who has it, and anyone gives it to any named teammate in one press, with undo; "take it" alone falls short. One person writing twice is one row that still names each thread's owner, or none.
+- **The brief lists what the bar's products give this customer.** The Jobs line adds what every product on the bar gives this customer's day (an inbox: saved replies, team notes, the next step); one left out is cut with its reason.
+- **A queue runs in the order of what is owed.** An inbox by the wait against its promise, alarms by severity; each row says why it is there, with no hidden weights.
+- **The judge holds the build to the bar's basics.** Its check of the request now also asks that what every product on the brief's bar gives this customer is there, or cut in the brief with its reason.
+- **A walk budget raised after an earlier run is warned.** The steps history keeps the tightest budget each state was held to; a looser one is named with both figures.
+- **A field filled in one go is the customer's own input.** A paste, autofill or a steps file's fill fires `input` but no key press, so the layout shift it caused was counted as unprompted; an `input` event now opens the same 500 ms the browser gives a key press. A shift before the input, or later than 500 ms after it, is still counted.
+- A semicolon inside a moment's brackets on the brief's Moments line no longer starts
+  another moment.
+- The review's finish step names `emil-design-eng` after `make-interfaces-feel-better`,
+  as the route does.
+- The result draft's hint shows the shape of a maker's evidence (moment, where, checked_by).
+- **Cinetic Studio joins the film tools.** A scored film made in code on the person's own machine (a launch, a feature, kinetic type), routed when the brief needs a film; the built screens filmed as they are stay with HyperFrames, and a Remotion project stays with Remotion.
+- The result records the true number of review rounds; a count over three is no longer refused.
+- The motion step of the review names `review-animations`, the skill that reviews motion.
+
 ## 3.8.6
 
 - **Two new rules.** A table of hundreds or thousands of rows draws only the rows in view, and search and filter still cover all. A search across the whole product opens from one key, takes names, ids and actions, and lands on the thing itself.

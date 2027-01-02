@@ -40,7 +40,9 @@ why in the brief.
 
 ## 2. Each screen, written down
 Four lines go in the brief before a screen is built:
-- **Jobs, ranked** by who does them and how often (the card in `customer.md`).
+- **Jobs, ranked** by who does them and how often (the card in `customer.md`), plus what
+  every bar product gives this customer (an inbox: saved replies, team notes, next step);
+  one left out is cut with its reason.
 - **What leads**, seen without a press: the answer to the top job and its action.
 - **What is folded, and why**: each fold names its job and how rarely it is needed.
 - **What is cut**: a job no one on the card does.
@@ -67,9 +69,13 @@ How often a screen is opened sets how much it holds and how it speaks.
 - **The expert register: state, never teach.** Symbols and units on the face, the
   explanation a press away. Only for the frequent user; the rare one gets the plain
   sentence.
-- A screen used both ways serves the shared job, then adds speed for the frequent user.
+- A screen used both ways serves the shared job, then speeds up the frequent user.
 - Nothing the product can work out is asked twice.
-- One owner for each thing; a shared thing still names who answers for it.
+- **Shared by a team:** each item says on its row who has it, and anyone gives it to any
+  named teammate in one press where it is read, with undo; "take it" alone falls short.
+  One person writing twice is one row, still naming each thread's owner or none.
+- A queue runs in the order of what is owed (an inbox: wait against promise; alarms:
+  severity), each row saying why; no hidden weights.
 
 ## 5. Wayfinding
 On a screen reached by a deep link, a newcomer can say within seconds:

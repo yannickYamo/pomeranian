@@ -1,11 +1,7 @@
 # Public pages: landing, marketing, pricing, first run
 
-For a page whose reader has not chosen the product yet, and for the first minutes after
-they have. This file is what the page must say and
-do, whatever it looks like.
-
-A company in brackets is where a figure comes from; it is a reason to try the rule,
-never a promise of the same lift.
+For a reader who has not chosen the product yet, and their first minutes after. A company
+in brackets is where a figure comes from, a reason to try the rule, never a promised lift.
 
 ## 1. The first screen
 - The headline answers three things: what it is, who it is for, to what end. Those and
@@ -26,11 +22,9 @@ never a promise of the same lift.
   is true and can be shown. Never an invented figure, customer or review.
 
 ## 2. Order of the page
-The order is the order of the argument for this product, set in the brief's shape. An
-instrument's blueprint is raw material, never the order. The list below is what a page must
-have answered by its end, in the sequence that most often works. Used unchanged on
-every page it becomes a tell itself, so drop what this product has nothing true to say
-about:
+The order is this product's argument, in the brief's shape; a tool's blueprint is raw
+material. Below is what a page must have answered by its end, in the order that most often
+works; used unchanged on every page it is a tell, so drop what has nothing true to say:
 
 1. Hero: what, who, to what end, one action, the product.
 2. Proof: logos, or the testimonials if they are strong.
@@ -42,9 +36,7 @@ about:
 7. Questions: five to seven real objections.
 8. The same call to action again.
 
-- One action, repeated. A page may show its primary button several times; it may not
-  show several different primary actions. This is how "one primary action per screen"
-  reads on a long page.
+- One action, repeated: the primary button may recur; a second primary action may not.
 - Key messages are never behind a tab or an accordion: readers do not open them.
   Stripe's accordion failed in research; a visible grid with detail in place won.
 - Prefer proof only this product can show (a live figure, the real interface working)

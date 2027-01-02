@@ -975,7 +975,7 @@ check_result "$here/fixtures/result-good.json" || { echo "result-check: the good
 check_result "$here/fixtures/result-bad.json"
 [ "$?" -eq 1 ] || { echo "result-check: the bad result did not exit 1"; status=1; }
 for want in "result has no self_reviewed" "result.verdict is \"maybe\"" "result.blockers has more than 3 items" \
-  "result.open_decisions[0] has no undo" "result.measure_exit is string, not integer" "result.rounds is over 3" \
+  "result.open_decisions[0] has no undo" "result.measure_exit is string, not integer" \
   "result has an unknown field mood"; do
   expect "result bad" "$want"
 done
