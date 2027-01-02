@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 3.8.7
 
 - **A tool a team shares hands work from where it is read.** Each item says on its row who has it, and anyone gives it to any named teammate in one press, with undo; "take it" alone falls short. One person writing twice is one row that still names each thread's owner, or none.
 - **The brief lists what the bar's products give this customer.** The Jobs line adds what every product on the bar gives this customer's day (an inbox: saved replies, team notes, the next step); one left out is cut with its reason.
@@ -14,6 +14,8 @@
   as the route does.
 - The result draft's hint shows the shape of a maker's evidence (moment, where, checked_by).
 - **Cinetic Studio joins the film tools.** A scored film made in code on the person's own machine (a launch, a feature, kinetic type), routed when the brief needs a film; the built screens filmed as they are stay with HyperFrames, and a Remotion project stays with Remotion.
+- The result records the true number of review rounds; a count over three is no longer refused.
+- The motion step of the review names `review-animations`, the skill that reviews motion.
 
 ## 3.8.6
 

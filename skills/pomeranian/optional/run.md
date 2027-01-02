@@ -103,7 +103,7 @@ of what to confirm.
 | Journeys | Dead buttons, wrong destinations, lost focus, back losing input, a count with no rows | `browser-qa` |
 | Craft and tells | Hierarchy, spacing, alignment, states, what reads as generated, against the bar | `impeccable` |
 | Hostile content | Long, short, missing, huge, non-Latin, zero, error | `break-ui` |
-| Motion, only if it changed | The rules of `delight.md`, at a fifth speed and interrupted | `improve-animations review` |
+| Motion, only if it changed | The rules of `delight.md`, at a fifth speed and interrupted | `review-animations` |
 | Against the reference, if one was given | Differences, and anything carried over that is the other company's | none |
 | Accessibility, public or regulated | Keyboard alone, names, order, contrast in every state | `accessibility` |
 
