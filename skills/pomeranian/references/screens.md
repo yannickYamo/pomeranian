@@ -74,8 +74,8 @@ How often a screen is opened sets how much it holds and how it speaks.
 - **Shared by a team:** each item says on its row who has it, and anyone gives it to any
   named teammate in one press where it is read, with undo; "take it" alone falls short.
   One person writing twice is one row, still naming each thread's owner or none.
-- A queue is in the order the customer is owed (wait against the promise), never a blended
-  score; money or risk is a mark on the row.
+- A queue runs in the order of what is owed (an inbox: wait against promise; alarms:
+  severity), each row saying why; no hidden weights.
 
 ## 5. Wayfinding
 On a screen reached by a deep link, a newcomer can say within seconds:

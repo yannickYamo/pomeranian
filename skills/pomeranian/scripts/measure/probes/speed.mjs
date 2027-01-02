@@ -13,8 +13,11 @@ export function watchLayoutShift() {
   addEventListener("input", (event) => (lastInput = event.timeStamp), true);
   try {
     new PerformanceObserver((list) => {
-      for (const entry of list.getEntries())
-        if (!entry.hadRecentInput && entry.startTime - lastInput > 500) window.__pomeranianShift += entry.value;
+      for (const entry of list.getEntries()) {
+        // A shift before the input, or more than 500 ms after it, was not caused by it.
+        const sinceInput = entry.startTime - lastInput;
+        if (!entry.hadRecentInput && !(sinceInput >= 0 && sinceInput <= 500)) window.__pomeranianShift += entry.value;
+      }
     }).observe({ type: "layout-shift", buffered: true });
   } catch {
     // layout-shift entries are not supported in this browser

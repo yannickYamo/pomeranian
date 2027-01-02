@@ -4,8 +4,8 @@
 
 - **A tool a team shares hands work from where it is read.** Each item says on its row who has it, and anyone gives it to any named teammate in one press, with undo; "take it" alone falls short. One person writing twice is one row that still names each thread's owner, or none.
 - **The brief lists what the bar's products give this customer.** The Jobs line adds what every product on the bar gives this customer's day (an inbox: saved replies, team notes, the next step); one left out is cut with its reason.
-- **A queue is in the order the customer is owed.** The wait against the promise sets the order, never a blended score; money or risk is a mark on the row.
-- **A field filled in one go is the customer's own input.** A paste, autofill or a steps file's fill fires `input` but no key press, so the layout shift it caused was counted as unprompted; an `input` event now opens the same 500 ms the browser gives a key press.
+- **A queue runs in the order of what is owed.** An inbox by the wait against its promise, alarms by severity; each row says why it is there, with no hidden weights.
+- **A field filled in one go is the customer's own input.** A paste, autofill or a steps file's fill fires `input` but no key press, so the layout shift it caused was counted as unprompted; an `input` event now opens the same 500 ms the browser gives a key press. A shift before the input, or later than 500 ms after it, is still counted.
 
 ## 3.8.6
 
