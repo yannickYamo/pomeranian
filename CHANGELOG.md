@@ -13,6 +13,7 @@
 - The review's finish step names `emil-design-eng` after `make-interfaces-feel-better`,
   as the route does.
 - The result draft's hint shows the shape of a maker's evidence (moment, where, checked_by).
+- **Cinetic Studio joins the film tools.** A scored film made in code on the person's own machine (a launch, a feature, kinetic type), routed when the brief needs a film; the built screens filmed as they are stay with HyperFrames, and a Remotion project stays with Remotion.
 
 ## 3.8.6
 

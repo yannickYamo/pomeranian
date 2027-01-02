@@ -5014,6 +5014,40 @@
       "ux": "beyond-the-screen.md"
     },
     {
+      "id": "cinetic-studio",
+      "label": "Cinetic Studio",
+      "role": "maker",
+      "stage": "film",
+      "part": "film",
+      "kind": "skill",
+      "when": [
+        "film"
+      ],
+      "serves": [
+        "picture-by-tools",
+        "world"
+      ],
+      "takes": [
+        "direction",
+        "picture",
+        "build"
+      ],
+      "gives": [
+        "film"
+      ],
+      "practice": "A scored film made in code on this machine: a launch, a feature or kinetic type where the words carry the movement, with music and sound design, 1920 × 1080 at 60 fps unless the brief says otherwise. Its point reads on mute; the delivered file is checked for duration, frames, colour and loudness before it is handed over.",
+      "not": "the built screens filmed as they are (HyperFrames); a project that already uses Remotion (Remotion); a film nobody in the journey watches",
+      "install": "the cinetic-studio skill (source: github.com/Leonxlnx/cinetic, MIT): copy skills/cinetic-studio; needs Python 3.10 or later, ffmpeg, and pip install numpy scipy skia-python uharfbuzz opencv-python-headless",
+      "proof": {
+        "skill": "cinetic-studio"
+      },
+      "ux": "beyond-the-screen.md",
+      "aliases": [
+        "Cinetic",
+        "cinetic"
+      ]
+    },
+    {
       "id": "cc0-models",
       "label": "CC0 models (Kenney, KayKit, Poly Pizza, Smithsonian 3D)",
       "role": "maker",
